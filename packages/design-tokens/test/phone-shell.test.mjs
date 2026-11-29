@@ -476,6 +476,16 @@ test('the check\'s record: every capture, probe check and agreement case passed 
 test('a banner\'s words are balanced over their lines, so no word is left alone (0.3.7)', () => {
   const css = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.css'), 'utf8');
   assert.match(css, /\.ms-phone-shell \.ms-ps-banner \.ms-ps-text > :is\(b, span\) \{ text-wrap: balance; \}/);
+  // The record's probe measures it in a browser: six cases, and in none does the last line hold one word alone.
+  const record = JSON.parse(readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/review/check.json'), 'utf8'));
+  const runs = Object.values(record.probe ?? {}).filter(run => Array.isArray(run?.checks));
+  const found = runs.flatMap(run => run.checks).filter(c => c.id.startsWith('bannerwrap:'));
+  assert.ok(found.length >= 1, 'the probe has the bannerwrap check');
+  for (const c of found) {
+    assert.ok(c.ok, 'bannerwrap passed');
+    assert.deepEqual(c.detail.cases.map(x => `${x.phone}@${x.text}`), ['390x844@100', '390x844@200', '402x742@100', '402x742@200', '430x932@100', '430x932@200']);
+    for (const x of c.detail.cases) assert.ok(x.lines.length === 1 || x.lines.at(-1).split(' ').length >= 2, `${x.phone} at ${x.text} %: ${x.lines.join(' / ')}`);
+  }
   // The words themselves are sheet 45's still: new words are the owner's to decide.
   const source = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.mjs'), 'utf8');
   assert.match(source, /RECONNECTING = Object\.freeze\(\{ title: 'Connection lost', sub: 'Controls return when the match is current', action: 'Retry' \}\)/);

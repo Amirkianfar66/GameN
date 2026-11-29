@@ -1406,6 +1406,39 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         focused, before, after, inOrder, tabbable: tabbable.length, kept, replaced, onNext };
     });
 
+    await check('bannerwrap: a banner\'s words never leave one word alone on their last line, on 390, 402 and 430 px phones at the Standard and the Largest text (0.3.7)', async () => {
+      // The follow-up to #320: at 390 and 402 px the reconnecting line ended "… the match is / current". The words are
+      // whatever the shell's copy gives (sheet 45's today), so the same check holds new words if the owner chooses them.
+      const phones = [[390, 844], [402, 742], [430, 932]], texts = [100, 200];
+      const was = { width: frame.style.width, height: frame.style.height };
+      const linesOf = node => {
+        const words = node.textContent.trim().split(/\s+/), range = document.createRange(), text = node.firstChild, rows = new Map();
+        let at = 0;
+        for (const word of words) {
+          const i = node.textContent.indexOf(word, at);
+          range.setStart(text, i); range.setEnd(text, i + word.length);
+          const top = Math.round(range.getBoundingClientRect().top);
+          rows.set(top, [...(rows.get(top) ?? []), word]);
+          at = i + word.length;
+        }
+        return [...rows.keys()].sort((a, b) => a - b).map(top => rows.get(top).join(' '));
+      };
+      const cases = [];
+      try {
+        for (const [width, height] of phones) for (const text of texts) {
+          document.documentElement.style.fontSize = text === 100 ? '' : `${text}%`;
+          Object.assign(frame.style, { width: `${width}px`, height: `${height}px` });
+          const s = mount({ ...own(), status: 'stale', banner: { kind: 'reconnecting' } });
+          try {
+            await frames();
+            const sub = s.q('.ms-ps-banner .ms-ps-text > span'), banner = s.q('.ms-ps-banner').getBoundingClientRect(), phone = s.root.getBoundingClientRect();
+            cases.push({ phone: `${width}x${height}`, text, lines: linesOf(sub), inside: banner.left >= phone.left - 0.5 && banner.right <= phone.right + 0.5, height: Math.round(banner.height) });
+          } finally { s.shell.dispose(); }
+        }
+      } finally { document.documentElement.style.fontSize = ''; Object.assign(frame.style, was); }
+      const ok = cases.length === 6 && cases.every(c => c.inside && c.lines.length >= 1 && (c.lines.length === 1 || c.lines.at(-1).split(' ').length >= 2));
+      return { ok, cases };
+    });
     await check('dispose: twice is safe; layout(), slot() and sheetBody are null; nothing is left and nothing fires', async () => {
       const s = mount({ ...own(), sheet: passSheet });
       const hero = s.q('.ms-ps-hero');
