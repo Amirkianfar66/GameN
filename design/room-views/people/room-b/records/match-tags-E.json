@@ -1,0 +1,82 @@
+{
+ "what": "name tags while a match plays, read on every frame",
+ "view": "E",
+ "seconds": 95,
+ "runs": [
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "samples": 3706,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "samples": 4003,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": [
+    {
+     "issue": "a tag does not fit inside",
+     "chips": [
+      "c8",
+      "c4"
+     ],
+     "walking": [
+      "c4"
+     ],
+     "samples": 200,
+     "first": 31.6,
+     "tags": [
+      {
+       "id": "c3",
+       "box": [
+        4,
+        221,
+        135,
+        273
+       ]
+      },
+      {
+       "id": "c7",
+       "box": [
+        74,
+        437,
+        215,
+        489
+       ]
+      }
+     ],
+     "walkerTags": []
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "samples": 3580,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "samples": 3610,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": []
+  }
+ ],
+ "problems": []
+}

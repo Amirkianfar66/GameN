@@ -1,0 +1,364 @@
+{
+ "view": "B",
+ "viewer": "Juno",
+ "wait": {
+  "full": 1500,
+  "skip": 6000
+ },
+ "times": {
+  "Mira": {
+   "stocked": {
+    "reach": 1250,
+    "at": 4500,
+    "whole": 6833.333333333333,
+    "drawn": true
+   },
+   "brief": {
+    "reach": 1250,
+    "at": 2833.333333333333,
+    "whole": 5166.666666666666,
+    "drawn": true
+   },
+   "empty": {
+    "reach": 1250,
+    "at": 3666.666666666666,
+    "whole": 6000,
+    "drawn": true
+   }
+  },
+  "Juno": {
+   "stocked": {
+    "reach": 2500,
+    "at": 3916.666666666666,
+    "whole": 8666.666666666666,
+    "drawn": false
+   },
+   "brief": {
+    "reach": 2500,
+    "at": 2833.333333333333,
+    "whole": 7583.333333333333,
+    "drawn": false
+   },
+   "empty": {
+    "reach": 2500,
+    "at": 3666.666666666666,
+    "whole": 8416.666666666666,
+    "drawn": false
+   }
+  },
+  "Lyra": {
+   "stocked": {
+    "reach": 2500,
+    "at": 3916.666666666666,
+    "whole": 8666.666666666666,
+    "drawn": true
+   },
+   "brief": {
+    "reach": 2500,
+    "at": 2833.333333333333,
+    "whole": 7583.333333333333,
+    "drawn": true
+   },
+   "empty": {
+    "reach": 2500,
+    "at": 3666.666666666666,
+    "whole": 8416.666666666666,
+    "drawn": true
+   }
+  },
+  "Atlas": {
+   "stocked": {
+    "reach": 2750,
+    "at": 3916.666666666666,
+    "whole": 9166.666666666666,
+    "drawn": true
+   },
+   "brief": {
+    "reach": 2750,
+    "at": 2833.333333333333,
+    "whole": 8083.333333333333,
+    "drawn": true
+   },
+   "empty": {
+    "reach": 2750,
+    "at": 3666.666666666666,
+    "whole": 8916.666666666666,
+    "drawn": true
+   }
+  },
+  "Vega": {
+   "stocked": {
+    "reach": 1916.6666666666665,
+    "at": 4500,
+    "whole": 8333.333333333332,
+    "drawn": true
+   },
+   "brief": {
+    "reach": 1916.6666666666665,
+    "at": 2833.3333333333335,
+    "whole": 6666.666666666666,
+    "drawn": true
+   },
+   "empty": {
+    "reach": 1916.6666666666665,
+    "at": 3666.6666666666665,
+    "whole": 7500,
+    "drawn": true
+   }
+  }
+ },
+ "rounds": [
+  {
+   "name": "One after another",
+   "about": "Each turn ends after the visitor before is back: every visit is whole.",
+   "length": 41633,
+   "turns": [
+    {
+     "who": "Mira",
+     "at": 1000
+    },
+    {
+     "who": "Juno",
+     "at": 9033
+    },
+    {
+     "who": "Lyra",
+     "at": 18900
+    },
+    {
+     "who": "Atlas",
+     "at": 28767
+    },
+    {
+     "who": "Vega",
+     "at": 39133
+    }
+   ],
+   "visits": [
+    {
+     "who": "Mira",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 1000,
+     "atCapsule": [
+      2250,
+      6750
+     ],
+     "end": 7833,
+     "cancelAt": null,
+     "drawn": true
+    },
+    {
+     "who": "Juno",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 9033,
+     "atCapsule": [
+      11533,
+      15450
+     ],
+     "end": 17700,
+     "cancelAt": null,
+     "drawn": false
+    },
+    {
+     "who": "Lyra",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 18900,
+     "atCapsule": [
+      21400,
+      25317
+     ],
+     "end": 27567,
+     "cancelAt": null,
+     "drawn": true
+    },
+    {
+     "who": "Atlas",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 28767,
+     "atCapsule": [
+      31517,
+      35434
+     ],
+     "end": 37934,
+     "cancelAt": null,
+     "drawn": true
+    }
+   ],
+   "none": [
+    {
+     "who": "Vega",
+     "why": "turn play ended before it began"
+    }
+   ]
+  },
+  {
+   "name": "Close together",
+   "about": "Turns end one on another: a visitor waits for the capsule, a longer wait makes the visit brief, and a wait of over six seconds drops it.",
+   "length": 20667,
+   "turns": [
+    {
+     "who": "Juno",
+     "at": 1000
+    },
+    {
+     "who": "Lyra",
+     "at": 3917
+    },
+    {
+     "who": "Atlas",
+     "at": 4217
+    },
+    {
+     "who": "Vega",
+     "at": 4517
+    },
+    {
+     "who": "Mira",
+     "at": 18167
+    }
+   ],
+   "visits": [
+    {
+     "who": "Juno",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 1000,
+     "atCapsule": [
+      3500,
+      7417
+     ],
+     "end": 9667,
+     "cancelAt": null,
+     "drawn": false
+    },
+    {
+     "who": "Lyra",
+     "kind": "stocked",
+     "waited": 1000,
+     "start": 4917,
+     "atCapsule": [
+      7417,
+      11333
+     ],
+     "end": 13583,
+     "cancelAt": null,
+     "drawn": true
+    },
+    {
+     "who": "Atlas",
+     "kind": "brief",
+     "waited": 4366,
+     "start": 8583,
+     "atCapsule": [
+      11333,
+      14167
+     ],
+     "end": 16667,
+     "cancelAt": null,
+     "drawn": true
+    }
+   ],
+   "none": [
+    {
+     "who": "Vega",
+     "why": "the capsule was in use for 7.7 s more: over 6 s, so no visit"
+    },
+    {
+     "who": "Mira",
+     "why": "turn play ended before it began"
+    }
+   ]
+  },
+  {
+   "name": "The round ends early",
+   "about": "Each visitor arrives as the one before leaves, and they pass in the room. The last turn ends while one is still walking: every visit stops.",
+   "length": 18133,
+   "turns": [
+    {
+     "who": "Lyra",
+     "at": 1000
+    },
+    {
+     "who": "Atlas",
+     "at": 4767
+    },
+    {
+     "who": "Vega",
+     "at": 9617
+    },
+    {
+     "who": "Mira",
+     "at": 14883
+    },
+    {
+     "who": "Juno",
+     "at": 15633
+    }
+   ],
+   "visits": [
+    {
+     "who": "Lyra",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 1000,
+     "atCapsule": [
+      3500,
+      7417
+     ],
+     "end": 9667,
+     "cancelAt": null,
+     "drawn": true
+    },
+    {
+     "who": "Atlas",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 4767,
+     "atCapsule": [
+      7517,
+      11434
+     ],
+     "end": 13934,
+     "cancelAt": null,
+     "drawn": true
+    },
+    {
+     "who": "Vega",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 9617,
+     "atCapsule": [
+      11534,
+      16034
+     ],
+     "end": 17950,
+     "cancelAt": 15633,
+     "drawn": true
+    },
+    {
+     "who": "Mira",
+     "kind": "stocked",
+     "waited": 0,
+     "start": 14883,
+     "atCapsule": [
+      16133,
+      20633
+     ],
+     "end": 21716,
+     "cancelAt": 15633,
+     "drawn": true
+    }
+   ],
+   "none": [
+    {
+     "who": "Juno",
+     "why": "turn play ended before it began"
+    }
+   ]
+  }
+ ]
+}

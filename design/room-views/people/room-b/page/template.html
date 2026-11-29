@@ -1,0 +1,171 @@
+<title>Room B · all five views</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root { --bg: #F6F3F9; --panel: #FFFFFF; --sunk: #ECE7F2; --fg: #1F1B26; --muted: #5F586C; --line: #DDD6E6; --accent: #6A3BA3; --accent-soft: #EDE3F8; --warn: #8A4B0F; --warn-soft: #FBEEDD; --ok: #1D6B45; --ok-soft: #E2F3EA; --f-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #17131D; --panel: #211B2A; --sunk: #2A2334; --fg: #EDE9F3; --muted: #A9A1B8; --line: #372F45; --accent: #C7A2EC; --accent-soft: #33264A; --warn: #F0B072; --warn-soft: #3A2817; --ok: #6FD39E; --ok-soft: #1C3328; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #17131D; --panel: #211B2A; --sunk: #2A2334; --fg: #EDE9F3; --muted: #A9A1B8; --line: #372F45; --accent: #C7A2EC; --accent-soft: #33264A; --warn: #F0B072; --warn-soft: #3A2817; --ok: #6FD39E; --ok-soft: #1C3328; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--f-body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: 21px; line-height: 1.2; margin-top: 44px; }
+h3 { font-size: 15px; margin-top: 22px; }
+p { margin: 10px 0 0; max-width: 70ch; }
+ul, ol { margin: 10px 0 0; padding-left: 20px; max-width: 74ch; } li + li { margin-top: 7px; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.lede { font-size: 17px; color: var(--muted); }
+.status { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 13px; font-weight: 600; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.note { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; max-width: 78ch; }
+.dim { color: var(--muted); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--sunk); }
+tr:last-child td { border-bottom: 0; }
+td.n { white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+.mid table { min-width: 640px; }
+.strip { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; }
+.strip figure { margin: 0; display: grid; gap: 6px; min-width: 0; } .strip img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #4A3350; } .strip figcaption { font-size: 12.5px; color: var(--muted); }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.pill.now { background: var(--ok-soft); color: var(--ok); } .pill.next { background: var(--accent-soft); color: var(--accent); }
+/* the live stage */
+.live { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: start; margin-top: 22px; }
+.phone-col { min-width: 0; display: grid; justify-items: center; }
+/* On a narrow screen the stage comes first, without the two stand-in bars, and the visit buttons and the readout lie right under it, so a visit can be started and watched without scrolling. */
+@media (max-width: 860px) { .live { grid-template-columns: minmax(0, 1fr); gap: 14px; } .controls { display: contents; } .phone-col { order: -3; } #play-group { order: -2; } #readout { order: -1; } }
+.controls { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.group { display: grid; gap: 6px; min-width: 0; } .group > .name { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button, .plain { font: 500 14px/1 var(--f-body); padding: 10px 14px; min-height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.seg button:disabled, .plain:disabled { opacity: 0.45; cursor: default; }
+.seg button .n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--sunk); color: var(--fg); font: 700 12px/1 var(--f-body); }
+.seg button[aria-pressed="true"] .n { background: var(--bg); color: var(--accent); }
+.hint { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 62ch; }
+.readout { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; display: grid; gap: 3px; min-height: 62px; align-content: start; font-variant-numeric: tabular-nums; }
+.readout #now { font-weight: 600; } .readout #detail { color: var(--muted); min-height: 1.4em; }
+#log { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); max-height: 190px; overflow-y: auto; font-size: 13px; max-width: none; display: grid; gap: 5px; }
+#log li { margin: 0; } #log .t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); margin-right: 4px; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 12px; display: grid; gap: 8px; background: var(--panel); }
+.stepper .row1, .stepper .row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.stepper select, .pick select { font: 500 14px/1 var(--f-body); min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.stepper input[type="range"] { flex: 1 1 140px; min-width: 0; accent-color: var(--accent); min-height: 40px; }
+.stepper .plain { padding: 10px 13px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 40px; } .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.phone-wrap { position: relative; }
+.phone { position: relative; transform-origin: top left; background: #0F1117; border-radius: 28px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 10px 30px rgba(20,10,40,.2); }
+.bar { height: 99px; display: grid; place-items: center; color: #5B6273; font: 12px/1 var(--f-body); letter-spacing: 1px; padding-top: 20px; box-sizing: border-box; }
+.bar.bot { height: 92px; padding-top: 0; padding-bottom: 24px; }
+.stage { position: relative; overflow: hidden; background: #141118; user-select: none; -webkit-user-select: none; }
+#world { position: absolute; inset: 0; isolation: isolate; overflow: hidden; }
+#world img { max-width: none; max-height: none; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: #A59EB3; background: #141118; font-size: 14px; text-align: center; padding: 0 24px; }
+/* over the stage: the room page's own label, controls and tags (the accepted room page's styles, as they are) */
+#overlay { position: absolute; inset: 0; pointer-events: none; --k: 1; }
+#overlay .label { position: absolute; left: 12px; top: 10px; background: #F1B84B; border: 2px solid #10141C; transform: skewX(-9deg) rotate(-1.4deg); font: 800 calc(15px * var(--k))/1 "Arial Narrow", Arial, sans-serif; letter-spacing: 1px; color: #10141C; padding: calc(4px * var(--k)) calc(14px * var(--k)); }
+#overlay .you { position: absolute; right: 8px; top: 12px; background: rgba(12,15,22,.86); color: rgba(244,235,221,.85); font: 600 calc(11px * var(--k))/1.3 var(--f-body); padding: calc(3px * var(--k)) calc(8px * var(--k)); border-radius: calc(10px * var(--k)); white-space: nowrap; }
+#overlay .chip { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); height: 32px; box-sizing: border-box; padding: 0 calc(14px * var(--k)); border-radius: 16px; background: rgba(12,15,22,.86); border: 1px dashed rgba(244,235,221,.4); color: #F4EBDD; font: 600 calc(13px * var(--k))/30px var(--f-body); white-space: nowrap; }
+#overlay .control { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); height: 44px; padding: 0 calc(30px * var(--k)); border-radius: 22px; background: #F4EBDD; color: #10141C; font: 600 calc(15px * var(--k))/44px var(--f-body); white-space: nowrap; }
+#overlay .tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: calc(5px * var(--k)); height: calc(26px * var(--k)); box-sizing: border-box; padding: 0 calc(10px * var(--k)) 0 calc(3px * var(--k)); border-radius: 999px; background: rgba(12,15,22,.86); border: 1.5px solid rgba(244,235,221,.28); color: #F4EBDD; font: 600 calc(13px * var(--k))/1 var(--f-body); white-space: nowrap; }
+#overlay .tag .n { width: calc(20px * var(--k)); height: calc(20px * var(--k)); border-radius: 50%; background: #F4EBDD; color: #10141C; display: grid; place-items: center; font: 800 calc(12px * var(--k))/1 var(--f-body); }
+#overlay .press { position: absolute; box-sizing: border-box; border: 1.5px dashed #00E5FF; opacity: 0.85; }
+.foot { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; } .foot p { max-width: 86ch; }
+@media (max-width: 860px) { .bar { display: none; } .phone { border-radius: 14px; } }
+</style>
+<div class="wrap">
+<header>
+<p class="eyebrow">Mothership · Room B · 18 November 2026</p>
+<h1>Room B · all five views</h1>
+<p class="lede">One room as each of its five people sees it, with everyone at their station and the visits to the food capsule. All five views are built. The skylight and the wall window have their sky, and the wall screen has its diagram.</p>
+<span class="status">For the owner · 18 November · all five views</span>
+</header>
+
+<section class="live" aria-label="The stage and its controls">
+<div class="controls">
+  <div class="group"><span class="name" id="g-view">View</span>
+    <div class="seg" data-set="view" role="group" aria-labelledby="g-view">
+      <button type="button" data-value="A" aria-pressed="true">A · Mira’s</button>
+      <button type="button" data-value="B" aria-pressed="false">B · Juno’s</button>
+      <button type="button" data-value="C" aria-pressed="false">C · Lyra’s</button>
+      <button type="button" data-value="D" aria-pressed="false">D · Atlas’s</button>
+      <button type="button" data-value="E" aria-pressed="false">E · Vega’s</button>
+    </div>
+    <p class="hint">Each view is the room as that person sees it: they are the camera, and are not drawn.</p>
+  </div>
+  <div class="group"><span class="name" id="g-phone">Phone</span>
+    <div class="seg" data-set="phone" role="group" aria-labelledby="g-phone">
+      <button type="button" data-value="390x844" aria-pressed="true">390 × 844</button>
+      <button type="button" data-value="430x932" aria-pressed="false">430 × 932</button>
+    </div>
+  </div>
+  <div class="group"><span class="name" id="g-motion">Motion</span>
+    <div class="seg" data-set="motion" role="group" aria-labelledby="g-motion">
+      <button type="button" data-value="live" aria-pressed="true">Live</button>
+      <button type="button" data-value="held" aria-pressed="false">Held</button>
+    </div>
+  </div>
+  <div class="group"><span class="name" id="g-pct">Text size</span>
+    <div class="seg" data-set="pct" role="group" aria-labelledby="g-pct">
+      <button type="button" data-value="100" aria-pressed="true">100%</button>
+      <button type="button" data-value="200" aria-pressed="false">200%</button>
+    </div>
+  </div>
+  <div class="group"><span class="name" id="g-capsule">The capsule</span>
+    <div class="seg" data-set="capsule" role="group" aria-labelledby="g-capsule">
+      <button type="button" data-value="stocked" aria-pressed="true">Stocked</button>
+      <button type="button" data-value="empty" aria-pressed="false">Empty</button>
+      <button type="button" data-value="unknown" aria-pressed="false">Not known</button>
+    </div>
+    <p class="hint" id="capsule-hint">This view never shows the capsule. Its state decides what a visit is: a whole one, a look into an empty one, or none at all.</p>
+  </div>
+  <div class="group" id="sky-group"><span class="name" id="g-sky">The skylight’s sky</span>
+    <div class="pick"><select id="sky-at" aria-labelledby="g-sky"><option value="clock">On the ship’s clock</option></select></div>
+    <p class="hint">The ship’s one voyage, the same sky as every other room’s window, on the same clock. It comes round every four minutes: hold it at a moment to see what passes. When Held, the sky is still.</p>
+  </div>
+  <div class="group" id="play-group"><span class="name" id="g-visit">Play a visit</span>
+    <div class="seg" id="visits" role="group" aria-labelledby="g-visit"></div>
+    <div class="seg"><button type="button" id="match" aria-pressed="false">As in a match</button></div>
+  </div>
+  <div class="readout" id="readout">
+    <span id="now" role="status" aria-live="polite">Drawing the room…</span>
+    <span id="detail"></span>
+    <div id="match-box" hidden><ol id="log" aria-label="What the match did"></ol></div>
+  </div>
+  <div class="group"><span class="name" id="g-step">Look at one drawing</span>
+    <div class="stepper" id="step-box" role="group" aria-labelledby="g-step">
+      <div class="row1">
+        <select id="step-who" aria-label="Whose visit"></select>
+        <button type="button" class="plain" id="step-in">Step through</button>
+        <button type="button" class="plain" id="step-out" disabled>Done</button>
+      </div>
+      <div class="row2">
+        <button type="button" class="plain" id="step-prev" aria-label="The drawing before" disabled>◀</button>
+        <input type="range" id="step-at" min="0" max="0" value="0" step="1" aria-label="Which drawing of the visit" disabled>
+        <button type="button" class="plain" id="step-next" aria-label="The next drawing" disabled>▶</button>
+      </div>
+    </div>
+    <p class="hint">For looking only: it stops on any one of a visit’s drawings, twelve to a second, also when Held. In the game, Held shows nobody walking.</p>
+  </div>
+  <label class="check"><input type="checkbox" id="squares"> Show the press areas</label>
+</div>
+<div class="phone-col">
+  <div class="phone-wrap" id="phone-wrap"><div class="phone" id="phone">
+    <div class="bar">APP TOP BAR (FRONTEND’S)</div>
+    <div class="stage" id="stage" data-motion="on"><div id="world"></div><div id="overlay"></div><div class="loading" id="loading">Drawing the room…</div></div>
+    <div class="bar bot">APP TABS (FRONTEND’S)</div>
+  </div></div>
+</div>
+</section>
+
+{{body}}
+
+<footer class="foot">
+<p>The room’s picture and its furniture layers are AI-generated pictures, the Rooms builder’s. The people, their shadows, the name tags and everything that moves are drawn by code on this page. The label, “You”, the Board chip and the Windows control stand where the room page has them and do nothing here; the two bars are Frontend’s.</p>
+<p>A visit never advances the game. Nothing on this page is in the repository.</p>
+</footer>
+</div>
+<script type="module" src="app.mjs"></script>

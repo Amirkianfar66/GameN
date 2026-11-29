@@ -1,0 +1,547 @@
+{
+ "what": "Room A groundwork: the two light bars worked out here for each person at their station, against the reports' own numbers",
+ "sha256": "7562c4d7a9ec4e0c8e2bc55d3d4f0a2ca4a2bfa360793307e7cc2e81369494bb",
+ "allAgree": true,
+ "checks": [
+  {
+   "view": "A",
+   "name": "Mira",
+   "lamp": "north bar",
+   "azimuth": [
+    -134.7,
+    -134.7
+   ],
+   "elevation": [
+    43.2,
+    43.2
+   ],
+   "share": [
+    0.35,
+    0.35
+   ],
+   "agree": true
+  },
+  {
+   "view": "A",
+   "name": "Mira",
+   "lamp": "south bar",
+   "azimuth": [
+    -151.3,
+    -151.3
+   ],
+   "elevation": [
+    73,
+    73
+   ],
+   "share": [
+    0.65,
+    0.65
+   ],
+   "agree": true
+  },
+  {
+   "view": "A",
+   "name": "Echo",
+   "lamp": "north bar",
+   "azimuth": [
+    179.5,
+    179.5
+   ],
+   "elevation": [
+    57.5,
+    57.5
+   ],
+   "share": [
+    0.5,
+    0.5
+   ],
+   "agree": true
+  },
+  {
+   "view": "A",
+   "name": "Echo",
+   "lamp": "south bar",
+   "azimuth": [
+    105.6,
+    105.6
+   ],
+   "elevation": [
+    56.7,
+    56.7
+   ],
+   "share": [
+    0.5,
+    0.5
+   ],
+   "agree": true
+  },
+  {
+   "view": "A",
+   "name": "Lyra",
+   "lamp": "north bar",
+   "azimuth": [
+    93.7,
+    93.6
+   ],
+   "elevation": [
+    65.6,
+    65.6
+   ],
+   "share": [
+    0.65,
+    0.65
+   ],
+   "agree": true
+  },
+  {
+   "view": "A",
+   "name": "Lyra",
+   "lamp": "south bar",
+   "azimuth": [
+    70.6,
+    70.6
+   ],
+   "elevation": [
+    40.4,
+    40.4
+   ],
+   "share": [
+    0.35,
+    0.35
+   ],
+   "agree": true
+  },
+  {
+   "view": "B",
+   "name": "Vega",
+   "lamp": "north bar",
+   "azimuth": [
+    145.3,
+    145.3
+   ],
+   "elevation": [
+    68.8,
+    68.8
+   ],
+   "share": [
+    0.64,
+    0.64
+   ],
+   "agree": true
+  },
+  {
+   "view": "B",
+   "name": "Vega",
+   "lamp": "south bar",
+   "azimuth": [
+    178.2,
+    178.2
+   ],
+   "elevation": [
+    42.9,
+    42.9
+   ],
+   "share": [
+    0.36,
+    0.36
+   ],
+   "agree": true
+  },
+  {
+   "view": "B",
+   "name": "Atlas",
+   "lamp": "north bar",
+   "azimuth": [
+    59.5,
+    59.6
+   ],
+   "elevation": [
+    54.8,
+    54.8
+   ],
+   "share": [
+    0.46,
+    0.46
+   ],
+   "agree": true
+  },
+  {
+   "view": "B",
+   "name": "Atlas",
+   "lamp": "south bar",
+   "azimuth": [
+    136.8,
+    136.9
+   ],
+   "elevation": [
+    62.7,
+    62.7
+   ],
+   "share": [
+    0.54,
+    0.54
+   ],
+   "agree": true
+  },
+  {
+   "view": "B",
+   "name": "Lyra",
+   "lamp": "north bar",
+   "azimuth": [
+    -130.9,
+    -130.8
+   ],
+   "elevation": [
+    67.9,
+    67.9
+   ],
+   "share": [
+    0.65,
+    0.65
+   ],
+   "agree": true
+  },
+  {
+   "view": "B",
+   "name": "Lyra",
+   "lamp": "south bar",
+   "azimuth": [
+    -149.7,
+    -149.6
+   ],
+   "elevation": [
+    40.9,
+    40.9
+   ],
+   "share": [
+    0.35,
+    0.35
+   ],
+   "agree": true
+  },
+  {
+   "view": "C",
+   "name": "Vega",
+   "lamp": "north bar",
+   "azimuth": [
+    -153.7,
+    -153.7
+   ],
+   "elevation": [
+    61.9,
+    61.9
+   ],
+   "share": [
+    0.63,
+    0.63
+   ],
+   "agree": true
+  },
+  {
+   "view": "C",
+   "name": "Vega",
+   "lamp": "south bar",
+   "azimuth": [
+    -118.3,
+    -118.3
+   ],
+   "elevation": [
+    41,
+    41
+   ],
+   "share": [
+    0.37,
+    0.37
+   ],
+   "agree": true
+  },
+  {
+   "view": "C",
+   "name": "Mira",
+   "lamp": "north bar",
+   "azimuth": [
+    91.2,
+    91.2
+   ],
+   "elevation": [
+    43.4,
+    43.4
+   ],
+   "share": [
+    0.35,
+    0.35
+   ],
+   "agree": true
+  },
+  {
+   "view": "C",
+   "name": "Mira",
+   "lamp": "south bar",
+   "azimuth": [
+    93.8,
+    93.8
+   ],
+   "elevation": [
+    74.4,
+    74.4
+   ],
+   "share": [
+    0.65,
+    0.65
+   ],
+   "agree": true
+  },
+  {
+   "view": "C",
+   "name": "Atlas",
+   "lamp": "north bar",
+   "azimuth": [
+    127.1,
+    127.1
+   ],
+   "elevation": [
+    51.4,
+    51.4
+   ],
+   "share": [
+    0.44,
+    0.44
+   ],
+   "agree": true
+  },
+  {
+   "view": "C",
+   "name": "Atlas",
+   "lamp": "south bar",
+   "azimuth": [
+    -162.5,
+    -162.5
+   ],
+   "elevation": [
+    64.9,
+    64.9
+   ],
+   "share": [
+    0.56,
+    0.56
+   ],
+   "agree": true
+  },
+  {
+   "view": "D",
+   "name": "Vega",
+   "lamp": "north bar",
+   "azimuth": [
+    74,
+    74
+   ],
+   "elevation": [
+    68.8,
+    68.8
+   ],
+   "share": [
+    0.64,
+    0.64
+   ],
+   "agree": true
+  },
+  {
+   "view": "D",
+   "name": "Vega",
+   "lamp": "south bar",
+   "azimuth": [
+    106.9,
+    106.9
+   ],
+   "elevation": [
+    42.9,
+    42.9
+   ],
+   "share": [
+    0.36,
+    0.36
+   ],
+   "agree": true
+  },
+  {
+   "view": "D",
+   "name": "Echo",
+   "lamp": "north bar",
+   "azimuth": [
+    -107.7,
+    -107.7
+   ],
+   "elevation": [
+    57.5,
+    57.5
+   ],
+   "share": [
+    0.5,
+    0.5
+   ],
+   "agree": true
+  },
+  {
+   "view": "D",
+   "name": "Echo",
+   "lamp": "south bar",
+   "azimuth": [
+    178.4,
+    178.4
+   ],
+   "elevation": [
+    56.7,
+    56.7
+   ],
+   "share": [
+    0.5,
+    0.5
+   ],
+   "agree": true
+  },
+  {
+   "view": "D",
+   "name": "Lyra",
+   "lamp": "north bar",
+   "azimuth": [
+    157.8,
+    157.9
+   ],
+   "elevation": [
+    67.9,
+    67.9
+   ],
+   "share": [
+    0.65,
+    0.65
+   ],
+   "agree": true
+  },
+  {
+   "view": "D",
+   "name": "Lyra",
+   "lamp": "south bar",
+   "azimuth": [
+    139,
+    139.1
+   ],
+   "elevation": [
+    40.9,
+    40.9
+   ],
+   "share": [
+    0.35,
+    0.35
+   ],
+   "agree": true
+  },
+  {
+   "view": "E",
+   "name": "Mira",
+   "lamp": "north bar",
+   "azimuth": [
+    154,
+    154
+   ],
+   "elevation": [
+    43.2,
+    43.2
+   ],
+   "share": [
+    0.35,
+    0.35
+   ],
+   "agree": true
+  },
+  {
+   "view": "E",
+   "name": "Mira",
+   "lamp": "south bar",
+   "azimuth": [
+    137.4,
+    137.4
+   ],
+   "elevation": [
+    73,
+    73
+   ],
+   "share": [
+    0.65,
+    0.65
+   ],
+   "agree": true
+  },
+  {
+   "view": "E",
+   "name": "Echo",
+   "lamp": "north bar",
+   "azimuth": [
+    119.8,
+    119.7
+   ],
+   "elevation": [
+    51.7,
+    51.7
+   ],
+   "share": [
+    0.45,
+    0.45
+   ],
+   "agree": true
+  },
+  {
+   "view": "E",
+   "name": "Echo",
+   "lamp": "south bar",
+   "azimuth": [
+    51.1,
+    51.1
+   ],
+   "elevation": [
+    61.6,
+    61.6
+   ],
+   "share": [
+    0.55,
+    0.55
+   ],
+   "agree": true
+  },
+  {
+   "view": "E",
+   "name": "Atlas",
+   "lamp": "north bar",
+   "azimuth": [
+    -164.4,
+    -164.4
+   ],
+   "elevation": [
+    48.2,
+    48.2
+   ],
+   "share": [
+    0.41,
+    0.41
+   ],
+   "agree": true
+  },
+  {
+   "view": "E",
+   "name": "Atlas",
+   "lamp": "south bar",
+   "azimuth": [
+    -103.9,
+    -103.9
+   ],
+   "elevation": [
+    66,
+    66
+   ],
+   "share": [
+    0.59,
+    0.59
+   ],
+   "agree": true
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "visit": [
+  {
+   "file": "shots/b-visit-24.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22228,
+   "k": 25,
+   "caption": "At the capsule, turned to it"
+  },
+  {
+   "file": "shots/b-visit-30.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 23026,
+   "k": 31,
+   "caption": "A hand on the handle; the hatch goes up"
+  },
+  {
+   "file": "shots/b-visit-36.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22984,
+   "k": 37,
+   "caption": "The hatch up; the hand goes in"
+  },
+  {
+   "file": "shots/b-visit-42.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22854,
+   "k": 43,
+   "caption": "A portion taken"
+  },
+  {
+   "file": "shots/b-visit-52.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22824,
+   "k": 53,
+   "caption": "A bite"
+  },
+  {
+   "file": "shots/b-visit-70.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22838,
+   "k": 71,
+   "caption": "The wrapper back on the tray"
+  },
+  {
+   "file": "shots/b-visit-75.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22118,
+   "k": 76,
+   "caption": "The hatch shut; turning away"
+  }
+ ],
+ "empty": [
+  {
+   "file": "shots/b-empty-44.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22392,
+   "k": 45,
+   "caption": "Empty: a look in"
+  },
+  {
+   "file": "shots/b-empty-52.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22416,
+   "k": 53,
+   "caption": "A small shake of the head"
+  },
+  {
+   "file": "shots/b-empty-60.webp",
+   "width": 150,
+   "height": 150,
+   "bytes": 22902,
+   "k": 61,
+   "caption": "A breath out; the hatch comes down"
+  }
+ ],
+ "lights": [
+  {
+   "file": "shots/b-light-stocked.webp",
+   "width": 128,
+   "height": 144,
+   "bytes": 17390,
+   "state": "stocked",
+   "caption": "Stocked: the lens lit"
+  },
+  {
+   "file": "shots/b-light-empty.webp",
+   "width": 128,
+   "height": 144,
+   "bytes": 17454,
+   "state": "empty",
+   "caption": "Empty: the painted dark glass, nothing drawn"
+  },
+  {
+   "file": "shots/b-light-unknown.webp",
+   "width": 128,
+   "height": 144,
+   "bytes": 17054,
+   "state": "unknown",
+   "caption": "Not known: a steel shutter over the lens"
+  }
+ ],
+ "lens": {
+  "file": "shots/b-lens.webp",
+  "width": 260,
+  "height": 210,
+  "bytes": 7448,
+  "glass": [
+   342.4,
+   810.6,
+   8.6
+  ]
+ }
+}

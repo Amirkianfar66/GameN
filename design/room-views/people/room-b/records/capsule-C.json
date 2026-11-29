@@ -1,0 +1,385 @@
+{
+ "view": "C",
+ "what": "a visitor at the capsule, from the plan",
+ "rows": [
+  {
+   "id": "c8",
+   "who": "Mira",
+   "kind": "stocked",
+   "bites": 2,
+   "drawings": 54,
+   "distinct": 52,
+   "seconds": 4.5,
+   "shipLifeMs": 4540,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 43,
+   "turnOut": 137,
+   "mostTurnADrawing": 46,
+   "handAt": {
+    "handle": 0.12,
+    "handleUp": 0.12,
+    "tray": 2.2
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 51,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "A bite",
+    "Another bite",
+    "The wrapper back on the tray",
+    "The hatch shut"
+   ],
+   "visitDrawings": 87,
+   "firstAt": 17
+  },
+  {
+   "id": "c8",
+   "who": "Mira",
+   "kind": "brief",
+   "bites": 1,
+   "drawings": 34,
+   "distinct": 32,
+   "seconds": 2.83,
+   "shipLifeMs": 2820,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 43,
+   "turnOut": 137,
+   "mostTurnADrawing": 46,
+   "handAt": {
+    "handle": 0.12,
+    "handleUp": 0.12,
+    "tray": 2.2
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 22,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "The hatch shut at once",
+    "One bite"
+   ],
+   "visitDrawings": 67,
+   "firstAt": 17
+  },
+  {
+   "id": "c8",
+   "who": "Mira",
+   "kind": "empty",
+   "bites": 0,
+   "drawings": 44,
+   "distinct": 37,
+   "seconds": 3.67,
+   "shipLifeMs": 3670,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 43,
+   "turnOut": 137,
+   "mostTurnADrawing": 46,
+   "handAt": {
+    "handle": 0.12,
+    "handleUp": 1.23
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 41,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "Empty: a look in",
+    "A small shake of the head",
+    "A breath out",
+    "The hatch shut"
+   ],
+   "visitDrawings": 77,
+   "firstAt": 17
+  },
+  {
+   "id": "c7",
+   "who": "Juno",
+   "kind": "stocked",
+   "bites": 2,
+   "drawings": 54,
+   "distinct": 50,
+   "seconds": 4.5,
+   "shipLifeMs": 4540,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 107,
+   "turnOut": 73,
+   "mostTurnADrawing": 37,
+   "handAt": {
+    "handle": 0.13,
+    "handleUp": 0.04,
+    "tray": 2.15
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 51,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "A bite",
+    "Another bite",
+    "The wrapper back on the tray",
+    "The hatch shut"
+   ],
+   "visitDrawings": 106,
+   "firstAt": 28
+  },
+  {
+   "id": "c7",
+   "who": "Juno",
+   "kind": "brief",
+   "bites": 1,
+   "drawings": 34,
+   "distinct": 34,
+   "seconds": 2.83,
+   "shipLifeMs": 2820,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 107,
+   "turnOut": 73,
+   "mostTurnADrawing": 37,
+   "handAt": {
+    "handle": 0.13,
+    "handleUp": 0.04,
+    "tray": 2.15
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 22,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "The hatch shut at once",
+    "One bite"
+   ],
+   "visitDrawings": 86,
+   "firstAt": 28
+  },
+  {
+   "id": "c7",
+   "who": "Juno",
+   "kind": "empty",
+   "bites": 0,
+   "drawings": 44,
+   "distinct": 39,
+   "seconds": 3.67,
+   "shipLifeMs": 3670,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 107,
+   "turnOut": 73,
+   "mostTurnADrawing": 37,
+   "handAt": {
+    "handle": 0.13,
+    "handleUp": 1.16
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 41,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "Empty: a look in",
+    "A small shake of the head",
+    "A breath out",
+    "The hatch shut"
+   ],
+   "visitDrawings": 96,
+   "firstAt": 28
+  },
+  {
+   "id": "c4",
+   "who": "Atlas",
+   "kind": "stocked",
+   "bites": 1,
+   "drawings": 47,
+   "distinct": 47,
+   "seconds": 3.92,
+   "shipLifeMs": 3900,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 107,
+   "turnOut": 73,
+   "mostTurnADrawing": 37,
+   "handAt": {
+    "handle": 0.17,
+    "handleUp": 0.42,
+    "tray": 2.38
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 43,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "A bite",
+    "The wrapper back on the tray",
+    "The hatch shut"
+   ],
+   "visitDrawings": 110,
+   "firstAt": 33
+  },
+  {
+   "id": "c4",
+   "who": "Atlas",
+   "kind": "brief",
+   "bites": 1,
+   "drawings": 34,
+   "distinct": 34,
+   "seconds": 2.83,
+   "shipLifeMs": 2820,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 107,
+   "turnOut": 73,
+   "mostTurnADrawing": 37,
+   "handAt": {
+    "handle": 0.17,
+    "handleUp": 0.42,
+    "tray": 2.38
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 22,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "The hatch shut at once",
+    "One bite"
+   ],
+   "visitDrawings": 97,
+   "firstAt": 33
+  },
+  {
+   "id": "c4",
+   "who": "Atlas",
+   "kind": "empty",
+   "bites": 0,
+   "drawings": 44,
+   "distinct": 39,
+   "seconds": 3.67,
+   "shipLifeMs": 3670,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 107,
+   "turnOut": 73,
+   "mostTurnADrawing": 37,
+   "handAt": {
+    "handle": 0.17,
+    "handleUp": 1.51
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 41,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "Empty: a look in",
+    "A small shake of the head",
+    "A breath out",
+    "The hatch shut"
+   ],
+   "visitDrawings": 107,
+   "firstAt": 33
+  },
+  {
+   "id": "c1",
+   "who": "Vega",
+   "kind": "stocked",
+   "bites": 2,
+   "drawings": 54,
+   "distinct": 52,
+   "seconds": 4.5,
+   "shipLifeMs": 4540,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 43,
+   "turnOut": 137,
+   "mostTurnADrawing": 46,
+   "handAt": {
+    "handle": 0.12,
+    "handleUp": 0.12,
+    "tray": 2.2
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 51,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "A bite",
+    "Another bite",
+    "The wrapper back on the tray",
+    "The hatch shut"
+   ],
+   "visitDrawings": 99,
+   "firstAt": 24
+  },
+  {
+   "id": "c1",
+   "who": "Vega",
+   "kind": "brief",
+   "bites": 1,
+   "drawings": 34,
+   "distinct": 32,
+   "seconds": 2.83,
+   "shipLifeMs": 2820,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 43,
+   "turnOut": 137,
+   "mostTurnADrawing": 46,
+   "handAt": {
+    "handle": 0.12,
+    "handleUp": 0.12,
+    "tray": 2.2
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 22,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "A portion taken",
+    "The hatch shut at once",
+    "One bite"
+   ],
+   "visitDrawings": 79,
+   "firstAt": 24
+  },
+  {
+   "id": "c1",
+   "who": "Vega",
+   "kind": "empty",
+   "bites": 0,
+   "drawings": 44,
+   "distinct": 37,
+   "seconds": 3.67,
+   "shipLifeMs": 3670,
+   "seen": -99,
+   "feetMovedPx": 0,
+   "turnIn": 43,
+   "turnOut": 137,
+   "mostTurnADrawing": 46,
+   "handAt": {
+    "handle": 0.12,
+    "handleUp": 1.23
+   },
+   "hatchUpAt": 10,
+   "hatchShutAt": 41,
+   "labels": [
+    "At the capsule",
+    "The hatch up",
+    "Empty: a look in",
+    "A small shake of the head",
+    "A breath out",
+    "The hatch shut"
+   ],
+   "visitDrawings": 89,
+   "firstAt": 24
+  }
+ ]
+}

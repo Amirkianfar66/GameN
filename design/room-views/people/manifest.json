@@ -1,0 +1,2958 @@
+{
+ "about": "The people of Rooms A and B, drawn by code (the Motion & Cinematics builder). For each set, every file of its working layout: where it goes (to), where its bytes are (from), its size and its sha256. assemble.mjs checks them and lays a set out. Development material: the game loads none of this.",
+ "from": {
+  "here": "kept in this folder",
+  "repo": "the same bytes are already in the repository, named by their path there and not copied",
+  "git": "the same bytes are in a commit this checkout may not have (commit, and the file’s git blob id): the room scene’s files at PR #284’s head"
+ },
+ "pictures": "Every picture in this folder comes from an AI-generated room picture: two bands of the image tool’s furniture pixels, and two masks of the wall screen’s black face, cut by code from the plates of views B and C. Each is marked aiGenerated here. The people themselves are drawn by code at run time and are in no picture.",
+ "sets": {
+  "room-b": {
+   "what": "Room B’s people in its five views: the page \"Room B · all five views\" as the owner accepted it on 18 November 2026",
+   "page": {
+    "title": "Room B · all five views",
+    "version": "1795033977-0ba3"
+   },
+   "state": "accepted by the owner on 18 November 2026; these are the files that version was built and published from, byte for byte. records/to-publish.json lists the sha256 of the 175 files it was published with: 125 are files of this set, and the other 50 are the page’s captures, which are not kept",
+   "links": {
+    "page/people": "../module"
+   },
+   "counts": {
+    "workingFiles": 261,
+    "keptHere": 181,
+    "keptHereBytes": 1570378,
+    "fromRoomBHere": 0,
+    "namedInTheRepository": 77,
+    "atPr284": 3
+   },
+   "files": [
+    {
+     "to": "page/app.mjs",
+     "bytes": 20556,
+     "sha256": "01b2e71dc87426d483f2b33fdec989ba33caf823c3bf072caed421dfe5625f6a",
+     "from": "here:room-b/page/app.mjs"
+    },
+    {
+     "to": "page/checks.mjs",
+     "bytes": 5707,
+     "sha256": "eabd7b7eccd0bc5f1489ac43cb8b104966dd7a579fe7a931935568f950d68c26",
+     "from": "here:room-b/page/checks.mjs"
+    },
+    {
+     "to": "page/dev.html",
+     "bytes": 2158,
+     "sha256": "b0d1bea97bfe7552b09c6bd3f37bcd7863a787195eb8b59356479c6841f93836",
+     "from": "here:room-b/page/dev.html"
+    },
+    {
+     "to": "page/director.mjs",
+     "bytes": 9349,
+     "sha256": "62bbabfa3e5b372fa00f6bf2df747f5008d177f3a84718c8675bd76ff67a394a",
+     "from": "here:room-b/page/director.mjs"
+    },
+    {
+     "to": "page/match.mjs",
+     "bytes": 7787,
+     "sha256": "6fc21db9ed3be027edbe8d21cd9b2ff310e8a7e6e510077ce41bfb7befbed0c7",
+     "from": "here:room-b/page/match.mjs"
+    },
+    {
+     "to": "page/overlay.mjs",
+     "bytes": 14072,
+     "sha256": "b18484489a7cf772f804c2ec22b4acf0b3e32025864c8027e145f1b0a772ad33",
+     "from": "here:room-b/page/overlay.mjs"
+    },
+    {
+     "to": "page/stage.mjs",
+     "bytes": 21905,
+     "sha256": "55e0738c20be989bc9b450fc013321ce9b8e4794b8b6d9f78df99a01bc38c88b",
+     "from": "here:room-b/page/stage.mjs"
+    },
+    {
+     "to": "page/tag-layout.mjs",
+     "bytes": 5872,
+     "sha256": "5c4ae200af6c6fce62302ea56a33a27ce57dac5afd3bd2e96d48e9445d706821",
+     "from": "git:design/phone-ui/components/tag-layout.mjs",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "86a1a1703670fe8bb1f90db5a9754c72c38a2fe0"
+    },
+    {
+     "to": "page/template.html",
+     "bytes": 16458,
+     "sha256": "2654b42abf0ad523a17ba170c907405a88b1e405120d51ac2e93f2b24ca9b2ce",
+     "from": "here:room-b/page/template.html"
+    },
+    {
+     "to": "page/rooms/A/PV6-A-2.png",
+     "bytes": 2716970,
+     "sha256": "738061ae21931cabf70ba7e82ebb916c1dabcc5c2b16ac3bf6c65663d13783a5",
+     "from": "repo:design/room-views/room-b/view-a/PV6-A-2.png"
+    },
+    {
+     "to": "page/rooms/A/band-0.png",
+     "bytes": 359331,
+     "sha256": "dbeb638f95909316764bfac0f5aac749e0abc4174b34465e9a8db82f600b4d30",
+     "from": "here:room-b/rooms/A/band-0.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: the Rooms builder’s depth-alone bands of 18 November 2026, cut from PV6-A-3’s four lifted layers by the Lead’s lift recipe and first served by \"Room B People Test\". The earlier banding (two bands) the accepted page ran with; the view folder keeps the later three bands"
+    },
+    {
+     "to": "page/rooms/A/band-1.png",
+     "bytes": 10056,
+     "sha256": "9f3215b0d7f3031b162da13f95eaaf06694a977125b2ab03f500a2ef95351d5d",
+     "from": "here:room-b/rooms/A/band-1.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: the Rooms builder’s depth-alone bands of 18 November 2026, cut from PV6-A-3’s four lifted layers by the Lead’s lift recipe and first served by \"Room B People Test\". The earlier banding (two bands) the accepted page ran with; the view folder keeps the later three bands"
+    },
+    {
+     "to": "page/rooms/A/geo-A.json",
+     "bytes": 19011,
+     "sha256": "5ce0e2aed463731ea80c72aa73b26a2c8bc356863f9c9705349b4c416b4dbe73",
+     "from": "repo:design/room-views/room-b/view-a/data/geo-A.json"
+    },
+    {
+     "to": "page/rooms/A/guide-openings.json",
+     "bytes": 2300,
+     "sha256": "9f48553a2be40b5b1f6590c866ca0720d8793b60b6547b5aa9f037283f21a0fb",
+     "from": "repo:design/room-views/room-b/view-a/data/guide-openings.json"
+    },
+    {
+     "to": "page/rooms/A/mask-skylight.png",
+     "bytes": 15525,
+     "sha256": "8372fd1e0a933b302051201cad88aee1351c70f74ae019a685bba1527daa1baf",
+     "from": "repo:design/room-views/room-b/view-a/masks/mask-skylight.png"
+    },
+    {
+     "to": "page/rooms/A/occlusion.json",
+     "bytes": 4874,
+     "sha256": "a5811a5f994a7481e6f454c6efd336cfa67b09885bd4c2293f199928d4c32914",
+     "from": "here:room-b/rooms/A/occlusion.json",
+     "note": "the earlier banding’s own occlusion file"
+    },
+    {
+     "to": "page/rooms/A/scene.json",
+     "bytes": 3921,
+     "sha256": "b259762a26e9449da208846913e82670d7b979595cad80505163798a46a3ac20",
+     "from": "repo:design/room-views/room-b/view-a/data/scene.json"
+    },
+    {
+     "to": "page/rooms/B/PV6-B-1.png",
+     "bytes": 2533305,
+     "sha256": "42335c0b4eb22abe89f2549c854bade94007ef9533641f5a0a0fbcbca1eb6f81",
+     "from": "repo:design/room-views/room-b/view-b/PV6-B-1.png"
+    },
+    {
+     "to": "page/rooms/B/band-0.png",
+     "bytes": 7771,
+     "sha256": "3b1a08170c2ead83afc0d16be0a12fb5fcdb450690e32847f42dbac59952bfa6",
+     "from": "repo:design/room-views/room-b/view-b/bands/band-0.png"
+    },
+    {
+     "to": "page/rooms/B/band-1.png",
+     "bytes": 67428,
+     "sha256": "eb666e660b71b892bd4831526bf5a565240ed017137966dc68e4ecc3e3d00616",
+     "from": "repo:design/room-views/room-b/view-b/bands/band-1.png"
+    },
+    {
+     "to": "page/rooms/B/band-2.png",
+     "bytes": 180598,
+     "sha256": "f58fa91bf9c70d33011e03ea4c66268905ffc1c37d9b93d2fef072c682c07595",
+     "from": "repo:design/room-views/room-b/view-b/bands/band-2.png"
+    },
+    {
+     "to": "page/rooms/B/band-3.png",
+     "bytes": 153407,
+     "sha256": "4bad8f8938c0ba1f86a3a2ddd5ae2709e42b1330e2402f715b746b688517675a",
+     "from": "repo:design/room-views/room-b/view-b/bands/band-3.png"
+    },
+    {
+     "to": "page/rooms/B/capsule-2.png",
+     "bytes": 29823,
+     "sha256": "552862c55fcee56dec97164e4e5e34fc6e0ff1de7107bcc785c4a88ab0697e3a",
+     "from": "repo:design/room-views/room-b/view-b/bands/capsule-2.png"
+    },
+    {
+     "to": "page/rooms/B/geo-B.json",
+     "bytes": 12706,
+     "sha256": "151bff0f6f9a0d01c4bbe0956c303b39736b176aad13bd2372c14499a68e9f93",
+     "from": "repo:design/room-views/room-b/view-b/data/geo-B.json"
+    },
+    {
+     "to": "page/rooms/B/guide-openings.json",
+     "bytes": 2299,
+     "sha256": "0c2ecf5dc01e5cba520276f0c026255a4c06f88b52694d90a83f542932ba698a",
+     "from": "repo:design/room-views/room-b/view-b/data/guide-openings.json"
+    },
+    {
+     "to": "page/rooms/B/mask-screen.derived.png",
+     "bytes": 5621,
+     "sha256": "52abafc8d37b1bd87e09980cb23acf5f49b3e33dbe1ea0d3faf3a6eaab309b48",
+     "from": "here:room-b/rooms/B/mask-screen.derived.png",
+     "aiGenerated": true,
+     "note": "AI-derived image: the wall screen’s black face, cut by code (tools/screen-mask.py) from the view’s plate, which is an AI-generated picture"
+    },
+    {
+     "to": "page/rooms/B/mask-skylight.png",
+     "bytes": 9973,
+     "sha256": "faaae57775acb9f38acf0edd77085de2977db1723abc1c99eef6e5796b86b4d8",
+     "from": "repo:design/room-views/room-b/view-b/masks/mask-skylight.png"
+    },
+    {
+     "to": "page/rooms/B/occlusion.json",
+     "bytes": 6168,
+     "sha256": "63f7ecf6abcfe3c5e6b108c69bc3814f20a888c55ad5fa4d0ad06bf7d7acced4",
+     "from": "repo:design/room-views/room-b/view-b/data/occlusion.json"
+    },
+    {
+     "to": "page/rooms/B/scene.json",
+     "bytes": 5120,
+     "sha256": "009015eadafde8464b2f7380ac485ad62c94843bd0f7a3496c150e718968d98e",
+     "from": "repo:design/room-views/room-b/view-b/data/scene.json"
+    },
+    {
+     "to": "page/rooms/B/screen-face.derived.json",
+     "bytes": 588,
+     "sha256": "b7e9d6eb84813dbb89c074803c2957572fd38ca1177378b6bafc338405a9592e",
+     "from": "here:room-b/rooms/B/screen-face.derived.json",
+     "note": "written by tools/screen-mask.py with the mask"
+    },
+    {
+     "to": "page/rooms/C/PV6-C-2.png",
+     "bytes": 2380383,
+     "sha256": "b8e59a54f9634225fa2c1932323e3e3ea326e8aa7bec19e788e042810cdb182c",
+     "from": "repo:design/room-views/room-b/view-c/PV6-C-2.png"
+    },
+    {
+     "to": "page/rooms/C/band-0.png",
+     "bytes": 15267,
+     "sha256": "4b4dc0a256e251cdd8f5b656636ff0e28d52baa579b4e33b1580bb01c6fe3514",
+     "from": "repo:design/room-views/room-b/view-c/bands/band-0.png"
+    },
+    {
+     "to": "page/rooms/C/band-1.png",
+     "bytes": 6921,
+     "sha256": "d5d4a0f94a1dbf2144384554baf1474096a816223eb41c488737e32c09c49181",
+     "from": "repo:design/room-views/room-b/view-c/bands/band-1.png"
+    },
+    {
+     "to": "page/rooms/C/band-2.png",
+     "bytes": 237899,
+     "sha256": "5c6cc22772240cd7db502b372ff079890bb3fba4801d9c5f1bc63ae9098688b6",
+     "from": "repo:design/room-views/room-b/view-c/bands/band-2.png"
+    },
+    {
+     "to": "page/rooms/C/band-3.png",
+     "bytes": 297188,
+     "sha256": "e05d1ed1a79a9b6cd44ac066215ac169f12a9ebc26146eef7a11eb646fd3e10b",
+     "from": "repo:design/room-views/room-b/view-c/bands/band-3.png"
+    },
+    {
+     "to": "page/rooms/C/capsule-2.png",
+     "bytes": 18197,
+     "sha256": "7a335d59ba0550e7179e886a6d28271eba711cd43cfed8e5c03fa44a37c81ff2",
+     "from": "repo:design/room-views/room-b/view-c/bands/capsule-2.png"
+    },
+    {
+     "to": "page/rooms/C/fix-2.png",
+     "bytes": 6337,
+     "sha256": "cdab56addf9870495d41626a433134d234df11de41fc3a7f3fefbaefa342edfc",
+     "from": "repo:design/room-views/room-b/view-c/bands/fix-2.png"
+    },
+    {
+     "to": "page/rooms/C/fix-3.png",
+     "bytes": 28712,
+     "sha256": "607e29dee6edd4c3b8d958d6238abfe608cd3e588ad51f40521ae50edd00235c",
+     "from": "repo:design/room-views/room-b/view-c/bands/fix-3.png"
+    },
+    {
+     "to": "page/rooms/C/geo-C.json",
+     "bytes": 21733,
+     "sha256": "80ffea7b5ba45f136b4bc1d9b0b398daf08748734c79e675874c680454018449",
+     "from": "repo:design/room-views/room-b/view-c/data/geo-C.json"
+    },
+    {
+     "to": "page/rooms/C/guide-openings.json",
+     "bytes": 2472,
+     "sha256": "209f9e9a8b68c043ec69a129047e3691086421feed28de3e914c4832c28112d8",
+     "from": "repo:design/room-views/room-b/view-c/data/guide-openings.json"
+    },
+    {
+     "to": "page/rooms/C/mask-screen.derived.png",
+     "bytes": 5533,
+     "sha256": "0262fee6565d418e903a25820fbbc42e497ba19d571f00649cd52f8db9637223",
+     "from": "here:room-b/rooms/C/mask-screen.derived.png",
+     "aiGenerated": true,
+     "note": "AI-derived image: the wall screen’s black face, cut by code (tools/screen-mask.py) from the view’s plate, which is an AI-generated picture"
+    },
+    {
+     "to": "page/rooms/C/mask-skylight.png",
+     "bytes": 10776,
+     "sha256": "b1f9f5d9b147b25d8263a48163e1d9031265512b3284ea51c04540b7787d1588",
+     "from": "repo:design/room-views/room-b/view-c/masks/mask-skylight.png"
+    },
+    {
+     "to": "page/rooms/C/mask-window.png",
+     "bytes": 6592,
+     "sha256": "924afe058646d8fc54724d0461026ed4d639a69d374100c20d1a64b5981c625f",
+     "from": "repo:design/room-views/room-b/view-c/masks/mask-window.png"
+    },
+    {
+     "to": "page/rooms/C/occlusion.json",
+     "bytes": 13758,
+     "sha256": "871b59c1dbcea8238f466c42e4f5607459f708e1a133ff9cdc2aa0f202d21791",
+     "from": "repo:design/room-views/room-b/view-c/data/occlusion.json"
+    },
+    {
+     "to": "page/rooms/C/scene.json",
+     "bytes": 5098,
+     "sha256": "bac618193207d895177a01abd4fc0bcdbe4dd3a281e6b8c8f28b32aed708f4a7",
+     "from": "repo:design/room-views/room-b/view-c/data/scene.json"
+    },
+    {
+     "to": "page/rooms/C/screen-face.derived.json",
+     "bytes": 589,
+     "sha256": "00e9c16599e18b29c28eb03521f5e0bffdc9e249198784d86882b8df867677a6",
+     "from": "here:room-b/rooms/C/screen-face.derived.json",
+     "note": "written by tools/screen-mask.py with the mask"
+    },
+    {
+     "to": "page/rooms/C/stool-2.png",
+     "bytes": 19350,
+     "sha256": "dc9e7f33b245b253470f6317cf45c115accd8a12d36b6e7c5c097c451a8d88b8",
+     "from": "repo:design/room-views/room-b/view-c/bands/stool-2.png"
+    },
+    {
+     "to": "page/rooms/C/stool-3.png",
+     "bytes": 6271,
+     "sha256": "162f5c6230eb65c9b3b6cd5679170aad5b9497e21dfd3640a3d9e7f864ea36a9",
+     "from": "repo:design/room-views/room-b/view-c/bands/stool-3.png"
+    },
+    {
+     "to": "page/rooms/C/wall-0.png",
+     "bytes": 10911,
+     "sha256": "03a17152fe9be4a8f342be1e3da82b6da895c83f888fb12fb11f9a0a685de39e",
+     "from": "repo:design/room-views/room-b/view-c/bands/wall-0.png"
+    },
+    {
+     "to": "page/rooms/D/PV6-D-3.png",
+     "bytes": 2649215,
+     "sha256": "bdee3fbc45da6dcbfa47f79089fc1b2b408d4fda6b1b6edf9e940028177137a2",
+     "from": "repo:design/room-views/room-b/view-d/PV6-D-3.png"
+    },
+    {
+     "to": "page/rooms/D/band-0.png",
+     "bytes": 51019,
+     "sha256": "7d108089e4a1b559b43d3d10418e1425f780be6382670342632e7358a26ea497",
+     "from": "repo:design/room-views/room-b/view-d/bands/band-0.png"
+    },
+    {
+     "to": "page/rooms/D/band-1.png",
+     "bytes": 126656,
+     "sha256": "dad70699824e40dcb5ca8aca5b6320e7440808af8b60433ad29f90c7c60d59a3",
+     "from": "repo:design/room-views/room-b/view-d/bands/band-1.png"
+    },
+    {
+     "to": "page/rooms/D/band-2.png",
+     "bytes": 208694,
+     "sha256": "022800a046c08e4902353270ccffda99bb042f5bc59632f1f2804825a691de68",
+     "from": "repo:design/room-views/room-b/view-d/bands/band-2.png"
+    },
+    {
+     "to": "page/rooms/D/geo-D.json",
+     "bytes": 18974,
+     "sha256": "9e29f7e45d94e21fd7b3121a4c2aea7b95c4ca6b53ad0314b77482dea1af347a",
+     "from": "repo:design/room-views/room-b/view-d/data/geo-D.json"
+    },
+    {
+     "to": "page/rooms/D/guide-openings.json",
+     "bytes": 2310,
+     "sha256": "530f8c59c8fcfafbb4e220b617d40d4b930b8eab75d0b7279912ae50b0cc817b",
+     "from": "repo:design/room-views/room-b/view-d/data/guide-openings.json"
+    },
+    {
+     "to": "page/rooms/D/mask-skylight.png",
+     "bytes": 12245,
+     "sha256": "e1c005d1a211253e8156f10870807f52f835d596b072be26256029c769afc8ee",
+     "from": "repo:design/room-views/room-b/view-d/masks/mask-skylight.png"
+    },
+    {
+     "to": "page/rooms/D/occlusion.json",
+     "bytes": 4751,
+     "sha256": "cd18bc45ce40d06354fe48669880c94658574e14eb04d6ab9fd9b14c3101cea1",
+     "from": "repo:design/room-views/room-b/view-d/data/occlusion.json"
+    },
+    {
+     "to": "page/rooms/D/scene.json",
+     "bytes": 3815,
+     "sha256": "bac9a4b96abad2d08eaf3a19b830b2b14eb99ee5e96fddbf69d730837b6534b7",
+     "from": "repo:design/room-views/room-b/view-d/data/scene.json"
+    },
+    {
+     "to": "page/rooms/E/PV6-E-1.png",
+     "bytes": 2622518,
+     "sha256": "4b00f639165de3d7e1c6156a9f866f4571b409a49d5162425ed942d7bb82d3f3",
+     "from": "repo:design/room-views/room-b/view-e/PV6-E-1.png"
+    },
+    {
+     "to": "page/rooms/E/band-0.png",
+     "bytes": 18472,
+     "sha256": "bc88168a6517f893f1b315d8fa55ebdff44caf76a8b6b28aa4c63e10e212ef44",
+     "from": "repo:design/room-views/room-b/view-e/bands/band-0.png"
+    },
+    {
+     "to": "page/rooms/E/band-1.png",
+     "bytes": 21723,
+     "sha256": "fa04d81165aaf17adc938331d69ec08dab8658091fde0a0e0b777c116a229e23",
+     "from": "repo:design/room-views/room-b/view-e/bands/band-1.png"
+    },
+    {
+     "to": "page/rooms/E/band-2.png",
+     "bytes": 249973,
+     "sha256": "7b3696c4d6bcd189207145c59e6d7248ac28defde531337c5e4aa60bbb8c206c",
+     "from": "repo:design/room-views/room-b/view-e/bands/band-2.png"
+    },
+    {
+     "to": "page/rooms/E/band-3.png",
+     "bytes": 143747,
+     "sha256": "ad22a9a23eaca18785db5b9544ab85a7df4a4be4d5a91fbaf4471d121a160b68",
+     "from": "repo:design/room-views/room-b/view-e/bands/band-3.png"
+    },
+    {
+     "to": "page/rooms/E/geo-E.json",
+     "bytes": 19178,
+     "sha256": "3bb040c4faf185c51a533167d330f10208e661dce40a8bf4a94426828dcc0ae1",
+     "from": "repo:design/room-views/room-b/view-e/data/geo-E.json"
+    },
+    {
+     "to": "page/rooms/E/guide-openings.json",
+     "bytes": 2426,
+     "sha256": "2d823aa836c08aad81248d1fa7bc4a190fd2c5c69b6e04af6100920af19736ae",
+     "from": "repo:design/room-views/room-b/view-e/data/guide-openings.json"
+    },
+    {
+     "to": "page/rooms/E/mask-skylight.png",
+     "bytes": 13276,
+     "sha256": "e3a6b5fbfdf48f740a3a212da671a0b2db07793a003fbea29e5f653a2930a827",
+     "from": "repo:design/room-views/room-b/view-e/masks/mask-skylight.png"
+    },
+    {
+     "to": "page/rooms/E/mask-window.png",
+     "bytes": 5650,
+     "sha256": "e6fcbd978abdf461c7bc23159d47933893fcbbe01537b22b39bff83ba07c00c4",
+     "from": "repo:design/room-views/room-b/view-e/masks/mask-window.png"
+    },
+    {
+     "to": "page/rooms/E/occlusion.json",
+     "bytes": 7626,
+     "sha256": "a999dc53cfbe1c8b6bc1131b1d27a3c3c9bac8b1095d84ade96c18525d20a049",
+     "from": "repo:design/room-views/room-b/view-e/data/occlusion.json"
+    },
+    {
+     "to": "page/rooms/E/scene.json",
+     "bytes": 4096,
+     "sha256": "183c8803681ca8ff2ad3cdd0fffc1d15ee3fd1009449ea87a3aa19a42108cbfe",
+     "from": "repo:design/room-views/room-b/view-e/data/scene.json"
+    },
+    {
+     "to": "page/rooms/E/stool-0.png",
+     "bytes": 25853,
+     "sha256": "6455a92ae905a72cb4eae4efd0a4f313157de22eb75495b663360051898c3fbd",
+     "from": "repo:design/room-views/room-b/view-e/bands/stool-0.png"
+    },
+    {
+     "to": "page/rooms/E/stool-2.png",
+     "bytes": 7825,
+     "sha256": "ee64217c1198fe7f4d92839ba091f86e9636ce3e49a76cc55d81e811c770cc7d",
+     "from": "repo:design/room-views/room-b/view-e/bands/stool-2.png"
+    },
+    {
+     "to": "module/crew-drawing/crew.mjs",
+     "bytes": 4461,
+     "sha256": "108685e795f20100e9fdbba4d03d15a9825487d761a469e6cbf62a2a8697d0c0",
+     "from": "repo:apps/game/hosted/crew-drawing/crew.mjs"
+    },
+    {
+     "to": "module/crew-drawing/figure.mjs",
+     "bytes": 21953,
+     "sha256": "fcaa9fd62acb2f2a0378c63605ab52450cced0d10591c2ca786af422f6c0f968",
+     "from": "repo:apps/game/hosted/crew-drawing/figure.mjs"
+    },
+    {
+     "to": "module/crew-drawing/head.mjs",
+     "bytes": 17474,
+     "sha256": "d4ac83d8782c3e03938b4ea70888491db701c5dfcfde0b994db7fbed92d66290",
+     "from": "repo:apps/game/hosted/crew-drawing/head.mjs"
+    },
+    {
+     "to": "module/crew-drawing/ink.mjs",
+     "bytes": 16592,
+     "sha256": "53787159af457c1c4e41cc9ce7567f14b154149fcdbe986b27b6aae3b8f2966e",
+     "from": "repo:apps/game/hosted/crew-drawing/ink.mjs"
+    },
+    {
+     "to": "module/crew-drawing/motion.mjs",
+     "bytes": 6640,
+     "sha256": "fe753aa1be111f99e98ef146e0c648d1f9e6b3f9726e312ca38bcc3be040c5fe",
+     "from": "repo:apps/game/hosted/crew-drawing/motion.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/atlas.mjs",
+     "bytes": 30507,
+     "sha256": "33e1c9250ab863bfa3cf9cddc40275b296938b4c8fa3c82db8abf68d1943b268",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/atlas.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/echo.mjs",
+     "bytes": 40030,
+     "sha256": "8f11f3764ce45676f11d5d56bae0ef6d72c081a888245696e1455c799a023a15",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/echo.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/juno.mjs",
+     "bytes": 46613,
+     "sha256": "4aa9f9600b1413ee8e2d55923be0ccfbe0c94e6624e438ecb435c5a46fe9e0ad",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/juno.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/lyra.mjs",
+     "bytes": 42149,
+     "sha256": "39e6609847417994edf7c17ce25e46a0d9a349654cb02790e7b7f5a20ffa44d1",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/lyra.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/mira.mjs",
+     "bytes": 35214,
+     "sha256": "8e410ed0422df3a8da91109d7770637680da7e3d2bb53b323c38314a14b8da69",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/mira.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/nova.mjs",
+     "bytes": 34031,
+     "sha256": "cf3304025eb6243d2aacfaaece05d027c5733569b671b6463e71972c531c43d6",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/nova.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/orion.mjs",
+     "bytes": 49085,
+     "sha256": "7c0a2053f250ba030fe4aac4cb16e7334ec5b14379cc8333f61498d2e4fd25b5",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/orion.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/rigel.mjs",
+     "bytes": 61854,
+     "sha256": "ec5b2197530c581d8eaa7dbb1152ad795c7118993f6f374108f09f2fcbc5cf5f",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/rigel.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/vega.mjs",
+     "bytes": 56738,
+     "sha256": "99bf51b375c60b857fd71a36433b84e1a4e767da6366752aa08ed1277ed8c4ff",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/vega.mjs"
+    },
+    {
+     "to": "module/repo/apps/game/hosted/board-v2-drawing/lighting.mjs",
+     "bytes": 13352,
+     "sha256": "35134c4966b508f2a7b09931844f0f09eb07c4da8900c7fc9f35571ee5231e83",
+     "from": "repo:apps/game/hosted/board-v2-drawing/lighting.mjs"
+    },
+    {
+     "to": "module/repo/apps/game/hosted/board-v2-drawing/scene-kit.mjs",
+     "bytes": 8277,
+     "sha256": "055640dad54bbc1b8b0be409e9a694acf8c02ead44feaaa2c0b07a10a1322e46",
+     "from": "repo:apps/game/hosted/board-v2-drawing/scene-kit.mjs"
+    },
+    {
+     "to": "module/repo/design/phone-ui/components/room-scene/ambient.css",
+     "bytes": 6802,
+     "sha256": "dc806a04b5ac2cbed19faa8160ac862033b5ab761831d86484ca9249fb7698bb",
+     "from": "git:design/phone-ui/components/room-scene/ambient.css",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "6326f01835ecf8fe43bbb5b45c966e1da4152400"
+    },
+    {
+     "to": "module/repo/design/phone-ui/components/room-scene/ambient.mjs",
+     "bytes": 52161,
+     "sha256": "eeeb8e886dc2088c779f8dbfcf9833b39248b6d34c1d0815789585aa32e348a7",
+     "from": "git:design/phone-ui/components/room-scene/ambient.mjs",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "ac73c36c4be4e46533c9d41fa4529e4a9e8ceaa4"
+    },
+    {
+     "to": "module/room-b-people/draw.mjs",
+     "bytes": 14656,
+     "sha256": "153da42ecd03720a02b9ead89175c3dcd7e66ee48a6126f558e8d16c4f31b390",
+     "from": "here:room-b/module/room-b-people/draw.mjs"
+    },
+    {
+     "to": "module/room-b-people/ground.mjs",
+     "bytes": 8116,
+     "sha256": "9db07fd5987ac9a13388e98af0b135e65ba7da726d0cc916d79a24307e02b3eb",
+     "from": "here:room-b/module/room-b-people/ground.mjs"
+    },
+    {
+     "to": "module/room-b-people/heads.mjs",
+     "bytes": 29691,
+     "sha256": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+     "from": "here:room-b/module/room-b-people/heads.mjs"
+    },
+    {
+     "to": "module/room-b-people/lib.mjs",
+     "bytes": 577,
+     "sha256": "8c504195e6f9e9f9749610f3513d5d1f75f7309c031b4d3e3af289d1b22b70aa",
+     "from": "here:room-b/module/room-b-people/lib.mjs"
+    },
+    {
+     "to": "module/room-b-people/lit.mjs",
+     "bytes": 35101,
+     "sha256": "e840eead431a7da3462f1fcfeef803ead96826ec320f44e808723bb4a2448f28",
+     "from": "here:room-b/module/room-b-people/lit.mjs"
+    },
+    {
+     "to": "module/room-b-people/measured.mjs",
+     "bytes": 909,
+     "sha256": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+     "from": "here:room-b/module/room-b-people/measured.mjs"
+    },
+    {
+     "to": "module/room-b-people/mount.mjs",
+     "bytes": 8158,
+     "sha256": "c150d00e1afcf97e48e382893c5ea966147c383e8dfb3fdc07db992929d0eaea",
+     "from": "here:room-b/module/room-b-people/mount.mjs"
+    },
+    {
+     "to": "module/room-b-people/poses.mjs",
+     "bytes": 11097,
+     "sha256": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+     "from": "here:room-b/module/room-b-people/poses.mjs"
+    },
+    {
+     "to": "module/room-b-people/turn.mjs",
+     "bytes": 25227,
+     "sha256": "d3443c26f21e2b8ccc15e85ec954cd6b93ad6953582954277e6f542fc8f35172",
+     "from": "here:room-b/module/room-b-people/turn.mjs"
+    },
+    {
+     "to": "module/room-b-views/at-capsule.mjs",
+     "bytes": 17078,
+     "sha256": "dc3fa54ca4234aef108b1cbaba4126b9adb29d053180253fe42d3c696f854f7c",
+     "from": "here:room-b/module/room-b-views/at-capsule.mjs"
+    },
+    {
+     "to": "module/room-b-views/camera.mjs",
+     "bytes": 7179,
+     "sha256": "7e27fc29dc3b421d69867eb67ca893fdc9b4f1390d42211570a5e839ce5c9cc4",
+     "from": "here:room-b/module/room-b-views/camera.mjs"
+    },
+    {
+     "to": "module/room-b-views/capsule-parts.mjs",
+     "bytes": 10013,
+     "sha256": "0fd9c5455a78d9ea9e38cee0df0a9570693c639896cb706cd93b2fb4b702442f",
+     "from": "here:room-b/module/room-b-views/capsule-parts.mjs"
+    },
+    {
+     "to": "module/room-b-views/furniture.mjs",
+     "bytes": 6336,
+     "sha256": "c19bcf9993e11c71a5fed9b34f765515c49c806304babcc584eb875d96183b8e",
+     "from": "here:room-b/module/room-b-views/furniture.mjs"
+    },
+    {
+     "to": "module/room-b-views/heads-chosen.mjs",
+     "bytes": 6318,
+     "sha256": "b3f4095140457088f4c44552cf0a3e60294f5c4140398eb95555f71634fa3275",
+     "from": "here:room-b/module/room-b-views/heads-chosen.mjs"
+    },
+    {
+     "to": "module/room-b-views/heads-more.mjs",
+     "bytes": 6693,
+     "sha256": "0d0c7dd36c3ce13390af03abaa2c0dbe046d6b98ee32e9e7953a6db033aed1df",
+     "from": "here:room-b/module/room-b-views/heads-more.mjs"
+    },
+    {
+     "to": "module/room-b-views/lighting.mjs",
+     "bytes": 3564,
+     "sha256": "3d153da31e52a0ede33317e18522509fae9c2de70a98588660d6a3139503c760",
+     "from": "here:room-b/module/room-b-views/lighting.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-b.mjs",
+     "bytes": 955,
+     "sha256": "2bb87fc43db4fa4c556eb116c52c4dcccecb75d1326e81b69bb785d019153c4d",
+     "from": "here:room-b/module/room-b-views/measured-b.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-c.mjs",
+     "bytes": 954,
+     "sha256": "a82e20375df17de32a1dd5cc7e35d8b5a15273785c349888a4521ac24f5f64c7",
+     "from": "here:room-b/module/room-b-views/measured-c.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-d.mjs",
+     "bytes": 923,
+     "sha256": "cf1a09a505c8cf484bacb7659749c19a76888a2a2634ca137141cdead70941f4",
+     "from": "here:room-b/module/room-b-views/measured-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-e.mjs",
+     "bytes": 952,
+     "sha256": "464eb400a54237423b964c5be2960b156684b50d27395ca5bed6a197279e6b5d",
+     "from": "here:room-b/module/room-b-views/measured-e.mjs"
+    },
+    {
+     "to": "module/room-b-views/people-d.mjs",
+     "bytes": 13533,
+     "sha256": "25d0172afdce3f92a03ccf58a101be610e052e6e214e73b29c9c5a95cbd9ee18",
+     "from": "here:room-b/module/room-b-views/people-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/screen.mjs",
+     "bytes": 5744,
+     "sha256": "c6367267fed8562f1fc297d8ed5e1589e589e2750f97745d40355c2d1fe11990",
+     "from": "here:room-b/module/room-b-views/screen.mjs"
+    },
+    {
+     "to": "module/room-b-views/skylight.mjs",
+     "bytes": 12396,
+     "sha256": "101572ed782ecc76413c2a957d5efb3bdab7f60979103ecaeb186a931c545dd9",
+     "from": "here:room-b/module/room-b-views/skylight.mjs"
+    },
+    {
+     "to": "module/room-b-views/station.mjs",
+     "bytes": 13525,
+     "sha256": "15790e652f2d14e0baf8ec401d5e490fbaff83039df8c23c68f526d9166ec584",
+     "from": "here:room-b/module/room-b-views/station.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-b.mjs",
+     "bytes": 12362,
+     "sha256": "e70495c6b1ec334758f134a0da3dbbad7c2b6316d4f57d72f364fe4fac69f5f1",
+     "from": "here:room-b/module/room-b-views/stations-b.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-c.mjs",
+     "bytes": 10694,
+     "sha256": "d469254301c3c5ec3e7d032733895d994e67b0274841dc8bd294a8cad40039c9",
+     "from": "here:room-b/module/room-b-views/stations-c.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-d.mjs",
+     "bytes": 5552,
+     "sha256": "09a93143995a0bbc20cbe914667d7c033f9dfd6c8102fc776cd4f3bf0c5e9641",
+     "from": "here:room-b/module/room-b-views/stations-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-e.mjs",
+     "bytes": 11021,
+     "sha256": "a6b84a80881afe82831e1c9c7a4e5812898dd6f8977551d0d6e230ce3a64b51e",
+     "from": "here:room-b/module/room-b-views/stations-e.mjs"
+    },
+    {
+     "to": "module/room-b-views/views.mjs",
+     "bytes": 7077,
+     "sha256": "d4c4a800195f2a60845165ade4fcc18cac909201afc22997e7b2359e638f46c3",
+     "from": "here:room-b/module/room-b-views/views.mjs"
+    },
+    {
+     "to": "module/room-b-views/visit-plan.mjs",
+     "bytes": 4423,
+     "sha256": "ae701363818b33dc357575f8dd920e201a6e0f3d57eb4f2931d25a7c8acc7d91",
+     "from": "here:room-b/module/room-b-views/visit-plan.mjs"
+    },
+    {
+     "to": "module/room-b-views/visits-data.mjs",
+     "bytes": 63081,
+     "sha256": "d76e7352068fbc82a4eed85ce845c8ad071d210cd4114edbb5a3e469f6b9ef9a",
+     "from": "here:room-b/module/room-b-views/visits-data.mjs"
+    },
+    {
+     "to": "module/room-b-views/walker.mjs",
+     "bytes": 27787,
+     "sha256": "ba68ad4fad9f20ad2089259ab07d9ceeeb9caa2bfc25a8dd5b2f1c18960bac65",
+     "from": "here:room-b/module/room-b-views/walker.mjs"
+    },
+    {
+     "to": "module/room-b-visit/capsule.mjs",
+     "bytes": 12797,
+     "sha256": "e305607fd7b555508ad83f212f9729000b005193203319d4baa6a10112846cba",
+     "from": "here:room-b/module/room-b-visit/capsule.mjs"
+    },
+    {
+     "to": "module/room-b-visit/player.mjs",
+     "bytes": 9625,
+     "sha256": "5442c32a4a201b95536b9b3c8106f9058e31f5f3dbb5af8a5a547d452b847568",
+     "from": "here:room-b/module/room-b-visit/player.mjs"
+    },
+    {
+     "to": "module/room-b-visit/stage.mjs",
+     "bytes": 7182,
+     "sha256": "06523abe8acd36a0270a3e06bb9b7ef5a842b7f05a46e56171c65bbd874c1b07",
+     "from": "here:room-b/module/room-b-visit/stage.mjs"
+    },
+    {
+     "to": "module/room-b-visit/stand.mjs",
+     "bytes": 6006,
+     "sha256": "e0fb798735098897520f24143a4a8bdb0edee657a7f8ac24f563e0982dde6a97",
+     "from": "here:room-b/module/room-b-visit/stand.mjs"
+    },
+    {
+     "to": "module/room-b-visit/visit.mjs",
+     "bytes": 11217,
+     "sha256": "befd0e7951141bc3cdbbd5d3d7dd45e8d3acd380caf28e23a47bb364c12f7ee9",
+     "from": "here:room-b/module/room-b-visit/visit.mjs"
+    },
+    {
+     "to": "module/room-b-visit/visitor.mjs",
+     "bytes": 10466,
+     "sha256": "33529201568f522a50bf09e3545f5b8cba9ece07e59f105a41a6ae30d378a348",
+     "from": "here:room-b/module/room-b-visit/visitor.mjs"
+    },
+    {
+     "to": "module/room-b-visit/walk.mjs",
+     "bytes": 12355,
+     "sha256": "642e29ba4c6d5e1c5ca94e6e3116eb4fbe0074f562c6921f6e468c120229dbfb",
+     "from": "here:room-b/module/room-b-visit/walk.mjs"
+    },
+    {
+     "to": "module/scene-drawing/body.mjs",
+     "bytes": 11327,
+     "sha256": "82762010294c652f13a592a3f6de9117400bc18df414557492bec47b7d84b513",
+     "from": "repo:apps/game/hosted/scene-drawing/body.mjs"
+    },
+    {
+     "to": "module/scene-drawing/crew.mjs",
+     "bytes": 12836,
+     "sha256": "d2147b981140504d47d2fecfbcf0d2efd5860cfe4929d2e3238173289ac8a093",
+     "from": "repo:apps/game/hosted/scene-drawing/crew.mjs"
+    },
+    {
+     "to": "module/scene-drawing/parts.mjs",
+     "bytes": 5744,
+     "sha256": "7f14f7a93d5d7b5d9f99f07e6e53c2d0edc562b9e080005c926cf7435b91f742",
+     "from": "repo:apps/game/hosted/scene-drawing/parts.mjs"
+    },
+    {
+     "to": "module/scene-drawing/rig.mjs",
+     "bytes": 8639,
+     "sha256": "e73d4815b8d5afb457fad712c97136bb69384176c8e7e6335f89d101f63dad5d",
+     "from": "repo:apps/game/hosted/scene-drawing/rig.mjs"
+    },
+    {
+     "to": "data/camera-report-D.json",
+     "bytes": 15284,
+     "sha256": "2e594b4a1c9811efe7fabb28ab8d465eb2b879844d51b82aa421df19ba1a975a",
+     "from": "repo:design/room-views/room-b/kit/pv8/pub-D/camera-report-D.json"
+    },
+    {
+     "to": "data/visits-A1.json",
+     "bytes": 205572,
+     "sha256": "ee24baf3094f3765abd85629ef9e25ffd8b46be201bc2868b7e3a083a14d95d2",
+     "from": "repo:design/room-views/room-b/kit/pv8/pub-B/visits-A1.json"
+    },
+    {
+     "to": "records/capsule-B.json",
+     "bytes": 6902,
+     "sha256": "408abbda5250360d862841caa81c24a80e26b52c51a39296180c84fb74c35b1c",
+     "from": "here:room-b/records/capsule-B.json"
+    },
+    {
+     "to": "records/capsule-C.json",
+     "bytes": 6925,
+     "sha256": "822ceefd75710c4407eb34c9975b4404d4be20d0c15d52d6c1975727a721733c",
+     "from": "here:room-b/records/capsule-C.json"
+    },
+    {
+     "to": "records/checks-A.json",
+     "bytes": 8608,
+     "sha256": "6610993a2aedbe0857117a6796b1c43d32ded35e6dd7f0bf326536b8ed5f34c9",
+     "from": "here:room-b/records/checks-A.json"
+    },
+    {
+     "to": "records/checks-B.json",
+     "bytes": 9308,
+     "sha256": "b015781d60924878bdf4c45715bd061b0dadd8d7b3a6d8be8792e0cb1c778378",
+     "from": "here:room-b/records/checks-B.json"
+    },
+    {
+     "to": "records/checks-C.json",
+     "bytes": 9096,
+     "sha256": "c7f8f365d533ce0e3fe65496af10c9db2c4165fd09de1531e82333c11875facc",
+     "from": "here:room-b/records/checks-C.json"
+    },
+    {
+     "to": "records/checks-D.json",
+     "bytes": 8621,
+     "sha256": "f89beeee47c349b63f1763a47edace31f96234d6b5c3852e6bbaf5d1017e4fc4",
+     "from": "here:room-b/records/checks-D.json"
+    },
+    {
+     "to": "records/checks-E.json",
+     "bytes": 8859,
+     "sha256": "a025518b5333976be36811d66ff5e29bb50daee17b3cfa64db839e72bdac9ff5",
+     "from": "here:room-b/records/checks-E.json"
+    },
+    {
+     "to": "records/cost-A.json",
+     "bytes": 5480,
+     "sha256": "1bd0679cd8b136c8c8c3e884bf925b39f7e1b701a4d54a69ba7696605bb02d8e",
+     "from": "here:room-b/records/cost-A.json"
+    },
+    {
+     "to": "records/cost-B.json",
+     "bytes": 4824,
+     "sha256": "5c94f41402f23032c69c4119c83573f818690bfbc8d0826885ab76dc88916e77",
+     "from": "here:room-b/records/cost-B.json"
+    },
+    {
+     "to": "records/cost-C.json",
+     "bytes": 4815,
+     "sha256": "604d922b0770d3cc445277dfe10f5e73fb21c163effae9070e2f278bf68d69c8",
+     "from": "here:room-b/records/cost-C.json"
+    },
+    {
+     "to": "records/cost-D.json",
+     "bytes": 5492,
+     "sha256": "99cf6e1e9acf1ae906d544fa72d2c5a1d4b7873ce230c49a9be4addb62c16b19",
+     "from": "here:room-b/records/cost-D.json"
+    },
+    {
+     "to": "records/cost-E.json",
+     "bytes": 5400,
+     "sha256": "7795cb9419768b40bce3b338e4a527e91b4761ef5d0f0091ffb67dc7001f3461",
+     "from": "here:room-b/records/cost-E.json"
+    },
+    {
+     "to": "records/cost-screen-B.json",
+     "bytes": 2318,
+     "sha256": "8632b5137d43e1b1c699c5107abeb62426c613a34feab2db69d7426328804138",
+     "from": "here:room-b/records/cost-screen-B.json"
+    },
+    {
+     "to": "records/cost-screen-C.json",
+     "bytes": 2329,
+     "sha256": "671b0a0eaefa87dcca63306624c4f6aa5ef8e3f7820fd84a1c68f919ba7c2fce",
+     "from": "here:room-b/records/cost-screen-C.json"
+    },
+    {
+     "to": "records/furniture-A.json",
+     "bytes": 19512,
+     "sha256": "32202e48bdf04ce5e52ead6946119b6776868a2158f6fda0767f90fd611c1edc",
+     "from": "here:room-b/records/furniture-A.json"
+    },
+    {
+     "to": "records/furniture-B.json",
+     "bytes": 23912,
+     "sha256": "2af2f4e441692a7d48df9145d90b7aa253cd7c8dde5a275f828239f861a25a41",
+     "from": "here:room-b/records/furniture-B.json"
+    },
+    {
+     "to": "records/furniture-C.json",
+     "bytes": 22559,
+     "sha256": "0246567dc9696654f83cc02b257f4db7e6051cfaf38ee60a5520cf12e119d550",
+     "from": "here:room-b/records/furniture-C.json"
+    },
+    {
+     "to": "records/furniture-D.json",
+     "bytes": 22731,
+     "sha256": "33a850fe5ca991c02ec5448d47b072fb6583f0feab542e02412535683e341ca3",
+     "from": "here:room-b/records/furniture-D.json"
+    },
+    {
+     "to": "records/furniture-E.json",
+     "bytes": 21412,
+     "sha256": "98732e304669523a1dab95d07db5376e9d72d96ccad3672a6b02c62b83b094c5",
+     "from": "here:room-b/records/furniture-E.json"
+    },
+    {
+     "to": "records/heads.json",
+     "bytes": 4644,
+     "sha256": "16fdecd1d8bef8034c02e4d6e5d13721ee9a66a24e9916ed565297e325dc4681",
+     "from": "here:room-b/records/heads.json"
+    },
+    {
+     "to": "records/kept.json",
+     "bytes": 6540,
+     "sha256": "802854ff1be852553f22c4b895dcbdde4511af17ee06a53315bad79d02345f0a",
+     "from": "here:room-b/records/kept.json"
+    },
+    {
+     "to": "records/match-A.json",
+     "bytes": 6136,
+     "sha256": "4c3b21f5c0ecab957c5344bbe430af8796533e4a16f1226a0f531d508f488594",
+     "from": "here:room-b/records/match-A.json"
+    },
+    {
+     "to": "records/match-B.json",
+     "bytes": 6103,
+     "sha256": "f3b991ea311515c288ff922765e6b35e816a77ec6db07c4cd8b691365a496872",
+     "from": "here:room-b/records/match-B.json"
+    },
+    {
+     "to": "records/match-C.json",
+     "bytes": 6119,
+     "sha256": "e72123162bd8713215a843f5b3cffe1ebb8270d821fd109e03b950bc107a53d2",
+     "from": "here:room-b/records/match-C.json"
+    },
+    {
+     "to": "records/match-D.json",
+     "bytes": 6166,
+     "sha256": "9673ff6a1ed444c77488fe299a9a64888b068020faaf4eea0d694603546b6189",
+     "from": "here:room-b/records/match-D.json"
+    },
+    {
+     "to": "records/match-E.json",
+     "bytes": 6064,
+     "sha256": "b4d38f42619e58d8e506df4e27af19bec7e39829466ccb83f9ea4d6dcd0e5e25",
+     "from": "here:room-b/records/match-E.json"
+    },
+    {
+     "to": "records/match-tags-A.json",
+     "bytes": 1476,
+     "sha256": "e706260b5847ff46caacf5759a523e3a6d7940439325a8ed2bd6111403a77026",
+     "from": "here:room-b/records/match-tags-A.json"
+    },
+    {
+     "to": "records/match-tags-B.json",
+     "bytes": 750,
+     "sha256": "2dabec49cf5e47cdb90f3beeed70ef89ce5ef27231b10b22ef3e50224b9891d1",
+     "from": "here:room-b/records/match-tags-B.json"
+    },
+    {
+     "to": "records/match-tags-C.json",
+     "bytes": 750,
+     "sha256": "0aa314965fa286d5fbf1a518e051364f9f14b3ec36507abd8051ba6a0c06a9de",
+     "from": "here:room-b/records/match-tags-C.json"
+    },
+    {
+     "to": "records/match-tags-D.json",
+     "bytes": 750,
+     "sha256": "3c6e3cc9ff160215e6ef3cc76d5b8aa6a77c46ca3a2f14759fe1ea48463d71a3",
+     "from": "here:room-b/records/match-tags-D.json"
+    },
+    {
+     "to": "records/match-tags-E.json",
+     "bytes": 1199,
+     "sha256": "6c89c33f8d17a159b21577aba9faa80d4f813c3dd84c628fbf6d64a48081d12d",
+     "from": "here:room-b/records/match-tags-E.json"
+    },
+    {
+     "to": "records/order-fixed.json",
+     "bytes": 6307,
+     "sha256": "3fa32b48337bb505a4cf16f8f967575d3a7e26de44d60a3bd9e05b7b138b55fd",
+     "from": "here:room-b/records/order-fixed.json"
+    },
+    {
+     "to": "records/order-published.json",
+     "bytes": 6307,
+     "sha256": "1156d2f9b3419c52fc7558e014b17dcdb035f8110b3aeecae3916187c06469d3",
+     "from": "here:room-b/records/order-published.json"
+    },
+    {
+     "to": "records/screen-shots.json",
+     "bytes": 371,
+     "sha256": "1f52bae1eb2f7f8120f5948e9f83fec121498d3a0c9e2c8f2f721d71feae67dc",
+     "from": "here:room-b/records/screen-shots.json"
+    },
+    {
+     "to": "records/screen.json",
+     "bytes": 2925,
+     "sha256": "3e7bdaa11d248cd4dd247ef17a1f13276f4f2008ec181d787839f6e8a6372a01",
+     "from": "here:room-b/records/screen.json"
+    },
+    {
+     "to": "records/shots-B.json",
+     "bytes": 2250,
+     "sha256": "ef321fbbac77af17ca4bf2ea735e7e802cb27960d6abd4ce6ab7d2a20c531bb7",
+     "from": "here:room-b/records/shots-B.json"
+    },
+    {
+     "to": "records/shots-C.json",
+     "bytes": 2264,
+     "sha256": "fe29ca0346f71e44b06df682561269b6d3aa9dc40833f5b01e648e0f39c1be68",
+     "from": "here:room-b/records/shots-C.json"
+    },
+    {
+     "to": "records/sky-kept.json",
+     "bytes": 2718,
+     "sha256": "3a4ab1d3fc41d1dc428f3adc9db082de29f92fc87d55870823b0c756004f3124",
+     "from": "here:room-b/records/sky-kept.json"
+    },
+    {
+     "to": "records/sky-shots.json",
+     "bytes": 1743,
+     "sha256": "8a939c8bc278c84ecae47b052bb18e138feb8a6a4a1c065cf292339ec57213e6",
+     "from": "here:room-b/records/sky-shots.json"
+    },
+    {
+     "to": "records/sky.json",
+     "bytes": 47751,
+     "sha256": "b7683ec006e3414a818ed59d98d0d52f0fd0a8de034ffecb5ff6109785ac72ff",
+     "from": "here:room-b/records/sky.json"
+    },
+    {
+     "to": "records/strip-ink-A.json",
+     "bytes": 204,
+     "sha256": "620748a4cf8274cf908d34b376ce4f7dbe0d693a39b009e0d54709a5f94b15f1",
+     "from": "here:room-b/records/strip-ink-A.json"
+    },
+    {
+     "to": "records/strip-ink-B.json",
+     "bytes": 3049,
+     "sha256": "3e2d55c199e826129ba6173af7e513e19205619637b7de79df567e1d0e25ec73",
+     "from": "here:room-b/records/strip-ink-B.json"
+    },
+    {
+     "to": "records/strip-ink-C.json",
+     "bytes": 1121,
+     "sha256": "e538789af1a4253616882ee8b47e9df763af70ac4fd023c334c972f91c9fd060",
+     "from": "here:room-b/records/strip-ink-C.json"
+    },
+    {
+     "to": "records/strip-ink-D.json",
+     "bytes": 204,
+     "sha256": "b0e338edd0f0f5697f95e14439816ab8d8d5a608421fff7e0037897088cf9e74",
+     "from": "here:room-b/records/strip-ink-D.json"
+    },
+    {
+     "to": "records/strip-ink-E.json",
+     "bytes": 2815,
+     "sha256": "8da53752eaeb34934dc24603433e993edda551109bcb7504033c246f3aa509b8",
+     "from": "here:room-b/records/strip-ink-E.json"
+    },
+    {
+     "to": "records/to-publish.json",
+     "bytes": 17123,
+     "sha256": "f142b5a8c9f0b35b3a5de746b77dbb83439c341431856a9a274443e98ab5a2ff",
+     "from": "here:room-b/records/to-publish.json"
+    },
+    {
+     "to": "records/walks.json",
+     "bytes": 5382,
+     "sha256": "28c4a54636d35a8e5ec7191a45d8930971d38280786a182121a200049159373b",
+     "from": "here:room-b/records/walks.json"
+    },
+    {
+     "to": "tools/angles.mjs",
+     "bytes": 3823,
+     "sha256": "ec3f48639a8dbca802cd1df36c7fcd12881a97294b8f05a79684b6eb883babf6",
+     "from": "here:room-b/tools/angles.mjs"
+    },
+    {
+     "to": "tools/away-list.mjs",
+     "bytes": 2559,
+     "sha256": "64922dcacc86063dc27c1727a25186b01efe0f795cf63d9d8f7f05322990386a",
+     "from": "here:room-b/tools/away-list.mjs"
+    },
+    {
+     "to": "tools/away-span.mjs",
+     "bytes": 1394,
+     "sha256": "9e76caba017c879f10bf162a6cd085c1b47146626c7b39528ac40992b741f59c",
+     "from": "here:room-b/tools/away-span.mjs"
+    },
+    {
+     "to": "tools/b-labels.mjs",
+     "bytes": 1674,
+     "sha256": "279b482b48dfc5b1a3521081ef2820ae469aa668a5351bdfd542e5cb0a8b3ad5",
+     "from": "here:room-b/tools/b-labels.mjs"
+    },
+    {
+     "to": "tools/b-shots.mjs",
+     "bytes": 3595,
+     "sha256": "405661f0ece1012b41ecb210e7eb34091ee0968dcdbc7340f2598cf1691c9e30",
+     "from": "here:room-b/tools/b-shots.mjs"
+    },
+    {
+     "to": "tools/bench-try.sh",
+     "bytes": 699,
+     "sha256": "20aef6c5a2821f3c1cc2b6b063d49817ee9f5b6d0a64cba97e85609af5dd0c88",
+     "from": "here:room-b/tools/bench-try.sh"
+    },
+    {
+     "to": "tools/body-five.mjs",
+     "bytes": 75334,
+     "sha256": "2995df53065f7d81a1e70c1b9aa233613a1c0bfb52916a7fcb737c1915f7bb25",
+     "from": "here:room-b/tools/body-five.mjs"
+    },
+    {
+     "to": "tools/build-five.mjs",
+     "bytes": 1947,
+     "sha256": "b6f9d9d99a64a4732c227df4b32d16692871230f4709b359207fbe18f175629c",
+     "from": "here:room-b/tools/build-five.mjs"
+    },
+    {
+     "to": "tools/build-heads.mjs",
+     "bytes": 7630,
+     "sha256": "cf6edf3ae7abcc10da1143a7988fc036b6c5bbb10597bca89035dc9b402424c2",
+     "from": "here:room-b/tools/build-heads.mjs"
+    },
+    {
+     "to": "tools/c-look.sh",
+     "bytes": 568,
+     "sha256": "6f2c18a4f17839067ec743b816275125ed180659464b8cf9deab326f71678246",
+     "from": "here:room-b/tools/c-look.sh"
+    },
+    {
+     "to": "tools/capsule-check.mjs",
+     "bytes": 5676,
+     "sha256": "cea9f123151a7d0acbc0122eccd633603ea616d10d394e0ba56c8d473d727b47",
+     "from": "here:room-b/tools/capsule-check.mjs"
+    },
+    {
+     "to": "tools/capsule-reach.mjs",
+     "bytes": 3837,
+     "sha256": "0660c6d4a6c15bc755eaed9b532ad675bd2fa073836572ac73143f8b4fceb6a3",
+     "from": "here:room-b/tools/capsule-reach.mjs"
+    },
+    {
+     "to": "tools/chips-probe.mjs",
+     "bytes": 2525,
+     "sha256": "09e9a526c1903291cd0cdb0dc65a27264a83ba655b4e813edf7ee4efe67e3cc2",
+     "from": "here:room-b/tools/chips-probe.mjs"
+    },
+    {
+     "to": "tools/cost-relabel.mjs",
+     "bytes": 807,
+     "sha256": "2d7dffb4a3a4c9bb88fe2ad269df2d3e6b8d1849b8e3a7d3997bd173f0272eb5",
+     "from": "here:room-b/tools/cost-relabel.mjs"
+    },
+    {
+     "to": "tools/drift-look.mjs",
+     "bytes": 1238,
+     "sha256": "4cd838e0d1c1a64361b31b321fe7d50863a28de735a01c39c16f8a388738297c",
+     "from": "here:room-b/tools/drift-look.mjs"
+    },
+    {
+     "to": "tools/files-five.py",
+     "bytes": 2752,
+     "sha256": "535bd0564c4d554002522b468174e14f2e4d6a0feac77f4cc674be130722ff47",
+     "from": "here:room-b/tools/files-five.py"
+    },
+    {
+     "to": "tools/find-section.mjs",
+     "bytes": 1084,
+     "sha256": "f90ea6e99ffce9bc09a04728cd67f668d95b9cca24054895e17ebb605f3460a3",
+     "from": "here:room-b/tools/find-section.mjs"
+    },
+    {
+     "to": "tools/five-check.mjs",
+     "bytes": 8727,
+     "sha256": "8cbaa785beb03ced38e1e68eb8682317ec4b597b909688abf8e5ca2c68add1e2",
+     "from": "here:room-b/tools/five-check.mjs"
+    },
+    {
+     "to": "tools/five-cost.mjs",
+     "bytes": 17760,
+     "sha256": "594e70526d63551360fd4b5e63b5e3a153ca21e8e2743ccb781b01d909cd1603",
+     "from": "here:room-b/tools/five-cost.mjs"
+    },
+    {
+     "to": "tools/five-look.mjs",
+     "bytes": 3359,
+     "sha256": "185636410236ae7f97e5c374dd8f991deda2f9a9ee3d0e03a7d472937a97163a",
+     "from": "here:room-b/tools/five-look.mjs"
+    },
+    {
+     "to": "tools/five-probe.mjs",
+     "bytes": 3108,
+     "sha256": "30a4895e21c79f0251b9acc6bcc6f94a901944a3a7f15c8d59489ab86cf0a67c",
+     "from": "here:room-b/tools/five-probe.mjs"
+    },
+    {
+     "to": "tools/furniture-check.mjs",
+     "bytes": 7703,
+     "sha256": "3b0e3678a8c4bba711ed359558675d745040658abe6a58de93d1264a0a38686b",
+     "from": "here:room-b/tools/furniture-check.mjs"
+    },
+    {
+     "to": "tools/head-bands.mjs",
+     "bytes": 2322,
+     "sha256": "8c76270e53e0f7af9845748ce22d3e30f8f3bfc4416785ab100e57eb69050a34",
+     "from": "here:room-b/tools/head-bands.mjs"
+    },
+    {
+     "to": "tools/head-diff.mjs",
+     "bytes": 1197,
+     "sha256": "73f7aac719c344de25cd5c8271ffe5511ac707f5543452fc38a3168418e6a48e",
+     "from": "here:room-b/tools/head-diff.mjs"
+    },
+    {
+     "to": "tools/head-sheet.html",
+     "bytes": 3120,
+     "sha256": "48976fce39605d3c01aee59af27b7dd4f0dcce0550dbcaea18ac28a5956884f4",
+     "from": "here:room-b/tools/head-sheet.html"
+    },
+    {
+     "to": "tools/head-sheet.mjs",
+     "bytes": 2779,
+     "sha256": "504717fd6ed6f6629a38ae537228ef476e903702c0921fffd9c0fb474cc20c21",
+     "from": "here:room-b/tools/head-sheet.mjs"
+    },
+    {
+     "to": "tools/heads-record.mjs",
+     "bytes": 4971,
+     "sha256": "3f9f336dd2d0f30971592f76b94004e87b3b940a17d6bdb777a9196b942c90b5",
+     "from": "here:room-b/tools/heads-record.mjs"
+    },
+    {
+     "to": "tools/hide-diff.mjs",
+     "bytes": 2254,
+     "sha256": "618dc4f75534d4657c8d1eab15caf0a9b2bac6d079565afb2e156195d82b9dd8",
+     "from": "here:room-b/tools/hide-diff.mjs"
+    },
+    {
+     "to": "tools/hide-run.mjs",
+     "bytes": 2000,
+     "sha256": "2c2633f9dd73fa85d6963d4f27c7657bc8b5e2d811671862d92b95f601a8c97d",
+     "from": "here:room-b/tools/hide-run.mjs"
+    },
+    {
+     "to": "tools/juno-heads.mjs",
+     "bytes": 2954,
+     "sha256": "f3d4f9e29259d4cd8cbe020a4ee47e77ba3859246150b5a8201f369ea81e3a25",
+     "from": "here:room-b/tools/juno-heads.mjs"
+    },
+    {
+     "to": "tools/juno-try.mjs",
+     "bytes": 2188,
+     "sha256": "24fde3f6361cf718382f95e5fb8655a3f30f4184ccd947c142e5237a9cdf77b5",
+     "from": "here:room-b/tools/juno-try.mjs"
+    },
+    {
+     "to": "tools/kept-copy.mjs",
+     "bytes": 2010,
+     "sha256": "5f558722941a0fa875254e54b03b2ec36eb189d150b8f1ac8f66d34832eb181b",
+     "from": "here:room-b/tools/kept-copy.mjs"
+    },
+    {
+     "to": "tools/kept-files.mjs",
+     "bytes": 2078,
+     "sha256": "6d7e5a9679c47c2223335ff0fdfb78af12a16d3a3c0949edf7b1eecb2ceba4ff",
+     "from": "here:room-b/tools/kept-files.mjs"
+    },
+    {
+     "to": "tools/lens-shot.py",
+     "bytes": 1831,
+     "sha256": "6ec33cd974ab1f19fa8348bcf46251592621dbafdeb37590379831ad5c061a49",
+     "from": "here:room-b/tools/lens-shot.py"
+    },
+    {
+     "to": "tools/look-walk.mjs",
+     "bytes": 2166,
+     "sha256": "6d0ca7d49e279ed32260ec510d04ee1bfdeebdeabc32854eac040cde83962aea",
+     "from": "here:room-b/tools/look-walk.mjs"
+    },
+    {
+     "to": "tools/lyra-heads.mjs",
+     "bytes": 2837,
+     "sha256": "7a6725ccf7a1950ee1fc766fc320cb04e50e8f1ba96b78b24dc4c95cf9567a4a",
+     "from": "here:room-b/tools/lyra-heads.mjs"
+    },
+    {
+     "to": "tools/make-data.py",
+     "bytes": 3197,
+     "sha256": "274ed0610f7f8076c8509d9b2450d9aac79398f25c8d44e3c878d2ac21360711",
+     "from": "here:room-b/tools/make-data.py"
+    },
+    {
+     "to": "tools/match-look.mjs",
+     "bytes": 1376,
+     "sha256": "57781934ca4410c62e82c9370bba8e3d56c95bde140caa1abab21de4bc43df1a",
+     "from": "here:room-b/tools/match-look.mjs"
+    },
+    {
+     "to": "tools/match-mem.mjs",
+     "bytes": 3880,
+     "sha256": "06ec5e7ff286ae4b799f8000d36f16b88a1c78c32768e3ec240283d7527e9719",
+     "from": "here:room-b/tools/match-mem.mjs"
+    },
+    {
+     "to": "tools/match-record.mjs",
+     "bytes": 1423,
+     "sha256": "3825708e9c7f2aa3f6841312ab8d9f69acedad686e7d19ca3fccf5c7af96a678",
+     "from": "here:room-b/tools/match-record.mjs"
+    },
+    {
+     "to": "tools/match-tags.mjs",
+     "bytes": 3821,
+     "sha256": "c8680bc550e82da742193d9a241aa74401c198e71ed832abbd8ef70ef78f3390",
+     "from": "here:room-b/tools/match-tags.mjs"
+    },
+    {
+     "to": "tools/measure-stations.mjs",
+     "bytes": 5975,
+     "sha256": "c14af65d21c4bf628f47e5ab8e9a63b23637a60cfe2b3a34be7901a5823f94b3",
+     "from": "here:room-b/tools/measure-stations.mjs"
+    },
+    {
+     "to": "tools/measure.html",
+     "bytes": 2032,
+     "sha256": "ba7080b7c209486170aa62a416fe3cd95d030c7d1c2344e3f6c6e9d988f5ab87",
+     "from": "here:room-b/tools/measure.html"
+    },
+    {
+     "to": "tools/order-dump.mjs",
+     "bytes": 2351,
+     "sha256": "8b9725026ebdcd055fe4e6031196142cda5e94d8c86ef64d44d5c9fe15f3697b",
+     "from": "here:room-b/tools/order-dump.mjs"
+    },
+    {
+     "to": "tools/plan-check.mjs",
+     "bytes": 2341,
+     "sha256": "9a85abdb31e871857f538be9ebe075591d620156eb298f16e6da0a0e8d43daf3",
+     "from": "here:room-b/tools/plan-check.mjs"
+    },
+    {
+     "to": "tools/screen-check.mjs",
+     "bytes": 5089,
+     "sha256": "2c0e0b443de67f18668cf83726d78ee27e4a30ef0ac893edd2c392a21d38402a",
+     "from": "here:room-b/tools/screen-check.mjs"
+    },
+    {
+     "to": "tools/screen-mask.py",
+     "bytes": 2498,
+     "sha256": "912a1ed1841356acbe6a84589339d35a7f5d8300b960585c89eaa008c1034913",
+     "from": "here:room-b/tools/screen-mask.py"
+    },
+    {
+     "to": "tools/seat-of.mjs",
+     "bytes": 1337,
+     "sha256": "e455aeed81fce94473bd84bbd30c9773c740ab32ae5639a7868cc3bd229e522b",
+     "from": "here:room-b/tools/seat-of.mjs"
+    },
+    {
+     "to": "tools/serve.mjs",
+     "bytes": 2229,
+     "sha256": "6140cac8a8497a84898420f78098695e8ea9ca195db70eb843e983c38702bb72",
+     "from": "here:room-b/tools/serve.mjs"
+    },
+    {
+     "to": "tools/shot-page.mjs",
+     "bytes": 2981,
+     "sha256": "b6a8fbf82c96600e4cbbf49a0aea98b5b80adfede9e73e0266964dbb2cb81a92",
+     "from": "here:room-b/tools/shot-page.mjs"
+    },
+    {
+     "to": "tools/sketch-look.mjs",
+     "bytes": 3499,
+     "sha256": "7baba73ac5fcf14c19fcb6239fbc09805ad913ffef785d6a69ab71c4c755378d",
+     "from": "here:room-b/tools/sketch-look.mjs"
+    },
+    {
+     "to": "tools/sky-check.mjs",
+     "bytes": 8109,
+     "sha256": "49ac541fe197b33bb72c7f89300a3908ca6045a780bfa742088f161ccc65983a",
+     "from": "here:room-b/tools/sky-check.mjs"
+    },
+    {
+     "to": "tools/sky-mask.py",
+     "bytes": 1417,
+     "sha256": "ce67520e0e103282293fad64c5445f27bfc8155be488eeb768051dd9a7251e5f",
+     "from": "here:room-b/tools/sky-mask.py"
+    },
+    {
+     "to": "tools/sky-record.py",
+     "bytes": 2870,
+     "sha256": "ba1fdfb45ca351772bd6bf3936e698632243b6db199641bbfbb3bf608987d628",
+     "from": "here:room-b/tools/sky-record.py"
+    },
+    {
+     "to": "tools/sky-shots.mjs",
+     "bytes": 3042,
+     "sha256": "5acd58ffb7ac8c9b7af1046bee2e29f1c85f434e1a97a7919ef38624b690a4ca",
+     "from": "here:room-b/tools/sky-shots.mjs"
+    },
+    {
+     "to": "tools/solo-look.mjs",
+     "bytes": 1588,
+     "sha256": "a8c42ea3433693608996100a93b8925796790d5b3f902dd8af642048d8c106cf",
+     "from": "here:room-b/tools/solo-look.mjs"
+    },
+    {
+     "to": "tools/spec-atlas-look.mjs",
+     "bytes": 382,
+     "sha256": "09ed006738ce16d46eeffd701e2e66b28f208fff9329990033552e1b72643db1",
+     "from": "here:room-b/tools/spec-atlas-look.mjs"
+    },
+    {
+     "to": "tools/spec-away.mjs",
+     "bytes": 1017,
+     "sha256": "49710d224cd096a18c94f1b5b0ec44dbae5797aa8c5040fd514a3deb6da7f39b",
+     "from": "here:room-b/tools/spec-away.mjs"
+    },
+    {
+     "to": "tools/spec-d-first.mjs",
+     "bytes": 235,
+     "sha256": "14529ce99ef792eeddf2bee0e93643c7ab467d576b9f0a46f58360617106bf64",
+     "from": "here:room-b/tools/spec-d-first.mjs"
+    },
+    {
+     "to": "tools/spec-edges.mjs",
+     "bytes": 482,
+     "sha256": "0846b5f7f8e35efc7fd53dc93ff8d7fc84b539427423533b25590cf198e7e0a4",
+     "from": "here:room-b/tools/spec-edges.mjs"
+    },
+    {
+     "to": "tools/spec-heads.mjs",
+     "bytes": 566,
+     "sha256": "c0d76bdb62b665a162698efacb87139d4842a18d695822a507c20bd1f66afe99",
+     "from": "here:room-b/tools/spec-heads.mjs"
+    },
+    {
+     "to": "tools/stage-shots.mjs",
+     "bytes": 2318,
+     "sha256": "ef7adfa44e76d2825658f702ef0eeb5449ca219f2bca60143562ab5026db1b37",
+     "from": "here:room-b/tools/stage-shots.mjs"
+    },
+    {
+     "to": "tools/state-shot.mjs",
+     "bytes": 1806,
+     "sha256": "b9661cfb2535c33db51d4cd57356a1e2f5daa30e26cc08a6046b46b78dabb4d7",
+     "from": "here:room-b/tools/state-shot.mjs"
+    },
+    {
+     "to": "tools/states-a-juno.mjs",
+     "bytes": 229,
+     "sha256": "f028fac45216fe664769a854fc17671cc00293d3bd9867cbd23b6eba9b73f935",
+     "from": "here:room-b/tools/states-a-juno.mjs"
+    },
+    {
+     "to": "tools/states-a.mjs",
+     "bytes": 485,
+     "sha256": "26569b5141a8818c05806a851e65262cd584d4bff6a2378c98c171fc3d7c2b15",
+     "from": "here:room-b/tools/states-a.mjs"
+    },
+    {
+     "to": "tools/states-b-close.mjs",
+     "bytes": 541,
+     "sha256": "26db527bde6d48ba88b713ff5ac12a6e092f0473b04b3c5a709b67114547a46b",
+     "from": "here:room-b/tools/states-b-close.mjs"
+    },
+    {
+     "to": "tools/states-b.mjs",
+     "bytes": 309,
+     "sha256": "5c3ae111bd2dce06b28f958ed83d3984d13652e5531ad92e39e3599830e2c13c",
+     "from": "here:room-b/tools/states-b.mjs"
+    },
+    {
+     "to": "tools/states-bench.mjs",
+     "bytes": 223,
+     "sha256": "e71a24df7edf08534a3ea63987dc02e2eb835f2244daf1cdaf37882157daf024",
+     "from": "here:room-b/tools/states-bench.mjs"
+    },
+    {
+     "to": "tools/states-first.mjs",
+     "bytes": 484,
+     "sha256": "aa67d340384ab4122a971ab7459dc16f22414f184dc243435a1c5d3e2a865bdf",
+     "from": "here:room-b/tools/states-first.mjs"
+    },
+    {
+     "to": "tools/states-page.mjs",
+     "bytes": 113,
+     "sha256": "7b733a0fc0ce2debfe7b198f6c2e4ab0568be27941aeb5d27bfc9dc31115e98f",
+     "from": "here:room-b/tools/states-page.mjs"
+    },
+    {
+     "to": "tools/states-tags.mjs",
+     "bytes": 784,
+     "sha256": "728a9d69e9677279b5eb1cc33999a395f028553e40a228d2217c858af2f391d7",
+     "from": "here:room-b/tools/states-tags.mjs"
+    },
+    {
+     "to": "tools/states-walks.mjs",
+     "bytes": 511,
+     "sha256": "633b020c4bb188ebdaea7fc6e28dff0c433e108758269b34fb2af9992a303ff2",
+     "from": "here:room-b/tools/states-walks.mjs"
+    },
+    {
+     "to": "tools/strip-ink.mjs",
+     "bytes": 8246,
+     "sha256": "2af40755d7f1c10a8afbf3b3b90845e2f81da7859b010a8ac28037dce65afb5b",
+     "from": "here:room-b/tools/strip-ink.mjs"
+    },
+    {
+     "to": "tools/tag-probe.mjs",
+     "bytes": 2140,
+     "sha256": "38d033a7399947813d90a7f9da98adab33e92b23a6786ff7a1cbfde7d3042e01",
+     "from": "here:room-b/tools/tag-probe.mjs"
+    },
+    {
+     "to": "tools/tile.py",
+     "bytes": 543,
+     "sha256": "9a6ff7dcae4e55346689bce0ff199f05a3317a73648557e53eba4ecc95781e27",
+     "from": "here:room-b/tools/tile.py"
+    },
+    {
+     "to": "tools/visit-sheet.mjs",
+     "bytes": 3516,
+     "sha256": "ad3d096cd1912cae9ee25cde69b992001055d55d7fb8e26e95772d18e4f7d66a",
+     "from": "here:room-b/tools/visit-sheet.mjs"
+    },
+    {
+     "to": "tools/walk-look.mjs",
+     "bytes": 956,
+     "sha256": "4d7887262a68dda5c50befb33594a96410f8105b4d8894714e3a778c75159436",
+     "from": "here:room-b/tools/walk-look.mjs"
+    },
+    {
+     "to": "tools/walk-times.mjs",
+     "bytes": 1828,
+     "sha256": "426dc4656271d61ae3ec8fe6c6b4dad384ac28e8ec318f37b343aef9e271ce42",
+     "from": "here:room-b/tools/walk-times.mjs"
+    },
+    {
+     "to": "tools/what-at.mjs",
+     "bytes": 2467,
+     "sha256": "b944870e78687237af8fa73c477d265f25b0d8bfdaf24eead03b731b5e3c73bb",
+     "from": "here:room-b/tools/what-at.mjs"
+    },
+    {
+     "to": "tools/window-mask.py",
+     "bytes": 2378,
+     "sha256": "2b53af44df86e95c1cedc3d52844e3e8db18a1142b19f535dae85d6cddd95e09",
+     "from": "here:room-b/tools/window-mask.py"
+    }
+   ]
+  },
+  "room-a-groundwork": {
+   "what": "Room A’s groundwork, version 4: Lyra’s crouch at the floor hatch and the visit to the food unit, on stand-in boxes, before the painted room existed. It is laid over Room B’s files: what it does not change, it takes from them",
+   "page": {
+    "title": "Room A Groundwork",
+    "version": null
+   },
+   "state": "built and checked on 19 November 2026 and accepted on its numbers by the Lead; its page is not published",
+   "codeHash": "d2024462b72c0ac0ec4136d2494a3253f726f612dca9602bd77d1c078e45e19c",
+   "links": {
+    "page/people": "../module"
+   },
+   "counts": {
+    "workingFiles": 92,
+    "keptHere": 29,
+    "keptHereBytes": 341682,
+    "fromRoomBHere": 39,
+    "namedInTheRepository": 21,
+    "atPr284": 3
+   },
+   "files": [
+    {
+     "to": "page/ground-app.mjs",
+     "bytes": 7908,
+     "sha256": "834a48411d0c777fdad95907b54436f3018478711a7b80228e309727a87ac118",
+     "from": "here:room-a-groundwork/page/ground-app.mjs"
+    },
+    {
+     "to": "page/ground-stage.mjs",
+     "bytes": 28694,
+     "sha256": "b9746aef213119c32bea2727077203017fb7c188c95299059f1c28ef4d666d47",
+     "from": "here:room-a-groundwork/page/ground-stage.mjs"
+    },
+    {
+     "to": "page/measured-a.mjs",
+     "bytes": 951,
+     "sha256": "00abd6a57e57ba7c4db5b19d35ef430abb3e096d463bbb96f4a02d4c6a5fbac6",
+     "from": "here:room-a-groundwork/page/measured-a.mjs"
+    },
+    {
+     "to": "page/overlay.mjs",
+     "bytes": 14527,
+     "sha256": "a8be9024a969630ed5a8e27be01d34b8043aa5a5f4854d64a522736d6202a3da",
+     "from": "here:room-a-groundwork/page/overlay.mjs"
+    },
+    {
+     "to": "page/tag-layout.mjs",
+     "bytes": 5872,
+     "sha256": "5c4ae200af6c6fce62302ea56a33a27ce57dac5afd3bd2e96d48e9445d706821",
+     "from": "git:design/phone-ui/components/tag-layout.mjs",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "86a1a1703670fe8bb1f90db5a9754c72c38a2fe0"
+    },
+    {
+     "to": "page/template.html",
+     "bytes": 8706,
+     "sha256": "3ff173a3665e7a2d5e869472787ea441718fba9c8e63357df9faaf4eb48a6126",
+     "from": "here:room-a-groundwork/page/template.html"
+    },
+    {
+     "to": "module/crew-drawing/crew.mjs",
+     "bytes": 4461,
+     "sha256": "108685e795f20100e9fdbba4d03d15a9825487d761a469e6cbf62a2a8697d0c0",
+     "from": "repo:apps/game/hosted/crew-drawing/crew.mjs"
+    },
+    {
+     "to": "module/crew-drawing/figure.mjs",
+     "bytes": 21953,
+     "sha256": "fcaa9fd62acb2f2a0378c63605ab52450cced0d10591c2ca786af422f6c0f968",
+     "from": "repo:apps/game/hosted/crew-drawing/figure.mjs"
+    },
+    {
+     "to": "module/crew-drawing/head.mjs",
+     "bytes": 17474,
+     "sha256": "d4ac83d8782c3e03938b4ea70888491db701c5dfcfde0b994db7fbed92d66290",
+     "from": "repo:apps/game/hosted/crew-drawing/head.mjs"
+    },
+    {
+     "to": "module/crew-drawing/ink.mjs",
+     "bytes": 16592,
+     "sha256": "53787159af457c1c4e41cc9ce7567f14b154149fcdbe986b27b6aae3b8f2966e",
+     "from": "repo:apps/game/hosted/crew-drawing/ink.mjs"
+    },
+    {
+     "to": "module/crew-drawing/motion.mjs",
+     "bytes": 6640,
+     "sha256": "fe753aa1be111f99e98ef146e0c648d1f9e6b3f9726e312ca38bcc3be040c5fe",
+     "from": "repo:apps/game/hosted/crew-drawing/motion.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/atlas.mjs",
+     "bytes": 30507,
+     "sha256": "33e1c9250ab863bfa3cf9cddc40275b296938b4c8fa3c82db8abf68d1943b268",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/atlas.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/echo.mjs",
+     "bytes": 40030,
+     "sha256": "8f11f3764ce45676f11d5d56bae0ef6d72c081a888245696e1455c799a023a15",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/echo.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/juno.mjs",
+     "bytes": 46613,
+     "sha256": "4aa9f9600b1413ee8e2d55923be0ccfbe0c94e6624e438ecb435c5a46fe9e0ad",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/juno.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/lyra.mjs",
+     "bytes": 42149,
+     "sha256": "39e6609847417994edf7c17ce25e46a0d9a349654cb02790e7b7f5a20ffa44d1",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/lyra.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/mira.mjs",
+     "bytes": 35214,
+     "sha256": "8e410ed0422df3a8da91109d7770637680da7e3d2bb53b323c38314a14b8da69",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/mira.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/nova.mjs",
+     "bytes": 34031,
+     "sha256": "cf3304025eb6243d2aacfaaece05d027c5733569b671b6463e71972c531c43d6",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/nova.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/orion.mjs",
+     "bytes": 49085,
+     "sha256": "7c0a2053f250ba030fe4aac4cb16e7334ec5b14379cc8333f61498d2e4fd25b5",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/orion.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/rigel.mjs",
+     "bytes": 61854,
+     "sha256": "ec5b2197530c581d8eaa7dbb1152ad795c7118993f6f374108f09f2fcbc5cf5f",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/rigel.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/vega.mjs",
+     "bytes": 56738,
+     "sha256": "99bf51b375c60b857fd71a36433b84e1a4e767da6366752aa08ed1277ed8c4ff",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/vega.mjs"
+    },
+    {
+     "to": "module/repo/apps/game/hosted/board-v2-drawing/lighting.mjs",
+     "bytes": 13352,
+     "sha256": "35134c4966b508f2a7b09931844f0f09eb07c4da8900c7fc9f35571ee5231e83",
+     "from": "repo:apps/game/hosted/board-v2-drawing/lighting.mjs"
+    },
+    {
+     "to": "module/repo/apps/game/hosted/board-v2-drawing/scene-kit.mjs",
+     "bytes": 8277,
+     "sha256": "055640dad54bbc1b8b0be409e9a694acf8c02ead44feaaa2c0b07a10a1322e46",
+     "from": "repo:apps/game/hosted/board-v2-drawing/scene-kit.mjs"
+    },
+    {
+     "to": "module/repo/design/phone-ui/components/room-scene/ambient.css",
+     "bytes": 6802,
+     "sha256": "dc806a04b5ac2cbed19faa8160ac862033b5ab761831d86484ca9249fb7698bb",
+     "from": "git:design/phone-ui/components/room-scene/ambient.css",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "6326f01835ecf8fe43bbb5b45c966e1da4152400"
+    },
+    {
+     "to": "module/repo/design/phone-ui/components/room-scene/ambient.mjs",
+     "bytes": 52161,
+     "sha256": "eeeb8e886dc2088c779f8dbfcf9833b39248b6d34c1d0815789585aa32e348a7",
+     "from": "git:design/phone-ui/components/room-scene/ambient.mjs",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "ac73c36c4be4e46533c9d41fa4529e4a9e8ceaa4"
+    },
+    {
+     "to": "module/room-a-views/stations-a.mjs",
+     "bytes": 25889,
+     "sha256": "940029d30c72e604f816ef6bb161a0f54ca88a881fa7a58a4e362cdc1490c863",
+     "from": "here:room-a-groundwork/module/room-a-views/stations-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/visits-a.mjs",
+     "bytes": 43697,
+     "sha256": "7ad101281a841abcbfcc37be6a0ef07557858f5c5fe152c8aafc859aa23f02be",
+     "from": "here:room-a-groundwork/module/room-a-views/visits-a.mjs"
+    },
+    {
+     "to": "module/room-b-people/draw.mjs",
+     "bytes": 14656,
+     "sha256": "153da42ecd03720a02b9ead89175c3dcd7e66ee48a6126f558e8d16c4f31b390",
+     "from": "here:room-b/module/room-b-people/draw.mjs"
+    },
+    {
+     "to": "module/room-b-people/ground.mjs",
+     "bytes": 8116,
+     "sha256": "9db07fd5987ac9a13388e98af0b135e65ba7da726d0cc916d79a24307e02b3eb",
+     "from": "here:room-b/module/room-b-people/ground.mjs"
+    },
+    {
+     "to": "module/room-b-people/heads.mjs",
+     "bytes": 29691,
+     "sha256": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+     "from": "here:room-b/module/room-b-people/heads.mjs"
+    },
+    {
+     "to": "module/room-b-people/lib.mjs",
+     "bytes": 577,
+     "sha256": "8c504195e6f9e9f9749610f3513d5d1f75f7309c031b4d3e3af289d1b22b70aa",
+     "from": "here:room-b/module/room-b-people/lib.mjs"
+    },
+    {
+     "to": "module/room-b-people/lit.mjs",
+     "bytes": 35101,
+     "sha256": "e840eead431a7da3462f1fcfeef803ead96826ec320f44e808723bb4a2448f28",
+     "from": "here:room-b/module/room-b-people/lit.mjs"
+    },
+    {
+     "to": "module/room-b-people/measured.mjs",
+     "bytes": 909,
+     "sha256": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+     "from": "here:room-b/module/room-b-people/measured.mjs"
+    },
+    {
+     "to": "module/room-b-people/mount.mjs",
+     "bytes": 8158,
+     "sha256": "c150d00e1afcf97e48e382893c5ea966147c383e8dfb3fdc07db992929d0eaea",
+     "from": "here:room-b/module/room-b-people/mount.mjs"
+    },
+    {
+     "to": "module/room-b-people/poses.mjs",
+     "bytes": 11097,
+     "sha256": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+     "from": "here:room-b/module/room-b-people/poses.mjs"
+    },
+    {
+     "to": "module/room-b-people/turn.mjs",
+     "bytes": 25227,
+     "sha256": "d3443c26f21e2b8ccc15e85ec954cd6b93ad6953582954277e6f542fc8f35172",
+     "from": "here:room-b/module/room-b-people/turn.mjs"
+    },
+    {
+     "to": "module/room-b-views/at-capsule.mjs",
+     "bytes": 17078,
+     "sha256": "dc3fa54ca4234aef108b1cbaba4126b9adb29d053180253fe42d3c696f854f7c",
+     "from": "here:room-b/module/room-b-views/at-capsule.mjs"
+    },
+    {
+     "to": "module/room-b-views/camera.mjs",
+     "bytes": 7464,
+     "sha256": "b229065756bc5e5c3d951fff5101ba900cbcbb2e7b65b8f3c07a2de398e19ba3",
+     "from": "here:room-a-groundwork/module/room-b-views/camera.mjs"
+    },
+    {
+     "to": "module/room-b-views/capsule-parts.mjs",
+     "bytes": 10013,
+     "sha256": "0fd9c5455a78d9ea9e38cee0df0a9570693c639896cb706cd93b2fb4b702442f",
+     "from": "here:room-b/module/room-b-views/capsule-parts.mjs"
+    },
+    {
+     "to": "module/room-b-views/furniture.mjs",
+     "bytes": 6336,
+     "sha256": "c19bcf9993e11c71a5fed9b34f765515c49c806304babcc584eb875d96183b8e",
+     "from": "here:room-b/module/room-b-views/furniture.mjs"
+    },
+    {
+     "to": "module/room-b-views/heads-chosen.mjs",
+     "bytes": 6318,
+     "sha256": "b3f4095140457088f4c44552cf0a3e60294f5c4140398eb95555f71634fa3275",
+     "from": "here:room-b/module/room-b-views/heads-chosen.mjs"
+    },
+    {
+     "to": "module/room-b-views/heads-more.mjs",
+     "bytes": 6693,
+     "sha256": "0d0c7dd36c3ce13390af03abaa2c0dbe046d6b98ee32e9e7953a6db033aed1df",
+     "from": "here:room-b/module/room-b-views/heads-more.mjs"
+    },
+    {
+     "to": "module/room-b-views/lighting.mjs",
+     "bytes": 3564,
+     "sha256": "3d153da31e52a0ede33317e18522509fae9c2de70a98588660d6a3139503c760",
+     "from": "here:room-b/module/room-b-views/lighting.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-b.mjs",
+     "bytes": 955,
+     "sha256": "2bb87fc43db4fa4c556eb116c52c4dcccecb75d1326e81b69bb785d019153c4d",
+     "from": "here:room-b/module/room-b-views/measured-b.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-c.mjs",
+     "bytes": 954,
+     "sha256": "a82e20375df17de32a1dd5cc7e35d8b5a15273785c349888a4521ac24f5f64c7",
+     "from": "here:room-b/module/room-b-views/measured-c.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-d.mjs",
+     "bytes": 923,
+     "sha256": "cf1a09a505c8cf484bacb7659749c19a76888a2a2634ca137141cdead70941f4",
+     "from": "here:room-b/module/room-b-views/measured-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-e.mjs",
+     "bytes": 952,
+     "sha256": "464eb400a54237423b964c5be2960b156684b50d27395ca5bed6a197279e6b5d",
+     "from": "here:room-b/module/room-b-views/measured-e.mjs"
+    },
+    {
+     "to": "module/room-b-views/people-d.mjs",
+     "bytes": 13533,
+     "sha256": "25d0172afdce3f92a03ccf58a101be610e052e6e214e73b29c9c5a95cbd9ee18",
+     "from": "here:room-b/module/room-b-views/people-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/screen.mjs",
+     "bytes": 5744,
+     "sha256": "c6367267fed8562f1fc297d8ed5e1589e589e2750f97745d40355c2d1fe11990",
+     "from": "here:room-b/module/room-b-views/screen.mjs"
+    },
+    {
+     "to": "module/room-b-views/skylight.mjs",
+     "bytes": 12396,
+     "sha256": "101572ed782ecc76413c2a957d5efb3bdab7f60979103ecaeb186a931c545dd9",
+     "from": "here:room-b/module/room-b-views/skylight.mjs"
+    },
+    {
+     "to": "module/room-b-views/station.mjs",
+     "bytes": 14235,
+     "sha256": "15477f9e0cc6e759bb2ec8be6bd073348018f5df663e7264a24b077cf04d6406",
+     "from": "here:room-a-groundwork/module/room-b-views/station.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-b.mjs",
+     "bytes": 12362,
+     "sha256": "e70495c6b1ec334758f134a0da3dbbad7c2b6316d4f57d72f364fe4fac69f5f1",
+     "from": "here:room-b/module/room-b-views/stations-b.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-c.mjs",
+     "bytes": 10694,
+     "sha256": "d469254301c3c5ec3e7d032733895d994e67b0274841dc8bd294a8cad40039c9",
+     "from": "here:room-b/module/room-b-views/stations-c.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-d.mjs",
+     "bytes": 5552,
+     "sha256": "09a93143995a0bbc20cbe914667d7c033f9dfd6c8102fc776cd4f3bf0c5e9641",
+     "from": "here:room-b/module/room-b-views/stations-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-e.mjs",
+     "bytes": 11021,
+     "sha256": "a6b84a80881afe82831e1c9c7a4e5812898dd6f8977551d0d6e230ce3a64b51e",
+     "from": "here:room-b/module/room-b-views/stations-e.mjs"
+    },
+    {
+     "to": "module/room-b-views/views.mjs",
+     "bytes": 7077,
+     "sha256": "d4c4a800195f2a60845165ade4fcc18cac909201afc22997e7b2359e638f46c3",
+     "from": "here:room-b/module/room-b-views/views.mjs"
+    },
+    {
+     "to": "module/room-b-views/visit-plan.mjs",
+     "bytes": 4423,
+     "sha256": "ae701363818b33dc357575f8dd920e201a6e0f3d57eb4f2931d25a7c8acc7d91",
+     "from": "here:room-b/module/room-b-views/visit-plan.mjs"
+    },
+    {
+     "to": "module/room-b-views/visits-data.mjs",
+     "bytes": 63081,
+     "sha256": "d76e7352068fbc82a4eed85ce845c8ad071d210cd4114edbb5a3e469f6b9ef9a",
+     "from": "here:room-b/module/room-b-views/visits-data.mjs"
+    },
+    {
+     "to": "module/room-b-views/walker.mjs",
+     "bytes": 27787,
+     "sha256": "ba68ad4fad9f20ad2089259ab07d9ceeeb9caa2bfc25a8dd5b2f1c18960bac65",
+     "from": "here:room-b/module/room-b-views/walker.mjs"
+    },
+    {
+     "to": "module/room-b-visit/capsule.mjs",
+     "bytes": 12797,
+     "sha256": "e305607fd7b555508ad83f212f9729000b005193203319d4baa6a10112846cba",
+     "from": "here:room-b/module/room-b-visit/capsule.mjs"
+    },
+    {
+     "to": "module/room-b-visit/player.mjs",
+     "bytes": 9625,
+     "sha256": "5442c32a4a201b95536b9b3c8106f9058e31f5f3dbb5af8a5a547d452b847568",
+     "from": "here:room-b/module/room-b-visit/player.mjs"
+    },
+    {
+     "to": "module/room-b-visit/stage.mjs",
+     "bytes": 7182,
+     "sha256": "06523abe8acd36a0270a3e06bb9b7ef5a842b7f05a46e56171c65bbd874c1b07",
+     "from": "here:room-b/module/room-b-visit/stage.mjs"
+    },
+    {
+     "to": "module/room-b-visit/stand.mjs",
+     "bytes": 6006,
+     "sha256": "e0fb798735098897520f24143a4a8bdb0edee657a7f8ac24f563e0982dde6a97",
+     "from": "here:room-b/module/room-b-visit/stand.mjs"
+    },
+    {
+     "to": "module/room-b-visit/visit.mjs",
+     "bytes": 11217,
+     "sha256": "befd0e7951141bc3cdbbd5d3d7dd45e8d3acd380caf28e23a47bb364c12f7ee9",
+     "from": "here:room-b/module/room-b-visit/visit.mjs"
+    },
+    {
+     "to": "module/room-b-visit/visitor.mjs",
+     "bytes": 10466,
+     "sha256": "33529201568f522a50bf09e3545f5b8cba9ece07e59f105a41a6ae30d378a348",
+     "from": "here:room-b/module/room-b-visit/visitor.mjs"
+    },
+    {
+     "to": "module/room-b-visit/walk.mjs",
+     "bytes": 12355,
+     "sha256": "642e29ba4c6d5e1c5ca94e6e3116eb4fbe0074f562c6921f6e468c120229dbfb",
+     "from": "here:room-b/module/room-b-visit/walk.mjs"
+    },
+    {
+     "to": "module/scene-drawing/body.mjs",
+     "bytes": 11327,
+     "sha256": "82762010294c652f13a592a3f6de9117400bc18df414557492bec47b7d84b513",
+     "from": "repo:apps/game/hosted/scene-drawing/body.mjs"
+    },
+    {
+     "to": "module/scene-drawing/crew.mjs",
+     "bytes": 12836,
+     "sha256": "d2147b981140504d47d2fecfbcf0d2efd5860cfe4929d2e3238173289ac8a093",
+     "from": "repo:apps/game/hosted/scene-drawing/crew.mjs"
+    },
+    {
+     "to": "module/scene-drawing/parts.mjs",
+     "bytes": 5744,
+     "sha256": "7f14f7a93d5d7b5d9f99f07e6e53c2d0edc562b9e080005c926cf7435b91f742",
+     "from": "repo:apps/game/hosted/scene-drawing/parts.mjs"
+    },
+    {
+     "to": "module/scene-drawing/rig.mjs",
+     "bytes": 8639,
+     "sha256": "e73d4815b8d5afb457fad712c97136bb69384176c8e7e6335f89d101f63dad5d",
+     "from": "repo:apps/game/hosted/scene-drawing/rig.mjs"
+    },
+    {
+     "to": "records/check.json",
+     "bytes": 54713,
+     "sha256": "d9b6c22d560c5bcfb17ddfdc7aec51ebf93142511dd26b2b2ff64a5e4790051d",
+     "from": "here:room-a-groundwork/records/check.json"
+    },
+    {
+     "to": "records/measure.json",
+     "bytes": 18747,
+     "sha256": "1b2368e7abbbf9d50508beed6fc58d1c7ab2e52f007773f7bf6643c92edb2683",
+     "from": "here:room-a-groundwork/records/measure.json"
+    },
+    {
+     "to": "records/lights-check.json",
+     "bytes": 6527,
+     "sha256": "6443f24ff103bce2366df4b125a114f7de293807075fa24156ba6b8a482c37ff",
+     "from": "here:room-a-groundwork/records/lights-check.json"
+    },
+    {
+     "to": "tools/build-ground.mjs",
+     "bytes": 30882,
+     "sha256": "74fb3b568cd560583b79c45330f1e2e74ebf0ed9b1ddebd73d432e3af0fef1a3",
+     "from": "here:room-a-groundwork/tools/build-ground.mjs"
+    },
+    {
+     "to": "tools/files-ground.mjs",
+     "bytes": 1933,
+     "sha256": "6289f741645fa3a50fb69ecf1cddd60b4d1f791b5909c7c62157e5d576ee22fd",
+     "from": "here:room-a-groundwork/tools/files-ground.mjs"
+    },
+    {
+     "to": "tools/ground-check.mjs",
+     "bytes": 14925,
+     "sha256": "943d364db33978979ea3cb1d39a11454fc9207c990e0384e6c57296c908b201b",
+     "from": "here:room-a-groundwork/tools/ground-check.mjs"
+    },
+    {
+     "to": "tools/look.html",
+     "bytes": 2459,
+     "sha256": "2ee4b93abe7a5665f5c0d382286b3d8d483bbe7317c779eba954f6aab18a57ab",
+     "from": "here:room-a-groundwork/tools/look.html"
+    },
+    {
+     "to": "tools/look.mjs",
+     "bytes": 2214,
+     "sha256": "d830499b28fd9776035aecb8f922586ec6119d209b6cc194fbde1fa8158e3ef1",
+     "from": "here:room-a-groundwork/tools/look.mjs"
+    },
+    {
+     "to": "tools/make-data-a.mjs",
+     "bytes": 8161,
+     "sha256": "275f3358605fdaff1e8e5349847878ee0f30197f139f05f80c9e34858f43fe69",
+     "from": "here:room-a-groundwork/tools/make-data-a.mjs"
+    },
+    {
+     "to": "tools/make-measured-a.mjs",
+     "bytes": 1850,
+     "sha256": "e9aadfdb9a615f99f2c9b77395dd472d8a072d66c5eb0c0421b85879368c5a78",
+     "from": "here:room-a-groundwork/tools/make-measured-a.mjs"
+    },
+    {
+     "to": "tools/measure-ground.mjs",
+     "bytes": 4449,
+     "sha256": "c0685f4878323519233d6f5504e20968b2b1409407ff66e99a7ad9b8e2169845",
+     "from": "here:room-a-groundwork/tools/measure-ground.mjs"
+    },
+    {
+     "to": "tools/measure.html",
+     "bytes": 8326,
+     "sha256": "7fa9dc77a72b44605728287e7d729ffc24edcd971350665be5218a678cf19ab4",
+     "from": "here:room-a-groundwork/tools/measure.html"
+    },
+    {
+     "to": "tools/page-look.mjs",
+     "bytes": 4959,
+     "sha256": "648d85ac6288199c183e7f2ceedae4552ae8fe883fc72192baf399bfc2705e90",
+     "from": "here:room-a-groundwork/tools/page-look.mjs"
+    },
+    {
+     "to": "tools/page-shots.mjs",
+     "bytes": 8411,
+     "sha256": "6f85f6f4884a03b31ad1803f4cacd7b1a74e008d918c806296ad0b158cb505e9",
+     "from": "here:room-a-groundwork/tools/page-shots.mjs"
+    },
+    {
+     "to": "tools/page-taps.mjs",
+     "bytes": 10632,
+     "sha256": "5e408a64ad43eb92de37eaa1f50a16683a76ac4339b46b2f4e5c58124b27de6c",
+     "from": "here:room-a-groundwork/tools/page-taps.mjs"
+    },
+    {
+     "to": "tools/png.mjs",
+     "bytes": 2017,
+     "sha256": "2c85e1b4a5b0d9815ede3584d976d4fa8851489896677c0aa7c3b2e060d16184",
+     "from": "here:room-a-groundwork/tools/png.mjs"
+    },
+    {
+     "to": "tools/ref-look.mjs",
+     "bytes": 1366,
+     "sha256": "45b95cbae6621755f65a5f97a7bdec436f9792f289c994b1585a97cfac48a739",
+     "from": "here:room-a-groundwork/tools/ref-look.mjs"
+    },
+    {
+     "to": "tools/serve.mjs",
+     "bytes": 2229,
+     "sha256": "6140cac8a8497a84898420f78098695e8ea9ca195db70eb843e983c38702bb72",
+     "from": "here:room-b/tools/serve.mjs"
+    },
+    {
+     "to": "tools/tags-look.mjs",
+     "bytes": 2199,
+     "sha256": "c6f38e0d91458328c5173ba411f35c912ed7e7b52e74cabfffe432ba26cf7c2e",
+     "from": "here:room-a-groundwork/tools/tags-look.mjs"
+    },
+    {
+     "to": "tools/tile.py",
+     "bytes": 543,
+     "sha256": "9a6ff7dcae4e55346689bce0ff199f05a3317a73648557e53eba4ecc95781e27",
+     "from": "here:room-b/tools/tile.py"
+    },
+    {
+     "to": "tools/visit-sheet.mjs",
+     "bytes": 3074,
+     "sha256": "f4a77dc38ec621a076fd3acc8139ec4557ebdf7c38d49343784ac85bbf87f9cc",
+     "from": "here:room-a-groundwork/tools/visit-sheet.mjs"
+    },
+    {
+     "to": "tools/work-sheet.mjs",
+     "bytes": 1767,
+     "sha256": "07e4cadccc04b51d3fe9a0a9074b25b4bac9fc13637db8b94bfbaeb788f1de56",
+     "from": "here:room-a-groundwork/tools/work-sheet.mjs"
+    },
+    {
+     "to": "tools/ref/gestures.mjs",
+     "bytes": 19192,
+     "sha256": "626e0b74fba44d055f0ea79777f4be475fd3998b9bff184ce8ff92b6770fe7c4",
+     "from": "repo:design/board-motion/figures/gestures.mjs"
+    }
+   ]
+  },
+  "room-a-view-a": {
+   "what": "Room A’s view A, from Vega’s place: Lyra at the floor hatch, Echo at the electrical cabinet, Mira on the open deck, their visits to the food unit, and the walkers’ name tags. It is laid over Room B’s files: what it does not change, it takes from them",
+   "page": {
+    "title": "Room A View A",
+    "version": null
+   },
+   "state": "built and checked on 19 November 2026; not yet reviewed by the owner. Its page is not published. The Lead ruled its name tag rules that day and closed them",
+   "links": {
+    "page/people": "../module"
+   },
+   "counts": {
+    "workingFiles": 121,
+    "keptHere": 52,
+    "keptHereBytes": 572200,
+    "fromRoomBHere": 36,
+    "namedInTheRepository": 30,
+    "atPr284": 3
+   },
+   "files": [
+    {
+     "to": "module/crew-drawing/crew.mjs",
+     "bytes": 4461,
+     "sha256": "108685e795f20100e9fdbba4d03d15a9825487d761a469e6cbf62a2a8697d0c0",
+     "from": "repo:apps/game/hosted/crew-drawing/crew.mjs"
+    },
+    {
+     "to": "module/crew-drawing/figure.mjs",
+     "bytes": 21953,
+     "sha256": "fcaa9fd62acb2f2a0378c63605ab52450cced0d10591c2ca786af422f6c0f968",
+     "from": "repo:apps/game/hosted/crew-drawing/figure.mjs"
+    },
+    {
+     "to": "module/crew-drawing/head.mjs",
+     "bytes": 17474,
+     "sha256": "d4ac83d8782c3e03938b4ea70888491db701c5dfcfde0b994db7fbed92d66290",
+     "from": "repo:apps/game/hosted/crew-drawing/head.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/atlas.mjs",
+     "bytes": 30507,
+     "sha256": "33e1c9250ab863bfa3cf9cddc40275b296938b4c8fa3c82db8abf68d1943b268",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/atlas.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/echo.mjs",
+     "bytes": 40030,
+     "sha256": "8f11f3764ce45676f11d5d56bae0ef6d72c081a888245696e1455c799a023a15",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/echo.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/juno.mjs",
+     "bytes": 46613,
+     "sha256": "4aa9f9600b1413ee8e2d55923be0ccfbe0c94e6624e438ecb435c5a46fe9e0ad",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/juno.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/lyra.mjs",
+     "bytes": 42149,
+     "sha256": "39e6609847417994edf7c17ce25e46a0d9a349654cb02790e7b7f5a20ffa44d1",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/lyra.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/mira.mjs",
+     "bytes": 35214,
+     "sha256": "8e410ed0422df3a8da91109d7770637680da7e3d2bb53b323c38314a14b8da69",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/mira.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/nova.mjs",
+     "bytes": 34031,
+     "sha256": "cf3304025eb6243d2aacfaaece05d027c5733569b671b6463e71972c531c43d6",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/nova.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/orion.mjs",
+     "bytes": 49085,
+     "sha256": "7c0a2053f250ba030fe4aac4cb16e7334ec5b14379cc8333f61498d2e4fd25b5",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/orion.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/rigel.mjs",
+     "bytes": 61854,
+     "sha256": "ec5b2197530c581d8eaa7dbb1152ad795c7118993f6f374108f09f2fcbc5cf5f",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/rigel.mjs"
+    },
+    {
+     "to": "module/crew-drawing/heads/vega.mjs",
+     "bytes": 56738,
+     "sha256": "99bf51b375c60b857fd71a36433b84e1a4e767da6366752aa08ed1277ed8c4ff",
+     "from": "repo:apps/game/hosted/crew-drawing/heads/vega.mjs"
+    },
+    {
+     "to": "module/crew-drawing/ink.mjs",
+     "bytes": 16592,
+     "sha256": "53787159af457c1c4e41cc9ce7567f14b154149fcdbe986b27b6aae3b8f2966e",
+     "from": "repo:apps/game/hosted/crew-drawing/ink.mjs"
+    },
+    {
+     "to": "module/crew-drawing/motion.mjs",
+     "bytes": 6640,
+     "sha256": "fe753aa1be111f99e98ef146e0c648d1f9e6b3f9726e312ca38bcc3be040c5fe",
+     "from": "repo:apps/game/hosted/crew-drawing/motion.mjs"
+    },
+    {
+     "to": "module/repo/apps/game/hosted/board-v2-drawing/lighting.mjs",
+     "bytes": 13352,
+     "sha256": "35134c4966b508f2a7b09931844f0f09eb07c4da8900c7fc9f35571ee5231e83",
+     "from": "repo:apps/game/hosted/board-v2-drawing/lighting.mjs"
+    },
+    {
+     "to": "module/repo/apps/game/hosted/board-v2-drawing/scene-kit.mjs",
+     "bytes": 8277,
+     "sha256": "055640dad54bbc1b8b0be409e9a694acf8c02ead44feaaa2c0b07a10a1322e46",
+     "from": "repo:apps/game/hosted/board-v2-drawing/scene-kit.mjs"
+    },
+    {
+     "to": "module/repo/design/phone-ui/components/room-scene/ambient.css",
+     "bytes": 6802,
+     "sha256": "dc806a04b5ac2cbed19faa8160ac862033b5ab761831d86484ca9249fb7698bb",
+     "from": "git:design/phone-ui/components/room-scene/ambient.css",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "6326f01835ecf8fe43bbb5b45c966e1da4152400"
+    },
+    {
+     "to": "module/repo/design/phone-ui/components/room-scene/ambient.mjs",
+     "bytes": 52161,
+     "sha256": "eeeb8e886dc2088c779f8dbfcf9833b39248b6d34c1d0815789585aa32e348a7",
+     "from": "git:design/phone-ui/components/room-scene/ambient.mjs",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "ac73c36c4be4e46533c9d41fa4529e4a9e8ceaa4"
+    },
+    {
+     "to": "module/room-a-views/carried.mjs",
+     "bytes": 1743,
+     "sha256": "ecc8f6d5ab097991647e988211477092d616eb3f6a8bbce1cdf79b9561daca81",
+     "from": "here:room-a-view-a/module/room-a-views/carried.mjs"
+    },
+    {
+     "to": "module/room-a-views/furniture-a.mjs",
+     "bytes": 6428,
+     "sha256": "76d8ea44e1a08c6559aeb587d1c663a16cef5177e3752ed9b038bbafccf6bc0c",
+     "from": "here:room-a-view-a/module/room-a-views/furniture-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/measured-a.mjs",
+     "bytes": 715,
+     "sha256": "78c1c0eed6a0f2b8bdaffe92fad0d79e8d0483b7f24e077e7ddc84c94b1bf446",
+     "from": "here:room-a-view-a/module/room-a-views/measured-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/people-a.mjs",
+     "bytes": 22241,
+     "sha256": "ec7596eba46a060a636a067e0ae042c609ba933a746fea2973368159228eb416",
+     "from": "here:room-a-view-a/module/room-a-views/people-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/stations-a.mjs",
+     "bytes": 30388,
+     "sha256": "fa2a8891be1ac9d61636df48226f06e1d0a9bdea9459410572e195362c4a6e16",
+     "from": "here:room-a-view-a/module/room-a-views/stations-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/tones-a.mjs",
+     "bytes": 1499,
+     "sha256": "d4b14b282ffda19b5feb6bbd0d38908cd2c8d36aab026e329d2f5e33a758a6aa",
+     "from": "here:room-a-view-a/module/room-a-views/tones-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/views-a.mjs",
+     "bytes": 2364,
+     "sha256": "0a0e19942f64db8b8be1ff0fb637172f22c350b5413cc7ba4597df5e8395ee7e",
+     "from": "here:room-a-view-a/module/room-a-views/views-a.mjs"
+    },
+    {
+     "to": "module/room-a-views/visits-a.mjs",
+     "bytes": 44089,
+     "sha256": "97f7d144d122a3d958ce015f5e55cd34988589eeea883a3945d3dd3a3a5b9198",
+     "from": "here:room-a-view-a/module/room-a-views/visits-a.mjs"
+    },
+    {
+     "to": "module/room-b-people/draw.mjs",
+     "bytes": 14656,
+     "sha256": "153da42ecd03720a02b9ead89175c3dcd7e66ee48a6126f558e8d16c4f31b390",
+     "from": "here:room-b/module/room-b-people/draw.mjs"
+    },
+    {
+     "to": "module/room-b-people/ground.mjs",
+     "bytes": 8291,
+     "sha256": "494c352ec23fb8544bf2825780656f86d2f21d80a677dd1e7cd7794544a723e4",
+     "from": "here:room-a-view-a/module/room-b-people/ground.mjs"
+    },
+    {
+     "to": "module/room-b-people/heads.mjs",
+     "bytes": 29691,
+     "sha256": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+     "from": "here:room-b/module/room-b-people/heads.mjs"
+    },
+    {
+     "to": "module/room-b-people/lib.mjs",
+     "bytes": 577,
+     "sha256": "8c504195e6f9e9f9749610f3513d5d1f75f7309c031b4d3e3af289d1b22b70aa",
+     "from": "here:room-b/module/room-b-people/lib.mjs"
+    },
+    {
+     "to": "module/room-b-people/lit.mjs",
+     "bytes": 35101,
+     "sha256": "e840eead431a7da3462f1fcfeef803ead96826ec320f44e808723bb4a2448f28",
+     "from": "here:room-b/module/room-b-people/lit.mjs"
+    },
+    {
+     "to": "module/room-b-people/measured.mjs",
+     "bytes": 909,
+     "sha256": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+     "from": "here:room-b/module/room-b-people/measured.mjs"
+    },
+    {
+     "to": "module/room-b-people/mount.mjs",
+     "bytes": 8158,
+     "sha256": "c150d00e1afcf97e48e382893c5ea966147c383e8dfb3fdc07db992929d0eaea",
+     "from": "here:room-b/module/room-b-people/mount.mjs"
+    },
+    {
+     "to": "module/room-b-people/poses.mjs",
+     "bytes": 11097,
+     "sha256": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+     "from": "here:room-b/module/room-b-people/poses.mjs"
+    },
+    {
+     "to": "module/room-b-people/turn.mjs",
+     "bytes": 25227,
+     "sha256": "d3443c26f21e2b8ccc15e85ec954cd6b93ad6953582954277e6f542fc8f35172",
+     "from": "here:room-b/module/room-b-people/turn.mjs"
+    },
+    {
+     "to": "module/room-b-views/at-capsule.mjs",
+     "bytes": 17928,
+     "sha256": "cfc5339ae0fe119e450ba9275b6f559a651dfde77fa741651efb5470cce284a5",
+     "from": "here:room-a-view-a/module/room-b-views/at-capsule.mjs"
+    },
+    {
+     "to": "module/room-b-views/camera.mjs",
+     "bytes": 7464,
+     "sha256": "b229065756bc5e5c3d951fff5101ba900cbcbb2e7b65b8f3c07a2de398e19ba3",
+     "from": "here:room-a-view-a/module/room-b-views/camera.mjs"
+    },
+    {
+     "to": "module/room-b-views/capsule-parts.mjs",
+     "bytes": 10013,
+     "sha256": "0fd9c5455a78d9ea9e38cee0df0a9570693c639896cb706cd93b2fb4b702442f",
+     "from": "here:room-b/module/room-b-views/capsule-parts.mjs"
+    },
+    {
+     "to": "module/room-b-views/furniture.mjs",
+     "bytes": 6336,
+     "sha256": "c19bcf9993e11c71a5fed9b34f765515c49c806304babcc584eb875d96183b8e",
+     "from": "here:room-b/module/room-b-views/furniture.mjs"
+    },
+    {
+     "to": "module/room-b-views/heads-chosen.mjs",
+     "bytes": 6318,
+     "sha256": "b3f4095140457088f4c44552cf0a3e60294f5c4140398eb95555f71634fa3275",
+     "from": "here:room-b/module/room-b-views/heads-chosen.mjs"
+    },
+    {
+     "to": "module/room-b-views/heads-more.mjs",
+     "bytes": 6693,
+     "sha256": "0d0c7dd36c3ce13390af03abaa2c0dbe046d6b98ee32e9e7953a6db033aed1df",
+     "from": "here:room-b/module/room-b-views/heads-more.mjs"
+    },
+    {
+     "to": "module/room-b-views/lighting.mjs",
+     "bytes": 4029,
+     "sha256": "17350a21bf1536fc4890705fae1331730141660101fa62dc4367b3326faf9187",
+     "from": "here:room-a-view-a/module/room-b-views/lighting.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-b.mjs",
+     "bytes": 955,
+     "sha256": "2bb87fc43db4fa4c556eb116c52c4dcccecb75d1326e81b69bb785d019153c4d",
+     "from": "here:room-b/module/room-b-views/measured-b.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-c.mjs",
+     "bytes": 954,
+     "sha256": "a82e20375df17de32a1dd5cc7e35d8b5a15273785c349888a4521ac24f5f64c7",
+     "from": "here:room-b/module/room-b-views/measured-c.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-d.mjs",
+     "bytes": 923,
+     "sha256": "cf1a09a505c8cf484bacb7659749c19a76888a2a2634ca137141cdead70941f4",
+     "from": "here:room-b/module/room-b-views/measured-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/measured-e.mjs",
+     "bytes": 952,
+     "sha256": "464eb400a54237423b964c5be2960b156684b50d27395ca5bed6a197279e6b5d",
+     "from": "here:room-b/module/room-b-views/measured-e.mjs"
+    },
+    {
+     "to": "module/room-b-views/people-d.mjs",
+     "bytes": 13533,
+     "sha256": "25d0172afdce3f92a03ccf58a101be610e052e6e214e73b29c9c5a95cbd9ee18",
+     "from": "here:room-b/module/room-b-views/people-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/screen.mjs",
+     "bytes": 5744,
+     "sha256": "c6367267fed8562f1fc297d8ed5e1589e589e2750f97745d40355c2d1fe11990",
+     "from": "here:room-b/module/room-b-views/screen.mjs"
+    },
+    {
+     "to": "module/room-b-views/skylight.mjs",
+     "bytes": 12396,
+     "sha256": "101572ed782ecc76413c2a957d5efb3bdab7f60979103ecaeb186a931c545dd9",
+     "from": "here:room-b/module/room-b-views/skylight.mjs"
+    },
+    {
+     "to": "module/room-b-views/station.mjs",
+     "bytes": 14235,
+     "sha256": "15477f9e0cc6e759bb2ec8be6bd073348018f5df663e7264a24b077cf04d6406",
+     "from": "here:room-a-view-a/module/room-b-views/station.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-b.mjs",
+     "bytes": 12362,
+     "sha256": "e70495c6b1ec334758f134a0da3dbbad7c2b6316d4f57d72f364fe4fac69f5f1",
+     "from": "here:room-b/module/room-b-views/stations-b.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-c.mjs",
+     "bytes": 10694,
+     "sha256": "d469254301c3c5ec3e7d032733895d994e67b0274841dc8bd294a8cad40039c9",
+     "from": "here:room-b/module/room-b-views/stations-c.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-d.mjs",
+     "bytes": 5552,
+     "sha256": "09a93143995a0bbc20cbe914667d7c033f9dfd6c8102fc776cd4f3bf0c5e9641",
+     "from": "here:room-b/module/room-b-views/stations-d.mjs"
+    },
+    {
+     "to": "module/room-b-views/stations-e.mjs",
+     "bytes": 11021,
+     "sha256": "a6b84a80881afe82831e1c9c7a4e5812898dd6f8977551d0d6e230ce3a64b51e",
+     "from": "here:room-b/module/room-b-views/stations-e.mjs"
+    },
+    {
+     "to": "module/room-b-views/views.mjs",
+     "bytes": 7077,
+     "sha256": "d4c4a800195f2a60845165ade4fcc18cac909201afc22997e7b2359e638f46c3",
+     "from": "here:room-b/module/room-b-views/views.mjs"
+    },
+    {
+     "to": "module/room-b-views/visit-plan.mjs",
+     "bytes": 4423,
+     "sha256": "ae701363818b33dc357575f8dd920e201a6e0f3d57eb4f2931d25a7c8acc7d91",
+     "from": "here:room-b/module/room-b-views/visit-plan.mjs"
+    },
+    {
+     "to": "module/room-b-views/visits-data.mjs",
+     "bytes": 63081,
+     "sha256": "d76e7352068fbc82a4eed85ce845c8ad071d210cd4114edbb5a3e469f6b9ef9a",
+     "from": "here:room-b/module/room-b-views/visits-data.mjs"
+    },
+    {
+     "to": "module/room-b-views/walker.mjs",
+     "bytes": 27787,
+     "sha256": "ba68ad4fad9f20ad2089259ab07d9ceeeb9caa2bfc25a8dd5b2f1c18960bac65",
+     "from": "here:room-b/module/room-b-views/walker.mjs"
+    },
+    {
+     "to": "module/room-b-visit/capsule.mjs",
+     "bytes": 12797,
+     "sha256": "e305607fd7b555508ad83f212f9729000b005193203319d4baa6a10112846cba",
+     "from": "here:room-b/module/room-b-visit/capsule.mjs"
+    },
+    {
+     "to": "module/room-b-visit/player.mjs",
+     "bytes": 9625,
+     "sha256": "5442c32a4a201b95536b9b3c8106f9058e31f5f3dbb5af8a5a547d452b847568",
+     "from": "here:room-b/module/room-b-visit/player.mjs"
+    },
+    {
+     "to": "module/room-b-visit/stage.mjs",
+     "bytes": 7182,
+     "sha256": "06523abe8acd36a0270a3e06bb9b7ef5a842b7f05a46e56171c65bbd874c1b07",
+     "from": "here:room-b/module/room-b-visit/stage.mjs"
+    },
+    {
+     "to": "module/room-b-visit/stand.mjs",
+     "bytes": 6006,
+     "sha256": "e0fb798735098897520f24143a4a8bdb0edee657a7f8ac24f563e0982dde6a97",
+     "from": "here:room-b/module/room-b-visit/stand.mjs"
+    },
+    {
+     "to": "module/room-b-visit/visit.mjs",
+     "bytes": 11217,
+     "sha256": "befd0e7951141bc3cdbbd5d3d7dd45e8d3acd380caf28e23a47bb364c12f7ee9",
+     "from": "here:room-b/module/room-b-visit/visit.mjs"
+    },
+    {
+     "to": "module/room-b-visit/visitor.mjs",
+     "bytes": 10466,
+     "sha256": "33529201568f522a50bf09e3545f5b8cba9ece07e59f105a41a6ae30d378a348",
+     "from": "here:room-b/module/room-b-visit/visitor.mjs"
+    },
+    {
+     "to": "module/room-b-visit/walk.mjs",
+     "bytes": 12355,
+     "sha256": "642e29ba4c6d5e1c5ca94e6e3116eb4fbe0074f562c6921f6e468c120229dbfb",
+     "from": "here:room-b/module/room-b-visit/walk.mjs"
+    },
+    {
+     "to": "module/scene-drawing/body.mjs",
+     "bytes": 11327,
+     "sha256": "82762010294c652f13a592a3f6de9117400bc18df414557492bec47b7d84b513",
+     "from": "repo:apps/game/hosted/scene-drawing/body.mjs"
+    },
+    {
+     "to": "module/scene-drawing/crew.mjs",
+     "bytes": 12836,
+     "sha256": "d2147b981140504d47d2fecfbcf0d2efd5860cfe4929d2e3238173289ac8a093",
+     "from": "repo:apps/game/hosted/scene-drawing/crew.mjs"
+    },
+    {
+     "to": "module/scene-drawing/parts.mjs",
+     "bytes": 5744,
+     "sha256": "7f14f7a93d5d7b5d9f99f07e6e53c2d0edc562b9e080005c926cf7435b91f742",
+     "from": "repo:apps/game/hosted/scene-drawing/parts.mjs"
+    },
+    {
+     "to": "module/scene-drawing/rig.mjs",
+     "bytes": 8639,
+     "sha256": "e73d4815b8d5afb457fad712c97136bb69384176c8e7e6335f89d101f63dad5d",
+     "from": "repo:apps/game/hosted/scene-drawing/rig.mjs"
+    },
+    {
+     "to": "page/checks.mjs",
+     "bytes": 5707,
+     "sha256": "eabd7b7eccd0bc5f1489ac43cb8b104966dd7a579fe7a931935568f950d68c26",
+     "from": "here:room-b/page/checks.mjs"
+    },
+    {
+     "to": "page/dev.html",
+     "bytes": 17153,
+     "sha256": "b85932bb04c5d4bb6e28d0bf6d3a752b80cee5b6f8f094a66d4178e2ebdddf0e",
+     "from": "here:room-a-view-a/page/dev.html"
+    },
+    {
+     "to": "page/director.mjs",
+     "bytes": 10859,
+     "sha256": "11a19268e48f2aefcd3ff60f9b461e3622856965872852991821f9fc3b0e6735",
+     "from": "here:room-a-view-a/page/director.mjs"
+    },
+    {
+     "to": "page/overlay.mjs",
+     "bytes": 34169,
+     "sha256": "5215ff40ab93bf6310a7b7122e70554906dbe42410e5632e3bdd0df18585e62f",
+     "from": "here:room-a-view-a/page/overlay.mjs"
+    },
+    {
+     "to": "page/rooms/A/RA-A-3-C-electrical-cabinet.png",
+     "bytes": 110306,
+     "sha256": "7e07daae05939ca8f3ca0e46a21ac8fb647694223ecc43494a2b2eb85e95630c",
+     "from": "repo:design/room-views/room-a/view-a/layers/RA-A-3-C-electrical-cabinet.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: the cabinet’s lifted layer with its right frame drawn in code by the Rooms builder (kit/sheet/frameA.py; frame-A.json gives this sha256)"
+    },
+    {
+     "to": "page/rooms/A/RA-A-3-E-floor-hatch.png",
+     "bytes": 148323,
+     "sha256": "6ef83dd1e1dad1cd437b2dd718649c84eb25c56d65f4f8dc69b91f685eee706e",
+     "from": "repo:design/room-views/room-a/view-a/layers/RA-A-3-E-floor-hatch.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: a layer lifted from the plate’s step picture; named by the lift records RA-A-3-lift.json and RA-A-4-lift3.json"
+    },
+    {
+     "to": "page/rooms/A/RA-A-3-E-hatch-lid.png",
+     "bytes": 60468,
+     "sha256": "eb26c4e069e1ae554f802ec786f2b703e1b6bc6cdd1c2f2681b3b067fe7485a4",
+     "from": "repo:design/room-views/room-a/view-a/layers/RA-A-3-E-hatch-lid.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: a layer lifted from the plate’s step picture; named by the lift records RA-A-3-lift.json and RA-A-4-lift3.json"
+    },
+    {
+     "to": "page/rooms/A/RA-A-3-E-toolbox.png",
+     "bytes": 98700,
+     "sha256": "3be9daaeb9481575a589899e8374b3a6138de635e80a5d618ce3af41aed0faee",
+     "from": "repo:design/room-views/room-a/view-a/layers/RA-A-3-E-toolbox.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: a layer lifted from the plate’s step picture; named by the lift records RA-A-3-lift.json and RA-A-4-lift3.json"
+    },
+    {
+     "to": "page/rooms/A/RA-A-4-wall-food-capsule.png",
+     "bytes": 37689,
+     "sha256": "c5e2814616a0634cb1f2c34c5b626f0dcfe48188c14b00ec38c9f10ef353178f",
+     "from": "repo:design/room-views/room-a/view-a/layers/RA-A-4-wall-food-capsule.png",
+     "aiGenerated": true,
+     "note": "AI-generated image: a layer lifted from the plate’s step picture; named by the lift records RA-A-3-lift.json and RA-A-4-lift3.json"
+    },
+    {
+     "to": "page/rooms/A/geo-A.json",
+     "bytes": 7747,
+     "sha256": "0599f6fba92fdc34c4244f126006c3c189ad5f8bfd4b2ff850a8df646c15bac3",
+     "from": "repo:design/room-views/room-a/view-a/data/geo-A.json"
+    },
+    {
+     "to": "page/rooms/A/img/ra-A-4-frame.png",
+     "bytes": 2774796,
+     "sha256": "1484be0b33a96dfb111270b2bd4febf4c2fb5f772d4ae8cc77ba6ea3f30c41ae",
+     "from": "repo:design/room-views/room-a/view-a/ra-A-4-frame.png"
+    },
+    {
+     "to": "page/rooms/A/layers.json",
+     "bytes": 4195,
+     "sha256": "1cc2870d2f96268c948a1244c9fbad0d2a02124836419331becb7382e6efb4ec",
+     "from": "here:room-a-view-a/rooms/A/layers.json"
+    },
+    {
+     "to": "page/rooms/A/marks-A.json",
+     "bytes": 4274,
+     "sha256": "d771118c3073246ea119a516827c1184f309eb43abd4c4682a0b639a24ad2c96",
+     "from": "repo:design/room-views/room-a/view-a/data/marks-A.json"
+    },
+    {
+     "to": "page/rooms/A/occlusion.json",
+     "bytes": 3894,
+     "sha256": "ff94382616845a7cc2ddbcb87a73dd2eb3fb545244813a29c30119c11073037d",
+     "from": "repo:design/room-views/room-a/view-a/data/occlusion.json"
+    },
+    {
+     "to": "page/rooms/A/scene.json",
+     "bytes": 11076,
+     "sha256": "962b689f8f79a9550498f6f9a013ab39decbb8c94254c43819902547d93b3945",
+     "from": "repo:design/room-views/room-a/view-a/data/scene.json"
+    },
+    {
+     "to": "page/stage-a.mjs",
+     "bytes": 16861,
+     "sha256": "7852ad692836ef8bb0e32ec7530929e55859280c9dc0baf677c246d9367d8df4",
+     "from": "here:room-a-view-a/page/stage-a.mjs"
+    },
+    {
+     "to": "page/tag-layout.mjs",
+     "bytes": 5872,
+     "sha256": "5c4ae200af6c6fce62302ea56a33a27ce57dac5afd3bd2e96d48e9445d706821",
+     "from": "git:design/phone-ui/components/tag-layout.mjs",
+     "commit": "5f1b1c83f506ea9338dcfc6fdf52954a0967a52c",
+     "blob": "86a1a1703670fe8bb1f90db5a9754c72c38a2fe0"
+    },
+    {
+     "to": "page/template.html",
+     "bytes": 16488,
+     "sha256": "c6869ffead94eeaafb51333857affd21aacc7cb8acbf0c389a07209b188c6558",
+     "from": "here:room-a-view-a/page/template.html"
+    },
+    {
+     "to": "page/view-a-app.mjs",
+     "bytes": 22085,
+     "sha256": "2953807d81908b68aa54b560163eaa3d33e0e5707a455fd70a9377de5cc6f921",
+     "from": "here:room-a-view-a/page/view-a-app.mjs"
+    },
+    {
+     "to": "records/check.json",
+     "bytes": 83754,
+     "sha256": "39e64430727b0093039a5ae48d7a85b4ac096437a432b19ea92020bc6390360b",
+     "from": "here:room-a-view-a/records/check.json"
+    },
+    {
+     "to": "records/cost.json",
+     "bytes": 3121,
+     "sha256": "92038275bcc629ab6428df1a280af8240b4abaf73aa2c05dad321bba8889bd7a",
+     "from": "here:room-a-view-a/records/cost.json"
+    },
+    {
+     "to": "records/face.json",
+     "bytes": 4917,
+     "sha256": "39d3fef9677caab1155bfdab708c49f9a8841197715abd2dafcba9ce5774e77b",
+     "from": "here:room-a-view-a/records/face.json"
+    },
+    {
+     "to": "records/guard-test.txt",
+     "bytes": 126,
+     "sha256": "a85c5db306d78f5f7ba18dd4422b3930a400793b1af79fdaa37b43c0cbc70109",
+     "from": "here:room-a-view-a/records/guard-test.txt"
+    },
+    {
+     "to": "records/measure.json",
+     "bytes": 10835,
+     "sha256": "cf710ab0f8e85a480643cbc93bdda4fe8dd0e2b174a3d9b45e203c19a9af5d70",
+     "from": "here:room-a-view-a/records/measure.json"
+    },
+    {
+     "to": "tools/build-view-a.mjs",
+     "bytes": 38991,
+     "sha256": "ebb47d237fe7d734b0baaf21e0bbf327409ac0b9ad8dcb358e9c7f5af0bef1f3",
+     "from": "here:room-a-view-a/tools/build-view-a.mjs"
+    },
+    {
+     "to": "tools/check-a.mjs",
+     "bytes": 34140,
+     "sha256": "618870b673cb463e4181e2a380b27ce9cfc75e8fec727ba7fb6866c0044df446",
+     "from": "here:room-a-view-a/tools/check-a.mjs"
+    },
+    {
+     "to": "tools/cost-a.mjs",
+     "bytes": 9724,
+     "sha256": "7bce3727316e21f96f1ccc50fbafa52b26eeccabd1a8d2a38f5c29206e156c47",
+     "from": "here:room-a-view-a/tools/cost-a.mjs"
+    },
+    {
+     "to": "tools/crop.py",
+     "bytes": 1048,
+     "sha256": "cc9a6f1296f2be1f9db900f410df1871dae1e07f5844237529163d52f4862d7e",
+     "from": "here:room-a-view-a/tools/crop.py"
+    },
+    {
+     "to": "tools/echo-hands.js",
+     "bytes": 3124,
+     "sha256": "1d8730e57e3622e915d1e7c0e8fb37df7b88a662a2185799499e3aa7f7069439",
+     "from": "here:room-a-view-a/tools/echo-hands.js"
+    },
+    {
+     "to": "tools/face-clear-a.mjs",
+     "bytes": 7507,
+     "sha256": "010ab20e82495a1d8ff7d743c3fe1aea8e63eac586637c01dcaeaeba0066bf7a",
+     "from": "here:room-a-view-a/tools/face-clear-a.mjs"
+    },
+    {
+     "to": "tools/files-view-a.mjs",
+     "bytes": 3185,
+     "sha256": "f8de471dc7cef40f98b13dca2648da1ff195191f475621841644bade8b89d215",
+     "from": "here:room-a-view-a/tools/files-view-a.mjs"
+    },
+    {
+     "to": "tools/fit-a.mjs",
+     "bytes": 2724,
+     "sha256": "d8a4b450def8e7fc18d1bd00a29471fcc987da7617f909000ba2c261989122cb",
+     "from": "here:room-a-view-a/tools/fit-a.mjs"
+    },
+    {
+     "to": "tools/guard-test.mjs",
+     "bytes": 14148,
+     "sha256": "93fb84343833e996e750c9d0af12b3e550d5c934a368d05ce69d656516829f56",
+     "from": "here:room-a-view-a/tools/guard-test.mjs"
+    },
+    {
+     "to": "tools/jaw.js",
+     "bytes": 1344,
+     "sha256": "87c6cfc228089fd8551b32d282cf3d2ac0d8a2cc4b1c8a509f075688bfb50eaa",
+     "from": "here:room-a-view-a/tools/jaw.js"
+    },
+    {
+     "to": "tools/look-a.html",
+     "bytes": 935,
+     "sha256": "723913009cca3a751d898e55213fb83cec846a446d9200b505982c0528095a7d",
+     "from": "here:room-a-view-a/tools/look-a.html"
+    },
+    {
+     "to": "tools/look-a.mjs",
+     "bytes": 1841,
+     "sha256": "2f1956d095e39c5db2d329b448ed816aabeb2821ce363850e5e7587bd236246f",
+     "from": "here:room-a-view-a/tools/look-a.mjs"
+    },
+    {
+     "to": "tools/make-room-a.mjs",
+     "bytes": 7503,
+     "sha256": "80ae8e5952ac9428af0ed3e9403eb5cd0b21c51fcb20c148bd1d6fdaea437459",
+     "from": "here:room-a-view-a/tools/make-room-a.mjs"
+    },
+    {
+     "to": "tools/measure-a.html",
+     "bytes": 3150,
+     "sha256": "61cb3d373e2eaa5e71d63b51edbb8ac90cf6a8a4b2fea5591fd94fcb090f81c4",
+     "from": "here:room-a-view-a/tools/measure-a.html"
+    },
+    {
+     "to": "tools/measure-a.mjs",
+     "bytes": 9077,
+     "sha256": "72f1bb297b9bb143a94d9777d186ec09db71a8a20b1ab2f7e79b5bb611554181",
+     "from": "here:room-a-view-a/tools/measure-a.mjs"
+    },
+    {
+     "to": "tools/measure-painting.py",
+     "bytes": 8007,
+     "sha256": "863521740fa52f3c0fc5457566b349b6af46b107e7437670ae7d50834b105115",
+     "from": "here:room-a-view-a/tools/measure-painting.py"
+    },
+    {
+     "to": "tools/moments-a.mjs",
+     "bytes": 2425,
+     "sha256": "73fcde2a1b370be4425ed2b520a15e19d53b06299807d1cddf76416a8b87714e",
+     "from": "here:room-a-view-a/tools/moments-a.mjs"
+    },
+    {
+     "to": "tools/page-look-a.mjs",
+     "bytes": 2829,
+     "sha256": "53fc556e9857bb2c08fc364489884883ef74e973dca96f4e8a9cfbafac216537",
+     "from": "here:room-a-view-a/tools/page-look-a.mjs"
+    },
+    {
+     "to": "tools/png.mjs",
+     "bytes": 2017,
+     "sha256": "2c85e1b4a5b0d9815ede3584d976d4fa8851489896677c0aa7c3b2e060d16184",
+     "from": "here:room-a-view-a/tools/png.mjs"
+    },
+    {
+     "to": "tools/run-a.sh",
+     "bytes": 3181,
+     "sha256": "2a2dde7b8d92b932203154e913222bf5a0e006f157a068523e5fac70d8258e4f",
+     "from": "here:room-a-view-a/tools/run-a.sh"
+    },
+    {
+     "to": "tools/section-look-a.mjs",
+     "bytes": 2793,
+     "sha256": "a535d0643f5aba2f85a369eaf18cbcc281951f638dfac59fa4acefc10d255629",
+     "from": "here:room-a-view-a/tools/section-look-a.mjs"
+    },
+    {
+     "to": "tools/serve.mjs",
+     "bytes": 2229,
+     "sha256": "6140cac8a8497a84898420f78098695e8ea9ca195db70eb843e983c38702bb72",
+     "from": "here:room-b/tools/serve.mjs"
+    },
+    {
+     "to": "tools/shots-a.mjs",
+     "bytes": 7985,
+     "sha256": "bc08fd977fbcc9729b94159aa4d50219202e2ae8bf9eade0590aa3ad9d9f7391",
+     "from": "here:room-a-view-a/tools/shots-a.mjs"
+    },
+    {
+     "to": "tools/tag-raw-a.mjs",
+     "bytes": 3603,
+     "sha256": "635dc3665fb4edf151ea16a9e85d6469892f3026c8eb7ece8bf16f7fa431bbfb",
+     "from": "here:room-a-view-a/tools/tag-raw-a.mjs"
+    },
+    {
+     "to": "tools/take-room-a.mjs",
+     "bytes": 6288,
+     "sha256": "ac6302bc68a82e508d49b5ec4c824bba09972056b3748e31229d98d720f72c69",
+     "from": "here:room-a-view-a/tools/take-room-a.mjs"
+    },
+    {
+     "to": "tools/tones.py",
+     "bytes": 2256,
+     "sha256": "95b46c67366f4ae44f10f1718e277249d59a6cefb88420822506129a05d34bc4",
+     "from": "here:room-a-view-a/tools/tones.py"
+    },
+    {
+     "to": "tools/unit-hands.js",
+     "bytes": 3400,
+     "sha256": "7b988f25e3fc6aeba2cf2f982465c955803bac1dde230585d3b64540e7f31833",
+     "from": "here:room-a-view-a/tools/unit-hands.js"
+    },
+    {
+     "to": "tools/visit-sheet-a.mjs",
+     "bytes": 2998,
+     "sha256": "9bd5745a50efecfe9ed4294efcc7a540ce917e02e47011acc022ac03f52f5485",
+     "from": "here:room-a-view-a/tools/visit-sheet-a.mjs"
+    }
+   ]
+  }
+ }
+}
