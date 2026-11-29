@@ -23,7 +23,7 @@ Each page ran from a working folder that mixed three kinds of file. Only the fir
    - The game's crew drawing, scene drawing and board lighting, under `apps/game/hosted/`.
    - The board motion's gestures, `design/board-motion/figures/gestures.mjs`.
    - The rooms' plates, bands, masks and data, under `design/room-views/room-a/` and `room-b/`.
-3. **Named at PR #284's head, not copied:** three files of the room scene that are not on `main` yet: `ambient.mjs`, `ambient.css` and `tag-layout.mjs`. The component keeps its one source.
+3. **Named in PR #284 at commit `5f1b1c83`, not copied:** three files of the room scene that are not on `main` yet: `ambient.mjs`, `ambient.css` and `tag-layout.mjs`. They are the same blobs as at `0595c51b`, that PR's head on 29 November 2026. The component keeps its one source.
 
 [`manifest.json`](manifest.json) lists every file of each working folder: where it goes, where its bytes are, its size and its sha256. [`assemble.mjs`](assemble.mjs) checks them and lays a set out as its tools expect it.
 
@@ -31,7 +31,7 @@ Each page ran from a working folder that mixed three kinds of file. Only the fir
 # Check: every file is where the manifest says, with the sha256 it says. Node only.
 node design/room-views/people/assemble.mjs --check
 
-# Lay the sets out in a new folder, one folder a set. Fetch PR #284's head first, for its three files.
+# Lay the sets out in a new folder, one folder a set. Fetch PR #284 first, for its three files.
 git fetch origin pull/284/head
 node design/room-views/people/assemble.mjs "$WORK"
 ```
@@ -40,7 +40,7 @@ A set laid out is its page's working folder: `page/` (with `page/people` linked 
 
 **The files are kept byte for byte.** Many of them say in their first lines that "nothing here is in the repository" and that these are test pages only. That was so when they ran. The lines stay, so that the files remain the ones that were checked and, for Room B, the ones the owner accepted.
 
-| | Working files | Kept here | Taken from `room-b/` here | Named in the repository | At PR #284's head |
+| | Working files | Kept here | Taken from `room-b/` here | Named in the repository | In PR #284 at `5f1b1c83` |
 | --- | --- | --- | --- | --- | --- |
 | `room-b` | 261 | 181 | | 77 | 3 |
 | `room-a-groundwork` | 92 | 29 | 39 | 21 | 3 |

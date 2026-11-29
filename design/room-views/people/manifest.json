@@ -3,7 +3,7 @@
  "from": {
   "here": "kept in this folder",
   "repo": "the same bytes are already in the repository, named by their path there and not copied",
-  "git": "the same bytes are in a commit this checkout may not have (commit, and the file’s git blob id): the room scene’s files at PR #284’s head"
+  "git": "the same bytes are in a commit this checkout may not have (commit, and the file’s git blob id): the room scene’s files in PR #284 at commit 5f1b1c83, which are the same blobs as at 0595c51b, that PR’s head on 29 November 2026"
  },
  "pictures": "Every picture in this folder comes from an AI-generated room picture: two bands of the image tool’s furniture pixels, and two masks of the wall screen’s black face, cut by code from the plates of views B and C. Each is marked aiGenerated here. The people themselves are drawn by code at run time and are in no picture.",
  "sets": {

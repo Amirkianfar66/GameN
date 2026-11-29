@@ -6,7 +6,7 @@
 //   repo:<path>   the same bytes are already in the repository (the game's crew drawing, the room views' plates,
 //                 bands, masks and data), so the file is named there and not copied;
 //   git:<path>    the same bytes are in a commit that is not in this checkout (`commit`, with the file's git `blob`
-//                 id): three files of the room scene at PR #284's head. Fetch that commit to take them:
+//                 id): three files of the room scene in PR #284, at commit 5f1b1c83. Fetching that PR brings it:
 //                 git fetch origin pull/284/head
 //
 // Usage, from anywhere in a checkout:
@@ -17,7 +17,7 @@
 //   node design/room-views/people/assemble.mjs <folder> [set ...]
 //       Lays the named sets (all of them, if none is named) out in <folder>, one folder a set, checks every file it
 //       writes, and makes each set's own link (page/people -> ../module). It writes into an empty or new folder only.
-// It needs Node 22 and, for the three files at PR #284's head, git. It draws nothing and calls nothing outside.
+// It needs Node 22 and, for the three files in PR #284, git. It draws nothing and calls nothing outside.
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync} from 'node:fs';
