@@ -32,9 +32,10 @@ The Lead recommended yes to all three. The owner, word for word:
   | The shared display | Updates when the connection is back |
 
   - The phones' line replaces "Controls return when the match is current", approved with sheet 45. "The match is current" is the team's term, not a player's.
-  - The shared display has no controls, so it gets its own line. The title "Connection lost" stays.
+  - **As the Lead reads it,** the phones' new line also replaces that sentence where a phone gives it as the reason a control is refused while reconnecting. One state keeps one sentence, so the Gameplay UI builder's parts change with the shell.
+  - The shared display has no controls, so it gets its own line, with no Retry. The title "Connection lost" stays.
   - The lines are balanced so that no word stands alone on the last one. That part was accepted on #337 (shell 0.3.7).
-  - **Next:** Bars & Icons builds the words and the display's variant, and the Lead reviews them at the three phone sizes.
+  - **Next:** Bars & Icons builds the words and the display's variant, and the Gameplay UI builder changes its parts in the same change. The Lead reviews them at the three phone sizes.
 - **The menu film's footage: already approved by the owner.** The owner asked what the question is and how they can see the footage.
   - The Lead asked again in plainer words. Codex keeps the recordings in a separate private repository, GameN-design-review, which the Lead's session can't open. The Lead offered three ways: connect it to the Lead's session read-only, the owner opens it on GitHub, or nobody looks yet.
   - The owner answered (about 14:09 UTC), word for word:
