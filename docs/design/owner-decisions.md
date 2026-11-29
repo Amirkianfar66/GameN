@@ -6,6 +6,37 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 29 November 2026: the bottom bar without its tiles, and new words for Connection lost
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 14:02 UTC). The Lead had sent one page with three questions, [Bar, Banner and Film](https://claude.ai/artifact/1YnugHQhqDZjgg82oc4s2T) at version `1795960618-554e`:
+
+1. Drop the bottom bar's tiles, or keep today's?
+2. Use the new words on the "Connection lost" banner, or keep today's?
+3. May the Lead add the GameN-design-review repository to the Lead's session, read-only, to review the menu film's footage?
+
+The Lead recommended yes to all three. The owner, word for word:
+
+> 1\. Without tiles background 2. As you recommended  3. Menu film footage is not clear what are you asking and what are the options to see
+
+- **The bottom bar loses its tiles.** The page showed the Bars & Icons builder's draft (draft PR #336 at `f5fc441f`) beside today's bar at 402 × 742, in four states: nothing open, Actions open, Actions not available, and Card open.
+  - Each tab's icon is its family's painted line drawing at 38 px, on the bar's own dark strip, with no tile behind it, like the panels approved on 27 November.
+  - An open tab gets the icon's amber glow and an amber name. A tab that isn't available now gets a grey icon and keeps its name, dimmed, in place of today's fade of the whole tab to 38 %.
+  - The Card tab's portrait keeps its frame. The round button and the strip stay as they are.
+  - This settles the bottom bar's ground, left open on 27 November ([below](#27-november-2026-room-as-view-a-and-the-panels-built-look-as-the-lead-recommended-the-lobby-music-later)).
+  - **Next:** Bars & Icons builds it in the shell. The probe's checks are rewritten for it, the dimmed name is measured at 4.5:1 or more, and it is captured at 390 × 844, 402 × 742 and 430 × 932, at normal and the largest text. The Lead reviews it before #307 and #310 take it. Until then the game keeps the bar approved on 18 November.
+- **The "Connection lost" banner gets new words:**
+
+  | Where | The banner's line |
+  | --- | --- |
+  | Phones | Controls return when you are back online |
+  | The shared display | Updates when the connection is back |
+
+  - The phones' line replaces "Controls return when the match is current", approved with sheet 45. "The match is current" is the team's term, not a player's.
+  - The shared display has no controls, so it gets its own line. The title "Connection lost" stays.
+  - The lines are balanced so that no word stands alone on the last one. That part was accepted on #337 (shell 0.3.7).
+  - **Next:** Bars & Icons builds the words and the display's variant, and the Lead reviews them at the three phone sizes.
+- **The menu film's footage: not decided.** The owner asked what the question is and how they can see the footage. The Lead asks again in plainer words, with the ways to see it. Until the owner answers, the Lead's session doesn't open GameN-design-review.
+
 ## 28 November 2026: the other five rooms next
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 01:40 UTC). The Lead had said that the Rooms builder would draft the plan for the five fixed rooms after saving Rooms A and B. The owner, word for word:
