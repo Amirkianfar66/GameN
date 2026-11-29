@@ -15,7 +15,76 @@
     "room-a/view-a/records/RA-A-1.json",
     "room-a/view-a/records/RA-A-3.json",
     "room-a/view-a/records/RA-A-4.json"
-   ]
+   ],
+   "layers": [
+    {
+     "piece": "C electrical cabinet",
+     "file": "room-a/view-a/layers/RA-A-3-C-electrical-cabinet.png",
+     "bytes": 110306,
+     "sha256": "7e07daae05939ca8f3ca0e46a21ac8fb647694223ecc43494a2b2eb85e95630c",
+     "rgbaSha256": "09aeafd98029dd6fcf15eceb98b04bb5c94070cc757dc24e53f42277a7898da0",
+     "aiGenerated": true,
+     "liftedFrom": "RA-A-3",
+     "record": "room-a/view-a/records/RA-A-3-lift.json",
+     "page": "Room A Records, version 1795828303-eac0, img/RA-A-3-C-electrical-cabinet.png",
+     "codeFix": {
+      "lifted": {
+       "sha256": "07114df95037978e45554d2c840619f75f439c9075d37dc4f4f715f971fb0e6b",
+       "bytes": 113154,
+       "rgbaSha256": "fd87f635cee024914be9d25184f7bdc40d0e25a52dc7f1717bf7c0351785b6f7"
+      },
+      "what": "the cabinet's right frame drawn into the layer: the post at x 527-537, y 639-880, by the code that drew it on the plate. The layer's alpha is raised over the post (1,000 px) and lowered nowhere; its 41,363 opaque pixels equal the plate's exactly. It differs from the lifted layer only in the post's box",
+      "by": "kit/sheet/frameA.py, whose record kit/sheet/frame-A.json names this file ra-A-cabinet-frame.png, with this sha256 and these pixels",
+      "why": "the lifted layer came from RA-A-3, before the frame was drawn on the plate, so a person behind the cabinet would show it without its frame",
+      "decided": "the Lead, 29 November 2026"
+     }
+    },
+    {
+     "piece": "E hatch lid",
+     "file": "room-a/view-a/layers/RA-A-3-E-hatch-lid.png",
+     "bytes": 60468,
+     "sha256": "eb26c4e069e1ae554f802ec786f2b703e1b6bc6cdd1c2f2681b3b067fe7485a4",
+     "rgbaSha256": "fc7639cb7eb6e91e70daa27bd29870a0d2428cf744e706158918cc8ce5b7ac4e",
+     "aiGenerated": true,
+     "liftedFrom": "RA-A-3",
+     "record": "room-a/view-a/records/RA-A-3-lift.json",
+     "page": "Room A Records, version 1795828303-eac0, img/RA-A-3-E-hatch-lid.png"
+    },
+    {
+     "piece": "E floor hatch",
+     "file": "room-a/view-a/layers/RA-A-3-E-floor-hatch.png",
+     "bytes": 148323,
+     "sha256": "6ef83dd1e1dad1cd437b2dd718649c84eb25c56d65f4f8dc69b91f685eee706e",
+     "rgbaSha256": "f77188e91a152de4ee450920c35261863f8e08ba7e07a97bb8b9c7e5b923d1eb",
+     "aiGenerated": true,
+     "liftedFrom": "RA-A-3",
+     "record": "room-a/view-a/records/RA-A-3-lift.json",
+     "page": "Room A Records, version 1795828303-eac0, img/RA-A-3-E-floor-hatch.png"
+    },
+    {
+     "piece": "E toolbox",
+     "file": "room-a/view-a/layers/RA-A-3-E-toolbox.png",
+     "bytes": 98700,
+     "sha256": "3be9daaeb9481575a589899e8374b3a6138de635e80a5d618ce3af41aed0faee",
+     "rgbaSha256": "071726dca900099f7e4e7adac31ce60f1eb40faabf45dcb51c196086dc6c8062",
+     "aiGenerated": true,
+     "liftedFrom": "RA-A-3",
+     "record": "room-a/view-a/records/RA-A-3-lift.json",
+     "page": "Room A Records, version 1795828303-eac0, img/RA-A-3-E-toolbox.png"
+    },
+    {
+     "piece": "wall food capsule",
+     "file": "room-a/view-a/layers/RA-A-4-wall-food-capsule.png",
+     "bytes": 37689,
+     "sha256": "c5e2814616a0634cb1f2c34c5b626f0dcfe48188c14b00ec38c9f10ef353178f",
+     "rgbaSha256": "a6c36b42871a851a5eca9f693203829a29bb6e4c72f1b1db1fb46499339bd39a",
+     "aiGenerated": true,
+     "liftedFrom": "RA-A-4",
+     "record": "room-a/view-a/records/RA-A-4-lift3.json",
+     "page": "Room A Records, version 1795828303-eac0, img/RA-A-4-wall-food-capsule.png"
+    }
+   ],
+   "layersNote": "the furniture lifted for people passing behind it, byte for byte as the image builder lifted it, except the cabinet's, which carries a code fix (codeFix: the lifted file's hashes and how it was fixed); added after the first save (the Lead, 29 November 2026). The rgbaSha256 is the sha256 of the decoded 8-bit RGBA pixels, row by row. The back wall's plain repaint, the sixth piece in RA-A-3-lift.json, is not a layer anyone passes behind and is left out"
   },
   {
    "room": "A",

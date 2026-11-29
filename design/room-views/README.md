@@ -24,6 +24,7 @@ The owner approved Room A on 28 November 2026 ("Approved lets move forward"). On
 | `room-a/kit/` | Room A's tools in their working layout (below) |
 | `room-b/view-a/` … `view-e/` | Room B's views: the plate (the empty room), `layers/` (the furniture lifted from each step's picture), `bands/` (the layers grouped by depth), `masks/` (the openings), `data/` and `records/` |
 | `room-b/kit/` | Room B's sheet kit and view A's page tools ([its README](room-b/kit/README.md)) |
+| `people/` | The people drawn by code over the views (the Motion & Cinematics builder's files) |
 
 ### Room A
 
@@ -46,7 +47,8 @@ Each view's `data/`:
   - `screens-<X>.json`: the screens' corners (B, C, D);
   - `window-<X>.json`: the round window's fitted ellipse and its traced opening (B, D);
   - `painted-D.json`: the food capsule's painted box.
-- **View A only:** `plate-A.json` and `marks-A.json`. View A has no `layers/`: no piece stands nearer than a person it overlaps, so the plate is drawn first and the people over it. Its `occlusion.json` names the two cases left to the Motion builder: Lyra's hands inside the hatch's opening, and a visitor behind the hatch's lid.
+- **View A only:** `plate-A.json` and `marks-A.json`. Its `occlusion.json` names the two cases left to the Motion builder: Lyra's hands inside the hatch's opening, and a visitor behind the hatch's lid.
+- **View A's `layers/`:** five pieces lifted by the image builder: the electrical cabinet, the hatch's lid, the floor hatch and the toolbox from RA-A-3, and the wall food capsule from RA-A-4. Their lift records are in `records/` (`RA-A-3-lift.json`, `RA-A-4-lift3.json`), and `plates.json` lists them under view A. Four are byte for byte as lifted. The cabinet's was lifted before its right frame was drawn in code, so its file is the one `kit/sheet/frameA.py` writes with the frame drawn in (`ra-A-cabinet-frame.png` in `frame-A.json`), under the lifted name; `plates.json` gives both files' hashes. The plate is drawn first and the people over it; the Motion builder draws the lid and the toolbox over a visitor behind them.
 
 ### Room B
 

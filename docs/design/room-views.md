@@ -33,6 +33,8 @@ Room A's plates are the furnished rooms. Where the painting stopped short, the f
 
 Room B's plates are the empty rooms. Its furniture is lifted from the later step pictures as layers and drawn by depth.
 
+The people drawn by code over the views are in `design/room-views/people/` (the Motion & Cinematics builder's files).
+
 ## AI-generated, and how it is labelled
 
 Every room picture here is AI-generated: the plates, layers, bands and front parts. The labels are:
