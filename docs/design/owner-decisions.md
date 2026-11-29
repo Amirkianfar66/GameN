@@ -6,7 +6,7 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
-## 29 November 2026: the bottom bar without its tiles, and new words for Connection lost
+## 29 November 2026: the bottom bar without its tiles, new words for Connection lost, and Codex's pre-game already approved
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 14:02 UTC). The Lead had sent one page with three questions, [Bar, Banner and Film](https://claude.ai/artifact/1YnugHQhqDZjgg82oc4s2T) at version `1795960618-554e`:
 
@@ -35,7 +35,14 @@ The Lead recommended yes to all three. The owner, word for word:
   - The shared display has no controls, so it gets its own line. The title "Connection lost" stays.
   - The lines are balanced so that no word stands alone on the last one. That part was accepted on #337 (shell 0.3.7).
   - **Next:** Bars & Icons builds the words and the display's variant, and the Lead reviews them at the three phone sizes.
-- **The menu film's footage: not decided.** The owner asked what the question is and how they can see the footage. The Lead asks again in plainer words, with the ways to see it. Until the owner answers, the Lead's session doesn't open GameN-design-review.
+- **The menu film's footage: already approved by the owner.** The owner asked what the question is and how they can see the footage.
+  - The Lead asked again in plainer words. Codex keeps the recordings in a separate private repository, GameN-design-review, which the Lead's session can't open. The Lead offered three ways: connect it to the Lead's session read-only, the owner opens it on GitHub, or nobody looks yet.
+  - The owner answered (about 14:09 UTC), word for word:
+
+    > All before game part coming from Codex I already checked and approved
+
+  - **As the Lead reads it,** the owner has checked and approved the pre-game parts Codex delivered, among them the Night Passage menu film on #334. Designer gives no separate verdict on them. The Lead's 27 November line on #334, "blocked on footage", no longer applies.
+  - The Lead's session doesn't connect GameN-design-review.
 
 ## 28 November 2026: the other five rooms next
 
