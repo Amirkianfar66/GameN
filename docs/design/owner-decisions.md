@@ -6,6 +6,48 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 30 November 2026: the painted rooms go into the game, and the test game waits for everything agreed
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 15:12 UTC).
+
+**Before it, the same day:**
+- The owner held the team's work for the week. The owner then narrowed the hold to two builders, word for word: "hold the work of 2agents : Bars and icon and Motion and cinematics and lets other works".
+- The owner asked why no test for people had reached staging since Food test 1 (14 and 15 November).
+- The Lead's answer:
+  - five reviewed pull requests (#261, #284, #265, #307 and #310) wait on Integration;
+  - their one red check is Integration's Food consumer source pin on `apps/game/hosted/planet/app.mjs`;
+  - the Lead proposed a first test on today's rooms.
+- The Lead then asked: "do you want the painted rooms in the game, starting with Room B in the second test?" The Lead recommended yes.
+
+The owner, word for word:
+
+> yes i want everything we agrree in test game I can wait until you done! should i send the text to codex or I should wait?
+
+- **The painted rooms go into the game's room view.** This is the approval the 17 November record waits for: until it, "the approved rooms (`room-drawing-1.0.0`) stay in the game" ([below](#17-november-2026-every-room-redesigned-in-one-cyber-comic-noir-style-room-by-room-with-who-builds-what)).
+  - It covers Room B (18 November) and Room A (28 November), as approved.
+  - It covers each fixed room once the owner approves its picture. The four-room page is still open.
+- **The test game for people carries everything the owner has agreed, and the owner will wait for it.** This replaces the Lead's proposal of a first test on today's rooms and a second with Room B.
+  - **As the Lead reads it,** "everything we agree" means what the owner has approved and this page records, with Codex's pre-game (approved 29 November, [below](#29-november-2026-the-bottom-bar-without-its-tiles-new-words-for-connection-lost-and-codexs-pre-game-already-approved)). It does not include proposals still waiting for the owner's answer.
+- **Codex's text:** the Lead recommends sending it now, so that the five reviewed pull requests merge as the base everything else is built on.
+  - The text asks Integration to put that base on staging for the Lead's check only. The test for people comes when everything agreed is in.
+  - A staging deploy needs the owner's own go-ahead in Codex's chat.
+- **What stays the same:**
+  - Bars & Icons and Motion & Cinematics are on hold for this week.
+  - The game keeps `room-drawing-1.0.0` until the painted path is built and accepted. `room-drawing-1.0.0` stays the fallback, and the art of a pinned match.
+  - Integration merges, admits releases and deploys.
+- **Still open for the owner:**
+  - The four fixed rooms ([Four Fixed Rooms](https://claude.ai/artifact/HeCroqCLCeWV89orw43vzU)).
+  - On one page before the painted rooms go in:
+    - each painted view's own camera, in place of "a fifth wider";
+    - the painted rooms' lights-out look;
+    - the shared display's view.
+- **Next:**
+  - The Rooms builder: the room scene's 0.6.0, then the painted path with Room B (0.7.0), with `room-views-1.0.0` prepared as a candidate that Integration admits. Room A follows once its people are done, and then the fixed rooms.
+  - After the hold:
+    - Bars & Icons: the bottom bar without tiles and the new words;
+    - Motion & Cinematics: the people and their tags in Room A's views and on the painted rooms.
+  - The Gameplay UI builder: a plan for the agreed match screens that aren't in the game yet.
+
 ## 29 November 2026: the bottom bar without its tiles, new words for Connection lost, and Codex's pre-game already approved
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 14:02 UTC). The Lead had sent one page with three questions, [Bar, Banner and Film](https://claude.ai/artifact/1YnugHQhqDZjgg82oc4s2T) at version `1795960618-554e`:
