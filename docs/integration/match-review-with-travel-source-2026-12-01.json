@@ -750,5 +750,19 @@
       "sha256": "7bf63829648e9eecc3f63cc6869b5071b860a9823a483043e88e3e0db4b56fa4",
       "bytes": 18476
     }
-  }
+  },
+  "reviewedCandidates": [
+    {
+      "pr": 340,
+      "commit": "5a63700ee84bb4e609863d7cab1fe175292eb85b",
+      "source": "docs/integration/match-next-wave-source-2026-12-01.json",
+      "drawing": "docs/integration/match-next-wave-drawing-2026-12-01.json"
+    },
+    {
+      "pr": 341,
+      "commit": "7f3d57e409801fd7c051c2ce0e69aae7b8e8c193",
+      "source": "docs/integration/pregame-next-wave-source-2026-12-01.json",
+      "drawing": "docs/integration/pregame-next-wave-drawing-2026-12-01.json"
+    }
+  ]
 }

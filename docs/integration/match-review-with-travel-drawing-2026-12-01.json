@@ -17,12 +17,12 @@
     "docs/integration/match-next-wave-source-2026-12-01.json": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
     "docs/integration/match-phone-predecessors/592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6": "592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6",
     "docs/integration/match-phone-predecessors/d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3": "d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3",
-    "docs/integration/match-review-with-travel-source-2026-12-01.json": "b6e8ab5f5c2b9b29841fdc77c8d96c5dcdb453461e70601b23a447b79157a4ab",
+    "docs/integration/match-review-with-travel-source-2026-12-01.json": "74f9e627dfc0f14fc44340c859bcd9fad366772e2c2361a5f01a95b664e717a5",
     "docs/integration/pregame-next-wave-drawing-2026-12-01.json": "709b056515125e8098f77ed1905e9794757c2852bdd9d4ca7778e0c4a941a943",
     "docs/integration/pregame-next-wave-source-2026-12-01.json": "7bf63829648e9eecc3f63cc6869b5071b860a9823a483043e88e3e0db4b56fa4",
     "scripts/food-consumer-source.mjs": "12aa8a6c01798735b4c4e36f45cc7c12038676da2acc16e3c7d479ba9b5278e9",
     "scripts/food-input-consumer-approval.mjs": "5aa81ef03a4eb8664cc8d9588971d556191e8e83639bd0f49568ca6d9f203dfd",
-    "scripts/match-phone-connection-source.mjs": "f81995aa6bc7ca6932565124ab82b194a5e9c6e080b607e4a51ecdf04e6ae85b"
+    "scripts/match-phone-connection-source.mjs": "6dbf5cfcd195eaccea6ae1866ee6bd57e5b57cc44b2abcf3abe8affcf9b72389"
   },
   "metadataFiles": {
     "apps/game/hosted/planet/actions-input.mjs": {
@@ -156,11 +156,11 @@
       "docs/integration/combined-match-review-source-2026-12-01.json": "71ae48b432d2da5cc89aecd1ae590d34f5b7ab5e96e206a68620eec5f5a5798d",
       "docs/integration/combined-phone-source-2026-12-01.json": "68a04da60fa2353dc88ec733edc832934ed84e4607af226064cc2fb612e45d4e",
       "docs/integration/match-next-wave-source-2026-12-01.json": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
-      "docs/integration/match-review-with-travel-source-2026-12-01.json": "b6e8ab5f5c2b9b29841fdc77c8d96c5dcdb453461e70601b23a447b79157a4ab",
+      "docs/integration/match-review-with-travel-source-2026-12-01.json": "74f9e627dfc0f14fc44340c859bcd9fad366772e2c2361a5f01a95b664e717a5",
       "docs/integration/pregame-next-wave-source-2026-12-01.json": "7bf63829648e9eecc3f63cc6869b5071b860a9823a483043e88e3e0db4b56fa4",
       "scripts/food-consumer-source.mjs": "12aa8a6c01798735b4c4e36f45cc7c12038676da2acc16e3c7d479ba9b5278e9",
       "scripts/food-input-consumer-approval.mjs": "5aa81ef03a4eb8664cc8d9588971d556191e8e83639bd0f49568ca6d9f203dfd",
-      "scripts/match-phone-connection-source.mjs": "f81995aa6bc7ca6932565124ab82b194a5e9c6e080b607e4a51ecdf04e6ae85b"
+      "scripts/match-phone-connection-source.mjs": "6dbf5cfcd195eaccea6ae1866ee6bd57e5b57cc44b2abcf3abe8affcf9b72389"
     }
   }
 }
