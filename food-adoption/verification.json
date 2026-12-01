@@ -1,0 +1,1112 @@
+{
+  "candidate": "ad3b47afb1e44568567c7e1e34b5b6153c74ee47",
+  "registry": "2385013eac7f739bc1937f2d21cf753fac294763",
+  "artwork": "590a17b43b0417d05bab53cc62089d8b59e4cf05",
+  "verifiedArtFiles": 67,
+  "verifiedModules": 309,
+  "browser": "Google Chrome 158.0.8127.37",
+  "stagingHeaders": {
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "x-robots-tag": "noindex, nofollow",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "captures": [
+    {
+      "id": "food-panel-03",
+      "release": "design-0.9.0",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-panel-03-design-0.9.0-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Sending….",
+        "sub": "Sending…",
+        "feedback": "sending",
+        "pending": 1,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "f817f40f90d71cd6f3633475d27ba1d39f42e740aaaa774ca3a02a9823139cbb"
+    },
+    {
+      "id": "food-panel-04",
+      "release": "design-0.9.0",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-panel-04-design-0.9.0-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "lock",
+        "wholeControl": true,
+        "label": "LOCK. At 6: the platform.",
+        "sub": "At 6: the platform",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "d45ca22b6b82764896e191003c1c7099d153310a12a17bc3e901b0c0fb08b3b9"
+    },
+    {
+      "id": "food-winch-03",
+      "release": "design-0.9.0",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-winch-03-design-0.9.0-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "hold",
+        "wholeControl": true,
+        "label": "Holding. Keep holding: it breaks.",
+        "sub": "Keep holding: it breaks",
+        "feedback": "unknown",
+        "pending": 3,
+        "releaseOnly": true,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "d7f72fe53c0805668797ae7aeac3c837b14db1d97e63e4ac57c7d56bb8ad6093"
+    },
+    {
+      "id": "food-winch-12",
+      "release": "design-0.9.0",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-winch-12-design-0.9.0-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "key",
+        "wholeControl": true,
+        "label": "Turn key. Sends the crate down.",
+        "sub": "Sends the crate down",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": 1,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "15698447c30a1a02312cade63a5ff373e644194bb30cb0c7e3150a9403375e43"
+    },
+    {
+      "id": "food-panel-18",
+      "release": "design-0.9.0",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-panel-18-design-0.9.0-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Reconnecting….",
+        "sub": "Reconnecting…",
+        "feedback": null,
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": true
+      },
+      "reconnect": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "commandCount": 0
+      },
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "1e8e5e7b089c92b324c3426eaa4660c237513769f9fbc8c75e60bf391e35d041"
+    },
+    {
+      "id": "food-shared-display",
+      "release": "design-0.9.0",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-shared-display-design-0.9.0-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "display",
+        "screen": null,
+        "phase": "FOOD_SUPPLY",
+        "control": null,
+        "wholeControl": true,
+        "label": null,
+        "sub": null,
+        "feedback": null,
+        "pending": null,
+        "releaseOnly": null,
+        "stale": null
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "20af73ea942fb541ad6304604d6f22f42c7cf19fb24789744b91574841ee4be3"
+    },
+    {
+      "id": "food-panel-03",
+      "release": "design-0.9.1",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-panel-03-design-0.9.1-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Sending….",
+        "sub": "Sending…",
+        "feedback": "sending",
+        "pending": 1,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "c0462e5c3df8a3d159571df3f0bcc924a16aa9be29424d5bcdd7ebcdba835064"
+    },
+    {
+      "id": "food-panel-04",
+      "release": "design-0.9.1",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-panel-04-design-0.9.1-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "lock",
+        "wholeControl": true,
+        "label": "LOCK. At 6: the platform.",
+        "sub": "At 6: the platform",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "bba1b1fe47251a7184793e535331b8cb42641f31418cf9f8a622790de4112ad5"
+    },
+    {
+      "id": "food-winch-03",
+      "release": "design-0.9.1",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-winch-03-design-0.9.1-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "hold",
+        "wholeControl": true,
+        "label": "Holding. Keep holding: it breaks.",
+        "sub": "Keep holding: it breaks",
+        "feedback": "unknown",
+        "pending": 3,
+        "releaseOnly": true,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "dd1a2437823b2aa3b699e5a979079b4289cd2efb86c9982ce1ac444f7b5dd567"
+    },
+    {
+      "id": "food-winch-12",
+      "release": "design-0.9.1",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-winch-12-design-0.9.1-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "key",
+        "wholeControl": true,
+        "label": "Turn key. Sends the crate down.",
+        "sub": "Sends the crate down",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": 1,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "282da43ba0b70abad6b1d4354dfa922b754d02440b14da3c372ccd99c62326b3"
+    },
+    {
+      "id": "food-panel-18",
+      "release": "design-0.9.1",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-panel-18-design-0.9.1-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Reconnecting….",
+        "sub": "Reconnecting…",
+        "feedback": null,
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": true
+      },
+      "reconnect": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "commandCount": 0
+      },
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "85ceaff983551fbaa788ab3112d6c80682c37c2900d884f37d48c384bc9c4e37"
+    },
+    {
+      "id": "food-shared-display",
+      "release": "design-0.9.1",
+      "width": 390,
+      "height": 844,
+      "textScale": 1,
+      "name": "food-shared-display-design-0.9.1-390x844-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "display",
+        "screen": null,
+        "phase": "FOOD_SUPPLY",
+        "control": null,
+        "wholeControl": true,
+        "label": null,
+        "sub": null,
+        "feedback": null,
+        "pending": null,
+        "releaseOnly": null,
+        "stale": null
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "073d7eaebc8de977baa6590825bf1f59ee081959bc7e5b55fd6febbd330294f9"
+    },
+    {
+      "id": "food-panel-03",
+      "release": "design-0.9.0",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-panel-03-design-0.9.0-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Sending….",
+        "sub": "Sending…",
+        "feedback": "sending",
+        "pending": 1,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "893ea2df8197ced6c7aac90592a2b2ce6b0c58f29a4509ee313f89feed4c6a83"
+    },
+    {
+      "id": "food-panel-04",
+      "release": "design-0.9.0",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-panel-04-design-0.9.0-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "lock",
+        "wholeControl": true,
+        "label": "LOCK. At 6: the platform.",
+        "sub": "At 6: the platform",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "34af1a721e5c0f34958cbe0b3bea2b42bd02abe7ccbc523bdb500123fbffb3f8"
+    },
+    {
+      "id": "food-winch-03",
+      "release": "design-0.9.0",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-winch-03-design-0.9.0-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "hold",
+        "wholeControl": true,
+        "label": "Holding. Keep holding: it breaks.",
+        "sub": "Keep holding: it breaks",
+        "feedback": "unknown",
+        "pending": 3,
+        "releaseOnly": true,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "05767a77c43bf3d1652e4351b4feece8a58d9dd5dcc74a3a9b54469d95d14d9e"
+    },
+    {
+      "id": "food-winch-12",
+      "release": "design-0.9.0",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-winch-12-design-0.9.0-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "key",
+        "wholeControl": true,
+        "label": "Turn key. Sends the crate down.",
+        "sub": "Sends the crate down",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": 1,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "11ab24ddcfc0b08bac11e3d73838f56ebeca0f3ec5c3386b62e9e97f239dd623"
+    },
+    {
+      "id": "food-panel-18",
+      "release": "design-0.9.0",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-panel-18-design-0.9.0-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Reconnecting….",
+        "sub": "Reconnecting…",
+        "feedback": null,
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": true
+      },
+      "reconnect": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "commandCount": 0
+      },
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "8f6310775ac018780f7f3d2ad271b7c8d4e8033d640b0041e9e79782aa7f1cda"
+    },
+    {
+      "id": "food-shared-display",
+      "release": "design-0.9.0",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-shared-display-design-0.9.0-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.0",
+        "canonical": false,
+        "surface": "display",
+        "screen": null,
+        "phase": "FOOD_SUPPLY",
+        "control": null,
+        "wholeControl": true,
+        "label": null,
+        "sub": null,
+        "feedback": null,
+        "pending": null,
+        "releaseOnly": null,
+        "stale": null
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "3b0d3c0848e1256a375110e5d43c27ba5cdf2cf2b7f2bf97e99bb564d8415516"
+    },
+    {
+      "id": "food-panel-03",
+      "release": "design-0.9.1",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-panel-03-design-0.9.1-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Sending….",
+        "sub": "Sending…",
+        "feedback": "sending",
+        "pending": 1,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "e810aa2daceccd03abab8a0db6857830095b288bcfd5c21dfe860261061de719"
+    },
+    {
+      "id": "food-panel-04",
+      "release": "design-0.9.1",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-panel-04-design-0.9.1-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "lock",
+        "wholeControl": true,
+        "label": "LOCK. At 6: the platform.",
+        "sub": "At 6: the platform",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "6ef628eaaf7d0315fefb77190d988a9d3ac73d2b22edcec55a8848d9bd719d86"
+    },
+    {
+      "id": "food-winch-03",
+      "release": "design-0.9.1",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-winch-03-design-0.9.1-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "hold",
+        "wholeControl": true,
+        "label": "Holding. Keep holding: it breaks.",
+        "sub": "Keep holding: it breaks",
+        "feedback": "unknown",
+        "pending": 3,
+        "releaseOnly": true,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "53b2f65167f54402b29cb8b5d3cbc274bd3c18f21b3558e921453b11b0ae6f07"
+    },
+    {
+      "id": "food-winch-12",
+      "release": "design-0.9.1",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-winch-12-design-0.9.1-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "key",
+        "wholeControl": true,
+        "label": "Turn key. Sends the crate down.",
+        "sub": "Sends the crate down",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": 1,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "73ffeab8354bee0a464cd31703ee6ff8d6afaa7f655e406d4119673936eb417a"
+    },
+    {
+      "id": "food-panel-18",
+      "release": "design-0.9.1",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-panel-18-design-0.9.1-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Reconnecting….",
+        "sub": "Reconnecting…",
+        "feedback": null,
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": true
+      },
+      "reconnect": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "commandCount": 0
+      },
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "37e399b7f53b572f838dfb4a9f679c073c2b578cc16d793db05ab7854bf3bfb1"
+    },
+    {
+      "id": "food-shared-display",
+      "release": "design-0.9.1",
+      "width": 430,
+      "height": 932,
+      "textScale": 1,
+      "name": "food-shared-display-design-0.9.1-430x932-100.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "display",
+        "screen": null,
+        "phase": "FOOD_SUPPLY",
+        "control": null,
+        "wholeControl": true,
+        "label": null,
+        "sub": null,
+        "feedback": null,
+        "pending": null,
+        "releaseOnly": null,
+        "stale": null
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "840d0570aba1aedadd3bb59cfed7f5f1e6c977fdaef688ff0fc552fe4015bccd"
+    },
+    {
+      "id": "food-panel-03",
+      "release": "design-0.9.1",
+      "width": 320,
+      "height": 568,
+      "textScale": 2,
+      "name": "food-panel-03-design-0.9.1-320x568-200.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Sending….",
+        "sub": "Sending…",
+        "feedback": "sending",
+        "pending": 1,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "81dcb5532d466b41575f379982b4ba4924e690cf930afb1d91684cd1e2778b2a"
+    },
+    {
+      "id": "food-panel-04",
+      "release": "design-0.9.1",
+      "width": 320,
+      "height": 568,
+      "textScale": 2,
+      "name": "food-panel-04-design-0.9.1-320x568-200.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "lock",
+        "wholeControl": true,
+        "label": "LOCK. At 6: the platform.",
+        "sub": "At 6: the platform",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "0da35ebb9d76365cfaf4cb22b9555fbb968515943d94640a23662b6014f8a747"
+    },
+    {
+      "id": "food-winch-03",
+      "release": "design-0.9.1",
+      "width": 320,
+      "height": 568,
+      "textScale": 2,
+      "name": "food-winch-03-design-0.9.1-320x568-200.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "hold",
+        "wholeControl": true,
+        "label": "Holding. Keep holding: it breaks.",
+        "sub": "Keep holding: it breaks",
+        "feedback": "unknown",
+        "pending": 3,
+        "releaseOnly": true,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "331c706b66372a46ca36bbdf765115ca32b8b67f5bff046aa1014408edadba9f"
+    },
+    {
+      "id": "food-winch-12",
+      "release": "design-0.9.1",
+      "width": 320,
+      "height": 568,
+      "textScale": 2,
+      "name": "food-winch-12-design-0.9.1-320x568-200.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "key",
+        "wholeControl": true,
+        "label": "Turn key. Sends the crate down.",
+        "sub": "Sends the crate down",
+        "feedback": "accepted",
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": false
+      },
+      "reconnect": null,
+      "keyTouch": 1,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "eb769457e884d593db5f0a5878f01dc12298e9134f081a261e87e6d05c7c622c"
+    },
+    {
+      "id": "food-panel-18",
+      "release": "design-0.9.1",
+      "width": 320,
+      "height": 568,
+      "textScale": 2,
+      "name": "food-panel-18-design-0.9.1-320x568-200.png",
+      "facts": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "surface": "player",
+        "screen": "food-task",
+        "phase": "FOOD_SUPPLY",
+        "control": "release",
+        "wholeControl": true,
+        "label": "RELEASE. Reconnecting….",
+        "sub": "Reconnecting…",
+        "feedback": null,
+        "pending": 0,
+        "releaseOnly": false,
+        "stale": true
+      },
+      "reconnect": {
+        "release": "design-0.9.1",
+        "canonical": true,
+        "commandCount": 0
+      },
+      "keyTouch": null,
+      "requestsWithVerifiedHeaders": 72,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/art-CMF5y5J-.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "dc1b978d052bc3f7e78f4d71f3c7751154da7edf436f88c2ed4d6bd846517775"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "candidate": "ad3b47afb1e44568567c7e1e34b5b6153c74ee47",
+  "scope": "Native synthetic contact probe in desktop Chromium",
+  "probes": [
+    {
+      "width": 390,
+      "height": 844,
+      "release": "lift",
+      "readStillPending": true,
+      "downStillPending": true,
+      "edges": [
+        "DOWN",
+        "UP"
+      ],
+      "concealed": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "release": "blur",
+      "readStillPending": true,
+      "downStillPending": true,
+      "edges": [
+        "DOWN",
+        "UP"
+      ],
+      "concealed": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "release": "lift",
+      "readStillPending": true,
+      "downStillPending": true,
+      "edges": [
+        "DOWN",
+        "UP"
+      ],
+      "concealed": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "release": "blur",
+      "readStillPending": true,
+      "downStillPending": true,
+      "edges": [
+        "DOWN",
+        "UP"
+      ],
+      "concealed": true
+    }
+  ]
+}
