@@ -4,7 +4,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PARTS, STAGES, buildAddress, catalogProblems } from '../../../design/tools/lib/phone-ui-native-parts.mjs';
-import { dayName, designAddress, pageHtml, parseArgs, readFindings, selectParts } from '../../../design/tools/phone-ui-native-compare.mjs';
+import { dayName, designAddress, pageHtml, parseArgs, readFindings, selectParts, verifyNativeResponses } from '../../../design/tools/phone-ui-native-compare.mjs';
+import { createHostedPreviewHeaders } from '../../../scripts/hosted-preview-policy.mjs';
 import { SHEETS, SIZES } from '../../../design/phone-ui/sheets/catalog.mjs';
 import { screenRegistry } from '../../../design/phone-ui/prototype/screens.mjs';
 
@@ -72,4 +73,28 @@ test('the review page shows every pair, escapes what it prints and loads nothing
   assert.match(html, /with uncommitted changes/);
   assert.match(html, /HTTP 404: \/x\.png/);
   assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+href=|https?:\/\//);
+});
+
+test('the requested phone size applies to the sheet and the game and retains the part text scale', () => {
+  const [part] = selectParts(parseArgs(['--only', 'largest-text', '--size', '430x932']));
+  assert.deepEqual(part.view, { size: '430x932', text: 2 });
+  assert.match(designAddress(part), /safe=59%2C34&text=2/);
+  assert.throws(() => parseArgs(['--size']), /phone size/);
+  assert.throws(() => parseArgs(['--size', '100x100']), /phone size/);
+});
+
+test('native comparisons verify the staging policy on the document and every same-origin resource', () => {
+  const origin = 'http://127.0.0.1:8000';
+  const headers = Object.fromEntries(createHostedPreviewHeaders('gamen-mothership-staging').map(({ key, value }) => [key.toLowerCase(), value]));
+  const doc = { type: 'Document', response: { url: origin + '/', headers } };
+  const script = { type: 'Script', response: { url: origin + '/assets/game.js', headers } };
+  const image = { type: 'Image', response: { url: origin + '/art/room.svg', headers: { ...headers } } };
+  const blob = { type: 'Image', response: { url: 'blob:' + origin + '/synthetic-room-art', headers: {} } };
+  const result = verifyNativeResponses([doc, script, image, blob], origin);
+  assert.equal(result.verifiedResponses, 3);
+  assert.equal(result.documentUrl, doc.response.url);
+  assert.equal(result.headers['Content-Security-Policy'], headers['content-security-policy']);
+  assert.throws(() => verifyNativeResponses([script], origin), /Missing native/);
+  delete image.response.headers['content-security-policy'];
+  assert.throws(() => verifyNativeResponses([doc, script, image], origin), /Content-Security-Policy.*room.svg/);
 });
