@@ -1,3 +1,4 @@
+import { readMatchPhoneConnectionSource } from '../../../scripts/food-consumer-source.mjs';
 import { fileURLToPath } from 'node:url';
 import { comicAssetsPlugin } from './comic-assets.mjs';
 import { planetLibraryAssetsPlugin } from './build/planet-library-art.mjs';
@@ -6,13 +7,10 @@ import { pregameAssetsPlugin } from '../../../scripts/pregame-art-release.mjs';
 import { foodSupplyAssetsPlugin } from '../../../scripts/food-supply-art.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
-// BEGIN room connection, for Integration's approval (the owner, 15 November 2026: the room view draws
-// Designer's room scene as it is). Only the scene's runtime directory and the two shared modules it imports,
-// the icon family and the name tags' layout (room-scene-0.5.0); its preview/ and review/ are never imported by
-// the game.
-const designSources = ['design/phone-ui/components/room-scene/', 'design/phone-ui/components/icons.mjs', 'design/phone-ui/components/tag-layout.mjs'];
-// END room connection
-const allowedSources = ['apps/game/hosted/', 'apps/game/dist/', 'packages/contracts/dist/', 'packages/presentation/dist/', 'packages/design-tokens/dist/', ...designSources];
+const matchSource = readMatchPhoneConnectionSource(repositoryRoot);
+if (!matchSource) throw new Error('The hosted match requires its reviewed phone components');
+const componentFiles = new Set(Object.keys(matchSource.inputs).filter(path => path.startsWith('design/phone-ui/components/')));
+const allowedSources = ['apps/game/hosted/', 'apps/game/dist/', 'packages/contracts/dist/', 'packages/presentation/dist/', 'packages/design-tokens/dist/'];
 
 export default {
   root: fileURLToPath(new URL('.', import.meta.url)),
@@ -27,7 +25,7 @@ export default {
       if (!path.startsWith(repositoryRoot) || path.includes('/node_modules/')) return;
       const local = path.slice(repositoryRoot.length);
       if (local === 'apps/game/src/styles/shell.css') return;
-      if (!allowedSources.some(prefix => local.startsWith(prefix))
+      if ((!componentFiles.has(local) && !allowedSources.some(prefix => local.startsWith(prefix)))
         || /(?:^|\/)(?:dev|test|tests|fixtures|reference)(?:\/|\.)/.test(local)
         || local.endsWith('/browser/firebase-transport.js')) {
         throw new Error(`Non-hosted source entered the preview bundle: ${local}`);
