@@ -58,7 +58,7 @@ test('a Code command needs Next, permits Back, and waits for the private project
  r.controller.reviewCode(true);await r.controller.confirm();
  assert.deepEqual(r.sent[0].command,{type:'SUBMIT_CODE',seatIds:['seat-1','seat-2','seat-3','seat-5']});
  assert.equal(privateMatchPart(r.read(),options).input.correct,null);
- assert.equal(privateMatchPart(r.read(),options).input.pendingNote,'Submitting…');
+ assert.equal(privateMatchPart(r.read(),options).pendingNote,'Submitting…');
  const next=structuredClone(v);next.viewRevision=2;next.abilities.codeAttempted=true;
  next.offers=next.offers.filter(o=>o.type!=='SUBMIT_CODE');r.push(next);
  assert.equal(privateMatchPart(r.read(),options).input.correct,false);
@@ -74,7 +74,7 @@ test('Scan permits a changed guess and shows only the accepted attempt’s proje
   {round:5,targetSeatId:'seat-5',guess:'Blue',matched:false,inCode:null},
   {round:6,targetSeatId:'seat-5',guess:'Red',matched:true,inCode:false},
  ];next.offers=next.offers.filter(o=>o.type!=='SCAN');
- await r.controller.confirm();assert.equal(privateMatchPart(r.read(),options).input.pendingNote,'Scanning…');
+ await r.controller.confirm();assert.equal(privateMatchPart(r.read(),options).pendingNote,'Scanning…');
  r.push(next);assert.equal(privateMatchPart(r.read(),options).input.inCode,false);
  r.controller.openPanel('card');assert.equal(privateMatchPart(r.read(),options).input.knowledge.scanResults.length,2);
  r.controller.dismiss();assert.equal(r.read().privateArea,null);r.controller.dispose();
@@ -117,4 +117,17 @@ test('Card carries a private capture and shared injection count with no sample f
  const resources=privateMatchPart(doctor.read(),{...options,cardView:'resources'}).input.resources;
  assert.deepEqual(resources.find(line=>line.kind==='injections'),{kind:'injections',value:'2 of 2'});
  doctor.controller.dispose();
+});
+
+test('checking an original refusal restores an offered pick without drawing the uncertain draft',async()=>{
+ const v=planetView();v.phase={...v.phase,kind:'CAPTAIN_ELECTION'};v.activeSeatId=null;v.offers=[offer('VOTE',ids)];
+ const r=rig(v);await r.controller.start();r.controller.openPanel('vote');r.controller.begin('VOTE');r.controller.choose('seat-3');
+ let context;
+ r.transport.command=async ({command,...ids})=>{context=ids;r.sent.push(command);return null;};
+ await r.controller.confirm();assert.equal(r.read().action,null);assert.ok(r.read().recovery.canCheck);
+ r.transport.receipt=async ()=>({serverTimeMs:1000,receipt:{...context,status:'rejected',code:'NOT_ALLOWED'}});
+ await r.controller.checkReceipt();
+ assert.equal(matchDecision(r.read(),options).input.selected,3);
+ assert.equal(matchDecision(r.read(),options).input.reason,'Your vote was not accepted.');
+ assert.equal(r.sent.length,1);r.controller.dispose();
 });

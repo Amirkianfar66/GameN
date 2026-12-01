@@ -52,8 +52,9 @@ function hackerPart(model, own, common, action) {
       const result = own?.scanResult;
       const {phase,error,...base} = common;
       const input = result ? {target:matchPerson(model,result.targetSeatId), guess:result.guess, matched:result.matched,
-        inCode:result.inCode, blockedRound:result.matched?null:result.blockedThroughRound} : {pendingNote:HACKER_WORDS.scanning};
-      return sheet(model, 'scan-result', {...base,...input}, scanSheet({step:'result'}));
+        inCode:result.inCode, blockedRound:result.matched?null:result.blockedThroughRound} : {};
+      return {...sheet(model, 'scan-result', {...base,...input}, scanSheet({step:'result'})),
+        pendingNote:result ? null : HACKER_WORDS.scanning};
     }
     const [target, guess = null] = action.selected;
     if (!target || (common.phase !== 'sending' && !own?.scanTargets?.includes(target))) return null;
@@ -64,7 +65,8 @@ function hackerPart(model, own, common, action) {
   if (action.step === 'accepted') {
     const {phase,error,...base} = common;
     const correct = own?.codeResult ?? null;
-    return sheet(model, 'code-result', {...base,correct,pendingNote:correct === null ? HACKER_WORDS.submitting : null}, codeSheet({step:'result'}));
+    return {...sheet(model, 'code-result', {...base,correct}, codeSheet({step:'result'})),
+      pendingNote:correct === null ? HACKER_WORDS.submitting : null};
   }
   const offered = action.choices.map(choice => choice.value);
   const picks = action.selected.filter(seat => offered.includes(seat));

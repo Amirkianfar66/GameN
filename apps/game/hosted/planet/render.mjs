@@ -280,8 +280,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   // The board's List (sheet 29) for the other actions: the same choice as text, which the old target bar carried as "Target list".
   else if(sheetFrame.kind==='target-list'){for(const choice of model.action.choices)if(/^seat-[1-9]$/.test(choice.value)){const who=model.identities.find(i=>i.seatId===choice.value),b=button(`${who?.displayName??choice.label} · ${number(choice.value)}`,'choose',choice.value);b.id=`planet-list-${choice.value}`;sheetBody.append(b);}}
   else if(sheetFrame.kind==='private-match'){
-   if(privatePart?.input.pendingNote){
-    const note=el('p',privatePart.input.pendingNote);note.setAttribute('role','status');sheetBody.append(note);
+   if(privatePart?.pendingNote){
+    const note=el('p',privatePart.pendingNote);note.setAttribute('role','status');sheetBody.append(note);
    }
    if(privatePart?.name==='card'&&!cardHidden&&p?.role){
     const abilities=p.abilities;
@@ -695,7 +695,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    frame=boardV2SceneFrame(model.playerCount,seats,{panels:layout.board.panels,pressAreas:presses,geometry:{sceneOf,slotsOf,frameScene:(_scene,_panel,room)=>frames[room]}});
    if(frame.problems.length){frame=null;if(sceneOn){closeScene();retireBoardPaint();}holder.replaceChildren(el('p','The authorized board placement could not be drawn.'));}
   }else {frame=null;holder.replaceChildren();}
-  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden,privatePart?.input.pendingNote??null]);
+  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden,privatePart?.pendingNote??null]);
   if(key!==uiKey){uiKey=key;renderUI(shellFrame);}renderTargets();
   rosterText.hidden=foodSurface.exclusive||isTerminal;facts.hidden=isTerminal;
   // The board scrolls between the shell's bars when it is taller than the stage; no room, figure or

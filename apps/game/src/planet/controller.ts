@@ -130,7 +130,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    if(panel==='hospital'){privateArea.panelAttemptSpent=p.abilities.panelAttemptSpent;if(p.abilities.panelRequest!==undefined)privateArea.panelRequest=p.abilities.panelRequest;privateArea.offers=canAct()?p.offers.filter(o=>o.type==='PANEL_CODE'&&phaseAllows(o.type)):[];}
   }
   let action:PlanetActionModel|null=null;
-  if(valid&&interactionOpen&&draft){action={type:draft.type,label:PLANET_ACTION_LABELS[draft.type],step:draft.step,selected:[...draft.selected],choices:[...draft.choices],prompt:draft.prompt,confirmation:draft.command?confirmationFor(draft.command):null,canConfirm:canAct()&&draft.step==='confirm'&&draft.command!==null&&commandAllowed(draft.command)};}
+  if(valid&&interactionOpen&&draft&&!unsettled){action={type:draft.type,label:PLANET_ACTION_LABELS[draft.type],step:draft.step,selected:[...draft.selected],choices:[...draft.choices],prompt:draft.prompt,confirmation:draft.command?confirmationFor(draft.command):null,canConfirm:canAct()&&draft.step==='confirm'&&draft.command!==null&&commandAllowed(draft.command)};}
   if(valid&&interactionOpen&&unsettled?.status==='sending'&&unsettled.request){
    const command=unsettled.request.command;
    action={type:command.type,label:PLANET_ACTION_LABELS[command.type],step:'sending',selected:draft?.type===command.type?[...draft.selected]:unsettled.retried&&command.type==='SCAN'?[command.targetSeatId]:[],choices:draft?.type===command.type?[...draft.choices]:[],prompt:'Registering…',confirmation:null,canConfirm:false,
@@ -387,7 +387,8 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    const type=item.request?.command.type??null;
    const current=interactionOpen&&usable()&&view?.phase.id===item.context.phaseId;
    if(receipt.code==='PHASE_CLOSED')closedByReceipt=item.context.phaseId;
-   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION'||receipt.code==='PHASE_CLOSED')draft=null;
+   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION'||receipt.code==='PHASE_CLOSED'||
+      draft.command&&!commandAllowed(draft.command))draft=null;
    message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now'
     :receipt.code==='PHASE_CLOSED'?'That phase closed.'
     :receipt.code==='NOT_ALLOWED'&&current&&type==='VOTE'?'Your vote was not accepted.'
@@ -403,7 +404,10 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    if(!authValid()){item.status='unknown';invalidate('Your signed-in identity changed. Reconnect the original seat.',true);return;}
    if(response){if(settle(response.receipt,item))return;}
   }catch{/* A lost response is an uncertain registration, never a rejection. */}
-  if(disposed||unsettled!==item)return;item.status='unknown';draft=null;message='Outcome unknown. Check the original receipt before any new command.';emit();
+  if(disposed||unsettled!==item)return;
+  // Keep the original editable pick locally until its receipt settles. It stays out of the model during recovery.
+  item.status='unknown';if(!editable.has(item.request.command.type))draft=null;
+  message='Outcome unknown. Check the original receipt before any new command.';emit();
  }
  async function confirm(){
   if(!canAct()||!draft?.command||draft.phaseId!==view!.phase.id||!commandAllowed(draft.command))return;
