@@ -26,6 +26,8 @@ export const PREVIEW_SIZES = Object.freeze({
   '390x844': Object.freeze({ width: 390, height: 844, insets: Object.freeze({ top: 47, bottom: 34 }) }),
   '430x932': Object.freeze({ width: 430, height: 932, insets: Object.freeze({ top: 47, bottom: 34 }) }),
   '320x568': Object.freeze({ width: 320, height: 568, insets: Object.freeze({ top: 20, bottom: 0 }) }),
+  // 0.3.5: the game as the owner reads it on their phone inside the Claude app, a page with no safe areas of its own.
+  '402x742': Object.freeze({ width: 402, height: 742, insets: Object.freeze({ top: 0, bottom: 0 }) }),
 });
 
 // The release's pictures, the room scene's extension and the crew's portraits, on the CSS properties the
@@ -62,14 +64,23 @@ const room = Object.freeze({ room: 'room-b', roster: 9, people, self: SELF, acti
   control: { id: 'windows', label: 'Windows · 2', icon: 'window' }, roomArt: ROOM_ART_RELEASE });
 const person = n => { const p = seatOf(n); return { seat: p.seat, name: p.name, character: p.character }; };
 const seconds = s => ({ remainingMs: s * 1000 });
+/** 0.3.5: where the fit's states are drawn: the small phone, the two development phones and the owner's own view. */
+const FIT_SIZES = ['320x568', '390x844', '402x742', '430x932'];
+// A person under a name the game gives when none is chosen ("Crew 6", "Player 10"), with a character's portrait.
+const named = (n, name, seat = null) => ({ ...person(n), name, ...(seat ? { seat } : {}) });
 const turnBar = (n, extra = {}) => ({ kind: 'turn', who: person(n), self: n === SELF, round: 3, timer: seconds(42), promises: { count: 1 }, menu: {}, ...extra });
-const tabs = (extra = {}) => ({ variant: 'game', view: 'room', hero: { mode: 'pass', enabled: false }, ...extra });
+// The viewer's own person (0.3.0): the Card tab draws their crew portrait.
+const tabs = (extra = {}) => ({ variant: 'game', view: 'room', me: person(SELF), hero: { mode: 'pass', enabled: false }, ...extra });
 const own = { viewer: SELF, versions, bar: turnBar(SELF), tabs: tabs({ hero: { mode: 'pass' } }) };
 // A phase bar on a player's phone (0.2.10): the words come from phase-bars.mjs; Promises and ⋮ are the phone's.
 const player = { promises: { count: 0 }, menu: {} };
 const phase = (kind, facts = {}) => phaseBar({ phase: kind, round: 3, ...player, ...facts });
 const idle = { ...room, active: null };
 const sheetNote = text => ({ fill: body => { const p = document.createElement('p'); p.className = 'pv-note'; p.textContent = text; body.append(p); } });
+/** A sheet with a long title, Back, Close and two footer buttons (the Promises component's offer, sheet 33), and its content: a card's stand-in and a note. */
+const OFFER = { id: 'offer', title: 'Offer from Fay · Player 6', sub: 'A promise · answer before the talk ends', detent: 'large', back: true, close: true,
+  actions: [{ id: 'decline', label: 'Decline' }, { id: 'accept', label: 'Accept', kind: 'primary', icon: 'check' }] };
+const sheetOffer = { fill: body => { sheetStandIn('The offer’s card · the Promises component (sheet 33)').fill(body); sheetNote('You can accept one promise this round. An accepted promise can’t be taken back.').fill(body); } };
 const sheetStandIn = text => ({ fill: body => { const p = document.createElement('div'); p.className = 'pv-sheet-stand-in'; p.textContent = text; body.append(p); } });
 
 /** Each state Frontend checks: the shell's input, the room scene's (null: a stand-in), and a sheet's content. */
@@ -81,13 +92,27 @@ export const PREVIEW_STATES = Object.freeze({
   voted: { caption: 'Jail vote · voted', shell: { viewer: SELF, versions, bar: { kind: 'phase', icon: 'jail', title: 'Jail vote', sub: 'Your ballot is in', round: 3, timer: seconds(19), promises: { count: 0 }, menu: {} }, tabs: tabs({ hero: { mode: 'voted' } }) }, scene: { ...room, active: null } },
   result: { caption: 'The 5 s result · a ring, ⋮ only; the window in the cover', shell: { viewer: SELF, versions, bar: { kind: 'phase', icon: 'jail', title: 'Jail vote · result', short: 'Vote result', round: 3, timer: { remainingMs: 3000, ring: 0.6 }, menu: {} }, tabs: tabs({ hero: { mode: 'vote', enabled: false } }) }, scene: { ...room, active: null }, cover: 'The result window · the vote component (#267), in slot(\'cover\')' },
   // 0.2.10: the pack's own words and time for the dark (sheets 07 and 30), from phase-bars.mjs.
-  dark: { caption: 'Blackout · dark, positions fixed', shell: { viewer: SELF, versions, bar: phase('BLACKOUT', { dark: true, remainingMs: 8000 }), tabs: tabs() }, scene: room, then: { lighting: 'dark', hold: 'blackout-1', control: null } },
+  // In the dark the game gives no one's identity, the viewer's own among them: no person, so the card's tile (0.3.2).
+  dark: { caption: 'Blackout · dark, positions fixed', shell: { viewer: SELF, versions, bar: phase('BLACKOUT', { dark: true, remainingMs: 8000 }), tabs: tabs({ me: null }) }, scene: room, then: { lighting: 'dark', hold: 'blackout-1', control: null } },
   target: { caption: 'Choosing a target · Cancel in the bar', shell: { ...own, target: { icon: 'rescue', title: 'Rescue', sub: 'Choose a player · in your room' }, chip: { id: 'other-rooms', label: 'Other rooms · 1', icon: 'board' } }, scene: { ...room, active: SELF, control: null, targets: { seats: [3, 6, 8], picked: null } } },
   // With a sheet docked, the room's own control is not offered (the pack hides it under a sheet).
   pass: { caption: 'Pass asks once', shell: { ...own, tabs: tabs({ hero: { mode: 'pass', busy: false } }), sheet: { id: 'pass', title: 'Pass your turn?', sub: 'The turn goes to Eli · Player 5', close: false, actions: [{ id: 'cancel', label: 'Cancel' }, { id: 'pass', label: 'Pass', kind: 'primary', icon: 'pass' }] } }, scene: { ...room, active: SELF, control: null }, content: sheetNote('Your move stays open on the other turns this round.') },
   actions: { caption: 'Actions open · its sheet docked', shell: { ...own, tabs: tabs({ open: 'actions', hero: { mode: 'pass' } }), sheet: { id: 'actions', title: 'Actions', sub: 'Doctor · Round 3' } }, scene: { ...room, active: SELF, control: null }, content: sheetStandIn('The Actions tiles · the next component (sheet 28)') },
   // A head action, as sheet 31's "Hide card", before Close.
   card: { caption: 'Card open · Hide card in the sheet’s head', shell: { ...own, tabs: tabs({ open: 'card', hero: { mode: 'pass' } }), sheet: { id: 'card', title: 'Your role', sub: 'Only on this phone', detent: 'large', head: [{ id: 'hide', icon: 'hide', label: 'Hide card' }] } }, scene: { ...room, active: SELF, control: null }, content: sheetStandIn('The Card sheet · the Gameplay UI builder’s (#270)') },
+  // 0.3.0: before a character is dealt (or with none in the crew bundle), the Card tab keeps the pack's card icon.
+  'card-icon': { caption: 'No character · the Card tab keeps the card icon', shell: { ...own, tabs: tabs({ me: { seat: SELF, name: 'Player 4', character: null }, hero: { mode: 'pass' } }) }, scene: { ...room, active: SELF } },
+  // 0.3.5: the bar's words with the game's own longer names, for the fit that never cuts them.
+  'fit-pair-crew': { caption: 'A private talk · "Crew 6 + Crew 1"', shell: { viewer: SELF, versions, bar: { kind: 'pair', pair: [named(6, 'Crew 6'), named(1, 'Crew 1')], round: 3, timer: seconds(47), promises: { count: 0 }, menu: {} }, tabs: { variant: 'talk' } }, scene: null, standIn: 'Private talk · the capsule is the In-game animation builder’s (#262)', sizes: FIT_SIZES },
+  'fit-pair-player': { caption: 'A private talk · "Player 6 + Player 10"', shell: { viewer: SELF, versions, bar: { kind: 'pair', pair: [named(6, 'Player\u00a06'), named(2, 'Player\u00a010', 'seat-10')], round: 3, timer: seconds(47), promises: { count: 0 }, menu: {} }, tabs: { variant: 'talk' } }, scene: null, standIn: 'Private talk · the capsule is the In-game animation builder’s (#262)', sizes: FIT_SIZES },
+  'fit-own-crew': { caption: 'Your turn · "Player 6 · Crew 6"', shell: { ...own, bar: { ...turnBar(SELF), who: named(6, 'Crew 6'), self: true } }, scene: { ...room, active: SELF }, sizes: FIT_SIZES },
+  'fit-own-player': { caption: 'Your turn · "Player 10 · Crew 10"', shell: { ...own, bar: { ...turnBar(SELF), who: named(2, 'Crew 10', 'seat-10'), self: true } }, scene: { ...room, active: SELF }, sizes: FIT_SIZES },
+  'fit-turn': { caption: 'Another player’s turn · "Crew 10" over "Player 10 · Turn"', shell: { ...own, bar: { ...turnBar(SELF), who: named(2, 'Crew 10', 'seat-10'), self: false }, tabs: tabs() }, scene: room, sizes: FIT_SIZES },
+  // The game's phase bars: its own title, and under it the shared board's caption, the longest line the game writes.
+  'fit-phase': { caption: 'A phase · "Current board · shared: After Food Supply · Round 12"', shell: { viewer: SELF, versions, bar: { kind: 'phase', icon: 'captain', title: 'Captain vote', sub: 'Current board · shared: After Food Supply · Round 12', round: 12, timer: seconds(24), promises: { count: 0 }, menu: {} }, tabs: tabs({ hero: { mode: 'vote' } }) }, scene: room, sizes: FIT_SIZES },
+  // At the Large text (150%) on the small phone a turn's name takes both lines; at the Largest (200%) on the widest phone the phase's caption wraps under a row of its own.
+  'fit-own-large': { caption: 'Your turn at the Large text (150%) · 320 × 568', shell: { ...own, bar: { ...turnBar(SELF), who: named(6, 'Crew 6'), self: true } }, scene: { ...room, active: SELF }, sizes: ['320x568'], text: 150 },
+  'fit-phase-large': { caption: 'A phase at the Largest text (200%) · 430 × 932', shell: { viewer: SELF, versions, bar: { kind: 'phase', icon: 'vote', title: 'Jail vote', sub: 'Current board · shared: After Blackout · Round 3', round: 3, timer: seconds(24), promises: { count: 0 }, menu: {} }, tabs: tabs({ hero: { mode: 'vote' } }) }, scene: room, sizes: ['430x932'], text: 200 },
   talk: { caption: 'Private talk · its own two buttons', shell: { viewer: SELF, versions, bar: { kind: 'pair', pair: [person(1), person(SELF)], round: 3, timer: seconds(47), promises: { count: 0 }, menu: {} }, tabs: { variant: 'talk' } }, scene: null, standIn: 'The private-talk capsule · a later component (sheet 25)' },
   stale: { caption: 'Reconnecting · the last room, dimmed', shell: { viewer: SELF, versions, status: 'stale', bar: reconnectingBar({ round: 3, ...player }), tabs: tabs(), banner: { kind: 'reconnecting' } }, scene: { ...room, status: 'stale' } },
   // An eliminated player's phone (sheet 44's Eliminated frame, 0.2.8): the banner's words without Retry, over the room
@@ -125,6 +150,12 @@ export const PREVIEW_STATES = Object.freeze({
   moved: { caption: 'The ship moved · no clock', shell: { viewer: SELF, versions, bar: movedBar({ round: 3, ...player }), tabs: null, edge: true }, scene: null, standIn: 'Ship travel’s still (#269) · in the stage, under the bar' },
   loading: { caption: 'Loading the ship · before the match', shell: { viewer: SELF, versions, bar: loadingBar({ index: 3, total: 5 }), tabs: null, backdrop: 'canvas' }, scene: null, standIn: 'The rooms’ pictures loading (sheet 45)' },
   closed: { caption: 'That phase closed · the toast', shell: { ...own, bar: turnBar(SELF, { timer: seconds(0) }), toast: phaseClosedToast({ id: 'phase-3-turn-4' }) }, scene: { ...room, active: SELF } },
+  // 0.3.3: the toast keeps clear of an open sheet's head and of a banner; a long title's head stacks and a squeezed
+  // sheet's footer scrolls with its body, on the smallest phone at the Largest text.
+  'toast-sheet': { caption: 'A toast over a tall sheet · under the sheet’s head', shell: { ...own, tabs: tabs({ open: 'card', hero: { mode: 'pass' } }), sheet: { id: 'card', title: 'Your role', sub: 'Only on this phone', detent: 'large', head: [{ id: 'hide', icon: 'hide', label: 'Hide card' }] }, toast: { id: 'receipt-1', text: 'Registered. Waiting for the authoritative view.' } }, scene: { ...room, active: SELF, control: null }, content: sheetStandIn('The Card sheet · the Gameplay UI builder’s (#270)') },
+  'toast-banner': { caption: 'A toast while reconnecting · under the banner', shell: { viewer: SELF, versions, status: 'stale', bar: reconnectingBar({ round: 3, ...player }), tabs: tabs(), banner: { kind: 'reconnecting' }, toast: { id: 'copied-1', text: 'Copied' } }, scene: { ...room, status: 'stale' } },
+  offer: { caption: 'A sheet with a long title, a note and two buttons', shell: { ...own, sheet: OFFER }, scene: { ...room, active: SELF, control: null }, content: sheetOffer },
+  'offer-large': { caption: 'The same sheet at the Largest text (200%) · 320 × 568 · the head stacked, the buttons after the content', shell: { ...own, sheet: OFFER }, scene: { ...room, active: SELF, control: null }, content: sheetOffer, sizes: ['320x568'], text: 200 },
   'phase-large': { caption: 'A phase bar at the Largest text (200%) · 320 × 568', shell: { viewer: SELF, versions, bar: phase('OFFICER_APPOINTMENT', { own: true, round: 2, remainingMs: 22000 }), tabs: tabs() }, scene: idle, sizes: ['320x568'], text: 200 },
 });
 

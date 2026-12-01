@@ -1,6 +1,6 @@
 # Phone shell: Designer's runtime component
 
-**Version:** `phone-shell-0.2.12`, with `component-kit-0.8.2`. **Status (17 November 2026):** built to the interface proposed on #4 ([6895584303](https://github.com/Amirkianfar66/GameN/issues/4#issuecomment-6895584303)), ready for Frontend's review. It is not in the game yet. Integration first admits its three files to the hosted build. It is not a release. It is stacked on the room scene (#261), whose `icons.mjs` it shares and which its preview mounts in the stage.
+**Version:** `phone-shell-0.3.5`, with `component-kit-0.8.2` and the icon family `phone-ui-icons-1.1.0`. **Status (18 November 2026):** built to the interface proposed on #4 ([6895584303](https://github.com/Amirkianfar66/GameN/issues/4#issuecomment-6895584303)), ready for Frontend's review. It is not in the game yet. Integration first admits its three files to the hosted build. It is not a release. It is stacked on the room scene (#261), whose `icons.mjs` it shares and which its preview mounts in the stage.
 
 **What it is:** the match's frame on a phone, as the phone pack draws it. The game imports it as it is, and the preview mounts the same files. It follows the owner's decisions of 14 and 15 November 2026 ([ownership](../../architecture/visual-component-ownership.md)): Designer builds the visual component once; Frontend connects data, actions, navigation and lifecycle, and does not rebuild, restyle or copy it.
 
@@ -9,10 +9,11 @@
   - a turn, your turn, a phase, a private talk, and the Blackout's dark;
   - the words of each game step with no active player, from Before turns to "The ship moved" (0.2.10, [below](#the-phase-bars-words));
   - Promises with its count, ⋮, the round, and the clock (amber in the last 10 s, a ring for the 5 s result and the 6 s presentation);
+  - its words are never cut, and Promises is the handshake and its count on every phone (0.3.5, the owner's 19 November decision, [below](#the-bars-words-are-never-cut-035));
   - a place beside the clock for Food's gauge;
   - at larger text, the round leaves, a short title, and the two-line title with the clock and ⋮ beside it (#222 item 3).
 - **The tabs** (sheets 08, 27 and 56):
-  - Board or Room, Actions, Card and Panels;
+  - Board or Room, Actions, Panels and Card. Card is last and draws the player's own character (0.3.0, the owner's 18 November decision, [below](#the-card-tab));
   - the raised round button: Pass, Vote or Voted, usable or not, and busy;
   - the open tab amber with a filled icon, and badges;
   - whole labels capped at 14 px, with the large-content view on a long press (#222 item 2).
@@ -37,6 +38,7 @@ Designer's, runtime-safe, in `design/phone-ui/components/`:
 | `phone-shell/phase-bars.mjs` | The phase bars' words (0.2.10): `phaseBar()`, `movedBar()`, `loadingBar()`, `reconnectingBar()`, `phaseClosedToast()`, `PHASE_WORDS`, `PHASE_BAR_PHASES`, `PHASE_BAR_REFUSED`. It imports the shell only for `clockText()`, and the shell does not import it |
 | `kit/kit.mjs`, `kit/kit.css` | The shared component kit (`component-kit-0.8.2`, [its page](kit.md)): the shell's buttons, icon buttons, toast and control policy are the kit's, as every Designer component's are, and so is how it follows the text size (0.2.11). Since 0.8.2 the toast's words wrap where they don't fit on one line |
 | `icons.mjs` | The phone interface's icon family (from #261) |
+| `icon-paint.mjs` | The family's painted form (0.3.2, `phone-ui-icons-1.1.0`): `iconTileSvg()`, a tab's icon as a tile in the crew portrait's frame, and `iconPaintedSvg()`, the drawing alone, painted, for the round button. It imports `icons.mjs` and nothing else ([the icons' page](icons.md#the-painted-form)) |
 | `phone-shell/preview/` | Development only: the preview on the pack's synthetic fixtures with the room scene in the stage, the lifecycle probe (`probe.mjs`), the agreement with the pack (`agree.mjs`) and the pack's own bar for each game step (`phase-cases.mjs`) |
 | `phone-shell/review/` | The check's captures and `check.json` |
 
@@ -146,6 +148,157 @@ shell.dispose();             // removes the element and its listeners
 - **The phone container (0.2.0).** The root carries the kit's `ms-k-phone`, so the kit's rows and segmented controls in its sheets and cover take the larger-text rules ([the kit's page](kit.md#styling-a-component-that-uses-it)).
   - Each mount is independent. A new match or seat is a new mount, after disposing the old one.
 
+## The Card tab
+
+**The owner's decision, 18 November 2026** ([owner decisions](../owner-decisions.md), "The Card tab moves to the right and shows the player's own character", recorded by the Lead on #280 at `ad9907c8`). The owner's words:
+
+> So I need to update the bottom bar I want on the card icon move to right and become the rightest icon of bar then instead of it its Icon card show the character icon
+
+It is a departure from sheet 08, which draws Board/Room · Actions · Pass/Vote · Card · Panels with the card icon. The pinned pack stays as it is.
+
+**The portrait's shape and size, 0.3.1.** The owner saw 0.3.0's round portrait on the control page the same day, and said:
+
+> The shape of it should be similar to the top character icon not circular but cubic same size
+
+So the Card tab draws the top bar's portrait itself: the same picture, the same shape and the same size.
+
+| | The pack's sheet 08 | The shell from 0.3.0 |
+| --- | --- | --- |
+| The order | Board/Room · Actions · Pass/Vote · Card · Panels | Board/Room · Actions · Pass/Vote · Panels · Card |
+| The Card tab's icon | The `card` icon | The player's own crew portrait, as the top bar draws it |
+
+- **The input:** `tabs.me`, this viewer's own person, `{ seat, name, character }`, as the bar's `who`.
+- **The portrait (0.3.1):** the plain crew portrait the top bar draws (`crewPortraitVariable`), drawn the same way: the portrait's own rounded-square tile with its white frame, whole, at 32 × 32 px.
+  - It is 6 px taller than an icon. It rises into the tab's top padding, so its foot is where an icon's foot is, the label keeps the other labels' level, and the bar keeps its height.
+  - 0.3.0 drew it round, in the icon's 26 px box, with a ring in the tab's colour at rest.
+- **At rest it has no ring,** as in the top bar. The tile's own white frame gives it its edge on the dark bar.
+- **Open:** the label turns amber, as every tab's does, and a 2 px amber ring is drawn round the tile. The ring is inside the 32 px box, in the tile's own clear margin, so nothing moves. A portrait can't be filled the way an icon is, so the ring is what shows the open tab on the picture.
+- **Unavailable:** the whole tab at 38 %, as every tab.
+- **No character:** with no person, a person with no character, or a character the match's crew bundle has no portrait for, the tab draws the `card` icon. Until 0.3.1 that was the pack's line icon, filled while open; from 0.3.2 it is the card's painted tile, as the other tabs' are. Never an empty tile.
+- **Privacy:** the portrait is the player's own public character. It carries no team colour, no role tint and no ring in a team's colour. It is this viewer's input, dropped with the tabs while concealed and for a new viewer.
+- **Accessibility:** the tab is still named by its word, "Card". The portrait is decorative (`aria-hidden`). Open is announced as on every tab (`aria-expanded`). The long press at larger text shows "Card" with the card icon.
+- **Larger text:** the portrait keeps its 32 px box at every text size, and the label keeps the other labels' level.
+- **The private talk's My card** (sheet 25) is unchanged: the owner spoke of the bottom bar.
+
+## The painted tiles
+
+**The owner's decision, 18 November 2026.** The owner sent a picture of the bottom bar, and wrote:
+
+> This is what i am thinking of bottom bar
+
+The picture: Board, Actions and Panels each as a small painted rounded-square tile like the character's portrait, the same size as the Card tab's portrait, and the round button's Pass icon painted in orange. The draft was drawn in this component and shown on the control page before any check. The owner's answer:
+
+> I am ok with this new bar
+
+It is a second departure from sheet 08, which draws line icons in the tabs and a flat icon on the round button. The Lead Designer records it in the [owner decisions](../owner-decisions.md). The pinned pack stays as it is.
+
+| | The pack's sheet 08 | The shell from 0.3.2 |
+| --- | --- | --- |
+| A tab's icon | The family's line drawing, 26 px, in the tab's colour | The same drawing as a painted tile, 32 × 32 px |
+| The open tab | Its icon filled and amber, its label amber | An amber ring round its tile, its label amber |
+| The round button's icon | The filled drawing, 25 px, in the button's ink | The same drawing painted in orange, 29 px |
+
+- **The tile** is drawn by `icon-paint.mjs` from the family's own drawing, so each icon keeps one silhouette:
+  - the crew portrait's own frame: the same path, white rim, shadow and vignette, in the same box (a test holds the two equal);
+  - a warm orange ground, lit from the upper left as a portrait's is;
+  - the icon's drawing in cream over a brown line.
+- **Its place** is the portrait's: the same 32 × 32 px box at the same level, so the tabs' boxes, the labels' level and the bar's height are as they were. The agreement with the pinned pack still holds for every part it compares.
+- **One ground for everyone.** The tile's orange follows no player, seat, character, role or team: it is the same drawing on every phone.
+  - The owner's picture shows it so, and the control page put the other choice (each player's own colour) to the owner beside it.
+  - The Lead Designer measured it the tokens' way (CIE76): the ground `#EE8B3A` is 40 from Red's accent `#FF8C8C`, 25 from interaction amber `#F1B84B` and 20 from crew c1's accent `#B45A16`.
+- **Open:** the Card tab's 2 px amber ring, laid over the tile, and the amber label. A tile is not filled the way a line icon is.
+- **Unavailable:** the whole tab at 38 %, its tile with it. The round button turns to its unavailable grey as before, and its painted icon goes grey with it.
+- **On the Board** the first tab is Room, with the room's tile.
+- **The Card tab** keeps the viewer's portrait. With no portrait it draws the card's tile.
+- **In the Blackout's dark** the game gives no one's identity, so the bar draws no portrait: four tiles, the same as on any phone.
+- **Privacy:** a tile is the same drawing whoever holds the phone, and with no person given. The probe compares them to the letter.
+- **Accessibility:** nothing a screen reader meets changes. A tile is decorative (`aria-hidden`), each tab is named by its word, and open is announced as before. The long press at larger text still shows the tab's word with the family's line icon, which reads best large.
+- **Larger text:** a tile keeps its 32 px box at every text size.
+- **Not painted:** the private talk's two buttons, the top bar, the target bar, the banners, the sheets' buttons and the kit. The owner's picture is the game's bottom bar.
+- **No picture file:** the tiles are drawn in code, inline. They carry no inline style and reach for no file, so the hosted game's policy has nothing new to allow.
+
+## The toast's place, a squeezed sheet and a long title (0.3.3)
+
+Three changes the Lead Designer proposed for states the pack's sheets leave open. Each was drawn in this component and shown to the owner on the control page as a draft, before any check. **The owner's approval, 18 November 2026,** said in the Lead Designer's session and recorded by the Lead in the [owner decisions](../owner-decisions.md):
+
+> I approve all as your recommendation
+
+The Lead's recommendation on the page was both sheet drafts together: "A gives the content its room, and B gives the title the full width."
+
+### The toast never covers the bar, a banner or an open sheet's head
+
+- **Before:** the toast dropped in 10 px under the top bar, whatever lay there. Over a tall docked sheet it lay across the sheet's head and cut the title and Close through. With the reconnecting banner showing, it lay on the banner.
+- **Now, one rule:** from its own place the toast takes the first free place going down, 8 px clear: under the banner if it would touch the banner, then under an open sheet's head if it would touch that, over the sheet's body. With nothing in its way it keeps its place.
+- A sheet that starts lower down is not in its way, and leaves the toast where it was.
+- The place is read in layout, so a sheet still sliding in counts where it comes to rest.
+- `phone-shell.mjs` `placeToast()`; one rule in the stylesheet, `[data-toast-under] .ms-ps-toast`.
+
+### A squeezed sheet's footer scrolls with its body
+
+- **Before:** a sheet's footer always stayed at its foot. On a 320 × 568 phone at the Largest text, a long title and two stacked footer buttons left the body a line or two, and the sheet's parts were taller than the sheet.
+- **Now:** when the body would get less than a third of the sheet's height and its content needs more, the footer scrolls with the body. The body takes all the room under the head, and the actions follow the content. Everywhere else nothing changes.
+- **What a consumer meets:**
+  - `shell.sheetBody` is the same element as before, and content is mounted in it as before.
+  - The body and the footer share a wrapper, `.ms-ps-sheet-scroll`. It is no box of its own (`display: contents`) until the sheet is squeezed; then it is the element that scrolls, and the body does not.
+  - A part inside the body that calls `scrollIntoView` is brought into view by the wrapper. The probe holds this.
+  - A tap on a footer button that followed the body reports its action as before.
+- **Every consumer was searched** for a read of the body's `scrollTop` or a scroll listener on it: the shell connection (#307), the match screens (#310), Host controls (#295) and the Food surface.
+  - None reads or listens to the shell's sheet body.
+  - `apps/game/hosted/planet/food-render.mjs` keeps a `scrollTop`, but of the Food surface's own frame (`.sheet-body`), which is not the shell's.
+  - `apps/game/hosted/browser-host.js` and `insider-file.mjs` call `scrollIntoView` on their own parts; the second is inside a sheet's content and is served by the wrapper when squeezed.
+  - The game mounts its own `.planet-sheet-body` inside `shell.sheetBody`; it holds content and is not read for its scroll.
+- `phone-shell.mjs` `fitSheet()`, which runs on each update, when the sheet changes size, and one frame after the body's content changes.
+
+### A long title's head stacks
+
+- **Before:** a sheet's title sat beside Back and Close at every size. At the Largest text on a 320 px phone a long title took three lines in that narrow column.
+- **Now:** when the title would take more than two lines beside its buttons, and the head is shorter that way, the head stacks: Back at the left and the other buttons at the right on a row of their own, in the order they are read and focused; then the title and its line on the full width. The text keeps the size the player chose: the Lead ruled out a cap.
+- **How it is decided,** to the Lead's three conditions:
+  - from two measured heights and nothing else: the head as a row, and the head stacked;
+  - off the live layout: each is laid out in a hidden copy in a box that draws nothing, with a stand-in of each button's size, and the copies are taken away at once. The head the player sees is never rearranged to be measured;
+  - again only when what it depends on changes: the head's width, the title's text size, its words, its line or its buttons. A clock tick measures nothing.
+- **At 390 px at the Largest text** the same title takes three lines too, but stacked the head would be 2 px taller, so it stays a row.
+- **Accessibility:** the order in the page is unchanged (Back, the title, Close), so a screen reader and the Tab key meet them as before. A focused button keeps its element and the focus when the head changes its arrangement.
+- `phone-shell.mjs` `fitHead()`; the stylesheet's rules under `.ms-ps-sheet-head[data-stacked]`.
+
+## A sheet's title can take the focus (0.3.4)
+
+**The Lead Designer's decision, 18 November 2026. No change of look.** When another sheet opens, or takes the place of the one before, the consumer puts the focus on the new sheet's title. Before, the focus went to a control: a held Enter on the row that opened the sheet could press it, and a sheet with neither Back nor Close left the focus on the tab behind it.
+
+- **What the shell does:** a sheet's title (`.ms-ps-sheet-title h2`) has `tabindex="-1"`. It takes the focus by script only.
+  - It is not in the tab order: Tab from it goes on to the sheet's controls, and nothing tabs to it.
+  - It draws no ring, since nothing can be pressed there. Nothing moves when it takes the focus.
+  - A screen reader announces the title, which already names the sheet (`aria-labelledby`).
+- **What the consumer does:** it decides when to put the focus there. The shell moves no focus into a sheet by itself.
+- **When the sheet goes with the focus on its title,** the shell hands the focus back as for any focused part of it: `onFocusReturn(null)`, once, since a title names no control.
+- A new title in the same sheet keeps the focus where it is.
+- `phone-shell.mjs`, where the sheet is made; one added rule in the stylesheet.
+
+## The bar's words are never cut (0.3.5)
+
+**The owner's decision, 19 November 2026: "Icon is enough for promises".** It answers a draft shown before any check, as the owner asked. The rule is the Lead Designer's, of 18 November 2026: the top bar's words are never cut, in any kind of bar.
+
+- **What was wrong.** With the names the game gives when a player has chosen none, the bar cut its words on the commonest phones:
+  - a private talk's "Crew 6 + Crew 1" showed as "Crew 6 + Cre…";
+  - your turn's "Player 6 · Crew 6" showed as "Player 6 · Cr…", on a 390 px phone at the Standard text;
+  - a phase's line under its title, the shared board's caption, showed as "Current board · shared: A…".
+- **Promises is the handshake and its count,** in every bar, on every phone and at every text size. No word beside it, and no hairlines around it. Its name for a screen reader is still "Promises", or "Promises, 1 new".
+  - **This departs from sheet 07,** which draws the word "Promises" between two hairlines on a turn's bar from 390 px. The owner approved it with the words above, and the Lead Designer records it.
+  - The pack already drew Promises this way in every bar that is not a turn's, and in a turn's under 22.5 rem.
+- **The clock has no icon in a bar up to 25 rem wide.** A 390 px phone's bar is 22.9 rem inside at the Standard text, a 402 px phone's 23.6 rem and a 430 px phone's 25.4 rem, so the 430 px phone keeps the icon and the others don't. A ring stays: it is the clock's own drawing. Until 0.3.4 this began under 22.5 rem.
+- **Then the bar is fitted** (`fitBar()`), by the first step that makes every word whole:
+  1. As it is.
+  2. The name takes the place of the line under it, on two lines (`data-fit="name2"`). The line under it is still in the page and read by a screen reader. Or, where the line under it is the one cut, that line wraps to a second line (`sub2`).
+  3. Promises, the round, the clock and ⋮ move to a row of their own and the words get the full width (`stack`). Then step 2 again there. On their row the controls keep together at its right, in the one-row bar's order, so they read as the same controls moved down and stay where a thumb finds them (the Lead Designer's review of 19 November; first they stood apart, Promises at the left).
+- **A line breaks between its parts, never inside one.** "Player 6" and a person's name each stay together. A "+" stays at its break: it means "and".
+- **Under the name, a number stays with the word before it,** so "Round 12" never parts and no number stands alone on a line. A phase's caption is otherwise free to wrap at any space: it is not split into parts at its dots, which at 402 px would cost a third line.
+- **Where the line under the name breaks at a "·", the dot gives way to the break** ("Player 6" over "Crew 6"; "Current board · shared: After Food Supply" over "Round 12"). The dot is still in the page and read. A dot that is not at a break is drawn. `fitBar()` finds them, one at a time, since a dot that goes moves the words after it.
+- **The text keeps the size the player chose.** Nothing shrinks.
+- **The bar grows where it must,** and the stage begins under it: `layout().bars.top` and `--ms-ps-top` follow, so the stage, the banner, the target bar, the toast and a sheet stay under the bar. Most bars keep their height: of the 156 measured (below), 96 are as they were.
+- **How it decides.** From a hidden copy of the bar, taken away at once, and only when what it depends on changes: the bar's width, the text size, the words, or what stands beside them. A clock tick does not refit the bar.
+- **Against the pack.** The agreement now draws the pack's half with the pack's own narrow-bar Promises and clock at the widths the shell draws them, and still compares every box to within half a pixel. Where the shell refits a bar, the case must show that the pack cuts a word there and the shell cuts none. One case does: "Ship synchronized" at the Largest text on 320 × 568, which the pack cuts.
+- `phone-shell.mjs` (`paintWho()`, `paintBar()`, `fitBar()`) and the stylesheet's top bar rules. The draft's switch for the other option (`data-ms-draft-bar`) is gone.
+
 ## Inputs
 
 | Input | Audience | What |
@@ -168,7 +321,8 @@ shell.dispose();             // removes the element and its listeners
 | `bar.timer` | Public | `null`, or `{ remainingMs, urgentAtMs = 10000, ring: null \| 0…1 }` |
 | `bar.promises` | This viewer's | `null` (hidden), or `{ count, open, enabled, reason }` |
 | `bar.menu` | Phone | `null` (hidden), or `{ open, enabled }` |
-| `tabs` | This viewer's | `null` (no tab bar: a shared display); `{ variant: 'talk', open, enabled, reasons }`; or `{ variant: 'game', view: 'room' \| 'board', open: 'actions' \| 'card' \| 'panels' \| null, hero, enabled, reasons, badges }` |
+| `tabs` | This viewer's | `null` (no tab bar: a shared display); `{ variant: 'talk', open, enabled, reasons }`; or `{ variant: 'game', view: 'room' \| 'board', open: 'actions' \| 'panels' \| 'card' \| null, hero, me, enabled, reasons, badges }` |
+| `tabs.me` | This viewer's | 0.3.0. `null`, or this viewer's own person, `{ seat, name, character }`: the Card tab draws their crew portrait in place of the card icon ([above](#the-card-tab)). Left out, or with no character, the card icon. A person with no name or no seat is refused. The private talk's buttons take none |
 | `tabs.hero` | This viewer's | `{ mode: 'pass' \| 'vote' \| 'voted', enabled, busy, reason }`. Left out, Pass is unavailable, as the pack's `pass-off` |
 | `target` | This viewer's | `null`, or `{ icon, title, sub, cancel }`: the target bar, with Cancel. `cancel: false` (0.2.12) draws it with no Cancel, for a choice made and final, such as the Disabler's fixed position: its words stay and nothing reads as undo. Anything but a boolean is refused |
 | `chip` | This viewer's | `null`, or `{ id, label, icon, tone: 'paper' \| 'steel', enabled }` |
@@ -198,7 +352,7 @@ Each reports a tap, and only that.
 | `onRetry()` | The reconnecting banner's Retry |
 | `onSheetAction(id, sheetId)`, `onSheetBack(sheetId)`, `onSheetClose(sheetId)` | A sheet's buttons: `onSheetAction` reports the footer's and the head's |
 | `onLayout(layout)` | The bars or the stage changed size: text size, insets, a tab bar shown or hidden, the phone's size |
-| `onFocusReturn({ intent, value })` | The focused control ended (a sheet closed, the target bar left): the focus is on the shell, for Frontend to move on |
+| `onFocusReturn({ intent, value })` | The focused control ended (a sheet closed, the target bar left): the focus is on the shell, for Frontend to move on. `null` when what had the focus names no control, as a sheet's title (0.3.4) or a consumer's own content |
 
 **The controls, as in the room scene** (the kit's control policy, `createControlPolicy()`, which every Designer component shares):
 - One delegated listener; pointer and keyboard both arrive as the button's `click`.
@@ -223,13 +377,14 @@ Each reports a tap, and only that.
 | Blackout | Lit, the sun tile and "Lights out in 0:03"; dark, the dark bar and the moon tile (`phaseBar()`). The line counts down each second: the bar's left part is built again, and its height and its right side stay where they are |
 | Choosing a target | The target bar with Cancel; the round button stays (T2) |
 | A sheet | Docked between the bars, glass. Pass the room scene `control: null` while one is open: the pack hides the room's own control under a sheet |
+| The Card tab | Last, after Panels. With `tabs.me`, the player's own portrait as the top bar draws it, with an amber ring while the Card sheet is open; with no character, the card icon (0.3.0, 0.3.1) |
 | Private talk | The pair bar; Promises and My card at the foot; the stage runs to the bottom, and `layout().covered.bottom` says how much the two buttons cover |
 | A full-screen film | `bar: null`, `tabs: null`, `edge: true` (the role stage, #268): the stage edge to edge; the toast and the banner at the bar's place |
 | A full-screen poster | A bar, `tabs: null`, `edge: true` (ship travel, #269): the stage edge to edge, the bar's glass over it |
 | Reconnecting | The phase bar "Reconnecting… · Showing Round n as last seen" from `reconnectingBar()`, the banner with Retry, the controls refused. The room scene dims itself (`status: 'stale'`) |
 | Eliminated | `banner: { kind: 'out' }`: "You're out · You can watch. Your role stays private.", words only, over the room the player watches, where they lie down in their place. The controls are as Frontend gives them: Actions and Pass unavailable (sheet 44) |
 | Concealed | The bars' empty material only: no name, number, time or control, and nothing for a screen reader |
-| Largest text | The pack's container queries: the handshake alone, no clock icon, the round out of the bar, a phase's short title, the two-line title |
+| Largest text | The pack's container queries: no clock icon, the round out of the bar, a phase's short title, the two-line title. From 0.3.5 the bar is then fitted so no word is cut ([below](#the-bars-words-are-never-cut-035)) |
 
 **Motion:**
 - A sheet slides in (220 ms) and a toast drops in.
@@ -319,6 +474,7 @@ shell.update({ toast: phaseClosedToast({ id: closedPhase.id }) });   // sheet 45
    | `bar.promises` | `{ count: promiseOfferCount, open: panel === 'promises' }` on a player's phone; `null` on a display and during the two fixed presentations |
    | `bar.menu` | `{ open: panel === 'settings' }` |
    | `tabs` | `null` on a shared display; `{ variant: 'talk' }` on the two talking phones; else the game's, with `view` the scene mode and `open` the panel |
+   | `tabs.me` | 0.3.0. The viewer's own person: `{ seat: ownSeatId, name, character }` from `identities`, as `bar.who` is built for the active seat |
    | `tabs.hero` | In `JAIL_VOTE` or `CAPTAIN_ELECTION`: `'voted'` when `ownBallot.phaseId` is the phase's, else `'vote'` with `enabled: canVote`. Otherwise `'pass'` with `enabled: canPass`, and `busy` while its request is sending |
    | `target` | While `action.step` is `targets` or `slots`: `action.label` and `action.prompt` |
    | `banner` | `{ kind: 'reconnecting', busy: recovery?.status === 'checking' }` while stale; otherwise `{ kind: 'out' }` while this viewer's own seat is Eliminated (public on the board); else `null` |
@@ -353,25 +509,62 @@ Listed, not omitted:
 
   | Check | Result |
   | --- | --- |
-  | `packages/design-tokens/test/phone-shell.test.mjs` | 8 of 8: the runtime-safe graph (the kit's files in it), every style scoped (a kit control styled only inside the shell's own parts, and of the kit's properties only the toast's top), the pinned pack unchanged, the pack's words (both banners'), the clock, the inputs' refusals, the privacy rules (an eliminated player's banner this viewer's, the reconnecting one the phone's) and the check's record, with the phase bars' states, their agreement cases and the lit Blackout's steadiness (0.2.10) |
+  | `packages/design-tokens/test/phone-shell.test.mjs` | 8 of 8: the runtime-safe graph (the kit's files in it), every style scoped (a kit control styled only inside the shell's own parts, and of the kit's properties only the toast's top), the pinned pack unchanged, the pack's words (both banners'), the clock, the inputs' refusals, the privacy rules (an eliminated player's banner this viewer's, the reconnecting one the phone's) and the check's record, with the phase bars' states, their agreement cases and the lit Blackout's steadiness (0.2.10). From 0.3.0: Card last in the order while the pinned pack keeps Card before Panels; `tabs.me` checked as the bar's `who`; and, in the record, every capture's order and Card tab (its portrait at the top bar's 32 px, a ring only while Card is open and only in amber, its word and name) and the probe's `card` check, with the top bar's box and fit and the bar's height (0.3.1) |
 | `packages/design-tokens/test/phase-bars.test.mjs` | 11 of 11 (0.2.10): the runtime-safe graph, which adds no file to the shell's; every word found in the pack's own screens; each row of the words table, and the shell taking every bar; the round, the clock, Promises and ⋮ as given; the amber rule; the ring; a missing fact drawing the title alone; every phase of the contract drawn or refused by name; no offer, role or rule read; the toast; and each agreement case's pack input held to the pack's source |
   | `packages/design-tokens/test/kit.test.mjs` | 8 of 8, with the kit's own check: every builder agrees with the pinned pack's, the toast included, and `followTextSize` (0.8.1) ([the kit's page](kit.md)) |
-  | `npm run test:design` | 399 of 399, after `npm run build`, with Node 22.21.1 and npm 10.9.4 (on 0.2.12's record) |
+  | `packages/design-tokens/test/icon-paint.test.mjs` | 5 of 5 (0.3.2, icons 1.1.0): the family's version and its unchanged icons; the tile's frame is the crew portrait's own (the path the crew drawing builds, and the frame, rim and shadow three shipped portraits carry); every icon paints, decorative, with its own ids and nothing a strict page refuses; one fixed ground and the two paints; the painted shapes in the one source |
+  | `packages/design-tokens/test/icons.test.mjs` | 6 of 6 (from #313): the copies, the guard against an icon drawn outside the source, and the icons' page |
+  | `npm run test:design` | 410 of 410 on 0.3.3's record, as on 0.3.2's, with Node 22.21.1 and npm 10.9.4: the 399 of 0.3.1, the icons' six and the painted form's five |
   | `npm run test:tooling` | 356 of 356 |
   | `npm run test:frontend` | Pass, with the production exclusion: no fixture, test or development module reachable |
   | `check:toolchain`, `check:workspace`, `check:sources`, `typecheck`, `check:browser-dependencies` | Pass |
   | `node design/tools/check-assets.mjs` | 15 passed |
 
 - **`node design/tools/phone-shell-check.mjs`:**
+  - **0.3.5's record:** the commit, the counts and the comparison with 0.3.4 are in the record's own commit message and in `review/check.json`.
+    - **Twenty-six new captures, the fit's:** six bars with the game's own longer names and its longest line (`fit-pair-crew`, `fit-pair-player`, `fit-own-crew`, `fit-own-player`, `fit-turn`, `fit-phase`) at 320 × 568, 390 × 844, 430 × 932 and **402 × 742, the game as the owner reads it on their phone inside the Claude app**; `fit-own-large` at the Large text on 320 × 568; `fit-phase-large` at the Largest text on 430 × 932. Each must draw every word whole, Promises as a 36 px pill with no word, and the clock's icon only in a bar wider than 25 rem.
+    - **One new probe check, `fit`:** thirteen bars (the six above, a short name, and seven of the game's phase bars with the shared board's caption) on 320, 390, 402 and 430 px phones at the Standard, Large and Largest text: 156 bars.
+      - No drawn word is cut in any. 96 are as they were, 20 put the name on two lines, 32 wrap the line under it, and 17 give the controls a row of their own.
+      - In each: Promises has no word and no hairline, is 36 px wide in a 44 px target and is named "Promises" for a screen reader; the clock's icon is drawn only in a bar wider than 25 rem; a line the name displaces is still in the page; every word is in the page; the bar is inside the phone and holds all it draws; the stage begins where the bar ends; controls on a row of their own are together at its right, level, the bar's gap apart, the menu where a one-row bar has it; every number under the name is in one part with the word before it, on one line; and each dot is drawn unless its line breaks at it (11 bars have a dot that gave way).
+      - For each fitted bar the check takes the fit away and sees a word cut: so the check can see a cut, and the fit was needed.
+      - **Five faults put in by hand, each caught by this check:** the clock's rule back at 22.5 rem (20 bars fail); the line under the name never wrapping (15); the controls never taking a row of their own (17); the word "Promises" back (132); and a grown bar's height not handed on (27). The last was not caught at first: the check then gained "holds all it draws".
+      - **Three more, for the review's two changes, each caught:** Promises back at the left of the controls' row (14 bars fail), a number free to part from its word (35), and a dot at a break still drawn (11).
+    - **The agreement, 29 of 29,** with the departure drawn in the pack's half as above; "Ship synchronized" at the Largest text on 320 × 568 is the one refitted case, where the pack cuts its name.
+  - **0.3.4's record,** on `7c93eabc`, a clean source: **73 of 73 captures, the probe 36 of 36, the agreement 29 of 29.**
+    - **No change of look.** Against 0.3.3's 73 captures: 20 the same bytes, 20 with no pixel more than 32 of 255 apart, and 33 differing by 1 to 27 pixels each, all in the middle of the stage, where the crew moves (rows 627 to 1,006 of 1,688 at 390 wide, 672 to 1,116 of 1,864 at 430). No bar, tab or sheet frame moved.
+    - **One new probe check, `title`:** a sheet's title takes the focus by script, with `tabindex="-1"`; it is not among the controls Tab reaches; its outline and shadow are none; the sheet, its head and the title keep their places to the pixel; a new title in the same sheet keeps the focus; and a sheet that goes with the focus on its title hands it back once, with no control named.
+    - `npm run test:design` 410 of 410, `npm run test:tooling` 356 of 356, `check:sources` and `typecheck` pass, with Node 22.21.1 and npm 10.9.4.
+  - **0.3.3's record,** on `64b9c11d`, a clean source: **73 of 73 captures, the probe 35 of 35, the agreement 29 of 29.**
+    - **Seven new captures:** `toast-sheet`, `toast-banner` and `offer` at both sizes, and `offer-large` at 200 % text on 320 × 568.
+      - `toast-sheet`: a tall sheet's head ends 181 px from the shell's top, and the toast starts at 189. Its own place, 109, would lie across the head (119 to 181).
+      - `toast-banner`: the banner ends at 175 px (161 at 430 wide, where its words take one line less), and the toast starts 8 px under it.
+      - `closed`, a toast with nothing in its way: 109 px, as before.
+      - `offer`, at the Standard text: the head a row of 62 px, the footer at the sheet's foot, the body with 481 px of a 644 px sheet at 390 × 844 and 569 of 732 at 430 × 932. Nothing cut.
+      - `offer-large`: the head stacked (231 px), the footer following the body, the content with 142 px of a 385 px sheet. Nothing cut.
+    - **The other 66 captures against 0.3.2's:** 20 are the same byte for byte and 14 have no pixel more than 32 of 255 apart. The other 32 differ by 1 to 146 pixels each, every one inside the stage, where the room's crew moves. No bar, tab or sheet frame moved.
+    - **Four new probe checks:**
+      - **`place`,** on 390, 430 and 320 px phones: alone the toast is at 109 px; over a tall sheet at 189, 8 px under the head; over a low sheet at 109, unmoved; with the banner at 183 (169 at 430), 8 px under it; with the banner and a tall sheet at 265 (251 at 430), under the head; and with the toast gone nothing is left set.
+      - **`squeeze`,** at 320 × 568 and 200 %: the sheet is 324 px, its head 231 and its footer 149, which would leave the body nothing. With the footer following, the wrapper is the scroller and shows 81 px, all the room under the head.
+        - Scrolled to its end, "Accept" is whole inside it, and a tap on it reports `onSheetAction('accept')`.
+        - A mark at the end of the content, out of sight, calls `scrollIntoView`: the wrapper scrolls, the body's own `scrollTop` stays 0, and the mark is in sight.
+        - `shell.sheetBody` is the body throughout.
+        - Back at the Standard text on the same phone, and at 390 × 844 and 430 × 932: the wrapper is `display: contents`, the body scrolls, and the footer is at the sheet's foot.
+      - **`stack`,** at 320 × 568 and 200 %: the head is stacked, 231 px, the title on two lines under Back and Close, on the full width. No copy and no stand-in is left in the page, there is one heading, and the order is Back, the title, Close.
+        - Six clock ticks with the same sheet given again: nothing measured, no change of arrangement, Close keeps the focus.
+        - A short title: measured once, a row. The long one back: measured once, stacked, the same Close with the focus.
+        - At 390 × 844 and 200 %: measured again, the title on three lines, the head a row of 229 px.
+        - At the Standard text on all three phones, and with no button beside the title: a row.
+      - **`observers`:** an open sheet, its head and a toast are watched for their size. When they go they are not, none that is out of the page is watched, and after dispose nothing is.
+    - **Two older checks changed with the rule:** `nobar` and `edge` show the reconnecting banner and a toast together. They held the toast at the bar's place plus 10 px, which is on the banner; they now hold it 8 px under the banner.
   - **The setup:** the preview is bundled by Vite and served with the hosted game's production response headers, including the Content Security Policy as on `main` after #260 (`design/tools/lib/component-check.mjs`, which every Designer component's check shares).
-  - **Captures:** thirty states at 390 × 844 and 430 × 932, the target bar at the Largest text on both, and the Largest text at 320 × 568 for a turn and for a phase: 64 of 64 pass, each drawing what its state asks.
+  - **Captures:** thirty states at 390 × 844 and 430 × 932, the target bar at the Largest text on both, and the Largest text at 320 × 568 for a turn and for a phase, were 64. With `card-icon` (0.3.0) at both sizes: 66 of 66 pass, each drawing what its state asks.
     - **The phase bars (0.2.10),** each bar from `phase-bars.mjs`, twelve new states: `before`, `before-start`, `block`, `appointment`, `appoint`, `lit`, `lit-next`, `synchronized`, `course-own`, `moved`, `loading` and `closed`. With `dark`, `poster` and `stale`, they draw every row of the words table.
       - Each draws the pack's title and line. `appointment` holds its clock at 0:09 and is not amber; `before-start`, `dark` and `course-own`, at 0:09 and 0:08, are.
       - `synchronized` draws the ring and ⋮ with no Promises. `loading` draws no round, Promises or ⋮. `moved` and `stale` draw no clock. `closed` draws the toast.
       - Under every one the bar is as tall as a turn's, 99 px at a 47 px safe area.
       - **The lit Blackout a second apart** (`lit`, "Lights out in 0:03" at 0:13; `lit-next`, "0:02" at 0:12): the bar, Promises, the round, the clock and ⋮ are at the same place and size in both, to a hundredth of a pixel, at both sizes. The check compares them and writes the result as `steady`.
       - `phase-large`, at 200 % text on 320 × 568: "Appoint Officer" whole on two lines, the bar inside the phone, the round out of the bar by the shell's rule.
-    - `dark` (0.2.10) draws the pack's specimen: "Dark · positions fixed" at 0:08, amber, on the dark bar.
+    - `dark` (0.2.10) draws the pack's specimen: "Dark · positions fixed" at 0:08, amber, on the dark bar. From 0.3.2 its tabs are given no person, as the game gives none in the dark: no portrait, and the Card tab draws the card's tile.
     - `target-stale` (0.2.9): the target bar 8 px under the reconnecting banner, with its Cancel the topmost thing at its centre.
     - `target-large` (0.2.9): at 200 % text, Cancel under the bar's words, the bar inside the phone, and the chip's label whole.
     - `out` (0.2.8) draws an eliminated player's phone: "You're out" without Retry, 107 px from the top at a 47 px safe area, the phone live, Actions not offered, and the viewer's figure down in its place.
@@ -379,8 +572,37 @@ Listed, not omitted:
     - `film` draws no top bar and runs edge to edge, with the reconnecting banner at the bar's place (107 px at a 47 px safe area).
     - `poster` runs edge to edge under a phase bar, with no tabs.
     - `card` draws the Card sheet's "Hide card" in the head, before Close.
-  - **The lifecycle probe** (`preview/probe.mjs`): 29 of 29 checks pass.
-    - **As the page comes (28):** focus, refused taps, reconnecting, an eliminated player's banner, privacy, the clock, layout, the layers, larger text, the text size changing, no bar, edge to edge, the cover's reach, the backdrop, head actions, the footer's actions, the private talk's buttons, the toast (three times), a phase bar's words, the large-content view, dispose and motion.
+    - **The Card tab (0.3.0, 0.3.1):** every capture with tabs draws the order Board/Room · Actions · Pass/Vote · Panels · Card, and the Card tab's portrait at 32 × 32 px, with its word "Card" level with the other labels.
+      - `card`, with the Card sheet open, draws the amber ring round the portrait. Every other state draws no ring.
+      - `card-icon`, a player with no character, draws the card's own icon in the last place: the pack's line icon until 0.3.1, its painted tile from 0.3.2.
+      - `large`, at 200 % text on 320 × 568, draws the portrait in the same box.
+    - **The painted tiles (0.3.2):** the check records each tab's picture and the round button's icon in every capture.
+      - Every capture with the game's tabs draws Board or Room, Actions and Panels as painted tiles, each 32 × 32 px, and the Card tab as the portrait or the card's tile: never both, never neither.
+      - The amber ring lies over the open tab's tile and over no other: Actions' in `actions`, none in a state with no sheet open.
+      - The round button's icon is painted in every capture, `pass` or `vote`, and grey exactly where the button is unavailable.
+      - `out` draws the Actions tile faded with its tab, and Panels' whole.
+      - `dark` and `card-icon` draw four tiles; `concealed`, none.
+  - **The lifecycle probe** (`preview/probe.mjs`): 31 of 31 checks pass.
+    - **As the page comes (30):** focus, refused taps, reconnecting, an eliminated player's banner, privacy, the clock, layout, the layers, larger text, the text size changing, no bar, edge to edge, the cover's reach, the backdrop, head actions, the footer's actions, the private talk's buttons, the toast (three times), a phase bar's words, the large-content view, the Card tab, the tiles, dispose and motion.
+      - **The tiles (0.3.2),** one check, `tiles`:
+        - Board, Actions and Panels each draw a tile: the family's drawing in the crew portrait's own frame path, in the portrait's box (`-64 -64 128 128`), 32 × 32 px, at the Card tab's portrait's level, `aria-hidden`, with no line icon beside it.
+        - Each tile's ground is the one orange, `#F19E5A` to `#EE8B3A` to `#82522F`.
+        - Every drawing in the bar carries its own ids: ten of them, none shared.
+        - At rest no tile has a ring. With Actions open, its tile has the ring in the accent, `rgb(241, 184, 75)`, and its label is the accent; Board's and Panels' have none. With Panels open, the ring and the amber label are Panels'. The tile's drawing is the same open or not.
+        - Unavailable, the Actions tab is at 0.38, its tile with it.
+        - On the Board, the first tab says "Room" and draws the room's tile.
+        - The round button's icon is painted, 29 × 29 px: `pass` with no filter when ready, `grayscale(1)` when unavailable, and `vote` as Vote.
+        - **For another viewer with another character, and with no person given** (the Blackout's dark): the three tiles are the same drawings, to the letter. With no person the bar draws no portrait, and the Card tab the card's tile.
+        - Concealed, no tile is drawn. The private talk's two buttons draw none, and keep their two line icons.
+      - **The Card tab (0.3.0, 0.3.1),** one check, `card`:
+        - Card is the last tab. Its portrait is the top bar's for that person: the same picture, fitted the same way (`contain`), in the same 32 × 32 px box, and `aria-hidden`.
+        - At rest it has no ring. Open, the ring is the accent, `rgb(241, 184, 75)`, the tab says `aria-expanded="true"`, and the focused tab keeps its element and the focus. A tap reports `onTab('card')`.
+        - Unavailable, the tab is at 0.38 with its reason, and keeps the portrait.
+        - A person with no character, no person, and a character with no portrait (`c0`) each draw the card's icon and no portrait: its painted tile from 0.3.2, open or not (the line icon, filled while open, until 0.3.1).
+        - At 390 × 844, 430 × 932 and 320 × 568, each at the Standard and the Largest text: the box stays 32 × 32, the portrait's foot is the Panels tile's (0.3.2; the Panels icon's before), the Card label's top is the Panels label's, the label is whole and inside the phone, and the portrait is inside the bar.
+        - The bar is as tall with the portrait as with the card's own icon in its place (its tile, from 0.3.2), at all six: 92 px at the Standard text and 94.19 px at the Largest, with a 34 px safe area.
+        - A long press at the Largest text shows "Card" with the card icon.
+        - Concealed, shown again with no new input, and for a new viewer, no portrait is drawn. Given again, one is. The private talk's two buttons draw none, and My card keeps the card icon.
       - **A final target bar (0.2.12):** it is made final while Cancel has the focus.
         - The bar keeps its element, its words and `role="status"`, with no Cancel.
         - The focus comes back to the shell, reported once.
@@ -413,6 +635,7 @@ Listed, not omitted:
         - Run against 0.2.10, it fails on the first: the bar side by side at 294 px, the chip's label cut, the footer on one row, the value beside its title and the options a row. The reverse, back to the Standard text with nothing open, was right already.
     - **With the device's Reduce motion emulated (1):** motion.
   - **The agreement with the pinned pack** (`preview/agree.mjs`): 29 of 29 cases.
+    - **Card and Panels change places (0.3.0),** the one departure. In every case the shell's Card tab lies where the pack draws Panels, and its Panels where the pack draws Card, each within half a pixel. Each still has the pack's word and state for its own name. The Panels badge is measured from its own tab, where it keeps the pack's place. No case gives a person, so the Card tab draws the pack's card icon here.
     - **The phase bars (0.2.10),** in seventeen cases: the pack's own input to `topBar()` for each game step (`preview/phase-cases.mjs`) beside the shell drawing what `phase-bars.mjs` returns for it.
       - Before turns with an Officer, with a block shown, and the Officer's own; New Officer and the Captain's own; the Blackout lit and dark; Ship synchronized as sheets 07 and 44 draw it; Setting course for everyone, the Captain and the Officer; The ship moved; Loading the ship; and Reconnecting.
       - "Appoint Officer" and "Ship synchronized" again at 200 % text on 320 × 568.
@@ -426,7 +649,18 @@ Listed, not omitted:
     - In each case 10 to 20 parts sit in the same place, with the same words and states.
   - **Page health:** no page errors and no failed requests. The one policy report is the known one, Zod's eval probe, which Zod catches and which the live game's own bundle also has.
   - **Where the record is:** the captures and `check.json` are in `review/`, with each check and what it saw.
-    - Recorded on `ad5a0159`, with kit 0.8.2 and shell 0.2.12, and the source clean. Against `f0c24a26`'s record (shell 0.2.11):
+    - **Beside 0.3.0, for the Lead's review:** `review/supplement/card-tab-0.3.1.jpg` puts the tab bar of 0.3.0's record beside 0.3.1's at 390 × 844 and 430 × 932: at rest, open, with no character and in the Blackout's dark, and at the Largest text on 320 × 568. It adds the Card tab unavailable, drawn from the same preview by giving it `enabled: { card: false }`, which no preview state does. It is a picture for the eye, not part of the record.
+    - Recorded on `f0d52240`, with kit 0.8.2 and shell 0.3.1, and the source clean. Against `60c6dcd0`'s record (shell 0.3.0):
+      - 14 captures are unchanged byte for byte: the seven states with no tabs, at both sizes.
+      - 50 changed in the Card tab's place only: the portrait's own 32 px box, from 335 to 367 px across at 390 wide and from 371 to 403 at 430, between 2,493 and 2,856 pixels each. The Card label, Panels and every other tab did not move.
+      - `card-icon`, with no portrait, has no difference in the tab bar at either size.
+      - Above the tab bar the captures differ in at most 80 pixels, all inside the room's picture (the figures' idle motion), between 311 and 558 px from the top.
+    - Before: `60c6dcd0`, with kit 0.8.2 and shell 0.3.0, and the source clean. Against `ad5a0159`'s record (shell 0.2.12):
+      - 2 captures are new: `card-icon` at both sizes.
+      - 14 are unchanged byte for byte: the seven states with no tabs (`talk`, `concealed`, `film`, `poster`, `synchronized`, `moved` and `loading`) at both sizes.
+      - 50 changed in the tab bar, in its fourth and fifth places only: between 4,279 and 4,820 pixels each, between 254 and 370 px across at 390 wide, and 282 and 406 at 430. Board/Room, Actions and the round button did not move.
+      - Above the tab bar those 50 differ in at most 658 pixels, all inside the room's picture (the figures' idle motion), between 310 and 560 px from the top. No top bar, sheet or overlay moved.
+    - Before: `ad5a0159`, with kit 0.8.2 and shell 0.2.12, and the source clean. Against `f0c24a26`'s record (shell 0.2.11):
       - No bar, tab, sheet or overlay moved. The target bar with Cancel (`target`, `target-stale`, `target-large`) draws as before: Cancel is now added after the bar's words rather than with them, in the same place.
       - A final bar shows only on a live phone, which the probe's new check measures.
       - 18 captures are unchanged byte for byte, and 11 with no pixel more than 32 of 255 apart.

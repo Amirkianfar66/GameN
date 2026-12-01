@@ -12,8 +12,8 @@ export const FOOD_CONSUMER_SOURCE_SHA256 = '1d8adae166454ae901d0e10586b389ee2c9a
 const verified = new WeakSet();
 const successors = new WeakMap();
 const inputSuccessors = new WeakMap();
-export const MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/match-phone-room-source-2026-12-01.json';
-const MATCH_PHONE_CONNECTION_SHA256 = '18fe3c841d1b7f20f665e4368f872759a011fd01862b4ff535336e54bfef22bf';
+export const MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/match-phone-shell-source-2026-12-01.json';
+const MATCH_PHONE_CONNECTION_SHA256 = 'd7e258d6ec9372cfa2f907de28d1a7dd96a0b20e695daf7fa49d28915e1e2c81';
 const connections = new WeakMap();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
