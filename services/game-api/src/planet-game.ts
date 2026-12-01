@@ -31,8 +31,8 @@ export interface PlanetEnginePort<S extends PlanetStateEnvelope> {
   planetDeadlineAt(state:S):number|null;
   assertPlanetGameState(state:unknown):asserts state is S;
   abortPlanetGame(state:S,context:PlanetContext):S;
-  projectPlanetPublic(state:S):PlanetPublicView;
-  projectPlanetPlayer(state:S,seatId:SeatId):PlanetPlayerView;
+  projectPlanetPublic(state:S,matchScreenDetails?:boolean):PlanetPublicView;
+  projectPlanetPlayer(state:S,seatId:SeatId,matchScreenDetails?:boolean):PlanetPlayerView;
   applyPlanetFoodCommand?(state:S,actor:SeatId,request:FoodTaskCommandRequest,context:PlanetContext):{state:S;receipt:FoodTaskReceipt};
   setPlanetFoodPresence?(state:S,actor:SeatId,online:boolean,context:PlanetContext):S;
   projectPlanetFoodPublic?(state:S,serverNowMs:number):FoodTaskPublicView;
@@ -183,7 +183,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
       if(!prior){const job:PlanetDeadlineJob={...timer,matchId:s.matchId,taskId,status:'pending',nextAttemptAt:Math.min(clock(),timer.endsAt)};tx.set(path,job);}
     }
   }
-  function snapshot(s:Session<S>,uid:string,serverNowMs?:number):PlanetSessionSnapshot{
+  function snapshot(s:Session<S>,uid:string,serverNowMs?:number,matchScreenDetails=false):PlanetSessionSnapshot{
     const own=member(s,uid),isHost=s.hostUid===uid;
     const admission=s.admissions.find(a=>a.uid===uid),participant=isParticipant(s,uid);
     if(!participant&&!admission)reject('FORBIDDEN');
@@ -203,8 +203,8 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         ...(s.status==='boarding'||s.status==='reading'&&s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION?{startedAt:s.setup.startedAt}:{}),
         ...(s.status==='reading'&&s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION?{roleFilmStartsAt:s.setup.roleFilmStartsAt}:{})}:null,
       privateRole:prepared?{role:prepared.self.role,faction:prepared.self.faction,knowledge:prepared.knowledge}:null,
-      publicView:running?PlanetPublicViewSchema.parse(engine.projectPlanetPublic(s.state!)):null,
-      playerView:running&&own?PlanetPlayerViewSchema.parse(engine.projectPlanetPlayer(s.state!,own.seatId)):null,
+      publicView:running?PlanetPublicViewSchema.parse(engine.projectPlanetPublic(s.state!,matchScreenDetails)):null,
+      playerView:running&&own?PlanetPlayerViewSchema.parse(engine.projectPlanetPlayer(s.state!,own.seatId,matchScreenDetails)):null,
       ...(s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion?{
         foodPublicView:running?engine.projectPlanetFoodPublic!(s.state!,foodNow!):null,
         foodPlayerView:running&&own?engine.projectPlanetFoodPlayer!(s.state!,own.seatId,foodNow!):null,
@@ -317,7 +317,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         token.used=true;tx.set(recoveryKey,token);record(tx,s,{kind:'RECOVER',seatId:seat.seatId,bindingRevision:seat.bindingRevision});await publish(tx,s,ctx);
         const response=success(PlanetRecoveryResultSchema.parse({matchId:s.matchId,seatId:seat.seatId}));tx.set(rk,{fingerprint,response});return response;
       }
-      if(request.operation==='read')return success(snapshot(s,uid));
+      if(request.operation==='read')return success(snapshot(s,uid,undefined,request.projection!==undefined));
       if(!isParticipant(s,uid))reject('FORBIDDEN');
       if(request.operation==='receipt'){
         const actor=requireMember(s,uid);
