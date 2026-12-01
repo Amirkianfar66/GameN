@@ -7,11 +7,15 @@ import {createFirestorePlanetStore} from '../dist/planet-store.js';
 import {runHumanFoodJourney,setupNativeHumanFood,sendNativeFood} from '../test/planet-food-native-service-control.mjs';
 import {chooseFoodBotInput} from '../dist/food-bot-policy.js';
 import {ok} from '../test/planet-service-helper.mjs';
+import {verifyFoodArtworkPersistence} from '../test/planet-food-art-pin-control.mjs';
 import {assertLocalEmulators} from '../../../infra/firebase/test/helpers.mjs';
 
 let app,db;
 before(()=>{assertLocalEmulators();app=initializeApp({projectId:'demo-mothership'},'native-food-'+randomUUID());db=getFirestore(app);});
 after(async()=>{await db?.terminate();if(app)await deleteApp(app);});
+test('genuine Firestore preserves frozen and successor Food artwork pins across restart and recovery',async()=>{
+  await verifyFoodArtworkPersistence(createFirestorePlanetStore(db));
+});
 for(const count of [7,8,9])for(const control of ['WINCH','PANEL'])test(`${count}: genuine Firestore Food ${control}, full cadence, fixed return, restart receipt and meal`,async()=>{
   await runHumanFoodJourney({count,control,store:createFirestorePlanetStore(db)});
 });
