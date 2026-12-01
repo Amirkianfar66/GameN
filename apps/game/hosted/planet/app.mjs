@@ -8,6 +8,8 @@ import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 import {mountPregamePresentation} from './pregame.mjs';
 import {createPlanetPreferences} from './preferences.mjs';
 import {mountFoodApp,mountFoodPublic} from './food-app.mjs';
+import {canonicalFoodGauge,mountCanonicalFoodApp,mountCanonicalFoodPublic} from './canonical-food-app.mjs';
+import {usesCanonicalFood} from './canonical-food-input.mjs';
 import {createFoodAssets} from './food-assets.mjs';
 import {labelPhoneControl} from './phone-controls.mjs';
 // BEGIN pre-game connection (release 4 of the owner's plan of 16 November 2026): Designer's pre-game components.
@@ -133,11 +135,16 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  }
  function updateTimer(){const t=document.getElementById('planet-setup-timer');if(t)t.textContent=model.remainingMs===null?'':model.status==='reading'?model.remainingMs>0?model.setupFlowVersion===3&&model.setupClock.status==='synced'?`${model.setupClock.serverNowMs<model.setup.roleFilmStartsAt?'Role card':'Role film'} · ${Math.ceil(model.remainingMs/1000)}s`:`Read for ${Math.ceil(model.remainingMs/1000)}s`:'Ready when you are':`${Math.ceil(model.remainingMs/1000)}s`;}
  function disposeGame(){matchSettings?.dispose();matchSettings=null;food?.dispose();food=null;foodPublic?.dispose();foodPublic=null;renderer?.dispose();renderer=null;game?.dispose();game=null;}
- function connectFood(surface){
+ function connectFood(surface,canonical=usesCanonicalFood(model.versions)){
   if(!planetHasFood(model.versions))return;
-  if(surface==='display'){const host=el('div');gameRoot.append(host);foodPublic=mountFoodPublic(host,game);return;}
+  if(surface==='display'){
+   const host=el('div');gameRoot.append(host);
+   foodPublic=canonical?mountCanonicalFoodPublic(host,game,()=>renderer?.bars()??{top:0}):mountFoodPublic(host,game);
+   return;
+  }
   const binding=foodBinding(),recovery=foodRecoveryStore(binding);
-  food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,
+  const mount=canonical?mountCanonicalFoodApp:mountFoodApp;
+  food=mount(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,
    renderer:renderer??{navigate(){},foodSurface(){},get view(){return 'room';},bars(){return {top:0,bottom:0};}}});
  }
  function render(next){
@@ -160,12 +167,13 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
     game=createPlanetController(session.gameTransport(surface),ports,{matchId:model.matchId,surface});
     // The shell's Retry reads the session again at once, as the lobby's Reconnect does.
     matchSettings=createMatchSettings({session,preferences,game,win,rerender:()=>renderer?.settingsChanged()});
+    const canonical=usesCanonicalFood(model.versions);
     renderer=mountPlanetRenderer(gameRoot,game,{cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],returnToLobby:{activate:returnToLobby,enabled:canReturnToLobby},reconnect:()=>void session.refresh(),
-     food:planetHasFood(model.versions)?{openTasks:()=>food?.openTasks()}:null,
+     food:planetHasFood(model.versions)?{openTasks:()=>food?.openTasks(),gauge:canonical?canonicalFoodGauge:null}:null,
      // BEGIN pre-game connection (part 8): today's controls and host buttons leave the match's Settings.
      settings:parent=>matchSettings?.settings(parent),hostSheet:matchSettings?.hostSheet});
      // END pre-game connection
-    connectFood(surface);void game.start();
+    connectFood(surface,canonical);void game.start();
    }
    if(authorizedAbort)food?.detach();else food?.refresh();
    if(model.status==='finished'||authorizedAbort)renderer?.terminalChanged();
