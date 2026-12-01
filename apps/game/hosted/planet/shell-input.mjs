@@ -168,7 +168,8 @@ export function shellPhaseFacts(model){
   chooser:offices?.captainSeatId?{name:person(model,offices.captainSeatId).name}:null,
   hasOfficer:!!offices?.officerSeatId,blocked:!!offices?.blockedSeatId,
   dark:!!model.dark,lightsOutMs:!model.dark&&blackout&&Number.isFinite(model.presentation.nowMs)?blackout.previewEndsAt-model.presentation.nowMs:null,
-  office:held&&(model.panel==='navigation'||NAVIGATION_ACTIONS.includes(action))?held:null,
+  office:held&&(model.panel==='navigation'||NAVIGATION_ACTIONS.includes(action)||
+   kind==='NAV_SETTING'&&model.privateArea?.navigation)?held:null,
  };
 }
 

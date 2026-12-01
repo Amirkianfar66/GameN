@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import {PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
 import {makePlanetScenario} from '../dev/planet/scenarios.mjs';
 import {createPlanetMotion} from '../hosted/planet/motion.mjs';
+import {shellBar} from '../hosted/planet/shell-input.mjs';
 import {shipTravelBar,shipTravelView} from '../hosted/planet/ship-travel-input.mjs';
 
 const versions = tuple => makePlanetScenario('board', {tuple}).versions;
@@ -36,6 +37,19 @@ test('both office seats keep their own surface, including when there is no autho
     assert.equal(shipTravelView(null, {...model, ownSeatId}, 'live'), null);
   }
   assert.ok(shipTravelView(null, {...model, offices: null}, 'live'));
+});
+
+test('an authorized office sheet opened by the navigation phase gets the private bar', () => {
+  const scoped = {...model, connection:'live', panel:'board', phase:{...phase, trusted:true, remainingMs:6000}};
+  for (const [ownSeatId,label] of [['seat-1','Captain'],['seat-2','Officer']]) {
+    const privateNav = {...scoped, ownSeatId, privateArea:{navigation:{position:'B2'}}};
+    const bar = shellBar(privateNav);
+    assert.equal(bar.sub,`${label} · private`);
+    assert.equal(bar.timer.urgentAtMs, undefined);
+  }
+  const shared = shellBar({...scoped, surface:'display', ownSeatId:null});
+  assert.equal(shared.sub, 'The offices are setting it');
+  assert.equal(shared.timer.urgentAtMs, -1);
 });
 
 test('historical rulesets, Round 1 and a noncanonical interval retain the match surface', () => {
