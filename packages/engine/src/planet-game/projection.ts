@@ -6,6 +6,8 @@ import type { PlanetGameState, PlanetStoredEvent, PlanetWorld } from './model.js
 import { planetOffers } from './offers.js';
 import { planetBlackoutRequest, planetSlotIds } from './physical.js';
 import { planetWindows } from './social.js';
+import { projectPlanetBallotDetails, projectPlanetTallyDetails } from './match-screen-vote.js';
+import { projectPlanetNavigationNext, projectPlanetOfficeNotes } from './match-screen-office.js';
 
 const orderedIds = (state: PlanetGameState): SeatId[] =>
   (Object.keys(state.roles) as SeatId[]).sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
@@ -77,7 +79,7 @@ function audienceEvents(state: PlanetGameState, seatId?: SeatId): PlanetEvent[] 
   });
 }
 
-function common(state: PlanetGameState, world: PlanetWorld, player?: SeatId) {
+function common(state: PlanetGameState, world: PlanetWorld, matchScreenDetails: boolean, player?: SeatId) {
   // Before Sync the public offices, like the board, cannot reveal a speculative EJECT.
   const offices = player !== undefined || !planetHasPreVoteBlackout(state.versions)&&!state.panelOpen
     ? { captainSeatId: world.captainSeatId, officerSeatId: world.officerSeatId }
@@ -93,8 +95,10 @@ function common(state: PlanetGameState, world: PlanetWorld, player?: SeatId) {
     viewRevision: player === undefined ? state.revisions.public : state.revisions.players[player],
     round: state.round, playerCount: state.playerCount, phase: copyPlanet(state.phase), activeSeatId: state.activeSeatId,
     offices: { ...offices, blockedSeatId: state.global.blockedSeatId }, hackSession, blackout,
-    ballot: { eligibleVoters: [...(state.ballot?.eligibleVoters ?? [])], eligibleTargets: [...(state.ballot?.eligibleTargets ?? [])] },
-    lastTally: copyPlanet(state.lastTally),
+    ballot: { eligibleVoters: [...(state.ballot?.eligibleVoters ?? [])], eligibleTargets: [...(state.ballot?.eligibleTargets ?? [])],
+      ...(matchScreenDetails ? projectPlanetBallotDetails(state) : {}) },
+    lastTally: matchScreenDetails && state.lastTally
+      ? { ...copyPlanet(state.lastTally), ...projectPlanetTallyDetails(state.lastTally) } : copyPlanet(state.lastTally),
     navigation: { lastMovedRound: state.navigation.lastMovedRound, arrivedAt: state.navigation.arrivedAt },
     result: copyPlanet(state.result),
     endReveal: state.phase.kind === 'FINISHED'
@@ -103,8 +107,8 @@ function common(state: PlanetGameState, world: PlanetWorld, player?: SeatId) {
 }
 
 /** The shared screen never receives an unfinalized world, physical cost or private occurrence. */
-export function projectPlanetPublic(state: PlanetGameState): PlanetPublicView {
-  return PlanetPublicViewSchema.parse({ ...common(state, planetWorld(state)),
+export function projectPlanetPublic(state: PlanetGameState, matchScreenDetails = false): PlanetPublicView {
+  return PlanetPublicViewSchema.parse({ ...common(state, planetWorld(state), matchScreenDetails),
     board: { kind: 'FINALIZED', finalizedRound: state.finalized.round, seats: copyPlanet(state.finalized.seats),
       ...(planetHasPreVoteBlackout(state.versions)?{checkpoint:state.finalized.checkpoint!}:{}) },
     events: audienceEvents(state),
@@ -128,7 +132,7 @@ function blackoutTargeting(state: PlanetGameState, world: PlanetWorld, id: SeatI
 }
 
 /** Copy each permitted field explicitly; an assigned reality is an authority boundary, never a wire label. */
-export function projectPlanetPlayer(state: PlanetGameState, id: SeatId): PlanetPlayerView {
+export function projectPlanetPlayer(state: PlanetGameState, id: SeatId, matchScreenDetails = false): PlanetPlayerView {
   if (!Object.hasOwn(state.roles, id)) throw Error('Unknown planet player');
   const world = planetFoodPublicationWorld(state, id), self = planetSeat(world, id), role = state.roles[id]!;
   const hacker = role === 'Hacker', alien = role === 'Alien';
@@ -142,11 +146,14 @@ export function projectPlanetPlayer(state: PlanetGameState, id: SeatId): PlanetP
       : state.phase.kind === 'NAV_TIE'),
     confirmation: available && world.captainSeatId === id && state.phase.kind === 'NAV_CAPTAIN_CONFIRM' ? 'CAPTAIN'
       : available && world.officerSeatId === id && state.phase.kind === 'NAV_OFFICER_CONFIRM' ? 'OFFICER' : null,
+    ...(matchScreenDetails ? { next: projectPlanetNavigationNext(state) } : {}),
   } : null;
   const hackFeedback = state.hack && ['HACK_RESULT', 'HACK'].includes(state.phase.kind)
     && [state.hack.actorSeatId, state.hack.targetSeatId].includes(id)
     ? { id: state.hack.id, status: state.hack.status, declaredSide: state.hack.declaredSide } : null;
-  return PlanetPlayerViewSchema.parse({ ...common(state, world, id),
+  const offers = planetOffers(state, id);
+  const officeNotes = matchScreenDetails && office ? projectPlanetOfficeNotes(state, world, id, offers) : undefined;
+  return PlanetPlayerViewSchema.parse({ ...common(state, world, matchScreenDetails, id),
     board: { kind: 'PLAYER_CURRENT', finalizedRound: state.finalized.round,
       seats: orderedIds(state).map(seatId => planetSeatView(world, planetSeat(world, seatId))),
       ...(planetHasPreVoteBlackout(state.versions)?{checkpoint:state.finalized.checkpoint!}:{}) },
@@ -178,7 +185,7 @@ export function projectPlanetPlayer(state: PlanetGameState, id: SeatId): PlanetP
         ? orderedIds(state).find(seatId => state.roles[seatId] === 'Undercover') ?? null : null,
       scanResults: hacker ? copyPlanet(state.global.scanResults) : [],
     },
-    offers: planetOffers(state, id), privateNavigation, hackFeedback, blackoutTargeting: blackoutTargeting(state, world, id),
+    offers, privateNavigation, ...(officeNotes ? { officeNotes } : {}), hackFeedback, blackoutTargeting: blackoutTargeting(state, world, id),
     promises: copyPlanet(state.global.promises.filter(p => p.giverSeatId === id || p.recipientSeatId === id)),
     promiseQuota: { given: state.global.promiseGiven.includes(id), received: state.global.promiseReceived.includes(id) },
     ownBallot: state.ballot && state.ballot.kind === state.phase.kind && Object.hasOwn(state.ballot.votes, id)
