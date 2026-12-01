@@ -25,12 +25,28 @@ test('the match phone connection accepts its exact same-file predecessors only',
   }
 });
 
+test('the next-wave phone registration retains the exact Step 1 graphs and consumer history', () => {
+  const connection = readMatchPhoneConnectionSource(root);
+  const step1 = JSON.parse(readFileSync(resolve(root, connection.parentRegistration.path)));
+  for (const [path, entry] of Object.entries(step1.inputs)) {
+    assert.ok(Object.hasOwn(connection.inputs, path), path);
+    if (path.startsWith('design/phone-ui/components/')) assert.deepEqual(connection.inputs[path], entry, path);
+  }
+  for (const [path, entry] of Object.entries(step1.files)) {
+    const current = connection.files[path];
+    const accepted = new Set([current.sha256, current.previous.sha256, ...current.earlier.map(prior => prior.sha256)]);
+    for (const digest of [entry.sha256, entry.previous.sha256, ...entry.earlier.map(prior => prior.sha256)]) {
+      assert.ok(accepted.has(digest), path);
+    }
+  }
+});
+
 test('a changed component, adapter, predecessor, report or registration invalidates the match phone connection', t => {
   const folder = mkdtempSync(resolve(tmpdir(), 'gamen-pregame-connection-'));
   t.after(() => rmSync(folder, {recursive:true, force:true}));
   assert.equal(readMatchPhoneConnectionSource(folder), null);
   const connection = readMatchPhoneConnectionSource(root);
-  const paths = new Set([MATCH_PHONE_CONNECTION_SOURCE, ...Object.keys(connection.inputs),
+  const paths = new Set([MATCH_PHONE_CONNECTION_SOURCE, connection.parentRegistration.path, ...Object.keys(connection.inputs),
     ...Object.keys(connection.evidence), ...Object.keys(connection.files)]);
   for (const entry of Object.values(connection.files)) {
     for (const prior of [entry.previous, ...entry.earlier]) paths.add(prior.path);
@@ -42,7 +58,7 @@ test('a changed component, adapter, predecessor, report or registration invalida
   assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
   for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
     connection.files['apps/game/hosted/planet/render.mjs'].previous.path,
-    'design/phone-ui/review/room-connection/check.json', MATCH_PHONE_CONNECTION_SOURCE]) {
+    'design/phone-ui/review/room-connection/check.json', connection.parentRegistration.path, MATCH_PHONE_CONNECTION_SOURCE]) {
     const original = readFileSync(resolve(folder, path));
     writeFileSync(resolve(folder, path), Buffer.concat([original, Buffer.from('\n')]));
     assert.throws(() => readMatchPhoneConnectionSource(folder), /differs/, path);

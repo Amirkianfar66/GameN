@@ -7,13 +7,14 @@ import {prepareFoodSupplyArt, FOOD_STATIC_ART, FOOD_STATIC_ART_SHA256} from './f
 import {readReleasePreservationApproval, acceptsReleasePreservationFile} from './release-preservation-consumer.mjs';
 import {readFoodInputConsumerApproval, acceptsFoodInputConsumerFile} from './food-input-consumer-approval.mjs';
 
+import {readMatchPhoneConnectionSource, acceptsMatchPhoneConnectionSource} from './match-phone-connection-source.mjs';
+export {MATCH_PHONE_CONNECTION_SOURCE, readMatchPhoneConnectionSource} from './match-phone-connection-source.mjs';
+
 export const FOOD_CONSUMER_SOURCE = 'docs/integration/food-consumer-source-2026-11-13.json';
 export const FOOD_CONSUMER_SOURCE_SHA256 = '1d8adae166454ae901d0e10586b389ee2c9a2226cc106be0acaec90cf428b1a9';
 const verified = new WeakSet();
 const successors = new WeakMap();
 const inputSuccessors = new WeakMap();
-export const MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/match-phone-screens-source-2026-12-01.json';
-const MATCH_PHONE_CONNECTION_SHA256 = '972e2152e98252b5209eb5b8e87aaeae0cbabd575d0fa72170560852bb9b38ac';
 const connections = new WeakMap();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -40,35 +41,6 @@ function pin(root, path, entry, mismatch = 'content differs') {
 function freeze(value) {
   if (value && typeof value === 'object') {for (const child of Object.values(value)) freeze(child); Object.freeze(value);}
   return value;
-}
-
-export function readMatchPhoneConnectionSource(root) {
-  try { lstatSync(resolve(root, MATCH_PHONE_CONNECTION_SOURCE)); }
-  catch (error) { if (error.code === 'ENOENT') return null; throw error; }
-  const bytes = read(root, MATCH_PHONE_CONNECTION_SOURCE);
-  check(sha(bytes) === MATCH_PHONE_CONNECTION_SHA256, 'match phone registration hash differs');
-  const record = JSON.parse(bytes);
-  check(record.schema === 'mothership.match-phone-connection-source/1' && record.status === 'technical-source-registration',
-    'invalid match phone registration');
-  for (const [path, entry] of Object.entries(record.files)) {
-    pin(root, path, entry);
-    for (const prior of [entry.previous, ...entry.earlier]) {
-      check(prior.path === `docs/integration/match-phone-predecessors/${prior.sha256}` ||
-        ['candidate', 'historical'].some(kind => prior.path === `design/releases/${kind}-blobs/${prior.sha256}`),
-        `invalid match phone predecessor: ${path}`);
-      pin(root, prior.path, prior, 'previous content differs');
-    }
-  }
-  for (const group of [record.inputs, record.evidence]) {
-    for (const [path, entry] of Object.entries(group)) pin(root, path, entry);
-  }
-  return freeze(record);
-}
-
-function acceptsConnection(record, path, expected, actual) {
-  if (!record || !Object.hasOwn(record.files, path)) return false;
-  const entry = record.files[path];
-  return actual === entry.sha256 && (entry.previous.sha256 === expected || entry.earlier.some(prior => prior.sha256 === expected));
 }
 
 /** Absent in historical checkouts. A present record never falls back on error. */
@@ -104,7 +76,7 @@ export function readFoodConsumerSource(root) {
   for (const [path, entry] of Object.entries(source.files)) {
     const current = read(root, path);
     check(current.length === entry.bytes && sha(current) === entry.sha256 ||
-      acceptsConnection(connection, path, entry.sha256, sha(current)) ||
+      acceptsMatchPhoneConnectionSource(connection, path, entry.sha256, sha(current)) ||
       acceptsReleasePreservationFile(successor, path, entry.sha256, sha(current)) ||
       acceptsFoodInputConsumerFile(inputSuccessor, path, entry.sha256, sha(current)), `content differs: ${path}`);
     check(entry.candidateBlob === `design/releases/candidate-blobs/${entry.sha256}`, `candidate path differs: ${path}`);
@@ -128,7 +100,7 @@ export function readFoodConsumerSource(root) {
 /** Exact compatibility only: callers cannot self-issue records or broaden paths. */
 export function acceptsFoodConsumerSource(source, path, expectedDigest, actualDigest) {
   if (!source || !verified.has(source)) return false;
-  if (acceptsConnection(connections.get(source), path, expectedDigest, actualDigest)) return true;
+  if (acceptsMatchPhoneConnectionSource(connections.get(source), path, expectedDigest, actualDigest)) return true;
   if (acceptsReleasePreservationFile(successors.get(source), path, expectedDigest, actualDigest)) return true;
   if (acceptsFoodInputConsumerFile(inputSuccessors.get(source), path, expectedDigest, actualDigest)) return true;
   if (!Object.hasOwn(source.files, path)) return false;
