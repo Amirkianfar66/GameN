@@ -1,0 +1,1050 @@
+{
+  "candidate": "09256515b6232aff0e280cb5b5c094206549d60c",
+  "artwork": "b70d3b261ad4676cc9fd0f8c22339a5f27f3dc09",
+  "verifiedArtFiles": 30,
+  "browser": "Google Chrome 158.0.8127.37",
+  "stagingHeaders": {
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "x-robots-tag": "noindex, nofollow",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "captures": [
+    {
+      "id": "nav-public",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-public-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 79.109375,
+          "right": 310.890625,
+          "width": 231.78125,
+          "available": 390,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "2168bdf07165c08141bb901da6c9218bb0f3b5fc18e1f0110b5e5645ef61227b"
+    },
+    {
+      "id": "nav-display",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-display-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "display",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 79.109375,
+          "right": 310.890625,
+          "width": 231.78125,
+          "available": 390,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "c52674d9af8c9260e40a3e2ce8f672f6e947167acdb373536959bd4cf1a81392"
+    },
+    {
+      "id": "nav-captain",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-captain-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "7043e1ceffce4059c47d94d47e9d37296e759c8aff389cf806507b9d9341cda1"
+    },
+    {
+      "id": "nav-officer",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-officer-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "016b52d0ff811e271bcc6cbddf1b522560d35c29a8a9b7f61c6532f54f14fb8c"
+    },
+    {
+      "id": "nav-moved",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-moved-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "One step on the route · destination hidden",
+        "captionBounds": {
+          "left": 40.671875,
+          "right": 349.328125,
+          "width": 308.65625,
+          "available": 390,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "168ca700bb6c8ad38fc8e185791b78c89a26f86755dfef85f956d88f28486ab8"
+    },
+    {
+      "id": "nav-reduced",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-reduced-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 79.109375,
+          "right": 310.890625,
+          "width": 231.78125,
+          "available": 390,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "2bcebb5fc32cf6aed633a5680bb35fcf26bb3594e977284e56021feee6668e34"
+    },
+    {
+      "id": "nav-stale",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-stale-390x844-100.png",
+      "checkInfo": {
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 79.109375,
+          "right": 310.890625,
+          "width": 231.78125,
+          "available": 390,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "e73b58d0e80f8756285084187d5dfbe5c02c563df139560289d7d5e96c5626d4"
+    },
+    {
+      "id": "nav-resumed",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-resumed-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 79.109375,
+          "right": 310.890625,
+          "width": 231.78125,
+          "available": 390,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "7009936caa3dc2f42c3a37a1c0b01c16ad0d8ca63e0b24c9ef30e4f1d4f0c1d2"
+    },
+    {
+      "id": "nav-concealed",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-concealed-390x844-100.png",
+      "checkInfo": {
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "50715f090d113e3131856516a16118a31aff9bf27fdd716c3db8836d0e7d24f5"
+    },
+    {
+      "id": "nav-next-turn",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-next-turn-390x844-100.png",
+      "checkInfo": {
+        "phase": "ORDINARY_TURN",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "bd014930db6276ec3a6ab88973e1a9c03ad59d70e3a68caf79ec2cf2cbca6813"
+    },
+    {
+      "id": "nav-arrival",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-arrival-390x844-100.png",
+      "checkInfo": {
+        "phase": "FINISHED",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "c54b94ce3efa5deed290dec8f86064ccd163c29f1f7dfa523d2c0eadf4ffbd56"
+    },
+    {
+      "id": "nav-expired-join",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "name": "nav-expired-join-390x844-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "b6d5b996fa60be3b4da354070a65ce27dd5eca90222bdb1b10129914549e0483"
+    },
+    {
+      "id": "nav-public",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-public-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 99.109375,
+          "right": 330.890625,
+          "width": 231.78125,
+          "available": 430,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "d5361aa4ec3be8794f0766090f21e88e520d8d3cf4b636a9bd85cdbf3056f113"
+    },
+    {
+      "id": "nav-display",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-display-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "display",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 99.109375,
+          "right": 330.890625,
+          "width": 231.78125,
+          "available": 430,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "ec6062d2a34e3279d84f2af8986fbb5d2c4590a35f0e928b17ff59f8d720d8b4"
+    },
+    {
+      "id": "nav-captain",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-captain-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "5f2586a8afd50f0c9511b44acf7071f715b1eb7f734be41afef4fe7cdf316cb1"
+    },
+    {
+      "id": "nav-officer",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-officer-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "d59b4ad665b2bdb0ce0df099e48f5b832390842e7740fc44471d4f4826f0be93"
+    },
+    {
+      "id": "nav-moved",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-moved-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "One step on the route · destination hidden",
+        "captionBounds": {
+          "left": 60.671875,
+          "right": 369.328125,
+          "width": 308.65625,
+          "available": 430,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "4445391d01e3ab0e0ab5673460250565f2dfa00d423402488aa0616c8d191914"
+    },
+    {
+      "id": "nav-reduced",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-reduced-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 99.109375,
+          "right": 330.890625,
+          "width": 231.78125,
+          "available": 430,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "393c5f7e971cebe015a7d00416475b62e6498fc73bbb5b07747c2f0eddee7362"
+    },
+    {
+      "id": "nav-stale",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-stale-430x932-100.png",
+      "checkInfo": {
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 99.109375,
+          "right": 330.890625,
+          "width": 231.78125,
+          "available": 430,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "6a475c9ccfea8a39fd27f220612f28eba45e3eb2b1efd9baa18ace72e32b32b6"
+    },
+    {
+      "id": "nav-resumed",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-resumed-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 99.109375,
+          "right": 330.890625,
+          "width": 231.78125,
+          "available": 430,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "b581558462b33278bcebcdcc9c9583b5f186a5b3ac170b78a9e6ccf2e3ead29c"
+    },
+    {
+      "id": "nav-concealed",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-concealed-430x932-100.png",
+      "checkInfo": {
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "6e59fcb83c4fb5db9dea738ed3d5c4e3c14356582a0a32a135244d7c658440ca"
+    },
+    {
+      "id": "nav-next-turn",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-next-turn-430x932-100.png",
+      "checkInfo": {
+        "phase": "ORDINARY_TURN",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "a46b56e89b046531d658cd975bd2c4701963404871b29f4e32c531a747578c9a"
+    },
+    {
+      "id": "nav-arrival",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-arrival-430x932-100.png",
+      "checkInfo": {
+        "phase": "FINISHED",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "cae22615d3df7b59c562097d8997eed1b1f27df63b802a7c8f0d67cd70701302"
+    },
+    {
+      "id": "nav-expired-join",
+      "width": 430,
+      "height": 932,
+      "text": 100,
+      "name": "nav-expired-join-430x932-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "a552bf508f66a9bb8c0bd459430e2a82f42a83fc88bbe457a0b35645dbcc693c"
+    },
+    {
+      "id": "nav-public",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-public-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": -37.828125,
+          "right": 357.84375,
+          "width": 395.671875,
+          "available": 320,
+          "fits": false
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "9e04e79cf05eb0cfcd151fe09a74b478bef8510c147de2f5c877767a42d100e6"
+    },
+    {
+      "id": "nav-display",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-display-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "display",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": -37.828125,
+          "right": 357.84375,
+          "width": 395.671875,
+          "available": 320,
+          "fits": false
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "97b7d7dbbc6945ec7f409b4bae8dfd9c29712ee3fdd4b5a8bada677a9e5e8cbb"
+    },
+    {
+      "id": "nav-captain",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-captain-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "fc56035ea19bb80e62303d0d1cbd696c5e450bc636d168d9d8a806977f25e531"
+    },
+    {
+      "id": "nav-officer",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-officer-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "5e64d7dce6bb0ba60197bbcc620ad118832b2e5ca0256b1af7071b0fcc9bf0d1"
+    },
+    {
+      "id": "nav-moved",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-moved-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "One step on the route · destination hidden",
+        "captionBounds": {
+          "left": -107.09375,
+          "right": 427.09375,
+          "width": 534.1875,
+          "available": 320,
+          "fits": false
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "afade0464b068c8e877c696210542e0c928103b7c77b52993f60ea2dadc7e65d"
+    },
+    {
+      "id": "nav-reduced",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-reduced-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": -37.828125,
+          "right": 357.84375,
+          "width": 395.671875,
+          "available": 320,
+          "fits": false
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "b34e5783d7374fdab77f8e1f89c193386052082666481182fe9fd44a7c9c16d6"
+    },
+    {
+      "id": "nav-stale",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-stale-320x568-200.png",
+      "checkInfo": {
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": -37.828125,
+          "right": 357.84375,
+          "width": 395.671875,
+          "available": 320,
+          "fits": false
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "54ee73c36026e51c7e35d16c9f7f4e696da476807b3fca54a9b250164811f1ad"
+    },
+    {
+      "id": "nav-resumed",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-resumed-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": -37.828125,
+          "right": 357.84375,
+          "width": 395.671875,
+          "available": 320,
+          "fits": false
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "686d53f7c0d59023da184650b8c9b35d05c4e2225c0cdbd6fb5eee6feb2b767f"
+    },
+    {
+      "id": "nav-concealed",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-concealed-320x568-200.png",
+      "checkInfo": {
+        "surface": "player",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "b54cbcd5f30c2075eee91ef9278a527ac2c89a6f035599bbc6e6280141922c6c"
+    },
+    {
+      "id": "nav-next-turn",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-next-turn-320x568-200.png",
+      "checkInfo": {
+        "phase": "ORDINARY_TURN",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "de2383d613ab9f8a4b89a0786105e60e4ba9e592ea48a175088901ef876f077c"
+    },
+    {
+      "id": "nav-arrival",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-arrival-320x568-200.png",
+      "checkInfo": {
+        "phase": "FINISHED",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "609dcd5cc4031d1315aa3156a8236f1ddbe6a2628f5d2601d14ceed8d683f4ac"
+    },
+    {
+      "id": "nav-expired-join",
+      "width": 320,
+      "height": 568,
+      "text": 200,
+      "name": "nav-expired-join-320x568-200.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "player",
+        "caption": null,
+        "captionBounds": null
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "2db2a13101449069f414a0a947ecdc520670cda7a2cb463f7d945a1fa80c4475"
+    },
+    {
+      "id": "nav-display",
+      "width": 1280,
+      "height": 720,
+      "text": 100,
+      "name": "nav-display-1280x720-100.png",
+      "checkInfo": {
+        "phase": "NAV_SETTING",
+        "surface": "display",
+        "caption": "Same 15 seconds every round",
+        "captionBounds": {
+          "left": 524.109375,
+          "right": 755.890625,
+          "width": 231.78125,
+          "available": 1280,
+          "fits": true
+        }
+      },
+      "requestsWithVerifiedHeaders": 33,
+      "warnings": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-CutGS9mM.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ],
+      "sha256": "105c3e2d2c5f9a4b72825c83ddaa9ba1a9617864eafed5e52dc46ac37f803661"
+    }
+  ]
+}

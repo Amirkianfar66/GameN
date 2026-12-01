@@ -1,0 +1,222 @@
+{
+  "status": "proposal-for-integration-review",
+  "candidate": "09256515b6232aff0e280cb5b5c094206549d60c",
+  "base": "3d85b93594a9eca2fe74ac87d9d70a61502f1f30",
+  "designer": "ed2f6d3269628a34b068d0702a626c984fcfee94",
+  "parents": {
+    "source": {
+      "path": "docs/integration/combined-phone-source-2026-12-01.json",
+      "sha256": "68a04da60fa2353dc88ec733edc832934ed84e4607af226064cc2fb612e45d4e",
+      "bytes": 29207
+    },
+    "drawing": {
+      "path": "docs/integration/combined-phone-drawing-2026-12-01.json",
+      "sha256": "37678a8e4da2e7f9e721deea8ffa2d7b1dbfde1dec2762c458fe2cbe4cdb3c14",
+      "bytes": 9958
+    }
+  },
+  "canonicalIdentity": {
+    "design/phone-ui/components/ship-travel/ship-travel.mjs": {
+      "sha256": "d767ad4b737e61e101ccd77dbd394b3e560f0e0217535cb2b8fee5a834d0b7bd",
+      "bytes": 20448
+    },
+    "design/phone-ui/components/ship-travel/ship-travel.css": {
+      "sha256": "1a94b008882337a89b526ad39891508f18018c636cc95ee90141bdf14ee692b0",
+      "bytes": 2165
+    },
+    "design/phone-ui/components/ship-travel/ship-art.mjs": {
+      "sha256": "7e2ff0098ed3dfb0a0b213862fa9ac1f719f9f84108e34f0833e20aec51b142c",
+      "bytes": 16447
+    }
+  },
+  "existingDependencies": {
+    "design/phone-ui/components/kit/kit.mjs": {
+      "sha256": "148125f93a6d849e9d027e059883ab028d673ae5ec90e4a0a8c6cafc0ae0e914",
+      "bytes": 44497
+    },
+    "design/phone-ui/components/kit/kit.css": {
+      "sha256": "372db0e726d693f13c1908d41edf7721640c515e331a29cf82149bcf379a7d1b",
+      "bytes": 47914
+    },
+    "design/phone-ui/components/icons.mjs": {
+      "sha256": "52dff1581b35c1917850edf78b5a7011e0175a41063901f265dec91c84dc3411",
+      "bytes": 19749
+    },
+    "design/phone-ui/components/icon-paint.mjs": {
+      "sha256": "f35bdbb5ba6262fa1442a3867214b16b26b7ad608668c37e521cc5ef8e87b78b",
+      "bytes": 8576
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.mjs": {
+      "sha256": "a744c489e7704f7ec657c280e77e769316f7ff135beb1ed9861ed059ad2e75af",
+      "bytes": 69054
+    },
+    "design/phone-ui/components/phone-shell/phase-bars.mjs": {
+      "sha256": "98f5ffffacaf0c7ead4edf752e6b4b5ef273710453a51955ae275f5fb1e6dc9e",
+      "bytes": 11473
+    }
+  },
+  "predecessorBlobs": {
+    "docs/integration/match-phone-predecessors/63de29a8282c005e27fd3526f942c46627a097185842f7cc23dba660496a1a50": {
+      "commit": "3d85b93594a9eca2fe74ac87d9d70a61502f1f30",
+      "path": "apps/game/hosted/planet/render.mjs",
+      "sha256": "63de29a8282c005e27fd3526f942c46627a097185842f7cc23dba660496a1a50",
+      "bytes": 74425
+    },
+    "docs/integration/match-phone-predecessors/363e39ec12466f1537c5c765f554af1a93160d71e1d9317d5b46366629546414": {
+      "commit": "3d85b93594a9eca2fe74ac87d9d70a61502f1f30",
+      "path": "apps/game/hosted/planet/shell-input.mjs",
+      "sha256": "363e39ec12466f1537c5c765f554af1a93160d71e1d9317d5b46366629546414",
+      "bytes": 37401
+    }
+  },
+  "sourceDelta": {
+    "files": {
+      "apps/game/hosted/planet/render.mjs": {
+        "sha256": "356cfee1e45e22be2e7bd23b39d3b96dd515d3832181b8434bc776dafd13e0ff",
+        "bytes": 76196,
+        "previous": {
+          "path": "docs/integration/match-phone-predecessors/63de29a8282c005e27fd3526f942c46627a097185842f7cc23dba660496a1a50",
+          "sha256": "63de29a8282c005e27fd3526f942c46627a097185842f7cc23dba660496a1a50",
+          "bytes": 74425
+        },
+        "earlier": [
+          {
+            "path": "docs/integration/match-phone-predecessors/295cc0bb4d34af188f6d21c3bdcc559c590d2b1130dfed8f5c009c76e7fd09d6",
+            "sha256": "295cc0bb4d34af188f6d21c3bdcc559c590d2b1130dfed8f5c009c76e7fd09d6",
+            "bytes": 70831
+          },
+          {
+            "path": "design/releases/candidate-blobs/79872afa8216eb74669f798c67427ecaf3bff977ebffed4bdfa323a95b51b248",
+            "sha256": "79872afa8216eb74669f798c67427ecaf3bff977ebffed4bdfa323a95b51b248",
+            "bytes": 53361
+          },
+          {
+            "path": "design/releases/candidate-blobs/42ecc7f23a496cb341455c6c388648c35de18c2b51dcaec99201f296e1768b4d",
+            "sha256": "42ecc7f23a496cb341455c6c388648c35de18c2b51dcaec99201f296e1768b4d",
+            "bytes": 39175
+          },
+          {
+            "path": "design/releases/historical-blobs/b18fa2c7c4065ecf12623719eeed439586aa998e636664c520ad8174bee142d2",
+            "sha256": "b18fa2c7c4065ecf12623719eeed439586aa998e636664c520ad8174bee142d2",
+            "bytes": 39122
+          },
+          {
+            "path": "design/releases/historical-blobs/d8f1d3e14278aed096c9a19e8e0c6b30e6d15bccdf38e6d31b4b81f8826f3beb",
+            "sha256": "d8f1d3e14278aed096c9a19e8e0c6b30e6d15bccdf38e6d31b4b81f8826f3beb",
+            "bytes": 38680
+          },
+          {
+            "path": "design/releases/candidate-blobs/f1d32153c5d324ca0c7b47bd5d21bda8d7a6c1033b95090bc2ad85cb5458ece3",
+            "sha256": "f1d32153c5d324ca0c7b47bd5d21bda8d7a6c1033b95090bc2ad85cb5458ece3",
+            "bytes": 50620
+          },
+          {
+            "path": "docs/integration/match-phone-predecessors/2c6d9c7208d51d3b3c5e238b0265ed9490fb82f3209419040bcedb5e4a92c979",
+            "sha256": "2c6d9c7208d51d3b3c5e238b0265ed9490fb82f3209419040bcedb5e4a92c979",
+            "bytes": 72614
+          },
+          {
+            "path": "docs/integration/match-phone-predecessors/523044b21d6f6faa8f1afaf094268f980789ec5d7d677bd2a6514b17bc564b30",
+            "sha256": "523044b21d6f6faa8f1afaf094268f980789ec5d7d677bd2a6514b17bc564b30",
+            "bytes": 72544
+          }
+        ]
+      },
+      "apps/game/hosted/planet/shell-input.mjs": {
+        "sha256": "12fce8aad846359d27bb1e4cc8e09e4d58a733986167fa9332608d301fe651aa",
+        "bytes": 37534,
+        "previous": {
+          "path": "docs/integration/match-phone-predecessors/363e39ec12466f1537c5c765f554af1a93160d71e1d9317d5b46366629546414",
+          "sha256": "363e39ec12466f1537c5c765f554af1a93160d71e1d9317d5b46366629546414",
+          "bytes": 37401
+        },
+        "earlier": [
+          {
+            "path": "docs/integration/match-phone-predecessors/0ed866bbe9f9892000a209c5d79b8ed0874e077d92426a3ada7d712f92dcace3",
+            "sha256": "0ed866bbe9f9892000a209c5d79b8ed0874e077d92426a3ada7d712f92dcace3",
+            "bytes": 36976
+          }
+        ]
+      }
+    },
+    "inputs": {
+      "apps/game/hosted/planet/shell-input.mjs": {
+        "sha256": "12fce8aad846359d27bb1e4cc8e09e4d58a733986167fa9332608d301fe651aa",
+        "bytes": 37534
+      },
+      "apps/game/hosted/planet/ship-travel-input.mjs": {
+        "sha256": "c3a72284872e22eb9dd9a3c8d6c2920fc7af7431adacea1ff93227323fc3fe36",
+        "bytes": 1774
+      },
+      "apps/game/hosted/planet/motion.mjs": {
+        "sha256": "cea9b6481256b8dbd09504b9ef33ed2116e857ffcec46662aea20f300c4a878e",
+        "bytes": 9836
+      },
+      "design/phone-ui/components/ship-travel/ship-travel.mjs": {
+        "sha256": "d767ad4b737e61e101ccd77dbd394b3e560f0e0217535cb2b8fee5a834d0b7bd",
+        "bytes": 20448
+      },
+      "design/phone-ui/components/ship-travel/ship-travel.css": {
+        "sha256": "1a94b008882337a89b526ad39891508f18018c636cc95ee90141bdf14ee692b0",
+        "bytes": 2165
+      }
+    }
+  },
+  "drawingDelta": {
+    "metadataFiles": {
+      "apps/game/hosted/planet/render.mjs": {
+        "sha256": "356cfee1e45e22be2e7bd23b39d3b96dd515d3832181b8434bc776dafd13e0ff",
+        "permittedLiterals": [
+          "../../../../design/phone-ui/components/actions/actions.mjs",
+          "../../../../design/phone-ui/components/captain-console/captain-console.css",
+          "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+          "../../../../design/phone-ui/components/card/card.css",
+          "../../../../design/phone-ui/components/card/card.mjs",
+          "../../../../design/phone-ui/components/end-roles/end-roles.css",
+          "../../../../design/phone-ui/components/end-roles/end-roles.mjs",
+          "../../../../design/phone-ui/components/end-scene/end-scene.css",
+          "../../../../design/phone-ui/components/end-scene/end-scene.mjs",
+          "../../../../design/phone-ui/components/hacker/hacker.css",
+          "../../../../design/phone-ui/components/hacker/hacker.mjs",
+          "../../../../design/phone-ui/components/hospital-panel/hospital-panel.css",
+          "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+          "../../../../design/phone-ui/components/office-decisions/office-decisions.css",
+          "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+          "../../../../design/phone-ui/components/panels/panels.mjs",
+          "../../../../design/phone-ui/components/phone-shell/phone-shell.mjs",
+          "../../../../design/phone-ui/components/private-talk/private-talk.css",
+          "../../../../design/phone-ui/components/private-talk/private-talk.mjs",
+          "../../../../design/phone-ui/components/promises/promises.mjs",
+          "../../../../design/phone-ui/components/role-stage/role-card.css",
+          "../../../../design/phone-ui/components/room-scene/room-scene.mjs",
+          "../../../../design/phone-ui/components/round-stamp/round-stamp.css",
+          "../../../../design/phone-ui/components/round-stamp/round-stamp.mjs",
+          "../../../../design/phone-ui/components/ship-travel/ship-travel.css",
+          "../../../../design/phone-ui/components/ship-travel/ship-travel.mjs",
+          "../../../../design/phone-ui/components/vote/vote.css",
+          "../../../../design/phone-ui/components/vote/vote.mjs",
+          "../../../../design/phone-ui/components/windows/windows.mjs",
+          "board-v2"
+        ]
+      },
+      "apps/game/hosted/planet/shell-input.mjs": {
+        "sha256": "12fce8aad846359d27bb1e4cc8e09e4d58a733986167fa9332608d301fe651aa",
+        "permittedLiterals": [
+          "../../../../design/phone-ui/components/hacker/hacker.mjs",
+          "../../../../design/phone-ui/components/phone-shell/phase-bars.mjs",
+          "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+        ]
+      },
+      "apps/game/hosted/planet/ship-travel-input.mjs": {
+        "sha256": "c3a72284872e22eb9dd9a3c8d6c2920fc7af7431adacea1ff93227323fc3fe36",
+        "permittedLiterals": [
+          "../../../../design/phone-ui/components/phone-shell/phase-bars.mjs"
+        ]
+      }
+    },
+    "requiredFiles": {
+      "design/phone-ui/components/ship-travel/ship-travel.mjs": "d767ad4b737e61e101ccd77dbd394b3e560f0e0217535cb2b8fee5a834d0b7bd",
+      "design/phone-ui/components/ship-travel/ship-travel.css": "1a94b008882337a89b526ad39891508f18018c636cc95ee90141bdf14ee692b0"
+    }
+  }
+}
