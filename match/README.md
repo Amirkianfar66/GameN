@@ -1,6 +1,6 @@
 # Native match screenshots for PR #340
 
-Candidate `1e46aff62075b1a083090a07aa03a061d9a7c4c6` and approved artwork `7d18ac0f25d81713b0b000b317f4da36fd016ff2`. Desktop Chromium with synthetic match data.
+Candidate `7b47f6a88aa11de67bb514bf3b73f339c8843c8c` and approved artwork `7d18ac0f25d81713b0b000b317f4da36fd016ff2`. Desktop Chromium with synthetic match data.
 
 | State | 390 × 844 | 320 × 568 at 200% text |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ Candidate `1e46aff62075b1a083090a07aa03a061d9a7c4c6` and approved artwork `7d18a
 | `hospital-unavailable` | [Screenshot](hospital-unavailable-390x844-100.png) | [Screenshot](hospital-unavailable-320x568-200.png) |
 | `captain-console` | [Screenshot](captain-console-390x844-100.png) | [Screenshot](captain-console-320x568-200.png) |
 | `jail-ballot` | [Screenshot](jail-ballot-390x844-100.png) | [Screenshot](jail-ballot-320x568-200.png) |
+| `runoff` | [Screenshot](runoff-390x844-100.png) | [Screenshot](runoff-320x568-200.png) |
+| `engineer-capture` | [Screenshot](engineer-capture-390x844-100.png) | [Screenshot](engineer-capture-320x568-200.png) |
 | `jail-result` | [Screenshot](jail-result-390x844-100.png) | [Screenshot](jail-result-320x568-200.png) |
 | `appointment` | [Screenshot](appointment-390x844-100.png) | [Screenshot](appointment-320x568-200.png) |
 | `block` | [Screenshot](block-390x844-100.png) | [Screenshot](block-320x568-200.png) |
