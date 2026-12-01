@@ -1,6 +1,6 @@
 import {createFoodHoldInput, createFoodTaskController, readPlanetFood, readPlanetView} from '@mothership/game';
 import {foodGauge, mountFood, mountFoodNotice} from '../../../../design/phone-ui/components/food/food.mjs';
-import {foodComponentInput, foodNoticeInput} from './food-component-input.mjs';
+import {foodComponentInput, foodNoticeInput} from './canonical-food-input.mjs';
 
 export {foodGauge as canonicalFoodGauge};
 

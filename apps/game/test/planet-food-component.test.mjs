@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {PLANET_FOOD_TASK_PINS, PLANET_PHONE_OFFER_PINS} from '@mothership/contracts';
 import {FOOD_CLOSURE_KEYS, FOOD_VIEW_KEYS, nextFoodInput, nextFoodNoticeInput} from '../../../design/phone-ui/components/food/food-input.mjs';
-import {foodComponentInput, foodNoticeInput, usesCanonicalFood} from '../hosted/planet/food-component-input.mjs';
+import {foodComponentInput, foodNoticeInput, usesCanonicalFood} from '../hosted/planet/canonical-food-input.mjs';
 import fixtures from '../dev/phone/food/native-fixtures.json' with {type:'json'};
 
 const packet = fixtures.cases.find(entry => entry.id === 'food-panel-03').native.initial.value;

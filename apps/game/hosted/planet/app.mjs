@@ -8,8 +8,8 @@ import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 import {mountPregamePresentation} from './pregame.mjs';
 import {createPlanetPreferences} from './preferences.mjs';
 import {mountFoodApp,mountFoodPublic} from './food-app.mjs';
-import {canonicalFoodGauge,mountCanonicalFoodApp,mountCanonicalFoodPublic} from './food-component-app.mjs';
-import {usesCanonicalFood} from './food-component-input.mjs';
+import {canonicalFoodGauge,mountCanonicalFoodApp,mountCanonicalFoodPublic} from './canonical-food-app.mjs';
+import {usesCanonicalFood} from './canonical-food-input.mjs';
 import {createFoodAssets} from './food-assets.mjs';
 import {labelPhoneControl} from './phone-controls.mjs';
 // BEGIN pre-game connection (release 4 of the owner's plan of 16 November 2026): Designer's pre-game components.
