@@ -93,6 +93,10 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   const time=reading(), valid=usable(), shown=visible&&fresh&&authValid()&&view!==null;
   const p=shown&&valid?player():null;
   const current=shown?view:null;
+  const ballotClosed=current!==null&&ballotOpen()&&closedByReceipt===current.phase.id;
+  const remainingMs=time.status==='synced'&&current?.phase.endsAt!=null
+   ? ballotClosed?0:Math.max(0,current.phase.endsAt-time.serverNowMs)
+   : null;
   const dark=!!current&&isDark();
   const privateArea:{-readonly [K in keyof NonNullable<PlanetScreenModel['privateArea']>]:NonNullable<PlanetScreenModel['privateArea']>[K]}={};
   const captain = !!p&&!dark&&p.abilities.captainCommands!==null&&p.offices.captainSeatId===p.self.seatId;
@@ -130,7 +134,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    if(panel==='hospital'){privateArea.panelAttemptSpent=p.abilities.panelAttemptSpent;if(p.abilities.panelRequest!==undefined)privateArea.panelRequest=p.abilities.panelRequest;privateArea.offers=canAct()?p.offers.filter(o=>o.type==='PANEL_CODE'&&phaseAllows(o.type)):[];}
   }
   let action:PlanetActionModel|null=null;
-  if(valid&&interactionOpen&&draft){action={type:draft.type,label:PLANET_ACTION_LABELS[draft.type],step:draft.step,selected:[...draft.selected],choices:[...draft.choices],prompt:draft.prompt,confirmation:draft.command?confirmationFor(draft.command):null,canConfirm:canAct()&&draft.step==='confirm'&&draft.command!==null&&commandAllowed(draft.command)};}
+  if(valid&&interactionOpen&&draft&&!unsettled){action={type:draft.type,label:PLANET_ACTION_LABELS[draft.type],step:draft.step,selected:[...draft.selected],choices:[...draft.choices],prompt:draft.prompt,confirmation:draft.command?confirmationFor(draft.command):null,canConfirm:canAct()&&draft.step==='confirm'&&draft.command!==null&&commandAllowed(draft.command)};}
   if(valid&&interactionOpen&&unsettled?.status==='sending'&&unsettled.request){
    const command=unsettled.request.command;
    action={type:command.type,label:PLANET_ACTION_LABELS[command.type],step:'sending',selected:draft?.type===command.type?[...draft.selected]:unsettled.retried&&command.type==='SCAN'?[command.targetSeatId]:[],choices:draft?.type===command.type?[...draft.choices]:[],prompt:'Registering…',confirmation:null,canConfirm:false,
@@ -163,7 +167,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    matchId:expected.matchId,playerCount:current?.playerCount??null,round:current?.round??null,revision:current?.viewRevision??null,
    board:currentBoard&&frozen&&current?.blackout?.windowId===frozen.id?frozen.board:currentBoard,
    boardLabel:current?planetBoardLabel(current):null,
-   phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs:time.status==='synced'&&current.phase.endsAt!==null?Math.max(0,current.phase.endsAt-time.serverNowMs):null,trusted:time.status==='synced',expired:!valid}:null,
+   phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs,trusted:time.status==='synced',expired:!valid||ballotClosed,...(ballotClosed?{closedByReceipt:true}:{})}:null,
    offices:current?.offices??null,activeSeatId:current?.activeSeatId??null,talk:current?.hackSession??null,navigation:current?.navigation??null,result:current?.result??null,endReveal:current?.endReveal??null,lastTally:current?.lastTally??null,
    identities:current&&!dark?transport.identities?.().filter(i=>current.board.seats.some(s=>s.seatId===i.seatId))??[]:[],
    panel:p||shown&&(panel==='settings'||panel==='vote'&&ballotOpen())?panel:'board',concealed:!visible,ownSeatId:binding?.seatId??null,
@@ -387,8 +391,12 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    const type=item.request?.command.type??null;
    const current=interactionOpen&&usable()&&view?.phase.id===item.context.phaseId;
    if(receipt.code==='PHASE_CLOSED')closedByReceipt=item.context.phaseId;
-   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION')draft=null;
-   message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now':receipt.code==='PHASE_CLOSED'?'The server closed that phase.':'The server did not allow that command.';
+   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION'||receipt.code==='PHASE_CLOSED'||
+      draft.command&&!commandAllowed(draft.command))draft=null;
+   message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now'
+    :receipt.code==='PHASE_CLOSED'?'That phase closed.'
+    :receipt.code==='NOT_ALLOWED'&&current&&type==='VOTE'?'Your vote was not accepted.'
+    :'That action was not accepted.';
    if(current&&(type!==null&&editable.has(type)||receipt.code==='NO_INJECTION'))refusal={type,code:receipt.code,text:message};
   }
   emit();return true;
@@ -400,7 +408,10 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    if(!authValid()){item.status='unknown';invalidate('Your signed-in identity changed. Reconnect the original seat.',true);return;}
    if(response){if(settle(response.receipt,item))return;}
   }catch{/* A lost response is an uncertain registration, never a rejection. */}
-  if(disposed||unsettled!==item)return;item.status='unknown';draft=null;message='Outcome unknown. Check the original receipt before any new command.';emit();
+  if(disposed||unsettled!==item)return;
+  // Keep the original editable pick locally until its receipt settles. It stays out of the model during recovery.
+  item.status='unknown';if(!editable.has(item.request.command.type))draft=null;
+  message='Outcome unknown. Check the original receipt before any new command.';emit();
  }
  async function confirm(){
   if(!canAct()||!draft?.command||draft.phaseId!==view!.phase.id||!commandAllowed(draft.command))return;

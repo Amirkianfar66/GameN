@@ -1,22 +1,10 @@
 import {cardSheet} from '../../../../design/phone-ui/components/card/card.mjs';
 import {captainConsoleSheet} from '../../../../design/phone-ui/components/captain-console/captain-console.mjs';
-import {codeSheet,scanSheet} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
+import {codeSheet,HACKER_WORDS,scanSheet} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
 import {panelSheet} from '../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs';
 import {claimSheet,declareSheet,waitSheet} from '../../../../design/phone-ui/components/private-talk/private-talk.mjs';
 
 const CAPTAIN_TYPES = {release:'CAPTAIN_RELEASE', eject:'CAPTAIN_EJECT'};
-const CARD_FACTS = {
-  Doctor:['Two shared injections','Rescue a player in your room or, from Room A or B, in Hospital'],
-  Insider:['Your trio and your own number make the Code'],
-  'Blue Disabler':['One Blackout per match','Choose a fixed position while it is dark'],
-  'Red Disabler':['One Blackout per match','Choose a fixed position while it is dark'],
-  Supplier:['Round 3: supply two players in your room'],
-  Engineer:['Once: suppress the opposite room’s navigation this round'],
-  Undercover:['Starts with one weapon','Grant Protection to a player in your room'],
-  Hacker:['Scan a player in your room','One final Code attempt from Round 2'],
-  Alien:['Clone once','Blackhole once while you hold an office'],
-};
-
 function seatNumber(id) { return Number(id.slice(5)); }
 
 export function matchPerson(model, seat) {
@@ -45,10 +33,14 @@ function cardPart(model, own, common, {cardView, cardHidden, successorArt}) {
     {kind:'role-action', value:resources.roleActionSpent?'Used this round':resources.roleActionAvailable?'Available':'Not available now'},
     {kind:'move', value:resources.movementSpent?'Used this round':model.canMove?'Available':'Not available now'},
   ] : [];
-  if (abilities?.injectionsRemaining != null) lines.push({kind:'injections',value:String(abilities.injectionsRemaining)});
+  if (abilities?.injectionsRemaining != null) lines.push({kind:'injections',value:abilities.injectionsRemaining+' of 2'});
   if (promiseQuota) lines.push({kind:'promises', value:`Given ${Number(promiseQuota.given)}/1 · Received ${Number(promiseQuota.received)}/1`});
-  const input = {...common, view:cardView, hidden:cardHidden, knowledge:own.knowledge ?? null, resources:lines,
-    card:{role:role.name, team:role.faction, facts:CARD_FACTS[role.name], character:person.character,
+  const knowledge = own.knowledge;
+  const capture = role.name === 'Engineer' ? abilities?.engineerCapture : null;
+  const hasOtherKnowledge = knowledge?.knownUndercoverSeatId || knowledge?.insiderSeatIds?.length || knowledge?.scanResults?.length;
+  const input = {...common, view:cardView, hidden:cardHidden,
+    knowledge:capture && !hasOtherKnowledge ? null : knowledge ?? null,resources:lines,
+    card:{role:role.name, team:role.faction, facts:[], character:person.character,
       device:role.device ?? (role.name === 'Engineer' && successorArt ? 'engineer' : null), art:'ok'}};
   return sheet(model, 'card', input, cardSheet(input));
 }
@@ -61,7 +53,8 @@ function hackerPart(model, own, common, action) {
       const {phase,error,...base} = common;
       const input = result ? {target:matchPerson(model,result.targetSeatId), guess:result.guess, matched:result.matched,
         inCode:result.inCode, blockedRound:result.matched?null:result.blockedThroughRound} : {};
-      return sheet(model, 'scan-result', {...base,...input}, scanSheet({step:'result'}));
+      return {...sheet(model, 'scan-result', {...base,...input}, scanSheet({step:'result'})),
+        pendingNote:result ? null : HACKER_WORDS.scanning};
     }
     const [target, guess = null] = action.selected;
     if (!target || (common.phase !== 'sending' && !own?.scanTargets?.includes(target))) return null;
@@ -71,7 +64,9 @@ function hackerPart(model, own, common, action) {
   }
   if (action.step === 'accepted') {
     const {phase,error,...base} = common;
-    return sheet(model, 'code-result', {...base,correct:own?.codeResult ?? null}, codeSheet({step:'result'}));
+    const correct = own?.codeResult ?? null;
+    return {...sheet(model, 'code-result', {...base,correct}, codeSheet({step:'result'})),
+      pendingNote:correct === null ? HACKER_WORDS.submitting : null};
   }
   const offered = action.choices.map(choice => choice.value);
   const picks = action.selected.filter(seat => offered.includes(seat));
@@ -82,7 +77,7 @@ function hackerPart(model, own, common, action) {
   return sheet(model, 'code-pick', {...common,people,picks,step,offered}, frame);
 }
 
-function patientPart(model, own, common, action) {
+function patientPart(model, own, common, action, back) {
   const patient = model.board?.seats.find(seat => seat.seatId === model.ownSeatId);
   if (patient?.location !== 'Hospital' || patient.health === 'Eliminated') return null;
   const targets = action ? action.choices.map(choice => choice.value) : own?.offers?.find(offer => offer.type === 'PANEL_CODE')?.targetSeatIds ?? [];
@@ -91,11 +86,11 @@ function patientPart(model, own, common, action) {
   const result = own?.panelRequest?.status ?? (unavailable?'unavailable':own?.panelAttemptSpent?'spent':null);
   if (result || !targets.length) {
     const shown = result ?? (action?.step === 'accepted' ? null : 'unavailable');
-    return sheet(model, 'panel-status', {...base,result:shown}, panelSheet({step:'status'}));
+    return sheet(model, 'panel-status', {...base,result:shown}, {...panelSheet({step:'status'}),back});
   }
   const keys = targets.map(seat => ({seat,number:seatNumber(seat)}));
   const picked = targets.includes(action?.selected[0]) ? action.selected[0] : null;
-  return sheet(model, 'panel-keypad', {...common,keys,picked}, panelSheet({picked:picked ? seatNumber(picked) : null,phase}));
+  return sheet(model, 'panel-keypad', {...common,keys,picked}, {...panelSheet({picked:picked ? seatNumber(picked) : null,phase}),back});
 }
 
 function captainPart(model, own, common, action) {
@@ -141,7 +136,7 @@ export function privateMatchPart(model, opts) {
   if (action?.type === 'SUBMIT_CODE' || action?.type === 'SCAN' && !model.dark) return hackerPart(model,own,command,action);
   if (model.dark) return null;
   if (model.panel === 'card' && !action) return cardPart(model,own,common,opts);
-  if (model.panel === 'hospital' && (!action || action.type === 'PANEL_CODE')) return patientPart(model,own,command,action);
+  if (model.panel === 'hospital' && (!action || action.type === 'PANEL_CODE')) return patientPart(model,own,command,action,!!opts.hospitalBack);
   if (model.panel === 'captain') return captainPart(model,own,common,action);
   if (model.panel === 'board' && (!action || action.type === 'DECLARE_HACK_SIDE')) return talkPart(model,own,common,action);
   return null;

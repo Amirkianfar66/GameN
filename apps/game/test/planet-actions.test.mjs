@@ -291,11 +291,20 @@ test('the parts\' inputs: the List, the check (and while it sends), After Regist
  assert.deepEqual(said(accepted('REQUEST_BLACKOUT')),['registered','Blackout registered.','This is not a result. Nothing changes until the lights go out later this round.',null,
   [yours,'Later this round · 5 s lit, then 10 s dark','While it is dark · You choose a frozen position']]);
  assert.deepEqual(said(accepted('ACTIVATE_CLONE')),['active','Clone active.','Active from now. It used your main action for this round.',null,['Active now · Round 3 · when the server accepted it']],'no Clone end in the model (A15)');
- assert.deepEqual(said(accepted('ENGINEER_SUPPRESS')),['captured','Navigation suppressed.','Captured now: the players in the other room. Their navigation weight is removed this round. Only you are told.',null,
-  ['Captured · Round 3 · when the server accepted it','This round’s navigation · Their weight is removed']],'no capture in the model (A15): no count, room or players');
+ assert.deepEqual(said(accepted('ENGINEER_SUPPRESS')),['registered','Registered. Waiting for the game to confirm.',null,null,[]]);
+ for(const [seatIds,detail] of [
+  [['seat-3','seat-5'],'Captured now: the 2 players in the other room.'],
+  [[], 'Captured now: no one was in the other room.'],
+ ]){
+  const done=model({action:action('ENGINEER_SUPPRESS','accepted'),privateArea:{engineerCapture:{round:3,seatIds}}});
+  const result=checkAfterRegister(actionsPart(done,{frame:actionsFrame(done)}).input);
+  assert.equal(result.kind,'captured');assert.equal(result.detail,detail);
+  assert.deepEqual(result.people.map(p=>p.name),seatIds.map(id=>'Crew '+id.slice(5)));
+  assert.equal(result.steps[0].title,'Captured · Round 3');
+ }
  // Without this phone's pick (an accepted action it did not see sent): Frontend's acceptedAfterReload, the line, no time line (L6).
  const unseen=model({action:action('RESCUE','accepted',[],{prompt:'Registered. Resolution is pending.'})});
- assert.deepEqual(said(checkAfterRegister(actionsPart(unseen,{frame:actionsFrame(unseen),flow:null}).input)),['registered','The server accepted your action.',waits,null,[]]);
+ assert.deepEqual(said(checkAfterRegister(actionsPart(unseen,{frame:actionsFrame(unseen),flow:null}).input)),['registered','Registered. Waiting for the game to confirm.',waits,null,[]]);
  // "Outcome unknown": the command this phone sent, with its person or position; none known, nothing named.
  const unknown=model({recovery:{status:'unknown',canCheck:true,canRetry:true}});
  const lost=actionsFlow(actionsFlow(flow,sending),unknown);
@@ -328,9 +337,11 @@ test('the screen-reader facts at After Register (A16, the Lead\'s option 1): the
  assert.equal(actionsHeard(done,{frame,flow}),'Rescue of Crew 3 registered.');
  assert.equal(actionsHeard(done,{frame,flow}),actionsPart(done,{frame,flow}).input.title,'the words the part draws');
  // Without this phone's pick, the part's own headline: Frontend's acceptedAfterReload. The Engineer's: the component's.
- assert.equal(actionsHeard(done,{frame:actionsFrame(done),flow:null}),'The server accepted your action.');
+ assert.equal(actionsHeard(done,{frame:actionsFrame(done),flow:null}),'Registered. Waiting for the game to confirm.');
  const suppressed=model({action:action('ENGINEER_SUPPRESS','accepted',[],{prompt:'Registered. Resolution is pending.'})});
- assert.equal(actionsHeard(suppressed,{frame:actionsFrame(suppressed),flow:null}),'Navigation suppressed.');
+ assert.equal(actionsHeard(suppressed,{frame:actionsFrame(suppressed),flow:null}),'Registered. Waiting for the game to confirm.');
+ const known={...suppressed,privateArea:{engineerCapture:{round:3,seatIds:[]}}};
+ assert.equal(actionsHeard(known,{frame:actionsFrame(known),flow:null}),'Navigation suppressed.');
  // Any other frame, or none, or a shared display: null, and the game's own words stay.
  const check=model({action:action('RESCUE','confirm',[],{canConfirm:true})});
  assert.equal(actionsHeard(check,{frame:actionsFrame(check,{flow:picked}),flow:picked}),null);
@@ -389,7 +400,7 @@ test('Cancel: on the bar back to the tiles, a move\'s check back to choosing (Q1
  assert.equal(actionsCancel(model({dark:true,panel:'actions',privateArea:{blackoutTargeting:{windowId:'w',boundRoom:'Room A',selectable:false,selectedSlotId:'A1',slotIds:['A1']}}})),null);
  for(const over of [{},{action:action('PASS_TURN','confirm')},{action:action('BLOCK_MOVE','targets',['seat-1'])}])assert.equal(actionsCancel(model(over)),null);
  // A refused Register's held check (R2): Cancel goes back to the tiles; on a bar, or without the refusal, nothing is Actions'.
- const refused={match:'match-1',viewer:'seat-4',type:'RESCUE',phase:'turn-1',seats:['seat-3'],slot:null,room:null,stage:'refused',refusal:'The server did not allow that command.',refusedAt:3};
+ const refused={match:'match-1',viewer:'seat-4',type:'RESCUE',phase:'turn-1',seats:['seat-3'],slot:null,room:null,stage:'refused',refusal:'That action was not accepted.',refusedAt:3};
  assert.equal(actionsCancel(model(),{where:'check',flow:refused}),'tiles');
  assert.equal(actionsCancel(model(),{where:'target',flow:refused}),null);
  assert.equal(actionsCancel(model(),{where:'check',flow:{...refused,stage:'sent'}}),null);

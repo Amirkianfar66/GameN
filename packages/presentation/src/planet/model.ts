@@ -25,7 +25,7 @@ export interface PlanetScreenModel {
   readonly connection: 'connecting'|'live'|'stale'|'error'; readonly message: string | null;
   readonly matchId: string; readonly playerCount:7|8|9|null; readonly round: number | null; readonly revision: number | null;
   readonly board: PlanetBoardView | null; readonly boardLabel: string | null;
-  readonly phase: { readonly id: string; readonly kind: string; readonly startedAt:number; readonly endsAt:number|null; readonly nowMs:number|null; readonly remainingMs: number | null; readonly trusted: boolean; readonly expired: boolean } | null;
+  readonly phase: { readonly id: string; readonly kind: string; readonly startedAt:number; readonly endsAt:number|null; readonly nowMs:number|null; readonly remainingMs: number | null; readonly trusted: boolean; readonly expired: boolean; readonly closedByReceipt?: true } | null;
   readonly offices: PlanetPublicView['offices'] | null; readonly talk: PlanetPublicView['hackSession'];
   readonly navigation: PlanetPublicView['navigation'] | null; readonly result: PlanetPublicView['result'];
   readonly endReveal: PlanetPublicView['endReveal']; readonly lastTally: PlanetPublicView['lastTally'];
@@ -117,6 +117,13 @@ export function planetPromiseTerms(p:Pick<PlanetPlayerView['promises'][number],'
   case 'MEET_A':return `${giver} will be in Room A when Round ${p.round}'s voting begins, after Sync.`;
   case 'MEET_B':return `${giver} will be in Room B when Round ${p.round}'s voting begins, after Sync.`;
  }
+}
+
+/** The Engineer's private capture text from the confirmed seat list (CD4). */
+export function planetEngineerCaptureText(capture:NonNullable<PlanetPlayerView['abilities']['engineerCapture']>):string {
+ const count=capture.seatIds.length;
+ return count===0?'Captured now: no one was in the other room.'
+  : 'Captured now: the '+count+' player'+(count===1?'':'s')+' in the other room.';
 }
 
 /** A receipt confirms registration. Only an authorized projection may describe its effect. */

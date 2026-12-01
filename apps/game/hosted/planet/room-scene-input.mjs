@@ -56,7 +56,7 @@ export function roomSceneHandlers({choose,openPanel,focusNext}){
  return {
   onSeat:seat=>choose(String(seat)),
   onSlot:slot=>choose(String(slot)),
-  onControl:id=>{if(id==='windows'||id==='captain')openPanel(id);},
+  onControl:id=>{if(id==='windows'||id==='captain'||id==='hospital')openPanel(id);},
   onFocusReturn:()=>focusNext?.(),
  };
 }
@@ -132,15 +132,17 @@ export function roomSceneTargets(model,room,flow=null){
 
 /**
  * The room's own control. Room B's opens the Windows panel (the pack's sheet 34), in the viewer's own room
- * while it is lit and current, and not while an action is open (as the pack's targeting states). It carries
- * no number: the windows that panel lists are in the model only while it is open. No other room has one
- * here: the Jail's status pill states a rule, which the phone never works out for itself.
+ * while it is lit and current. The Captain console belongs to the Captain's ordinary turn. The Hospital
+ * panel belongs to the patient. The controls clear while an action or receipt recovery is open.
  */
 export function roomSceneControl(model,room,{lit,status}){
- if(model.surface!=='player'||status!=='live'||!lit||model.action)return null;
+ if(model.surface!=='player'||status!=='live'||!lit||model.action||model.recovery)return null;
  const own=model.board?.seats.find(seat=>seat.seatId===model.ownSeatId);
- if(own?.location!==LOCATION_OF[room])return null;
- if(room==='command-room'&&model.canOpenCaptain&&model.activeSeatId===model.ownSeatId)
+ if(!own||own.location!==LOCATION_OF[room])return null;
+ if(room==='hospital'&&own.health!=='Eliminated')
+  return {id:'hospital',label:'Hospital panel',icon:'panel',enabled:true,kind:'button'};
+ if(room==='command-room'&&model.canOpenCaptain&&model.phase?.kind==='ORDINARY_TURN'&&
+    !model.phase.expired&&model.activeSeatId===model.ownSeatId)
   return {id:'captain',label:'Captain console',icon:'captain',enabled:true,kind:'button'};
  return room==='room-b'?{id:'windows',label:'Windows',icon:'window',enabled:true,kind:'button'}:null;
 }

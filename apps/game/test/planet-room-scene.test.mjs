@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneRemount,
+import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneControl,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneRemount,
  roomSceneStatus,roomSceneTargets,trustedClock,wantsRoomScene,ROOM_SCENE_ROOMS} from '../hosted/planet/room-scene-input.mjs';
 
 // The room view on a player's phone is drawn by the room scene (the owner, 15 November 2026). These cover
@@ -127,4 +127,18 @@ test('lifecycle: a player\'s room view in the five rooms; kept through a hidden 
  assert.equal(roomSceneRemount(key,viewless),false);
  for(const changed of [model({matchId:'match-2'}),model({ownSeatId:'seat-5'}),model({versions:{assetManifestVersion:'design-0.9.0'}})])assert.equal(roomSceneLifecycle(mounted,changed,place),'remount');
  assert.equal(roomSceneLifecycle(mounted,model({matchId:'match-2',playerCount:null,versions:null}),{...place,fits:false}),'remount');
+});
+
+test('room controls use the Captain’s current ordinary turn and the patient’s own Hospital',()=>{
+ const opts={lit:true,status:'live'};
+ const model={surface:'player',ownSeatId:'seat-1',activeSeatId:'seat-1',canOpenCaptain:true,
+  phase:{kind:'ORDINARY_TURN',expired:false},board:{seats:[{seatId:'seat-1',location:'Command Room',health:'Healthy'}]}};
+ assert.equal(roomSceneControl(model,'command-room',opts).id,'captain');
+ for(const phase of [{kind:'HACK',expired:false},{kind:'ORDINARY_TURN',expired:true}]){
+  assert.equal(roomSceneControl({...model,phase},'command-room',opts),null);
+ }
+ const patient={...model,board:{seats:[{seatId:'seat-1',location:'Hospital',health:'Injured'}]}};
+ assert.equal(roomSceneControl(patient,'hospital',opts).id,'hospital');
+ assert.equal(roomSceneControl({...patient,action:{type:'PANEL_CODE'}},'hospital',opts),null);
+ assert.equal(roomSceneControl({...patient,surface:'display'},'hospital',opts),null);
 });

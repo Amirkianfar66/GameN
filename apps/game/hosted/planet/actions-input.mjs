@@ -1,3 +1,4 @@
+import {planetEngineerCaptureText} from '@mothership/presentation';
 // Actions on a player's phone are Designer's Actions component (design/phone-ui/components/actions): the
 // owner's plan of 16 November 2026, release 3. These pure functions map this phone's presentation model to
 // the component's parts, to the shell's frames, bars, chips and toasts for Actions' steps (the component's own
@@ -319,11 +320,12 @@ const seatOrder=seat=>Number(String(seat).slice(5));
  * (en.action.acceptedTarget and acceptedDetail; en.action.compound.supplyAccepted and supplyDetail), and the
  * component's afterWords() for the rest and for every time line, from the round the server reports. The accepted
  * action names no one (A2), so who was picked is this phone's own pick: the display name, or "yourself"; without
- * it, Frontend's acceptedAfterReload and no time line (L6). The Actions panel's model carries no abilities (A15),
- * so the Clone's end, Protection's start and the Engineer's capture stay out, and so do the captured players.
+ * it, Frontend's acceptedAfterReload and no time line (L6). The Engineer's result uses the confirmed private
+ * capture only, and the neutral registration state while that result is pending.
  */
 function afterInput(model,flow){
  const type=model.action.type,self=model.ownSeatId??null,wanted=ACTION_LOOKS[type]?.people??0;
+ const registered='Registered. Waiting for the game to confirm.';
  const picked=flow?.type===type?flow.seats.slice(0,wanted):[];
  const known=picked.length===wanted;
  const words=afterWords({type,round:known&&Number.isSafeInteger(model.round)?model.round:null,targets:known?picked.map(seat=>person(model,seat)):[],viewer:self});
@@ -336,7 +338,13 @@ function afterInput(model,flow){
   title=known?en.action.compound.supplyAccepted(who(first),who(second)):null;
   detail=en.action.compound.supplyDetail;
  }
- return {type,kind:words.kind,title:title??en.action.acceptedAfterReload,detail,people:type==='ENGINEER_SUPPRESS'&&model.privateArea?.engineerCapture?model.privateArea.engineerCapture.seatIds.map(seat=>person(model,seat)):null,steps:words.steps};
+ if(type==='ENGINEER_SUPPRESS'){
+  const capture=model.privateArea?.engineerCapture;
+  if(!capture)return {type,kind:'registered',title:registered,detail:null,people:null,steps:[]};
+  const steps=[{state:'done',title:'Captured · Round '+capture.round,sub:null},...words.steps.slice(1)];
+  return {type,kind:words.kind,title,detail:planetEngineerCaptureText(capture),people:capture.seatIds.map(seat=>person(model,seat)),steps};
+ }
+ return {type,kind:words.kind,title:title??registered,detail,people:null,steps:words.steps};
 }
 
 /**
