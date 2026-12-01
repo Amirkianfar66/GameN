@@ -1,0 +1,1683 @@
+{
+  "schema": 1,
+  "pr": 340,
+  "reviewedHead": "5a63700ee84bb4e609863d7cab1fe175292eb85b",
+  "renderBuild": "e3379c2f1d7bfbefcc77fbdeda176591af594b01",
+  "designAndArtwork": "b70d3b261ad4676cc9fd0f8c22339a5f27f3dc09",
+  "driver": "Design references use #223 designAddress, canonical catalog, canonical preview and font-ready frames. The native driver opens the panels with synthetic authorized data and verifies every same-origin response.",
+  "gameAddress": "http://127.0.0.1:<ephemeral>/",
+  "browser": "Google Chrome 158.0.8127.37",
+  "headers": {
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "x-robots-tag": "noindex, nofollow",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "releaseFiles": {
+    "moduleCount": 256,
+    "harnessFiles": {
+      "art/abilities.art.f7ff31a86d.css": "f7ff31a86dc6a7315e386648bc5664e29e6390f2018ff14831270532409a2ffd",
+      "art/board-v2-films.art.9e6abdef0f.css": "9e6abdef0f0be32d8283dffbef9bff18898c62d4f330c8f72f9216717f1e8bbb",
+      "art/board-v2-motion.art.7793869d6b.css": "7793869d6bef7d4a851ba5d5aa12e686544c3ae3f842409ac70598d864532677",
+      "art/board-v2.art.5dedbf2450.css": "5dedbf2450adca159480d3ba448501ce6957595f1a018c5ced4d9d17f5031cd2",
+      "art/crew-board-v2-films-art.b30ecdebc3.css": "b30ecdebc3d17620381249c4c519effd98a117568216eb174cf0b7d23a403eae",
+      "art/crew-public-board.332a656b4b.css": "332a656b4b631b5cdbfd8b88eba7cf2d00bb1f882f32ee936ee9d0587d02e3ba",
+      "art/crew-roles.9bfc1dc3b2.css": "9bfc1dc3b29cc91ff38fd17349c8113d4562b3b1c93bdee062b5dbdbe92f6fc7",
+      "art/planet-library/arrival-blue.5a905ac795.mp4": "5a905ac79545c818550e8718b0d5d2de9db705840387d87f1d00d9157a9fb643",
+      "art/planet-library/arrival-blue.poster.4ca9e33913.webp": "4ca9e33913cb798ecc8f58345d85f04830c8ac1afb1d5c5ab26114237a2aaf88",
+      "art/planet-library/arrival-red.11cc978817.mp4": "11cc9788177ac56a7859849718677e9b3ffb8a92f367a2f8f6ef86bdec2a73c7",
+      "art/planet-library/arrival-red.poster.32f9127d58.webp": "32f9127d58c31f727d17d9cc57c9d160d40dff4c933145e131a9ce5b0a6ad938",
+      "art/planet-library/blackhole.1f1aa0ee1a.mp4": "1f1aa0ee1a3b227bd09bd62496178a28e9aeee18b617863943ceae3f32047c57",
+      "art/planet-library/blackhole.poster.dfa7e8141b.webp": "dfa7e8141b3738fc65e33d4ee5de825b97925de487e7906d50394c25959c99e5",
+      "art/planet-library/end.art.717e2dcc59.css": "717e2dcc59088759615cc7536a341592eb5ef1e2c0ff811feb499eb3ba806613",
+      "art/planet-library/hack-engineer.art.15e5c98ff2.css": "15e5c98ff253858148986476a2c7035cc924898191e2ddbb1f422bca694e6c0c",
+      "art/planet-library/hospital-panel.art.e6b5bddef6.css": "e6b5bddef618d97fbc2acbf9166d766ca70ba8199d337f41776a79b642263358",
+      "art/planet-library/navigation.art.b583b8bc4e.css": "b583b8bc4e749b26d811065beb247ec40d7cbd386f4d134e2c31940dfd5672b3",
+      "art/planet-library/offices.art.6d780e7fff.css": "6d780e7fffa10f9f6caccd22a92e33c20e413554778876a08bbf6cd1e5e79b01",
+      "art/planet-library/promises.art.0298ebef8d.css": "0298ebef8d319080e7cb751632908d06784ff75790093227e6300401d2d0867a",
+      "art/planet-library/rescue.eccab99be1.mp4": "eccab99be11d1696a90d7a81270006819c05ccd218623df6e3f105cc743cc097",
+      "art/planet-library/rescue.poster.dffbce3adf.webp": "dffbce3adf4f2d0744905fd6c235f32aebb38ace5206992c73614cbcae764826",
+      "art/planet-library/successor.art.676b8d3fd6.css": "676b8d3fd6100193d8f1bd4c5b13a55e883f48cbfa6fd7666bfbbb83c72248bd",
+      "art/planet-library/transit.6e338df52f.mp4": "6e338df52f1b4f4feac3d56ed53b2114057516a038c4aa8d7f336c65162a34f8",
+      "art/planet-library/transit.poster.cd2ee84274.webp": "cd2ee84274ed955176005b4ed0bb44c353e26cf3f5585b5ff1ce515c8903daa2",
+      "art/planet-library/windows.art.767ae8ccdc.css": "767ae8ccdc9aceef3604a88260b2149a0766a2910836084247d5bfc6ab9d27a0",
+      "art/player-ui.art.fc4830756c.css": "fc4830756cfe0119d98e2a06c207aa5178bdec96d0ed8d8b98f263c1a47cdc67",
+      "art/public-board.art.1f47b9f920.css": "1f47b9f920c4b7090891bc23c27223c56762f43508b731ae1c6a0142ace06996",
+      "art/roles.art.14e56b5e3e.css": "14e56b5e3eaa713c6003dbe1092b40585b1ced17d658bcc7ccfd0587cf43a995",
+      "art/scenes.art.0ff8b3c930.css": "0ff8b3c9305e99a2ff3562411ea412910b66d9ba52800858c5fa010ee9b07b29",
+      "art/setup.art.f196649c9c.css": "f196649c9c117d402ac1ee2483870be279f7a347c823c0175b0caa07be9ebe15",
+      "assets/index-CyPU2-u4.css": "dc91dd2cbaa36bd6dff50183fac4f810327aec7dcffd8770f450c03b6a8b7ff0",
+      "assets/index-DliLYvti.js": "cd411bce2e9241e2d8c2769800bbd968665122ce7b61c580383ef1a61ffba4df",
+      "index.html": "1b01ade458c07f6c1565f8792d671ef4846f0ceb4c5a486ee97e7ac6df36d6d8"
+    },
+    "artworkFiles": [
+      {
+        "path": "art/abilities.art.f7ff31a86d.css",
+        "sha256": "f7ff31a86dc6a7315e386648bc5664e29e6390f2018ff14831270532409a2ffd",
+        "bytes": 35382
+      },
+      {
+        "path": "art/board-v2-films.art.9e6abdef0f.css",
+        "sha256": "9e6abdef0f0be32d8283dffbef9bff18898c62d4f330c8f72f9216717f1e8bbb",
+        "bytes": 1462181
+      },
+      {
+        "path": "art/board-v2-motion.art.7793869d6b.css",
+        "sha256": "7793869d6bef7d4a851ba5d5aa12e686544c3ae3f842409ac70598d864532677",
+        "bytes": 312979
+      },
+      {
+        "path": "art/board-v2.art.5dedbf2450.css",
+        "sha256": "5dedbf2450adca159480d3ba448501ce6957595f1a018c5ced4d9d17f5031cd2",
+        "bytes": 206831
+      },
+      {
+        "path": "art/crew-board-v2-films-art.b30ecdebc3.css",
+        "sha256": "b30ecdebc3d17620381249c4c519effd98a117568216eb174cf0b7d23a403eae",
+        "bytes": 262264
+      },
+      {
+        "path": "art/crew-public-board.332a656b4b.css",
+        "sha256": "332a656b4b631b5cdbfd8b88eba7cf2d00bb1f882f32ee936ee9d0587d02e3ba",
+        "bytes": 2807458
+      },
+      {
+        "path": "art/crew-roles.9bfc1dc3b2.css",
+        "sha256": "9bfc1dc3b29cc91ff38fd17349c8113d4562b3b1c93bdee062b5dbdbe92f6fc7",
+        "bytes": 36299
+      },
+      {
+        "path": "art/planet-library/arrival-blue.5a905ac795.mp4",
+        "sha256": "5a905ac79545c818550e8718b0d5d2de9db705840387d87f1d00d9157a9fb643",
+        "bytes": 1089173
+      },
+      {
+        "path": "art/planet-library/arrival-blue.poster.4ca9e33913.webp",
+        "sha256": "4ca9e33913cb798ecc8f58345d85f04830c8ac1afb1d5c5ab26114237a2aaf88",
+        "bytes": 27990
+      },
+      {
+        "path": "art/planet-library/arrival-red.11cc978817.mp4",
+        "sha256": "11cc9788177ac56a7859849718677e9b3ffb8a92f367a2f8f6ef86bdec2a73c7",
+        "bytes": 962504
+      },
+      {
+        "path": "art/planet-library/arrival-red.poster.32f9127d58.webp",
+        "sha256": "32f9127d58c31f727d17d9cc57c9d160d40dff4c933145e131a9ce5b0a6ad938",
+        "bytes": 24944
+      },
+      {
+        "path": "art/planet-library/blackhole.1f1aa0ee1a.mp4",
+        "sha256": "1f1aa0ee1a3b227bd09bd62496178a28e9aeee18b617863943ceae3f32047c57",
+        "bytes": 1065335
+      },
+      {
+        "path": "art/planet-library/blackhole.poster.dfa7e8141b.webp",
+        "sha256": "dfa7e8141b3738fc65e33d4ee5de825b97925de487e7906d50394c25959c99e5",
+        "bytes": 25704
+      },
+      {
+        "path": "art/planet-library/end.art.717e2dcc59.css",
+        "sha256": "717e2dcc59088759615cc7536a341592eb5ef1e2c0ff811feb499eb3ba806613",
+        "bytes": 13853
+      },
+      {
+        "path": "art/planet-library/hack-engineer.art.15e5c98ff2.css",
+        "sha256": "15e5c98ff253858148986476a2c7035cc924898191e2ddbb1f422bca694e6c0c",
+        "bytes": 20609
+      },
+      {
+        "path": "art/planet-library/hospital-panel.art.e6b5bddef6.css",
+        "sha256": "e6b5bddef618d97fbc2acbf9166d766ca70ba8199d337f41776a79b642263358",
+        "bytes": 10033
+      },
+      {
+        "path": "art/planet-library/navigation.art.b583b8bc4e.css",
+        "sha256": "b583b8bc4e749b26d811065beb247ec40d7cbd386f4d134e2c31940dfd5672b3",
+        "bytes": 15091
+      },
+      {
+        "path": "art/planet-library/offices.art.6d780e7fff.css",
+        "sha256": "6d780e7fffa10f9f6caccd22a92e33c20e413554778876a08bbf6cd1e5e79b01",
+        "bytes": 7528
+      },
+      {
+        "path": "art/planet-library/promises.art.0298ebef8d.css",
+        "sha256": "0298ebef8d319080e7cb751632908d06784ff75790093227e6300401d2d0867a",
+        "bytes": 10693
+      },
+      {
+        "path": "art/planet-library/rescue.eccab99be1.mp4",
+        "sha256": "eccab99be11d1696a90d7a81270006819c05ccd218623df6e3f105cc743cc097",
+        "bytes": 412513
+      },
+      {
+        "path": "art/planet-library/rescue.poster.dffbce3adf.webp",
+        "sha256": "dffbce3adf4f2d0744905fd6c235f32aebb38ace5206992c73614cbcae764826",
+        "bytes": 26508
+      },
+      {
+        "path": "art/planet-library/successor.art.676b8d3fd6.css",
+        "sha256": "676b8d3fd6100193d8f1bd4c5b13a55e883f48cbfa6fd7666bfbbb83c72248bd",
+        "bytes": 5058
+      },
+      {
+        "path": "art/planet-library/transit.6e338df52f.mp4",
+        "sha256": "6e338df52f1b4f4feac3d56ed53b2114057516a038c4aa8d7f336c65162a34f8",
+        "bytes": 510059
+      },
+      {
+        "path": "art/planet-library/transit.poster.cd2ee84274.webp",
+        "sha256": "cd2ee84274ed955176005b4ed0bb44c353e26cf3f5585b5ff1ce515c8903daa2",
+        "bytes": 21348
+      },
+      {
+        "path": "art/planet-library/windows.art.767ae8ccdc.css",
+        "sha256": "767ae8ccdc9aceef3604a88260b2149a0766a2910836084247d5bfc6ab9d27a0",
+        "bytes": 6577
+      },
+      {
+        "path": "art/player-ui.art.fc4830756c.css",
+        "sha256": "fc4830756cfe0119d98e2a06c207aa5178bdec96d0ed8d8b98f263c1a47cdc67",
+        "bytes": 6090
+      },
+      {
+        "path": "art/public-board.art.1f47b9f920.css",
+        "sha256": "1f47b9f920c4b7090891bc23c27223c56762f43508b731ae1c6a0142ace06996",
+        "bytes": 236171
+      },
+      {
+        "path": "art/roles.art.14e56b5e3e.css",
+        "sha256": "14e56b5e3eaa713c6003dbe1092b40585b1ced17d658bcc7ccfd0587cf43a995",
+        "bytes": 25212
+      },
+      {
+        "path": "art/scenes.art.0ff8b3c930.css",
+        "sha256": "0ff8b3c9305e99a2ff3562411ea412910b66d9ba52800858c5fa010ee9b07b29",
+        "bytes": 117851
+      },
+      {
+        "path": "art/setup.art.f196649c9c.css",
+        "sha256": "f196649c9c117d402ac1ee2483870be279f7a347c823c0175b0caa07be9ebe15",
+        "bytes": 3954
+      }
+    ]
+  },
+  "states": [
+    {
+      "id": "actions",
+      "width": 390,
+      "height": 844,
+      "game": "img/actions-390x844-100.png",
+      "gameSha256": "4e3d7ebb5174e46351c0c94f9a5e53b2a867c2ca714798e034522865ae4fce7c",
+      "sheet": "28",
+      "pack": "img/pack-actions-390.jpg",
+      "packSha256": "5d492058cd77ce613786a958768cb04fdae5214afc844a803528eb9a168f7542",
+      "designAddress": "/design/phone-ui/prototype/index.html?active=4&role=Doctor&s=actions&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "width": 390,
+      "height": 844,
+      "game": "img/card-390x844-100.png",
+      "gameSha256": "612d21b82b1357cd67b930388b3aedf527ded5cae16a096f628ba6bfd4a8af38",
+      "sheet": "31",
+      "pack": "img/pack-card-390.jpg",
+      "packSha256": "7b2f9210e41383e94ddec8f5744fdb80a1fa7d494e701d57fe8f433efa87f88d",
+      "designAddress": "/design/phone-ui/prototype/index.html?role=Hacker&s=card&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "card-knowledge",
+      "width": 390,
+      "height": 844,
+      "game": "img/card-knowledge-390x844-100.png",
+      "gameSha256": "0c16dc7bce78b3d783f34768dca016faefa93c18c7d3ccd093a79664d3f72f5d",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "card-resources",
+      "width": 390,
+      "height": 844,
+      "game": "img/card-resources-390x844-100.png",
+      "gameSha256": "233b33dcac19ecaf596ba363b57bdc87f4ce0e5c43a8db6e112c8120b961c447",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "width": 390,
+      "height": 844,
+      "game": "img/scan-390x844-100.png",
+      "gameSha256": "b0171c826192d411976e701fbb487c5949c7d2161c8971fca7d8f761da7c0f4d",
+      "sheet": "42",
+      "pack": "img/pack-scan-390.jpg",
+      "packSha256": "49d73bf22377a6d425b5f9b13efa6a07a32838aac4795ae7502b32c62edfe27d",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=scan&state=target&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "scan-result",
+      "width": 390,
+      "height": 844,
+      "game": "img/scan-result-390x844-100.png",
+      "gameSha256": "344397bc2c67bd164facedb3d9a68b1a854583d829be704115a5a44d202f970d",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "code-blackout-result",
+      "width": 390,
+      "height": 844,
+      "game": "img/code-blackout-result-390x844-100.png",
+      "gameSha256": "db9177e4285f712ad8ade1425f0e5ae0354b87f3421700e6d09b78646fb032c7",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "width": 390,
+      "height": 844,
+      "game": "img/code-390x844-100.png",
+      "gameSha256": "beaaa5e80c0bc15e35b51dd69f2d80d530d388507000eb7942c21a2376e12fe5",
+      "sheet": "42",
+      "pack": "img/pack-code-390.jpg",
+      "packSha256": "f5bc1d723743a54069d443d190f5d51db619dfdd9a9d2a715a2732d0c9fb5099",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=code&state=pick&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "hospital-panel",
+      "width": 390,
+      "height": 844,
+      "game": "img/hospital-panel-390x844-100.png",
+      "gameSha256": "5035d196c99332ed7212655f9056412c8d4c16b132398298704e62585644a4b6",
+      "sheet": "43",
+      "pack": "img/pack-hospital-panel-390.jpg",
+      "packSha256": "28f3b210826d4800d864b215256c363874324421aca68b2a31b19f8c16146983",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=panel&state=enter&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "hospital-unavailable",
+      "width": 390,
+      "height": 844,
+      "game": "img/hospital-unavailable-390x844-100.png",
+      "gameSha256": "9e9d3b97263c5cb6e147d9d3c1c4bbd37a595b4405eae7285b7065684aa2dc81",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "captain-console",
+      "width": 390,
+      "height": 844,
+      "game": "img/captain-console-390x844-100.png",
+      "gameSha256": "ec85e7bc229cd5c1eda64cc7cec71afffc87d9c3cd5926b4250c810335192136",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "jail-ballot",
+      "width": 390,
+      "height": 844,
+      "game": "img/jail-ballot-390x844-100.png",
+      "gameSha256": "37936d7d70193210854e571765e45ecd501b05d5d1f514e3722237680e499968",
+      "sheet": "35",
+      "pack": "img/pack-jail-ballot-390.jpg",
+      "packSha256": "e336d0f058603d19d903fd092ee4169abed8f52fba73006786a4b38e801e900c",
+      "designAddress": "/design/phone-ui/prototype/index.html?kind=jail&s=vote&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "runoff",
+      "width": 390,
+      "height": 844,
+      "game": "img/runoff-390x844-100.png",
+      "gameSha256": "08eb168abb58db343e4cfc1127460330454387d2c02cbaef95abe5d3cdc2c4e8",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "engineer-capture",
+      "width": 390,
+      "height": 844,
+      "game": "img/engineer-capture-390x844-100.png",
+      "gameSha256": "12d3cf446e644b5f501261e9d4eaf7a26ca9fa63fdbf93bb9e5cfa536147b111",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "jail-result",
+      "width": 390,
+      "height": 844,
+      "game": "img/jail-result-390x844-100.png",
+      "gameSha256": "edd718a47ab993dd8b1a9edeeb953dc44f647039ced4474e17fac6d72c485c16",
+      "sheet": "38",
+      "pack": "img/pack-jail-result-390.jpg",
+      "packSha256": "1dd564b68154cc87a94bdd90ed1f5297f685f86ac5b839b3885bdd3a8e0e61d8",
+      "designAddress": "/design/phone-ui/prototype/index.html?outcome=JAIL_FULL&s=result&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "appointment",
+      "width": 390,
+      "height": 844,
+      "game": "img/appointment-390x844-100.png",
+      "gameSha256": "d0a3bd9739bf9b82259c240700710607a5a43beae2b85c59e852650f40e8ab69",
+      "sheet": "40",
+      "pack": "img/pack-appointment-390.jpg",
+      "packSha256": "e4133a63c3b69384ef77c551cc5f3faa3eb8868505999e5604e780fd4ee7ddea",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=captain&state=appoint&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "width": 390,
+      "height": 844,
+      "game": "img/block-390x844-100.png",
+      "gameSha256": "7cdbfbf72e1e5353349ce676a52cd7e3c32e12d00b4c264da66a836c8bd2cc2f",
+      "sheet": "40",
+      "pack": "img/pack-block-390.jpg",
+      "packSha256": "68f578493b1d1423728dbcdd2b885cc0462145eabc96aca96c6555bfcef2bcab",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=officer&state=pick&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "tie",
+      "width": 390,
+      "height": 844,
+      "game": "img/tie-390x844-100.png",
+      "gameSha256": "2bbaa67a1bc4bc180f0bd9016f3497cd3f45528b206158bc50915f053d2bbfff",
+      "sheet": "41",
+      "pack": "img/pack-tie-390.jpg",
+      "packSha256": "1ea24de892598190e9ad8d27346b8cfcfd4c309f7eb22508e3670be78bdafbec",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=nav&state=tie&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "nav-ack",
+      "width": 390,
+      "height": 844,
+      "game": "img/nav-ack-390x844-100.png",
+      "gameSha256": "b56c12eef9af3cade51e7004a828acde4af5973b3ef3b1dcb4b586c8e3b605ed",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "nav-public",
+      "width": 390,
+      "height": 844,
+      "game": "img/nav-public-390x844-100.png",
+      "gameSha256": "ecffc27abbebcd693c4f18a77920e165971dcb0d19ec106fce4525d11d70e286",
+      "sheet": "41",
+      "pack": "img/pack-nav-public-390.jpg",
+      "packSha256": "e12fe38086dad3c7535157b58ffc6a7914e037cf9734cb23cfa628411a4bcd8a",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=nav&state=public&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "private-talk-claim",
+      "width": 390,
+      "height": 844,
+      "game": "img/private-talk-claim-390x844-100.png",
+      "gameSha256": "e87c2fe17e21512467cbedec61ad7d0a96c13b96009ebc44cb31b6565f7f86ba",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "width": 390,
+      "height": 844,
+      "game": "img/end-390x844-100.png",
+      "gameSha256": "53124aed89b2e2ace81feda650876a20713a3d40a0d3bfb9c03020d9e28047f1",
+      "sheet": "44",
+      "pack": "img/pack-end-390.jpg",
+      "packSha256": "041fb9e63c71fa1ff277901363a884c41fde305ea9e8fa1aee274994976e253f",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=end&winner=Red&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "aborted",
+      "width": 390,
+      "height": 844,
+      "game": "img/aborted-390x844-100.png",
+      "gameSha256": "777634f7e79dd908be8957d83b235a52227e796ed5dc55e8716ee405d97c40ff",
+      "sheet": "44",
+      "pack": "img/pack-aborted-390.jpg",
+      "packSha256": "88e8546d41ce03cca0cf233a471f0c5f8c4d313516e830df9217652331ae9265",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=end&winner=aborted&safe=47%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "width": 430,
+      "height": 932,
+      "game": "img/actions-430x932-100.png",
+      "gameSha256": "acf829775b1bd0e641161616efd92827b3dd74f00f4dc925a9bc3309d07bd040",
+      "sheet": "28",
+      "pack": "img/pack-actions-430.jpg",
+      "packSha256": "e33e054f133a6c0e5ee8c3e2a5ee359334f0f790a20d549b2c9fe2dcca289b6b",
+      "designAddress": "/design/phone-ui/prototype/index.html?active=4&role=Doctor&s=actions&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "width": 430,
+      "height": 932,
+      "game": "img/card-430x932-100.png",
+      "gameSha256": "4a2b62150c62dd0268ae8d82c83f5c03c4631cb82467e5fccc1f7e651f5b5bee",
+      "sheet": "31",
+      "pack": "img/pack-card-430.jpg",
+      "packSha256": "44356edc821a82a0354fcc78763f9d83493d42b73daff88da61443ec87873dbf",
+      "designAddress": "/design/phone-ui/prototype/index.html?role=Hacker&s=card&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "card-knowledge",
+      "width": 430,
+      "height": 932,
+      "game": "img/card-knowledge-430x932-100.png",
+      "gameSha256": "ae4374acad5118df8f442f3838dd33c11531c1865d66a35861d2019e0a7b5cf9",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "card-resources",
+      "width": 430,
+      "height": 932,
+      "game": "img/card-resources-430x932-100.png",
+      "gameSha256": "e4063e46c9a9fe1ce9708a822a17f35c9a9d70cb8bf9b6906c41e480df9605c9",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "width": 430,
+      "height": 932,
+      "game": "img/scan-430x932-100.png",
+      "gameSha256": "55e2eeb39df21661cf6e1c753496dbcaba29c134ba5803db5bcf0d66407cead6",
+      "sheet": "42",
+      "pack": "img/pack-scan-430.jpg",
+      "packSha256": "db2a19b65ee35c19d87a42fa5168434164133c62484dfd445554f0d304073e67",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=scan&state=target&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "scan-result",
+      "width": 430,
+      "height": 932,
+      "game": "img/scan-result-430x932-100.png",
+      "gameSha256": "884ff3c603f29b8579e615de7d45b17bbcc7bd70e53f2ba358564bf673a929c7",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "code-blackout-result",
+      "width": 430,
+      "height": 932,
+      "game": "img/code-blackout-result-430x932-100.png",
+      "gameSha256": "7dd9d87392607966d1687559b43142dd6be7e8733824bd526d6a79509fb346f1",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "width": 430,
+      "height": 932,
+      "game": "img/code-430x932-100.png",
+      "gameSha256": "47b3f3a77aec3b15e89b9ea3431465c6146e5e795255d25f75ca59d75820060e",
+      "sheet": "42",
+      "pack": "img/pack-code-430.jpg",
+      "packSha256": "4f9ca5f4266d2f11085ee349930515bca05cecad32544545a51c89d6398d0370",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=code&state=pick&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "hospital-panel",
+      "width": 430,
+      "height": 932,
+      "game": "img/hospital-panel-430x932-100.png",
+      "gameSha256": "d5b862aea07c95641a4432351060debd560c91f16263a6af8cfaff8ea07e8e1c",
+      "sheet": "43",
+      "pack": "img/pack-hospital-panel-430.jpg",
+      "packSha256": "406b75a6833246ff4ec7b2efea67001e8aedc7fb7559ffef0d9cfdf48c65e35a",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=panel&state=enter&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "hospital-unavailable",
+      "width": 430,
+      "height": 932,
+      "game": "img/hospital-unavailable-430x932-100.png",
+      "gameSha256": "cfe96420a7a46a0441bc0b64a6cf70ebc5cec91601359a323f6c6cd41a2d485e",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "captain-console",
+      "width": 430,
+      "height": 932,
+      "game": "img/captain-console-430x932-100.png",
+      "gameSha256": "e1fdab88fec3212ca707ae245a914d5c188f87b86dc1e85983222a37966e8182",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "jail-ballot",
+      "width": 430,
+      "height": 932,
+      "game": "img/jail-ballot-430x932-100.png",
+      "gameSha256": "194e3dee2f971f8f6a5b05d8559b3cfb56b8c38f48a9416db5281cc7971cca9d",
+      "sheet": "35",
+      "pack": "img/pack-jail-ballot-430.jpg",
+      "packSha256": "b871348d7146101f70a1c287a85561bcf34ed5b8a601b3b3c7511db9ec0206ca",
+      "designAddress": "/design/phone-ui/prototype/index.html?kind=jail&s=vote&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "runoff",
+      "width": 430,
+      "height": 932,
+      "game": "img/runoff-430x932-100.png",
+      "gameSha256": "e59fa538dd647172e3e36e394c99ecd7693dbf329bf4583f040b7075c7d8e41b",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "engineer-capture",
+      "width": 430,
+      "height": 932,
+      "game": "img/engineer-capture-430x932-100.png",
+      "gameSha256": "1999e55536b59b3d538f04107ed85a220c56d6c00cd9fecb53fd5d8487a3fae2",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "jail-result",
+      "width": 430,
+      "height": 932,
+      "game": "img/jail-result-430x932-100.png",
+      "gameSha256": "e955790316ed9a6a6de714358f62ed204bffa60bd27f04cb8d726ec0584af138",
+      "sheet": "38",
+      "pack": "img/pack-jail-result-430.jpg",
+      "packSha256": "95b4e306a09f4c765c96a03553e9f0f01d1039b4c770dcd7813ad38425a70488",
+      "designAddress": "/design/phone-ui/prototype/index.html?outcome=JAIL_FULL&s=result&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "appointment",
+      "width": 430,
+      "height": 932,
+      "game": "img/appointment-430x932-100.png",
+      "gameSha256": "edf170be5b13c3ac30169e705813b0981a1ad1d7373f94f222428aa7a7a22e68",
+      "sheet": "40",
+      "pack": "img/pack-appointment-430.jpg",
+      "packSha256": "43c3bce00253db7996dc2ce80f05801fd3489bdeea874427acf658922550b6c2",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=captain&state=appoint&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "width": 430,
+      "height": 932,
+      "game": "img/block-430x932-100.png",
+      "gameSha256": "94389a169bf17d95595e1fd3601dc1acc5b9fd53cee7e2832447e2ac90b3037a",
+      "sheet": "40",
+      "pack": "img/pack-block-430.jpg",
+      "packSha256": "9d96b4994d4732c5a2df5de6fbb28cc228c21ad9330091c5f81a94f7b2d7b2dd",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=officer&state=pick&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "tie",
+      "width": 430,
+      "height": 932,
+      "game": "img/tie-430x932-100.png",
+      "gameSha256": "604080ec909aba18a712c705559dfb871ec092399e85e7716e69decad2688e7e",
+      "sheet": "41",
+      "pack": "img/pack-tie-430.jpg",
+      "packSha256": "5623fbc70b33a02d6eaeef74283fd8820e8abe3fcb25aa3b94bcb87144d65639",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=nav&state=tie&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "nav-ack",
+      "width": 430,
+      "height": 932,
+      "game": "img/nav-ack-430x932-100.png",
+      "gameSha256": "c0ffe44916dadef14084481b2fbe15e684056445bf4d6f7be2e06799c0893dc5",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "nav-public",
+      "width": 430,
+      "height": 932,
+      "game": "img/nav-public-430x932-100.png",
+      "gameSha256": "3ddf4183c08206550d030f2efe1a54681ee4f007c7c877fb4dcbf4b2a4ce48c6",
+      "sheet": "41",
+      "pack": "img/pack-nav-public-430.jpg",
+      "packSha256": "f83d2467d5ddd1540065c98d71ac90992bd5ade956b258c8308b6e617f15d76c",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=nav&state=public&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "private-talk-claim",
+      "width": 430,
+      "height": 932,
+      "game": "img/private-talk-claim-430x932-100.png",
+      "gameSha256": "5124197ffac1ed5448ad82edd29f801204225b431481bda75771eca68a005ffb",
+      "sheet": null,
+      "pack": null,
+      "packSha256": null,
+      "designAddress": null,
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "width": 430,
+      "height": 932,
+      "game": "img/end-430x932-100.png",
+      "gameSha256": "7c2c742ed8afaa5ab45ca824ccf036a7d8a189bbeb91edb99dce57f2880692b5",
+      "sheet": "44",
+      "pack": "img/pack-end-430.jpg",
+      "packSha256": "e571ad26ce2190805e6c00b310e45fac5a3668aecd95412139d112d4e8445fd9",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=end&winner=Red&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    },
+    {
+      "id": "aborted",
+      "width": 430,
+      "height": 932,
+      "game": "img/aborted-430x932-100.png",
+      "gameSha256": "7e5caaa22b01a0f2602728449829df89b50ac91734c67046cb07531eb37f888f",
+      "sheet": "44",
+      "pack": "img/pack-aborted-430.jpg",
+      "packSha256": "264146219ca7ffaa43760df0eff9b377bc53aa3f4c84875b79f524bc5a9e1e4b",
+      "designAddress": "/design/phone-ui/prototype/index.html?s=end&winner=aborted&safe=59%2C34",
+      "htmlAndScripts": [
+        {
+          "type": "Document",
+          "path": "/"
+        },
+        {
+          "type": "Script",
+          "path": "/assets/index-DliLYvti.js"
+        }
+      ],
+      "sameOriginResponsesWithExactHeaders": 33,
+      "actualPolicyReports": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "/assets/index-DliLYvti.js",
+          "line": 1,
+          "column": 3180,
+          "classification": "caught zod capability probe"
+        }
+      ]
+    }
+  ]
+}
