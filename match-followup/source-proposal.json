@@ -1,0 +1,176 @@
+{
+  "status": "proposal-for-integration-review",
+  "reviewBase": "5a63700ee84bb4e609863d7cab1fe175292eb85b",
+  "candidate": "4959bbff7f0b15180f419fb297ac110464c117e4",
+  "parentRecords": {
+    "docs/integration/match-next-wave-source-2026-12-01.json": {
+      "sha256": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
+      "bytes": 21662
+    },
+    "docs/integration/match-next-wave-drawing-2026-12-01.json": {
+      "sha256": "8960e0479f9b8e13c4e0b1c9a5a86cacc1df600cc224f65bde15b9a5ab0b370a",
+      "bytes": 6405
+    }
+  },
+  "changedRuntimeFiles": {
+    "apps/game/hosted/planet/actions-input.mjs": {
+      "previous": {
+        "sha256": "72317a7f49086cfe984dd867009b08e695d56d866abcdf5619085b59887dea9b",
+        "bytes": 30476
+      },
+      "candidate": {
+        "sha256": "cf2085a9f9b6b2646ae8f9f73dfaccbf519ec7ab23363a2d3aaf651d015b8c06",
+        "bytes": 30853
+      },
+      "sourceGroups": [
+        "files",
+        "inputs"
+      ],
+      "drawingLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/decisions-input.mjs": {
+      "previous": {
+        "sha256": "9eae299b8f5700011aa4b10854b047ab04ba8fe7dcd221f06e07106e5c963a9c",
+        "bytes": 5827
+      },
+      "candidate": {
+        "sha256": "5b09d396284d718f1f7e62cc9f133b609f8216d61a0f4950dc6999deaa957d8e",
+        "bytes": 6524
+      },
+      "sourceGroups": [
+        "inputs"
+      ],
+      "drawingLiterals": [
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/vote/vote.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/library.mjs": {
+      "previous": {
+        "sha256": "a4dd55f3147eed3a55718eb2f4a32a161c0a9bdffab854b7c2ba4a3cd547ac35",
+        "bytes": 5139
+      },
+      "candidate": {
+        "sha256": "e8f6c9560c9ea7230282f1e87d5195d0df7d9486c844af95451709e0b202ac72",
+        "bytes": 5130
+      },
+      "sourceGroups": []
+    },
+    "apps/game/hosted/planet/private-match-input.mjs": {
+      "previous": {
+        "sha256": "1fe376aaaacdef5e58c360d2d44d8410204bbda03f622ac7be1b41f96c390c17",
+        "bytes": 9638
+      },
+      "candidate": {
+        "sha256": "e718eb56f74d3a393d7cb09c384f623257e0c220af28c7651f4a7904fe1bec81",
+        "bytes": 9399
+      },
+      "sourceGroups": [
+        "inputs"
+      ],
+      "drawingLiterals": [
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/refusal-words.mjs": {
+      "previous": {
+        "sha256": "79f99dd75b215c4b8664d9fa9b429450916b649438dc6685b9692fbb9f8b19c7",
+        "bytes": 3877
+      },
+      "candidate": {
+        "sha256": "e419eb3a2edd642d566eee278445e86532e85d41165522b84eb6b061fbebdba0",
+        "bytes": 3750
+      },
+      "sourceGroups": [
+        "inputs"
+      ]
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "previous": {
+        "sha256": "2c6d9c7208d51d3b3c5e238b0265ed9490fb82f3209419040bcedb5e4a92c979",
+        "bytes": 72614
+      },
+      "candidate": {
+        "sha256": "ee4cd1a90196e557da8d3204e2e48a5f86f4394d9f37dbbec942804ed7f39bca",
+        "bytes": 74734
+      },
+      "sourceGroups": [
+        "files"
+      ],
+      "drawingLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs",
+        "../../../../design/phone-ui/components/captain-console/captain-console.css",
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.css",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/end-roles/end-roles.css",
+        "../../../../design/phone-ui/components/end-roles/end-roles.mjs",
+        "../../../../design/phone-ui/components/end-scene/end-scene.css",
+        "../../../../design/phone-ui/components/end-scene/end-scene.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.css",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.css",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.css",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/panels/panels.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phone-shell.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.css",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs",
+        "../../../../design/phone-ui/components/promises/promises.mjs",
+        "../../../../design/phone-ui/components/role-stage/role-card.css",
+        "../../../../design/phone-ui/components/room-scene/room-scene.mjs",
+        "../../../../design/phone-ui/components/vote/vote.css",
+        "../../../../design/phone-ui/components/vote/vote.mjs",
+        "../../../../design/phone-ui/components/windows/windows.mjs",
+        "board-v2"
+      ]
+    },
+    "apps/game/hosted/planet/room-scene-input.mjs": {
+      "previous": {
+        "sha256": "60e644821d64f9316b8d0eaf2d1e70d06c9107062445fdf7db530c35e9958a5e",
+        "bytes": 10558
+      },
+      "candidate": {
+        "sha256": "e2824cbf9caa02a95f1b435d6553e535f0981f34feed4c31f443f0866b6672dd",
+        "bytes": 10696
+      },
+      "sourceGroups": [
+        "files",
+        "inputs"
+      ]
+    },
+    "apps/game/src/planet/controller.ts": {
+      "previous": {
+        "sha256": "046dd63514ab377857f1b1333c1d6f1492657e6acbc33e9ff44a00275a712457",
+        "bytes": 37450
+      },
+      "candidate": {
+        "sha256": "d67205f11dede72e172fa2c85fd5842461ba859cb1b71eff3921f8e1befe55ec",
+        "bytes": 37981
+      },
+      "sourceGroups": [
+        "files"
+      ]
+    },
+    "packages/presentation/src/planet/model.ts": {
+      "previous": {
+        "sha256": "f981a12b146ca414a6fec3bac5aeb560e8f7af61a2d83c6fb3c4c893cee92224",
+        "bytes": 14511
+      },
+      "candidate": {
+        "sha256": "1fb6fbae34c7be921120042fa27c68ab8cff9a489675e0c973970c2bfeb2cadf",
+        "bytes": 14932
+      },
+      "sourceGroups": [
+        "files"
+      ]
+    }
+  }
+}
