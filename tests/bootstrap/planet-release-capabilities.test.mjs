@@ -52,3 +52,20 @@ test('registered successors retain predecessor capabilities and callers cannot m
       if (previous[key]) assert.equal(release.capabilities[key], true, `successor dropped ${key}`);
   }
 });
+
+test('only the persisted canonical Food release selects the new surface and retains both flow-3 films', () => {
+  const versions = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: 'design-0.9.1'};
+  const previous = {...versions, assetManifestVersion: 'design-0.9.0'};
+  assert.deepEqual(resolve(versions), {...resolve(previous), foodSurface: 'food-0.1.0'});
+  assert.equal(resolve(previous).foodSurface, undefined);
+  for (const profile of profiles.slice(0, -1)) {
+    assert.equal(resolve({...profile, assetManifestVersion: versions.assetManifestVersion}), null);
+  }
+  for (const change of [{protocolVersion: 2}, {rulesetHash: '0'.repeat(64)}, {assetManifestVersion: 'design-0.9.2'}]) {
+    assert.equal(resolve({...versions, ...change}), null);
+  }
+  for (const kind of ['role', 'boarding']) {
+    assert.equal(planetCanPlayFilm(versions, 3, kind), true);
+    for (const flow of [undefined, null, 2, 4]) assert.equal(planetCanPlayFilm(versions, flow, kind), false);
+  }
+});

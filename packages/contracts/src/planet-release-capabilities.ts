@@ -11,6 +11,7 @@ export interface PlanetReleaseCapabilities {
   readonly roleFilms: boolean;
   readonly boardingFilm: boolean;
   readonly food: boolean;
+  readonly foodSurface?: 'food-0.1.0';
   readonly roleFilmSetupFlows: readonly (2 | 3 | null)[];
   readonly boardingSetupFlows: readonly (2 | 3)[];
 }
@@ -29,11 +30,30 @@ const pins: Record<keyof typeof capabilityData, readonly Pins[]> = {
   'design-0.7.0': privateFeedback,
   'design-0.8.0': privateFeedback,
   'design-0.9.0': Object.freeze([PLANET_FOOD_TASK_PINS]),
+  'design-0.9.1': Object.freeze([PLANET_FOOD_TASK_PINS]),
 };
 
 function flow(value: number | null): 2 | 3 | null {
   if (value !== null && value !== 2 && value !== 3) throw Error('Unregistered presentation setup flow');
   return value;
+}
+
+type RegistryCapabilities = Omit<PlanetReleaseCapabilities, 'foodSurface' | 'roleFilmSetupFlows' | 'boardingSetupFlows'> & {
+  foodSurface?: string;
+  roleFilmSetupFlows: (number | null)[];
+  boardingSetupFlows: number[];
+};
+
+function readCapabilities({foodSurface, roleFilmSetupFlows, boardingSetupFlows, ...features}: RegistryCapabilities): PlanetReleaseCapabilities {
+  if (foodSurface !== undefined && foodSurface !== 'food-0.1.0') throw Error('Unregistered Food presentation');
+  return Object.freeze({...features, ...(foodSurface === undefined ? {} : {foodSurface}),
+    roleFilmSetupFlows: Object.freeze(roleFilmSetupFlows.map(flow)),
+    boardingSetupFlows: Object.freeze(boardingSetupFlows.map(value => {
+      const result = flow(value);
+      if (result === null) throw Error('Boarding requires a server-owned setup stage');
+      return result;
+    })),
+  });
 }
 
 /**
@@ -45,14 +65,7 @@ export const PLANET_ART_RELEASES: Readonly<Record<string, ArtRelease>> = Object.
   Object.entries(capabilityData).map(([version, entry]) => [version, Object.freeze({
     parent: entry.parent,
     pins: pins[version as keyof typeof capabilityData],
-    capabilities: Object.freeze({...entry.capabilities,
-      roleFilmSetupFlows: Object.freeze(entry.capabilities.roleFilmSetupFlows.map(flow)),
-      boardingSetupFlows: Object.freeze(entry.capabilities.boardingSetupFlows.map(value => {
-        const result = flow(value);
-        if (result === null) throw Error('Boarding requires a server-owned setup stage');
-        return result;
-      })),
-    }),
+    capabilities: readCapabilities(entry.capabilities),
   })]),
 ));
 
