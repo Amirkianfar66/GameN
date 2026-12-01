@@ -1,0 +1,203 @@
+{
+  "schema": "mothership.match-phone-connection-source/1",
+  "status": "technical-source-registration",
+  "baseline": "7d18ac0f25d81713b0b000b317f4da36fd016ff2",
+  "reviewedSource": "e3e1b4db29b7ba186030faa84f4c7abbfb278759",
+  "designerReviews": [
+    "https://github.com/Amirkianfar66/GameN/pull/284#issuecomment-6913253618",
+    "https://github.com/Amirkianfar66/GameN/pull/307#issuecomment-7015604777"
+  ],
+  "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "87b36aeb7845bfd3c6cb13a33fbd07cf4d7071209223b406d1fdf257df0f89c0",
+      "bytes": 25767,
+      "previous": {
+        "path": "design/releases/candidate-blobs/71fbc3f91024114bd94b3407ad16675773719164664a4997942dea65c5972f62",
+        "sha256": "71fbc3f91024114bd94b3407ad16675773719164664a4997942dea65c5972f62",
+        "bytes": 25234
+      },
+      "earlier": [
+        {
+          "path": "design/releases/candidate-blobs/39f80ec23d3d189865a4a54252a4a7880ad8333ab4257c8ae7963c706623b04e",
+          "sha256": "39f80ec23d3d189865a4a54252a4a7880ad8333ab4257c8ae7963c706623b04e",
+          "bytes": 22562
+        },
+        {
+          "path": "design/releases/candidate-blobs/5d1e370917f7f7b55ffe4cf71321384fad9b76a39830682c708e28d51f129aed",
+          "sha256": "5d1e370917f7f7b55ffe4cf71321384fad9b76a39830682c708e28d51f129aed",
+          "bytes": 22575
+        },
+        {
+          "path": "design/releases/historical-blobs/5ec4dab00a8f959efab6d1e711e8fa0f304b0209e121df7109b6532e3a281261",
+          "sha256": "5ec4dab00a8f959efab6d1e711e8fa0f304b0209e121df7109b6532e3a281261",
+          "bytes": 18805
+        },
+        {
+          "path": "design/releases/candidate-blobs/610711ad7b38bc77936c4f7817dc6c389ce83110c70b198d3b476373b1cca0ca",
+          "sha256": "610711ad7b38bc77936c4f7817dc6c389ce83110c70b198d3b476373b1cca0ca",
+          "bytes": 20464
+        },
+        {
+          "path": "design/releases/historical-blobs/f107ee5fd6a829a8cd61d4f9a82e19ee7e465208584d9635450464df9740f1d1",
+          "sha256": "f107ee5fd6a829a8cd61d4f9a82e19ee7e465208584d9635450464df9740f1d1",
+          "bytes": 18986
+        }
+      ]
+    },
+    "apps/game/hosted/planet/phone.css": {
+      "sha256": "c675333ef1bf04d1f83edb358e952679cd8c6614c77cf621fecee7fc98b14ca3",
+      "bytes": 12988,
+      "previous": {
+        "path": "design/releases/candidate-blobs/d1d70c3fd7d38dab73095858d38697c70f0a9edfc36d9851e3e547b5dfb8328d",
+        "sha256": "d1d70c3fd7d38dab73095858d38697c70f0a9edfc36d9851e3e547b5dfb8328d",
+        "bytes": 17089
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/planet.css": {
+      "sha256": "454685e57ca5b6a52013200191f6a07cc47e5d24d5d593787ab6524f2d367108",
+      "bytes": 11779,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/ac97c4a197723beee2f06be6fd14ff07880f77e54208f5200164614a1c96e465",
+        "sha256": "ac97c4a197723beee2f06be6fd14ff07880f77e54208f5200164614a1c96e465",
+        "bytes": 13710
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "sha256": "f5cb854172c42fb2eb4b30d29d452e4f8c870fe667cafaf2cc36e8979d32776d",
+      "bytes": 67132,
+      "previous": {
+        "path": "design/releases/candidate-blobs/79872afa8216eb74669f798c67427ecaf3bff977ebffed4bdfa323a95b51b248",
+        "sha256": "79872afa8216eb74669f798c67427ecaf3bff977ebffed4bdfa323a95b51b248",
+        "bytes": 53361
+      },
+      "earlier": [
+        {
+          "path": "design/releases/candidate-blobs/42ecc7f23a496cb341455c6c388648c35de18c2b51dcaec99201f296e1768b4d",
+          "sha256": "42ecc7f23a496cb341455c6c388648c35de18c2b51dcaec99201f296e1768b4d",
+          "bytes": 39175
+        },
+        {
+          "path": "design/releases/historical-blobs/b18fa2c7c4065ecf12623719eeed439586aa998e636664c520ad8174bee142d2",
+          "sha256": "b18fa2c7c4065ecf12623719eeed439586aa998e636664c520ad8174bee142d2",
+          "bytes": 39122
+        },
+        {
+          "path": "design/releases/historical-blobs/d8f1d3e14278aed096c9a19e8e0c6b30e6d15bccdf38e6d31b4b81f8826f3beb",
+          "sha256": "d8f1d3e14278aed096c9a19e8e0c6b30e6d15bccdf38e6d31b4b81f8826f3beb",
+          "bytes": 38680
+        },
+        {
+          "path": "design/releases/candidate-blobs/f1d32153c5d324ca0c7b47bd5d21bda8d7a6c1033b95090bc2ad85cb5458ece3",
+          "sha256": "f1d32153c5d324ca0c7b47bd5d21bda8d7a6c1033b95090bc2ad85cb5458ece3",
+          "bytes": 50620
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/room-scene-input.mjs": {
+      "sha256": "7041d1a0c149cb3b256c47c71185cab640d62a0abbe0ddd675a2e04a65acc21c",
+      "bytes": 8771
+    },
+    "apps/game/hosted/planet/shell-input.mjs": {
+      "sha256": "d9077e4fcc627db47d6e5169ebbcd535d0e82f3f16dacd9cd9fe060595db5471",
+      "bytes": 34435
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "sha256": "ac98e48951271cf3a5eb1a93fc129334ecadae001ca8f07a5caad7b54ca56db2",
+      "bytes": 3243
+    },
+    "design/phone-ui/components/icon-paint.mjs": {
+      "sha256": "f97f4f40d2592f55b66a022d70a1b3774f8c6dde44c529c7b328edc8fba5e595",
+      "bytes": 8046
+    },
+    "design/phone-ui/components/icons.mjs": {
+      "sha256": "93ff3d7763c6ee15362e67905e34945e89e5d2ec0134ae3e91950ca239e3f91a",
+      "bytes": 19749
+    },
+    "design/phone-ui/components/kit/kit.css": {
+      "sha256": "bc04bc8d8703f48ace1258c6a6f602ceee18c72d82e420360940903da6ebef32",
+      "bytes": 42233
+    },
+    "design/phone-ui/components/kit/kit.mjs": {
+      "sha256": "e85038abbb81fb3adc0e6c881c3666271ccb453cac133d24eb70d0fac4fdf04d",
+      "bytes": 42291
+    },
+    "design/phone-ui/components/phone-shell/phase-bars.mjs": {
+      "sha256": "98f5ffffacaf0c7ead4edf752e6b4b5ef273710453a51955ae275f5fb1e6dc9e",
+      "bytes": 11473
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.css": {
+      "sha256": "fb95d502d485bbd83ff0a81dfb451a23e07f736a03c187a47e4e7e27cb4b7a78",
+      "bytes": 37963
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.mjs": {
+      "sha256": "42f4b0bc4b120561df28d0061b559f4d4b37fe437d0f605b7bb79d8954291bfe",
+      "bytes": 68975
+    },
+    "design/phone-ui/components/room-scene/ambient.css": {
+      "sha256": "dc806a04b5ac2cbed19faa8160ac862033b5ab761831d86484ca9249fb7698bb",
+      "bytes": 6802
+    },
+    "design/phone-ui/components/room-scene/ambient.mjs": {
+      "sha256": "eeeb8e886dc2088c779f8dbfcf9833b39248b6d34c1d0815789585aa32e348a7",
+      "bytes": 52161
+    },
+    "design/phone-ui/components/room-scene/figure-extents.mjs": {
+      "sha256": "279933bb3507a1454f9526b8b153386287d84733fb9f3aeed3f83331a5df8ff8",
+      "bytes": 10225
+    },
+    "design/phone-ui/components/room-scene/framing.mjs": {
+      "sha256": "08619618dc0fde24e4b8b4035b5b24eebd4c320eadbcbde5ed551cfedf9c749d",
+      "bytes": 9686
+    },
+    "design/phone-ui/components/room-scene/room-art.mjs": {
+      "sha256": "fb313159095a1949fc53e8458f296f581ca3f325ede019b209219dda77e00159",
+      "bytes": 4235
+    },
+    "design/phone-ui/components/room-scene/room-extension.mjs": {
+      "sha256": "043aee6b76dce69081ffbf0e9f565a173db3f7073218f7d0ea19ad25c57aa7a7",
+      "bytes": 2993
+    },
+    "design/phone-ui/components/room-scene/room-scene.css": {
+      "sha256": "550eeb3cada5b8fd9aa47503dce81789f104a0b79181c40b4838f0e1bb58bcb2",
+      "bytes": 10398
+    },
+    "design/phone-ui/components/room-scene/room-scene.mjs": {
+      "sha256": "92ec4cc5baa746e2fc48c954b9032f178dfb6940a45d9f2062ce3ace0aed39e6",
+      "bytes": 40051
+    },
+    "design/phone-ui/components/tag-layout.mjs": {
+      "sha256": "5c4ae200af6c6fce62302ea56a33a27ce57dac5afd3bd2e96d48e9445d706821",
+      "bytes": 5872
+    }
+  },
+  "evidence": {
+    "design/phone-ui/review/room-connection/check.json": {
+      "sha256": "ca50dc691db7002ffd9b71ad26581baaceb2ce687df566de00810740e9b19bd8",
+      "bytes": 124407
+    },
+    "design/phone-ui/review/room-connection/compare.json": {
+      "sha256": "ef0802976c0034b3de1d821d25d6761171f83c545d11094b581a330da9c08be5",
+      "bytes": 8732
+    },
+    "design/phone-ui/review/shell-connection/check.json": {
+      "sha256": "3bb7744bb6b1b3e4760850cb66618dd9949a9d609fc28f3e9668c51a7d460327",
+      "bytes": 372767
+    },
+    "design/phone-ui/review/shell-connection/compare.json": {
+      "sha256": "87034b8bf27226c46b428764a51a18e2921136649124bb0f553b8e3b6e74735c",
+      "bytes": 15210
+    },
+    "docs/integration/match-phone-room-drawing-2026-12-01.json": {
+      "sha256": "e10fa0a9492529477afe80af6a04db49b2b616577ad5d32e0fbdbad587ddecf2",
+      "bytes": 2389
+    },
+    "docs/integration/match-phone-room-source-2026-12-01.json": {
+      "sha256": "18fe3c841d1b7f20f665e4368f872759a011fd01862b4ff535336e54bfef22bf",
+      "bytes": 5899
+    }
+  }
+}
