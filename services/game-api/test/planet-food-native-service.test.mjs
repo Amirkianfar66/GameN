@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {FOOD_TASK_TRANSPORT} from '@mothership/contracts';
+import {FOOD_TASK_TRANSPORT,PLANET_MATCH_SCREEN_PROJECTION} from '@mothership/contracts';
 import {applyPlanetFoodCommand,setPlanetFoodPresence,advancePlanetDeadline,encodePlanetGameState,planetDeadlineAt,projectPlanetFoodPlayer} from '@mothership/engine';
 import {chooseFoodBotInput,canAdmitFoodBotPanelLock} from '../dist/food-bot-policy.js';
 import {runHumanFoodJourney,setupNativeHumanFood,sendNativeFood,runNativeFoodWorkersThrough} from './planet-food-native-service-control.mjs';
@@ -186,7 +186,7 @@ test('native offline fresh DOWN reconnect replays encoded engine state in actual
 });
 
 
-test('native host abort archives active Task, clears views/scheduler and retains exact own receipt recovery',async()=>{
+test('native host abort archives active Task, preserves opted-in audiences and exact own receipt recovery',async()=>{
  const {h,task}=await setupNativeHumanFood({count:7,control:'WINCH'});
  await runNativeFoodWorkersThrough(h,task.runningAt);h.setTime(task.runningAt);
  const snapshot=await h.read(h.players[0]),held=await sendNativeFood(h,snapshot.foodPlayerView,ownDown(snapshot));
@@ -200,7 +200,23 @@ test('native host abort archives active Task, clears views/scheduler and retains
   const v=await h.read(uid);assert.equal(v.status,'aborted');
   for(const field of ['publicView','playerView','foodPublicView','foodPlayerView'])assert.equal(v[field],null,field);
  }
- h.reload();const receipt=ok(await h.invoke(h.players[0],'foodReceipt',{matchId:h.matchId,commandId:held.request.commandId}));
+ h.reload();
+ for(const uid of [h.host,h.players[0]]){
+  const response=await h.invoke(uid,'read',{matchId:h.matchId,projection:PLANET_MATCH_SCREEN_PROJECTION}),v=ok(response);
+  assert.equal(v.status,'aborted');assert.equal(v.publicView.phase.kind,'ABORTED');assert.equal(v.publicView.endReveal,null);
+  assert.deepEqual(v.publicView.board,snapshot.publicView.board);
+  assert.equal(v.foodPublicView.phaseId,v.publicView.phase.id);
+  assert.equal(v.foodPublicView.serverNowMs,response.serverTimeMs);assert.equal(v.foodPublicView.step,null);
+  if(uid===h.host){assert.equal(v.playerView,null);assert.equal(v.foodPlayerView,null);}
+  else {
+   assert.equal(v.playerView.phase.kind,'ABORTED');assert.deepEqual(v.playerView.board,snapshot.playerView.board);
+   assert.equal(v.foodPlayerView.seatId,v.playerView.self.seatId);
+   assert.equal(v.foodPlayerView.phaseId,v.publicView.phase.id);
+   assert.equal(v.foodPlayerView.serverNowMs,response.serverTimeMs);
+   assert.equal(v.foodPlayerView.participantTask,null);assert.deepEqual(v.foodPlayerView.offers,[]);
+  }
+ }
+ const receipt=ok(await h.invoke(h.players[0],'foodReceipt',{matchId:h.matchId,commandId:held.request.commandId}));
  assert.deepEqual(receipt.receipt,held.receipt);
  assert.deepEqual(await h.invoke(h.players[0],'foodCommand',{request:held.request}),held.response);
  h.setTime(Math.max(h.now(),stale.endsAt)+60000);

@@ -190,7 +190,10 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
     const standing=admission&&!isHost?{requestId:admission.requestId,kind:admission.kind,
       status:admission.approved&&participant?'admitted':s.status==='lobby'?'pending':'closed'}:null;
     const denied=!participant;
-    const running=!denied&&s.state!==null&&['running','finished'].includes(s.status);
+    // These tuples retain an already-public board at abort instead of finalizing the current world.
+    const showAbort=matchScreenDetails&&s.status==='aborted'&&s.state?.phase.kind==='ABORTED'
+      &&(s.versions.engineVersion===PLANET_BLACKOUT_PINS.engineVersion||s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion);
+    const hasGameView=!denied&&s.state!==null&&(['running','finished'].includes(s.status)||showAbort);
     const prepared=!denied&&s.status==='reading'&&own&&s.preparedState?engine.projectPlanetPlayer(s.preparedState,own.seatId):null;
     const foodNow=s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion?(serverNowMs??clock()):undefined;
     return PlanetSessionSnapshotSchema.parse({
@@ -203,11 +206,11 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         ...(s.status==='boarding'||s.status==='reading'&&s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION?{startedAt:s.setup.startedAt}:{}),
         ...(s.status==='reading'&&s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION?{roleFilmStartsAt:s.setup.roleFilmStartsAt}:{})}:null,
       privateRole:prepared?{role:prepared.self.role,faction:prepared.self.faction,knowledge:prepared.knowledge}:null,
-      publicView:running?PlanetPublicViewSchema.parse(engine.projectPlanetPublic(s.state!,matchScreenDetails)):null,
-      playerView:running&&own?PlanetPlayerViewSchema.parse(engine.projectPlanetPlayer(s.state!,own.seatId,matchScreenDetails)):null,
+      publicView:hasGameView?PlanetPublicViewSchema.parse(engine.projectPlanetPublic(s.state!,matchScreenDetails)):null,
+      playerView:hasGameView&&own?PlanetPlayerViewSchema.parse(engine.projectPlanetPlayer(s.state!,own.seatId,matchScreenDetails)):null,
       ...(s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion?{
-        foodPublicView:running?engine.projectPlanetFoodPublic!(s.state!,foodNow!):null,
-        foodPlayerView:running&&own?engine.projectPlanetFoodPlayer!(s.state!,own.seatId,foodNow!):null,
+        foodPublicView:hasGameView?engine.projectPlanetFoodPublic!(s.state!,foodNow!):null,
+        foodPlayerView:hasGameView&&own?engine.projectPlanetFoodPlayer!(s.state!,own.seatId,foodNow!):null,
       }:{}),
     });
   }
