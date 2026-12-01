@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
 import {readPregameConsumerApproval} from '../../scripts/pregame-consumer-approval.mjs';
-import {assertRuntimeArtOutput, RUNTIME_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
+import {assertRuntimeArtOutput, readRuntimeArtRelease, CANONICAL_FOOD_ART_VERSION, RUNTIME_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
 import {comicAssetsPlugin} from '../../apps/game/hosted/comic-assets.mjs';
 import {planetLibraryAssetsPlugin} from '../../apps/game/hosted/build/planet-library-art.mjs';
 import {crewDrawingAssetsPlugin} from '../../scripts/crew-drawing-art.mjs';
@@ -83,5 +83,14 @@ test('the explicitly selected Food release retains admitted films and the comple
   assert.deepEqual(releases.validationReleases.map(r => r.manifestVersion),
     ['design-0.5.0', 'design-0.6.0', 'design-0.7.0', 'design-0.8.0', 'design-0.9.0']);
   for (const release of releases.validationReleases) assert.ok(assertRuntimeArtOutput(release, output) > 0);
+  const next = readRuntimeArtRelease(root, CANONICAL_FOOD_ART_VERSION);
+  assert.equal(next.baseManifest.sha256, releases.planetArt.manifestSha256);
+  assert.deepEqual(next.gameplayPins, releases.planetArt.gameplayPins);
+  assert.deepEqual(next.staticAssets, releases.planetArt.staticAssets);
+  assert.equal(assertRuntimeArtOutput(next, output), 64);
+  assert.equal(next.foodSurface.id, 'food-0.1.0');
+  assert.equal(Object.keys(next.foodSurface.sources).length, 17);
+  assert.ok(Object.hasOwn(next.foodSurface.sources, next.foodSurface.entry));
+  assert.equal(releases.planetArt.foodSurface, undefined);
   // Emitted assets and admission are build evidence; the native playback check is separate.
 });

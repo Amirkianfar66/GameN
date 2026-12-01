@@ -1,0 +1,39 @@
+{
+  "schema": "mothership.food-surface-art-release/1",
+  "manifestVersion": "design-0.9.1",
+  "registrationScope": "source-ports",
+  "baseManifest": {
+    "path": "design/releases/design-0.9.0.json",
+    "sha256": "26e673534600c0409af4c8c9c08c53ba9596c47b1ca7b3643f358d33505f120b"
+  },
+  "gameplayPins": {
+    "protocolVersion": 3,
+    "engineVersion": "planet-game-1.4.0",
+    "rulesetVersion": "in-person-planet-food-task-2026-11-12",
+    "rulesetHash": "7a12428b37a0cd7382c98b1772fc46444899d9be7b64ad60f6c0cea8bc3c9333"
+  },
+  "component": {
+    "id": "food-0.1.0",
+    "sourceCommit": "714edac976867dafb2e4ba1a2e35b02d93aec39b",
+    "entry": "design/phone-ui/components/food/food.mjs",
+    "sources": {
+      "design/phone-ui/components/food/food-display.mjs": "b1f4acbfddf638d9976d47edb4e9de8e50453807597257a4a80aec0fb4f60c2e",
+      "design/phone-ui/components/food/food-gauge.mjs": "ac146ab507f520faa4b59686183927e0be5eeee71efc6becfa631e6e5058797a",
+      "design/phone-ui/components/food/food-geometry.mjs": "2e2fe108ba3337fbeee54a8abcf4715e1a7724a2340b613f8395d9326a67e78c",
+      "design/phone-ui/components/food/food-icons.mjs": "467d7fcfd89d4426e94084f52f5ade73cb351b13df424357de4c6fb2fb01e45a",
+      "design/phone-ui/components/food/food-ink.mjs": "9feddc2b8cdbc83d9ffc7f0b5d9722e72fa8e82c76d34f4d94d591fa6bd42e48",
+      "design/phone-ui/components/food/food-input.mjs": "55f50bb728291f462e3ed25e82ff745177cecb9b01207059d7585f4a0cc4976b",
+      "design/phone-ui/components/food/food-kit.css": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
+      "design/phone-ui/components/food/food-machine.mjs": "c9f66e018ceb88793c7d82ab93e53ae7d8747dc2aaf0d8e8dc21b1be90d0921a",
+      "design/phone-ui/components/food/food-notice.mjs": "cb08ee8739c17dde8a79517be4b909348af4c3efa18ac439f16607d03bcce4d0",
+      "design/phone-ui/components/food/food-pose.mjs": "8a18d3ab986be0743e7bf278e9cae6da7e3b2b43c96ddfcaff89f4f31aed28fa",
+      "design/phone-ui/components/food/food-render.mjs": "91eb3ddb53458b49264a37a862c73bc304975d50d495ac9a51fc87a05dd3d561",
+      "design/phone-ui/components/food/food-scene.mjs": "807ee7596c6dd792a6ed6ba907f66ceb5e6570b4d7a3dbb770fca95373b4dba4",
+      "design/phone-ui/components/food/food-surface.css": "0aa89d8121b50ca8c53fc522c753c1467cd8060a33c7ebe3bf4fb47a7a27bd26",
+      "design/phone-ui/components/food/food-tags.mjs": "65ec72fd81f6c8c419bb4083a04e972f2c05150be64927f0c2c68860bdff788e",
+      "design/phone-ui/components/food/food-ui.mjs": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
+      "design/phone-ui/components/food/food.css": "09cc06b932da17c7b23f4a20b4863aed1ab35d313351dd4b851a68bebddb4710",
+      "design/phone-ui/components/food/food.mjs": "e9ef0d4d0261e3dc2fe4505d22d79e9963cc099b7cf23fafe5df092151f7cac2"
+    }
+  }
+}
