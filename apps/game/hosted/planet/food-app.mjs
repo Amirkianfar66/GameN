@@ -4,12 +4,11 @@ import {mountFoodRenderer} from './food-render.mjs';
 import {createFoodUi} from './food-ui.mjs';
 
 /** Bind both Food surfaces to the existing session feed, never a second poller. */
-export function mountFoodApp(root,{session,game,transport,binding,ports,recovery,assets,preferences,renderer,mountSurface=mountFoodRenderer}){
- const readClock=()=>transport.readClock?.()??{status:'unsynced'};
- const controller=createFoodTaskController(session.foodTransport(),{...ports,recovery},{binding,readClock});
+export function mountFoodApp(root,{session,game,transport,binding,ports,recovery,assets,preferences,renderer}){
+ const controller=createFoodTaskController(session.foodTransport(),{...ports,recovery},{binding,readClock:()=>transport.readClock?.()??{status:'unsynced'}});
  let identities=transport.identities?.()??[],view=null,disposed=false;
  const foodRoot=root.ownerDocument.createElement('div');root.append(foodRoot);
- view=mountSurface(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),observeOrdinary:listener=>game.subscribe(listener),assets,preferences,readClock,
+ view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,
   navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
  const stop=transport.listen({matchId:binding.matchId,seatId:binding.seatId},{snapshot:s=>{
   const ordinary=readPlanetView(s.value,binding.matchId,binding.seatId),food=ordinary&&readPlanetFood(s,ordinary,binding.seatId);

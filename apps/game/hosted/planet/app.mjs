@@ -8,7 +8,7 @@ import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 import {mountPregamePresentation} from './pregame.mjs';
 import {createPlanetPreferences} from './preferences.mjs';
 import {mountFoodApp,mountFoodPublic} from './food-app.mjs';
-import {canonicalFoodGauge,mountCanonicalFood,mountCanonicalFoodPublic} from './food-component-app.mjs';
+import {canonicalFoodGauge,mountCanonicalFoodApp,mountCanonicalFoodPublic} from './food-component-app.mjs';
 import {usesCanonicalFood} from './food-component-input.mjs';
 import {createFoodAssets} from './food-assets.mjs';
 import {labelPhoneControl} from './phone-controls.mjs';
@@ -139,13 +139,13 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   if(!planetHasFood(model.versions))return;
   if(surface==='display'){
    const host=el('div');gameRoot.append(host);
-   foodPublic=canonical?mountCanonicalFoodPublic(host,game,()=>renderer.bars()):mountFoodPublic(host,game);
+   foodPublic=canonical?mountCanonicalFoodPublic(host,game,()=>renderer?.bars()??{top:0}):mountFoodPublic(host,game);
    return;
   }
   const binding=foodBinding(),recovery=foodRecoveryStore(binding);
-  food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,
-   renderer:renderer??{navigate(){},foodSurface(){},get view(){return 'room';},bars(){return {top:0,bottom:0};}},
-   mountSurface:canonical?mountCanonicalFood:undefined});
+  const mount=canonical?mountCanonicalFoodApp:mountFoodApp;
+  food=mount(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,
+   renderer:renderer??{navigate(){},foodSurface(){},get view(){return 'room';},bars(){return {top:0,bottom:0};}}});
  }
  function render(next){
   if(disposed)return;model=next;if(planetHasFood(model.versions)&&!foodAssets){foodAssets=createFoodAssets(document);void foodAssets.load();}

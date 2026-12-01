@@ -1,12 +1,11 @@
-import {createFoodHoldInput} from '@mothership/game';
+import {createFoodHoldInput, createFoodTaskController, readPlanetFood, readPlanetView} from '@mothership/game';
 import {foodGauge, mountFood, mountFoodNotice} from '../../../../design/phone-ui/components/food/food.mjs';
 import {foodComponentInput, foodNoticeInput} from './food-component-input.mjs';
 
 export {foodGauge as canonicalFoodGauge};
 
 /** Keep live contacts and receipt recovery with the controller while Designer's surface draws its inputs. */
-export function mountCanonicalFood(root, controller, {identities, ordinary, observeOrdinary, assets, preferences, navigate,
- surface, boardMode, bars, readClock}) {
+function mountCanonicalFoodSurface(root, controller, {identities, game, assets, preferences, renderer, readClock}) {
  const document = root.ownerDocument;
  const hold = createFoodHoldInput({down:() => controller.holdDown(), up:() => controller.holdUp(), held:() => {
   const {physicalHolding, needsContactOff} = controller.getModel();
@@ -19,7 +18,7 @@ export function mountCanonicalFood(root, controller, {identities, ordinary, obse
  let chrome = {active:false, exclusive:false, top:null, bottom:null};
  function reportChrome(changes) {
   chrome = {...chrome, ...changes};
-  surface(chrome);
+  renderer.foodSurface(chrome);
  }
  const component = mountFood(root, {assets, status:'concealed'}, {
   onHold(contact) {
@@ -36,7 +35,7 @@ export function mountCanonicalFood(root, controller, {identities, ordinary, obse
   onAsk:seat => controller.ask(seat),
   onAnswer:answer => controller.answer(answer),
   onWithdraw:() => controller.withdraw(),
-  onNavigate:navigate,
+  onNavigate:target => renderer.navigate(target),
   onSurface:reportChrome,
   onBars:reportChrome,
  });
@@ -55,7 +54,7 @@ export function mountCanonicalFood(root, controller, {identities, ordinary, obse
    do {
     dirty = false;
     const model = controller.getModel(), prefs = preferences();
-    const input = foodComponentInput(model, ordinary(), {identities:identities(), boardMode:boardMode(), bars:bars(),
+    const input = foodComponentInput(model, game.getModel(), {identities:identities(), boardMode:renderer.view, bars:renderer.bars(),
      clock, reducedMotion:prefs.reduced, pressKey});
     if (input.status === 'concealed') { lastView = null; lastCommand = null; }
     else {
@@ -67,7 +66,7 @@ export function mountCanonicalFood(root, controller, {identities, ordinary, obse
    } while (dirty);
   } finally { drawing = false; }
  }
- const stop = controller.subscribe(refresh), stopOrdinary = observeOrdinary(refresh);
+ const stop = controller.subscribe(refresh), stopOrdinary = game.subscribe(refresh);
  document.addEventListener('mothership:preferences-change', refresh);
  return {openTasks:() => component.openTasks(), refresh, release:() => hold.releaseAll(),
   dispose() {
@@ -79,6 +78,35 @@ export function mountCanonicalFood(root, controller, {identities, ordinary, obse
    hold.dispose();
    lastView = lastCommand = null;
   },
+ };
+}
+
+export function mountCanonicalFoodApp(root, {session,game,transport,binding,ports,recovery,assets,preferences,renderer}) {
+ const readClock = () => transport.readClock?.() ?? {status:'unsynced'};
+ const controller = createFoodTaskController(session.foodTransport(), {...ports,recovery}, {binding,readClock});
+ const host = root.ownerDocument.createElement('div');
+ root.append(host);
+ let identities = transport.identities?.() ?? [];
+ let view = mountCanonicalFoodSurface(host, controller, {identities:() => identities,game,assets,preferences,renderer,readClock});
+ const stop = transport.listen({matchId:binding.matchId,seatId:binding.seatId}, {
+  snapshot(snapshot) {
+   const ordinary = readPlanetView(snapshot.value,binding.matchId,binding.seatId);
+   const food = ordinary && readPlanetFood(snapshot,ordinary,binding.seatId);
+   if (!ordinary || !food?.playerView) { controller.disconnect('authorization'); return; }
+   identities = transport.identities?.() ?? identities;
+   const accepted = controller.observe(food.playerView, {matchId:ordinary.matchId,versions:food.playerView.versions,
+    phaseId:ordinary.phase.id,round:ordinary.round,serverNowMs:food.serverTimeMs}, snapshot.fresh);
+   if (accepted && controller.getModel().canCheck) void controller.checkReceipts();
+  },
+  error:kind => controller.disconnect(kind ?? 'network'),
+ });
+ function detach() { view?.dispose(); view = null; host.remove(); }
+ return {
+  controller,recovery,detach,
+  setVisible(value) { if (!value) view?.release(); controller.setVisible(value); },
+  openTasks() { view?.openTasks(); },
+  refresh() { view?.refresh(); },
+  dispose() { detach(); stop(); controller.dispose(); },
  };
 }
 

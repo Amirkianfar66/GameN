@@ -15,7 +15,8 @@ const ordinary = {...packet.playerView, panel:'board', ownSeatId:packet.selfSeat
 const options = {identities:packet.members, boardMode:'room', bars:{top:52,bottom:72}, clock:{now:() => 12345},
  reducedMotion:false, pressKey:() => 'press-1'};
 
-test('the frozen Food tuple and cross-paired or unknown releases cannot select the canonical consumer', () => {
+test('only the persisted Food presentation successor selects the canonical consumer', () => {
+ assert.equal(usesCanonicalFood({...PLANET_FOOD_TASK_PINS, assetManifestVersion:'design-0.9.1'}), true);
  assert.equal(usesCanonicalFood({...PLANET_FOOD_TASK_PINS, assetManifestVersion:'design-0.9.0'}), false);
  assert.equal(usesCanonicalFood({...PLANET_FOOD_TASK_PINS, assetManifestVersion:'design-0.8.0'}), false);
  assert.equal(usesCanonicalFood({...PLANET_FOOD_TASK_PINS, assetManifestVersion:'design-unregistered'}), false);
