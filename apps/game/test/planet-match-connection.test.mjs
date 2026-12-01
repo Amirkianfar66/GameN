@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {ids,planetView,rig} from './planet-support.mjs';
 import {matchDecision} from '../hosted/planet/decisions-input.mjs';
+import {actionsTiles} from '../hosted/planet/actions-input.mjs';
+import {checkActions} from '../../../design/phone-ui/components/actions/actions.mjs';
 import {privateMatchPart} from '../hosted/planet/private-match-input.mjs';
 
 const options={status:'live',reducedMotion:false,cardView:'knowledge',cardHidden:false};
@@ -73,4 +75,14 @@ test('Scan permits a changed guess and shows only the accepted attempt’s proje
  r.push(next);assert.equal(privateMatchPart(r.read(),options).input.inCode,false);
  r.controller.openPanel('card');assert.equal(privateMatchPart(r.read(),options).input.knowledge.scanResults.length,2);
  r.controller.dismiss();assert.equal(r.read().privateArea,null);r.controller.dispose();
+});
+
+
+test('Actions accepts the projected injection count and keeps an unoffered role tile',async()=>{
+ const v=planetView('Doctor');v.offers=[];
+ const r=rig(v);await r.controller.start();r.controller.openPanel('actions');
+ const tiles=checkActions({tiles:actionsTiles(r.read())}).tiles;
+ assert.equal(tiles[0].type,'RESCUE');assert.equal(tiles[0].badge,2);
+ assert.equal(tiles[0].state,'unavailable');
+ r.controller.openPanel('panels');assert.equal(r.read().privateArea,null);r.controller.dispose();
 });

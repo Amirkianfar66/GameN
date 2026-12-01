@@ -155,7 +155,7 @@ export function actionsTiles(model){
   const tileState=state(type),injections=type==='RESCUE'?context?.injectionsRemaining:null;
   return {type,state:tileState,
    note:context ? (injections==null ? TILE_NOTES[type]??null : `${injections} injection${injections===1?'':'s'}`) : null,
-   reason:tileState==='spent'?'Used':null,badge:injections==null?null:String(injections)};
+   reason:tileState==='spent'?'Used':null,badge:injections??null};
  });
 }
 
