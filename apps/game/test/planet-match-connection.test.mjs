@@ -104,6 +104,30 @@ test('a closed vote receipt uses the ballot state and an own ballot replaces a r
  r.controller.dispose();
 });
 
+test('a missing offer waits for an eligible voter and shows a watch ballot only to a spectator',async()=>{
+ const v=planetView();v.phase={...v.phase,kind:'JAIL_VOTE'};v.activeSeatId=null;v.offers=[];
+ const voter=rig(v);await voter.controller.start();voter.controller.openPanel('vote');
+ const waiting=matchDecision(voter.read(),options);
+ assert.equal(voter.read().canVote,false);
+ assert.equal(waiting.input.mode,'open');assert.equal(waiting.input.interactive,false);
+ assert.deepEqual(waiting.frame.actions.map(({id,enabled})=>({id,enabled})),[{id:'waiting',enabled:false}]);
+ voter.controller.begin('VOTE');await voter.controller.confirm();assert.equal(voter.sent.length,0);
+
+ const watching=rig({...v,ballot:{...v.ballot,eligibleVoters:ids.filter(id=>id!==v.self.seatId)}});
+ await watching.controller.start();watching.controller.openPanel('vote');
+ const watch=matchDecision(watching.read(),options);
+ assert.equal(watching.read().canVote,false);
+ assert.equal(watch.input.mode,'cannot');assert.equal(watch.frame.actions[0].id,'cannot');
+ watching.controller.dispose();
+
+ voter.push({...v,viewRevision:2,offers:[offer('VOTE',ids)]});
+ assert.equal(matchDecision(voter.read(),options).input.interactive,true);
+ voter.push({...v,viewRevision:3});
+ await voter.advance(v.phase.endsAt-voter.ports.clock.now());
+ assert.equal(matchDecision(voter.read(),options).input.mode,'closed');
+ voter.controller.dispose();
+});
+
 test('Card carries a private capture and shared injection count with no sample facts',async()=>{
  const v=planetView('Engineer');v.abilities.engineerSpent=true;v.abilities.engineerCapture={round:6,seatIds:['seat-1']};
  const r=rig(v);await r.controller.start();r.controller.openPanel('card');

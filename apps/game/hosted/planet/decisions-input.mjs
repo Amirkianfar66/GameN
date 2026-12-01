@@ -26,15 +26,16 @@ function voteInput(model, opts) {
   const reason = seat => model.ballot.unavailableReasons?.[decisionSeatId(seat)] === 'NOT_IN_RUNOFF' ? VOTE_WORDS.notInRunoff
     : model.ballot.unavailableReasons?.[decisionSeatId(seat)] === 'NOT_AVAILABLE_NOW' ? VOTE_WORDS.notAvailable : null;
   const busy = action?.step === 'sending' ? action.ballotIntent : null;
-  const closed = model.phase.expired || model.refusal?.type === 'VOTE' && model.refusal.code === 'PHASE_CLOSED';
+  const eligible = model.ballot.eligibleVoters.includes(model.ownSeatId);
+  const closed = model.phase.closedByReceipt || model.phase.trusted && model.phase.remainingMs === 0;
   const refusedVote = model.refusal?.type === 'VOTE' && model.refusal.code === 'NOT_ALLOWED';
   return {
     ...common(model, opts),
     kind: model.phase.kind === 'JAIL_VOTE' ? 'jail' : 'captain',
     roster: roster(model).map(person => ({...person, candidate: offered.includes(decisionSeatId(person.seat)),reason:reason(person.seat)})),
     runoff:model.ballot.runoff?{tied:offered}:null,
-    mode: closed ? 'closed' : model.canVote || busy || own ? 'open' : 'cannot',
-    selected: !closed && !own && offered.includes(action?.selected[0]) ? seatNumber(action.selected[0]) : null,
+    mode: closed ? 'closed' : eligible || busy || own ? 'open' : 'cannot',
+    selected: !closed && !own && (model.canVote || busy) && offered.includes(action?.selected[0]) ? seatNumber(action.selected[0]) : null,
     own: own ? own.targetSeatId ? {seat: own.targetSeatId} : {abstained:true} : null,
     busy: busy ?? null,
     interactive: !closed && !own && model.canVote,
@@ -48,7 +49,11 @@ export function matchDecision(model, opts) {
   const kind = model.phase.kind;
   if (ballotPhase(kind) && model.ballot && (model.panel === 'vote' || model.action?.type === 'VOTE')) {
     const input = voteInput(model, opts);
-    return {name:'ballot', key:model.phase.id, input, frame:{...ballotSheet(input), kind:'ballot'}};
+    const frame = {...ballotSheet(input), kind:'ballot'};
+    if (input.mode === 'open' && !input.interactive && !input.own && !input.busy) {
+      frame.actions = [{id:'waiting', label:'Waiting to vote…', kind:'secondary', icon:'hourglass', enabled:false}];
+    }
+    return {name:'ballot', key:model.phase.id, input, frame};
   }
   if (model.phase.expired || model.panel === 'settings') return null;
   const office = model.privateArea?.office;

@@ -93,6 +93,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   const time=reading(), valid=usable(), shown=visible&&fresh&&authValid()&&view!==null;
   const p=shown&&valid?player():null;
   const current=shown?view:null;
+  const ballotClosed=current!==null&&ballotOpen()&&closedByReceipt===current.phase.id;
   const dark=!!current&&isDark();
   const privateArea:{-readonly [K in keyof NonNullable<PlanetScreenModel['privateArea']>]:NonNullable<PlanetScreenModel['privateArea']>[K]}={};
   const captain = !!p&&!dark&&p.abilities.captainCommands!==null&&p.offices.captainSeatId===p.self.seatId;
@@ -163,7 +164,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    matchId:expected.matchId,playerCount:current?.playerCount??null,round:current?.round??null,revision:current?.viewRevision??null,
    board:currentBoard&&frozen&&current?.blackout?.windowId===frozen.id?frozen.board:currentBoard,
    boardLabel:current?planetBoardLabel(current):null,
-   phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs:time.status==='synced'&&current.phase.endsAt!==null?Math.max(0,current.phase.endsAt-time.serverNowMs):null,trusted:time.status==='synced',expired:!valid||ballotOpen()&&closedByReceipt===current.phase.id}:null,
+   phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs:time.status==='synced'&&current.phase.endsAt!==null?Math.max(0,current.phase.endsAt-time.serverNowMs):null,trusted:time.status==='synced',expired:!valid||ballotClosed,...(ballotClosed?{closedByReceipt:true}:{})}:null,
    offices:current?.offices??null,activeSeatId:current?.activeSeatId??null,talk:current?.hackSession??null,navigation:current?.navigation??null,result:current?.result??null,endReveal:current?.endReveal??null,lastTally:current?.lastTally??null,
    identities:current&&!dark?transport.identities?.().filter(i=>current.board.seats.some(s=>s.seatId===i.seatId))??[]:[],
    panel:p||shown&&(panel==='settings'||panel==='vote'&&ballotOpen())?panel:'board',concealed:!visible,ownSeatId:binding?.seatId??null,
