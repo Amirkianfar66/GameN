@@ -52,7 +52,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  let frozen:{id:string;board:PlanetView['board']}|null=null;
  let panelRejection:{phaseId:string;revision:number}|null=null;
  let refusal:PlanetScreenModel['refusal'];
- let storageBlocked=false;
+ let storageBlocked=false, closedByReceipt:string|null=null;
  const pendingTimers=new Set<unknown>();
  const bounded=<T>(run:()=>Promise<T>):Promise<T|null>=>new Promise(resolve=>{
   let done=false;const finish=(value:T|null)=>{if(done)return;done=true;ports.scheduler.clearTimeout(handle);pendingTimers.delete(handle);resolve(value);};
@@ -69,7 +69,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  };
  const player=():PlanetPlayerView|null=>view&&planetIsPlayer(view)?view:null;
  const isDark=()=>{const time=reading();return view?.phase.kind==='BLACKOUT'&&(time.status!=='synced'||view.blackout===null||time.serverNowMs+time.uncertaintyMs>=view.blackout.previewEndsAt);};
- const canAct=()=>usable()&&player()!==null&&unsettled===null&&accepted===null&&!storageBlocked;
+ const canAct=()=>usable()&&player()!==null&&unsettled===null&&accepted===null&&!storageBlocked&&view!.phase.id!==closedByReceipt;
  const ballotOpen=()=>view?.phase.kind==='JAIL_VOTE'||view?.phase.kind==='CAPTAIN_ELECTION';
  const phaseAllows=(type:PlanetCommandType)=>!(isDark()&&!['SELECT_BLACKOUT_SLOT','SUBMIT_CODE'].includes(type))&&!(type==='VOTE'&&(!ballotOpen()||!player()?.ballot.eligibleVoters.includes(player()!.self.seatId)||player()?.ownBallot?.phaseId===view?.phase.id))&&!(view?.phase.kind==='BLACKHOLE_PRESENTATION'&&['MOVE','PANEL_CODE','PASS_TURN'].includes(type))&&
   !(type==='CHOOSE_NAV_DIRECTION'&&!['NAV_SETTING','NAV_TIE'].includes(view?.phase.kind??''))&&
@@ -386,7 +386,8 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   }else{
    const type=item.request?.command.type??null;
    const current=interactionOpen&&usable()&&view?.phase.id===item.context.phaseId;
-   if(!current||draft?.type!==type||receipt.code!=='NOT_ALLOWED')draft=null;
+   if(receipt.code==='PHASE_CLOSED')closedByReceipt=item.context.phaseId;
+   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION')draft=null;
    message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now':receipt.code==='PHASE_CLOSED'?'The server closed that phase.':'The server did not allow that command.';
    if(current&&(type!==null&&editable.has(type)||receipt.code==='NO_INJECTION'))refusal={type,code:receipt.code,text:message};
   }

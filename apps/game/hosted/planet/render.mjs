@@ -613,7 +613,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   // Concealed, it hides itself, as everything of this viewer's in the shell does. While Actions' "Outcome unknown"
   // is open, its notice says it, with the command named: one message, not two (the Lead, 17 November). A refused
   // command's words in the open sheet (R2) say it there, and once they go, the line doesn't say them again (`said`).
-  const noted=input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null;
+  const ownError=privatePart?.input.error?.text??(privatePart?.name==='panel-status'&&model.refusal?.code==='NO_INJECTION'?model.refusal.text:null);
+  const noted=ownError??(input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null);
   const quieted=refusalStatus(said,model,noted);said=quieted.said;
   status.textContent=model.dark?'':model.message??'';status.hidden=!status.textContent||model.action?.prompt===model.message||input.banner?.kind==='reconnecting'||input.status==='concealed'||input.sheet?.kind==='action-unknown'||quieted.quiet;
   const nextShellKey=JSON.stringify(input);sheetEntered=false;
