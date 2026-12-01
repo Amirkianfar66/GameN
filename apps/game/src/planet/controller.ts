@@ -163,7 +163,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    matchId:expected.matchId,playerCount:current?.playerCount??null,round:current?.round??null,revision:current?.viewRevision??null,
    board:currentBoard&&frozen&&current?.blackout?.windowId===frozen.id?frozen.board:currentBoard,
    boardLabel:current?planetBoardLabel(current):null,
-   phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs:time.status==='synced'&&current.phase.endsAt!==null?Math.max(0,current.phase.endsAt-time.serverNowMs):null,trusted:time.status==='synced',expired:!valid}:null,
+   phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs:time.status==='synced'&&current.phase.endsAt!==null?Math.max(0,current.phase.endsAt-time.serverNowMs):null,trusted:time.status==='synced',expired:!valid||ballotOpen()&&closedByReceipt===current.phase.id}:null,
    offices:current?.offices??null,activeSeatId:current?.activeSeatId??null,talk:current?.hackSession??null,navigation:current?.navigation??null,result:current?.result??null,endReveal:current?.endReveal??null,lastTally:current?.lastTally??null,
    identities:current&&!dark?transport.identities?.().filter(i=>current.board.seats.some(s=>s.seatId===i.seatId))??[]:[],
    panel:p||shown&&(panel==='settings'||panel==='vote'&&ballotOpen())?panel:'board',concealed:!visible,ownSeatId:binding?.seatId??null,
@@ -387,8 +387,11 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    const type=item.request?.command.type??null;
    const current=interactionOpen&&usable()&&view?.phase.id===item.context.phaseId;
    if(receipt.code==='PHASE_CLOSED')closedByReceipt=item.context.phaseId;
-   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION')draft=null;
-   message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now':receipt.code==='PHASE_CLOSED'?'The server closed that phase.':'The server did not allow that command.';
+   if(!current||draft?.type!==type||receipt.code==='NO_INJECTION'||receipt.code==='PHASE_CLOSED')draft=null;
+   message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now'
+    :receipt.code==='PHASE_CLOSED'?'That phase closed.'
+    :receipt.code==='NOT_ALLOWED'&&current&&type==='VOTE'?'Your vote was not accepted.'
+    :'That action was not accepted.';
    if(current&&(type!==null&&editable.has(type)||receipt.code==='NO_INJECTION'))refusal={type,code:receipt.code,text:message};
   }
   emit();return true;

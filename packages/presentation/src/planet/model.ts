@@ -119,6 +119,13 @@ export function planetPromiseTerms(p:Pick<PlanetPlayerView['promises'][number],'
  }
 }
 
+/** The Engineer's private capture text from the confirmed seat list (CD4). */
+export function planetEngineerCaptureText(capture:NonNullable<PlanetPlayerView['abilities']['engineerCapture']>):string {
+ const count=capture.seatIds.length;
+ return count===0?'Captured now: no one was in the other room.'
+  : 'Captured now: the '+count+' player'+(count===1?'':'s')+' in the other room.';
+}
+
 /** A receipt confirms registration. Only an authorized projection may describe its effect. */
 export function planetRegistrationText(type:PlanetCommandType):string {
  switch(type){

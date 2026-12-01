@@ -1,5 +1,5 @@
 import {disposeCrewMounts,setCrewMountActivity,setCrewPictureSurface} from '../crew-runtime.mjs';
-import {PLANET_ACTION_LABELS,planetBlackholePresentation,planetPanelRequestText,planetHasPrivateFeedback} from '@mothership/presentation';
+import {PLANET_ACTION_LABELS,planetBlackholePresentation,planetEngineerCaptureText,planetPanelRequestText,planetHasPrivateFeedback} from '@mothership/presentation';
 import {slotRects} from '../board-v2-drawing/fit-four.mjs';
 import {BOARD_ROOMS,sceneOf,slotsOf,LOCATION_OF} from '../board-v2-drawing/slots-four.mjs';
 import {boardV2SceneFrame,paintBoardV2} from '../board-v2-scene.mjs';
@@ -118,7 +118,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // (windows-input.mjs windowsFlow). Dropped when hidden, put away or concealed, as the game's own local drawings were.
  let windows=null;
  let decision=null,privatePart=null,skippedBlock=null,voteCover=null,talkStage=null,terminal=null;
- let cardView='card',cardHidden=false;
+ let cardView='card',cardHidden=false,hospitalFromPanels=false;
  // A refused command's words in the open sheet (R2 with A3): they go at the player's next intent, any tap in the sheet
  // or out of it (`calm`); `said` is the last words shown there, which the status line then doesn't repeat
  // (refusal-words.mjs refusalStatus).
@@ -130,8 +130,12 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // (renderUI). While the shell holds the focus on its root, a control of its own has just ended and the shell's hand-back
  // follows this render: it goes first. No drawn state reaches this wait under #307's title rule (the match check's
  // mutations); it is kept for the order (the Lead Designer, 19 November 2026).
- const focusConfirm=()=>{if(document.activeElement===shell.element)return;
-  shell.element?.querySelector('[data-intent="sheet-action"]:is([data-value="register"],[data-value="confirm"])')?.focus({preventScroll:true});};
+ const focusConfirm=id=>{
+  if(document.activeElement===shell.element)return;
+  const selector=id?'[data-value="'+id+'"]':':is([data-value="register"],[data-value="confirm"])';
+  const action=shell.element?.querySelector('[data-intent="sheet-action"]'+selector);
+  if(action&&!action.disabled&&action.getAttribute('aria-disabled')!=='true')action.focus({preventScroll:true});
+ };
  // Where the focus goes (the Lead Designer, 18 November 2026; shell-input.mjs shellSheetEntered() and shellSheetFocus()).
  // Another sheet opened or took the place of the one before: its title (`focusTitle`, at the shell's change, below),
  // unless a tab, the round button, Promises or the menu opened it and has the focus: that control keeps it. The same
@@ -139,7 +143,10 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // `sheetWas` and `sheetNow` are the open sheet's id before and after the shell's last change.
  const focusTitle=()=>shell.element?.querySelector(SHELL_SHEET_TITLE)?.focus({preventScroll:true});
  const focusBack=ended=>{const pick=shellFocusOrder(opener,{choosing,sheet:shellSheetFocus(ended,sheetWas,sheetNow)}).map(css=>shell.element?.querySelector(css)).find(Boolean);pick?.focus({preventScroll:true});};
- const openPanel=panel=>{more=false;calm();controller.openPanel(panel);};
+ const openPanel=(panel,fromPanels=false)=>{
+  hospitalFromPanels=panel==='hospital'&&fromPanels;
+  more=false;calm();controller.openPanel(panel);
+ };
  const begin=type=>{more=false;calm();controller.begin(type,{manualCode:type==='SUBMIT_CODE'});};
  const dismiss=()=>{more=false;listOpen=false;calm();controller.dismiss();};
  // Every tap that chooses goes through Actions' handlers: they keep this phone's pick (the model has none at the
@@ -147,7 +154,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  const actions=actionsHandlers({model:()=>controller.getModel(),begin,choose:value=>controller.choose(value),confirm:()=>controller.confirm(),dismiss,openPanel,
   hold:pick=>{flow=holdActionsPick(flow,controller.getModel(),pick);},focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  // The Panels tab's rows open the game's own panels, as its buttons did (panels-input.mjs panelsHandlers).
- const panelTaps=panelsHandlers({openPanel,focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
+ const panelTaps=panelsHandlers({openPanel:panel=>openPanel(panel,true),focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  // The Promises sheet's taps change this phone's view and draft, then paint; Offer, Accept and Decline make the
  // controller's own draft and confirm it (promises-input.mjs promisesHandlers).
  const promiseTaps=promisesHandlers({model:()=>controller.getModel(),flow:()=>promises,setFlow:next=>{promises=next;render(controller.getModel());},
@@ -160,6 +167,11 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  function chooseDecision(type,value){
   if(controller.getModel().action?.type!==type)begin(type);
   if(controller.getModel().action?.type===type)controller.choose(value);
+ }
+ function chooseAndFocus(type,value,button){
+  chooseDecision(type,value);
+  const action=controller.getModel().action;
+  if(action?.type===type&&action.canConfirm&&action.selected.includes(value))focusConfirm(button);
  }
  function confirmDecision(type){if(controller.getModel().action?.type===type)void controller.confirm();}
  const paintCurrent=()=>render(controller.getModel());
@@ -175,7 +187,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    if(privatePart?.frame.id!==sheetId)return false;
    switch(privatePart.name){
     case 'card':if(id==='hide'){cardHidden=true;paintCurrent();}break;
-    case 'scan-guess':if(id==='scan')confirmDecision('SCAN');else if(id==='cancel')openPanel('actions');break;
+    case 'scan-guess':if(id==='scan')confirmDecision('SCAN');else if(id==='cancel')begin('SCAN');break;
     case 'code-pick':if(id==='next'||id==='back')controller.reviewCode(id==='next');else if(id==='submit')confirmDecision('SUBMIT_CODE');break;
     case 'panel-keypad':if(id==='submit')confirmDecision('PANEL_CODE');break;
     case 'talk-declare':if(id==='declare'&&privatePart.input.selected){chooseDecision('DECLARE_HACK_SIDE',privatePart.input.selected);confirmDecision('DECLARE_HACK_SIDE');}break;
@@ -186,8 +198,11 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   },
  };
  const decisionTaps={
-  onSelect:seat=>chooseDecision('VOTE',decisionSeatId(seat)),
-  onChoose:seat=>{const type=model.privateArea?.office?.type;if(type==='APPOINT_OFFICER'||type==='BLOCK_MOVE')chooseDecision(type,decisionSeatId(seat));},
+  onSelect:seat=>chooseAndFocus('VOTE',decisionSeatId(seat),'vote'),
+  onChoose:seat=>{
+   const type=model.privateArea?.office?.type;
+   if(type==='APPOINT_OFFICER'||type==='BLOCK_MOVE')chooseAndFocus(type,decisionSeatId(seat),type==='APPOINT_OFFICER'?'appoint':'block');
+  },
   onDirection:direction=>{chooseDecision('CHOOSE_NAV_DIRECTION',direction);confirmDecision('CHOOSE_NAV_DIRECTION');},
   onFocusReturn:()=>focusBack(),
   action(id,sheetId){
@@ -264,6 +279,30 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   if(ACTIONS_KINDS.has(sheetFrame.kind)){/* Nothing of the game's. */}
   // The board's List (sheet 29) for the other actions: the same choice as text, which the old target bar carried as "Target list".
   else if(sheetFrame.kind==='target-list'){for(const choice of model.action.choices)if(/^seat-[1-9]$/.test(choice.value)){const who=model.identities.find(i=>i.seatId===choice.value),b=button(`${who?.displayName??choice.label} · ${number(choice.value)}`,'choose',choice.value);b.id=`planet-list-${choice.value}`;sheetBody.append(b);}}
+  else if(sheetFrame.kind==='private-match'){
+   if(privatePart?.input.pendingNote){
+    const note=el('p',privatePart.input.pendingNote);note.setAttribute('role','status');sheetBody.append(note);
+   }
+   if(privatePart?.name==='card'&&!cardHidden&&p?.role){
+    const abilities=p.abilities;
+    if(cardView==='card'){
+     addText(p.role.guide);
+     const file=library.roleFile(model,p);if(file)sheetBody.append(file);
+    }
+    if(cardView==='knowledge'&&p.role.name==='Engineer'&&abilities?.engineerCapture){
+     const capture=abilities.engineerCapture;
+     addText('Captured · Round '+capture.round);
+     addText(planetEngineerCaptureText(capture));
+     if(capture.seatIds.length)addText(capture.seatIds.map(seat=>matchPerson(model,seat).name).join(', '));
+    }
+    if(cardView==='resources'){
+     if(p.role.name==='Hacker'&&abilities?.scanBlockedThroughRound!=null&&model.round<=abilities.scanBlockedThroughRound)
+      addText('Scan blocked through Round '+abilities.scanBlockedThroughRound+'.');
+     for(const grant of abilities?.protectionGrants??[])
+      addText('Protection for '+number(grant.targetSeatId)+' from Round '+grant.activeFromRound+': '+(grant.consumed?'consumed':'registered')+'.');
+    }
+   }
+  }
   else if(sheetFrame.kind==='action')renderAction();
   else if(sheetFrame.kind==='settings')settings?.(sheetBody);
   else if(sheetFrame.kind==='host')hostSheet?.mount(sheetBody);
@@ -569,7 +608,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   checkpointText=checkpoint.textContent;
   instruction.textContent=model.action?.prompt??(model.dark?'Blackout':model.result?`${model.result.winner??'No team'} · ${model.result.reason.replaceAll('_',' ')}${model.result.alienCoWinner?' · Alien co-victory':''}`:'');
   rosterText.replaceChildren();for(const seat of model.board?.seats??[]){const identity=model.identities.find(i=>i.seatId===seat.seatId);rosterText.append(el('li',`${number(seat.seatId)}${identity?.displayName?`, ${identity.displayName}`:''}: ${seat.health}, ${seat.location??'off board'}${seat.slotId?`, ${seat.slotId}`:''}${seat.jailed?', detained':''}${model.food?.step?.kind==='AWAY'&&model.food.step.awaySeatIds.includes(seat.seatId)?', away on the Food Supply Task':''}${model.offices?.captainSeatId===seat.seatId?', Captain':''}${model.offices?.officerSeatId===seat.seatId?', Officer':''}${seat.health==='Injured'&&seat.medical&&seat.medical.rescueOpportunity!=='CLOSED'&&seat.rescueDueAfterRound!==null?`, Rescue possible through Round ${seat.rescueDueAfterRound}`:''}.`));}
-  if(lastPanel!==model.panel){more=false;lastPanel=model.panel;if(model.panel!=='card'){cardView='card';cardHidden=false;}}
+  if(lastPanel!==model.panel){more=false;lastPanel=model.panel;if(model.panel!=='card'){cardView='card';cardHidden=false;}if(model.panel!=='hospital')hospitalFromPanels=false;}
   const ownRoom=phoneRoom(model.board?.seats.find(s=>s.seatId===model.ownSeatId)?.location);
   if(ownRoom&&ownRoom!==lastOwnRoom){currentRoom=ownRoom;lastOwnRoom=ownRoom;}
   const ownTalk=!model.dark&&model.phase?.kind==='HACK'&&model.ownSeatId&&[model.talk?.actorSeatId,model.talk?.targetSeatId].includes(model.ownSeatId)?model.talk.id:null;
@@ -597,7 +636,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   if(model.concealed||blurred){cardView='card';cardHidden=false;}
   const successorArt=(document.documentElement.dataset.art??'').split(' ').includes('successor');
   decision=matchDecision(model,decisionOpts);
-  privatePart=privateMatchPart(model,{...decisionOpts,cardView,cardHidden,successorArt});
+  privatePart=privateMatchPart(model,{...decisionOpts,cardView,cardHidden,successorArt,hospitalBack:hospitalFromPanels});
   const isTerminal=decisionOpts.status==='live'&&!!model.result&&['FINISHED','ABORTED'].includes(model.phase?.kind);
   const voteCoverInput=voteResult(model,decisionOpts);
   const input=shellInput(model,{view:sceneMode,room:currentRoom,food:foodSurface,reducedMotion:reduced(),lastRound,listOpen,closed,flow,promises,windows,decision:privatePart?.frame??decision?.frame,seen:ownSeen,seenVersions});
@@ -656,7 +695,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    frame=boardV2SceneFrame(model.playerCount,seats,{panels:layout.board.panels,pressAreas:presses,geometry:{sceneOf,slotsOf,frameScene:(_scene,_panel,room)=>frames[room]}});
    if(frame.problems.length){frame=null;if(sceneOn){closeScene();retireBoardPaint();}holder.replaceChildren(el('p','The authorized board placement could not be drawn.'));}
   }else {frame=null;holder.replaceChildren();}
-  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen]);
+  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden,privatePart?.input.pendingNote??null]);
   if(key!==uiKey){uiKey=key;renderUI(shellFrame);}renderTargets();
   rosterText.hidden=foodSurface.exclusive||isTerminal;facts.hidden=isTerminal;
   // The board scrolls between the shell's bars when it is taller than the stage; no room, figure or

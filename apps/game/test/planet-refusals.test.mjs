@@ -146,7 +146,7 @@ const terms={view:'confirm',kind:'MEET_B',target:null};
 const sendingOffer={type:'OFFER_PROMISE',label:'Offer Promise',step:'sending',selected:[],choices:[],prompt:SENDING_WORDS,confirmation:null,canConfirm:false};
 
 test('Promises: this phone\'s own refused command keeps its terms with the model\'s words, and only then',()=>{
- const refused='The server did not allow that command.';
+ const refused='That action was not accepted.';
  const under=promisesFlow({...terms,sent:'OFFER_PROMISE'},talk({action:sendingOffer,message:SENDING_WORDS}));
  assert.deepEqual(under,{...terms,sent:'OFFER_PROMISE'},'under way: no words yet');
  const flow=promisesFlow(under,talk({message:refused}));
@@ -167,7 +167,7 @@ test('Promises: this phone\'s own refused command keeps its terms with the model
 });
 
 test('Promises: the words go with the next view, other words, a new choice, the player\'s next tap, the talk and a hidden phone',()=>{
- const refused='The server did not allow that command.';
+ const refused='That action was not accepted.';
  const flow=promisesFlow({...terms,sent:'OFFER_PROMISE'},talk({message:refused}));
  assert.equal(flow.error,refused);
  assert.deepEqual(promisesFlow(flow,talk({message:refused,revision:8})),terms,'the next view');
@@ -191,7 +191,7 @@ test('Promises: the words go with the next view, other words, a new choice, the 
 });
 
 test('the status line says a refusal\'s words once: still while the sheet shows them, and after while they are the same message',()=>{
- const words='The server did not allow that command.',at={message:words,revision:7,matchId:'match-1',ownSeatId:'seat-4'},said={words,revision:7,match:'match-1',viewer:'seat-4'};
+ const words='That action was not accepted.',at={message:words,revision:7,matchId:'match-1',ownSeatId:'seat-4'},said={words,revision:7,match:'match-1',viewer:'seat-4'};
  // The sheet shows them: the line keeps still.
  assert.deepEqual(refusalStatus(null,at,words),{said,quiet:true});
  assert.deepEqual(refusalStatus(null,{...at,message:null},words),{said,quiet:false},'held through a read: the line has nothing to say');

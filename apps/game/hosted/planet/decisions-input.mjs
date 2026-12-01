@@ -26,17 +26,19 @@ function voteInput(model, opts) {
   const reason = seat => model.ballot.unavailableReasons?.[decisionSeatId(seat)] === 'NOT_IN_RUNOFF' ? VOTE_WORDS.notInRunoff
     : model.ballot.unavailableReasons?.[decisionSeatId(seat)] === 'NOT_AVAILABLE_NOW' ? VOTE_WORDS.notAvailable : null;
   const busy = action?.step === 'sending' ? action.ballotIntent : null;
+  const closed = model.phase.expired || model.refusal?.type === 'VOTE' && model.refusal.code === 'PHASE_CLOSED';
+  const refusedVote = model.refusal?.type === 'VOTE' && model.refusal.code === 'NOT_ALLOWED';
   return {
     ...common(model, opts),
     kind: model.phase.kind === 'JAIL_VOTE' ? 'jail' : 'captain',
     roster: roster(model).map(person => ({...person, candidate: offered.includes(decisionSeatId(person.seat)),reason:reason(person.seat)})),
     runoff:model.ballot.runoff?{tied:offered}:null,
-    mode: model.phase.expired ? 'closed' : model.canVote || busy || own ? 'open' : 'cannot',
-    selected: offered.includes(action?.selected[0]) ? seatNumber(action.selected[0]) : null,
+    mode: closed ? 'closed' : model.canVote || busy || own ? 'open' : 'cannot',
+    selected: !closed && !own && offered.includes(action?.selected[0]) ? seatNumber(action.selected[0]) : null,
     own: own ? own.targetSeatId ? {seat: own.targetSeatId} : {abstained:true} : null,
     busy: busy ?? null,
-    interactive: model.canVote,
-    reason: model.refusal?.type === 'VOTE' ? model.refusal.text : null,
+    interactive: !closed && !own && model.canVote,
+    reason: !closed && !own && refusedVote ? 'Your vote was not accepted.' : null,
   };
 }
 
@@ -50,11 +52,17 @@ export function matchDecision(model, opts) {
   }
   if (model.phase.expired || model.panel === 'settings') return null;
   const office = model.privateArea?.office;
-  const seats = roster(model).map(person=>({...person,note:OFFICE_NOTES[office?.notes?.[decisionSeatId(person.seat)]]??null})), offices = {
-    captain:seatNumber(model.offices?.captainSeatId),
-    officer:seatNumber(model.offices?.officerSeatId),
+  const offices = {
+    captain: seatNumber(model.offices?.captainSeatId),
+    officer: seatNumber(model.offices?.officerSeatId),
   };
   const viewer = seatNumber(model.ownSeatId);
+  const seats = roster(model).map(person => ({
+    ...person,
+    note: person.seat === viewer && viewer === offices.captain
+      ? 'You are Captain'
+      : OFFICE_NOTES[office?.notes?.[decisionSeatId(person.seat)]] ?? null,
+  }));
   const navigation = model.privateArea?.navigation;
   const action = office?.type === model.action?.type ? model.action : null;
   const blocked = seats.find(person => person.seat === seatNumber(model.offices?.blockedSeatId));
@@ -71,7 +79,7 @@ export function matchDecision(model, opts) {
     blocked: blocked ?? null,
     command: {
       enabled: !!office?.enabled, busy: action?.step === 'sending',
-      reason: model.refusal?.type === office?.type ? model.refusal?.text : null,
+      reason: view === 'navigation' && model.refusal?.type === office?.type ? model.refusal?.text : null,
     },
     navigation:view === 'navigation' ? {position: navigation.position, direction: navigation.direction,
       tie:navigation.tieChoice && office?.type === 'CHOOSE_NAV_DIRECTION', confirmation:!!navigation.confirmation, next:navigation.next??null} : null,

@@ -28,6 +28,7 @@ test('an abstain refusal keeps the prior vote and its actual busy button',async(
  assert.deepEqual(r.sent,[{type:'VOTE',targetSeatId:null}]);
  assert.equal(matchDecision(r.read(),options).input.selected,3);
  assert.equal(r.read().refusal.code,'NOT_ALLOWED');
+ assert.equal(matchDecision(r.read(),options).input.reason,'Your vote was not accepted.');
  r.controller.choose('seat-4');assert.equal(r.read().refusal,undefined);
  assert.equal(matchDecision(r.read(),options).input.selected,4);
  r.controller.dispose();
@@ -42,7 +43,8 @@ test('the appointment sheet keeps the Captain’s pick and uses projected notes 
  const r=rig(v);await r.controller.start();r.controller.begin('APPOINT_OFFICER');r.controller.choose('seat-2');
  rejected(r,'NOT_ALLOWED');await r.controller.confirm();
  const state=matchDecision(r.read(),options);
- assert.equal(state.input.chosen,2);assert.equal(state.input.seats[5].note,'Your seat');
+ assert.equal(state.input.chosen,2);assert.equal(state.input.seats[5].note,'You are Captain');
+ assert.equal(state.frame.actions[0].reason,null);
  assert.equal(state.input.seats[6].note,null);
  assert.equal(r.read().refusal.code,'NOT_ALLOWED');r.controller.dispose();
 });
@@ -56,6 +58,7 @@ test('a Code command needs Next, permits Back, and waits for the private project
  r.controller.reviewCode(true);await r.controller.confirm();
  assert.deepEqual(r.sent[0].command,{type:'SUBMIT_CODE',seatIds:['seat-1','seat-2','seat-3','seat-5']});
  assert.equal(privateMatchPart(r.read(),options).input.correct,null);
+ assert.equal(privateMatchPart(r.read(),options).input.pendingNote,'Submitting…');
  const next=structuredClone(v);next.viewRevision=2;next.abilities.codeAttempted=true;
  next.offers=next.offers.filter(o=>o.type!=='SUBMIT_CODE');r.push(next);
  assert.equal(privateMatchPart(r.read(),options).input.correct,false);
@@ -71,7 +74,7 @@ test('Scan permits a changed guess and shows only the accepted attempt’s proje
   {round:5,targetSeatId:'seat-5',guess:'Blue',matched:false,inCode:null},
   {round:6,targetSeatId:'seat-5',guess:'Red',matched:true,inCode:false},
  ];next.offers=next.offers.filter(o=>o.type!=='SCAN');
- await r.controller.confirm();assert.equal(privateMatchPart(r.read(),options).input.matched,undefined);
+ await r.controller.confirm();assert.equal(privateMatchPart(r.read(),options).input.pendingNote,'Scanning…');
  r.push(next);assert.equal(privateMatchPart(r.read(),options).input.inCode,false);
  r.controller.openPanel('card');assert.equal(privateMatchPart(r.read(),options).input.knowledge.scanResults.length,2);
  r.controller.dismiss();assert.equal(r.read().privateArea,null);r.controller.dispose();
@@ -85,4 +88,33 @@ test('Actions accepts the projected injection count and keeps an unoffered role 
  assert.equal(tiles[0].type,'RESCUE');assert.equal(tiles[0].badge,2);
  assert.equal(tiles[0].state,'unavailable');
  r.controller.openPanel('panels');assert.equal(r.read().privateArea,null);r.controller.dispose();
+});
+
+test('a closed vote receipt uses the ballot state and an own ballot replaces a refusal',async()=>{
+ const v=planetView();v.phase={...v.phase,kind:'CAPTAIN_ELECTION'};v.activeSeatId=null;v.offers=[offer('VOTE',ids)];
+ const r=rig(v);await r.controller.start();r.controller.openPanel('vote');r.controller.begin('VOTE');r.controller.choose('seat-3');
+ rejected(r,'PHASE_CLOSED');await r.controller.confirm();
+ const closed=matchDecision(r.read(),options);
+ assert.equal(closed.input.mode,'closed');assert.equal(closed.input.reason,null);
+ assert.equal(closed.input.selected,null);assert.equal(closed.frame.actions[0].label,'Voting closed');
+ const next={...v,viewRevision:2,ownBallot:{phaseId:v.phase.id,targetSeatId:null}};
+ r.push(next);
+ assert.deepEqual(matchDecision(r.read(),options).input.own,{abstained:true});
+ assert.equal(matchDecision(r.read(),options).input.reason,null);
+ r.controller.dispose();
+});
+
+test('Card carries a private capture and shared injection count with no sample facts',async()=>{
+ const v=planetView('Engineer');v.abilities.engineerSpent=true;v.abilities.engineerCapture={round:6,seatIds:['seat-1']};
+ const r=rig(v);await r.controller.start();r.controller.openPanel('card');
+ assert.deepEqual(privateMatchPart(r.read(),options).input.card.facts,[]);
+ assert.equal(privateMatchPart(r.read(),options).input.knowledge,null,'the supplement supplies the private capture, so the empty message stays out');
+ assert.equal(privateMatchPart({...r.read(),surface:'display'},options),null);
+ assert.equal(privateMatchPart(r.read(),{...options,status:'concealed'}),null);
+ r.controller.dismiss();assert.equal(r.read().privateArea,null);r.controller.dispose();
+
+ const doctor=rig(planetView('Doctor'));await doctor.controller.start();doctor.controller.openPanel('card');
+ const resources=privateMatchPart(doctor.read(),{...options,cardView:'resources'}).input.resources;
+ assert.deepEqual(resources.find(line=>line.kind==='injections'),{kind:'injections',value:'2 of 2'});
+ doctor.controller.dispose();
 });
