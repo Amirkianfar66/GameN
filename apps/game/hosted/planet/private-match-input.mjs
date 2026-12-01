@@ -42,7 +42,7 @@ function cardPart(model, own, common, {cardView, cardHidden, successorArt}) {
   const person = matchPerson(model, model.ownSeatId);
   const lines = resources ? [
     {kind:'weapons', value:String(resources.ordinaryWeapons)},
-    {kind:'role-action', value:resources.roleActionSpent?'Used this round':own.offers?.length?'Available':'Not available now'},
+    {kind:'role-action', value:resources.roleActionSpent?'Used this round':resources.roleActionAvailable?'Available':'Not available now'},
     {kind:'move', value:resources.movementSpent?'Used this round':model.canMove?'Available':'Not available now'},
   ] : [];
   if (abilities?.injectionsRemaining != null) lines.push({kind:'injections',value:String(abilities.injectionsRemaining)});

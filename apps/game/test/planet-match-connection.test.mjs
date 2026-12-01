@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {ids,planetView,rig} from './planet-support.mjs';
+import {matchDecision} from '../hosted/planet/decisions-input.mjs';
+import {privateMatchPart} from '../hosted/planet/private-match-input.mjs';
+
+const options={status:'live',reducedMotion:false,cardView:'knowledge',cardHidden:false};
+const offer=(type,targetSeatIds=[])=>({type,targetSeatIds,slotIds:[],windowIds:[]});
+function rejected(r,code){
+ r.transport.command=async ({command,...context})=>{
+  r.sent.push(command);
+  return {serverTimeMs:1000,receipt:{...context,status:'rejected',code}};
+ };
+}
+
+test('an abstain refusal keeps the prior vote and its actual busy button',async()=>{
+ const v=planetView();
+ v.phase={...v.phase,kind:'CAPTAIN_ELECTION'};
+ v.activeSeatId=null;v.offers=[offer('VOTE',ids)];
+ const r=rig(v);await r.controller.start();r.controller.openPanel('vote');
+ r.controller.begin('VOTE');r.controller.choose('seat-3');r.controller.choose('abstain');
+ rejected(r,'NOT_ALLOWED');const sent=r.controller.confirm();
+ const busy=matchDecision(r.read(),options);
+ assert.equal(busy.input.busy,'abstain');assert.equal(busy.input.selected,3);
+ await sent;
+ assert.deepEqual(r.sent,[{type:'VOTE',targetSeatId:null}]);
+ assert.equal(matchDecision(r.read(),options).input.selected,3);
+ assert.equal(r.read().refusal.code,'NOT_ALLOWED');
+ r.controller.choose('seat-4');assert.equal(r.read().refusal,undefined);
+ assert.equal(matchDecision(r.read(),options).input.selected,4);
+ r.controller.dispose();
+});
+
+test('the appointment sheet keeps the Captain’s pick and uses projected notes only',async()=>{
+ const v=planetView(),own=v.self.seatId;
+ v.phase={id:'appoint',kind:'OFFICER_APPOINTMENT',startedAt:1000,endsAt:31000};v.activeSeatId=null;
+ v.offices.captainSeatId=own;v.board.seats.find(s=>s.seatId===own).captain=true;
+ v.offers=[offer('APPOINT_OFFICER',['seat-1','seat-2'])];
+ v.officeNotes={type:'APPOINT_OFFICER',reasons:{[own]:'YOUR_SEAT'}};
+ const r=rig(v);await r.controller.start();r.controller.begin('APPOINT_OFFICER');r.controller.choose('seat-2');
+ rejected(r,'NOT_ALLOWED');await r.controller.confirm();
+ const state=matchDecision(r.read(),options);
+ assert.equal(state.input.chosen,2);assert.equal(state.input.seats[5].note,'Your seat');
+ assert.equal(state.input.seats[6].note,null);
+ assert.equal(r.read().refusal.code,'NOT_ALLOWED');r.controller.dispose();
+});
+
+test('a Code command needs Next, permits Back, and waits for the private projection to show its result',async()=>{
+ const v=planetView();const r=rig(v);await r.controller.start();r.controller.openPanel('actions');
+ r.controller.begin('SUBMIT_CODE',{manualCode:true});
+ for(const seat of ids.slice(0,4))r.controller.choose(seat);
+ assert.equal(privateMatchPart(r.read(),options).input.step,'pick');await r.controller.confirm();assert.equal(r.sent.length,0);
+ r.controller.reviewCode(true);r.controller.reviewCode(false);r.controller.choose('seat-4');r.controller.choose('seat-5');
+ r.controller.reviewCode(true);await r.controller.confirm();
+ assert.deepEqual(r.sent[0].command,{type:'SUBMIT_CODE',seatIds:['seat-1','seat-2','seat-3','seat-5']});
+ assert.equal(privateMatchPart(r.read(),options).input.correct,null);
+ const next=structuredClone(v);next.viewRevision=2;next.abilities.codeAttempted=true;
+ next.offers=next.offers.filter(o=>o.type!=='SUBMIT_CODE');r.push(next);
+ assert.equal(privateMatchPart(r.read(),options).input.correct,false);
+ r.controller.openPanel('windows');assert.ok(!('codeResult' in r.read().privateArea));
+ r.controller.dispose();
+});
+
+test('Scan permits a changed guess and shows only the accepted attempt’s projected answer',async()=>{
+ const v=planetView(),r=rig(v);await r.controller.start();r.controller.openPanel('actions');
+ r.controller.begin('SCAN');r.controller.choose('seat-5');r.controller.choose('Blue');r.controller.choose('Red');
+ assert.equal(privateMatchPart(r.read(),options).input.guess,'Red');
+ const next=structuredClone(v);next.viewRevision=2;next.knowledge.scanResults=[
+  {round:5,targetSeatId:'seat-5',guess:'Blue',matched:false,inCode:null},
+  {round:6,targetSeatId:'seat-5',guess:'Red',matched:true,inCode:false},
+ ];next.offers=next.offers.filter(o=>o.type!=='SCAN');
+ await r.controller.confirm();assert.equal(privateMatchPart(r.read(),options).input.matched,undefined);
+ r.push(next);assert.equal(privateMatchPart(r.read(),options).input.inCode,false);
+ r.controller.openPanel('card');assert.equal(privateMatchPart(r.read(),options).input.knowledge.scanResults.length,2);
+ r.controller.dismiss();assert.equal(r.read().privateArea,null);r.controller.dispose();
+});

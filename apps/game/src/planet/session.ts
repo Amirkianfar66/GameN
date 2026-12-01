@@ -58,7 +58,7 @@ export function readPlanetServiceAnswer(value:unknown):Answer|null {
 }
 
 /** HTTP snapshots are server-confirmed reads. They are not Firestore cache documents. */
-export function createPlanetSession(connection:PlanetServiceConnection,ports:PlayerPorts,stores:{resume:UnresolvedCommandStore;requests:UnresolvedCommandStore;rolePrivacy?:UnresolvedCommandStore}):PlanetSessionController {
+export function createPlanetSession(connection:PlanetServiceConnection,ports:PlayerPorts,stores:{resume:UnresolvedCommandStore;requests:UnresolvedCommandStore;rolePrivacy?:UnresolvedCommandStore}, projection?:'match-screens-1'):PlanetSessionController {
  const clock=createServerClock(ports.clock),listeners=new Set<(value:PlanetSessionModel)=>void>();
  const feeds=new Set<{surface:'player'|'display';seatId:PlanetSessionSnapshot['selfSeatId'];snapshot(value:PlanetSnapshot):void;error(kind?:'network'|'authorization'):void}>();
  let knownRole:{role:string;faction:string}|null=null;
@@ -138,9 +138,12 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
     food:{publicView:snapshot.foodPublicView,...(feed.surface==='player'&&snapshot.foodPlayerView?{playerView:snapshot.foodPlayerView}:{}),serverTimeMs:snapshotServerTimeMs}}:{})});else feed.error('authorization');
   }
  }
+ function readRequest(id:string):Extract<PlanetServiceRequest,{operation:'read'}>{
+  return {operation:'read',matchId:id,...(projection?{projection}:{})};
+ }
  async function read(){
   if(!matchId||!visible||disposed)return;
-  const token=generation,response=await request({operation:'read',matchId});if(token!==generation||disposed)return;
+  const token=generation,response=await request(readRequest(matchId));if(token!==generation||disposed)return;
   if(!response?.ok){
    if(join&&auth()&&!knownAdmitted()){conceal('Your request is registered. Waiting for the server to confirm admission.');return;}
    const denied=response?.code==='FORBIDDEN'||response?.code==='UNAUTHENTICATED';
@@ -305,7 +308,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   gameTransport(surface){
    return {mode:connection.mode,currentUid:()=>connection.currentUid(),
     async authenticate(){if(!started)await start();if(!matchId||!snapshot||!admitted())throw new Error('session unavailable');const seatId=surface==='player'?snapshot.selfSeatId:null;if(surface==='player'&&seatId===null)throw new Error('not a player');return {uid:uid!,matchId,seatId};},
-    async serverTime(){if(!matchId)throw new Error('session unavailable');if(planetHasFood(snapshot?.versions)){await refresh();if(!admitted()||snapshotServerTimeMs===null)throw new Error('server time unavailable');return snapshotServerTimeMs;}const answer=await request({operation:'read',matchId},true);if(!answer?.ok)throw new Error('server time unavailable');return answer.serverTimeMs;},
+    async serverTime(){if(!matchId)throw new Error('session unavailable');if(planetHasFood(snapshot?.versions)){await refresh();if(!admitted()||snapshotServerTimeMs===null)throw new Error('server time unavailable');return snapshotServerTimeMs;}const answer=await request(readRequest(matchId),true);if(!answer?.ok)throw new Error('server time unavailable');return answer.serverTimeMs;},
     ...(planetHasFood(snapshot?.versions)?{readClock:()=>visible&&auth()?clock.read():{status:'unsynced' as const}}:{}),
     listen(audience,listener){const feed={surface,seatId:audience.seatId,...listener};if(audience.matchId!==matchId){listener.error();return()=>{};}feeds.add(feed);projectFeeds();return()=>feeds.delete(feed);},
     async command(command){const answer=await request({operation:'command',request:command});if(!answer?.ok)return null;void refresh(planetHasFood(snapshot?.versions));return {receipt:(answer.result as {receipt:unknown})?.receipt,serverTimeMs:answer.serverTimeMs};},

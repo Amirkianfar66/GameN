@@ -196,6 +196,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
     const picked=decision.input.selected;
     if(id==='abstain'||id==='vote'&&picked){chooseDecision('VOTE',id==='abstain'?'abstain':decisionSeatId(picked));confirmDecision('VOTE');}
    }else if(id==='appoint')confirmDecision('APPOINT_OFFICER');
+   else if(id==='acknowledge'){begin('CONFIRM_NAVIGATION');confirmDecision('CONFIRM_NAVIGATION');}
    else if(id==='block')confirmDecision('BLOCK_MOVE');
    else if(id==='skip'&&decision.input.view==='block'&&model.action?.step!=='sending'){skippedBlock=model.phase.id;dismiss();}
    return true;
@@ -494,8 +495,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   }
   if(!frame||!layout?.fits)rescue.clear();
   const cinematicAnimating=cinematic.paint({model:{matchId:model.matchId,connection:model.connection,concealed:model.concealed||!document.hasFocus(),dark:model.dark,phase:model.phase,navigation:model.navigation,result:model.result},sample:{nowMs:sample.nowMs,special:sample.special.filter(e=>e.kind==='transit'&&e.occurrence?.audience.kind==='public').map(e=>({kind:e.kind,t:e.t}))},frame:shown,layout:where,reduced:reduced()});
-  const stage=planetBlackholePresentation(model),synced=stage!==null||!model.concealed&&!model.dark&&sample.special.some(effect=>effect.kind==='blackhole');
-  root.dataset.syncCue=String(synced);checkpoint.textContent=checkpointText+(stage?(stage.status==='presenting'?' · Ship synchronized':' · Waiting for server'):synced?' · BLACKHOLE synced':'');
+  const blackhole=planetBlackholePresentation(model),synced=blackhole!==null||!model.concealed&&!model.dark&&sample.special.some(effect=>effect.kind==='blackhole');
+  root.dataset.syncCue=String(synced);checkpoint.textContent=checkpointText+(blackhole?(blackhole.status==='presenting'?' · Ship synchronized':' · Waiting for server'):synced?' · BLACKHOLE synced':'');
   for(const effect of sample.special)if(effect.kind==='blocked')paintBlock(effect,shown);
   if(view)sceneFilmMarks();
   setCrewMountActivity(holder,model.connection==='live'&&!model.concealed&&!model.dark&&!model.phase?.expired);
@@ -656,7 +657,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   }else {frame=null;holder.replaceChildren();}
   const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen]);
   if(key!==uiKey){uiKey=key;renderUI(shellFrame);}renderTargets();
-  rosterText.hidden=foodSurface.exclusive;
+  rosterText.hidden=foodSurface.exclusive||isTerminal;facts.hidden=isTerminal;
   // The board scrolls between the shell's bars when it is taller than the stage; no room, figure or
   // fixed-slot coordinate moves for it.
   scrollSpace.style.height=`${layout?.contentHeight??0}px`;

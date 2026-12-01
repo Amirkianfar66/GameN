@@ -40,7 +40,7 @@ export interface PlanetScreenModel {
   readonly privateArea: null | {
     readonly role?: { readonly name: PlanetRole; readonly faction: string; readonly guide: string; readonly device: string | null };
     readonly abilities?: PlanetPlayerView['abilities']; readonly knowledge?: PlanetPlayerView['knowledge'];
-    readonly resources?: { readonly ordinaryWeapons: number; readonly roleActionSpent: boolean; readonly movementSpent: boolean };
+    readonly resources?: { readonly ordinaryWeapons: number; readonly roleActionSpent: boolean; readonly roleActionAvailable?: boolean; readonly movementSpent: boolean };
     readonly actionContext?: { readonly role: PlanetRole; readonly movementSpent: boolean; readonly standardHackSpent: boolean; readonly injectionsRemaining: number | null };
     readonly scanTargets?: readonly SeatId[];
     readonly scanResult?: PlanetPlayerView['knowledge']['scanResults'][number] & { readonly blockedThroughRound: number | null };
@@ -50,7 +50,7 @@ export interface PlanetScreenModel {
     readonly panelRequest?:PlanetPlayerView['abilities']['panelRequest'];
     readonly offers?: PlanetPlayerView['offers']; readonly promises?: PlanetPlayerView['promises']; readonly promiseQuota?: PlanetPlayerView['promiseQuota'];
     readonly windows?: PlanetPlayerView['windows']; readonly navigation?: PlanetPlayerView['privateNavigation'];
-    readonly office?: {readonly type: PlanetCommandType; readonly targetSeatIds: readonly SeatId[]; readonly enabled: boolean};
+    readonly office?: {readonly type: PlanetCommandType; readonly targetSeatIds: readonly SeatId[]; readonly enabled: boolean; readonly notes?: NonNullable<PlanetPlayerView['officeNotes']>['reasons']};
     readonly captainCommands?:PlanetPlayerView['abilities']['captainCommands']; readonly ownBallot?:PlanetPlayerView['ownBallot']; readonly blackoutTargeting?: PlanetPlayerView['blackoutTargeting']; readonly panelAttemptSpent?: boolean; readonly hackFeedback?: PlanetPlayerView['hackFeedback'];
   };
   readonly presentation: null | {readonly nowMs:number;readonly startedAt:number;readonly endsAt:number|null;readonly events:PlanetView['events'];readonly blackout:PlanetView['blackout'];readonly clone:PlanetPlayerView['abilities']['clone']};

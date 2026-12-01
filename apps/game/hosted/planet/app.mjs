@@ -40,7 +40,9 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const store=key=>({load:()=>win.sessionStorage.getItem(key),save:value=>win.sessionStorage.setItem(key,value),clear:()=>win.sessionStorage.removeItem(key)});
  const ports=injectedPorts??{clock:{now:()=>win.performance.now()},scheduler:{setTimeout:(f,ms)=>win.setTimeout(f,ms),clearTimeout:h=>win.clearTimeout(h)},ids:{next:()=>win.crypto.randomUUID()},unresolved:store('mothership:planet:command')};
  const stores=injectedStores??{resume:store('mothership:planet:resume'),requests:store('mothership:planet:requests'),rolePrivacy:store('mothership:planet:role-privacy')};
- const session=createPlanetSession(connection,ports,stores);
+ // Enable only after the backend serving this preview understands the fixed profile.
+ const projection=import.meta.env?.VITE_PLANET_MATCH_SCREENS==='1'?'match-screens-1':undefined;
+ const session=createPlanetSession(connection,ports,stores,projection);
  let recoveringEntry=true;
  try{recoveringEntry=!!matchId||stores.resume.load()!==null||stores.requests.load()!==null||ports.unresolved.load()!==null;}catch{}
  const preferences=createPlanetPreferences(document),pregame=createPlanetPregame(ports.clock,store('mothership:planet:films-seen'),{skipEntry:recoveringEntry,skipRoleOnEntry:recoveringEntry});
