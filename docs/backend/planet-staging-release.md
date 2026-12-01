@@ -19,6 +19,12 @@ Use Node 22.21.1 and npm 10.9.4. On the final clean committed candidate:
 3. Review the exact PR head and require every CI gate. Record the source commit and manifest/artifact hashes. Never publish an unreviewed dirty build.
 4. Build combined Hosting with `node scripts/prepare-hosted-preview.mjs PUBLIC_CONFIG_JSON`. This checks legacy and Planet CSS/media hashes, includes the independently built Studio and preserves its API rewrite. The public Firebase configuration contains no credentials; do not commit account tokens, service account files or test match payloads.
 
+### Building the reviewed menu media
+
+For a release with Night Passage and Cold Wake, set `MOTHERSHIP_PREGAME_MEDIA_DIR` to the private export directory before running the Hosting build above. The build verifies the video, poster and soundtrack against their reviewed byte lengths and SHA-256 digests. Check all three entries in `preview-release.json`. The inputs stay outside Git.
+
+An ordinary build with the directory unset keeps the existing media-free menu. An explicitly requested media build (`VITE_GAMEN_PREGAME_MEDIA=1`) fails if any of the three exports is missing or differs.
+
 ## Isolated Backend deployment
 
 `node scripts/package-backend.mjs --planet --verify-install` creates `dist/backend-planet`, Firebase codebase `mothership-planet`. Its five exports are `planetApi`, `planetDeadlineTask`, `planetDispatchDeadline`, `planetRunBots` and `planetRepairDeadlines`. Its isolated entrypoint excludes legacy endpoints and Designer fixtures.

@@ -5,11 +5,14 @@ import { planetLibraryAssetsPlugin } from './build/planet-library-art.mjs';
 import { crewDrawingAssetsPlugin } from '../../../scripts/crew-drawing-art.mjs';
 import { pregameAssetsPlugin } from '../../../scripts/pregame-art-release.mjs';
 import { foodSupplyAssetsPlugin } from '../../../scripts/food-supply-art.mjs';
+import { pregameMenuMediaPlugin } from '../../../scripts/pregame-menu-media.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const matchSource = readMatchPhoneConnectionSource(repositoryRoot);
 if (!matchSource) throw new Error('The hosted match requires its reviewed phone components');
-const componentFiles = new Set(Object.keys(matchSource.inputs).filter(path => path.startsWith('design/phone-ui/components/')));
+const menuFilmFiles = new Set(['design/menu-space-film/runtime/layer.mjs', 'design/menu-space-film/runtime/layer.css']);
+const componentFiles = new Set(Object.keys(matchSource.inputs).filter(path =>
+  path.startsWith('design/phone-ui/components/') || menuFilmFiles.has(path)));
 const allowedSources = ['apps/game/hosted/', 'apps/game/dist/', 'packages/contracts/dist/', 'packages/presentation/dist/', 'packages/design-tokens/dist/'];
 
 export default {
@@ -18,7 +21,7 @@ export default {
   // All Firebase services must register with the client SDK's one app factory.
   // Admin dependencies can otherwise contribute another hoisted @firebase/app.
   resolve: { dedupe: ['@firebase/app'] },
-  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), {
+  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), pregameMenuMediaPlugin(), {
     name: 'hosted-preview-source-boundary',
     transform(_code, id) {
       const path = id.split('?')[0];
