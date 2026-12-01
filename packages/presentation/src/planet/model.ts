@@ -1,15 +1,22 @@
-import type { PlanetBoardView, PlanetCommand, PlanetPlayerView, PlanetPublicView, PlanetRole, PlanetSlotId, SeatId,FoodTaskPublicView } from '@mothership/contracts';
+import type { PlanetBoardView, PlanetCommand, PlanetPlayerView, PlanetPublicView, PlanetReceipt, PlanetRole, PlanetSlotId, SeatId,FoodTaskPublicView } from '@mothership/contracts';
 
 export type PlanetCommandType = PlanetCommand['type'];
 export type PlanetView = PlanetPublicView | PlanetPlayerView;
-export type PlanetPanel = 'board'|'actions'|'card'|'promises'|'windows'|'navigation'|'hospital'|'panels'|'settings'|'players'|'round-order';
+export type PlanetPanel = 'board'|'actions'|'card'|'promises'|'windows'|'navigation'|'hospital'|'panels'|'settings'|'players'|'round-order'|'vote'|'captain';
 export interface PlanetIdentity { readonly seatId: SeatId; readonly characterId: string | null; readonly displayName: string | null }
 export interface PlanetChoice { readonly value: string; readonly label: string }
+export interface PlanetRefusal {
+  readonly type: PlanetCommandType | null;
+  readonly code: Extract<PlanetReceipt, {status:'rejected'}>['code'];
+  readonly text: string;
+}
 export interface PlanetActionModel {
   readonly type: PlanetCommandType; readonly label: string;
   readonly step: 'targets'|'slots'|'faction'|'direction'|'number'|'promise'|'confirm'|'sending'|'accepted'|'rejected'|'unknown';
   readonly selected: readonly string[]; readonly choices: readonly PlanetChoice[];
   readonly prompt: string; readonly confirmation: string | null; readonly canConfirm: boolean;
+  readonly ballotIntent?: 'vote'|'abstain';
+  readonly retrying?: boolean;
 }
 export interface PlanetScreenModel {
   /** Exact Food public facts; the canonical board roster is never filtered here. */
@@ -28,17 +35,26 @@ export interface PlanetScreenModel {
   readonly canVote: boolean; readonly ownBallot: PlanetPlayerView['ownBallot'];
   readonly promiseOfferCount: number;
   readonly action: PlanetActionModel | null;
+  readonly canOpenCaptain?: boolean;
+  readonly refusal?: PlanetRefusal;
   readonly privateArea: null | {
     readonly role?: { readonly name: PlanetRole; readonly faction: string; readonly guide: string; readonly device: string | null };
     readonly abilities?: PlanetPlayerView['abilities']; readonly knowledge?: PlanetPlayerView['knowledge'];
     readonly resources?: { readonly ordinaryWeapons: number; readonly roleActionSpent: boolean; readonly movementSpent: boolean };
+    readonly actionContext?: { readonly role: PlanetRole; readonly movementSpent: boolean; readonly standardHackSpent: boolean; readonly injectionsRemaining: number | null };
+    readonly scanTargets?: readonly SeatId[];
+    readonly scanResult?: PlanetPlayerView['knowledge']['scanResults'][number] & { readonly blockedThroughRound: number | null };
+    readonly codeResult?: boolean;
+    readonly engineerCapture?: PlanetPlayerView['abilities']['engineerCapture'];
+    readonly declarationSides?: NonNullable<PlanetPlayerView['offers'][number]['declaredSides']>;
     readonly panelRequest?:PlanetPlayerView['abilities']['panelRequest'];
     readonly offers?: PlanetPlayerView['offers']; readonly promises?: PlanetPlayerView['promises']; readonly promiseQuota?: PlanetPlayerView['promiseQuota'];
     readonly windows?: PlanetPlayerView['windows']; readonly navigation?: PlanetPlayerView['privateNavigation'];
+    readonly office?: {readonly type: PlanetCommandType; readonly targetSeatIds: readonly SeatId[]; readonly enabled: boolean};
     readonly captainCommands?:PlanetPlayerView['abilities']['captainCommands']; readonly ownBallot?:PlanetPlayerView['ownBallot']; readonly blackoutTargeting?: PlanetPlayerView['blackoutTargeting']; readonly panelAttemptSpent?: boolean; readonly hackFeedback?: PlanetPlayerView['hackFeedback'];
   };
   readonly presentation: null | {readonly nowMs:number;readonly startedAt:number;readonly endsAt:number|null;readonly events:PlanetView['events'];readonly blackout:PlanetView['blackout'];readonly clone:PlanetPlayerView['abilities']['clone']};
-  readonly recovery: null | { readonly status: 'unknown'|'checking'; readonly canCheck: boolean; readonly canRetry: boolean };
+  readonly recovery: null | { readonly status: 'unknown'|'checking'; readonly canCheck: boolean; readonly canRetry: boolean; readonly type?: 'SCAN'|'SUBMIT_CODE'|'PANEL_CODE'; readonly targetSeatId?: SeatId };
 }
 export const PLANET_ACTION_LABELS: Readonly<Record<PlanetCommandType,string>> = Object.freeze({
  PASS_TURN:'Pass',MOVE:'Move',REGISTER_SHOT:'Shoot',PROTECT:'Grant Protection',RESCUE:'Rescue',SUPPLY:'Supply',SCAN:'Scan',SUBMIT_CODE:'Submit final Code',ACTIVATE_SHIP_HACK:'Hack Spaceship',ENGINEER_SUPPRESS:'Suppress navigation',ACTIVATE_BLACKHOLE:'Activate Blackhole',ACTIVATE_CLONE:'Activate Clone',REQUEST_BLACKOUT:'Request Blackout',SELECT_BLACKOUT_SLOT:'Choose fixed slot',CAPTAIN_RELEASE:'Release',CAPTAIN_EJECT:'Eject',APPOINT_OFFICER:'Appoint Officer',BLOCK_MOVE:'Block movement',CHOOSE_NAV_DIRECTION:'Choose tie direction',CONFIRM_NAVIGATION:'Acknowledge direction',VOTE:'Vote',REQUEST_HACK:'Private talk',DECLARE_HACK_SIDE:'Declare side',PANEL_CODE:'Hospital panel',OFFER_PROMISE:'Offer a Promise',ACCEPT_PROMISE:'Accept Promise',DECLINE_PROMISE:'Decline Promise',SHOW_WINDOW:'Show drawing',
@@ -113,6 +129,6 @@ export function planetRegistrationText(type:PlanetCommandType):string {
   case 'VOTE':return 'Ballot registered.';
   case 'MOVE':return 'Move registered. Waiting for the current board.';
   case 'PANEL_CODE':return 'Attempt registered. Check the Hospital panel for its current state.';
-  default:return 'Registered. Waiting for the authoritative view.';
+  default:return 'Registered. Waiting for the game to confirm.';
  }
 }

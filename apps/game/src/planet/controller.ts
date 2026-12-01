@@ -12,8 +12,9 @@ export interface PlanetController {
  subscribe(listener: (model:PlanetScreenModel)=>void):()=>void;
  getModel():PlanetScreenModel;
  openPanel(panel:PlanetPanel):void;
- begin(type:PlanetCommandType):void;
+ begin(type:PlanetCommandType,options?:{manualCode?:boolean}):void;
  choose(value:string):void;
+ reviewCode(review:boolean):void;
  showDrawing(windowId:string,drawing:unknown):void;
  confirm():Promise<void>;
  checkReceipt():Promise<void>;
@@ -24,11 +25,13 @@ export interface PlanetController {
 }
 interface Draft {
  type:PlanetCommandType; phaseId:string; step:PlanetActionModel['step']; selected:string[];
- choices:{value:string;label:string}[]; prompt:string; command:PlanetCommand|null;
+ choices:{value:string;label:string}[]; prompt:string; command:PlanetCommand|null; manualCode?:boolean;
 }
-interface Unsettled {context:PlanetReceiptContext; request:PlanetCommandRequest|null; revision:number; status:'sending'|'unknown'|'checking';}
+interface Unsettled {context:PlanetReceiptContext; request:PlanetCommandRequest|null; revision:number; retried?:boolean; status:'sending'|'unknown'|'checking';}
 const simpleCommands = new Set<PlanetCommandType>(['PASS_TURN','ACTIVATE_SHIP_HACK','ENGINEER_SUPPRESS','ACTIVATE_BLACKHOLE','ACTIVATE_CLONE','REQUEST_BLACKOUT','CAPTAIN_RELEASE','CAPTAIN_EJECT','CONFIRM_NAVIGATION']);
 const targetCommands = new Set<PlanetCommandType>(['REGISTER_SHOT','PROTECT','RESCUE','APPOINT_OFFICER','BLOCK_MOVE','REQUEST_HACK']);
+const editable = new Set<PlanetCommandType>(['VOTE','APPOINT_OFFICER','BLOCK_MOVE','SCAN','SUBMIT_CODE','DECLARE_HACK_SIDE','PANEL_CODE']);
+const feedbackCommands = new Set<PlanetCommandType>(['SCAN','SUBMIT_CODE','ENGINEER_SUPPRESS']);
 const promiseLabels = Object.freeze({CAPTAIN_SUPPORT:'Captain Support',OFFICER_SELECTION:'Officer Selection',JAIL_VOTE:'Jail Vote',NO_JAIL_VOTE:'No Jail Vote',MEET_A:'Meet in Room A',MEET_B:'Meet in Room B'});
 const number = (id:string)=>`Player ${id.slice(5)}`;
 const roomFor = (slot:string):'Room A'|'Room B'|'Command Room'|null=>slot.startsWith('A')?'Room A':slot.startsWith('B')?'Room B':slot==='C1'?'Command Room':null;
@@ -42,10 +45,12 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  let visible=true, disposed=false, fresh=false, connecting=true, failed=false, message:string|null=null;
  let interactionOpen=false;
  let panel:PlanetPanel='board', draft:Draft|null=null, unsettled:Unsettled|null=null;
+ let feedback:{phaseId:string;command:PlanetCommand}|null=null;
  let accepted:{revision:number;phaseId:string;type:PlanetCommandType}|null=null;
  let unsubscribe:(()=>void)|null=null,timer:unknown=null,generation=0,lastSync=-Infinity, syncing=false;
  let frozen:{id:string;board:PlanetView['board']}|null=null;
  let panelRejection:{phaseId:string;revision:number}|null=null;
+ let refusal:PlanetScreenModel['refusal'];
  let storageBlocked=false;
  const pendingTimers=new Set<unknown>();
  const bounded=<T>(run:()=>Promise<T>):Promise<T|null>=>new Promise(resolve=>{
@@ -70,7 +75,11 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   !(type==='CONFIRM_NAVIGATION'&&!['NAV_CAPTAIN_CONFIRM','NAV_OFFICER_CONFIRM'].includes(view?.phase.kind??''));
  const offer=(type:PlanetCommandType):PlanetOffer|null=>phaseAllows(type)&&!(type==='OFFER_PROMISE'&&player()?.promiseQuota.given)&&!(type==='ACCEPT_PROMISE'&&player()?.promiseQuota.received)?player()?.offers.find(o=>o.type===type)??null:null;
  const emit=()=>{if(disposed)return;const model=getModel();for(const listener of listeners)listener(model);};
- const clearPrivate=()=>{draft=null;panel='board';interactionOpen=false;};
+ const clearPrivate=()=>{draft=null;feedback=null;refusal=undefined;panel='board';interactionOpen=false;};
+ const clearRefusal=()=>{if(refusal){refusal=undefined;message=null;}};
+ const pruneDraft=()=>{
+  if(draft&&!unsettled&&refusal?.type!==draft.type&&(!offer(draft.type)||draft.command&&!commandAllowed(draft.command)))draft=null;
+ };
  const invalidate=(text:string,error=false)=>{fresh=false;failed=error;message=text;clearPrivate();frozen=null;panelRejection=null;emit();};
  const allowedSlot=(slot:string,o:PlanetOffer)=>o.slotIds.includes(slot as PlanetOffer['slotIds'][number])&&roomFor(slot)!==null&&!view?.board.seats.some(s=>s.slotId===slot);
  function confirmationFor(command:PlanetCommand):string {
@@ -85,27 +94,61 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   const current=shown?view:null;
   const dark=!!current&&isDark();
   const privateArea:{-readonly [K in keyof NonNullable<PlanetScreenModel['privateArea']>]:NonNullable<PlanetScreenModel['privateArea']>[K]}={};
+  const captain = !!p&&!dark&&p.abilities.captainCommands!==null&&p.offices.captainSeatId===p.self.seatId;
   if(p&&!dark){
    if(panel==='card'){
     privateArea.role=planetRolePresentation(p); privateArea.abilities=p.abilities;privateArea.knowledge={...p.knowledge,insiderSeatIds:[...p.knowledge.insiderSeatIds].sort()};
     privateArea.resources={ordinaryWeapons:p.self.ordinaryWeapons,roleActionSpent:p.self.roleActionSpent,movementSpent:p.self.movementSpent};
+    privateArea.promiseQuota=p.promiseQuota;
     privateArea.offers=canAct()?p.offers.filter(o=>['SUBMIT_CODE','ACTIVATE_SHIP_HACK','ENGINEER_SUPPRESS'].includes(o.type)&&phaseAllows(o.type)):[];
    }
    if(panel==='actions'){
-    privateArea.offers=canAct()?p.offers.filter(o=>phaseAllows(o.type)):[];privateArea.hackFeedback=p.hackFeedback;privateArea.captainCommands=p.abilities.captainCommands;privateArea.ownBallot=p.ownBallot;
+    privateArea.offers=canAct()?p.offers.filter(o=>phaseAllows(o.type)):[];
+    privateArea.actionContext={role:p.self.role,movementSpent:p.self.movementSpent,standardHackSpent:p.self.standardHackSpent,injectionsRemaining:p.abilities.injectionsRemaining};
     if(p.phase.kind==='BLACKOUT')privateArea.blackoutTargeting=p.blackoutTargeting;
+   }
+   if(panel==='captain'&&captain){
+    privateArea.captainCommands=p.abilities.captainCommands;
+    privateArea.offers=canAct()?p.offers.filter(o=>o.type==='CAPTAIN_RELEASE'||o.type==='CAPTAIN_EJECT'):[];
+   }
+   if(p.hackSession&&[p.hackSession.actorSeatId,p.hackSession.targetSeatId].includes(p.self.seatId)){
+    if(p.hackFeedback?.id===p.hackSession.id)privateArea.hackFeedback=p.hackFeedback;
+    const sides=offer('DECLARE_HACK_SIDE')?.declaredSides;
+    if(sides)privateArea.declarationSides=sides;
    }
    if(panel==='promises'){privateArea.promises=p.promises;privateArea.promiseQuota=p.promiseQuota;privateArea.offers=canAct()?p.offers.filter(o=>['OFFER_PROMISE','ACCEPT_PROMISE','DECLINE_PROMISE'].includes(o.type)&&offer(o.type)!==null):[];}
    if(panel==='windows'){privateArea.windows=ownPlanetWindows(p,{dark:isDark()});const shown=canAct()&&!isDark()?p.offers.filter(o=>o.type==='SHOW_WINDOW'):[];if(shown.length)privateArea.offers=shown;}
    if(panel==='navigation'){privateArea.navigation=p.privateNavigation;privateArea.offers=canAct()?p.offers.filter(o=>['CHOOSE_NAV_DIRECTION','CONFIRM_NAVIGATION'].includes(o.type)&&phaseAllows(o.type)):[];}
+   if(p.privateNavigation&&['NAV_SETTING','NAV_TIE'].includes(p.phase.kind)&&panel==='board')privateArea.navigation=p.privateNavigation;
+   const decision=p.phase.kind==='OFFICER_APPOINTMENT'&&p.offices.captainSeatId===p.self.seatId?'APPOINT_OFFICER'
+    :p.phase.kind==='PRE_TURN'&&p.offices.officerSeatId===p.self.seatId?'BLOCK_MOVE'
+    :p.privateNavigation?.tieChoice&&p.offices.officerSeatId===p.self.seatId?'CHOOSE_NAV_DIRECTION':null;
+   if(decision&&(panel==='board'||panel==='navigation'||draft?.type===decision)){const offered=offer(decision);privateArea.office={type:decision,targetSeatIds:offered?.targetSeatIds??[],enabled:canAct()&&!!offered};}
    if(panel==='hospital'){privateArea.panelAttemptSpent=p.abilities.panelAttemptSpent;if(p.abilities.panelRequest!==undefined)privateArea.panelRequest=p.abilities.panelRequest;privateArea.offers=canAct()?p.offers.filter(o=>o.type==='PANEL_CODE'&&phaseAllows(o.type)):[];}
   }
   let action:PlanetActionModel|null=null;
-  if(valid&&interactionOpen&&draft){action={type:draft.type,label:PLANET_ACTION_LABELS[draft.type],step:draft.step,selected:[...draft.selected],choices:[...draft.choices],prompt:draft.prompt,confirmation:draft.command?confirmationFor(draft.command):null,canConfirm:canAct()&&draft.step==='confirm'&&draft.command!==null};}
-  if(valid&&interactionOpen&&unsettled?.status==='sending'&&unsettled.request)action={type:unsettled.request.command.type,label:PLANET_ACTION_LABELS[unsettled.request.command.type],step:'sending',selected:[],choices:[],prompt:'Registering…',confirmation:null,canConfirm:false};
+  if(valid&&interactionOpen&&draft){action={type:draft.type,label:PLANET_ACTION_LABELS[draft.type],step:draft.step,selected:[...draft.selected],choices:[...draft.choices],prompt:draft.prompt,confirmation:draft.command?confirmationFor(draft.command):null,canConfirm:canAct()&&draft.step==='confirm'&&draft.command!==null&&commandAllowed(draft.command)};}
+  if(valid&&interactionOpen&&unsettled?.status==='sending'&&unsettled.request){
+   const command=unsettled.request.command;
+   action={type:command.type,label:PLANET_ACTION_LABELS[command.type],step:'sending',selected:draft?.type===command.type?[...draft.selected]:unsettled.retried&&command.type==='SCAN'?[command.targetSeatId]:[],choices:draft?.type===command.type?[...draft.choices]:[],prompt:'Registering…',confirmation:null,canConfirm:false,
+    ...(unsettled.retried?{retrying:true}:{}),...(command.type==='VOTE'?{ballotIntent:command.targetSeatId===null?'abstain':'vote'}:{})};
+  }
+  if(p&&interactionOpen&&feedback?.phaseId===p.phase.id){
+   const command=feedback.command;
+   if(!dark&&command.type==='SCAN'){
+    const scan=p.knowledge.scanResults.find(entry=>entry.round===p.round&&entry.targetSeatId===command.targetSeatId&&entry.guess===command.guess);
+    if(scan)privateArea.scanResult={...scan,blockedThroughRound:p.abilities.scanBlockedThroughRound};
+   }
+   if(command.type==='SUBMIT_CODE'&&p.self.role==='Hacker'&&p.abilities.codeAttempted)privateArea.codeResult=p.abilities.shipHackUnlocked;
+   if(!dark&&command.type==='ENGINEER_SUPPRESS'&&p.abilities.engineerCapture?.round===p.round)privateArea.engineerCapture=p.abilities.engineerCapture;
+  }
+  if(p&&!dark&&draft?.type==='SCAN')privateArea.scanTargets=offer('SCAN')?.targetSeatIds??[];
   if(p&&dark&&panel==='actions'){privateArea.blackoutTargeting=p.blackoutTargeting;privateArea.offers=canAct()?p.offers.filter(o=>['SELECT_BLACKOUT_SLOT','SUBMIT_CODE'].includes(o.type)&&offer(o.type)!==null):[];}
   if(p&&dark&&panel==='windows')privateArea.windows=[];
-  if(valid&&interactionOpen&&accepted)action={type:accepted.type,label:PLANET_ACTION_LABELS[accepted.type],step:'accepted',selected:[],choices:[],prompt:planetRegistrationText(accepted.type),confirmation:null,canConfirm:false};
+  const registered=accepted?.type??feedback?.command.type;
+  if(valid&&interactionOpen&&registered)action={type:registered,label:PLANET_ACTION_LABELS[registered],step:'accepted',selected:[],choices:[],prompt:planetRegistrationText(registered),confirmation:null,canConfirm:false};
+  const pendingCommand=interactionOpen&&shown&&player()?unsettled?.request?.command:null;
+  const recoveryType=pendingCommand?.type==='SCAN'&&!dark||pendingCommand?.type==='SUBMIT_CODE'||pendingCommand?.type==='PANEL_CODE'?pendingCommand.type:undefined;
   const currentBoard=dark?null:current?.board??null;
   return {
    ...(shown&&food?{food}:{}),
@@ -116,13 +159,15 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    phase:current?{id:current.phase.id,kind:current.phase.kind,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,nowMs:time.status==='synced'?time.serverNowMs:null,remainingMs:time.status==='synced'&&current.phase.endsAt!==null?Math.max(0,current.phase.endsAt-time.serverNowMs):null,trusted:time.status==='synced',expired:!valid}:null,
    offices:current?.offices??null,activeSeatId:current?.activeSeatId??null,talk:current?.hackSession??null,navigation:current?.navigation??null,result:current?.result??null,endReveal:current?.endReveal??null,lastTally:current?.lastTally??null,
    identities:current&&!dark?transport.identities?.().filter(i=>current.board.seats.some(s=>s.seatId===i.seatId))??[]:[],
-   panel:p||shown&&panel==='settings'?panel:'board',concealed:!visible,ownSeatId:binding?.seatId??null,
+   panel:p||shown&&(panel==='settings'||panel==='vote'&&ballotOpen())?panel:'board',concealed:!visible,ownSeatId:binding?.seatId??null,
    canPass:canAct()&&offer('PASS_TURN')!==null,canMove:canAct()&&offer('MOVE')!==null,moveRooms:canAct()?['Room A','Room B','Command Room'].filter(room=>offer('MOVE')?.slotIds.some(slot=>roomFor(slot)===room&&allowedSlot(slot,offer('MOVE')!))) as ('Room A'|'Room B'|'Command Room')[]:[],dark:!!dark,action,
+   ...(captain?{canOpenCaptain:true}:{}),
    ballot:current&&!dark?current.ballot:null,canVote:canAct()&&offer('VOTE')!==null,
    ownBallot:p&&!dark?p.ownBallot:null,promiseOfferCount:p&&!dark?p.promises.filter(x=>!x.accepted&&x.recipientSeatId===p.self.seatId&&x.offerStatus==='offered').length:0,
+   ...(p&&interactionOpen&&refusal?{refusal}:{}),
    privateArea:p&&Object.keys(privateArea).length?privateArea:null,
    presentation:current&&valid&&time.status==='synced'?{nowMs:time.serverNowMs,startedAt:current.phase.startedAt,endsAt:current.phase.endsAt,events:dark?[]:current.events,blackout:current.blackout,clone:panel==='card'&&p?p.abilities.clone:null}:null,
-   recovery:unsettled&&unsettled.status!=='sending'?{status:unsettled.status,canCheck:visible&&authValid()&&unsettled.status==='unknown',canRetry:visible&&canRetry()}:null,
+   recovery:unsettled&&unsettled.status!=='sending'?{status:unsettled.status,canCheck:visible&&authValid()&&unsettled.status==='unknown',canRetry:visible&&canRetry(),...(recoveryType?{type:recoveryType}:{}),...(pendingCommand?.type==='SCAN'&&!dark?{targetSeatId:pendingCommand.targetSeatId}:{})}:null,
   };
  }
  async function syncTime(){
@@ -149,7 +194,11 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  function tick(){
   if(disposed||!visible)return;
   if(!authValid()){invalidate('Your signed-in identity changed. Reconnect this seat.',true);unsubscribe?.();unsubscribe=null;return;}
-  if(!usable())clearPrivate();else if(draft&&(!offer(draft.type)||draft.command&&!commandAllowed(draft.command)))draft=null;
+  if(!usable()){
+   const keepBallot=fresh&&panel==='vote'&&ballotOpen();
+   clearPrivate();
+   if(keepBallot)panel='vote';
+  }else pruneDraft();
   scheduleTick();emit();if(reading().status!=='synced'||ports.clock.now()-lastSync>15_000)void syncTime();
  }
  function receive(snapshot:PlanetSnapshot){
@@ -178,9 +227,9 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   if(accepted&&(next.viewRevision>accepted.revision||next.phase.id!==accepted.phaseId))accepted=null;
   if(next.blackout&&frozen?.id!==next.blackout.windowId)frozen={id:next.blackout.windowId,board:next.board};
   if(!next.blackout)frozen=null;
-  if(!panelRejection||panelRejection.phaseId!==next.phase.id||panelRejection.revision!==next.viewRevision){panelRejection=null;message=null;}
+  if(!panelRejection||panelRejection.phaseId!==next.phase.id||panelRejection.revision!==next.viewRevision){panelRejection=null;message=refusal?.text??null;}
   view=next;food=nextFood?.publicView;fresh=true;connecting=false;failed=false;
-  if(draft&&(!offer(draft.type)||draft.command&&!commandAllowed(draft.command)))draft=null;
+  pruneDraft();
   scheduleTick();emit();
  }
  function listen(){
@@ -209,11 +258,13 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    binding=next;loadRecovery();await syncTime();if(disposed||token!==generation)return;listen();tick();
   }catch{if(!disposed)invalidate('Authentication is unavailable. Reconnect this seat.',true);}
  }
- function begin(type:PlanetCommandType){
+ function begin(type:PlanetCommandType,{manualCode=false}={}){
   if(!canAct()||!offer(type))return;
+  clearRefusal();feedback=null;
   if(panelRejection){panelRejection=null;message=null;}
   const p=player()!,o=offer(type)!;interactionOpen=true;
   draft={type,phaseId:p.phase.id,step:'confirm',selected:[],choices:[],prompt:PLANET_ACTION_LABELS[type],command:null};
+  if(type==='SUBMIT_CODE')draft.manualCode=manualCode;
   if(simpleCommands.has(type))draft.command=PlanetCommandSchema.parse({type});
   else if(type==='MOVE'){
    draft.step='targets';draft.prompt='Choose a room, then an empty position. Repositioning also spends your move.';
@@ -242,25 +293,30 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  function finish(command:unknown){
   const parsed=PlanetCommandSchema.safeParse(command);
   if(!draft||!parsed.success||!commandAllowed(parsed.data)){draft=null;message='That choice is no longer offered.';emit();return;}
-  draft.command=parsed.data;draft.step='confirm';draft.choices=[];draft.prompt='Review before registering.';emit();
+  draft.command=parsed.data;draft.step='confirm';
+  if(!editable.has(draft.type))draft.choices=[];
+  draft.prompt='Review before registering.';emit();
  }
  function choose(value:string){
   if(!canAct()||!draft||!draft.choices.some(c=>c.value===value))return;
-  const d=draft,p=player()!,o=offer(d.type)!;
+  const d=draft,p=player()!,o=offer(d.type);if(!o)return;
+  clearRefusal();
   if(d.type==='MOVE'){
    if(d.step==='targets'){d.selected=[value];d.step='slots';d.prompt=`Choose an empty position in ${value}.`;d.choices=o.slotIds.filter(s=>roomFor(s)===value&&allowedSlot(s,o)).map(v=>({value:v,label:v}));emit();return;}
    return finish({type:d.type,destination:d.selected[0],slotId:value});
   }
   if(d.type==='SELECT_BLACKOUT_SLOT')return finish({type:d.type,windowId:p.blackoutTargeting!.windowId,slotId:value});
   if(d.type==='CHOOSE_NAV_DIRECTION')return finish({type:d.type,direction:value});
-  if(d.type==='DECLARE_HACK_SIDE')return finish({type:d.type,declaredSide:value});
+  if(d.type==='DECLARE_HACK_SIDE'){d.selected=[value];return finish({type:d.type,declaredSide:value});}
   if(d.type==='SCAN'){
    if(d.step==='targets'){d.selected=[value];d.step='faction';d.prompt='Choose a faction guess.';d.choices=['Blue','Red','Alien'].map(v=>({value:v,label:v}));emit();return;}
-   return finish({type:d.type,targetSeatId:d.selected[0],guess:value});
+   d.selected=[d.selected[0]!,value];return finish({type:d.type,targetSeatId:d.selected[0],guess:value});
   }
   if(d.type==='SUPPLY'||d.type==='SUBMIT_CODE'){
-   if(d.selected.includes(value))d.selected=d.selected.filter(x=>x!==value);else d.selected.push(value);
-   if(d.selected.length===(d.type==='SUPPLY'?2:4))return finish(d.type==='SUPPLY'?{type:d.type,targetSeatIds:d.selected}:{type:d.type,seatIds:d.selected});
+   if(d.selected.includes(value))d.selected=d.selected.filter(x=>x!==value);
+   else if(d.selected.length<(d.type==='SUPPLY'?2:4))d.selected.push(value);
+   if(!d.manualCode&&d.selected.length===(d.type==='SUPPLY'?2:4))return finish(d.type==='SUPPLY'?{type:d.type,targetSeatIds:d.selected}:{type:d.type,seatIds:d.selected});
+   d.command=null;d.step='targets';
    emit();return;
   }
   if(d.type==='OFFER_PROMISE'){
@@ -276,8 +332,14 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   }
   if(d.type==='ACCEPT_PROMISE'||d.type==='DECLINE_PROMISE')return finish({type:d.type,promiseId:value});
   if(d.type==='PANEL_CODE'){d.selected=[value];return finish({type:d.type,doctorSeatId:value});}
-  if(d.type==='VOTE')return finish({type:d.type,targetSeatId:value==='abstain'?null:value});
-  if(targetCommands.has(d.type))return finish({type:d.type,targetSeatId:value});
+  if(d.type==='VOTE'){if(value!=='abstain')d.selected=[value];return finish({type:d.type,targetSeatId:value==='abstain'?null:value});}
+  if(targetCommands.has(d.type)){if(editable.has(d.type))d.selected=[value];return finish({type:d.type,targetSeatId:value});}
+ }
+ function reviewCode(review:boolean){
+  if(!canAct()||draft?.type!=='SUBMIT_CODE'||!draft.manualCode)return;
+  clearRefusal();
+  if(review&&draft.selected.length===4)return finish({type:'SUBMIT_CODE',seatIds:draft.selected});
+  if(!review){draft.step='targets';draft.command=null;draft.prompt='Choose four distinct original player numbers.';emit();}
  }
  function commandAllowed(c:PlanetCommand):boolean{
   const p=player(),o=offer(c.type);if(!p||!o)return false;
@@ -308,11 +370,19 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   if(receipt.status==='rejected'&&receipt.code==='NO_INJECTION'&&(!planetHasPrivateFeedback(view?.versions)||item.request&&item.request.command.type!=='PANEL_CODE'))return false;
   panelRejection=receipt.status==='rejected'&&receipt.code==='NO_INJECTION'&&interactionOpen&&view?{phaseId:view.phase.id,revision:view.viewRevision}:null;
   try{ports.unresolved.clear();}catch{storageBlocked=true;}
-  unsettled=null;draft=null;
+  unsettled=null;
   if(receipt.status==='accepted'){
+   draft=null;refusal=undefined;
+   if(view?.phase.id===item.context.phaseId&&item.request&&interactionOpen&&feedbackCommands.has(item.request.command.type))feedback={phaseId:item.context.phaseId,command:item.request.command};
    if(view?.phase.id===item.context.phaseId&&view.viewRevision<=item.revision&&item.request)accepted={revision:item.revision,phaseId:item.context.phaseId,type:item.request.command.type};
-   message=item.request?planetRegistrationText(item.request.command.type):'Registered. The authoritative view determines the outcome.';
-  }else message=receipt.code==='NO_INJECTION'&&interactionOpen?'No injection was available. Your panel attempt was not spent.':receipt.code==='PHASE_CLOSED'?'The server closed that phase.':'The server did not allow that command.';
+   message=item.request?planetRegistrationText(item.request.command.type):'Registered. Waiting for the game to confirm.';
+  }else{
+   const type=item.request?.command.type??null;
+   const current=interactionOpen&&usable()&&view?.phase.id===item.context.phaseId;
+   if(!current||draft?.type!==type||receipt.code!=='NOT_ALLOWED')draft=null;
+   message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now':receipt.code==='PHASE_CLOSED'?'The server closed that phase.':'The server did not allow that command.';
+   if(current&&(type!==null&&editable.has(type)||receipt.code==='NO_INJECTION'))refusal={type,code:receipt.code,text:message};
+  }
   emit();return true;
  }
  async function send(item:Unsettled){
@@ -330,7 +400,9 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   const {protocolVersion,matchId,phaseId,commandId}=request;
   const context={protocolVersion,matchId,phaseId,commandId};
   try{ports.unresolved.save(JSON.stringify({...context,ownerUid:binding!.uid,seatId:binding!.seatId}));}catch{storageBlocked=true;message='Command recovery could not be saved. Nothing was sent.';emit();return;}
-  const item:Unsettled={context,request,revision:view!.viewRevision,status:'sending'};unsettled=item;draft=null;message='Registering…';emit();await send(item);
+  const item:Unsettled={context,request,revision:view!.viewRevision,status:'sending'};
+  unsettled=item;refusal=undefined;if(!editable.has(request.command.type))draft=null;
+  message='Registering…';emit();await send(item);
  }
  async function checkReceipt(){
   const item=unsettled;if(!item||item.status!=='unknown'||!authValid()||!visible)return;
@@ -341,11 +413,11 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   if(disposed||unsettled!==item)return;item.status='unknown';message='The original receipt is still unavailable. No replacement command is permitted.';emit();
  }
  function canRetry(){return !!unsettled?.request&&unsettled.status==='unknown'&&usable()&&view?.phase.id===unsettled.context.phaseId;}
- async function retry(){if(!canRetry())return;const item=unsettled!;item.status='sending';emit();await send(item);}
+ async function retry(){if(!canRetry())return;const item=unsettled!;item.status='sending';item.retried=true;emit();await send(item);}
  return {
-  start,getModel,subscribe(listener){listeners.add(listener);listener(getModel());return()=>listeners.delete(listener);},begin,choose,showDrawing,confirm,checkReceipt,retry,
-  openPanel(next){if(!usable()||!player()&&next!=='settings')return;panel=next;draft=null;interactionOpen=false;emit();},
-  dismiss(){draft=null;panel='board';interactionOpen=false;if(panelRejection){panelRejection=null;message=null;}emit();},
+  start,getModel,subscribe(listener){listeners.add(listener);listener(getModel());return()=>listeners.delete(listener);},begin,choose,reviewCode,showDrawing,confirm,checkReceipt,retry,
+  openPanel(next){if(!usable()||!player()&&next!=='settings'||next==='captain'&&(isDark()||!player()?.abilities.captainCommands))return;clearRefusal();panel=next;draft=null;feedback=null;interactionOpen=false;emit();},
+  dismiss(){clearRefusal();clearPrivate();if(panelRejection){panelRejection=null;message=null;}emit();},
   setVisible(next){
    if(visible===next||disposed)return;visible=next;generation++;clearPrivate();clock.invalidate();fresh=false;frozen=null;if(panelRejection){panelRejection=null;message=null;}
    unsubscribe?.();unsubscribe=null;if(timer!==null)ports.scheduler.clearTimeout(timer);timer=null;emit();

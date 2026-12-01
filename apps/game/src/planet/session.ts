@@ -20,6 +20,7 @@ export type PlanetSessionAction=SessionAction extends infer R ? R extends {reque
 export interface PlanetSessionModel {
  readonly mode:PlanetServiceConnection['mode'];readonly connection:'connecting'|'live'|'stale'|'error';readonly message:string|null;
  readonly matchId:string|null;readonly roomCode:string|null;readonly status:PlanetSessionSnapshot['status']|null;
+ readonly matchViewKind:NonNullable<PlanetSessionSnapshot['publicView']>['phase']['kind']|null;
  readonly versions:PlanetSessionSnapshot['versions']|null;
  readonly isHost:boolean;readonly selfSeatId:PlanetSessionSnapshot['selfSeatId'];readonly playerCount:7|8|9|null;
  readonly members:PlanetSessionSnapshot['members'];readonly pendingAdmissions:PlanetSessionSnapshot['pendingAdmissions'];
@@ -96,7 +97,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  function getModel():PlanetSessionModel{
   const s=admitted()?snapshot:null,t=clock.read(),remaining=s?.setup&&t.status==='synced'?s.setup.endsAt-t.serverNowMs:null;
   const own=s?.members.find(m=>m.seatId===s.selfSeatId);
-  return {mode:connection.mode,connection:connectionState,message,matchId,versions:s?.versions??null,roomCode:s?.roomCode??null,status:s?.status??null,isHost:s?.isHost??false,selfSeatId:s?.selfSeatId??null,playerCount:s?.playerCount??null,
+  return {mode:connection.mode,connection:connectionState,message,matchId,matchViewKind:(s?.selfSeatId?s.playerView:s?.publicView)?.phase.kind??null,versions:s?.versions??null,roomCode:s?.roomCode??null,status:s?.status??null,isHost:s?.isHost??false,selfSeatId:s?.selfSeatId??null,playerCount:s?.playerCount??null,
    members:s?.members??[],pendingAdmissions:s?.isHost?s.pendingAdmissions:[],setup:s?.setup??null,setupFlowVersion:s?.setupFlowVersion??null,setupClock:admitted()?t:{status:'unsynced'},remainingMs:remaining===null?null:Math.max(0,remaining),
    canChoose:!!s&&s.status==='choosing'&&!!own&&t.status==='synced'&&remaining!==null&&remaining>t.uncertaintyMs&&!busy&&!uncertain,
    canReady:!!s&&s.status==='reading'&&!!own&&!own.ready&&t.status==='synced'&&remaining!==null&&remaining<=-t.uncertaintyMs&&!busy&&!uncertain,

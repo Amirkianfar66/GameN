@@ -48,7 +48,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const libraryAssets=createPlanetLibraryAssets(document);
  // Uniform art loading never holds admission, recovery, Ready eligibility or the server clock.
  const commonArt=loadArt('player',document).catch(()=>{});
- let game=null,renderer=null,gameRoot=null,terminalReturn=null,key=null,model=null,disposed=false,hostOpen=false,abortConfirm=false,unsubscribe=null,roleOpen=false,lastStatus=null,sessionKey=null,entryMode='join';
+ let game=null,renderer=null,gameRoot=null,key=null,model=null,disposed=false,hostOpen=false,abortConfirm=false,unsubscribe=null,roleOpen=false,lastStatus=null,sessionKey=null,entryMode='join';
  let setupSettings=false,recoveryShown=false,hostState=null,food=null,foodPublic=null,foodAssets=null;
  const entryDraft={roomCode:'',displayName:'',kind:'player'};
  const el=(tag,text=null)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;return n;};
@@ -59,8 +59,15 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const foodRecoveryStore=binding=>stores.food?.(binding)??store(`mothership:planet:food:${JSON.stringify([binding.uid,binding.matchId,binding.seatId])}`);
  const hasSavedFood=()=>{if(!planetHasFood(model?.versions)||!model.selfSeatId)return false;const binding=foodBinding();try{const raw=foodRecoveryStore(binding).load();return raw!==null&&readFoodRecovery(raw,binding).entries.length>0;}catch{return true;}};
  const hasCommandRecovery=()=>{try{return foodPending()||hasSavedFood()||ports.unresolved.load()!==null||!!game?.getModel().recovery||game?.getModel().action?.step==='sending';}catch{return true;}};
- const canReturnToLobby=()=>{const s=session.getModel(),g=game?.getModel();return !foodPending()&&s.canReturnToLobby&&(!g||g.connection==='live'&&!g.concealed&&g.phase?.trusted&&!g.recovery&&g.action?.step!=='sending');};
- function returnButton(){const b=button('Return to lobby',()=>{if(!canReturnToLobby())return;entryMode='join';hostOpen=false;abortConfirm=false;roleOpen=false;Object.assign(entryDraft,{roomCode:'',displayName:'',kind:'player'});try{food?.recovery.clear();}catch{return;}session.returnToLobby();});b.id='planet-return-lobby';b.className='planet-return-lobby';return b;}
+ const canReturnToLobby=()=>{const s=session.getModel(),g=game?.getModel();return !foodPending()&&s.canReturnToLobby&&(!g||s.status==='aborted'&&s.matchViewKind===null||g.connection==='live'&&!g.concealed&&g.phase?.trusted&&!g.recovery&&g.action?.step!=='sending');};
+ function returnToLobby(){
+  if(!canReturnToLobby())return;
+  entryMode='join';hostOpen=false;abortConfirm=false;roleOpen=false;
+  Object.assign(entryDraft,{roomCode:'',displayName:'',kind:'player'});
+  try{food?.recovery.clear();}catch{return;}
+  session.returnToLobby();
+ }
+ function returnButton(){const b=button('Return to lobby',returnToLobby);b.id='planet-return-lobby';b.className='planet-return-lobby';return b;}
  function createRoleCard(value,own){
   const look=planetRoleLook(value.role,value.faction),card=el('article');card.className='ms-role-card ms-role-card--full';card.dataset.device=look.device??'';card.dataset.team=value.faction.toLowerCase();
   if(own?.characterId){card.dataset.character=own.characterId;card.style.setProperty('--ms-role-person',crewPortraitVariable(own.characterId,model.versions));}
@@ -140,7 +147,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   if(model.recoveryCode){const recovery=el('section');recovery.className='planet-recovery-secret';recovery.setAttribute('aria-label','Private seat recovery');const match=el('p',`Match ID: ${model.matchId}`);match.id='planet-issued-match-id';recovery.append(match,button(recoveryShown?'Hide recovery code':'Reveal recovery code',()=>{recoveryShown=!recoveryShown;sessionKey=null;renderer?.settingsChanged();if(!game)render(model);}));if(recoveryShown){const code=el('p',model.recoveryCode);code.id='planet-issued-recovery-code';recovery.append(code);}parent.append(recovery);}
  }
  function updateTimer(){const t=document.getElementById('planet-setup-timer');if(t)t.textContent=model.remainingMs===null?'':model.status==='reading'?model.remainingMs>0?model.setupFlowVersion===3&&model.setupClock.status==='synced'?`${model.setupClock.serverNowMs<model.setup.roleFilmStartsAt?'Role card':'Role film'} · ${Math.ceil(model.remainingMs/1000)}s`:`Read for ${Math.ceil(model.remainingMs/1000)}s`:'Ready when you are':`${Math.ceil(model.remainingMs/1000)}s`;}
- function disposeGame(){food?.dispose();food=null;foodPublic?.dispose();foodPublic=null;renderer?.dispose();renderer=null;game?.dispose();game=null;terminalReturn=null;}
+ function disposeGame(){food?.dispose();food=null;foodPublic?.dispose();foodPublic=null;renderer?.dispose();renderer=null;game?.dispose();game=null;}
  function connectFood(surface){
   if(!planetHasFood(model.versions))return;
   if(surface==='display'){const host=el('div');gameRoot.append(host);foodPublic=mountFoodPublic(host,game);return;}
@@ -152,20 +159,20 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   if(disposed)return;model=next;if(planetHasFood(model.versions)&&!foodAssets){foodAssets=createFoodAssets(document);void foodAssets.load();}setCrewPictureSurface(root,model.versions);libraryAssets.setVersions(model.versions);
   if(!model.ownRole)roleOpen=false;
   pregame.update(model,{visible:document.visibilityState==='visible',focused:document.hasFocus(),uid:connection.currentUid()});presentation.sync();
-  if(terminalReturn)terminalReturn.hidden=!canReturnToLobby();
-  const running=['running','finished'].includes(model.status),surface=model.selfSeatId?'player':'display';
+  const running=['running','finished'].includes(model.status)||model.status==='aborted'&&model.matchViewKind==='ABORTED',surface=model.selfSeatId?'player':'display';
   if(running){
    const nextKey=`${model.matchId}:${surface}:${model.selfSeatId}${planetHasFood(model.versions)?`:${connection.currentUid()}`:''}`;
    if(key!==nextKey){
     disposeGame();root.className='planet-container';root.replaceChildren();gameRoot=el('div');root.append(gameRoot);key=nextKey;
-    game=createPlanetController(session.gameTransport(surface),ports,{matchId:model.matchId,surface});terminalReturn=returnButton();terminalReturn.hidden=true;
+    game=createPlanetController(session.gameTransport(surface),ports,{matchId:model.matchId,surface});
     // The shell's Retry reads the session again at once, as the lobby's Reconnect does.
-    renderer=mountPlanetRenderer(gameRoot,game,{cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],terminalAction:terminalReturn,reconnect:()=>void session.refresh(),
+    renderer=mountPlanetRenderer(gameRoot,game,{cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],returnToLobby:{activate:returnToLobby,enabled:canReturnToLobby},reconnect:()=>void session.refresh(),
      food:planetHasFood(model.versions)?{openTasks:()=>food?.openTasks()}:null,
      settings:parent=>{preferences.controls(parent);if(model.isHost&&!game?.getModel().dark)hostControls(parent);}});
     connectFood(surface);void game.start();
    }
-   food?.refresh();
+   if(model.status==='aborted')food?.detach();else food?.refresh();
+   if(model.status==='finished'||model.status==='aborted')renderer?.terminalChanged();
    const nextHostState=JSON.stringify([model.isHost,model.busy,model.uncertain,model.recoveryCode,model.pendingAdmissions,model.status,abortConfirm]);if(nextHostState!==hostState){hostState=nextHostState;recoveryShown=false;renderer?.settingsChanged();}return;
   }
   // A stale/hidden session does not discard a command's controller or recovery identifiers.
@@ -173,7 +180,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   if(model.status==='aborted'&&hasCommandRecovery()){
    // An abort closes gameplay, but the original command receipt remains readable.
    // Keep its controller, or reconstruct it from UID-bound identifiers after reload.
-   food?.detach();foodPublic?.dispose();foodPublic=null;renderer?.dispose();renderer=null;terminalReturn=null;
+   food?.detach();foodPublic?.dispose();foodPublic=null;renderer?.dispose();renderer=null;
    if(!game){key=`${model.matchId}:${surface}:${model.selfSeatId}`;gameRoot=el('div');game=createPlanetController(session.gameTransport(surface),ports,{matchId:model.matchId,surface});connectFood(surface);food?.detach();void game.start();}
   }else if(key){disposeGame();key=null;}
   if(lastStatus!==model.status){roleOpen=false;lastStatus=model.status;}

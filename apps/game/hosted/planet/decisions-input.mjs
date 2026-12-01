@@ -1,0 +1,89 @@
+import {ballotBar,ballotSheet,resultBar} from '../../../../design/phone-ui/components/vote/vote.mjs';
+import {officeDecisionsSheet} from '../../../../design/phone-ui/components/office-decisions/office-decisions.mjs';
+
+const seatNumber = id => id ? Number(id.slice(5)) : null;
+export const decisionSeatId = number => `seat-${number}`;
+const ballotPhase = kind => kind === 'CAPTAIN_ELECTION' || kind === 'JAIL_VOTE';
+const navigationPhase = kind => kind === 'NAV_SETTING' || kind === 'NAV_TIE';
+
+function roster(model) {
+  return (model.board?.seats ?? []).map(({seatId}) => {
+    const identity = model.identities.find(person => person.seatId === seatId);
+    return {seat: seatNumber(seatId), name: identity?.displayName || `Player ${seatNumber(seatId)}`, character: identity?.characterId ?? null};
+  });
+}
+
+function common(model, {status, reducedMotion}) {
+  return {status, reducedMotion, viewer: seatNumber(model.ownSeatId), versions: model.versions};
+}
+
+function voteInput(model, opts) {
+  const action = model.action?.type === 'VOTE' ? model.action : null;
+  const offered = model.ballot.eligibleTargets;
+  const own = model.ownBallot?.phaseId === model.phase.id ? model.ownBallot : null;
+  const busy = action?.step === 'sending' ? action.ballotIntent : null;
+  return {
+    ...common(model, opts),
+    kind: model.phase.kind === 'JAIL_VOTE' ? 'jail' : 'captain',
+    roster: roster(model).map(person => ({...person, candidate: offered.includes(decisionSeatId(person.seat))})),
+    mode: model.phase.expired ? 'closed' : model.canVote || busy || own ? 'open' : 'cannot',
+    selected: offered.includes(action?.selected[0]) ? seatNumber(action.selected[0]) : null,
+    own: own ? own.targetSeatId ? {seat: own.targetSeatId} : {abstained:true} : null,
+    busy: busy ?? null,
+    interactive: model.canVote,
+    reason: model.refusal?.type === 'VOTE' ? model.refusal.text : null,
+  };
+}
+
+export function matchDecision(model, opts) {
+  if (opts.status !== 'live' || !model.phase || !model.board || model.surface !== 'player'
+      || !model.ownSeatId || model.dark || model.recovery) return null;
+  const kind = model.phase.kind;
+  if (ballotPhase(kind) && model.ballot && (model.panel === 'vote' || model.action?.type === 'VOTE')) {
+    const input = voteInput(model, opts);
+    return {name:'ballot', key:model.phase.id, input, frame:{...ballotSheet(input), kind:'ballot'}};
+  }
+  if (model.phase.expired || model.panel === 'settings') return null;
+  const seats = roster(model), offices = {
+    captain:seatNumber(model.offices?.captainSeatId),
+    officer:seatNumber(model.offices?.officerSeatId),
+  };
+  const viewer = seatNumber(model.ownSeatId), office = model.privateArea?.office;
+  const navigation = model.privateArea?.navigation;
+  const action = office?.type === model.action?.type ? model.action : null;
+  const blocked = seats.find(person => person.seat === seatNumber(model.offices?.blockedSeatId));
+  let view;
+  if (kind === 'OFFICER_APPOINTMENT' && offices.captain) view = viewer === offices.captain ? 'appoint' : 'appointing';
+  else if (kind === 'PRE_TURN' && viewer === offices.officer && opts.skippedBlock !== model.phase.id && (office?.targetSeatIds.length || blocked)) view = blocked ? 'blocked' : 'block';
+  else if (navigation && !navigation.confirmation && (navigationPhase(kind) || model.panel === 'navigation')) view = 'navigation';
+  if (!view) return null;
+  const choices = office?.targetSeatIds.map(seatNumber) ?? [];
+  const picked = seatNumber(action?.selected[0]);
+  const input = {
+    ...common(model, opts), view, seats, offices, choices, chosen: choices.includes(picked) ? picked : null,
+    captain: seats.find(person => person.seat === offices.captain) ?? null,
+    blocked: blocked ?? null,
+    command: {
+      enabled: !!office?.enabled, busy: action?.step === 'sending',
+      reason: model.refusal?.type === office?.type ? model.refusal?.text : null,
+    },
+    navigation:view === 'navigation' ? {position: navigation.position, direction: navigation.direction,
+      tie:navigation.tieChoice && office?.type === 'CHOOSE_NAV_DIRECTION', confirmation:false, next:null} : null,
+  };
+  return {name:'office', key:model.phase.id, input, frame:{...officeDecisionsSheet(input), kind:'office'}};
+}
+
+export function ballotTitle(model, opts) {
+  return opts.status === 'live' && ballotPhase(model.phase?.kind) && model.ballot && model.board
+    ? ballotBar(voteInput(model, opts)) : null;
+}
+
+export function voteResult(model, opts) {
+  if (opts.status !== 'live' || model.dark || model.phase?.kind !== 'VOTE_RESULT'
+      || model.phase.expired || !model.lastTally || !model.board || !model.ballot) return null;
+  const tally = model.lastTally;
+  const candidates = new Set([...model.ballot.eligibleTargets, ...Object.keys(tally.counts)]);
+  const input = {...common(model, opts), tally, round:model.round,
+    roster:roster(model).map(person => ({...person, candidate:candidates.has(decisionSeatId(person.seat))}))};
+  return {key:model.phase.id, input, bar:resultBar(input)};
+}
