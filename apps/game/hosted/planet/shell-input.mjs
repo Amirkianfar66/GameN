@@ -163,13 +163,14 @@ export function shellPhaseFacts(model){
  const kind=model.phase?.kind??null,player=model.surface==='player',offices=model.offices??null,action=model.action?.type??null;
  const held=player&&model.ownSeatId?offices?.captainSeatId===model.ownSeatId?'captain':offices?.officerSeatId===model.ownSeatId?'officer':null:null;
  const blackout=model.presentation?.blackout??null;
+ const navigation=model.privateArea?.navigation;
+ const setting=kind==='NAV_SETTING'&&navigation&&!navigation.confirmation;
  return {
   own:player&&!!OWN_ACTION[kind]&&action===OWN_ACTION[kind],
   chooser:offices?.captainSeatId?{name:person(model,offices.captainSeatId).name}:null,
   hasOfficer:!!offices?.officerSeatId,blocked:!!offices?.blockedSeatId,
   dark:!!model.dark,lightsOutMs:!model.dark&&blackout&&Number.isFinite(model.presentation.nowMs)?blackout.previewEndsAt-model.presentation.nowMs:null,
-  office:held&&(model.panel==='navigation'||NAVIGATION_ACTIONS.includes(action)||
-   kind==='NAV_SETTING'&&model.privateArea?.navigation)?held:null,
+  office:held&&(model.panel==='navigation'||NAVIGATION_ACTIONS.includes(action)||setting)?held:null,
  };
 }
 
