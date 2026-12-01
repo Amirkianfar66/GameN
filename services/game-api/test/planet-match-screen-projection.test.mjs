@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {PLANET_FOOD_TASK_ENGINE_PROFILE,PlanetSessionSnapshotSchema} from '@mothership/contracts';
+import {PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_PHONE_ENGINE_PROFILE,PlanetSessionSnapshotSchema} from '@mothership/contracts';
 import {planetWorldDriver} from '../../../packages/engine/test/planet-world-helper.mjs';
 import {runNativeFoodWorkersThrough} from './planet-food-native-service-control.mjs';
-import {adoptNativePlanetState,denied,ok,planetServiceHarness} from './planet-service-helper.mjs';
+import {adoptNativePlanetState,denied,ok,planetServiceHarness,startPlanetHarness} from './planet-service-helper.mjs';
 import {navigationControl} from './planet-service-controls.mjs';
 import {enterTimedPlanetBoarding} from './planet-timed-reading-helper.mjs';
 
@@ -168,4 +168,94 @@ test('Food service applies the requested projection on ordered and fast reads', 
   assert.deepEqual(fast.playerView.ballot, ordered.publicView.ballot);
   assert.equal(fast.playerView.self.seatId, fast.foodPlayerView.seatId);
   await assertLegacySnapshot(h, h.players[0], fast);
+});
+
+test('an opted-in abort preserves current audiences, public publication and seat recovery', async () => {
+  const h = await planetServiceHarness({humans: 7, engineProfile: PLANET_BLACKOUT_ENGINE_PROFILE});
+  const pending = h.nextId();
+  await h.admission(pending, 'player', 'Pending');
+  ok(await h.approve(await h.admission(h.display, 'display', 'Table')));
+  await startPlanetHarness(h);
+  await h.deadline();
+
+  const lostUid = h.players[0];
+  const beforeMove = await h.read(lostUid);
+  const own = beforeMove.playerView.board.seats.find(seat => seat.seatId === 'seat-1');
+  const slotId = beforeMove.playerView.offers.find(offer => offer.type === 'MOVE').slotIds[0];
+  const destination = slotId.startsWith('A') ? 'Room A' : 'Room B';
+  const move = ok((await h.command(lostUid, {type: 'MOVE', destination, slotId})).response);
+  assert.equal(move.receipt.status, 'accepted');
+  const previous = await h.read(h.display);
+  assert.equal(previous.publicView.board.seats.find(seat => seat.seatId === own.seatId).slotId, own.slotId);
+  assert.notEqual(slotId, own.slotId);
+
+  const issued = ok(await h.operation(h.host, 'issueRecovery', {matchId: h.matchId, seatId: 'seat-1'}));
+  ok(await h.operation(h.host, 'abort', {matchId: h.matchId}));
+  const oldSeat = ok(await readMatchScreens(h, lostUid));
+  assert.equal(oldSeat.status, 'aborted');
+  assert.equal(oldSeat.publicView.phase.kind, 'ABORTED');
+  assert.equal(oldSeat.publicView.phase.endsAt, null);
+  assert.deepEqual(oldSeat.publicView.result, {winner: null, reason: 'ABORTED', alienCoWinner: false});
+  assert.deepEqual(oldSeat.publicView.board, previous.publicView.board);
+  assert.deepEqual(oldSeat.publicView.events, previous.publicView.events);
+  assert.equal(oldSeat.publicView.endReveal, null);
+  assert.equal(oldSeat.playerView.self.seatId, 'seat-1');
+  assert.equal(oldSeat.playerView.board.seats.find(seat => seat.seatId === own.seatId).slotId, slotId);
+  assert.equal(oldSeat.playerView.endReveal, null);
+  assert.deepEqual(oldSeat.playerView.offers, []);
+  assert.equal(oldSeat.playerView.ownBallot, null);
+  for (const uid of [h.host, h.display]) {
+    const table = ok(await readMatchScreens(h, uid));
+    assert.deepEqual(table.publicView, oldSeat.publicView);
+    assert.equal(table.playerView, null);
+  }
+
+  const recoveredUid = h.nextId();
+  ok(await h.operation(recoveredUid, 'redeemRecovery', {matchId: h.matchId, recoveryCode: issued.recoveryCode}));
+  h.reload();
+  const recovered = ok(await readMatchScreens(h, recoveredUid));
+  assert.deepEqual(recovered.publicView, oldSeat.publicView);
+  assert.deepEqual(recovered.playerView, oldSeat.playerView);
+  denied(await readMatchScreens(h, lostUid));
+  denied(await readMatchScreens(h, h.nextId()));
+  const pendingSnapshot = ok(await readMatchScreens(h, pending));
+  assert.equal(pendingSnapshot.admission.status, 'closed');
+  assert.equal(pendingSnapshot.publicView, null);
+  assert.equal(pendingSnapshot.playerView, null);
+  const legacy = await h.read(recoveredUid);
+  assert.equal(legacy.status, 'aborted');
+  assert.equal(legacy.publicView, null);
+  assert.equal(legacy.playerView, null);
+});
+
+for (const [engineVersion, engineProfile] of [
+  ['planet-game-1.1.0', undefined],
+  ['planet-game-1.2.0', PLANET_PHONE_ENGINE_PROFILE],
+]) test(`${engineVersion}: opted-in abort keeps the session-only historical response`, async () => {
+  const h = await startPlanetHarness(await planetServiceHarness({humans: 7, engineProfile}));
+  ok(await h.operation(h.host, 'abort', {matchId: h.matchId}));
+  const native = await h.current();
+  assert.equal(native.state.versions.engineVersion, engineVersion);
+  assert.equal(native.state.phase.kind, 'ABORTED');
+  const snapshot = ok(await readMatchScreens(h, h.players[0]));
+  assert.equal(snapshot.status, 'aborted');
+  assert.equal(snapshot.publicView, null);
+  assert.equal(snapshot.playerView, null);
+});
+
+test('an opted-in setup abort never publishes the prepared deal', async () => {
+  const h = await planetServiceHarness({engineProfile: PLANET_BLACKOUT_ENGINE_PROFILE});
+  ok(await h.operation(h.host, 'beginSetup', {matchId: h.matchId}));
+  await h.deadline();
+  const prepared = await h.current();
+  assert.equal(prepared.status, 'reading');
+  assert.ok(prepared.preparedState);
+  assert.equal(prepared.state, null);
+  ok(await h.operation(h.host, 'abort', {matchId: h.matchId}));
+  h.reload();
+  const snapshot = ok(await readMatchScreens(h, h.players[0]));
+  assert.equal(snapshot.status, 'aborted');
+  assert.equal(snapshot.privateRole, null);
+  assert.equal(snapshot.publicView, null);
+  assert.equal(snapshot.playerView, null);
 });
