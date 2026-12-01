@@ -310,7 +310,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     const key = `${name}:tile`;
     if (holder.dataset.icon === key) return;
     const node = el('span', 'ms-ps-tab-pt', { 'aria-hidden': 'true', 'data-tile': '' });
-    node.append(painted(iconTileSvg(name, { className: 'ms-ps-tile' })));
+    node.append(painted(iconPaintedSvg(name, { className: 'ms-ps-tile', open: true }))); // DRAFT, not approved: the tab's icon painted with no ground, as the panels' icons are
     holder.replaceChildren(node);
     holder.dataset.icon = key;
   };
