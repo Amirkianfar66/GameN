@@ -5,6 +5,7 @@ import {
   PLANET_TIMED_READING_SETUP_FLOW_VERSION,PLANET_ROLE_CARD_DURATION_MS,PLANET_ROLE_FILM_DURATION_MS,PLANET_READING_DURATION_MS,IdentifierSchema,
   PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetReceiptSchema,
   PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRecoveryResultSchema,CrewCharacterIdSchema,
+  resolvePlanetReleaseCapabilities,
 } from '@mothership/contracts';
 import type {
   PlanetCommandRequest,PlanetReceipt,PlanetPublicView,PlanetPlayerView,PlanetRole,PlanetVersions,
@@ -18,6 +19,9 @@ export {withPlanetRequestTiming} from './planet-request-timing.js';
 export type {PlanetRequestTimingSummary} from './planet-request-timing.js';
 
 export interface PlanetStateEnvelope {matchId:string;versions:PlanetVersions;round:number;phase:{id:string;kind:string;startedAt:number;endsAt:number|null};deadlineToken:string|null}
+/** Use the registered tuple for the canonical Food successor, without restricting historical artwork. */
+const acceptsFoodArtVersion=(versions:PlanetVersions):boolean=>versions.assetManifestVersion!=='design-0.9.1'
+  ||resolvePlanetReleaseCapabilities(versions)?.foodSurface!==undefined;
 export interface PlanetSetup {
   matchId:string;playerCount:7|8|9;roleOrder:PlanetRole[];initialRooms:Record<string,'Room A'|'Room B'>;
   initialTurnOrder:SeatId[];assetManifestVersion:string;versions?:PlanetVersions;
@@ -153,6 +157,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
     }else if(s.setup&&(Object.hasOwn(s.setup,'startedAt')||Object.hasOwn(s.setup,'roleFilmStartsAt')))
       throw new Error('Setup timestamps outside their versioned stage');
     PlanetVersionsSchema.parse(s.versions);
+    if(!acceptsFoodArtVersion(s.versions))throw new Error('Saved Food artwork requires the registered Food gameplay tuple');
     for(const state of [s.state,s.preparedState])if(state){engine.assertPlanetGameState(state);
       if(state.matchId!==s.matchId||!same(state.versions,s.versions))throw new Error('Saved session identity or version mismatch');}
     if(s.prepared){if(s.prepared.matchId!==s.matchId||s.prepared.assetManifestVersion!==s.versions.assetManifestVersion
@@ -273,7 +278,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
       if(request.operation==='create'){
         const receiptKey=key('operation',[uid,request.requestId]),previous=await tx.get<StoredReceipt>(receiptKey);
         if(previous){if(previous.fingerprint!==fingerprint)reject('REQUEST_ID_CONFLICT');return previous.response;}
-        if(dependencies.enabled===false)reject('NOT_ALLOWED');
+        if(dependencies.enabled===false||!acceptsFoodArtVersion(versions))reject('NOT_ALLOWED');
         const matchId=generatedId,roomCode=hash([generatedId,ctx.random]).slice(0,6).toUpperCase();
         if(await tx.get('room/'+roomCode))reject('UNAVAILABLE');
         const s:Session<S>={matchId,roomCode,hostUid:uid,versions,playerCount:request.playerCount,journalSequence:0,status:'lobby',members:[],displays:[],admissions:[],setup:null,prepared:null,preparedState:null,state:null,
