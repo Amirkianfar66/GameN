@@ -217,6 +217,18 @@ export const PlanetTallySchema = z.strictObject({
   outcome:z.enum(['CAPTAIN_ELECTED','RUNOFF_REQUIRED','NO_CAPTAIN_ELECTED','PLAYER_JAILED','JAIL_FULL','NO_JAIL_SELECTION']),
 });
 export type PlanetTally = z.infer<typeof PlanetTallySchema>;
+const PlanetTallyViewSchema = PlanetTallySchema.extend({needed:z.number().int().min(1).max(5).optional()}).refine(
+  tally=>tally.needed===undefined||tally.kind==='JAIL_VOTE'&&tally.needed===Math.ceil(tally.eligibleVoterCount/2),
+  'Jail threshold must use the completed ballot voter count',
+);
+const PlanetBallotViewSchema = z.strictObject({
+  eligibleVoters:ids,eligibleTargets:ids,runoff:z.boolean().optional(),
+  unavailableReasons:z.partialRecord(SeatIdSchema,z.enum(['NOT_IN_RUNOFF','NOT_AVAILABLE_NOW'])).optional(),
+});
+const PlanetOfficeNotesSchema = z.strictObject({
+  type:z.enum(['APPOINT_OFFICER','BLOCK_MOVE']),
+  reasons:z.partialRecord(SeatIdSchema,z.enum(['YOUR_SEAT','OUT','IN_HOSPITAL','IN_JAIL','INJURED','BLOCKED_LAST_ROUND'])),
+});
 export const PlanetResultSchema = z.strictObject({
   winner:PlanetDirectionSchema.nullable(),reason:z.enum(['ARRIVAL','NO_SURVIVORS','ABORTED']),alienCoWinner:z.boolean(),
 }).refine(r=>r.reason==='ARRIVAL' ? r.winner!==null : r.winner===null && !r.alienCoWinner,'Winner only on planet arrival');
@@ -228,11 +240,20 @@ const commonView = {
   board:PlanetBoardViewSchema,
   hackSession:z.strictObject({id:IdentifierSchema,actorSeatId:SeatIdSchema,targetSeatId:SeatIdSchema}).nullable(),
   blackout:z.strictObject({windowId:IdentifierSchema,previewEndsAt:TimestampSchema,endsAt:TimestampSchema}).nullable(),
-  ballot:z.strictObject({eligibleVoters:ids,eligibleTargets:ids}),lastTally:PlanetTallySchema.nullable(),
+  ballot:PlanetBallotViewSchema,lastTally:PlanetTallyViewSchema.nullable(),
   navigation:z.strictObject({lastMovedRound:z.number().int().nonnegative(),arrivedAt:PlanetDirectionSchema.nullable()}),
   events:z.array(PlanetEventSchema),result:PlanetResultSchema.nullable(),
   endReveal:z.strictObject({roles:z.array(z.strictObject({seatId:SeatIdSchema,role:PlanetRoleSchema})).min(7).max(9),code}).nullable(),
 };
+function validateBallotDetails(v:{phase:{kind:PlanetPhaseKind};playerCount:number;ballot:z.infer<typeof PlanetBallotViewSchema>},ctx:z.RefinementCtx):void {
+  const {runoff,unavailableReasons,eligibleTargets}=v.ballot;
+  if(runoff===undefined&&unavailableReasons===undefined)return;
+  if(!['CAPTAIN_ELECTION','JAIL_VOTE'].includes(v.phase.kind)||runoff===true&&v.phase.kind!=='CAPTAIN_ELECTION'
+    ||runoff===undefined||unavailableReasons===undefined
+    ||Object.entries(unavailableReasons).some(([id,reason])=>Number(id.slice(5))>v.playerCount
+      ||eligibleTargets.includes(id as z.infer<typeof SeatIdSchema>)||reason!==(runoff?'NOT_IN_RUNOFF':'NOT_AVAILABLE_NOW')))
+    ctx.addIssue({code:'custom',path:['ballot'],message:'Ballot details require an active vote and its frozen public eligibility'});
+}
 function validateBlackoutCheckpoint(v:{versions:PlanetVersions;round:number;phase:{kind:PlanetPhaseKind};board:{finalizedRound:number;checkpoint?:PlanetBlackoutCheckpoint|undefined}},ctx:z.RefinementCtx):void {
   const food=v.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion;
   const candidate=food||v.versions.engineVersion===PLANET_BLACKOUT_PINS.engineVersion;
@@ -244,6 +265,7 @@ function validateBlackoutCheckpoint(v:{versions:PlanetVersions;round:number;phas
 }
 export const PlanetPublicViewSchema = z.strictObject(commonView).superRefine((v,ctx)=>{
   validateBlackoutCheckpoint(v,ctx);
+  validateBallotDetails(v,ctx);
   if(!planetSupportsPhase(v.versions,v.phase.kind)) ctx.addIssue({code:'custom',message:'Phase is unavailable under this exact tuple'});
   if(v.board.kind!=='FINALIZED' || v.board.seats.length!==v.playerCount) ctx.addIssue({code:'custom',message:'Finalized public board required'});
   if(v.events.some(e=>e.kind==='ATTACK_BLOCKED'||e.audience.kind!=='public')) ctx.addIssue({code:'custom',message:'Public event audience required'});
@@ -278,7 +300,9 @@ export const PlanetPlayerViewSchema = z.strictObject({
     scanResults:z.array(z.strictObject({round:PlanetRoundSchema,targetSeatId:SeatIdSchema,guess:PlanetFactionSchema,matched:z.boolean(),inCode:z.boolean().nullable()})),
   }),
   offers:z.array(PlanetOfferSchema),
-  privateNavigation:z.strictObject({position:PlanetRoutePositionSchema,direction:PlanetDirectionSchema.nullable(),tieChoice:z.boolean(),confirmation:z.enum(['CAPTAIN','OFFICER']).nullable()}).nullable(),
+  privateNavigation:z.strictObject({position:PlanetRoutePositionSchema,direction:PlanetDirectionSchema.nullable(),tieChoice:z.boolean(),
+    confirmation:z.enum(['CAPTAIN','OFFICER']).nullable(),next:PlanetRoutePositionSchema.nullable().optional()}).nullable(),
+  officeNotes:PlanetOfficeNotesSchema.optional(),
   hackFeedback:z.strictObject({id:IdentifierSchema,status:z.enum(['AWAITING_DECLARATION','DECLARED','NO_DECLARATION']),declaredSide:PlanetFactionSchema.nullable()}).nullable(),
   blackoutTargeting:z.strictObject({windowId:IdentifierSchema,boundRoom:z.enum(['Room A','Room B','Command Room']),selectable:z.boolean(),selectedSlotId:PlanetSlotIdSchema.nullable(),slotIds:z.array(PlanetSlotIdSchema)}).nullable(),
   promises:z.array(PlanetPromiseSchema),
@@ -287,6 +311,7 @@ export const PlanetPlayerViewSchema = z.strictObject({
   windows:z.array(z.strictObject({windowId:PlanetWindowIdSchema,canDraw:z.boolean(),drawings:z.array(PlanetWindowDrawingSchema)})),
 }).superRefine((v,ctx)=>{
   validateBlackoutCheckpoint(v,ctx);
+  validateBallotDetails(v,ctx);
   if(!planetSupportsPhase(v.versions,v.phase.kind)) ctx.addIssue({code:'custom',message:'Phase is unavailable under this exact tuple'});
   const phone=v.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion||v.versions.engineVersion===PLANET_PHONE_OFFER_PINS.engineVersion||v.versions.engineVersion===PLANET_BLACKOUT_PINS.engineVersion;
   const latest=v.versions.engineVersion==='planet-game-1.1.0'||phone;
@@ -317,6 +342,20 @@ export const PlanetPlayerViewSchema = z.strictObject({
     ctx.addIssue({code:'custom',message:'Promise audience is the participant pair'});
   if(v.privateNavigation && v.offices.captainSeatId!==v.self.seatId && v.offices.officerSeatId!==v.self.seatId)
     ctx.addIssue({code:'custom',message:'Navigation is office-private'});
+  const nav=v.privateNavigation;
+  if(nav?.next!=null&&(!['NAV_CAPTAIN_CONFIRM','NAV_OFFICER_CONFIRM'].includes(v.phase.kind)
+    ||nav.direction===null||nav.tieChoice||nav.next===nav.position||v.navigation.lastMovedRound>=v.round))
+    ctx.addIssue({code:'custom',path:['privateNavigation','next'],message:'Next position requires committed navigation awaiting acknowledgement'});
+  if(v.officeNotes){
+    const {type,reasons}=v.officeNotes,offer=v.offers.find(o=>o.type===type),appoint=type==='APPOINT_OFFICER';
+    const authorized=appoint?v.offices.captainSeatId===v.self.seatId&&v.phase.kind==='OFFICER_APPOINTMENT'
+      :v.offices.officerSeatId===v.self.seatId&&v.phase.kind==='PRE_TURN';
+    if(!authorized||!offer||Object.entries(reasons).some(([id,reason])=>Number(id.slice(5))>v.playerCount
+      ||offer.targetSeatIds.includes(id as z.infer<typeof SeatIdSchema>)
+      ||(appoint?reason==='BLOCKED_LAST_ROUND'||(reason==='YOUR_SEAT')!==(id===v.self.seatId)
+        :reason!=='OUT'&&reason!=='BLOCKED_LAST_ROUND')))
+      ctx.addIssue({code:'custom',path:['officeNotes'],message:'Notes require the viewer’s current office offer and unavailable seats'});
+  }
   if(v.self.role!=='Insider' && v.knowledge.insiderSeatIds.length) ctx.addIssue({code:'custom',message:'Insider information audience'});
   if(!['Hacker','Red Disabler'].includes(v.self.role) && v.knowledge.knownUndercoverSeatId!==null) ctx.addIssue({code:'custom',message:'Undercover starting knowledge audience'});
   if(v.self.role!=='Hacker' && (v.knowledge.scanResults.length || v.abilities.codeAttempted || v.abilities.shipHackUnlocked || v.abilities.shipHackSpent || v.abilities.scanBlockedThroughRound!==null))

@@ -43,7 +43,8 @@ test('people away on the Food Supply Task are not drawn; the model keeps every s
 
 test('offers come from this viewer\'s own action only: people, a move\'s positions or the Blackout\'s fixed positions',()=>{
  assert.equal(roomSceneTargets(model(),'room-b'),null);
- assert.deepEqual(roomSceneTargets(model({action:action('BLOCK_MOVE','targets',['seat-1','seat-5'],['seat-5'])}),'room-b'),{seats:['seat-1','seat-5'],picked:['seat-5']});
+ assert.deepEqual(roomSceneTargets(model({action:action('SCAN','targets',['seat-1','seat-5'],[])}),'room-b'),{seats:['seat-1','seat-5'],picked:[]});
+ assert.equal(roomSceneTargets(model({action:action('BLOCK_MOVE','targets',['seat-5'],['seat-5'])}),'room-b'),null);
  // A move offers its destination's empty positions in that room only; choosing the room offers none here.
  assert.deepEqual(roomSceneTargets(model({action:action('MOVE','slots',['B4','B5'])}),'room-b'),{slots:['B4','B5'],picked:[],icon:'move'});
  assert.equal(roomSceneTargets(model({action:action('MOVE','slots',['B4','B5'])}),'room-a'),null);
@@ -52,7 +53,7 @@ test('offers come from this viewer\'s own action only: people, a move\'s positio
 });
 
 test('privacy: a shared display and a hidden phone get no viewer, offers or control; the dark passes nobody',()=>{
- const offered={action:action('BLOCK_MOVE','targets',['seat-5'])};
+ const offered={action:action('SCAN','targets',['seat-5'])};
  const display=roomSceneInput(model({surface:'display',ownSeatId:null,...offered}),view);
  assert.equal(display.self,null);assert.equal(display.targets,null);assert.equal(display.control,null);assert.equal(display.interactive,false);
  const hidden=roomSceneInput(model({concealed:true,...offered}),view);

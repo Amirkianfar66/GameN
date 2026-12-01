@@ -41,14 +41,19 @@ function leaders(counts: Record<string, number>): SeatId[] {
   return Object.keys(counts).filter(seatId => counts[seatId] === highest).sort() as SeatId[];
 }
 
+export function jailVoteThreshold(eligibleVoterCount: number): number | undefined {
+  return eligibleVoterCount > 0 ? Math.ceil(eligibleVoterCount / 2) : undefined;
+}
+
 export function tallyJailVote(input: TargetVoteInput): VoteCounts & { jailedSeatId: SeatId | null } {
   const result = countTargets(input);
   const top = leaders(result.counts);
   const seatId = top[0];
+  const needed = jailVoteThreshold(result.eligibleVoterCount);
   return {
     ...result,
-    jailedSeatId: top.length === 1 && seatId !== undefined
-      && result.counts[seatId]! * 2 >= result.eligibleVoterCount ? seatId : null,
+    jailedSeatId: top.length === 1 && seatId !== undefined && needed !== undefined
+      && result.counts[seatId]! >= needed ? seatId : null,
   };
 }
 

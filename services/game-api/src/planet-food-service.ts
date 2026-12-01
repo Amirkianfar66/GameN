@@ -20,6 +20,7 @@ const MAX_HEARTBEAT_SNAPSHOT_ATTEMPTS=8;
 const MAX_BOUNDARIES_PER_COMMIT=32,MAX_PREFIX_COMMITS=128,MAX_BOT_INPUTS=32;
 type FailureCode=Extract<PlanetServiceResponse,{ok:false}>['error']['code'];
 type Request=PlanetServiceRequest;
+type ReadRequest=Extract<Request,{operation:'read'}>;
 type FoodOperation=Extract<Request,{operation:'foodCommand'|'foodReceipt'|'foodHeartbeat'}>;
 type Engine<S extends PlanetStateEnvelope>=PlanetEnginePort<S>&{
   applyPlanetFoodCommand:(state:S,actor:SeatId,request:FoodTaskCommandRequest,context:PlanetContext)=>{state:S;receipt:FoodTaskReceipt};
@@ -78,7 +79,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
   load:(tx:PlanetReadTransaction,matchId:string)=>Promise<T>;
   publish:(tx:PlanetTransaction,s:T,ctx?:PlanetContext)=>Promise<void>;
   record:(tx:PlanetTransaction,s:T,event:Record<string,unknown>)=>void;
-  snapshot:(s:T,uid:string,serverNowMs?:number)=>PlanetSessionSnapshot;
+  snapshot:(s:T,uid:string,serverNowMs?:number,matchScreenDetails?:boolean)=>PlanetSessionSnapshot;
   chooseOrdinaryBot:(view:ReturnType<PlanetEnginePort<S>['projectPlanetPlayer']>)=>PlanetCommandRequest['command']|null;
   limit:(tx:PlanetTransaction,uid:string,now:number)=>Promise<void>;
   reject:(code:FailureCode)=>never;
@@ -503,7 +504,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       return {sequence,response:null};
     });
     const readWhileWaiting=options.trySnapshotWhileWaiting&&q?.operation==='read'&&uid!==null?async():Promise<AdmissionResult|null>=>{
-      const observed=await tryFastRead(matchId,uid,true);
+      const observed=await tryFastRead(q,uid,true);
       // Each wait recheck gets one capture. A fresh fence miss stays in the
       // original bounded wait and can be reconsidered at its next interval.
       return observed===null||typeof observed==='string'?null:{sequence:0,response:observed};
@@ -611,7 +612,10 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       const current=authorize(s,entry.uid,q);
       if(current!==entry.actorSeatId||current!==null&&s.members.find(m=>m.seatId===current)?.bindingRevision!==entry.bindingRevision)d.reject('FORBIDDEN');
     }else if(entry.botIntentPath&&!s.members.some(m=>m.controller==='bot'&&m.seatId===entry.actorSeatId&&m.bindingRevision===entry.bindingRevision))d.reject('FORBIDDEN');
-    if(q.operation==='read'){renewOwnConnection(s,entry.actorSeatId,ctx,tx,entry.sequence);return response(d.snapshot(s,entry.uid!,ctx.now),ctx.now);}
+    if(q.operation==='read'){
+      renewOwnConnection(s,entry.actorSeatId,ctx,tx,entry.sequence);
+      return response(d.snapshot(s,entry.uid!,ctx.now,q.projection!==undefined),ctx.now);
+    }
     if(q.operation==='advance'||q.operation==='runBots')return response(q.operation==='advance'?{advanced:entry.boundaryOrdinal>0}:{accepted:0},ctx.now);
     if(q.operation==='foodCommand'){
       if(!s.state)d.reject('NOT_ALLOWED');
@@ -761,11 +765,12 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       finally{finishDrain?.();}
     }
   }
-  async function tryFastRead(matchId:string,uid:string,failClosedOnRetry=false):Promise<PlanetServiceResponse|'refresh'|'possibleWrite'|null>{
+  async function tryFastRead(request:ReadRequest,uid:string,failClosedOnRetry=false):Promise<PlanetServiceResponse|'refresh'|'possibleWrite'|null>{
+    const {matchId}=request;
     const observed=await readOnly(async tx=>{
       const s=await d.load(tx,matchId);
       if(!isFood(s)||s.status!=='running'||!s.state)return null;
-      const actor=authorize(s,uid,{operation:'read',matchId});
+      const actor=authorize(s,uid,request);
       const control=await tx.get<Control>(controlKey(matchId));
       // The first processed entry initializes bot wakes. Never bypass it or an admitted prefix.
       if(!control||control.processedSequence===0||control.processedSequence!==control.nextSequence-1)return null;
@@ -813,7 +818,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       // an already-online own lease change. Fallbacks above spend no rate budget or writes.
       // A retry that observes a different rate record may have already charged
       // the request, even when the Control watermarks stay at the same sample.
-      const rate=await foodRate(tx,uid,{operation:'read',matchId},at,previousRate);
+      const rate=await foodRate(tx,uid,request,at,previousRate);
       enteredWritePath=true;
       tx.set(rate.path,rate.next);
       if(lease&&actor!==null){
@@ -829,13 +834,13 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
         // The exact Control read still fences the authorized snapshot.
         previousRate=rate.old;
       }
-      return response(d.snapshot(s,uid,at),at);
+      return response(d.snapshot(s,uid,at,request.projection!==undefined),at);
     });
   }
-  async function fastRead(matchId:string,uid:string):Promise<PlanetServiceResponse|'possibleWrite'|null>{
-    const first=await tryFastRead(matchId,uid);
+  async function fastRead(request:ReadRequest,uid:string):Promise<PlanetServiceResponse|'possibleWrite'|null>{
+    const first=await tryFastRead(request,uid);
     if(first!=='refresh')return first;
-    const next=await timePlanetStage('readFenceRefresh',()=>tryFastRead(matchId,uid));
+    const next=await timePlanetStage('readFenceRefresh',()=>tryFastRead(request,uid));
     // A second fence change keeps the existing ordered admission path.
     return next==='refresh'?null:next;
   }
@@ -871,7 +876,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
     let trySnapshotWhileWaiting=false;
     if(q.operation==='read'){
       if(!participant(initial,uid))return undefined;
-      const fast=await fastRead(matchId,uid);
+      const fast=await fastRead(q,uid);
       if(fast!==null&&fast!=='possibleWrite')return fast;
       trySnapshotWhileWaiting=fast===null;
     }

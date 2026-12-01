@@ -56,7 +56,7 @@ export function roomSceneHandlers({choose,openPanel,focusNext}){
  return {
   onSeat:seat=>choose(String(seat)),
   onSlot:slot=>choose(String(slot)),
-  onControl:id=>{if(id==='windows')openPanel('windows');},
+  onControl:id=>{if(id==='windows'||id==='captain')openPanel(id);},
   onFocusReturn:()=>focusNext?.(),
  };
 }
@@ -119,7 +119,8 @@ export function roomSceneTargets(model,room,flow=null){
   }
   return flow.seats.length?{seats:[...flow.seats],picked:[...flow.seats]}:null;
  }
- if(!action?.choices?.length)return null;
+ if(action?.type==='SCAN'&&action.step!=='targets')return action.selected[0]?{seats:[action.selected[0]],picked:[action.selected[0]]}:null;
+ if(!action?.choices?.length||['VOTE','SUBMIT_CODE','PANEL_CODE','APPOINT_OFFICER','BLOCK_MOVE'].includes(action.type))return null;
  const picked=[...(action.selected??[])];
  if(['MOVE','SELECT_BLACKOUT_SLOT'].includes(action.type)&&!(action.type==='MOVE'&&action.step==='targets')){
   const slots=action.choices.map(choice=>choice.value).filter(value=>here().has(value));
@@ -136,9 +137,12 @@ export function roomSceneTargets(model,room,flow=null){
  * here: the Jail's status pill states a rule, which the phone never works out for itself.
  */
 export function roomSceneControl(model,room,{lit,status}){
- if(model.surface!=='player'||status!=='live'||!lit||room!=='room-b'||model.action)return null;
+ if(model.surface!=='player'||status!=='live'||!lit||model.action)return null;
  const own=model.board?.seats.find(seat=>seat.seatId===model.ownSeatId);
- return own?.location===LOCATION_OF[room]?{id:'windows',label:'Windows',icon:'window',enabled:true,kind:'button'}:null;
+ if(own?.location!==LOCATION_OF[room])return null;
+ if(room==='command-room'&&model.canOpenCaptain&&model.activeSeatId===model.ownSeatId)
+  return {id:'captain',label:'Captain console',icon:'captain',enabled:true,kind:'button'};
+ return room==='room-b'?{id:'windows',label:'Windows',icon:'window',enabled:true,kind:'button'}:null;
 }
 
 /** The Blackout window this phone's frame is held for: its id, or true for a window the model does not name. */
