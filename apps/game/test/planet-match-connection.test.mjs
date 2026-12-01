@@ -95,6 +95,7 @@ test('a closed vote receipt uses the ballot state and an own ballot replaces a r
  const r=rig(v);await r.controller.start();r.controller.openPanel('vote');r.controller.begin('VOTE');r.controller.choose('seat-3');
  rejected(r,'PHASE_CLOSED');await r.controller.confirm();
  const closed=matchDecision(r.read(),options);
+ assert.equal(r.read().phase.remainingMs,0);
  assert.equal(closed.input.mode,'closed');assert.equal(closed.input.reason,null);
  assert.equal(closed.input.selected,null);assert.equal(closed.frame.actions[0].label,'Voting closed');
  const next={...v,viewRevision:2,ownBallot:{phaseId:v.phase.id,targetSeatId:null}};

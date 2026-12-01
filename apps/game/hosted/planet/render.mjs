@@ -28,7 +28,7 @@ import {mountPanels} from '../../../../design/phone-ui/components/panels/panels.
 import {panelsHandlers,panelsPart,panelsView} from './panels-input.mjs';
 import {mountPromises} from '../../../../design/phone-ui/components/promises/promises.mjs';
 import {PROMISE_COMMANDS,promisesDrafting,promisesFlow,promisesHandlers,promisesPart,promisesRefusal,withoutRefusal} from './promises-input.mjs';
-import {refusalStatus} from './refusal-words.mjs';
+import {PHASE_CLOSED_WORDS,refusalStatus} from './refusal-words.mjs';
 import {mountWindows} from '../../../../design/phone-ui/components/windows/windows.mjs';
 import {windowsFlow,windowsHandlers,windowsPart} from './windows-input.mjs';
 import {mountBallot,mountVoteResult,resultWords} from '../../../../design/phone-ui/components/vote/vote.mjs';
@@ -655,7 +655,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   const ownError=privatePart?.input.error?.text??(privatePart?.name==='panel-status'&&model.refusal?.code==='NO_INJECTION'?model.refusal.text:null);
   const noted=ownError??(input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null);
   const quieted=refusalStatus(said,model,noted);said=quieted.said;
-  status.textContent=model.dark?'':model.message??'';status.hidden=!status.textContent||model.action?.prompt===model.message||input.banner?.kind==='reconnecting'||input.status==='concealed'||input.sheet?.kind==='action-unknown'||quieted.quiet;
+  const ballotAnnouncesClosure=input.sheet?.kind==='ballot'&&decision?.input.mode==='closed'&&model.message===PHASE_CLOSED_WORDS;
+  status.textContent=model.dark?'':model.message??'';status.hidden=!status.textContent||model.action?.prompt===model.message||input.banner?.kind==='reconnecting'||input.status==='concealed'||input.sheet?.kind==='action-unknown'||quieted.quiet||ballotAnnouncesClosure;
   const nextShellKey=JSON.stringify(input);sheetEntered=false;
   if(nextShellKey!==shellKey){shellKey=nextShellKey;sheetWas=sheetNow;sheetNow=input.sheet?.id??null;
    const at=document.activeElement?.closest?.('[data-intent]'),held=at&&shell.element?.contains(at)&&!at.closest('.ms-ps-sheet')?{intent:at.dataset.intent,value:at.dataset.value??null}:null;
