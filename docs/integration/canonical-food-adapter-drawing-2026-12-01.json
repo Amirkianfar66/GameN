@@ -1,0 +1,212 @@
+{
+  "schema": "mothership.match-phone-next-wave-drawing/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "35ac521fc32ed5d26274d7542e4e356039f20dd05ed0f73f4540125e7033b3d2",
+  "requiredFiles": {
+    "design/phone-ui/components/end-scene/arrival-art.mjs": "a2cd73df542445177957e3b03a521f52e44a03e4652230c9eb762b70fd7d9f46",
+    "design/phone-ui/components/role-stage/role-card.css": "c6dfa9c5a3121b2b45179011919dfccd7a55dc256a1ae3cda09d48f9531ffbc0",
+    "design/phone-ui/components/role-stage/role-card.mjs": "7ffb05a47610af399627242b1a74a4463b54a4559d0764f3696fdcec3729a6f4",
+    "design/phone-ui/components/ship-travel/ship-art.mjs": "7e2ff0098ed3dfb0a0b213862fa9ac1f719f9f84108e34f0833e20aec51b142c",
+    "design/phone-ui/components/ship-travel/ship-travel.css": "1a94b008882337a89b526ad39891508f18018c636cc95ee90141bdf14ee692b0",
+    "design/phone-ui/components/ship-travel/ship-travel.mjs": "d767ad4b737e61e101ccd77dbd394b3e560f0e0217535cb2b8fee5a834d0b7bd",
+    "design/releases/design-0.9.1.json": "e714562dfa31ee8c19c4cb4bf5afb16b52c420d70c84e8d074b0570d366176f5",
+    "docs/integration/canonical-food-adapter-source-2026-12-01.json": "74b691be89c8fe6e8cf73b897753266e0da152534297876423fc39658d67a3ac",
+    "docs/integration/canonical-food-release-drawing-2026-12-01.json": "c947c16e3839d9e88256987a3b52704e39bff3f59dec9578ed01128002a89e5b",
+    "docs/integration/canonical-food-release-source-2026-12-01.json": "abaf5beddaac716c6e36a3f11246d89c5a78ae49b50c6c033e43b0602b3f8b38",
+    "docs/integration/combined-match-review-drawing-2026-12-01.json": "c96bcc942ea085dfc2d75ee5382b405d390710aae8edf15e96c05d12d0e7bda2",
+    "docs/integration/combined-match-review-source-2026-12-01.json": "71ae48b432d2da5cc89aecd1ae590d34f5b7ab5e96e206a68620eec5f5a5798d",
+    "docs/integration/combined-phone-drawing-2026-12-01.json": "37678a8e4da2e7f9e721deea8ffa2d7b1dbfde1dec2762c458fe2cbe4cdb3c14",
+    "docs/integration/combined-phone-source-2026-12-01.json": "68a04da60fa2353dc88ec733edc832934ed84e4607af226064cc2fb612e45d4e",
+    "docs/integration/match-next-wave-drawing-2026-12-01.json": "8960e0479f9b8e13c4e0b1c9a5a86cacc1df600cc224f65bde15b9a5ab0b370a",
+    "docs/integration/match-next-wave-source-2026-12-01.json": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
+    "docs/integration/match-phone-predecessors/1e79a7fc27d9114152f51b7da9fee8d60c161acf2fe35624eb4bd681dfa8b419": "1e79a7fc27d9114152f51b7da9fee8d60c161acf2fe35624eb4bd681dfa8b419",
+    "docs/integration/match-phone-predecessors/592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6": "592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6",
+    "docs/integration/match-phone-predecessors/82cbd5d1d415c7b3745215f1297cf7909e0b8a4f5d098213573d86404e4d69c9": "82cbd5d1d415c7b3745215f1297cf7909e0b8a4f5d098213573d86404e4d69c9",
+    "docs/integration/match-phone-predecessors/8597368344d8c2bb7823374ca15851b3a51b94bf40b0a8fcd509bbdfc55c3ae1": "8597368344d8c2bb7823374ca15851b3a51b94bf40b0a8fcd509bbdfc55c3ae1",
+    "docs/integration/match-phone-predecessors/b1bec58487c318ab1e16269a61be64fd547cdbdb9192961a9c36d0840e1286f9": "b1bec58487c318ab1e16269a61be64fd547cdbdb9192961a9c36d0840e1286f9",
+    "docs/integration/match-phone-predecessors/d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3": "d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3",
+    "docs/integration/match-review-with-travel-drawing-2026-12-01.json": "e6fa34eb62a5843e3e1d4cf9e5e0c6ef6b49deaa0a8e8ce49a344498a6a89988",
+    "docs/integration/match-review-with-travel-source-2026-12-01.json": "74f9e627dfc0f14fc44340c859bcd9fad366772e2c2361a5f01a95b664e717a5",
+    "docs/integration/pregame-next-wave-drawing-2026-12-01.json": "709b056515125e8098f77ed1905e9794757c2852bdd9d4ca7778e0c4a941a943",
+    "docs/integration/pregame-next-wave-source-2026-12-01.json": "7bf63829648e9eecc3f63cc6869b5071b860a9823a483043e88e3e0db4b56fa4",
+    "packages/contracts/src/planet-art-capabilities.json": "19aa1f8ca7263b6b3aa95a9f5991901f7d44e86d0e3d41561988dbf4d10e266d",
+    "packages/contracts/src/planet-release-capabilities.ts": "4d1a469700464a202568d6e8aa49013e8c76644e447cded9f02ff582d9897b4b",
+    "scripts/food-consumer-source.mjs": "12aa8a6c01798735b4c4e36f45cc7c12038676da2acc16e3c7d479ba9b5278e9",
+    "scripts/food-input-consumer-approval.mjs": "5aa81ef03a4eb8664cc8d9588971d556191e8e83639bd0f49568ca6d9f203dfd",
+    "scripts/match-phone-connection-source.mjs": "8334b4feb4995ac910f1c62f1f1dc251db01b4327b2826fa83cd8aaedfa697ed",
+    "scripts/release-preservation-consumer.mjs": "f37787154453305574c06466410e3121d8bfc75c70203230b19d7427936233e5",
+    "scripts/runtime-art-release.mjs": "0b68f3b1f2c482b8e0d2fc9b15c8151fbf03d50d15b1e7fe2a2b2f686e6bcc74"
+  },
+  "metadataFiles": {
+    "apps/game/hosted/planet/actions-input.mjs": {
+      "sha256": "cf2085a9f9b6b2646ae8f9f73dfaccbf519ec7ab23363a2d3aaf651d015b8c06",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "f7fd88d7593c70f835f57d52070b47dcdc5104b2258818959d8123a0864eba1a",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.css",
+        "../../../../design/phone-ui/components/panels/panels.css",
+        "../../../../design/phone-ui/components/phone-shell/phone-shell.css",
+        "../../../../design/phone-ui/components/promises/promises.css",
+        "../../../../design/phone-ui/components/room-scene/room-scene.css",
+        "../../../../design/phone-ui/components/windows/windows.css"
+      ]
+    },
+    "apps/game/hosted/planet/canonical-food-app.mjs": {
+      "sha256": "a512ece38f17691d321bc7e6ce5a2acfe45f3b7ef65c6c2179051a2c414559f1",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/food/food.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/canonical-food-input.mjs": {
+      "sha256": "442bc8c17f82e7b2d98b1bb097bce6527e25bb9abb1c7d2fa863ef40d608db68",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/food/food-input.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/decisions-input.mjs": {
+      "sha256": "5b09d396284d718f1f7e62cc9f133b609f8216d61a0f4950dc6999deaa957d8e",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/vote/vote.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/match-settings.mjs": {
+      "sha256": "91b2f0291f701233578cf0b9b78fc1aa021d492be6c39ada48cc05fe96b67e08",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/display-settings/display-settings.mjs",
+        "../../../../design/phone-ui/components/host-controls/host-controls.css",
+        "../../../../design/phone-ui/components/host-controls/host-controls.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/pregame-screens.mjs": {
+      "sha256": "6b8d60ec7ca2b787134a40f95fe51e879768f34dd5a19cc9ca65b0c9f416abca",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/boarding-stage/boarding-stage.css",
+        "../../../../design/phone-ui/components/boarding-stage/boarding-stage.mjs",
+        "../../../../design/phone-ui/components/character-select/character-select.css",
+        "../../../../design/phone-ui/components/character-select/character-select.mjs",
+        "../../../../design/phone-ui/components/display-settings/display-settings.css",
+        "../../../../design/phone-ui/components/display-settings/display-settings.mjs",
+        "../../../../design/phone-ui/components/host-room/host-lobby.mjs",
+        "../../../../design/phone-ui/components/host-room/host-room.css",
+        "../../../../design/phone-ui/components/host-room/host-setup.mjs",
+        "../../../../design/phone-ui/components/join-room/join-form.mjs",
+        "../../../../design/phone-ui/components/join-room/join-room.css",
+        "../../../../design/phone-ui/components/join-room/join-wait.mjs",
+        "../../../../design/phone-ui/components/main-menu/main-menu.css",
+        "../../../../design/phone-ui/components/main-menu/main-menu.mjs",
+        "../../../../design/phone-ui/components/recover/recover.css",
+        "../../../../design/phone-ui/components/recover/recover.mjs",
+        "../../../../design/phone-ui/components/role-stage/role-card.css",
+        "../../../../design/phone-ui/components/role-stage/role-stage.css",
+        "../../../../design/phone-ui/components/role-stage/role-stage.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/private-match-input.mjs": {
+      "sha256": "e718eb56f74d3a393d7cb09c384f623257e0c220af28c7651f4a7904fe1bec81",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "sha256": "20a84e3f6e7575d612596a06da132f311ebae62f1191a9d8be2935b0c73ad90f",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs",
+        "../../../../design/phone-ui/components/captain-console/captain-console.css",
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.css",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/end-roles/end-roles.css",
+        "../../../../design/phone-ui/components/end-roles/end-roles.mjs",
+        "../../../../design/phone-ui/components/end-scene/end-scene.css",
+        "../../../../design/phone-ui/components/end-scene/end-scene.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.css",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.css",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.css",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/panels/panels.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phone-shell.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.css",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs",
+        "../../../../design/phone-ui/components/promises/promises.mjs",
+        "../../../../design/phone-ui/components/role-stage/role-card.css",
+        "../../../../design/phone-ui/components/room-scene/room-scene.mjs",
+        "../../../../design/phone-ui/components/round-stamp/round-stamp.css",
+        "../../../../design/phone-ui/components/round-stamp/round-stamp.mjs",
+        "../../../../design/phone-ui/components/ship-travel/ship-travel.css",
+        "../../../../design/phone-ui/components/ship-travel/ship-travel.mjs",
+        "../../../../design/phone-ui/components/vote/vote.css",
+        "../../../../design/phone-ui/components/vote/vote.mjs",
+        "../../../../design/phone-ui/components/windows/windows.mjs",
+        "board-v2"
+      ]
+    },
+    "apps/game/hosted/planet/shell-input.mjs": {
+      "sha256": "12fce8aad846359d27bb1e4cc8e09e4d58a733986167fa9332608d301fe651aa",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phase-bars.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/ship-travel-input.mjs": {
+      "sha256": "c3a72284872e22eb9dd9a3c8d6c2920fc7af7431adacea1ff93227323fc3fe36",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/phone-shell/phase-bars.mjs"
+      ]
+    }
+  },
+  "predecessorTooling": {
+    "packages/contracts/src/planet-art-capabilities.json": {
+      "sha256": "b1bec58487c318ab1e16269a61be64fd547cdbdb9192961a9c36d0840e1286f9",
+      "blob": "docs/integration/match-phone-predecessors/b1bec58487c318ab1e16269a61be64fd547cdbdb9192961a9c36d0840e1286f9"
+    },
+    "packages/contracts/src/planet-release-capabilities.ts": {
+      "sha256": "1e79a7fc27d9114152f51b7da9fee8d60c161acf2fe35624eb4bd681dfa8b419",
+      "blob": "docs/integration/match-phone-predecessors/1e79a7fc27d9114152f51b7da9fee8d60c161acf2fe35624eb4bd681dfa8b419"
+    },
+    "scripts/food-consumer-source.mjs": {
+      "sha256": "d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3",
+      "blob": "docs/integration/match-phone-predecessors/d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3"
+    },
+    "scripts/food-input-consumer-approval.mjs": {
+      "sha256": "592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6",
+      "blob": "docs/integration/match-phone-predecessors/592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6"
+    },
+    "scripts/release-preservation-consumer.mjs": {
+      "sha256": "8597368344d8c2bb7823374ca15851b3a51b94bf40b0a8fcd509bbdfc55c3ae1",
+      "blob": "docs/integration/match-phone-predecessors/8597368344d8c2bb7823374ca15851b3a51b94bf40b0a8fcd509bbdfc55c3ae1"
+    },
+    "scripts/runtime-art-release.mjs": {
+      "sha256": "82cbd5d1d415c7b3745215f1297cf7909e0b8a4f5d098213573d86404e4d69c9",
+      "blob": "docs/integration/match-phone-predecessors/82cbd5d1d415c7b3745215f1297cf7909e0b8a4f5d098213573d86404e4d69c9"
+    }
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/comic-assets.mjs": {
+      "scripts/runtime-art-release.mjs": "0b68f3b1f2c482b8e0d2fc9b15c8151fbf03d50d15b1e7fe2a2b2f686e6bcc74"
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "docs/integration/canonical-food-adapter-source-2026-12-01.json": "74b691be89c8fe6e8cf73b897753266e0da152534297876423fc39658d67a3ac",
+      "docs/integration/canonical-food-release-source-2026-12-01.json": "abaf5beddaac716c6e36a3f11246d89c5a78ae49b50c6c033e43b0602b3f8b38",
+      "docs/integration/combined-match-review-source-2026-12-01.json": "71ae48b432d2da5cc89aecd1ae590d34f5b7ab5e96e206a68620eec5f5a5798d",
+      "docs/integration/combined-phone-source-2026-12-01.json": "68a04da60fa2353dc88ec733edc832934ed84e4607af226064cc2fb612e45d4e",
+      "docs/integration/match-next-wave-source-2026-12-01.json": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
+      "docs/integration/match-review-with-travel-source-2026-12-01.json": "74f9e627dfc0f14fc44340c859bcd9fad366772e2c2361a5f01a95b664e717a5",
+      "docs/integration/pregame-next-wave-source-2026-12-01.json": "7bf63829648e9eecc3f63cc6869b5071b860a9823a483043e88e3e0db4b56fa4",
+      "scripts/food-consumer-source.mjs": "12aa8a6c01798735b4c4e36f45cc7c12038676da2acc16e3c7d479ba9b5278e9",
+      "scripts/food-input-consumer-approval.mjs": "5aa81ef03a4eb8664cc8d9588971d556191e8e83639bd0f49568ca6d9f203dfd",
+      "scripts/match-phone-connection-source.mjs": "8334b4feb4995ac910f1c62f1f1dc251db01b4327b2826fa83cd8aaedfa697ed"
+    }
+  }
+}
