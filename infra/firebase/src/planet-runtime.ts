@@ -1,9 +1,10 @@
-import { PlanetVersionsSchema, PLANET_GAME_PINS, PLANET_PHONE_ENGINE_PROFILE, PLANET_BLACKOUT_ENGINE_PROFILE, PLANET_FOOD_TASK_ENGINE_PROFILE } from '@mothership/contracts';
+import { PlanetVersionsSchema, planetPinsForEngineProfile, PLANET_PHONE_ENGINE_PROFILE, PLANET_BLACKOUT_ENGINE_PROFILE, PLANET_FOOD_TASK_ENGINE_PROFILE } from '@mothership/contracts';
+import type { PlanetEngineProfile } from '@mothership/contracts';
 import { assertRuntimeEnvironment } from './runtime.js';
 import type { RuntimeConfiguration } from './runtime.js';
 
 export interface PlanetRuntimeConfiguration extends RuntimeConfiguration {
-  creationEnabled: boolean; setupFlowVersion?: 2|3; engineProfile?:typeof PLANET_PHONE_ENGINE_PROFILE|typeof PLANET_BLACKOUT_ENGINE_PROFILE|typeof PLANET_FOOD_TASK_ENGINE_PROFILE;
+  creationEnabled: boolean; setupFlowVersion?: 2|3; engineProfile?: PlanetEngineProfile;
   requestTimingEnabled?: boolean;
 }
 
@@ -27,11 +28,11 @@ export function assertPlanetRuntimeEnvironment(environment: Record<string, strin
   if(engineProfile!==undefined&&engineProfile!==PLANET_PHONE_ENGINE_PROFILE&&engineProfile!==PLANET_BLACKOUT_ENGINE_PROFILE&&engineProfile!==PLANET_FOOD_TASK_ENGINE_PROFILE)throw new Error('Unsupported Planet engine profile');
   const assetManifestVersion = environment['MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION']
     ?? (configuration.emulator ? '0.0.0-no-assets' : undefined);
-  if (!PlanetVersionsSchema.safeParse({ ...PLANET_GAME_PINS, assetManifestVersion }).success
-    || (!configuration.emulator && assetManifestVersion === '0.0.0-no-assets')) {
+  if (!assetManifestVersion || (!configuration.emulator && assetManifestVersion === '0.0.0-no-assets')) {
     throw new Error('An explicit Planet asset manifest version is required');
   }
-  return { ...configuration, assetManifestVersion: assetManifestVersion!, creationEnabled: enabled === 'true',
+  PlanetVersionsSchema.parse({ ...planetPinsForEngineProfile(engineProfile), assetManifestVersion });
+  return { ...configuration, assetManifestVersion, creationEnabled: enabled === 'true',
     ...(requestTiming === 'true' ? {requestTimingEnabled: true} : {}),
     ...(setupFlowVersion === '2' ? {setupFlowVersion: 2 as const} : setupFlowVersion === '3' ? {setupFlowVersion: 3 as const} : {}),
     ...(engineProfile===undefined?{}:{engineProfile}) };

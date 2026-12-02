@@ -2,22 +2,24 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {PLANET_ART_RELEASES, PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS,
   PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS,
+  PLANET_ROOM_DRAWING_ART_VERSION, PlanetVersionsSchema,
   resolvePlanetReleaseCapabilities as resolve, planetCanPlayFilm} from '../../packages/contracts/dist/index.js';
 
 const profiles = [PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS,
   PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS];
-test('exact historical Planet combinations remain admitted; every cross-pair is rejected', () => {
+test('Planet presentation admits only exact gameplay and art pairs', () => {
   let accepted = 0;
   for (const [i, pins] of profiles.entries()) for (let art = 5; art <= 10; art++) {
     const v = {...pins, assetManifestVersion: `design-0.${art}.0`};
-    const expected = i === 5 ? art === 9 : art === 5 || i >= 2 && art >= 6 && art <= 8;
+    const expected = i === 5 ? art === 9 || art === 10 : art === 5 || i >= 2 && art >= 6 && art <= 8;
     assert.equal(resolve(v) !== null, expected, `${pins.engineVersion} / ${v.assetManifestVersion}`);
     if (expected) accepted++;
+    if (art === 10) assert.equal(PlanetVersionsSchema.safeParse(v).success, expected);
   }
-  assert.equal(accepted, 15);
+  assert.equal(accepted, 16);
 });
 test('changed or incomplete pins cannot activate a presentation capability', () => {
-  const valid = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: 'design-0.9.0'};
+  const valid = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION};
   for (const key of Object.keys(valid)) {
     const missing = {...valid}; delete missing[key]; assert.equal(resolve(missing), null, `missing ${key}`);
     assert.equal(resolve({...valid, [key]: key === 'protocolVersion' ? 2 : 'unknown'}), null, `changed ${key}`);
@@ -50,5 +52,18 @@ test('registered successors retain predecessor capabilities and callers cannot m
     const previous = PLANET_ART_RELEASES[release.parent].capabilities;
     for (const key of ['libraryArt', 'crewDrawing', 'roleFilms', 'boardingFilm', 'food'])
       if (previous[key]) assert.equal(release.capabilities[key], true, `successor dropped ${key}`);
+  }
+});
+
+test('room drawing is opt-in and inherits exactly the original Food presentation', () => {
+  const versions = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION};
+  const previous = {...versions, assetManifestVersion: 'design-0.9.0'};
+  assert.equal(PLANET_ART_RELEASES[versions.assetManifestVersion].parent, previous.assetManifestVersion);
+  assert.deepEqual(resolve(versions), {...resolve(previous), roomDrawing:'room-drawing-1.0.0'});
+  for (const [art, release] of Object.entries(PLANET_ART_RELEASES)) {
+    assert.equal(Object.hasOwn(release.capabilities, 'roomDrawing'), art === versions.assetManifestVersion);
+  }
+  for (const kind of ['role', 'boarding']) for (const flow of [undefined, 1, 2, 3]) {
+    assert.equal(planetCanPlayFilm(versions, flow, kind), flow === 3);
   }
 });
