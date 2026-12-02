@@ -139,7 +139,7 @@ export function roomSceneControl(model,room,{lit,status}){
  if(model.surface!=='player'||status!=='live'||!lit||model.action||model.recovery)return null;
  const own=model.board?.seats.find(seat=>seat.seatId===model.ownSeatId);
  if(!own||own.location!==LOCATION_OF[room])return null;
- if(room==='hospital'&&own.health!=='Eliminated')
+ if(room==='hospital'&&model.phase?.expired===false&&own.health!=='Eliminated')
   return {id:'hospital',label:'Hospital panel',icon:'panel',enabled:true,kind:'button'};
  if(room==='command-room'&&model.canOpenCaptain&&model.phase?.kind==='ORDINARY_TURN'&&
     !model.phase.expired&&model.activeSeatId===model.ownSeatId)

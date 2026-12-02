@@ -46,7 +46,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  let visible=true, disposed=false, fresh=false, connecting=true, failed=false, message:string|null=null;
  let interactionOpen=false;
  let panel:PlanetPanel='board', draft:Draft|null=null, unsettled:Unsettled|null=null;
- let feedback:{phaseId:string;command:PlanetCommand}|null=null;
+ let feedback:{phaseId:string;command:PlanetCommand;choices:PlanetActionModel['choices']}|null=null;
  let accepted:{revision:number;phaseId:string;command:PlanetCommand}|null=null;
  let unsubscribe:(()=>void)|null=null,timer:unknown=null,generation=0,lastSync=-Infinity, syncing=false;
  let frozen:{id:string;board:PlanetView['board']}|null=null;
@@ -157,6 +157,8 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    const type=registered.type;
    action={type,label:PLANET_ACTION_LABELS[type],step:'accepted',selected:[],choices:[],prompt:planetRegistrationText(type),confirmation:null,canConfirm:false};
    if(registered.type==='VOTE')action={...action,selected:registered.targetSeatId?[registered.targetSeatId]:[],ballotIntent:registered.targetSeatId===null?'abstain':'vote'};
+   if(registered.type==='SCAN'&&!privateArea.scanResult)action={...action,selected:[registered.targetSeatId,registered.guess]};
+   if(registered.type==='SUBMIT_CODE'&&privateArea.codeResult===undefined)action={...action,selected:[...registered.seatIds],choices:feedback?.choices??[]};
   }
   const pendingCommand=interactionOpen&&shown&&player()?unsettled?.request?.command:null;
   const recoveryType=pendingCommand?.type==='SCAN'&&!dark||pendingCommand?.type==='SUBMIT_CODE'||pendingCommand?.type==='PANEL_CODE'?pendingCommand.type:undefined;
@@ -383,8 +385,13 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   try{ports.unresolved.clear();}catch{storageBlocked=true;}
   unsettled=null;
   if(receipt.status==='accepted'){
+   const command=item.request?.command;
+   if(view?.phase.id===item.context.phaseId&&command&&interactionOpen&&feedbackCommands.has(command.type)){
+    // Code keeps the sent grid while its private result is pending, even after the offer disappears.
+    const choices=command.type==='SUBMIT_CODE'&&draft?.type==='SUBMIT_CODE'?[...draft.choices]:[];
+    feedback={phaseId:item.context.phaseId,command,choices};
+   }
    draft=null;refusal=undefined;
-   if(view?.phase.id===item.context.phaseId&&item.request&&interactionOpen&&feedbackCommands.has(item.request.command.type))feedback={phaseId:item.context.phaseId,command:item.request.command};
    if(view?.phase.id===item.context.phaseId&&view.viewRevision<=item.revision&&item.request)accepted={revision:item.revision,phaseId:item.context.phaseId,command:item.request.command};
    message=item.request?planetRegistrationText(item.request.command.type):'Registered. Waiting for the game to confirm.';
   }else{
@@ -396,7 +403,8 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    message=receipt.code==='NO_INJECTION'&&current?'The panel is unavailable right now'
     :receipt.code==='PHASE_CLOSED'?'That phase closed.'
     :receipt.code==='NOT_ALLOWED'&&current&&type==='VOTE'?'Your vote was not accepted.'
-    :'That action was not accepted.';
+    :type==='APPOINT_OFFICER'||type==='BLOCK_MOVE'?'Your choice was not accepted.'
+    :'That was not accepted.';
    if(current&&(type!==null&&editable.has(type)||receipt.code==='NO_INJECTION'))refusal={type,code:receipt.code,text:message};
   }
   emit();return true;

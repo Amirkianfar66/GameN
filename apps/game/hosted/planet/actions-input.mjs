@@ -1,4 +1,3 @@
-import {planetEngineerCaptureText} from '@mothership/presentation';
 // Actions on a player's phone are Designer's Actions component (design/phone-ui/components/actions): the
 // owner's plan of 16 November 2026, release 3. These pure functions map this phone's presentation model to
 // the component's parts, to the shell's frames, bars, chips and toasts for Actions' steps (the component's own
@@ -326,6 +325,12 @@ const seatOrder=seat=>Number(String(seat).slice(5));
 function afterInput(model,flow){
  const type=model.action.type,self=model.ownSeatId??null,wanted=ACTION_LOOKS[type]?.people??0;
  const registered='Registered. Waiting for the game to confirm.';
+ if(type==='ENGINEER_SUPPRESS'){
+  const capture=model.privateArea?.engineerCapture;
+  if(!capture)return {type,kind:'registered',title:registered,detail:null,people:null,steps:[]};
+  const words=afterWords({type,round:capture.round,viewer:self,capture:{count:capture.seatIds.length}});
+  return {type,...words,people:capture.seatIds.map(seat=>person(model,seat))};
+ }
  const picked=flow?.type===type?flow.seats.slice(0,wanted):[];
  const known=picked.length===wanted;
  const words=afterWords({type,round:known&&Number.isSafeInteger(model.round)?model.round:null,targets:known?picked.map(seat=>person(model,seat)):[],viewer:self});
@@ -337,12 +342,6 @@ function afterInput(model,flow){
   const [first,second]=[...picked].sort((a,b)=>seatOrder(a)-seatOrder(b));
   title=known?en.action.compound.supplyAccepted(who(first),who(second)):null;
   detail=en.action.compound.supplyDetail;
- }
- if(type==='ENGINEER_SUPPRESS'){
-  const capture=model.privateArea?.engineerCapture;
-  if(!capture)return {type,kind:'registered',title:registered,detail:null,people:null,steps:[]};
-  const steps=[{state:'done',title:'Captured · Round '+capture.round,sub:null},...words.steps.slice(1)];
-  return {type,kind:words.kind,title,detail:planetEngineerCaptureText(capture),people:capture.seatIds.map(seat=>person(model,seat)),steps};
  }
  return {type,kind:words.kind,title:title??registered,detail,people:null,steps:words.steps};
 }

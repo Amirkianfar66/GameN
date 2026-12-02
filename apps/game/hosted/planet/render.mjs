@@ -1,5 +1,5 @@
 import {disposeCrewMounts,setCrewMountActivity,setCrewPictureSurface} from '../crew-runtime.mjs';
-import {PLANET_ACTION_LABELS,planetBlackholePresentation,planetEngineerCaptureText,planetPanelRequestText,planetHasPrivateFeedback} from '@mothership/presentation';
+import {PLANET_ACTION_LABELS,planetBlackholePresentation,planetPanelRequestText,planetHasPrivateFeedback} from '@mothership/presentation';
 import {slotRects} from '../board-v2-drawing/fit-four.mjs';
 import {BOARD_ROOMS,sceneOf,slotsOf,LOCATION_OF} from '../board-v2-drawing/slots-four.mjs';
 import {boardV2SceneFrame,paintBoardV2} from '../board-v2-scene.mjs';
@@ -303,26 +303,18 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   // The board's List (sheet 29) for the other actions: the same choice as text, which the old target bar carried as "Target list".
   else if(sheetFrame.kind==='target-list'){for(const choice of model.action.choices)if(/^seat-[1-9]$/.test(choice.value)){const who=model.identities.find(i=>i.seatId===choice.value),b=button(`${who?.displayName??choice.label} · ${number(choice.value)}`,'choose',choice.value);b.id=`planet-list-${choice.value}`;sheetBody.append(b);}}
   else if(sheetFrame.kind==='private-match'){
-   if(privatePart?.pendingNote){
-    const note=el('p',privatePart.pendingNote);note.setAttribute('role','status');sheetBody.append(note);
-   }
    if(privatePart?.name==='card'&&!cardHidden&&p?.role){
     const abilities=p.abilities;
-    if(cardView==='card'){
-     addText(p.role.guide);
-     const file=library.roleFile(model,p);if(file)sheetBody.append(file);
-    }
     if(cardView==='knowledge'&&p.role.name==='Engineer'&&abilities?.engineerCapture){
      const capture=abilities.engineerCapture;
-     addText('Captured · Round '+capture.round);
-     addText(planetEngineerCaptureText(capture));
-     if(capture.seatIds.length)addText(capture.seatIds.map(seat=>matchPerson(model,seat).name).join(', '));
+     addText(`Captured in Round ${capture.round}: ${capture.seatIds.map(number).join(', ') || 'no players'}.`);
     }
     if(cardView==='resources'){
      if(p.role.name==='Hacker'&&abilities?.scanBlockedThroughRound!=null&&model.round<=abilities.scanBlockedThroughRound)
       addText('Scan blocked through Round '+abilities.scanBlockedThroughRound+'.');
      for(const grant of abilities?.protectionGrants??[])
       addText('Protection for '+number(grant.targetSeatId)+' from Round '+grant.activeFromRound+': '+(grant.consumed?'consumed':'registered')+'.');
+     const file=library.roleFile(model,p);if(file)sheetBody.append(file);
     }
    }
   }
@@ -676,7 +668,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   // is open, its notice says it, with the command named: one message, not two (the Lead, 17 November). A refused
   // command's words in the open sheet (R2) say it there, and once they go, the line doesn't say them again (`said`).
   const ownError=privatePart?.input.error?.text??(privatePart?.name==='panel-status'&&model.refusal?.code==='NO_INJECTION'?model.refusal.text:null);
-  const noted=ownError??(input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null);
+  const decisionError=decision&&input.sheet?.kind===decision.frame.kind?decision.input.error:null;
+  const noted=decisionError??ownError??(input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null);
   const quieted=refusalStatus(said,model,noted);said=quieted.said;
   const ballotAnnouncesClosure=input.sheet?.kind==='ballot'&&decision?.input.mode==='closed'&&model.message===PHASE_CLOSED_WORDS;
   status.textContent=model.dark?'':model.message??'';status.hidden=!status.textContent||model.action?.prompt===model.message||input.banner?.kind==='reconnecting'||input.status==='concealed'||input.sheet?.kind==='action-unknown'||quieted.quiet||ballotAnnouncesClosure;
@@ -720,7 +713,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    frame=boardV2SceneFrame(model.playerCount,seats,{panels:layout.board.panels,pressAreas:presses,geometry:{sceneOf,slotsOf,frameScene:(_scene,_panel,room)=>frames[room]}});
    if(frame.problems.length){frame=null;if(sceneOn){closeScene();retireBoardPaint();}holder.replaceChildren(el('p','The authorized board placement could not be drawn.'));}
   }else {frame=null;holder.replaceChildren();}
-  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden,privatePart?.pendingNote??null]);
+  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden]);
   if(key!==uiKey){uiKey=key;renderUI(shellFrame);}renderTargets();
   rosterText.hidden=foodSurface.exclusive||isTerminal;facts.hidden=isTerminal;
   // The board scrolls between the shell's bars when it is taller than the stage; no room, figure or

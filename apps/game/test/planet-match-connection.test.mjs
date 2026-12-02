@@ -28,7 +28,7 @@ test('an abstain refusal keeps the prior vote and its actual busy button',async(
  assert.deepEqual(r.sent,[{type:'VOTE',targetSeatId:null}]);
  assert.equal(matchDecision(r.read(),options).input.selected,3);
  assert.equal(r.read().refusal.code,'NOT_ALLOWED');
- assert.equal(matchDecision(r.read(),options).input.reason,'Your vote was not accepted.');
+ assert.equal(matchDecision(r.read(),options).input.error,'Your vote was not accepted.');
  r.controller.choose('seat-4');assert.equal(r.read().refusal,undefined);
  assert.equal(matchDecision(r.read(),options).input.selected,4);
  r.controller.dispose();
@@ -46,7 +46,21 @@ test('the appointment sheet keeps the Captain’s pick and uses projected notes 
  assert.equal(state.input.chosen,2);assert.equal(state.input.seats[5].note,'You are Captain');
  assert.equal(state.frame.actions[0].reason,null);
  assert.equal(state.input.seats[6].note,null);
+ assert.equal(state.input.error,'Your choice was not accepted.');
  assert.equal(r.read().refusal.code,'NOT_ALLOWED');r.controller.dispose();
+});
+
+test('a refused block retains the chosen player and gives the office sheet the choice wording',async()=>{
+ const v=planetView(),own=v.self.seatId;
+ v.phase={...v.phase,kind:'PRE_TURN',endsAt:16000};v.activeSeatId=null;
+ v.offices.captainSeatId='seat-1';v.board.seats[0].captain=true;
+ v.offices.officerSeatId=own;v.board.seats.find(s=>s.seatId===own).officer=true;
+ v.offers=[offer('BLOCK_MOVE',['seat-2','seat-3'])];
+ const r=rig(v);await r.controller.start();r.controller.begin('BLOCK_MOVE');r.controller.choose('seat-3');
+ rejected(r,'NOT_ALLOWED');await r.controller.confirm();
+ const state=matchDecision(r.read(),options);
+ assert.deepEqual([state.input.view,state.input.chosen,state.input.error],['block',3,'Your choice was not accepted.']);
+ r.controller.dispose();
 });
 
 test('a Code command needs Next, permits Back, and waits for the private projection to show its result',async()=>{
@@ -57,11 +71,14 @@ test('a Code command needs Next, permits Back, and waits for the private project
  r.controller.reviewCode(true);r.controller.reviewCode(false);r.controller.choose('seat-4');r.controller.choose('seat-5');
  r.controller.reviewCode(true);await r.controller.confirm();
  assert.deepEqual(r.sent[0].command,{type:'SUBMIT_CODE',seatIds:['seat-1','seat-2','seat-3','seat-5']});
- assert.equal(privateMatchPart(r.read(),options).input.correct,null);
- assert.equal(privateMatchPart(r.read(),options).pendingNote,'Submitting…');
- const next=structuredClone(v);next.viewRevision=2;next.abilities.codeAttempted=true;
- next.offers=next.offers.filter(o=>o.type!=='SUBMIT_CODE');r.push(next);
+ const waiting=structuredClone(v);waiting.viewRevision=2;waiting.offers=waiting.offers.filter(o=>o.type!=='SUBMIT_CODE');r.push(waiting);
+ const pending=privateMatchPart(r.read(),options);
+ assert.deepEqual([pending.name,pending.input.step,pending.input.interactive,pending.input.picks],['code-pick','confirm',false,['seat-1','seat-2','seat-3','seat-5']]);
+ assert.deepEqual(pending.input.offered,ids);
+ assert.deepEqual(pending.frame.actions.map(({id,busy,enabled})=>[id,!!busy,enabled]),[['back',false,false],['submit',true,true]]);
+ const next=structuredClone(waiting);next.viewRevision=3;next.abilities.codeAttempted=true;r.push(next);
  assert.equal(privateMatchPart(r.read(),options).input.correct,false);
+ assert.deepEqual(r.read().action.selected,[]);
  r.controller.openPanel('windows');assert.ok(!('codeResult' in r.read().privateArea));
  r.controller.dispose();
 });
@@ -70,12 +87,20 @@ test('Scan permits a changed guess and shows only the accepted attempt’s proje
  const v=planetView(),r=rig(v);await r.controller.start();r.controller.openPanel('actions');
  r.controller.begin('SCAN');r.controller.choose('seat-5');r.controller.choose('Blue');r.controller.choose('Red');
  assert.equal(privateMatchPart(r.read(),options).input.guess,'Red');
+ rejected(r,'NOT_ALLOWED');await r.controller.confirm();
+ assert.equal(privateMatchPart(r.read(),options).input.error.text,'That was not accepted.');
+ assert.deepEqual(r.read().action.selected,['seat-5','Red']);
+ r.transport.command=async ({command,...context})=>({serverTimeMs:1000,receipt:{...context,status:'accepted',code:'REGISTERED'}});
  const next=structuredClone(v);next.viewRevision=2;next.knowledge.scanResults=[
   {round:5,targetSeatId:'seat-5',guess:'Blue',matched:false,inCode:null},
   {round:6,targetSeatId:'seat-5',guess:'Red',matched:true,inCode:false},
  ];next.offers=next.offers.filter(o=>o.type!=='SCAN');
- await r.controller.confirm();assert.equal(privateMatchPart(r.read(),options).pendingNote,'Scanning…');
+ await r.controller.confirm();
+ const pending=privateMatchPart(r.read(),options);
+ assert.deepEqual([pending.name,pending.input.interactive,pending.input.target.seat,pending.input.guess],['scan-guess',false,'seat-5','Red']);
+ assert.deepEqual(pending.frame.actions.map(({id,busy,enabled})=>[id,!!busy,enabled]),[['cancel',false,false],['scan',true,true]]);
  r.push(next);assert.equal(privateMatchPart(r.read(),options).input.inCode,false);
+ assert.deepEqual(r.read().action.selected,[]);
  r.controller.openPanel('card');assert.equal(privateMatchPart(r.read(),options).input.knowledge.scanResults.length,2);
  r.controller.dismiss();assert.equal(r.read().privateArea,null);r.controller.dispose();
 });
@@ -96,12 +121,12 @@ test('a closed vote receipt uses the ballot state and an own ballot replaces a r
  rejected(r,'PHASE_CLOSED');await r.controller.confirm();
  const closed=matchDecision(r.read(),options);
  assert.equal(r.read().phase.remainingMs,0);
- assert.equal(closed.input.mode,'closed');assert.equal(closed.input.reason,null);
+ assert.equal(closed.input.mode,'closed');assert.equal(closed.input.error,null);
  assert.equal(closed.input.selected,null);assert.equal(closed.frame.actions[0].label,'Voting closed');
  const next={...v,viewRevision:2,ownBallot:{phaseId:v.phase.id,targetSeatId:null}};
  r.push(next);
  assert.deepEqual(matchDecision(r.read(),options).input.own,{abstained:true});
- assert.equal(matchDecision(r.read(),options).input.reason,null);
+ assert.equal(matchDecision(r.read(),options).input.error,null);
  r.controller.dispose();
 });
 
@@ -111,7 +136,7 @@ test('a missing offer waits for an eligible voter and shows a watch ballot only 
  const waiting=matchDecision(voter.read(),options);
  assert.equal(voter.read().canVote,false);
  assert.equal(waiting.input.mode,'open');assert.equal(waiting.input.interactive,false);
- assert.deepEqual(waiting.frame.actions.map(({id,enabled})=>({id,enabled})),[{id:'waiting',enabled:false}]);
+ assert.deepEqual(waiting.frame.actions.map(({id,enabled})=>({id,enabled})),[{id:'abstain',enabled:false},{id:'vote',enabled:false}]);
  voter.controller.begin('VOTE');await voter.controller.confirm();assert.equal(voter.sent.length,0);
 
  const watching=rig({...v,ballot:{...v.ballot,eligibleVoters:ids.filter(id=>id!==v.self.seatId)}});
@@ -133,6 +158,7 @@ test('Card carries a private capture and shared injection count with no sample f
  const v=planetView('Engineer');v.abilities.engineerSpent=true;v.abilities.engineerCapture={round:6,seatIds:['seat-1']};
  const r=rig(v);await r.controller.start();r.controller.openPanel('card');
  assert.deepEqual(privateMatchPart(r.read(),options).input.card.facts,[]);
+ assert.equal(privateMatchPart(r.read(),{...options,cardView:'card'}).input.guide,r.read().privateArea.role.guide);
  assert.equal(privateMatchPart(r.read(),options).input.knowledge,null,'the supplement supplies the private capture, so the empty message stays out');
  assert.equal(privateMatchPart({...r.read(),surface:'display'},options),null);
  assert.equal(privateMatchPart(r.read(),{...options,status:'concealed'}),null);
@@ -153,6 +179,6 @@ test('checking an original refusal restores an offered pick without drawing the 
  r.transport.receipt=async ()=>({serverTimeMs:1000,receipt:{...context,status:'rejected',code:'NOT_ALLOWED'}});
  await r.controller.checkReceipt();
  assert.equal(matchDecision(r.read(),options).input.selected,3);
- assert.equal(matchDecision(r.read(),options).input.reason,'Your vote was not accepted.');
+ assert.equal(matchDecision(r.read(),options).input.error,'Your vote was not accepted.');
  assert.equal(r.sent.length,1);r.controller.dispose();
 });

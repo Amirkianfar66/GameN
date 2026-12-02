@@ -1,6 +1,6 @@
 import {cardSheet} from '../../../../design/phone-ui/components/card/card.mjs';
 import {captainConsoleSheet} from '../../../../design/phone-ui/components/captain-console/captain-console.mjs';
-import {codeSheet,HACKER_WORDS,scanSheet} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
+import {codeSheet,scanSheet} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
 import {panelSheet} from '../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs';
 import {claimSheet,declareSheet,waitSheet} from '../../../../design/phone-ui/components/private-talk/private-talk.mjs';
 
@@ -38,7 +38,7 @@ function cardPart(model, own, common, {cardView, cardHidden, successorArt}) {
   const knowledge = own.knowledge;
   const capture = role.name === 'Engineer' ? abilities?.engineerCapture : null;
   const hasOtherKnowledge = knowledge?.knownUndercoverSeatId || knowledge?.insiderSeatIds?.length || knowledge?.scanResults?.length;
-  const input = {...common, view:cardView, hidden:cardHidden,
+  const input = {...common, view:cardView, hidden:cardHidden, guide:role.guide,
     knowledge:capture && !hasOtherKnowledge ? null : knowledge ?? null,resources:lines,
     card:{role:role.name, team:role.faction, facts:[], character:person.character,
       device:role.device ?? (role.name === 'Engineer' && successorArt ? 'engineer' : null), art:'ok'}};
@@ -46,35 +46,33 @@ function cardPart(model, own, common, {cardView, cardHidden, successorArt}) {
 }
 
 function hackerPart(model, own, common, action) {
+  const registered = action.step === 'accepted';
+  const {phase,error,...base} = common;
+  const pickState = registered ? {...base,phase:'sending',interactive:false,error:null} : common;
   if (action.type === 'SCAN') {
     if (action.step === 'targets') return null;
-    if (action.step === 'accepted') {
-      const result = own?.scanResult;
-      const {phase,error,...base} = common;
-      const input = result ? {target:matchPerson(model,result.targetSeatId), guess:result.guess, matched:result.matched,
-        inCode:result.inCode, blockedRound:result.matched?null:result.blockedThroughRound} : {};
-      return {...sheet(model, 'scan-result', {...base,...input}, scanSheet({step:'result'})),
-        pendingNote:result ? null : HACKER_WORDS.scanning};
+    const result = registered ? own?.scanResult : null;
+    if (result) {
+      const input = {target:matchPerson(model,result.targetSeatId), guess:result.guess, matched:result.matched,
+        inCode:result.inCode, blockedRound:result.matched?null:result.blockedThroughRound};
+      return sheet(model, 'scan-result', {...base,...input}, scanSheet({step:'result'}));
     }
     const [target, guess = null] = action.selected;
-    if (!target || (common.phase !== 'sending' && !own?.scanTargets?.includes(target))) return null;
-    const parts = scanSheet({guess, phase:common.phase});
-    parts.actions[1].enabled = common.phase === 'sending' || action.canConfirm;
-    return sheet(model, 'scan-guess', {...common,target:matchPerson(model,target), guess}, parts);
+    if (!target || (pickState.phase !== 'sending' && !own?.scanTargets?.includes(target))) return null;
+    const parts = scanSheet({guess, phase:pickState.phase});
+    parts.actions[1].enabled = pickState.phase === 'sending' || action.canConfirm;
+    return sheet(model, 'scan-guess', {...pickState,target:matchPerson(model,target), guess}, parts);
   }
-  if (action.step === 'accepted') {
-    const {phase,error,...base} = common;
-    const correct = own?.codeResult ?? null;
-    return {...sheet(model, 'code-result', {...base,correct}, codeSheet({step:'result'})),
-      pendingNote:correct === null ? HACKER_WORDS.submitting : null};
+  if (registered && typeof own?.codeResult === 'boolean') {
+    return sheet(model, 'code-result', {...base,correct:own.codeResult}, codeSheet({step:'result'}));
   }
   const offered = action.choices.map(choice => choice.value);
   const picks = action.selected.filter(seat => offered.includes(seat));
-  const step = picks.length === 4 && ['confirm','sending'].includes(action.step) ? 'confirm' : 'pick';
+  const step = picks.length === 4 && (action.step === 'confirm' || pickState.phase === 'sending') ? 'confirm' : 'pick';
   const people = Array.from({length:model.playerCount}, (_, index) => matchPerson(model, `seat-${index + 1}`));
-  const frame = codeSheet({step,count:picks.length,phase:common.phase});
-  if (step === 'confirm') frame.actions[1].enabled = common.phase === 'sending' || action.canConfirm;
-  return sheet(model, 'code-pick', {...common,people,picks,step,offered}, frame);
+  const frame = codeSheet({step,count:picks.length,phase:pickState.phase});
+  if (step === 'confirm') frame.actions[1].enabled = pickState.phase === 'sending' || action.canConfirm;
+  return sheet(model, 'code-pick', {...pickState,people,picks,step,offered}, frame);
 }
 
 function patientPart(model, own, common, action, back) {

@@ -281,23 +281,23 @@ export const en = {
       'declare-hack-side': 'Your accepted declaration is final. The two participants will see this claim.',
       'captain-release': 'This consumes the Captain office’s once-only Release for the whole match.', 'captain-eject': 'This consumes the Captain office’s once-only Eject for the whole match and eliminates the current Jail occupants.', 'blackout-request': 'This consumes your main action for this round.', 'blackout-slot': 'An accepted position cannot be changed. Empty, own and eliminated positions are valid choices.', 'activate-clone': 'This consumes your main action and your once-only Clone. Your private status gives its expiry round.',
       pass: 'Your turn ends when the server accepts Pass.',
-      move: 'You cannot change or withdraw it here once the server accepts it.',
+      move: 'You cannot change or withdraw it here once the game confirms it.',
       shot: 'You cannot change or withdraw it here once it is registered.',
       disable: 'You cannot change or withdraw it here once it is registered.',
       protect: 'You cannot change or withdraw it here once it is registered.',
       rescue: 'You cannot change or withdraw it here once it is registered.',
-      hack: 'You cannot change or withdraw it here once the server accepts it.',
+      hack: 'You cannot change or withdraw it here once the game confirms it.',
       'showdown-shot': 'You cannot change or withdraw it here once it is registered.',
       // One final ballot for each player in each vote (V1-10).
-      vote: 'This is your one ballot in this vote. You cannot change it once the server accepts it.',
-      'release-vote': 'This is your one ballot in this vote. You cannot change it once the server accepts it.',
+      vote: 'This is your one ballot in this vote. You cannot change it once the game confirms it.',
+      'release-vote': 'This is your one ballot in this vote. You cannot change it once the game confirms it.',
       // The Captain has one release request in a match, and a request that fails is still used up (V1-11).
-      'release-choice': 'The Captain has one release request in a match. This uses it, whatever the vote decides. You cannot change it once the server accepts it.',
+      'release-choice': 'The Captain has one release request in a match. This uses it, whatever the vote decides. You cannot change it once the game confirms it.',
       // A Scan is used up when the server accepts it, right guess or wrong (V1-14).
-      scan: 'This uses your Scan for this round, whatever the result. You cannot change or withdraw it once the server accepts it.',
+      scan: 'This uses your Scan for this round, whatever the result. You cannot change or withdraw it once the game confirms it.',
       supply: 'You cannot change or withdraw it here once it is registered.',
       // The Hacker has one Code attempt (V1-08).
-      code: 'This is your one Code attempt in this match. You cannot change it once the server accepts it.',
+      code: 'This is your one Code attempt in this match. You cannot change it once the game confirms it.',
     } satisfies Record<ActionKind, string>,
     confirm: {
       'declare-hack-side': 'Declare side',
@@ -367,7 +367,7 @@ export const en = {
         yes: (who: string | null) => (who === null ? 'Vote yes to the release?' : `Vote yes to releasing ${who}?`),
         no: (who: string | null) => (who === null ? 'Vote no to the release?' : `Vote no to releasing ${who}?`),
       },
-      consequenceNoRequest: 'The release request stays unused. You cannot change this choice once the server accepts it.',
+      consequenceNoRequest: 'The release request stays unused. You cannot change this choice once the game confirms it.',
       // What the server accepted. A ballot is not a result: the count is.
       votedFor: (who: string) => `Your vote for ${who} is recorded.`,
       abstained: 'Your abstention is recorded.',

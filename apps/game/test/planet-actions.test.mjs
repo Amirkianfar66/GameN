@@ -290,17 +290,18 @@ test('the parts\' inputs: the List, the check (and while it sends), After Regist
   ['Accepted · Round 3 · your turn','After this turn · Up to 15 s for Crew 1 to declare a side','Then · 5 s for the claim, then 60 s to talk']]);
  assert.deepEqual(said(accepted('REQUEST_BLACKOUT')),['registered','Blackout registered.','This is not a result. Nothing changes until the lights go out later this round.',null,
   [yours,'Later this round · 5 s lit, then 10 s dark','While it is dark · You choose a frozen position']]);
- assert.deepEqual(said(accepted('ACTIVATE_CLONE')),['active','Clone active.','Active from now. It used your main action for this round.',null,['Active now · Round 3 · when the server accepted it']],'no Clone end in the model (A15)');
+ assert.deepEqual(said(accepted('ACTIVATE_CLONE')),['active','Clone active.','Active from now. It used your main action for this round.',null,['Active now · Round 3']],'no Clone end in the model (A15)');
  assert.deepEqual(said(accepted('ENGINEER_SUPPRESS')),['registered','Registered. Waiting for the game to confirm.',null,null,[]]);
  for(const [seatIds,detail] of [
-  [['seat-3','seat-5'],'Captured now: the 2 players in the other room.'],
-  [[], 'Captured now: no one was in the other room.'],
+  [['seat-3','seat-5'],'Captured now: the 2 players in the other room. Their navigation weight is removed this round. Only you are told.'],
+  [[], 'Captured now: no one was in the other room. Only you are told.'],
  ]){
   const done=model({action:action('ENGINEER_SUPPRESS','accepted'),privateArea:{engineerCapture:{round:3,seatIds}}});
   const result=checkAfterRegister(actionsPart(done,{frame:actionsFrame(done)}).input);
   assert.equal(result.kind,'captured');assert.equal(result.detail,detail);
   assert.deepEqual(result.people.map(p=>p.name),seatIds.map(id=>'Crew '+id.slice(5)));
-  assert.equal(result.steps[0].title,'Captured · Round 3');
+  assert.deepEqual(result.steps[0],{state:'done',title:'Captured',sub:'Round 3'});
+  assert.equal(result.steps.length,seatIds.length?2:1);
  }
  // Without this phone's pick (an accepted action it did not see sent): Frontend's acceptedAfterReload, the line, no time line (L6).
  const unseen=model({action:action('RESCUE','accepted',[],{prompt:'Registered. Resolution is pending.'})});

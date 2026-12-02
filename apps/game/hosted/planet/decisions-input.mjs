@@ -39,7 +39,7 @@ function voteInput(model, opts) {
     own: own ? own.targetSeatId ? {seat: own.targetSeatId} : {abstained:true} : null,
     busy: busy ?? null,
     interactive: !closed && !own && model.canVote,
-    reason: !closed && !own && refusedVote ? 'Your vote was not accepted.' : null,
+    error: !closed && !own && eligible && refusedVote ? model.refusal.text : null,
   };
 }
 
@@ -49,11 +49,7 @@ export function matchDecision(model, opts) {
   const kind = model.phase.kind;
   if (ballotPhase(kind) && model.ballot && (model.panel === 'vote' || model.action?.type === 'VOTE')) {
     const input = voteInput(model, opts);
-    const frame = {...ballotSheet(input), kind:'ballot'};
-    if (input.mode === 'open' && !input.interactive && !input.own && !input.busy) {
-      frame.actions = [{id:'waiting', label:'Waiting to vote…', kind:'secondary', icon:'hourglass', enabled:false}];
-    }
-    return {name:'ballot', key:model.phase.id, input, frame};
+    return {name:'ballot', key:model.phase.id, input, frame:{...ballotSheet(input),kind:'ballot'}};
   }
   if (model.phase.expired || model.panel === 'settings') return null;
   const office = model.privateArea?.office;
@@ -78,13 +74,15 @@ export function matchDecision(model, opts) {
   if (!view) return null;
   const choices = office?.targetSeatIds.map(seatNumber) ?? [];
   const picked = seatNumber(action?.selected[0]);
+  const refusal = model.refusal?.type === office?.type ? model.refusal?.text ?? null : null;
   const input = {
     ...common(model, opts), view, seats, offices, choices, chosen: choices.includes(picked) ? picked : null,
     captain: seats.find(person => person.seat === offices.captain) ?? null,
     blocked: blocked ?? null,
+    error: view === 'appoint' || view === 'block' ? refusal : null,
     command: {
       enabled: !!office?.enabled, busy: action?.step === 'sending',
-      reason: view === 'navigation' && model.refusal?.type === office?.type ? model.refusal?.text : null,
+      reason: view === 'navigation' ? refusal : null,
     },
     navigation:view === 'navigation' ? {position: navigation.position, direction: navigation.direction,
       tie:navigation.tieChoice && office?.type === 'CHOOSE_NAV_DIRECTION', confirmation:!!navigation.confirmation, next:navigation.next??null} : null,

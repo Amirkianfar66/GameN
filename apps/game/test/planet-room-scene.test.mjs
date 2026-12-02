@@ -139,6 +139,7 @@ test('room controls use the Captain’s current ordinary turn and the patient’
  }
  const patient={...model,board:{seats:[{seatId:'seat-1',location:'Hospital',health:'Injured'}]}};
  assert.equal(roomSceneControl(patient,'hospital',opts).id,'hospital');
+ assert.equal(roomSceneControl({...patient,phase:{...patient.phase,expired:true}},'hospital',opts),null);
  assert.equal(roomSceneControl({...patient,action:{type:'PANEL_CODE'}},'hospital',opts),null);
  assert.equal(roomSceneControl({...patient,surface:'display'},'hospital',opts),null);
 });

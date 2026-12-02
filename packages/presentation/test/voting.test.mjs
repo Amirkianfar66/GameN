@@ -49,7 +49,7 @@ const releasing = (seat = 4, more = () => {}) => playerView(view => {
 });
 const VOTE_3 = { kind: 'vote', targetSeatId: 'seat-3' };
 const ABSTAIN = { kind: 'vote', targetSeatId: null };
-const ONE_BALLOT = 'This is your one ballot in this vote. You cannot change it once the server accepts it.';
+const ONE_BALLOT = 'This is your one ballot in this vote. You cannot change it once the game confirms it.';
 const NOT_A_RESULT = 'This is not a result. The count is shown to everyone when the vote closes.';
 const NEXT_PHASE = 'The phase shown at the top of this screen says what happens next.';
 /** Words that would state what a vote decided. A ballot's own screens never use them. */
@@ -174,9 +174,9 @@ test('the Captain’s release choice lists the jailed players the server offers 
   const asking = card(view, { step: 'confirming', choice: { kind: 'release-choice', targetSeatId: 'seat-4' }, armed: true });
   assert.deepEqual([asking.body.prompt, asking.body.confirm.label], ['Ask for a vote on releasing Player 4 from Jail?', 'Confirm choice']);
   // The approved rule (V1-11): one request in a match, used by asking whatever the vote decides.
-  assert.equal(asking.body.consequence, 'The Captain has one release request in a match. This uses it, whatever the vote decides. You cannot change it once the server accepts it.');
+  assert.equal(asking.body.consequence, 'The Captain has one release request in a match. This uses it, whatever the vote decides. You cannot change it once the game confirms it.');
   const declining = card(view, { step: 'confirming', choice: { kind: 'release-choice', targetSeatId: null }, armed: true });
-  assert.deepEqual([declining.body.prompt, declining.body.consequence], ['Make no release request now?', 'The release request stays unused. You cannot change this choice once the server accepts it.']);
+  assert.deepEqual([declining.body.prompt, declining.body.consequence], ['Make no release request now?', 'The release request stays unused. You cannot change this choice once the game confirms it.']);
   assert.equal(card(view, { step: 'submitting', choice: { kind: 'release-choice', targetSeatId: 'seat-4' } }).body.text, 'Sending your choice to the server…');
 
   const asked = card(view, { step: 'accepted', choice: { kind: 'release-choice', targetSeatId: 'seat-4' }, armed: true });
