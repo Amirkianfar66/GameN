@@ -6,6 +6,30 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 2 December 2026: Room B in the game approved as shown, and the last two changes approved
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 13:35 UTC). The Lead's message just before it pointed to two things:
+- the page [Room B in the Game](https://claude.ai/artifact/SMEL1Upx8SadZiWBejR999), at version `1796218263-24e0`, trimmed to the three iPhones, and its calls: the camera on each phone, the lights-out look, and the shared display's framing and view;
+- the two changes still open on [Test Game Design Changes](https://claude.ai/artifact/Dd4LMsXvm1aMAfSyTGLfvq).
+
+The owner, word for word:
+
+> I an fine with all
+
+**What it approves, as the Lead reads it:**
+- **Room B in the game,** as the page shows it: the room scene's 0.7.0, with the release candidate `room-views-1.0.0`.
+  - **The camera on each phone:** the same slice of the room across the full width, so everyone in the view stays in it. A taller phone shows a little more ceiling and floor.
+  - **Lights out:** the room goes dark in the game's night colours, the sky dims, and nobody is shown. The picture holds still through the dark.
+  - **The shared display's framing:** everyone in the view whole, head to feet, with the picture's full width kept and the sides filled from the picture's edge, darkened.
+  - **The display's view:** Mira's (A), the page's default.
+- **The last two changes on Test Game Design Changes:**
+  - Item 1: the round Vote button keeps its look while a watcher's ballot is open. This departs from sheet 36.
+  - Item 2: the Hospital keypad keys get a thin light edge and a darker fill.
+- **What "all" covers:** the questions in the Lead's message. It doesn't cover the four fixed rooms, which that message didn't name.
+- **What stays the same:** committing and pushing still need the owner's word in each builder's own chat.
+
+**Still open:** the four fixed rooms ([Four Fixed Rooms](https://claude.ai/artifact/HeCroqCLCeWV89orw43vzU)).
+
 ## 2 December 2026: the beta is for recent iPhones, and small phones come after it
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 13:30 UTC). The Gameplay UI builder had just asked the owner about the Hacker's results on small phones at the largest text.
