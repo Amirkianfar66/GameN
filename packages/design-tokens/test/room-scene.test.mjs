@@ -280,7 +280,7 @@ test('a Blackout window holds one frame, lit and dark, through any resize, until
 
 test('0.4.0: stand-ins and the recoil are plain inputs, checked on the way in', async () => {
   const { nextRoomSceneInput, ROOM_SCENE_DEFAULTS, ROOM_SCENE_VERSION } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
-  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.5.1');
+  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.6.0');
   assert.deepEqual([ROOM_SCENE_DEFAULTS.standIns, ROOM_SCENE_DEFAULTS.brace], [[], null]);
   const next = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, { standIns: ['seat-4', 6], brace: { seat: 'seat-4', dx: 6, dy: -3, extra: true } });
   assert.deepEqual(next.standIns, ['seat-4', 6]);
@@ -404,6 +404,152 @@ test('0.5.1: a Blackout window\'s held frame survives a remount (Board → Room)
   assert.deepEqual([blind.k, blind.tx, blind.ty], [every.k, every.tx, every.ty], 'every place, as the dark room opened with nobody given');
 });
 
+test('0.6.0: the shell\'s overlays and the Officer\'s block are inputs, checked on the way in; concealed drops the block and keeps the overlays', async () => {
+  const { nextRoomSceneInput, ROOM_SCENE_DEFAULTS } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
+  assert.deepEqual([ROOM_SCENE_DEFAULTS.overlays, ROOM_SCENE_DEFAULTS.blocked], [[], null]);
+  const chip = { left: 25, top: 560, width: 340, height: 44 };
+  const next = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, { overlays: [{ ...chip, extra: 'kept out' }], blocked: 'seat-7' });
+  assert.deepEqual(next.overlays, [chip], 'only the box is kept');
+  assert.equal(next.blocked, 'seat-7');
+  assert.equal(nextRoomSceneInput(next, { blocked: 7 }).blocked, 7);
+  assert.deepEqual([nextRoomSceneInput(next, { overlays: null }).overlays, nextRoomSceneInput(next, { blocked: null }).blocked], [[], null]);
+  const hidden = nextRoomSceneInput(next, { status: 'concealed' });
+  assert.equal(hidden.blocked, null, 'concealed: who is blocked is not kept');
+  assert.deepEqual(hidden.overlays, [chip], 'concealed: the shell\'s geometry is');
+  assert.equal(nextRoomSceneInput(hidden, { status: 'live' }).blocked, null, 'a wake with the status alone brings no block back');
+  for (const bad of [{ overlays: chip }, { overlays: [{ left: 0, top: 0, width: -1, height: 4 }] }, { overlays: [{ left: 0, top: 0, width: 4 }] },
+    { overlays: [{ left: Number.NaN, top: 0, width: 4, height: 4 }] }, { blocked: { seat: 7 } }, { blocked: true }]) {
+    assert.throws(() => nextRoomSceneInput(ROOM_SCENE_DEFAULTS, bad), TypeError, JSON.stringify(bad));
+  }
+});
+
+test('0.6.0: under the shell\'s overlays the press squares step clear, on their own place; the frame never moves; covered when they cannot', async () => {
+  const { roomSceneFrame, roomScenePlaces, roomSceneKeepClear } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
+  const { OVERLAY_CLEAR } = componentFraming;
+  assert.equal(OVERLAY_CLEAR, 4);
+  const meets = (r, o, g) => r.left < o.left + o.width + g && o.left < r.left + r.side + g && r.top < o.top + o.height + g && o.top < r.top + r.side + g;
+  const outline = (slot, frame) => {
+    const outs = [paintedExtent({ ...slot, eliminated: false }), ...(slot.down ? [paintedExtent({ ...slot, eliminated: true })] : [])];
+    return [frame.tx + Math.min(...outs.map(o => o[0])) * frame.k, frame.ty + Math.min(...outs.map(o => o[1])) * frame.k,
+      frame.tx + Math.max(...outs.map(o => o[2])) * frame.k, frame.ty + Math.max(...outs.map(o => o[3])) * frame.k];
+  };
+  /** One square under `overlays`: unmoved if none meets it; else stepped (clear, on its place, inside, the least step) or covered and unmoved. */
+  const judge = (where, was, r, overlays, slot, frame, width, height) => {
+    if (!overlays.some(o => meets(was, o, OVERLAY_CLEAR))) { assert.deepEqual(squares([r]), squares([was]), `${where}: no overlay meets it, so it stays as it was`); return 'kept'; }
+    if (r.covered) { assert.deepEqual([r.left, r.top], [was.left, was.top], `${where}: covered, it stays`); return 'covered'; }
+    assert.ok(overlays.every(o => !meets(r, o, OVERLAY_CLEAR - 1e-9)), `${where}: clear of every overlay`);
+    const [x0, y0, x1, y1] = outline(slot, frame);
+    const on = (left, top) => left + r.side / 2 >= x0 && left + r.side / 2 <= x1 && top + r.side / 2 >= y0 && top + r.side / 2 <= y1;
+    const inside = (left, top) => left >= 0 && left + r.side <= width && top >= 46 && top + r.side <= height - 8;
+    assert.ok(on(r.left, r.top), `${where}: still on its own place`);
+    assert.ok(inside(r.left, r.top), `${where}: inside the scene`);
+    // The least step: no shorter straight move up, down, left or right clears it.
+    const d = Math.hypot(r.left - was.left, r.top - was.top);
+    for (const o of overlays) {
+      for (const [left, top] of [[was.left, o.top - OVERLAY_CLEAR - was.side], [was.left, o.top + o.height + OVERLAY_CLEAR], [o.left - OVERLAY_CLEAR - was.side, was.top], [o.left + o.width + OVERLAY_CLEAR, was.top]]) {
+        if (overlays.every(q => !meets({ ...was, left, top }, q, OVERLAY_CLEAR - 1e-9)) && inside(left, top) && on(left, top)) {
+          assert.ok(d <= Math.hypot(left - was.left, top - was.top) + 1e-9, `${where}: the least step`);
+        }
+      }
+    }
+    return 'stepped';
+  };
+  const PHONES = { ...SIZES, '402x742': [402, 551], '320x568': [320, 438] };
+  const tally = { kept: 0, stepped: 0, covered: [] };
+  for (const room of ROOMS) for (const roster of [7, 8, 9]) for (const [name, [width, height]] of Object.entries(PHONES)) {
+    const slots = slotsOf(room, roster);
+    const people = slots.map((slot, i) => ({ seat: i + 1, slot: slot.id, character: `c${i + 1}`, name: `P${i + 1}`, health: 'Healthy' }));
+    const state = { room, roster, size: { width, height }, insets: { top: 46, bottom: 8 }, people, lighting: 'lit', hold: null, roomArt: 'room-drawing-1.0.0', overlays: [] };
+    const frame = roomSceneFrame(state);
+    const plain = roomScenePlaces(state, frame);
+    // No overlay: exactly pressRects(), the same squares as 0.5.1.
+    assert.deepEqual(squares(plain), squares(pressRects(room, roster, frame.panel, frame)), `${room} ${roster} ${name}: no overlay, no change`);
+    // A choice's bar across the top and the Largest text's "Other rooms" chip, 340 px wide, at the foot.
+    const shell = [{ left: 0, top: 0, width, height: 72 }, { left: (width - 340) / 2, top: height - 76 - 8 - 64, width: 340, height: 64 }];
+    assert.deepEqual(roomSceneFrame({ ...state, overlays: shell }), frame, `${room} ${roster} ${name}: the frame never moves for an overlay`);
+    roomScenePlaces({ ...state, overlays: shell }, frame).forEach((r, i) => judge(`${room} ${roster} ${name} ${r.id} (bar and chip)`, plain[i], r, shell, slots[i], frame, width, height));
+    // A chip-sized box (120 × 44) on each square in turn.
+    plain.forEach((was, i) => {
+      const chip = [{ left: was.left + was.side / 2 - 60, top: was.top + was.side / 2 - 22, width: 120, height: 44 }];
+      const r = roomScenePlaces({ ...state, overlays: chip }, frame)[i];
+      const how = judge(`${room} ${roster} ${name} ${r.id} (a chip on it)`, was, r, chip, slots[i], frame, width, height);
+      if (how === 'covered') tally.covered.push(`${room} ${roster} ${name} ${r.id}`); else tally[how] += 1;
+    });
+    // An overlay over the whole scene: nothing can step clear, so every square stays, reported covered.
+    const all = roomScenePlaces({ ...state, overlays: [{ left: 0, top: 0, width, height }] }, frame);
+    assert.ok(all.every(r => r.covered), `${room} ${roster} ${name}: covered`);
+    assert.deepEqual(all.map(r => [r.left, r.top]), plain.map(r => [r.left, r.top]));
+  }
+  // Of the 240 places on the four phones, a chip on its square: all but the Jail's lowest cot at 320 × 568 step clear.
+  assert.equal(tally.stepped + tally.covered.length, 240);
+  assert.deepEqual(tally.covered, ['jail 7 320x568 J4', 'jail 8 320x568 J4', 'jail 9 320x568 J4']);
+  // Held in a Blackout window, an overlay still steps the squares it meets, and they step back when it goes.
+  const room = 'room-b', state = { room, roster: 9, size: { width: 390, height: 653 }, insets: { top: 46, bottom: 8 }, people: [], lighting: 'dark', hold: 'blackout-2', roomArt: 'room-drawing-1.0.0', overlays: [] };
+  const held = roomSceneFrame(state);
+  const band = { left: 0, top: 0, width: 390, height: Math.min(...roomScenePlaces(state, held).map(r => r.top)) + 30 };
+  const under = roomScenePlaces({ ...state, overlays: [band] }, roomSceneFrame({ ...state, overlays: [band] }, held));
+  assert.ok(under.some(r => r.stepped) && under.every(r => r.covered || !meets(r, band, OVERLAY_CLEAR - 1e-9)));
+  assert.deepEqual(squares(roomScenePlaces(state, roomSceneFrame(state, held))), squares(roomScenePlaces(state, held)), 'back when it goes');
+  // What the tags keep clear of: the overlays, and the art's boxes through the frame.
+  const frame = { k: 0.5, tx: -10, ty: 20 };
+  assert.deepEqual(roomSceneKeepClear({ overlays: [band] }, frame, [[100, 40, 300, 140]]), [band, { left: 40, top: 40, width: 100, height: 50 }]);
+  assert.deepEqual(roomSceneKeepClear({ overlays: [] }, frame), [], 'today\'s pictures keep nothing clear of their own');
+});
+
+test('0.6.0: the windows option draws the voyage in a painted view\'s windows alone; fitWindow() fits a room\'s view to its panes', () => {
+  // ambientLayer() makes its element with the page's document: a stand-in here, holding what it is given.
+  const made = () => ({ attrs: {}, dataset: {}, style: {}, innerHTML: '', setAttribute(k, v) { this.attrs[k] = String(v); } });
+  const had = globalThis.document;
+  globalThis.document = { createElementNS: made };
+  try {
+    const panes = [[[300, 120], [700, 110], [705, 300], [295, 310]]];
+    const w = ambient.fitWindow('room-b', panes, { unit: 1.5 });
+    const own = ambient.AMBIENT_ROOMS['room-b'].windows[0];
+    assert.deepEqual(w.box, { x: 295 / 1.5, y: 110 / 1.5, w: 410 / 1.5, h: 200 / 1.5 }, 'the glass is the panes\' extent, in the layer\'s units');
+    assert.equal(w.shape, 'path');
+    assert.equal(w.d, 'M200 80L466.67 73.33L470 200L196.67 206.67Z');
+    assert.equal(w.delay, ambient.WINDOW_DELAY['room-b']);
+    assert.equal(w.voyage.home.kind, 'cream');
+    assert.ok(Math.abs(w.voyage.home.r - own.voyage.home.r * (w.box.w / own.w)) < 0.01, 'the home world keeps its size by the glass\'s width');
+    assert.equal(ambient.fitWindow('jail', panes), null, 'a room with no window of its own');
+    assert.equal(ambient.fitWindow('capsule', panes), null);
+    for (const bad of [() => ambient.fitWindow('room-b', [[[0, 0], [1, 1]]]), () => ambient.fitWindow('room-b', panes, { unit: 0 }), () => ambient.fitWindow('room-b', 'panes')]) {
+      assert.throws(bad, TypeError);
+    }
+    const frame = { tx: 3, ty: -4, k: 0.5 };
+    for (const dark of [false, true]) {
+      const layer = ambient.ambientLayer('room-b', frame, { dark, windows: [w] });
+      assert.equal(layer.dataset.windows, 'fitted');
+      assert.equal(layer.attrs.viewBox, '0 0 1024 768');
+      assert.equal(layer.style.zIndex, dark ? '2802' : '-1998');
+      assert.equal((layer.innerHTML.match(/-glass\d+"/g) ?? []).length, 1, 'one glass');
+      assert.match(layer.innerHTML, /<path d="M200 80L466\.67 73\.33L470 200L196\.67 206\.67Z"\/>/);
+      // None of the room's other moving parts: the old picture's moved screen, its keys, its bubbles.
+      const roomOwn = ambient.ambientLayer('room-b', frame, { dark });
+      assert.equal(roomOwn.dataset.windows, undefined);
+      // Room B's own: lit, its keys and the tank's bubbles; dark, its moved screen, switched off.
+      const parts = dark ? ['x="742" y="126" width="130" height="46"'] : ['amb-key', 'amb-bubble'];
+      for (const part of parts) {
+        assert.ok(roomOwn.innerHTML.includes(part), `${part}: the room's own layer draws it`);
+        assert.ok(!layer.innerHTML.includes(part), `${part}: the room's own, not a painted view's`);
+      }
+    }
+    // A window further right or down than the room's drawing: the layer reaches it.
+    const far = ambient.ambientLayer('room-b', frame, { windows: [{ shape: 'rect', x: 900, y: 700, w: 200, h: 120, voyage: w.voyage }] });
+    assert.equal(far.attrs.viewBox, '0 0 1100 820');
+    assert.equal(ambient.ambientLayer('room-b', frame, { windows: [] }), null, 'no window, nothing drawn');
+    for (const bad of [{ windows: w }, { windows: [{ ...w, shape: 'oval' }] }, { windows: [{ ...w, d: 'M0 0"/><script>' }] },
+      { windows: [{ ...w, voyage: { ...w.voyage, home: { ...w.voyage.home, kind: 'room-a' } } }] }, { windows: [{ shape: 'rect', x: -4, y: 10, w: 50, h: 40, voyage: w.voyage }] },
+      { windows: [{ ...w, delay: -1 }] }, { windows: [{ ...w, voyage: { ...w.voyage, glare: [['M0 0 L4 4', 2]] } }] }]) {
+      assert.throws(() => ambient.ambientLayer('room-b', frame, bad), TypeError, JSON.stringify(bad).slice(0, 80));
+    }
+    // Too wide for the voyage's loop with its room's delay: refused when it is fitted.
+    assert.throws(() => ambient.fitWindow('hospital', [[[0, 0], [1400, 0], [1400, 300], [0, 300]]]), /does not cross it within the voyage's loop/);
+  } finally {
+    if (had === undefined) delete globalThis.document; else globalThis.document = had;
+  }
+});
+
 test('inputs: unknown rooms, rosters, lights and states are refused; seat numbers read from seat ids', async () => {
   const { seatNumber, ROOM_NAMES, ROOM_SCENE_DEFAULTS } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
   assert.deepEqual(Object.keys(ROOM_NAMES).sort(), [...ROOMS].sort());
@@ -458,7 +604,7 @@ test('the check\'s record: every capture passed under the production headers, at
     for (const c of run.checks) assert.ok(c.ok, `probe ${mode}: ${c.id}`);
   }
   const groups = probe.full.checks.map(c => c.id.split(':')[0]);
-  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3 })) {
+  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 3 })) {
     assert.equal(groups.filter(g => g === group).length, count, `probe: the ${group} checks`);
   }
   assert.deepEqual(probe['device-reduced'].checks.map(c => c.id.split(':')[0]), ['device-reduced']);

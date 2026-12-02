@@ -680,45 +680,160 @@ function motes(m, p) {
   return `<clipPath id="${id}"><polygon points="${m.cone.map(q => q.join(',')).join(' ')}"/></clipPath><g clip-path="url(#${id})">${list}</g>`;
 }
 
+/** Plain path data: the commands and numbers of an SVG path, nothing else. */
+const PATH_DATA = /^[MLHVCSQTAZmlhvcsqtaz0-9eE.,\-\s]+$/;
+const finite = v => typeof v === 'number' && Number.isFinite(v);
+
 /**
- * The ambient layer for one room (or the capsule), framed like its art ({ tx, ty, k }), or null when
- * there is nothing to draw. Lit, it sits just above the back picture (z −1998; the capsule's, z 1)
- * and under the people. With the lights out (dark) it holds only the windows, dimmed, and Room B's
- * moved screen, switched off, and sits just over the dark picture (z 2802). It takes no taps.
+ * One window a caller fits (0.6.0), checked and copied: its glass and its view of the voyage, nothing
+ * else (no frame, light cone or markup of its own). Its home world is the cream one every window shows
+ * at rest; the other homes are drawn where the older pictures put them. Its glass lies at or right of
+ * x 0 and at or below y 0, and every passer of the voyage must cross it within the voyage's loop.
  */
-export function ambientLayer(room, frame, { dark = false } = {}) {
-  const def = AMBIENT_ROOMS[room];
-  if (!def) return null;
-  const windows = def.windows ?? [];
-  if (dark && !windows.length && !def.atoms) return null;
-  const [W, H] = def.size ?? [1024, 768];
-  const p = `amb${++seq}`;
-  const rand = random(0x5eed + room.length * 977);
+function fittedWindow(v, i, room) {
+  const bad = what => { throw new TypeError(`windows[${i}]: ${what}`); };
+  if (!v || typeof v !== 'object') bad('a window is an object');
+  let glass;
+  if (v.shape === 'rect') {
+    if (![v.x, v.y, v.w, v.h].every(finite) || !(v.w > 0 && v.h > 0) || (v.rx !== undefined && !(finite(v.rx) && v.rx >= 0))) bad('a rect window is { x, y, w, h, rx? }, of a positive size');
+    glass = { shape: 'rect', x: v.x, y: v.y, w: v.w, h: v.h, ...(v.rx ? { rx: v.rx } : {}) };
+  } else if (v.shape === 'round') {
+    if (![v.cx, v.cy, v.r].every(finite) || !(v.r > 0)) bad('a round window is { cx, cy, r }');
+    glass = { shape: 'round', cx: v.cx, cy: v.cy, r: v.r };
+  } else if (v.shape === 'path') {
+    const b = v.box;
+    if (typeof v.d !== 'string' || !PATH_DATA.test(v.d) || !b || ![b.x, b.y, b.w, b.h].every(finite) || !(b.w > 0 && b.h > 0)) bad('a path window is { d, box: { x, y, w, h } }, its d plain path data');
+    glass = { shape: 'path', d: v.d, box: { x: b.x, y: b.y, w: b.w, h: b.h } };
+  } else bad('its shape is rect, round or path');
+  const box = boxOf(glass);
+  if (box.x < 0 || box.y < 0) bad('its glass lies at or right of x 0 and at or below y 0');
+  const V = v.voyage ?? {}, home = V.home ?? {}, dusts = V.dust ?? {};
+  if (home.kind !== 'cream' || ![home.cx, home.cy, home.r, home.sink].every(finite) || !(home.r > 0)) bad('voyage.home is { kind: \'cream\', cx, cy, r, sink }');
+  const cloudOk = c => c && typeof c.d === 'string' && PATH_DATA.test(c.d) && (c.tone === 'teal' || c.tone === 'ochre') && (c.o === undefined || (finite(c.o) && c.o >= 0 && c.o <= 1));
+  if (!(finite(dusts.tile) && dusts.tile > 0) || !Array.isArray(dusts.clouds) || !dusts.clouds.every(cloudOk)) bad('voyage.dust is { tile, clouds: [{ d, tone: \'teal\' or \'ochre\', o? }] }');
+  if (!Array.isArray(V.sparkle) || V.sparkle.length !== 3 || !V.sparkle.every(finite)) bad('voyage.sparkle is [x, y, scale]');
+  if (!Array.isArray(V.glare) || !V.glare.every(g => Array.isArray(g) && g.length === 2 && typeof g[0] === 'string' && PATH_DATA.test(g[0]) && finite(g[1]) && g[1] >= 0 && g[1] <= 1)) bad('voyage.glare is [[d, opacity]]');
+  const delay = v.delay === undefined ? WINDOW_DELAY[room] ?? 0 : v.delay;
+  if (!(finite(delay) && delay >= 0)) bad('its delay is a number of seconds, 0 or more');
+  for (const c of windowCrossings(box, delay)) {
+    if (c.from < 0 || c.to > SKY.period) bad(`${f(box.w)} units wide, with a ${delay} s delay, the ${c.kind} does not cross it within the voyage's loop`);
+  }
+  return {
+    ...glass,
+    voyage: {
+      home: { kind: 'cream', cx: home.cx, cy: home.cy, r: home.r, sink: home.sink },
+      dust: { tile: dusts.tile, clouds: dusts.clouds.map(c => ({ d: c.d, tone: c.tone, ...(c.o === undefined ? {} : { o: c.o }) })) },
+      sparkle: [...V.sparkle],
+      glare: V.glare.map(([d, o]) => [d, o]),
+    },
+    delay,
+  };
+}
+
+// fitWindow()'s arithmetic is the fixed rooms' parts module's (fixed-room-parts-0.1.0), so the two fit a window to the digit.
+const r2 = n => Math.round(n * 100) / 100;
+const pointsOf = d => [...d.matchAll(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g)].map(m => [Number(m[1]), Number(m[2])]);
+const movePath = (d, to) => d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g, (_, x, y) => to(Number(x), Number(y)).map(r2).join(' '));
+const extentOf = points => { const xs = points.map(p => p[0]), ys = points.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+const centreOf = points => { const [x0, y0, x1, y1] = extentOf(points); return [(x0 + x1) / 2, (y0 + y1) / 2]; };
+
+/**
+ * A room's window as a painted view shows it (0.6.0), for ambientLayer's `windows`. Its glass is `panes`
+ * (polygons of [x, y] points, in the caller's units); its view of the voyage is the room's own window's,
+ * placed in that glass as the room's window places it. The home world keeps its place and size in the
+ * glass, by the glass's width; the dust clouds, the bright star and the glare move with the glass, the
+ * clouds grown by its height (from half to 1.6 times). `unit` is how many of the caller's units make one
+ * of the layer's (for a painted plate, its pixels in one of the voyage's units), so the stars, the passers
+ * and the planets stay the size they are in every other window. The delay is the room's.
+ * Returns null for a room with no window of its own (the Jail, the capsule).
+ */
+export function fitWindow(room, panes, { unit = 1 } = {}) {
+  const drawn = AMBIENT_ROOMS[room]?.windows?.[0];
+  if (!drawn) return null;
+  if (!(finite(unit) && unit > 0)) throw new TypeError('fitWindow: unit is a positive number');
+  if (!Array.isArray(panes) || !panes.length || !panes.every(p => Array.isArray(p) && p.length >= 3 && p.every(q => Array.isArray(q) && q.length === 2 && q.every(finite)))) {
+    throw new TypeError('fitWindow: panes are polygons of [x, y] points, three or more each');
+  }
+  const from = boxOf(drawn), base = drawn.voyage;
+  const [x0, y0, x1, y1] = extentOf(panes.flat());
+  const b = { x: x0 / unit, y: y0 / unit, w: (x1 - x0) / unit, h: (y1 - y0) / unit };
+  const place = (x, y) => [b.x + ((x - from.x) / from.w) * b.w, b.y + ((y - from.y) / from.h) * b.h];
+  const grow = Math.min(1.6, Math.max(0.5, b.h / from.h));
+  const cloud = c => {
+    const at = centreOf(pointsOf(c.d)), to = place(...at);
+    return { ...c, d: movePath(c.d, (x, y) => [to[0] + (x - at[0]) * grow, to[1] + (y - at[1]) * grow]) };
+  };
+  const r = base.home.r * (b.w / from.w), top = place(base.home.cx, base.home.cy - base.home.r);
+  return fittedWindow({
+    shape: 'path', d: panes.map(p => `M${p.map(([x, y]) => `${r2(x / unit)} ${r2(y / unit)}`).join('L')}Z`).join(''), box: b,
+    voyage: {
+      home: { kind: 'cream', cx: r2(top[0]), cy: r2(top[1] + r), r: r2(r), sink: Math.round(base.home.sink * (b.h / from.h)) },
+      dust: { tile: Math.round(b.w * 1.15), clouds: base.dust.clouds.map(cloud) },
+      sparkle: [...place(base.sparkle[0], base.sparkle[1]).map(r2), base.sparkle[2]],
+      glare: base.glare.map(([d, o]) => [movePath(d, place), o]),
+    },
+    delay: WINDOW_DELAY[room] ?? 0,
+  }, 0, room);
+}
+
+/** The layer's element, in the scene's units and framed like the art; its markup is the caller's. */
+function layerSvg(room, frame, dark, W, H, z) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'amb');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('aria-hidden', 'true');
   svg.dataset.room = room;
   if (dark) svg.dataset.lights = 'out';
-  Object.assign(svg.style, { left: `${frame.tx}px`, top: `${frame.ty}px`, width: `${W * frame.k}px`, height: `${H * frame.k}px`, zIndex: dark ? '2802' : String(def.z ?? -1998) });
-  const defs = `<defs>${halftone(`${p}-ht-s`, 1.5, INK)}${halftone(`${p}-ht-m`, 2.5, INK)}${halftone(`${p}-ht-l`, 3.5, INK)}
-      <pattern id="${p}-dust-teal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.4" fill="${TEAL_MID}"/></pattern>
-      <pattern id="${p}-dust-ochre" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.3" fill="${GOLD_SHADOW}"/></pattern>
-      <linearGradient id="${p}-tail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${PAPER}" stop-opacity="0.85"/><stop offset="1" stop-color="${TEAL_PALE}" stop-opacity="0"/></linearGradient>
-      <clipPath id="${p}-giant"><circle r="22"/></clipPath><clipPath id="${p}-moon"><circle r="13"/></clipPath>
-      <clipPath id="${p}-banded"><circle r="26"/></clipPath><clipPath id="${p}-twin"><circle r="5.5"/></clipPath><clipPath id="${p}-ringed"><circle r="30"/></clipPath><clipPath id="${p}-tealw"><circle r="127.5"/></clipPath>
-      ${windows.map((v, i) => `<clipPath id="${p}-glass${i}">${glassShape(v)}</clipPath>
-        <clipPath id="${p}-home${i}"><circle cx="${v.voyage.home.cx}" cy="${v.voyage.home.cy}" r="${v.voyage.home.r - 2.5}"/></clipPath>
-        ${v.frame ? `<clipPath id="${p}-frame${i}"><rect x="${v.x - 13}" y="${v.y - 13}" width="${v.w + 26}" height="${v.h + 26}"/></clipPath>` : ''}${v.cones && !v.frame ? `<clipPath id="${p}-cone${i}">${glassShape(v)}${(v.overBoxes ?? []).map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</clipPath>` : ''}`).join('')}</defs>`;
+  Object.assign(svg.style, { left: `${frame.tx}px`, top: `${frame.ty}px`, width: `${W * frame.k}px`, height: `${H * frame.k}px`, zIndex: z });
+  return svg;
+}
+
+/**
+ * The ambient layer for one room (or the capsule), framed like its art ({ tx, ty, k }), or null when
+ * there is nothing to draw. Lit, it sits just above the back picture (z −1998; the capsule's, z 1)
+ * and under the people. With the lights out (dark) it holds only the windows, dimmed, and Room B's
+ * moved screen, switched off, and sits just over the dark picture (z 2802). It takes no taps.
+ *
+ * `windows` (0.6.0): the windows a painted view shows, in the layer's own units (fitWindow() makes one
+ * from a view's panes). Given, the layer holds the voyage in those windows alone, lit or dimmed, and none
+ * of the room's other moving parts: a painted view draws its own screens and lights. The layer then
+ * reaches as far right and down as its windows do. An empty list draws nothing (null). Left out (null),
+ * the room's own windows and moving parts, exactly as before. A window that is not one is refused
+ * (TypeError), so a caller can check its windows once, before it draws.
+ */
+export function ambientLayer(room, frame, { dark = false, windows = null } = {}) {
+  const def = AMBIENT_ROOMS[room];
+  if (!def) return null;
+  if (windows !== null && windows !== undefined) {
+    if (!Array.isArray(windows)) throw new TypeError('windows is a list of windows, or null');
+    const list = windows.map((v, i) => fittedWindow(v, i, room));
+    if (!list.length) return null;
+    let [W, H] = def.size ?? [1024, 768];
+    for (const v of list) { const b = boxOf(v); W = Math.max(W, Math.ceil(b.x + b.w)); H = Math.max(H, Math.ceil(b.y + b.h)); }
+    const p = `amb${++seq}`;
+    const rand = random(0x5eed + room.length * 977);
+    const svg = layerSvg(room, frame, dark, W, H, dark ? '2802' : String(def.z ?? -1998));
+    svg.dataset.windows = 'fitted';
+    svg.innerHTML = `${layerDefs(p, list)}
+    ${list.map((v, i) => windowView(v, p, i, rand, def.tone, dark)).join('')}`;
+    return svg;
+  }
+  const windows_ = def.windows ?? [];
+  if (dark && !windows_.length && !def.atoms) return null;
+  const [W, H] = def.size ?? [1024, 768];
+  const p = `amb${++seq}`;
+  const rand = random(0x5eed + room.length * 977);
+  const svg = layerSvg(room, frame, dark, W, H, dark ? '2802' : String(def.z ?? -1998));
+  const defs = layerDefs(p, windows_);
   if (dark) {
     // Lights out: the windows' voyages, dimmed; Room B's moved screen, off (the dark picture still has the slit window there).
     svg.innerHTML = `${defs}
-    ${windows.map((v, i) => windowView(v, p, i, rand, def.tone, true)).join('')}
+    ${windows_.map((v, i) => windowView(v, p, i, rand, def.tone, true)).join('')}
     ${(def.atoms ?? []).map(a => nightMarkup(`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" fill="${SPACE}" stroke="${INK}" stroke-width="5"/>`)).join('')}`;
     return svg;
   }
   svg.innerHTML = `${defs}
-    ${windows.map((v, i) => windowView(v, p, i, rand, def.tone)).join('')}
+    ${windows_.map((v, i) => windowView(v, p, i, rand, def.tone)).join('')}
     ${(def.monitors ?? []).map((m, i) => monitorScreen(m, def.tone, p, i)).join('')}
     ${(def.consoles ?? []).map((c, i) => consoleScreen(c, p, i)).join('')}
     ${(def.atoms ?? []).map(a => atomScreen(a, def.tone)).join('')}
@@ -734,6 +849,19 @@ export function ambientLayer(room, frame, { dark = false } = {}) {
     ${glints(def.glints ?? [])}
     ${def.motes ? motes(def.motes, p) : ''}` : ''}`;
   return svg;
+}
+
+/** The patterns, gradient and clips every layer uses, and each window's glass and home world. */
+function layerDefs(p, windows) {
+  return `<defs>${halftone(`${p}-ht-s`, 1.5, INK)}${halftone(`${p}-ht-m`, 2.5, INK)}${halftone(`${p}-ht-l`, 3.5, INK)}
+      <pattern id="${p}-dust-teal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.4" fill="${TEAL_MID}"/></pattern>
+      <pattern id="${p}-dust-ochre" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.3" fill="${GOLD_SHADOW}"/></pattern>
+      <linearGradient id="${p}-tail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${PAPER}" stop-opacity="0.85"/><stop offset="1" stop-color="${TEAL_PALE}" stop-opacity="0"/></linearGradient>
+      <clipPath id="${p}-giant"><circle r="22"/></clipPath><clipPath id="${p}-moon"><circle r="13"/></clipPath>
+      <clipPath id="${p}-banded"><circle r="26"/></clipPath><clipPath id="${p}-twin"><circle r="5.5"/></clipPath><clipPath id="${p}-ringed"><circle r="30"/></clipPath><clipPath id="${p}-tealw"><circle r="127.5"/></clipPath>
+      ${windows.map((v, i) => `<clipPath id="${p}-glass${i}">${glassShape(v)}</clipPath>
+        <clipPath id="${p}-home${i}"><circle cx="${v.voyage.home.cx}" cy="${v.voyage.home.cy}" r="${v.voyage.home.r - 2.5}"/></clipPath>
+        ${v.frame ? `<clipPath id="${p}-frame${i}"><rect x="${v.x - 13}" y="${v.y - 13}" width="${v.w + 26}" height="${v.h + 26}"/></clipPath>` : ''}${v.cones && !v.frame ? `<clipPath id="${p}-cone${i}">${glassShape(v)}${(v.overBoxes ?? []).map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</clipPath>` : ''}`).join('')}</defs>`;
 }
 
 /** The ship's one clock starts here: live, every window on every phone shows the voyage at the same moment. */

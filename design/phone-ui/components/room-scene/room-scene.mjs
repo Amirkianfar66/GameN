@@ -6,10 +6,13 @@
 //
 // What it draws: the room's approved pictures (room-art.mjs), the ambient layer over the back picture
 // (ambient.mjs), the people present as the game's own crew figures (crew-runtime.mjs, with their idle
-// motion and the match's art pins), their name tags, the turn mark, the offered targets and empty
-// positions, the room's name, its own control ("Windows · 2") and the stale veil or concealing cover.
+// motion and the match's art pins), their name tags, the Officer's block (sheet 21), the turn mark, the
+// offered targets and empty positions, the room's name, its own control ("Windows · 2") and the stale
+// veil or concealing cover.
 // The tags are whole and apart at every text size (#222 item 34): each pill grows with its words, and
-// tag-layout.mjs places them as the board's tags are placed, clear of the room's name and control.
+// tag-layout.mjs places them as the board's tags are placed, clear of the room's name and control, of
+// the shell's overlays and of what the art keeps clear (0.6.0). Under a shell overlay (a choice's bar,
+// the "Other rooms · n" chip), an offered person or position steps clear, on its own place (0.6.0).
 // How it frames: framing.mjs's phoneFrame, the owner's T1 decision of 11 November 2026 as corrected in
 // #229: the room fills the space, nobody present is cut off, and the frame is held through the Blackout.
 //
@@ -27,11 +30,11 @@ import { crewFigureSvg, crewPortraitVariable, disposeCrewMounts, outfitFor, pain
 import { iconSvg } from '../icons.mjs';
 import { layoutTags } from '../tag-layout.mjs';
 import { SKY_EPOCH, ambientLayer } from './ambient.mjs';
-import { phoneFrame, pressRects } from './framing.mjs';
+import { clearOfOverlays, phoneFrame, pressRects } from './framing.mjs';
 import { roomLayers } from './room-art.mjs';
 import { REACH, extensionLayer, zoomFor } from './room-extension.mjs';
 
-export const ROOM_SCENE_VERSION = 'room-scene-0.5.1';
+export const ROOM_SCENE_VERSION = 'room-scene-0.6.0';
 export const ROOM_NAMES = Object.freeze({ 'command-room': 'Command Room', 'room-a': 'Room A', 'room-b': 'Room B', hospital: 'Hospital', jail: 'Jail' });
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const [bx, by, box] = FRAME.box;
@@ -61,7 +64,22 @@ export const ROOM_SCENE_DEFAULTS = Object.freeze({
   // A frame a Blackout window holds, from another scene of this room (hold(), 0.5.1): coordinates only. A scene
   // mounted during that window keeps it, so no press square moves when the Room view comes back from the Board.
   heldFrame: null,
+  // 0.6.0: the boxes the shell lays over the scene, { left, top, width, height } in CSS pixels from the scene's
+  // top left: a choice's bar, the "Other rooms · n" chip. Offered people and positions step clear of them, and
+  // the tags and the Blocked pill keep clear. The frame never moves for them.
+  overlays: Object.freeze([]),
+  // 0.6.0: the seat the Officer has blocked, a public fact: sheet 21's "Blocked" pill over that person's tag.
+  // null for none. Seats, as in `people`.
+  blocked: null,
 });
+
+/** One shell overlay, checked and copied: a box in CSS pixels, of no negative size. */
+function overlayBox(o, i) {
+  if (!o || !['left', 'top', 'width', 'height'].every(k => Number.isFinite(o[k])) || o.width < 0 || o.height < 0) {
+    throw new TypeError(`overlays[${i}] is { left, top, width, height } in CSS pixels`);
+  }
+  return { left: o.left, top: o.top, width: o.width, height: o.height };
+}
 
 const sameSeat = (a, b) => a !== null && a !== undefined && String(a) === String(b);
 /** The number on a person's tag: `number`, or the digits at the end of the seat's id ("seat-4" → 4). */
@@ -103,17 +121,24 @@ export function nextRoomSceneInput(previous, input) {
   if (brace !== null && !(brace.seat !== null && brace.seat !== undefined && Number.isFinite(brace.dx) && Number.isFinite(brace.dy))) {
     throw new TypeError('brace is { seat, dx, dy } in CSS pixels, or null');
   }
+  const overlays = next.overlays ?? [];
+  if (!Array.isArray(overlays)) throw new TypeError('overlays is a list of boxes');
+  const blocked = next.blocked ?? null;
+  if (blocked !== null && typeof blocked !== 'string' && typeof blocked !== 'number') throw new TypeError('blocked is a seat, or null');
   next.standIns = [...standIns];
   next.brace = brace === null ? null : { seat: brace.seat, dx: brace.dx, dy: brace.dy };
+  next.overlays = overlays.map(overlayBox);
+  next.blocked = blocked;
   next.size = { width, height };
   next.insets = { ...ROOM_SCENE_DEFAULTS.insets, ...(next.insets ?? {}) };
   next.people = [...(next.people ?? [])];
   next.heldFrame = checkHeldFrame(next.heldFrame ?? null);
   const viewerChanged = 'self' in input && !(previous.self === input.self || sameSeat(previous.self, input.self));
   // Concealed, nothing this viewer was shown is kept (0.5.1): the people, who is "you", whose turn it is, the
-  // films' stand-ins and recoil, the offers and the control. Only a fresh input brings them back; a wake that
-  // gives the status alone shows the room empty. The frame, which is geometry only, is kept.
-  if (next.status === 'concealed') Object.assign(next, { targets: null, control: null, people: [], self: null, active: null, standIns: [], brace: null });
+  // films' stand-ins and recoil, the offers and the control, and who is blocked (0.6.0). Only a fresh input
+  // brings them back; a wake that gives the status alone shows the room empty. The frame, which is geometry
+  // only, is kept, and so are the shell's overlays.
+  if (next.status === 'concealed') Object.assign(next, { targets: null, control: null, people: [], self: null, active: null, standIns: [], brace: null, blocked: null });
   else if (viewerChanged) {
     if (!('targets' in input)) next.targets = null;
     if (!('control' in input)) next.control = null;
@@ -173,9 +198,27 @@ export function roomSceneFrame(state, previous = null) {
   return { ...phoneFrame(scene, panel, shown, { zoom, reach: zoom < 1 ? REACH : 0 }), panel, context, zoom, holding, window, held: false, cold };
 }
 
-/** The press square of each place in a frame, in the frame's own panel: what a tap on a person or a position uses. */
+/**
+ * The press square of each place in a frame, in the frame's own panel: what a tap on a person or a position
+ * uses. 0.6.0: a square under one of the shell's overlays steps clear of it, on its own place and inside the
+ * panel and the scene (framing.mjs clearOfOverlays); one that cannot is marked `covered`.
+ */
 export function roomScenePlaces(state, frame) {
-  return pressRects(state.room, state.roster, frame.panel, frame);
+  const { width, height, cap, pad } = frame.panel;
+  const bounds = { left: 0, top: cap, right: Math.min(width, state.size.width), bottom: Math.min(height - pad, state.size.height - state.insets.bottom) };
+  return clearOfOverlays(pressRects(state.room, state.roster, frame.panel, frame), state.overlays ?? [], { room: state.room, roster: state.roster, frame, bounds });
+}
+
+/**
+ * What the tags and the Blocked pill keep clear of, besides each other and the room's name and control
+ * (measured where they are drawn) (0.6.0): the shell's overlays, and the boxes the room's art keeps clear
+ * (`art`: [x0, y0, x1, y1] in the art's own units, such as a window's voyage, a screen or a hatch), placed by
+ * the frame. Today's pictures (room-drawing-1.0.0 and older) keep none, so their tags are where 0.5.1 put
+ * them; the painted views keep theirs (0.7.0). In the scene's CSS pixels.
+ */
+export function roomSceneKeepClear(state, frame, art = []) {
+  return [...(state.overlays ?? []).map(o => ({ ...o })),
+    ...art.map(([x0, y0, x1, y1]) => ({ left: frame.tx + x0 * frame.k, top: frame.ty + y0 * frame.k, width: (x1 - x0) * frame.k, height: (y1 - y0) * frame.k }))];
 }
 
 export function mountRoomScene(host, input = {}, handlers = {}) {
@@ -242,6 +285,8 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     for (const node of [entry.body, entry.front]) if (node) releaseCrewFigure(root, node);
     remove(entry.group);
   }
+  // The boxes the room's art keeps clear, in its own units: none for today's pictures (0.6.0; 0.7.0, each painted view's).
+  const artKeepClear = () => [];
   function clearPeople() {
     for (const entry of people.values()) release(entry);
     people.clear();
@@ -395,15 +440,28 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     // Where it goes is placeTags()'s, once every tag, the room's name and its control are drawn.
     entry.at = { x: rect.left + rect.side / 2, bottom: rect.top + rect.side };
     entry.self = self;
+    // The Officer's block (0.6.0, sheet 21): a paper pill over the tag, "Blocked" with the block icon.
+    const blocked = sameSeat(state.blocked, person.seat);
+    if (blocked && !entry.blocked) {
+      entry.blocked = el('span', 'ms-rs-blocked');
+      entry.blocked.innerHTML = iconSvg('block', { className: 'ms-rs-ic' });
+      const words = el('span');
+      words.textContent = 'Blocked';
+      entry.blocked.append(words);
+      entry.group.append(entry.blocked);
+    } else if (!blocked && entry.blocked) { entry.blocked.remove(); entry.blocked = null; }
+    entry.blocked?.toggleAttribute('data-dim', dim);
   }
 
   /**
    * The tags whole on screen and apart (#222 item 34), by tag-layout.mjs's rules with the pack's room
    * numbers: centred on the press square and 2 px above its foot, 4 px inside the scene and no lower
    * than the bottom inset and a standard tag's height above its foot, clear of the room's name and its
-   * control; where two would meet, one moves up, or else down, no further than it needs ("You" first).
-   * At the standard text, where none meet, each is where the pack puts it. Offsets, not boxes on screen,
-   * so a transform around the scene (the board's zoom) never moves a tag.
+   * control, the shell's overlays and what the art keeps clear (0.6.0); where two would meet, one moves
+   * up, or else down, no further than it needs ("You" first). At the standard text, where none meet and
+   * nothing overlays the scene, each is where the pack puts it. Then the Blocked pill (0.6.0): centred
+   * over its person's tag, 8 px above it as the pack draws it, by the same rules, clear of every tag too.
+   * Offsets, not boxes on screen, so a transform around the scene (the board's zoom) never moves a tag.
    */
   function placeTags() {
     const { width, height, pad: bottom } = frame.panel;
@@ -411,7 +469,7 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     if (!shown.length) return;
     const measured = shown.map(entry => ({ seat: entry.group.dataset.seat, at: entry.at, self: entry.self,
       width: entry.tag.offsetWidth || 72, height: entry.tag.offsetHeight || 26 }));
-    const keepClear = [];
+    const keepClear = roomSceneKeepClear(state, frame, artKeepClear());
     const label = overlay.label;
     if (label?.offsetWidth) keepClear.push({ left: label.offsetLeft, top: label.offsetTop, width: label.offsetWidth, height: label.offsetHeight });
     const control = overlay.control;
@@ -419,20 +477,32 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     if (control?.offsetWidth) keepClear.push({ left: control.offsetLeft - control.offsetWidth / 2, top: control.offsetTop, width: control.offsetWidth, height: control.offsetHeight });
     const { places } = layoutTags({ panel: { width, height }, pad: 4, gap: 2, lift: 2, footClear: bottom + 26, keepClear, tags: measured });
     const at = new Map(places.map(p => [String(p.seat), p]));
+    const boxes = [];
     shown.forEach((entry, i) => {
       const place = at.get(measured[i].seat);
       // The tag is centred on its left by a translateX(-50%), as the pack's.
       Object.assign(entry.tag.style, { left: `${place.left + measured[i].width / 2}px`, top: `${place.top}px` });
+      boxes.push({ entry, left: place.left, top: place.top, width: measured[i].width, height: measured[i].height });
     });
+    const pilled = boxes.find(b => b.entry.blocked);
+    if (pilled) {
+      const pill = pilled.entry.blocked, w = pill.offsetWidth || 88, h = pill.offsetHeight || 24;
+      const [spot] = layoutTags({ panel: { width, height }, pad: 4, gap: 2, lift: 0, footClear: 0,
+        keepClear: [...keepClear, ...boxes.map(({ left, top, width: bw, height: bh }) => ({ left, top, width: bw, height: bh }))],
+        tags: [{ seat: 'blocked', at: { x: pilled.left + pilled.width / 2, bottom: pilled.top - 8 - h }, width: w, height: h, self: false }] }).places;
+      Object.assign(pill.style, { left: `${spot.left + w / 2}px`, top: `${spot.top}px` });
+    }
   }
 
-  function marks(entry, person, slot, rect) {
+  /** The turn mark at the place's own square (`rect`); the press square where a tap lands (`press`, 0.6.0: clear of the shell's overlays). */
+  function marks(entry, person, slot, rect, press = rect) {
     const active = sameSeat(state.active, person.seat);
     if (active) {
       if (!entry.turn) { entry.turn = el('span', 'ms-rs-turn', { 'aria-hidden': 'true' }); entry.turn.innerHTML = iconSvg('turn', { filled: true, className: 'ms-rs-ic' }); entry.group.append(entry.turn); }
       const headTop = frame.ty + (slot.at[1] - 250 * slot.scale) * frame.k;
       Object.assign(entry.turn.style, { left: `${rect.left + rect.side / 2}px`, top: `${Math.max(frame.panel.cap + 2, Math.min(rect.top - 30, headTop))}px` });
     } else if (entry.turn) { entry.turn.remove(); entry.turn = null; }
+    rect = press;
     const seats = state.targets?.seats ?? null;
     const target = !!seats?.some(seat => sameSeat(seat, person.seat));
     if (target) {
@@ -450,7 +520,8 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     } else if (entry.press) { remove(entry.press); entry.press = null; }
   }
 
-  function paintPeople(rects) {
+  /** `base`: each place's own square, where its tag and turn mark go; `rects`: where its press square goes (0.6.0). */
+  function paintPeople(rects, base = rects) {
     const shown = state.status === 'concealed' || state.lighting === 'dark' || !state.artReady ? [] : placed(state);
     const keep = new Set(shown.map(({ person }) => String(person.seat)));
     for (const [seat, entry] of people) if (!keep.has(seat)) { release(entry); people.delete(seat); }
@@ -459,17 +530,17 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
       const id = String(person.seat);
       let entry = people.get(id);
       if (!entry) {
-        entry = { group: el('div', 'ms-rs-person'), body: null, front: null, tag: null, turn: null, press: null };
+        entry = { group: el('div', 'ms-rs-person'), body: null, front: null, tag: null, turn: null, press: null, blocked: null };
         crowd.append(entry.group);
         people.set(id, entry);
       }
       entry.group.dataset.seat = id;
-      const rect = rects.get(slot.id);
+      const rect = base.get(slot.id);
       const dim = !!seats?.length && !seats.some(seat => sameSeat(seat, person.seat));
       figure(entry, person, slot);
       for (const node of [entry.body, entry.front]) node?.toggleAttribute('data-dim', dim);
       tag(entry, person, rect, dim);
-      marks(entry, person, slot, rect);
+      marks(entry, person, slot, rect, rects.get(slot.id));
     }
   }
 
@@ -609,8 +680,9 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
       return;
     }
     const rects = new Map(roomScenePlaces(state, frame).map(r => [r.id, r]));
+    const base = new Map(pressRects(state.room, state.roster, frame.panel, frame).map(r => [r.id, r]));
     const rebuilt = paintLayers();
-    paintPeople(rects);
+    paintPeople(rects, base);
     figureMarks();
     paintOver(rects);
     placeTags();
@@ -654,7 +726,8 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
    */
   function layout() {
     if (disposed) return null;
-    const places = roomScenePlaces(state, frame).map(({ id, left, top, side }) => ({ slot: id, left, top, side }));
+    const rects = roomScenePlaces(state, frame);
+    const places = rects.map(({ id, left, top, side }) => ({ slot: id, left, top, side }));
     const bySlot = new Map(places.map(p => [p.slot, p]));
     const showsPeople = state.status !== 'concealed' && state.lighting === 'lit';
     return {
@@ -662,6 +735,8 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
         held: frame.held, window: frame.window, cold: frame.cold },
       places,
       people: showsPeople ? placed(state).map(({ person, slot }) => ({ seat: person.seat, ...bySlot.get(slot.id) })) : [],
+      // 0.6.0: the places whose press square an overlay covers and could not step clear of: offer them another way.
+      covered: rects.filter(r => r.covered).map(r => r.id),
     };
   }
 
