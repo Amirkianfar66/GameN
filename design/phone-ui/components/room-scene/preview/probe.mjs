@@ -18,12 +18,19 @@
 //   tags      (0.5.0, #222 item 34) the name tags whole and apart at the game's Large and Largest text,
 //             at both phone sizes, inside the scene and clear of the room's name and its control; at
 //             the standard text, where none meet, each where the pack puts it
+//   overlays  (0.6.0) under the shell's overlays, offered people and positions step clear, on their own
+//             place, and back when they go; the frame stays, held in a Blackout window too; the tags
+//             keep clear; a square no step can clear is reported covered
+//   blocked   (0.6.0, sheet 21) the Officer's block: a paper pill over its person's tag, clear of the
+//             tags, the room's name and control and the overlays; none in the dark or once concealed
 // With the device's Reduce motion (the check emulates it), it checks that setting instead.
 // design/tools/room-scene-check.mjs runs it under the production headers and records each result.
 // Desktop Chromium: not a phone, not Safari, not a screen reader.
 
 import { mountRoomScene } from '../room-scene.mjs';
 import { SKY_EPOCH } from '../ambient.mjs';
+import { paintedExtent } from '../framing.mjs';
+import { slotsOf } from '../../../../../apps/game/hosted/board-v2-drawing/slots-four.mjs';
 
 const frames = n => new Promise(done => { const step = k => (k ? requestAnimationFrame(() => step(k - 1)) : done()); step(n); });
 const settled = () => new Promise(done => setTimeout(done, 0));
@@ -416,6 +423,156 @@ export async function runRoomSceneProbe({ host, base, size, large }) {
     } finally {
       html.style.fontSize = was;
     }
+  });
+
+  // Where a node is in its scene, and whether two boxes meet (an overlay is { left, top, width, height }).
+  const rel = (root, node) => {
+    const o = root.getBoundingClientRect(), r = node.getBoundingClientRect();
+    return { left: r.left - o.left, top: r.top - o.top, right: r.right - o.left, bottom: r.bottom - o.top };
+  };
+  const meetsBox = (a, o, g) => a.left < o.left + o.width + g && o.left < a.right + g && a.top < o.top + o.height + g && o.top < a.bottom + g;
+  const meetsRect = (a, b, g) => a.left < b.right + g && b.left < a.right + g && a.top < b.bottom + g && b.top < a.bottom + g;
+  const slotTable = new Map(slotsOf(base.room, base.roster).map(s => [s.id, s]));
+  /** A press square's centre inside its place's painted outline (standing or down), in the scene's frame. */
+  const onPlace = (frame, slotId, sq) => {
+    const s = slotTable.get(slotId), outs = [paintedExtent({ ...s, eliminated: false }), ...(s.down ? [paintedExtent({ ...s, eliminated: true })] : [])];
+    const x0 = frame.tx + Math.min(...outs.map(o => o[0])) * frame.k, x1 = frame.tx + Math.max(...outs.map(o => o[2])) * frame.k;
+    const y0 = frame.ty + Math.min(...outs.map(o => o[1])) * frame.k, y1 = frame.ty + Math.max(...outs.map(o => o[3])) * frame.k;
+    const cx = sq.left + sq.side / 2, cy = sq.top + sq.side / 2;
+    return cx >= x0 - 0.5 && cx <= x1 + 0.5 && cy >= y0 - 0.5 && cy <= y1 + 0.5;
+  };
+
+  // 7 · overlays (0.6.0): the shell's boxes over the scene (a choice's bar, the "Other rooms · n" chip).
+  // Offered people and positions step clear of them, on their own place, and step back when they go; the
+  // frame never moves for them; the tags keep clear of them; a square that cannot step clear is reported.
+  await guarded('overlays', async () => {
+    const seats = base.people.map(p => p.seat);
+    const scene = mount({ targets: { seats, picked: [] }, control: null });
+    const root = scene.element, before = scene.layout();
+    const lowest = before.people.reduce((a, b) => (b.top > a.top ? b : a));
+    const bar = { left: 0, top: 0, width: size.width, height: 60 };
+    const chip = { left: lowest.left - 10, top: lowest.top + lowest.side / 2 - 22, width: lowest.side + 20, height: 44 };
+    const overlays = [bar, chip];
+    scene.update({ overlays });
+    const after = scene.layout();
+    const sameFrame = JSON.stringify(after.frame) === JSON.stringify(before.frame);
+    const presses = [...root.querySelectorAll('.ms-rs-press')].map(n => ({ seat: n.dataset.value, ...rel(root, n) }));
+    const clear = presses.length === seats.length && presses.every(p => overlays.every(o => !meetsBox(p, o, 4 - 0.01)));
+    const onOwn = after.people.every(p => onPlace(after.frame, p.slot, p));
+    const asLaid = presses.every(p => { const l = after.people.find(q => String(q.seat) === p.seat); return !!l && near(p.left, l.left, 0.5) && near(p.top, l.top, 0.5); });
+    const was = new Map(before.people.map(p => [String(p.seat), p]));
+    const stepped = after.people.filter(p => { const b = was.get(String(p.seat)); return b.left !== p.left || b.top !== p.top; }).map(p => String(p.seat));
+    const onlyUnder = stepped.includes(String(lowest.seat)) && stepped.every(s => overlays.some(o => { const b = was.get(s); return meetsBox({ left: b.left, top: b.top, right: b.left + b.side, bottom: b.top + b.side }, o, 4); }));
+    const tags = [...root.querySelectorAll('.ms-rs-tag')].map(n => rel(root, n));
+    const tagsClear = tags.length === seats.length && tags.every(t => overlays.every(o => !meetsBox(t, o, 0)));
+    scene.update({ overlays: [] });
+    const back = JSON.stringify(scene.layout().places) === JSON.stringify(before.places) && after.covered.length === 0;
+    check('overlays: offered people step clear of the shell\'s overlays, on their own place; the frame stays; the tags keep clear; all step back when they go',
+      sameFrame && clear && onOwn && asLaid && onlyUnder && tagsClear && back, { sameFrame, clear, onOwn, asLaid, stepped, onlyUnder, tagsClear, back, covered: after.covered });
+
+    // A square that cannot step clear (an overlay over the whole scene) stays, and layout() reports it covered.
+    scene.update({ overlays: [{ left: 0, top: 0, width: size.width, height: size.height }] });
+    const all = scene.layout();
+    const covered = JSON.stringify([...all.covered].sort()) === JSON.stringify(before.places.map(p => p.slot).sort())
+      && JSON.stringify(all.places) === JSON.stringify(before.places);
+    scene.update({ overlays: [] });
+    const none = scene.layout().covered.length === 0;
+    check('overlays: a square no step can clear stays where it is and is reported covered; none once the overlay goes', covered && none,
+      { covered: all.covered, none });
+    scene.dispose();
+
+    // In a Blackout window, positions offered in the dark under a choice's bar: the frame stays held, and only
+    // the marks the bar meets step, clear of it, then back.
+    const dark = mount({ targets: null, hold: 'probe-overlay' });
+    dark.update({ lighting: 'dark', control: null });
+    const free = [...slotTable.keys()].filter(id => !base.people.some(p => p.slot === id));
+    dark.update({ targets: { slots: free, picked: null, icon: 'move' } });
+    const held = dark.layout();
+    const marks = () => [...dark.element.querySelectorAll('.ms-rs-slot')].map(n => ({ slot: n.dataset.value, ...rel(dark.element, n) }));
+    const top = Math.min(...marks().map(m => m.top));
+    const band = { left: 0, top: 0, width: size.width, height: top + 20 };
+    dark.update({ overlays: [band] });
+    const under = dark.layout(), shown = marks();
+    const heldStill = under.frame.held && JSON.stringify([under.frame.k, under.frame.tx, under.frame.ty]) === JSON.stringify([held.frame.k, held.frame.tx, held.frame.ty]);
+    const marksClear = shown.length === free.length && shown.every(m => under.covered.includes(m.slot) || !meetsBox(m, band, 4 - 0.01));
+    const someStepped = under.places.some((p, i) => p.top !== held.places[i].top || p.left !== held.places[i].left);
+    dark.update({ overlays: [] });
+    const marksBack = JSON.stringify(dark.layout().places) === JSON.stringify(held.places);
+    check('overlays: in a Blackout window the frame stays held; positions offered in the dark step clear of a choice\'s bar, then back',
+      heldStill && marksClear && someStepped && marksBack, { heldStill, marksClear, someStepped, marksBack, covered: under.covered });
+    dark.dispose();
+
+    // The tags keep clear of an overlay where one would be, at the Largest text: whole, apart and inside still.
+    const html = document.documentElement, wasSize = html.style.fontSize;
+    try {
+      html.style.fontSize = '200%';
+      const big = mount({ targets: null, control: null });
+      const first = [...big.element.querySelectorAll('.ms-rs-tag')].map(n => rel(big.element, n));
+      const on = first.reduce((a, b) => (b.top > a.top ? b : a));
+      const box = { left: on.left - 4, top: on.top - 4, width: on.right - on.left + 8, height: on.bottom - on.top + 8 };
+      big.update({ overlays: [box] });
+      const moved = [...big.element.querySelectorAll('.ms-rs-tag')].map(n => rel(big.element, n));
+      const w = big.element.clientWidth, h = big.element.clientHeight;
+      const tagsOk = moved.length === first.length && moved.every(t => !meetsBox(t, box, 0))
+        && moved.every((a, i) => moved.every((b, j) => j <= i || !meetsRect(a, b, 2 - 0.01)))
+        && moved.every(t => t.left >= 4 - 0.5 && t.top >= 4 - 0.5 && t.right <= w - 4 + 0.5 && t.bottom <= h - 4 + 0.5);
+      big.dispose();
+      check('overlays: at the Largest text the tags keep clear of an overlay where one stood, whole, apart and inside', tagsOk, { box, moved });
+    } finally {
+      html.style.fontSize = wasSize;
+    }
+  });
+
+  // 8 · blocked (0.6.0, sheet 21): the Officer's block, a paper pill over its person's tag.
+  await guarded('blocked', async () => {
+    const other = base.people.find(p => String(p.seat) !== String(base.self)) ?? base.people[0];
+    const next = base.people.find(p => p !== other);
+    const pills = scene => [...scene.element.querySelectorAll('.ms-rs-blocked')];
+    const scene = mount({ targets: null, blocked: other.seat });
+    const root = scene.element;
+    const group = root.querySelector(`.ms-rs-person[data-seat="${other.seat}"]`);
+    const [pill] = pills(scene), tagBox = rel(root, group.querySelector('.ms-rs-tag')), pillBox = pill && rel(root, pill);
+    const look = !!pill && pills(scene).length === 1 && group.contains(pill) && !!pill.querySelector('svg') && pill.textContent.trim() === 'Blocked'
+      && getComputedStyle(pill).backgroundColor !== 'rgba(0, 0, 0, 0)';
+    const over = !!pillBox && near((pillBox.left + pillBox.right) / 2, (tagBox.left + tagBox.right) / 2, 0.75) && near(pillBox.bottom, tagBox.top - 8, 0.75);
+    check('blocked: one paper pill, the block icon and "Blocked", centred over its person\'s tag and 8 px above it, as sheet 21 draws it',
+      look && over, { look, over, pillBox, tagBox });
+
+    // Clear of an overlay where it stood, of every tag and of the room's name and control, at the Largest text.
+    const html = document.documentElement, wasSize = html.style.fontSize;
+    try {
+      html.style.fontSize = '200%';
+      const big = mount({ targets: null, blocked: other.seat });
+      const p0 = rel(big.element, pills(big)[0]);
+      const box = { left: p0.left - 2, top: p0.top - 2, width: p0.right - p0.left + 4, height: p0.bottom - p0.top + 4 };
+      big.update({ overlays: [box] });
+      const p1 = rel(big.element, pills(big)[0]);
+      const kept = [...big.element.querySelectorAll('.ms-rs-tag, .ms-rs-label, .ms-rs-control')].map(n => rel(big.element, n));
+      const w = big.element.clientWidth, h = big.element.clientHeight;
+      const ok = !meetsBox(p1, box, 0) && kept.every(k => !meetsRect(p1, k, 0)) && p1.left >= 4 - 0.5 && p1.top >= 4 - 0.5 && p1.right <= w - 4 + 0.5 && p1.bottom <= h - 4 + 0.5;
+      big.dispose();
+      check('blocked: at the Largest text the pill keeps clear of an overlay where it stood, of every tag and of the room\'s name and control', ok, { box, p1 });
+    } finally {
+      html.style.fontSize = wasSize;
+    }
+
+    // Only while the lit room shows its person: none in the dark; concealed drops the block itself, so a wake
+    // with the status alone shows none; it follows a change of seat and goes with null.
+    scene.update({ lighting: 'dark', hold: 'probe-blocked' });
+    const inDark = pills(scene).length === 0;
+    scene.update({ lighting: 'lit', hold: null });
+    const lit = pills(scene).length === 1;
+    scene.update({ status: 'concealed' });
+    const hidden = pills(scene).length === 0;
+    scene.update({ status: 'live', people: base.people });
+    const woke = pills(scene).length === 0;
+    scene.update({ blocked: next.seat });
+    const follows = pills(scene).length === 1 && root.querySelector(`.ms-rs-person[data-seat="${next.seat}"] .ms-rs-blocked`) !== null;
+    scene.update({ blocked: null });
+    const gone = pills(scene).length === 0;
+    scene.dispose();
+    check('blocked: none in the dark; concealed drops the block; it follows a new seat and goes with null', inDark && lit && hidden && woke && follows && gone,
+      { inDark, lit, hidden, woke, follows, gone });
   });
   return { mode: 'full', ok: checks.every(c => c.ok), checks };
 }
