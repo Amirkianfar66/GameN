@@ -53,7 +53,7 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/card-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(CARD_SHEET_VERSION, 'card-sheet-0.1.0');
+  assert.equal(CARD_SHEET_VERSION, 'card-sheet-0.1.1');
 });
 
 test('its styles reach nothing outside the component: every rule is under its root, the role card is only given a place', () => {
@@ -159,8 +159,18 @@ test('inputs are checked, and refused with a reason', () => {
   refuses({ resources: [{ kind: 'gold', value: '3' }] }, /kind is one of weapons, role-action, move, injections, promises/);
   refuses({ resources: [{ kind: 'move', value: 'Used' }, { kind: 'move', value: 'Used' }] }, /lists move twice/);
   refuses({ resources: [{ kind: 'move', value: '' }] }, /value is Frontend's words/);
+  // 0.1.1: the role's guide is Frontend's words, or null.
+  refuses({ guide: 5 }, /guide is Frontend's words, or null/);
+  refuses({ guide: '' }, /guide is Frontend's words, or null/);
+  assert.equal(checkCardSheet(input('card-guide')).guide, CARD_STATES['card-guide'].card.guide, 'the guide exactly as given');
   const d = checkCardSheet({});
-  assert.deepEqual([d.view, d.hidden, d.card, d.knowledge, d.resources], ['card', false, null, null, null], 'nothing of the viewer\'s until given');
+  assert.deepEqual([d.view, d.hidden, d.card, d.knowledge, d.resources, d.guide], ['card', false, null, null, null, null], 'nothing of the viewer\'s until given');
+  assert.ok(Object.hasOwn(CARD_SHEET_DEFAULTS, 'guide') && CARD_SHEET_DEFAULTS.guide === null, 'the guide is one of its inputs, null until given (0.1.1)');
+  // The preview's guides are the game's own words for the role (packages/presentation PLANET_ROLE_GUIDE).
+  const guides = read('packages/presentation/src/planet/model.ts');
+  for (const words of [CARD_STATES['card-guide'].card.guide, CARD_STATES['card-guide-hacker'].card.guide]) assert.ok(guides.includes(`'${words}'`), `the game's guide: ${words.slice(0, 40)}…`);
+  // A guide shows only face up in the Card view; the sheet's frame is the same with it or without (it is in the body).
+  assert.deepEqual(cardSheet(input('card-guide')), cardSheet(input('card')), 'the frame does not change with the guide');
   assert.equal(CARD_SHEET_DEFAULTS.status, 'live');
 });
 
@@ -176,6 +186,12 @@ test('this viewer\'s inputs are dropped while concealed, and when the viewer cha
   const given = nextCardSheetInput(shown, { viewer: 7, card: input('card').card, view: 'resources' });
   assert.deepEqual([given.card.role, given.view, given.knowledge], ['Doctor', 'resources', null]);
   assert.ok(nextCardSheetInput(shown, { viewer: 4 }).knowledge, 'the same viewer drops nothing');
+  // 0.1.1: the role's guide is this viewer's too.
+  const guided = nextCardSheetInput(CARD_SHEET_DEFAULTS, input('card-guide'));
+  assert.equal(nextCardSheetInput(guided, { status: 'concealed' }).guide, null, 'the guide: dropped while concealed');
+  assert.equal(nextCardSheetInput(nextCardSheetInput(guided, { status: 'concealed' }), { status: 'live' }).guide, null, 'and not back by itself');
+  assert.equal(nextCardSheetInput(guided, { viewer: 7 }).guide, null, 'the guide: dropped for a new viewer');
+  assert.equal(nextCardSheetInput(guided, { viewer: 4 }).guide, guided.guide, 'the same viewer keeps it');
 });
 
 test('the check\'s record: every capture and probe check passed under the production headers; every frame agrees with the pack', () => {
@@ -186,7 +202,7 @@ test('the check\'s record: every capture and probe check passed under the produc
   assert.match(csp, /default-src 'none'/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 22, 'nine states at two sizes, and four at 320 × 568: Large text, and the Largest');
+  assert.equal(captures.length, 28, 'eleven states at two sizes, and six at 320 × 568: Large text, and the Largest');
   for (const [key, c] of captures) {
     assert.ok(c.ok && c.drawn, `${key} passed and drew what its state asks`);
     assert.deepEqual(c.problems, [], `${key}: no page error or failed request`);
@@ -194,13 +210,24 @@ test('the check\'s record: every capture and probe check passed under the produc
     assert.ok(existsSync(join(REPO, c.file)), `${key}: ${c.file}`);
   }
   for (const size of ['390x844', '430x932']) assert.deepEqual(record.captures[`${size}/concealed`].leaked, [], `${size}: concealed, no private word in the page`);
+  // 0.1.1: the guide, read whole as the sheet opens at the development sizes; on the small phone the card keeps 240 px
+  // and the body scrolls to it; none in any other state.
+  for (const size of ['390x844', '430x932']) for (const state of ['card-guide', 'card-guide-hacker']) {
+    const c = record.captures[`${size}/${state}`];
+    assert.ok(c.guide === CARD_STATES[state].card.guide && c.guideInView && !c.scrolls && c.place >= 239.5, `${size} ${state}: the guide whole, nothing to scroll`);
+  }
+  for (const state of ['large-card-guide-150', 'large-card-guide']) {
+    const c = record.captures[`320x568/${state}`];
+    assert.ok(c.guide === CARD_STATES[state].card.guide && c.scrolls && c.place >= 239.5, `320 × 568 ${state}: the card keeps its 240 px, the body scrolls to the guide`);
+  }
+  for (const [key, c] of captures) if (!/guide/.test(key)) assert.equal(c.guide, null, `${key}: no guide`);
   assert.deepEqual(Object.keys(record.probe).sort(), ['device-reduced', 'full']);
   for (const [mode, run] of Object.entries(record.probe)) {
     assert.ok(run.ok && run.checks.length > 0 && run.checks.every(c => c.ok), `probe ${mode}: every check passed`);
     assert.deepEqual(run.problems, [], `probe ${mode}: no page problem`);
   }
   const groups = record.probe.full.checks.map(c => c.id);
-  for (const group of ['view', 'hide', 'refused', 'private', 'knowledge', 'resources', 'fit', 'dispose', 'motion']) assert.ok(groups.includes(group), `probe ${group}`);
+  for (const group of ['view', 'hide', 'refused', 'private', 'knowledge', 'resources', 'fit', 'guide', 'dispose', 'motion']) assert.ok(groups.includes(group), `probe ${group}`);
   const agree = record.agree;
   assert.deepEqual(agree.problems, [], 'agreement: no page problem');
   assert.equal(agree.checks.length, 6);

@@ -17,6 +17,11 @@
 //   fit       the card fills the space above the segmented control at 5 : 7, at most 440 px tall; hidden, the
 //             back is 240 px wide; its place never goes below 240 px: at 150 % and 200 % text on 320 × 568 the
 //             card keeps it and the sheet's body scrolls, and the parts' words are whole
+//   guide     (0.1.1) the role's guide, Frontend's words, under the segmented control in the Card view only, face
+//             up and live: read whole without scrolling at the development sizes, the card giving up what it needs
+//             down to its 240 px; on the small phone at the Largest text the body scrolls to it, and through it where
+//             the sentence is taller than the body; dropped while
+//             concealed and for a new viewer, and never back by itself
 //   dispose   after dispose(), nothing is left, the role card included, and nothing fires
 //   motion    nothing of the component's own moves
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
@@ -187,6 +192,58 @@ export async function runCardProbe({ sizes, versions }) {
       const floored = f => f.aboveSeg && f.inBody && f.labels.every(l => l.whole) && f.h >= 235 && f.ratio === 0.714 && f.scrolls;
       return { ok: card.h <= 440 && card.ratio === 0.714 && card.centred && card.aboveSeg && !card.scrolls && hidden.w === 240 && hidden.h === 336 && hidden.centred && !hidden.segShown
         && floored(larger) && floored(large) && small.h >= 235 && small.aboveSeg && !small.scrolls, ...out };
+    });
+
+    await check('guide', async () => {
+      const out = {};
+      for (const [key, sizeKey, text, state] of [['doctor', '390x844', null, 'card-guide'], ['hacker', '390x844', null, 'card-guide-hacker'], ['hacker430', '430x932', null, 'card-guide-hacker'],
+        ['plain', '390x844', null, 'card'], ['large', '320x568', 200, 'large-card-guide']]) {
+        document.documentElement.style.fontSize = text ? `${text}%` : '';
+        const p = phone(sizeKey, state);
+        await frames();
+        const root = p.part.element, body = p.shell.sheetBody;
+        const g = root.querySelector('.ms-card-guide'), seg = root.querySelector('.ms-card-views').getBoundingClientRect();
+        const inView = () => { const r = g.getBoundingClientRect(), b = body.getBoundingClientRect(); return r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5; };
+        const entry = { words: g?.textContent ?? null, place: Math.round(root.querySelector('.ms-card-fit').getBoundingClientRect().height),
+          scrolls: body.scrollHeight > body.clientHeight + 1 };
+        if (g) {
+          Object.assign(entry, { under: g.getBoundingClientRect().top >= seg.bottom - 0.5, whole: g.scrollWidth <= g.clientWidth + 1, inView: inView(),
+            type: getComputedStyle(g).fontSize });
+          // Where the body scrolls, its end brings the sentence's end into view, and the whole sentence where it is
+          // no taller than the body (at the Largest text on the small phone it is taller: it is read by scrolling).
+          body.scrollTop = body.scrollHeight;
+          await frames();
+          const r = g.getBoundingClientRect(), b = body.getBoundingClientRect();
+          Object.assign(entry, { reached: inView(), endInView: r.bottom <= b.bottom + 0.5 && r.bottom > b.top, height: Math.round(r.height), bodyHeight: Math.round(b.height) });
+        }
+        out[key] = entry;
+        p.dispose();
+      }
+      document.documentElement.style.fontSize = '';
+      // Only in the Card view, face up and live; replaced in place; dropped while concealed and for a new viewer.
+      const GUIDE = CARD_STATES['card-guide'].card.guide;
+      const p = phone('390x844', 'card-guide');
+      const has = () => p.part.element.querySelector('.ms-card-guide')?.textContent ?? null;
+      const life = {};
+      p.part.update({ view: 'knowledge' }); life.knowledge = has();
+      p.part.update({ view: 'resources' }); life.resources = has();
+      p.part.update({ view: 'card' }); life.back = has();
+      p.part.update({ hidden: true }); life.hidden = has();
+      p.part.update({ hidden: false }); life.shown = has();
+      p.part.update({ guide: 'Other words.' }); life.replaced = has();
+      p.part.update({ guide: null }); life.cleared = has();
+      p.part.update({ guide: GUIDE, status: 'concealed' }); life.concealed = has() ?? (p.part.element.textContent.includes(GUIDE) ? 'in page' : null);
+      p.part.update({ status: 'live', view: 'card', hidden: false, card: input('card-guide').card }); life.afterConcealed = has();
+      p.part.update({ guide: GUIDE }); life.given = has();
+      p.part.update({ viewer: 7, card: input('card-guide').card }); life.newViewer = has();
+      p.dispose();
+      const { doctor, hacker, hacker430, plain, large } = out;
+      const dev = e => e.words && e.under && e.whole && e.inView && !e.scrolls && e.place >= 240;
+      return { ok: doctor.words === GUIDE && dev(doctor) && dev(hacker) && dev(hacker430) && plain.words === null
+        && large.words === GUIDE && large.under && large.whole && large.scrolls && large.place >= 240 && large.endInView && (large.reached || large.height > large.bodyHeight)
+        && hacker.place < plain.place
+        && life.knowledge === null && life.resources === null && life.back === GUIDE && life.hidden === null && life.shown === GUIDE && life.replaced === 'Other words.'
+        && life.cleared === null && life.concealed === null && life.afterConcealed === null && life.given === GUIDE && life.newViewer === null, ...out, life };
     });
 
     await check('dispose', async () => {

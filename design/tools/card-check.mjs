@@ -50,6 +50,16 @@ const EXPECT = {
   'large-card': { view: 'card', card: 'Doctor', open: 'Card', rows: [] },
   'large-knowledge': { view: 'knowledge', open: 'Knowledge', rows: ['Undercover', 'Round 2 · Player 7'], label: 'Scans' },
   'large-resources': { view: 'resources', open: 'Resources', rows: ['Weapons', 'Role Action', 'Move', 'Shared injections', 'Promises'] },
+  // 0.1.1: the role's guide under the segmented control (preview/states.mjs GUIDES).
+  'card-guide': { view: 'card', card: 'Doctor', open: 'Card', rows: [], guide: 'Doctor' },
+  'card-guide-hacker': { view: 'card', card: 'Hacker', open: 'Card', rows: [], guide: 'Hacker' },
+  'large-card-guide-150': { view: 'card', card: 'Doctor', open: 'Card', rows: [], guide: 'Doctor' },
+  'large-card-guide': { view: 'card', card: 'Doctor', open: 'Card', rows: [], guide: 'Doctor' },
+};
+/** The game's guide sentences the preview gives (preview/states.mjs GUIDES), written out. */
+const GUIDES = {
+  Doctor: 'Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.',
+  Hacker: 'Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.',
 };
 const LARGE = new Set(Object.keys(EXPECT).filter(k => k.startsWith('large-')));
 /** The private words that must never be in a concealed page. */
@@ -108,6 +118,15 @@ try {
           label: shown(q('.ms-card-sheet .ms-card-panel .ms-k-group-label')) ? q('.ms-card-sheet .ms-card-panel .ms-k-group-label').textContent : null,
           note: shown(q('.ms-card-sheet .ms-card-panel .ms-k-group-note')) ? q('.ms-card-sheet .ms-card-panel .ms-k-group-note').textContent : null,
           banner: t('.ms-ps-banner b'), sheet: t('.ms-ps-sheet-title h2'),
+          // 0.1.1: the guide's words, whether they are whole in the sheet's view as it opens (no scrolling), the
+          // card's place, and whether the sheet's body scrolls.
+          guide: shown(q('.ms-card-sheet .ms-card-guide')) ? q('.ms-card-sheet .ms-card-guide').textContent : null,
+          ...(() => {
+            const g = q('.ms-card-sheet .ms-card-guide'), body = q('.ms-ps-sheet-body'), fit = q('.ms-card-sheet .ms-card-fit');
+            const gr = g?.getBoundingClientRect(), br = body?.getBoundingClientRect();
+            return { guideInView: !!gr && !!br && gr.top >= br.top - 0.5 && gr.bottom <= br.bottom + 0.5, place: fit ? Math.round(fit.getBoundingClientRect().height * 100) / 100 : null,
+              scrolls: !!body && body.scrollHeight > body.clientHeight + 1 };
+          })(),
           page: document.body.innerText, figures: room ? room.querySelectorAll('.ms-rs-fig svg').length : 0 };
       })()`);
       const art = page.requests().filter(url => /\.svg$/.test(url)).map(url => url.slice(origin.length + 1));
@@ -125,7 +144,11 @@ try {
         : seen.view === want.view && (want.card === undefined || (seen.card ?? '').toLowerCase().includes(want.card.toLowerCase()))
           && (want.back === undefined || seen.back === want.back) && seen.open === want.open && JSON.stringify(seen.rows) === JSON.stringify(want.rows)
           && (want.label === undefined || seen.label === want.label) && (want.note === undefined || seen.note === want.note)
-          && (want.banner === undefined || seen.banner === want.banner) && (!want.local || seen.local === true) && seen.sheet === 'Your role' && seen.figures > 0;
+          && (want.banner === undefined || seen.banner === want.banner) && (!want.local || seen.local === true) && seen.sheet === 'Your role' && seen.figures > 0
+          // 0.1.1: the guide where given, and none where not. At the development sizes it is read whole as the sheet
+          // opens, with nothing to scroll; on the small phone at the larger text the card keeps its 240 px and the body
+          // scrolls to it (the probe scrolls there).
+          && (want.guide ? seen.guide === GUIDES[want.guide] && seen.place >= 239.5 && (LARGE.has(state) ? seen.scrolls : seen.guideInView && !seen.scrolls) : seen.guide === null);
       const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && drawn;
       if (!ok) failed += 1;
       delete seen.page;

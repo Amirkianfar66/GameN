@@ -1,6 +1,6 @@
 # The Card sheet: Designer's runtime component
 
-**Version:** `card-sheet-0.1.0`. **Status (15 November 2026):** built to the interface the Lead Designer approved on #270 (posted for Frontend on #4), with the decisions below. It is not in the game yet. Integration first admits its files to the hosted build. It is not a release. It is stacked on the role stage (#268), whose role card it mounts as it is, and on the phone shell (#265): `c1b190ab` was merged in for the shell's sheet head (`sheet.head`, which draws "Hide card") and the shared kit (`component-kit-0.3.0`), and the role stage at `d1919d7` brings the shell to `05e2d1d0` (its `backdrop` input, default `'scene'`, which the Card does not set). The shell at `3fb12935` (`phone-shell-0.2.0`, with `component-kit-0.5.1`) is merged in as `45758c57`, for the kit's rows and segmented controls at the Largest text (the Lead, 16 November 2026).
+**Version:** `card-sheet-0.1.1`. **0.1.1 (2 December 2026):** the role's guide sentence under the segmented control, in the Card view (`guide`, Frontend's words from the projection's `privateArea.role.guide`). The card gives up the height the sentence needs, so it is read whole without scrolling as the sheet opens on the development phones; the card's place never goes below its 240 px, and where that leaves too little room, as at Large and the Largest text on 320 × 568, the sheet's body scrolls to it (the Lead, 1 December 2026; the follow-up for #340, whose game placed the sentence after the sheet's part and cut it at 390 × 844). It is the kit's note, as the empty Knowledge line. Nothing else changes. **Status of 0.1.0 (15 November 2026):** built to the interface the Lead Designer approved on #270 (posted for Frontend on #4), with the decisions below. It is not in the game yet. Integration first admits its files to the hosted build. It is not a release. It is stacked on the role stage (#268), whose role card it mounts as it is, and on the phone shell (#265): `c1b190ab` was merged in for the shell's sheet head (`sheet.head`, which draws "Hide card") and the shared kit (`component-kit-0.3.0`), and the role stage at `d1919d7` brings the shell to `05e2d1d0` (its `backdrop` input, default `'scene'`, which the Card does not set). The shell at `3fb12935` (`phone-shell-0.2.0`, with `component-kit-0.5.1`) is merged in as `45758c57`, for the kit's rows and segmented controls at the Largest text (the Lead, 16 November 2026).
 
 **What it is:** the content of the Card tab's sheet during a match, as the phone pack draws it (sheet 31; #222 item 7). The game imports it as it is, and the preview mounts the same files ([ownership](../../architecture/visual-component-ownership.md)).
 
@@ -70,6 +70,7 @@ Everything on this sheet is this viewer's own private view. Nothing is public, a
 | `card` | This viewer's | The role card's face-up input, as `mountRoleCard` takes it: `{ role, team, facts, character, device, art }`. The component passes it through unchanged, with `back: 'sheet'` |
 | `knowledge` | This viewer's | The projection's `knowledge` exactly as it is: `{ insiderSeatIds, knownUndercoverSeatId, scanResults }`, with its `'seat-n'` ids. The component prints only what it holds |
 | `resources` | This viewer's | `[{ kind, value }]` in the order to show: `kind` is one of `RESOURCE_KINDS` (`weapons`, `role-action`, `move`, `injections`, `promises`), and `value` is Frontend's words for it |
+| `guide` | This viewer's | 0.1.1: the role's guide sentence, Frontend's words as the projection gives them (`privateArea.role.guide`), or `null`. Drawn under the segmented control in the Card view while the card shows face up, as the kit's note; not in Knowledge or Resources, hidden or concealed. Dropped while concealed and for a new viewer, as every input here |
 
 **What the component draws from these, and only these:**
 - **Knowledge rows** (`knowledgeRows(knowledge)`):
@@ -136,6 +137,7 @@ The pack draws "Hide card" as an icon button in the sheet's head, between the ti
 | — | Knowledge with nothing known | The segmented control and the one line |
 | — | Reconnecting | As live; the segmented control and Show still work (local) |
 | — | Concealed | Nothing |
+| — | Card with the guide (0.1.1) | The card, the segmented control, then the guide as the kit's note: whole as the sheet opens on 390 × 844 and 430 × 932, the card giving up the height it needs |
 | 53-like | 150 % text at 320 × 568 | The card's place keeps the back's 240 px, with the sheet's body scrolling to the switcher (the Lead, 16 November 2026) |
 | 56-like | 200 % text at 320 × 568 | The segmented control's three words stacked one per row (`stack: true`, kit 0.5.0); a row's value under its title where they don't fit (kit 0.5.0); the card's place never below the back's 240 px, with the sheet's body scrolling to the switcher (the Lead, 16 November 2026) |
 
@@ -150,6 +152,7 @@ The pack draws "Hide card" as an icon button in the sheet's head, between the ti
 | `knowledge` | `knowledge`, as it is |
 | `resources` | The list above, worded by Frontend from `self`, `abilities` and `promiseQuota` |
 | `view`, `hidden` | Frontend's own state for the sheet. Hide and Show are local |
+| `guide` | `privateArea.role.guide`, as it is (0.1.1); `null` when the projection gives none |
 
 ## Decided by the Lead (review of #270)
 
@@ -176,41 +179,24 @@ Listed, not omitted:
 
   | Check | Result |
   | --- | --- |
-  | `packages/design-tokens/test/card.test.mjs` | 9 of 9 (also on `6c142c0d`, after the shell's merge): the runtime-safe graph, every style scoped (layout only, the role card's parts untouched), the pinned pack unchanged, the pack's words and the one amendment, the Knowledge rows, the sheet's words and head, the inputs' refusals, the privacy rules and the check's record |
-  | `npm run test:design` | 404 of 404 on `8409dcf0` (400 of 400 on `96bd1fe`, before the shell's merge; CI runs the suites on each push) |
-  | `npm run test:tooling` | 356 of 356 on `8409dcf0` (337 of 337 on `96bd1fe`) |
-  | `npm run build`, `check:toolchain`, `check:workspace`, `check:sources`, `typecheck` | Pass |
-  | `node design/tools/check-assets.mjs` | 15 passed |
+  | `packages/design-tokens/test/card.test.mjs` | 0.1.1 before its commit: 8 of 9, the ninth being the record's clean-source check, which waits for the record on the commit; with that one assertion lifted once, 9 of 9. Added for 0.1.1: the guide's refusals (words or `null`), its default, its privacy (dropped while concealed and for a new viewer, kept for the same one), the preview's guides being the game's own words (`PLANET_ROLE_GUIDE`), the sheet's frame unchanged by the guide, and in the record the guide whole with nothing to scroll at the development sizes, the card's 240 px and the body scrolling on 320 × 568, and no guide in any other state. The style stays layout only: the guide is the kit's note, so the sheet declares no type or colour of its own |
+  | `npm run test:design` | 403 of 404 on 0.1.1 before its commit; the one is the Card record's clean-source check above |
+  | `check:toolchain`, `check:workspace`, `check:sources`, `typecheck` | Pass on 0.1.1 |
+  | `node design/tools/check-assets.mjs` | 15 passed on 0.1.1 |
 
-- **`node design/tools/card-check.mjs`:** recorded on `a4bfbbf6` (18 November), with the source clean: #268's head `c20cac9f` merged, which brings kit 0.8.0, shell 0.2.8 and room scene 0.5.0 under the Card sheet, unchanged. The same result: 22 of 22 captures, probe 10 of 10, agreement 6 of 6.
-  - **Against the record on `f76cefe7`:** every recorded field is the same, but for the bundle's file name in the known Zod report.
-  - **In the pictures the sheet is unchanged.** Seven are byte for byte the same and nine differ by JPEG noise alone. Six change only behind or above the sheet: `stale`'s top bar draws the shell's Reconnecting icon anew, and at Large and the Largest text on 320 × 568 the room scene's name tags behind the sheet's glass are whole (room scene 0.5.0).
-- **Before that,** recorded on `f76cefe7` (the card's floor everywhere, on the shell at `67989624`, 0.2.1), with the source clean. The same result as on `bc6ea5d5`, `6c142c0d`, `1679a0e`, `b1559cf` and `a35c414`. Against `fa8c2de5`'s captures nothing changes but JPEG noise, and `320x568-large-card-150` is new: the card at Large on 320 × 568 keeps its 240 px place (below). Earlier, on `bc6ea5d5` and `6c142c0d`:
-  - **The three 200 % captures at 320 × 568** show the kit's Largest-text forms: the switcher's three words one per row, and a row's value under its title. This is the fix for my Largest-text finding.
-  - **Reconnecting:** the sheet stays 8 px below the shell's banner, so Retry is in sight.
-  - **The card's floor** (the Lead, 16 November 2026): with the switcher stacked, the card at 200 % on 320 × 568 had shrunk to its corner, about 50 px, and at 150 % there it was 126 px tall.
-    - First, at the Largest text on a 320 px phone (`bc6ea5d5`); then everywhere, with no threshold (`f76cefe7`), as the Lead asked: `flex: 1 0 240px` on the card's place.
-    - Where the switcher leaves more, the place still takes all of it, so nothing changes there. Where it leaves less, the place keeps 240 px and the sheet's body scrolls to the switcher.
-    - Measured, only Large (150 %) and the Largest (200 %) on 320 × 568 are under it: the card is 236 px tall there. Standard, Large and the Largest on 390 × 844 and 430 × 932, and Standard on 320 × 568 (259 px), keep their sizes, so no Standard capture changes.
+- **`node design/tools/card-check.mjs`:** run on 0.1.1 over `6ec70784`, before its commit; it is recorded again on the commit, with the source clean. Every check passes:
   - **The setup:** the preview is bundled by Vite and served with the hosted game's production response headers, including the Content Security Policy, through the shared `design/tools/lib/component-check.mjs`. The headers' SHA-256 is `424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb`, the same as the other components'. The page keeps the browser's 16 px root, as the game does.
-  - **Captures:** 22 of 22 pass, each drawing what its state asks: the view, the card or its back, the open part, the rows, the label and the note, and the room's crew behind.
-    - Nine states at 390 × 844 and 430 × 932.
-    - Four at 320 × 568: the Card at 150 % text, and three states at 200 %.
+  - **Captures:** 28 of 28 pass, each drawing what its state asks: the view, the card or its back, the open part, the rows, the label and the note, the guide where given and none elsewhere, and the room's crew behind.
+    - Eleven states at 390 × 844 and 430 × 932, two of them new: the Doctor's and the Hacker's (the longer) guides, each whole as the sheet opens, with nothing to scroll, and the card's place above 240 px.
+    - Six at 320 × 568: the Card at 150 % text and three states at 200 %, as before, and the Card with the guide at both: the card keeps its 240 px and the body scrolls to the guide.
     - Concealed, no private word is in the page.
-  - **The lifecycle probe** (`preview/probe.mjs`): 10 of 10 checks pass.
-    - **As the page comes (9):** view, hide, refused, private, knowledge, resources, fit, dispose and motion.
+    - **The 0.1.0 captures:** the same pictures, differing by JPEG noise only (no pixel by more than 10 levels).
+  - **The lifecycle probe** (`preview/probe.mjs`): 11 of 11 checks pass.
+    - **As the page comes (10):** view, hide, refused, private, knowledge, resources, fit, guide, dispose and motion.
+    - **guide (0.1.1):** under the segmented control and whole: the Doctor's at 390 × 844 (the card's place 411 px) and the Hacker's at 390 × 844 (394 px) and 430 × 932, with nothing to scroll, the card smaller than without it (478 px); at the Largest text on 320 × 568, 281 px of sentence in a 240 px body, read by scrolling to its end, the card's place at 240 px. Only in the Card view, face up and live; replaced in place; cleared by Frontend; dropped while concealed, not back by itself, and dropped for a new viewer.
     - **With the device's Reduce motion emulated (1):** motion.
-  - **The agreement with the pinned pack** (`preview/agree.mjs`): 6 of 6 frames agree, with no differing part.
-    - **What is compared:** each frame drawn by the pack's own `screens-game.mjs` `card()` beside the component, from the same fixtures:
-      - the top bar and the sheet's place;
-      - the sheet's title, sub and head action;
-      - the card's place and the card, or its back with its words and Show;
-      - the segmented control, its words and the open part;
-      - each row's words and place, the group label and the note.
-
-      Every comparison is to within half a pixel, measured once the shell's sheet has finished sliding in.
+  - **The agreement with the pinned pack** (`preview/agree.mjs`): 6 of 6 frames agree, with no differing part, as in 0.1.0. The pack draws no guide, so the guide's states stand on the captures and the probe.
     - **The one accepted amendment:** the empty Knowledge line, T3's principle, [confirmed by the owner on 15 November 2026](../owner-decisions.md#15-november-2026-the-cards-empty-knowledge-line).
-    - **Agree:** all six: the card (Doctor and Hacker), Knowledge (Hacker, and empty), Resources and the hidden card. "Hide card" sits in the sheet's head where the pack draws it. `card.test.mjs` allows no differing part.
   - **Page health:** no page errors and no failed requests. The one policy report is the known one, Zod's eval probe.
   - **Where the record is:** the captures and `check.json` are in `review/`.
 - **Not run:** physical phones, Safari, screen readers, frame rate and the real app's connection.

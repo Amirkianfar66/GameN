@@ -37,6 +37,14 @@ const shell = () => ({
 const sheetInput = (role, extra = {}) => ({
   viewer: SELF, view: 'card', hidden: false, card: cardOf(role), knowledge: KNOWLEDGE[role] ?? KNOWLEDGE.Doctor, resources: RESOURCES[role] ?? RESOURCES.Doctor, ...extra,
 });
+/**
+ * The role's guide sentence (0.1.1), as Frontend gives it from the projection's privateArea.role.guide: the game's own
+ * words for the role (packages/presentation/src/planet/model.ts PLANET_ROLE_GUIDE), the Doctor's and the longer Hacker's.
+ */
+export const GUIDES = Object.freeze({
+  Doctor: 'Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.',
+  Hacker: 'Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.',
+});
 const large = state => ({ ...state, sizes: ['320x568'], text: 200 });
 const larger = state => ({ ...state, sizes: ['320x568'], text: 150 });
 
@@ -59,6 +67,12 @@ export const CARD_STATES = Object.freeze({
   'large-card': { sheet: '56-like', caption: 'Largest text · Card', ...large({ shell: shell(), card: sheetInput('Doctor') }) },
   'large-knowledge': { sheet: '56-like', caption: 'Largest text · Knowledge', ...large({ shell: shell(), card: sheetInput('Hacker', { view: 'knowledge' }) }) },
   'large-resources': { sheet: '56-like', caption: 'Largest text · Resources', ...large({ shell: shell(), card: sheetInput('Doctor', { view: 'resources' }) }) },
+  // 0.1.1: the role's guide under the segmented control, read whole without scrolling: the card gives up the height
+  // the sentence needs, down to its 240 px (the Lead, 1 December 2026). Not a frame of the pack's own.
+  'card-guide': { sheet: '31+', caption: 'Card · the Doctor, with the role’s guide', shell: shell(), card: sheetInput('Doctor', { guide: GUIDES.Doctor }) },
+  'card-guide-hacker': { sheet: '31+', caption: 'Card · the Hacker, with its longer guide', shell: shell(), card: sheetInput('Hacker', { guide: GUIDES.Hacker }) },
+  'large-card-guide-150': { sheet: '53-like', caption: 'Large text (150 %) · Card with the guide, the 240 px floor', ...larger({ shell: shell(), card: sheetInput('Doctor', { guide: GUIDES.Doctor }) }) },
+  'large-card-guide': { sheet: '56-like', caption: 'Largest text · Card with the guide', ...large({ shell: shell(), card: sheetInput('Doctor', { guide: GUIDES.Doctor }) }) },
 });
 
 /** The pack's frame each state is compared with (screens-game.mjs card(), sheet 31). */
