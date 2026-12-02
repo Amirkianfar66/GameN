@@ -174,7 +174,8 @@ export async function runActionsProbe({ sizes, versions }) {
       const two = read();
       p.part.update({ type: 'REQUEST_BLACKOUT', targets: [], facts: [] });
       const none = read();
-      p.part.update({ type: 'RESCUE', targets: [{ seat: 'seat-5', name: 'Eli', character: 'c3', room: 'Hospital' }], error: { text: 'The server did not accept Rescue.', detail: 'Register again.' } });
+      // The player's words (0.2.6), and a detail after them, which the game gives none of today: the join is held.
+      p.part.update({ type: 'RESCUE', targets: [{ seat: 'seat-5', name: 'Eli', character: 'c3', room: 'Hospital' }], error: { text: 'That was not accepted.', detail: 'Register again.' } });
       const error = read();
       p.part.update({ error: null });
       const cleared = read();
@@ -194,8 +195,8 @@ export async function runActionsProbe({ sizes, versions }) {
       return { ok: one.title === 'Rescue Eli' && one.sub === 'Player 5 · Hospital' && one.form === 'person' && one.portraits === 1 && one.facts.length === 3
         && self.title === 'Rescue yourself' && two.title === 'Supply Ava and Gus' && two.sub === 'Players 1 and 7' && two.form === 'pair' && two.portraits === 2
         && none.title === 'Request Blackout' && none.sub === 'Only you see this' && none.form === 'icon' && none.portraits === 0 && none.facts.length === 0
-        && error.error === 'The server did not accept Rescue. Register again.' && error.alert === 'alert' && cleared.error === null
-        && joins.one && joins.two && held.words === 'The server did not allow that command.' && held.alert === 'alert' && held.last && held.registerOff && held.cancel && held.inView,
+        && error.error === 'That was not accepted. Register again.' && error.alert === 'alert' && cleared.error === null
+        && joins.one && joins.two && held.words === 'That was not accepted.' && held.alert === 'alert' && held.last && held.registerOff && held.cancel && held.inView,
         one: { ...one, subRaw: one.subRaw.replace(/\u00a0/g, '~') }, self, two: { ...two, subRaw: two.subRaw.replace(/\u00a0/g, '~') }, none, error, cleared, joins, held };
     });
 
@@ -208,7 +209,7 @@ export async function runActionsProbe({ sizes, versions }) {
       const captured = read();
       const kinds = {};
       for (const kind of ['registered', 'accepted', 'active', 'captured']) { p.part.update({ kind }); const r = read(); kinds[kind] = [r.stamp, r.tone, r.kind]; }
-      p.part.update({ type: 'RESCUE', kind: 'registered', title: 'The server accepted your action.', people: null, steps: [] });
+      p.part.update({ type: 'RESCUE', kind: 'registered', title: 'Registered. Waiting for the game to confirm.', people: null, steps: [] });
       const reload = read();
       // Nothing is drawn on the target: the component draws only in the sheet.
       const outside = [...document.querySelectorAll('.ms-ac-after, .ms-k-tile-stamp')].filter(n => !n.closest('.ms-ps-sheet')).length;
@@ -348,7 +349,7 @@ export async function runActionsProbe({ sizes, versions }) {
       p.part.update({ position: { slot: 'B4', room: 'Room B' } });
       const board = read();
       const kept = p.root.querySelector('.ms-k-who') === who;
-      p.part.update({ error: { text: 'The server did not accept the move.', detail: 'Choose a position again.' } });
+      p.part.update({ error: { text: 'That was not accepted.' } });
       const error = read();
       const footer = [checkSheet({ type: 'MOVE' }), checkSheet({ type: 'MOVE', phase: 'sending' })].map(s => s.actions.map(a => `${a.id}:${a.label}${a.busy ? ':busy' : ''}${a.local ? ':local' : ''}`).join('|'));
       p.dispose();
@@ -364,7 +365,7 @@ export async function runActionsProbe({ sizes, versions }) {
         && JSON.stringify(live) === JSON.stringify(['onCancelTarget', 'onChip:move-board']) && JSON.stringify(stale) === JSON.stringify(['onCancelTarget'])
         && JSON.stringify(toastSaid) === JSON.stringify(['Moved to A5', 'info:filled'])
         && room.form === 'icon' && room.icon === 'move:filled' && room.title === 'Move to A5' && room.sub === 'Room A' && JSON.stringify(room.facts) === JSON.stringify(['Uses this round’s move']) && room.error === null
-        && board.title === 'Move to B4' && board.sub === 'Room B' && kept && error.error === 'The server did not accept the move. Choose a position again.'
+        && board.title === 'Move to B4' && board.sub === 'Room B' && kept && error.error === 'That was not accepted.'
         && JSON.stringify(footer) === JSON.stringify(['cancel:Cancel:local|register:Register move', 'cancel:Cancel:local|register:Registering…:busy'])
         && JSON.stringify(unknown) === JSON.stringify(['Move to A5 was sent, but no answer came back.', 'Check before doing anything else.']), ...detail };
     });

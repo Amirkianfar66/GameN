@@ -8,7 +8,8 @@
 // look; the target bar and the chip (Move's in the room and on the board too); the toast ("Turn passed"); the
 // list's groups and rows; the check's person or icon, its words and facts; After Register's stamp, headline,
 // detail, people and time line; "Outcome unknown"'s notice; Pass's line; and where each sits, to within half a pixel. It is how the component shows it draws the pack's frames and not a
-// second design of them. The pack's reasons are given as text (the Lead's L1), so no word is amended.
+// second design of them. The pack's reasons are given as text (the Lead's L1), so no word is amended, but for 0.2.6's
+// two (CD4, below): each is recorded as a departure.
 
 import { GAME_SCREENS } from '../../../prototype/screens-game.mjs';
 import { MORE_SCREENS } from '../../../prototype/screens-more.mjs';
@@ -184,6 +185,17 @@ export async function runActionsAgreement({ sizes, inputsFor }) {
       compareLook(`fact ${i + 1}`, f, factsB[i] ?? null);
     });
     // After Register: the stamp, the headline, the detail, the people, the time line.
+    // 0.2.6, CD4 (the Lead's ruling of 1 December 2026, approved by the owner on 2 December, AGENTS.md rule 4): no "server"
+    // sentence in a time line, and no room named in the Engineer's capture. The pack's words are amended by exactly
+    // these two changes before comparing (in this comparison, never in the pack's source), each amendment is recorded
+    // as a departure, and every other word still compares.
+    const CD4 = 'CD4, the Lead\'s ruling of 1 December 2026, approved by the owner on 2 December 2026';
+    const amend = (where, text, from, to) => {
+      if (typeof text !== 'string' || !text.includes(from)) return text;
+      const next = text.replace(from, to);
+      departures.push(`${where}: the pack's "${text}" read as "${next}" (${CD4})`);
+      return next;
+    };
     const afterA = bodyA?.querySelector('.after'), afterB = root?.querySelector('.ms-ac-after');
     compare('after', 'kind', afterA?.dataset.kind ?? null, afterB?.dataset.kind ?? null);
     compareBox('after', box(bodyA, afterA), box(bodyB, afterB));
@@ -192,13 +204,14 @@ export async function runActionsAgreement({ sizes, inputsFor }) {
     compareBox('stamp', box(afterA, afterA?.querySelector('.after-head .stamp')), box(afterB, afterB?.querySelector('.ms-ac-after-head .ms-k-stamp')));
     compare('headline', 'words', words(afterA?.querySelector('.after-head h3')), words(afterB?.querySelector('.ms-ac-after-head h3')));
     compareBox('headline', box(afterA, afterA?.querySelector('.after-head h3')), box(afterB, afterB?.querySelector('.ms-ac-after-head h3')));
-    compare('detail', 'words', words(afterA?.querySelector('.after-detail')), words(afterB?.querySelector('.ms-ac-after-detail')));
+    compare('detail', 'words', amend('detail', words(afterA?.querySelector('.after-detail')), ' in Room B.', ' in the other room.'), words(afterB?.querySelector('.ms-ac-after-detail')));
     compareBox('detail', box(afterA, afterA?.querySelector('.after-detail')), box(afterB, afterB?.querySelector('.ms-ac-after-detail')));
     const peopleA = [...(afterA?.querySelectorAll('.list .row') ?? [])], peopleB = [...(afterB?.querySelectorAll('.ms-ac-after-people .ms-k-row') ?? [])];
     compare('people', 'words', peopleA.map(r => [words(r.querySelector('.row-title')), words(r.querySelector('.row-sub'))]), peopleB.map(r => [words(r.querySelector('.ms-k-row-title')), words(r.querySelector('.ms-k-row-sub'))]));
     peopleA.forEach((r, i) => compareBox(`person ${i + 1}`, box(afterA, r), box(afterB, peopleB[i] ?? null)));
     const stepsA = [...(afterA?.querySelectorAll('.steps li') ?? [])], stepsB = [...(afterB?.querySelectorAll('.ms-pp-steps li') ?? [])];
-    compare('steps', 'words', stepsA.map(s => [s.dataset.step, words(s.querySelector('b')), words(s.querySelector('div > span'))]), stepsB.map(s => [s.dataset.step, words(s.querySelector('b')), words(s.querySelector('div > span'))]));
+    compare('steps', 'words', stepsA.map((s, i) => [s.dataset.step, words(s.querySelector('b')), amend(`step ${i + 1}`, words(s.querySelector('div > span')), ' · when the server accepted it', '')]),
+      stepsB.map(s => [s.dataset.step, words(s.querySelector('b')), words(s.querySelector('div > span'))]));
     stepsA.forEach((s, i) => {
       compareBox(`step ${i + 1}`, box(afterA, s), box(afterB, stepsB[i] ?? null));
       compareBox(`step ${i + 1} dot`, box(s, s.querySelector('.step-dot')), box(stepsB[i] ?? null, stepsB[i]?.querySelector('.ms-pp-step-dot')));

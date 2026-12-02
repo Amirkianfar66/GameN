@@ -23,6 +23,13 @@ const EMPTY_A = emptyIn(ROOM, ['A1', 'A2', 'A3', 'A4', 'A5']);
 const EMPTY_B = emptyIn('Room B', ['B1', 'B2', 'B3', 'B4', 'B5']);
 /** Whose turn follows the viewer's (the pack's NEXT_SEAT, screens-game.mjs room(): Eli). */
 const NEXT_SEAT = 5;
+/**
+ * The words a player is given (0.2.6; the Lead, 2 December 2026): a refused command's, as the Lead ruled them on
+ * 1 December for the game's controller (a vote and an office have their own; every other command this one, with
+ * nothing after it), and the registration the phone can no longer name after a reload, the game's (#343).
+ */
+const REFUSED = 'That was not accepted.';
+const REGISTERED = 'Registered. Waiting for the game to confirm.';
 /** A person as the check and the list take them: the seat as the projection names it, and where the public board has them. */
 const who = n => { const p = seatOf(n), s = at(n); return { seat: `seat-${n}`, name: p.name, character: p.character, room: s.location, health: s.health }; };
 const inRoomA = seats.filter(s => s.location === ROOM).map(s => s.seat);
@@ -69,7 +76,7 @@ const ACT = { RESCUE: 'rescue', PROTECT: 'protect', SUPPLY: 'supply', REGISTER_S
 /**
  * After Register's input: the stamp, the time line and the pack's own lines from afterWords() (0.2.3), given the
  * pack's facts (Round 3, a shot's Round 4; the Clone to the end of Round 4; Protection from Round 4; the Engineer's
- * capture in Room B). Rescue's, Protection's, Supply's and a shot's lines, and a private talk's detail, are
+ * capture, its count: 0.2.6 names no room). Rescue's, Protection's, Supply's and a shot's lines, and a private talk's detail, are
  * Frontend's (en.ts): the pack's own afterRegister() stands in for them, as for the captured players. For the
  * private talk's detail the game shows Frontend's "The phase shown at the top of this screen says what happens
  * next." (the Lead, 17 November); the pack's line here keeps sheet 29.2's frame to compare.
@@ -78,7 +85,7 @@ function after(type, target) {
   const A = afterRegister(ACT[type], target ? seatOf(Number(target.seat.slice(5))) : null, 'room-a');
   const w = afterWords({ type, round: type === 'REGISTER_SHOT' ? 4 : 3, targets: target ? [target] : [], viewer: SELF,
     expiresAfterRound: type === 'ACTIVATE_CLONE' ? 4 : null, activeFromRound: type === 'PROTECT' ? 4 : null,
-    capture: type === 'ENGINEER_SUPPRESS' ? { room: 'Room B', count: A.people.length } : null });
+    capture: type === 'ENGINEER_SUPPRESS' ? { count: A.people.length } : null });
   return { type, kind: w.kind, title: w.title ?? A.title, detail: w.detail ?? A.detail,
     people: A.people ? A.people.map(p => ({ seat: `seat-${p.seat}`, name: p.name, character: p.character, sub: `Player ${p.seat} · in Room B when accepted` })) : null,
     steps: w.steps };
@@ -196,15 +203,15 @@ export const ACTIONS_STATES = Object.freeze({
   'check-supply': checkState('Supply · both players (L4)', '29+', 'SUPPLY', [who(1), who(7)]),
   'check-shiphack': checkState('Hack Ship · the check (L7)', '27.2+', 'ACTIVATE_SHIP_HACK', []),
   'check-error': checkState('Not accepted · Register again while offered (L6)', '29+', 'RESCUE', [who(5)],
-    { error: { text: 'The server did not accept Rescue.', detail: 'Check the target, then register again.' } }),
+    { error: { text: REFUSED } }),
   // R2 (the Lead, 18 November): a refused command holds the check with the controller's own words, verbatim, and
   // Register off, since the controller has dropped the draft; Cancel goes back to the tiles. It partly reverses L6.
   'check-refused': checkState('Refused · the controller\'s words, Register off (R2)', '29+', 'RESCUE', [who(5)],
-    { error: { text: 'The server did not allow that command.' }, canRegister: false }),
+    { error: { text: REFUSED }, canRegister: false }),
   'largest-check-refused': { ...checkState('Largest text · refused, Register off (R2)', '29+', 'RESCUE', [who(5)],
-    { error: { text: 'The server did not allow that command.' }, canRegister: false }), sizes: ['320x568'], text: 200 },
+    { error: { text: REFUSED }, canRegister: false }), sizes: ['320x568'], text: 200 },
   'after-reload': afterState('Accepted, after a reload (L6)', '29+', 'RESCUE', null,
-    { input: { type: 'RESCUE', kind: 'registered', title: 'The server accepted your action.', detail: 'This is not a result. Registered actions are resolved at the end of the round.', people: null, steps: [] } }),
+    { input: { type: 'RESCUE', kind: 'registered', title: REGISTERED, detail: 'This is not a result. Registered actions are resolved at the end of the round.', people: null, steps: [] } }),
   'unknown-blackout': state('Outcome unknown · no person', '45+', {
     shell: { bar: turnBar(SELF, 19), tabs: tabs({ own: false }), sheet: unknownSheet({ type: 'REQUEST_BLACKOUT' }) },
     scene: { active: SELF },
@@ -238,7 +245,7 @@ export const ACTIONS_STATES = Object.freeze({
   'move-check-board': moveCheckState(`From the Board · the same check, “${ACTION_WORDS.moveTo(MOVE_B.slot)}” (Q4)`, '26+', MOVE_B, { board: true }),
   'move-sending': moveCheckState('Move · registering', '20+', MOVE_A, { phase: 'sending' }),
   'move-error': moveCheckState('Move not accepted · the inline note (L6)', '20+', MOVE_A,
-    { error: { text: 'The server did not accept the move.', detail: 'Choose a position again.' } }),
+    { error: { text: REFUSED } }),
   'move-unknown': state('Move · outcome unknown', '45+', {
     shell: { bar: turnBar(SELF, 19), tabs: tabs(), sheet: unknownSheet({ type: 'MOVE' }) },
     scene: { active: SELF },

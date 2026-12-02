@@ -25,6 +25,10 @@
 // Pass and the Disabler's position have sheet 45 here too (0.2.3, A13; the Lead, 17 November): "Pass was sent,
 // …" and "Position A3 was sent, …". Their own sheet and bar are passSheet() and blackoutBar(); every other part
 // refuses them. After Register's words, where Frontend's copy has none, and every time line are afterWords().
+// 0.2.6 (the Lead, 1 December 2026, CD4 on #340): the Engineer's capture in the game's words, with the count and
+// no room ("Captured now: the 3 players in the other room."; "Captured now: no one was in the other room."), and
+// no "server" sentence in a time line: "Captured · Round 6" and "Active now · Round 6", not "Round 6 · when the
+// server accepted it". These depart from the pack's afterRegister() words for sheets 29.1 and 29.2.
 //
 // What it never does: decide which actions a role has or which are offered, why one is not, who can be
 // chosen, what an action costs or does, or whether it was accepted. Every state, line, reason, person, fact
@@ -34,7 +38,7 @@
 import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 import { TILE_STATES, createPlayParts } from '../play-parts/play-parts.mjs';
 
-export const ACTIONS_VERSION = 'actions-0.2.5';
+export const ACTIONS_VERSION = 'actions-0.2.6';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const TURNS = Object.freeze(['own', 'other']);
 const AFTER_KINDS = Object.freeze(['registered', 'accepted', 'active', 'captured']);
@@ -103,7 +107,7 @@ export const ACTION_WORDS = Object.freeze({
   // (screens-game.mjs). The lines where Frontend's copy has none, and every time line (afterWords()).
   after: Object.freeze({
     registered: 'Registered', accepted: 'Accepted', activeNow: 'Active now', captured: 'Captured', you: 'you',
-    yourTurn: n => `Round ${n} · your turn`, whenAccepted: n => `Round ${n} · when the server accepted it`,
+    yourTurn: n => `Round ${n} · your turn`,
     endOfRound: n => `End of Round ${n}`, round: n => `Round ${n}`,
     rescueResolved: 'Rescue is resolved, after the attacks', withTheRound: 'Resolved with the round’s actions',
     protectionActive: them => `Protection for ${them}: active`, oneWeaponEach: 'Each gets one weapon',
@@ -118,8 +122,10 @@ export const ACTION_WORDS = Object.freeze({
     // The round it ends is the projection's (abilities.clone.expiresAfterRound); without it, the sentence without it.
     cloneDetail: until => `Active from now${until === null ? '' : `, through the attacks at the end of Round ${until}`}. It used your main action for this round.`,
     suppress: 'Navigation suppressed.',
-    // Who was captured is the projection's (abilities.engineerCapture); without it, the room the capture takes, unnamed.
-    suppressDetail: capture => `Captured now: ${capture === null ? 'the players in the other room' : `the ${capture.count} player${capture.count === 1 ? '' : 's'} in ${capture.room}`}. Their navigation weight is removed this round. Only you are told.`,
+    // How many were captured is the projection's (abilities.engineerCapture, 0.2.6); without it, the room the capture
+    // takes, unnamed. The room is never named: the record has none (the Lead, 1 December 2026, CD4).
+    suppressDetail: capture => capture?.count === 0 ? 'Captured now: no one was in the other room. Only you are told.'
+      : `Captured now: the ${capture === null ? 'players' : `${capture.count} player${capture.count === 1 ? '' : 's'}`} in the other room. Their navigation weight is removed this round. Only you are told.`,
   }),
 });
 
@@ -415,7 +421,7 @@ const roundOrNull = (value, what) => {
  *   - steps: the time line, from `round`, the round the server reports. With no round there is none (L6).
  * `targets` are the people the action took, as the check has them; the viewer is "yourself" in a headline and
  * "you" in a line. The projection's own facts, which a screen's model may not carry: `expiresAfterRound` (when the
- * Clone ends), `activeFromRound` (when Protection starts) and `capture` (the Engineer's: { room, count }). Without
+ * Clone ends), `activeFromRound` (when Protection starts) and `capture` (the Engineer's: { count }, 0.2.6). Without
  * one, its words stay out. Nothing is worked out from the rules.
  */
 export function afterWords({ type, round = null, targets = [], viewer = null, expiresAfterRound = null, activeFromRound = null, capture = null } = {}) {
@@ -434,8 +440,8 @@ export function afterWords({ type, round = null, targets = [], viewer = null, ex
   let taken = null;
   if (capture !== null && capture !== undefined) {
     if (type !== 'ENGINEER_SUPPRESS') throw new TypeError('capture is the Engineer\'s alone');
-    if (!isText(capture.room) || !(Number.isSafeInteger(capture.count) && capture.count >= 0)) throw new TypeError('capture is { room, count }');
-    taken = Object.freeze({ room: capture.room, count: capture.count });
+    if (Object.keys(capture).some(key => key !== 'count') || !(Number.isSafeInteger(capture.count) && capture.count >= 0)) throw new TypeError('capture is { count }');
+    taken = Object.freeze({ count: capture.count });
   }
   if (viewer !== null && viewer !== undefined && !isSeat(viewer)) throw new TypeError('viewer is a seat, or null');
   const me = viewer === null || viewer === undefined ? null : seatOf(viewer);
@@ -459,8 +465,9 @@ export function afterWords({ type, round = null, targets = [], viewer = null, ex
     REGISTER_SHOT: () => [registered(), step('next', W.endOfRound(now), W.shotResolved)],
     REQUEST_BLACKOUT: () => [registered(), step('next', W.laterThisRound, W.litThenDark), step('later', W.whileDark, W.frozenPosition)],
     REQUEST_HACK: () => [step('done', W.accepted, W.yourTurn(now)), step('next', W.afterThisTurn, W.declare(them)), step('later', W.then, W.claimThenTalk)],
-    ACTIVATE_CLONE: () => [step('done', W.activeNow, W.whenAccepted(now)), ...(until === null ? [] : [step('next', W.endOfRound(until), W.cloneEnds)])],
-    ENGINEER_SUPPRESS: () => [step('done', W.captured, W.whenAccepted(now)), step('next', W.navigation, W.weightRemoved)],
+    ACTIVATE_CLONE: () => [step('done', W.activeNow, W.round(now)), ...(until === null ? [] : [step('next', W.endOfRound(until), W.cloneEnds)])],
+    // No one captured: no weight to remove, so no step that says so (0.2.6).
+    ENGINEER_SUPPRESS: () => [step('done', W.captured, W.round(now)), ...(taken?.count === 0 ? [] : [step('next', W.navigation, W.weightRemoved)])],
   }[type]();
   return Object.freeze({ kind: AFTER_KIND[type] ?? 'registered', title, detail, steps: Object.freeze(steps) });
 }
