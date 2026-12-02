@@ -14,6 +14,22 @@ import {prototypeReferences} from '../../design/tools/lib/drawing-port-fence.mjs
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const record = JSON.parse(readFileSync(resolve(root, FOOD_CONSUMER_SOURCE)));
 
+function verifyReviewedVisual(connection, path, original) {
+  const current = connection.inputs[path];
+  assert.ok(current, path);
+  if (current.sha256 === original.sha256) {
+    assert.deepEqual(current, original, path);
+    return;
+  }
+  const approval = connection.reviewedVisualInputs?.[path];
+  assert.ok(approval, `missing reviewed successor for ${path}`);
+  assert.deepEqual(approval.previous, original, path);
+  assert.deepEqual(approval.current, current, path);
+  assert.match(approval.commit, /^[a-f0-9]{40}$/);
+  assert.ok(Number.isInteger(approval.pullRequest) && approval.pullRequest > 0);
+  assert.deepEqual(connection.evidence[`docs/integration/match-phone-predecessors/${original.sha256}`], original, path);
+}
+
 test('the match phone connection accepts its exact same-file predecessors only', () => {
   const source = readFoodConsumerSource(root), connection = readMatchPhoneConnectionSource(root);
   for (const [path, entry] of Object.entries(connection.files)) {
@@ -30,7 +46,7 @@ test('the next-wave phone registration retains the exact Step 1 graphs and consu
   const step1 = JSON.parse(readFileSync(resolve(root, connection.parentRegistration.path)));
   for (const [path, entry] of Object.entries(step1.inputs)) {
     assert.ok(Object.hasOwn(connection.inputs, path), path);
-    if (path.startsWith('design/phone-ui/components/')) assert.deepEqual(connection.inputs[path], entry, path);
+    if (path.startsWith('design/phone-ui/components/')) verifyReviewedVisual(connection, path, entry);
   }
   for (const [path, entry] of Object.entries(step1.files)) {
     const current = connection.files[path];
