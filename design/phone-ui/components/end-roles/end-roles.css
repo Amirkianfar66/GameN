@@ -9,8 +9,14 @@
 .ms-end-roles .ms-er-list[hidden], .ms-end-roles .ms-er-actions[hidden] { display: none !important; }
 
 /* The list: 58 % down the phone, or 13 px under the end scene's title block when that ends lower (clear.top; the
-   Lead's Q3: the pack's own gap at the Standard text is 13.88 px), to 82 px above the bottom safe area. It scrolls. */
-.ms-end-roles .ms-er-list { position: absolute; left: 12px; right: 12px; top: max(58%, calc(var(--ms-er-clear, 0px) + 13px)); bottom: calc(var(--ms-er-safe-b, 0px) + 82px); overflow: auto; overscroll-behavior: contain; }
+   Lead's Q3: the pack's own gap at the Standard text is 13.88 px), to just above "Return to lobby": 82 px above the
+   bottom safe area at the Standard text, and higher when the button grows (0.1.1, measured: --ms-er-foot). It scrolls. */
+.ms-end-roles .ms-er-list { position: absolute; left: 12px; right: 12px; top: var(--ms-er-top, max(58%, calc(var(--ms-er-clear, 0px) + 13px))); bottom: calc(var(--ms-er-safe-b, 0px) + var(--ms-er-foot, 82px)); overflow: auto; overscroll-behavior: contain; }
+/* Raised over the title's lower lines when they leave it less than "Roles" and two rows (0.1.1): a panel of the
+   sheets' own surface and the kit's hairline at its top edge, so the names read over the scene, with that room, never
+   above the middle: the stamp stays above it. It reaches down to "Return to lobby", the room under the rows as its own
+   padding (--ms-er-gap), so no strip of the scene shows between them. */
+.ms-end-roles .ms-er-list[data-raised] { padding: 10px 8px var(--ms-er-gap, 14px); border-radius: 16px 16px 0 0; background: var(--ms-k-surface-1); box-shadow: inset 0 1px 0 var(--ms-k-hairline); }
 .ms-end-roles .ms-er-label { margin-top: 0; }
 .ms-end-roles .ms-er-rows { margin: 0; padding: 0; list-style: none; }
 .ms-end-roles .ms-er-row { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--ms-k-hairline); }

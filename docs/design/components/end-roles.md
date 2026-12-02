@@ -1,6 +1,12 @@
 # Sheet 44's Roles list and "Return to lobby": Designer's runtime component
 
-**Version:** `end-roles-0.1.0`. **Status (16 November 2026):** built to the interface the Lead Designer approved on 16 November, with the answers below; the Lead posted the interface on #4 for Frontend ([6914394607](https://github.com/Amirkianfar66/GameN/issues/4#issuecomment-6914394607)). The owner approved its branch on 16 November, through the Lead Designer. Built without waiting for Frontend, as the owner decided on 16 November (recorded on #280). Frontend has not connected it: it is not in the game yet, and Integration first admits its files to the hosted build. It is not a release.
+**Version:** `end-roles-0.1.1`. **0.1.1 (2 December 2026):** the Roles stay in view at a large text size on the smallest phone (the Lead's 200 % findings on #340, 1 December 2026; what #343 asks for at 320 × 568 and 200 %):
+- **The list ends above "Return to lobby"** as the button is, measured: 82 px above the bottom safe area at the Standard text, as in 0.1.0, and higher when the button's words take two lines, so the list never runs under it.
+- **When the end scene's title leaves less room than "Roles" and the first two rows as they are drawn,** the list rises over the title's lower lines as a panel of the kit's surface, with the kit's hairline at its top edge and that room. It reaches down to the button, so no strip of the scene shows between them, and keeps its 14 px under the rows as its own padding. It never rises above the middle of the cover, so the stamp stays in view; stopped there, it shows "Roles" and the rows that fit, and scrolls to the rest.
+- **At the Standard text on the development phones nothing moves.** On the smallest phone the list rises at the Largest text for every result, and at the Standard text where a longer title leaves less room.
+- **Waiting on the end scene:** the title's top lines show as a sliver above the raised panel. `end-scene-0.1.1`'s `layout()` gives only the title's bottom, so the panel can stop below the title or over its lower lines, not at its top (noted on the follow-up for #340).
+
+**Status of 0.1.0 (16 November 2026):** built to the interface the Lead Designer approved on 16 November, with the answers below; the Lead posted the interface on #4 for Frontend ([6914394607](https://github.com/Amirkianfar66/GameN/issues/4#issuecomment-6914394607)). The owner approved its branch on 16 November, through the Lead Designer. Built without waiting for Frontend, as the owner decided on 16 November (recorded on #280). Frontend has not connected it: it is not in the game yet, and Integration first admits its files to the hosted build. It is not a release.
 
 **What it is:** the bottom of sheet 44, the end of a match, as the phone pack draws it in its own `end()` (`design/phone-ui/prototype/screens-more.mjs`): "Roles", a row per seat with its portrait, "4 · Dev (you)" and the role's chip with its team's colour, "Original Code: Players 2, 5, 6, 9", and "Return to lobby". It is the last open part of #222 item 8; the top of the sheet, the planet, the stamp and the title, is the end scene (#271).
 
@@ -46,7 +52,7 @@ The pack's words (`end()`), in the pack's places:
 - **"Original Code: Players 2, 5, 6, 9"**, from `reveal.code`, in ascending order, the kit's group note. Sheet 44 crops it; the pack's `end()` draws it, and the Lead kept it.
 - **"Return to lobby"**, pinned 16 px from each side and 18 px above the bottom safe area.
 
-The list starts 58 % down the phone, or 13 px under the title block when that ends lower (Q3), and ends 82 px above the bottom safe area. It scrolls; the button stays.
+The list starts 58 % down the phone, or 13 px under the title block when that ends lower (Q3), and ends 82 px above the bottom safe area. It scrolls; the button stays. 0.1.1: it ends above the button as the button is, and rises as a panel where the title leaves less than "Roles" and two rows (above).
 
 **The colours** are the kit's `--ms-k-faction-blue`, `--ms-k-faction-red` and `--ms-k-faction-alien` (`component-kit-0.8.0`): the tokens' `color.factionPrivateOrRevealed` (blue `#70AFFF`, red `#FF8C8C`, alien `#C4A4FF`; `tokens-0.5.0`), the pack's `--faction-blue`, `--faction-red` and `--faction-alien`. The kit keeps them for a view that may show a team, such as the roles once the match has ended. The component declares no colour of its own, and draws a team only in a revealed row: a reveal exists only once the match is FINISHED.
 
@@ -120,32 +126,26 @@ For the Lead. Nothing here changes the agreed interface:
 
   | Check | Result |
   | --- | --- |
-  | `packages/design-tokens/test/end-roles.test.mjs` | 8 of 8: the runtime-safe graph on the kit alone (no other component, not even the end scene); every style scoped under the root, with no colour of its own, the kit's faction colours, its two motions (the rise, 400 ms, and the 80 ms fade, with the game's and the device's Reduce motion) and the Q3 place; the kit's three faction colours pinned to the tokens' and the pack's; the pinned pack unchanged; the pack's words, and the team said beside the colour, with no role named in its code; the inputs' checks and normalization; every preview state a valid input, and the pack's five end screens; and the check's record, with the one accepted difference |
-  | `npm run test:design` | 413 of 413 |
-  | `npm run test:tooling` | 356 of 356 |
-  | `npm run build`, `check:toolchain`, `check:workspace`, `check:sources`, `typecheck` | Pass |
-  | `node design/tools/check-assets.mjs` | 15 passed |
+  | `packages/design-tokens/test/end-roles.test.mjs` | 0.1.1 before its commit: 7 of 8, the eighth being the record's clean-source check, which waits for the record on the commit; with that one assertion lifted once, 8 of 8. Added for 0.1.1: the raised panel's selector, surface and hairline (no colour of its own), the 0.1.1 place rule with 0.1.0's as its fallbacks, the panel's 10 px in the source and the style alike, and in the record, at 320 × 568, the list ending above the button, raised at the Largest text, never above the middle, and never raised at the development sizes |
+  | `npm run test:design` | 412 of 413 on 0.1.1 before its commit; the one is the End roles record's clean-source check above |
+  | `check:toolchain`, `check:workspace`, `check:sources`, `typecheck` | Pass on 0.1.1 |
+  | `node design/tools/check-assets.mjs` | 15 passed on 0.1.1 |
 
-- **`node design/tools/end-roles-check.mjs`:** recorded on `be3ef7ce`, with the source clean.
+- **`node design/tools/end-roles-check.mjs`:** run on 0.1.1 over `9cf3aefc`, before its commit; it is recorded again on the commit, with the source clean. Every check passes, and two runs drew the same pictures:
   - **The setup:** the preview is bundled by Vite and served with the hosted game's production response headers, including the Content Security Policy, through the shared `design/tools/lib/component-check.mjs`. The headers' SHA-256 is `424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb`, the same as the other components'. The list is mounted in the shell's cover over the real end scene (`end-scene-0.1.1`), with the scene's `layout().titleBottom`, as Frontend would.
-  - **Captures:** 64 of 64 pass.
+  - **Captures:** 73 of 73 pass.
     - 13 states at 390 × 844 and 430 × 932, in full motion and with the device's Reduce motion emulated (52);
-    - Blue, Blue with the Alien, and no survivors, at 150 % and 200 % (12).
+    - Blue, Blue with the Alien, and no survivors, at 150 % and 200 % (12);
+    - **0.1.1:** the same three at 320 × 568 (the smallest phone, its safe areas 20 px and none) at 100 %, 150 % and 200 % (9).
 
-    Each draws what its state asks: the words, the rows in order with their teams, the squares, the Code, the button and the banner. The list lies where the pack lays it at the Standard text, and 13 px under the title block at every size; the button is 18 px above the safe area. Concealed, nothing of the reveal is in the page.
-  - **The lifecycle probe** (`preview/probe.mjs`): 48 of 48 checks pass.
-    - **As the page comes (45):** words (6), teams (4), time (9), reduced (3), lifecycle (6), button (7), layout (7), larger (2) and refusal (1). "larger" holds Q3 at 150 % and 200 % on both phones for every result with a list (the table above).
+    Each draws what its state asks: the words, the rows in order with their teams, the squares, the Code, the button and the banner. The list lies where the pack lays it at the Standard text on the development phones, never raised; 13 px under the title block, or raised over it but never above the middle, with two rows in view or, stopped at the middle, "Roles" and the first row whole; and it ends at or above the button. The button is 18 px above the safe area. Concealed, nothing of the reveal is in the page.
+    - **At 320 × 568:** raised for all three at 200 % (stopped at the middle, 284 px: "Roles", Ava's row and Ben's two-line row readable, the last 1.6 px of its bottom padding under the button's edge) and at 150 %, and at 100 % for Blue and Blue with the Alien; at 100 % with no survivors, 13 px under the title, as in 0.1.0.
+    - **The 0.1.0 captures:** the same pictures as on `be3ef7ce`, but for four: 390 × 844 no survivors and 430 × 932 Red and the Reduce-motion state, each with the device's Reduce motion, and 430 × 932 no survivors at 200 %. There the rows inside the list sit one device pixel (half a CSS pixel) higher. The list's and the button's boxes are the same to the hundredth of a pixel, and the rows' places in the page too; the list starts at a fraction of a pixel (489.52, 540.55), and the raster takes the neighbouring device pixel. The agreement holds to half a pixel.
+  - **The lifecycle probe** (`preview/probe.mjs`): 55 of 55 checks pass.
+    - **As the page comes (52):** words (6), teams (4), time (9), reduced (3), lifecycle (6), button (7), layout (7), larger (9) and refusal (1). "larger" now also holds, at 320 × 568: the place rule above, the rise at the Largest text, the list ending above the button at every size and text size, the panel reaching the button with its rows ending 14 px above it, and, at the Standard text, nothing moved on the development phones and two rows on the smallest.
     - **With the device's Reduce motion (3):** the list and the button at once with the fade, nothing else moving, and a rise met by the device's setting becomes the fade.
-  - **Agreement with the pinned pack's own end screen** (`preview/agree.mjs`): 30 of 30: five results, both phones, at the Standard, Large and Largest text. It compares the words, boxes (to half a pixel) and looks of "Roles", each row, its portrait, name and chip (the role, the team and the square), the Code's line, the list's place and scrolled height, and the button. One difference is accepted, in the 12 larger-text cases where the title block ends below 58 %, and recorded with its reason: the list's top, 13 px under the title block (Q3).
-  - **The checks bite:**
-    - a 1 px change to the rows' padding, and "Original code" for "Original Code", each fail the agreement;
-    - a 300 ms rise fails the time check;
-    - the old 14 px gap fails the layout check;
-    - the names kept when concealed fail the lifecycle check;
-    - a team taken from the role (the Alien's) fails the teams checks.
-
-    Each was tried, then undone.
-- **Not run:** physical phones, Safari, screen readers, frame rate, the real app's connection, and 320 × 568 (deferred by the owner, as for every component).
+  - **Agreement with the pinned pack's own end screen** (`preview/agree.mjs`): 30 of 30, as in 0.1.0: five results, both phones, at the Standard, Large and Largest text. The pack draws no 320 × 568 end screen, so the smallest phone's captures and probe checks stand for it.
+- **Not run:** physical phones, Safari, screen readers, frame rate and the real app's connection. 320 × 568 is run for this version's change only, as the Lead asked; routine 320 × 568 captures stay deferred by the owner.
 
 ## Files
 

@@ -66,7 +66,10 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/end-roles-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(END_ROLES_VERSION, 'end-roles-0.1.0');
+  assert.equal(END_ROLES_VERSION, 'end-roles-0.1.1');
+  // 0.1.1: the raised panel's room counts its own padding above "Roles"; the source and the style say the same 10 px.
+  assert.match(read(`${COMPONENT}/end-roles.mjs`), /const RAISED_PAD = 10;/);
+  assert.match(read(`${COMPONENT}/end-roles.css`), /\.ms-er-list\[data-raised\] \{ padding: 10px 8px var\(--ms-er-gap, 14px\);/);
 });
 
 test('its styles reach nothing outside the component; no colour of its own, the kit\'s faction colours; it rises with the scene\'s words', () => {
@@ -79,7 +82,7 @@ test('its styles reach nothing outside the component; no colour of its own, the 
       assert.match(selector, /^\.ms-end-roles(?:\.ms-kit)?(?:\[data-motion="reduced"\]|:focus)?(?:\s|$)/, `"${selector}" is under the component's root`);
       assert.doesNotMatch(selector, /\*(?!=)/, `"${selector}": no universal selector`);
       for (const part of selector.split(/\s+|>|\+|~/).slice(1).filter(Boolean)) {
-        assert.match(part, /^(?:\.ms-er-[\w-]+(?:\[data-team="(?:Blue|Red|Alien)"\]|:not\(\[data-team\]\)|\[hidden\])?|\.ms-k-pt|\[data-appear="(?:rise|fade)"\])$/, `"${selector}": "${part}" is its own, the kit's portrait in its row, or its appearance`);
+        assert.match(part, /^(?:\.ms-er-[\w-]+(?:\[data-team="(?:Blue|Red|Alien)"\]|:not\(\[data-team\]\)|\[hidden\]|\[data-raised\])?|\.ms-k-pt|\[data-appear="(?:rise|fade)"\])$/, `"${selector}": "${part}" is its own, the kit's portrait in its row, its appearance, or the raised list (0.1.1)`);
       }
       if (/\.ms-k-/.test(selector)) assert.match(selector, /\.ms-er-row \.ms-k-pt/, `"${selector}": the kit's portrait only inside its own row`);
     }
@@ -103,8 +106,11 @@ test('its styles reach nothing outside the component; no colour of its own, the 
   assert.doesNotMatch(css, /transition/, 'nothing else moves');
   assert.deepEqual(END_ROLES_MOTION, { rise: END_BEATS.rise, lift: 8, fade: 80 }, 'the words\' rise and the still\'s fade');
   // Q3: 58 % down, or 13 px under the title block (the pack's own gap at the Standard text is 13.88 px); the pack's
-  // 82 px and 18 px above the bottom safe area.
-  assert.match(css, /top: max\(58%, calc\(var\(--ms-er-clear, 0px\) \+ 13px\)\); bottom: calc\(var\(--ms-er-safe-b, 0px\) \+ 82px\); overflow: auto;/);
+  // 82 px and 18 px above the bottom safe area. 0.1.1: the place the list rises to and the end over a taller button
+  // replace them where measured (--ms-er-top, --ms-er-foot), with these as their fallbacks.
+  assert.match(css, /top: var\(--ms-er-top, max\(58%, calc\(var\(--ms-er-clear, 0px\) \+ 13px\)\)\); bottom: calc\(var\(--ms-er-safe-b, 0px\) \+ var\(--ms-er-foot, 82px\)\); overflow: auto;/);
+  // 0.1.1: raised, a panel of the kit's surface with the kit's hairline at its top edge: nothing of its own.
+  assert.match(css, /\.ms-end-roles \.ms-er-list\[data-raised\] \{ padding: 10px 8px var\(--ms-er-gap, 14px\); border-radius: 16px 16px 0 0; background: var\(--ms-k-surface-1\); box-shadow: inset 0 1px 0 var\(--ms-k-hairline\); \}/);
   assert.match(css, /bottom: calc\(var\(--ms-er-safe-b, 0px\) \+ 18px\)/);
 });
 
@@ -203,7 +209,7 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   assert.match(csp, /default-src 'none'/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 64, 'every state at both phone sizes, in full motion and with the device\'s Reduce motion, and three results at 150 % and 200 %');
+  assert.equal(captures.length, 73, 'every state at both phone sizes, in full motion and with the device\'s Reduce motion, three results at 150 % and 200 %, and the same three at 320 × 568 at 100 %, 150 % and 200 % (0.1.1)');
   for (const [key, c] of captures) {
     assert.ok(c.ok && c.drawn && c.placed, `${key} passed, drew what its state asks, where it belongs`);
     assert.deepEqual(c.mismatched, [], `${key}: nothing differs from what its state asks`);
@@ -213,6 +219,20 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
     assert.equal(sha256(c.file), c.sha256, `${key}: ${c.file} is the capture the record names`);
   }
   for (const size of ['390x844', '430x932']) for (const motion of ['full', 'reduced']) assert.deepEqual(record.captures[`${size}/concealed/${motion}`].leaked, [], `${size} ${motion}: concealed, nothing of the reveal in the page`);
+  // 0.1.1: the smallest phone. The list ends at or above "Return to lobby"; at the Largest text it rises over the title's
+  // lower lines as a panel, never above the middle, with "Roles" and at least the first row whole; at the development
+  // sizes it is never raised.
+  for (const state of ['blue', 'alien', 'none']) {
+    for (const text of [100, 150, 200]) {
+      const c = record.captures[`320x568/${state}/text${text}/full`];
+      assert.ok(c && c.ok && c.placed, `320 × 568 ${state} at ${text} %: placed`);
+      assert.ok(c.boxes.list.bottom <= c.boxes.actions.y + 0.5, `320 × 568 ${state} at ${text} %: the list ends above the button`);
+      if (c.raised) assert.ok(c.boxes.list.y >= c.middle - 0.5 && c.visibleRows >= 1, `320 × 568 ${state} at ${text} %: raised, never above the middle`);
+      else assert.ok(c.visibleRows >= 2, `320 × 568 ${state} at ${text} %: two rows in view`);
+    }
+    assert.ok(record.captures[`320x568/${state}/text200/full`].raised, `320 × 568 ${state} at 200 %: raised`);
+  }
+  for (const [key, c] of captures) if (!key.startsWith('320x568/')) assert.equal(c.raised, false, `${key}: not raised at the development sizes`);
   assert.deepEqual(Object.keys(record.probe).sort(), ['device-reduced', 'full']);
   for (const [mode, run] of Object.entries(record.probe)) {
     assert.ok(run.ok && run.checks.length > 0 && run.checks.every(c => c.ok), `probe ${mode}: every check passed`);

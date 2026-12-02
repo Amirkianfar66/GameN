@@ -15,6 +15,15 @@ export const PREVIEW_SIZES = Object.freeze({
   '390x844': Object.freeze({ width: 390, height: 844, insets: Object.freeze({ top: 47, bottom: 34 }) }),
   '430x932': Object.freeze({ width: 430, height: 932, insets: Object.freeze({ top: 47, bottom: 34 }) }),
 });
+/**
+ * 0.1.1: the smallest phone the pack draws (sheet 56's 320 × 568, its safe areas as the other components' previews),
+ * for the larger text only: the Roles at the Large and Largest text. The gallery and the agreement keep the two sizes.
+ */
+export const SMALL_SIZES = Object.freeze({
+  '320x568': Object.freeze({ width: 320, height: 568, insets: Object.freeze({ top: 20, bottom: 0 }) }),
+});
+/** Every size a single phone may be shown at. */
+export const ALL_SIZES = Object.freeze({ ...PREVIEW_SIZES, ...SMALL_SIZES });
 
 /** A match pinned to the crew release, as the game's crew runtime requires to draw the approved crew. */
 export const versions = Object.freeze({ assetManifestVersion: 'design-0.9.0', ...PLANET_FOOD_TASK_PINS });

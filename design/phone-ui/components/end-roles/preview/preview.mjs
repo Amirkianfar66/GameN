@@ -19,7 +19,7 @@
 import { mountPhoneShell } from '../../phone-shell/phone-shell.mjs';
 import { mountEndScene } from '../../end-scene/end-scene.mjs';
 import { END_ROLES_VERSION, mountEndRoles } from '../end-roles.mjs';
-import { EPOCH, FIXTURE_LABEL, PREVIEW_SIZES, PREVIEW_STATES, REVEAL, RESULTS, TEAMS, inputsFor, showAtFor } from './states.mjs';
+import { ALL_SIZES, EPOCH, FIXTURE_LABEL, PREVIEW_SIZES, PREVIEW_STATES, REVEAL, RESULTS, TEAMS, inputsFor, showAtFor } from './states.mjs';
 
 export * from './states.mjs';
 export const intents = [];
@@ -61,7 +61,7 @@ export function mountPhone(frame, inputs, { log = null } = {}) {
 }
 
 function phone(sizeKey, stateKey, { clock = null, hold = true } = {}) {
-  const size = PREVIEW_SIZES[sizeKey];
+  const size = ALL_SIZES[sizeKey];
   const frame = document.createElement('div');
   frame.className = 'pv-phone';
   Object.assign(frame.style, { width: `${size.width}px`, height: `${size.height}px` });
@@ -111,7 +111,7 @@ if (params.get('probe')) {
 } else if (params.get('single')) {
   document.body.classList.add('pv-single');
   const stateKey = params.get('state') ?? 'blue', sizeKey = params.get('size') ?? '390x844';
-  if (!PREVIEW_SIZES[sizeKey] || !PREVIEW_STATES[stateKey]) throw new Error(`Unknown size or state: ${sizeKey} ${stateKey}`);
+  if (!ALL_SIZES[sizeKey] || !PREVIEW_STATES[stateKey]) throw new Error(`Unknown size or state: ${sizeKey} ${stateKey}`);
   const p = phone(sizeKey, stateKey);
   document.body.append(p.frame);
   mounted.push(p.mount());

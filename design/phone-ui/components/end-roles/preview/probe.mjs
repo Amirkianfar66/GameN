@@ -15,8 +15,12 @@
 //             none on the shared display, the focus returning to the root
 //   layout    the pack's places at Standard text; 13 px under the title block when that ends lower; the list scrolls
 //             and the button stays; the root takes no taps
-//   larger    at 150 % and 200 % text, both sizes, every result with a list, over the real end scene: the list
-//             never overlaps the title block and holds "Roles" and two one-line rows (the Lead's Q3)
+//   larger    at 150 % and 200 % text, both sizes and the smallest phone (320 × 568, 0.1.1), every result with a list,
+//             over the real end scene: the list holds "Roles" and two one-line rows (the Lead's Q3) and ends above
+//             "Return to lobby"; it keeps 13 px under the title block, or, where the title leaves less room than "Roles"
+//             and its first two rows, rises over its lower lines as a panel, never above the middle, showing two rows or,
+//             stopped at the middle, "Roles" and the first row whole (0.1.1); at the Standard text on the two
+//             development sizes nothing moves
 //   refusal   any input it does not know, at every level, and a reveal that does not hold together
 // With the device's Reduce motion (the check emulates it), it checks that setting too.
 // design/tools/end-roles-check.mjs runs it under the production headers and records each result.
@@ -24,7 +28,7 @@
 
 import { END_BEATS } from '../../end-scene/end-scene.mjs';
 import { END_ROLES_MOTION, END_ROLES_WORDS, mountEndRoles } from '../end-roles.mjs';
-import { PREVIEW_SIZES, PREVIEW_STATES, REVEAL, ROLES_ROSTER, TEAMS, inputsFor, mountPhone, titleBottom, versions } from './preview.mjs';
+import { ALL_SIZES, PREVIEW_SIZES, PREVIEW_STATES, REVEAL, ROLES_ROSTER, TEAMS, inputsFor, mountPhone, titleBottom, versions } from './preview.mjs';
 
 const EPOCH = Date.UTC(2026, 10, 15, 12, 0, 0);
 const sleep = ms => new Promise(done => setTimeout(done, ms));
@@ -341,10 +345,10 @@ export async function runEndRolesProbe() {
 
   await guarded('larger', async () => {
     // Over the real end scene in the shell, as the game shows it, at the Large and Largest text.
-    const results = [];
-    for (const text of [150, 200]) {
-      document.documentElement.style.fontSize = `${text}%`;
-      for (const [sizeKey, size] of Object.entries(PREVIEW_SIZES)) {
+    const results = [], standard = [];
+    for (const text of [100, 150, 200]) {
+      document.documentElement.style.fontSize = text === 100 ? '' : `${text}%`;
+      for (const [sizeKey, size] of Object.entries(ALL_SIZES)) {
         for (const stateKey of ['blue', 'red', 'alien', 'none']) {
           const frame = document.createElement('div');
           Object.assign(frame.style, { position: 'relative', width: `${size.width}px`, height: `${size.height}px`, overflow: 'hidden' });
@@ -366,18 +370,44 @@ export async function runEndRolesProbe() {
           const r2 = v => Math.round(v * 100) / 100;
           // "Roles" (with the space under it) and two one-line rows: what the list's region must hold.
           const label = rows[0].top - l.top;
-          results.push({ text, size: sizeKey, state: stateKey, titleBottom: title, said, drawn: drawn === null ? null : r2(drawn), listTop: r2(l.top - f.top), listBottom: r2(l.bottom - f.top), listHeight: r2(l.height),
+          // 0.1.1: raised over the title's lower lines, never above the middle of the cover; ending above the button.
+          const root = phone.roles.element, c = root.getBoundingClientRect(), a = root.querySelector('.ms-er-actions').getBoundingClientRect();
+          const entry = { text, size: sizeKey, state: stateKey, titleBottom: title, said, drawn: drawn === null ? null : r2(drawn), listTop: r2(l.top - f.top), listBottom: r2(l.bottom - f.top), listHeight: r2(l.height),
             needs: r2(label + 2 * oneLine), rowHeights: rows.map(r => r2(r.height)), visibleAtTop: visible,
-            overlap: title === null ? 0 : r2(Math.max(0, title + 13 - (l.top - f.top))) });
+            overlap: title === null ? 0 : r2(Math.max(0, title + 13 - (l.top - f.top))),
+            raised: list.hasAttribute('data-raised'), middle: r2(c.top - f.top + root.clientHeight / 2), buttonTop: r2(a.top - f.top),
+            top: root.style.getPropertyValue('--ms-er-top') || null, foot: root.style.getPropertyValue('--ms-er-foot') || null,
+            // Where the rows end: the list's box, less the raised panel's padding under them (0.1.1).
+            rowsEnd: r2(l.bottom - f.top - parseFloat(getComputedStyle(list).paddingBottom)) };
+          (text === 100 ? standard : results).push(entry);
           phone.dispose();
           frame.remove();
         }
       }
     }
     document.documentElement.style.fontSize = '';
-    check('larger: at 150 % and 200 %, both sizes, the list never overlaps the title block (13 px under it)', results.every(r => r.overlap <= 0.5), { results });
-    check('larger: at 150 % and 200 %, both sizes, every result\'s list holds "Roles" and two one-line rows', results.every(r => r.listHeight >= r.needs - 0.5 && r.visibleAtTop >= 2),
-      { results: results.map(r => [r.text, r.size, r.state, r.listHeight, r.needs, r.visibleAtTop]) });
+    const dev = r => r.size in PREVIEW_SIZES;
+    check('larger: at 150 % and 200 %, both sizes, the list never overlaps the title block (13 px under it)', results.filter(dev).every(r => r.overlap <= 0.5 && !r.raised), { results: results.filter(dev) });
+    check('larger: at 150 % and 200 %, both sizes, every result\'s list holds "Roles" and two one-line rows', results.filter(dev).every(r => r.listHeight >= r.needs - 0.5 && r.visibleAtTop >= 2),
+      { results: results.filter(dev).map(r => [r.text, r.size, r.state, r.listHeight, r.needs, r.visibleAtTop]) });
+    check('larger: at 320 × 568 (0.1.1), every result\'s list shows "Roles" and two rows, or, raised as far as the middle, "Roles" and the first row whole',
+      results.filter(r => !dev(r)).every(r => r.visibleAtTop >= 2 || (r.raised && Math.abs(r.listTop - r.middle) <= 0.5 && r.visibleAtTop >= 1)),
+      { results: results.filter(r => !dev(r)).map(r => [r.text, r.state, r.raised, r.listTop, r.middle, r.visibleAtTop, r.rowHeights.slice(0, 2)]) });
+    check('larger: at 320 × 568 (0.1.1), the list keeps 13 px under the title block, or, raised over its lower lines, never above the middle of the cover',
+      results.filter(r => !dev(r)).every(r => (r.raised ? r.listTop >= r.middle - 0.5 && r.top !== null : r.overlap <= 0.5 && r.top === null)),
+      { results: results.filter(r => !dev(r)).map(r => [r.text, r.state, r.raised, r.listTop, r.middle, r.titleBottom, r.top]) });
+    check('larger: at 320 × 568 with the Largest text the title leaves less than two rows, so the list rises (0.1.1)', results.filter(r => !dev(r) && r.text === 200).every(r => r.raised),
+      { results: results.filter(r => !dev(r) && r.text === 200).map(r => [r.state, r.raised, r.listTop, r.titleBottom]) });
+    check('larger: at every size and text size, the list ends above "Return to lobby" (0.1.1)', [...results, ...standard].every(r => r.listBottom <= r.buttonTop + 0.5),
+      { results: [...results, ...standard].map(r => [r.text, r.size, r.state, r.listBottom, r.buttonTop]) });
+    check('larger: at the Standard text on both development sizes nothing moves: no list raised, and the list ends 82 px above the safe area as in 0.1.0 (0.1.1)',
+      standard.filter(dev).every(r => !r.raised && r.top === null && r.foot === '82px'), { standard: standard.filter(dev).map(r => [r.size, r.state, r.raised, r.top, r.foot]) });
+    check('larger: at the Standard text at 320 × 568 (0.1.1), the list ends 82 px above the safe area, and shows "Roles" and two rows, raised where the title leaves less',
+      standard.filter(r => !dev(r)).every(r => Math.abs(r.rowsEnd - (568 - 82)) <= 0.5 && r.visibleAtTop >= 2 && (r.raised ? r.listTop >= r.middle - 0.5 : r.overlap <= 0.5)),
+      { standard: standard.filter(r => !dev(r)).map(r => [r.state, r.raised, r.listTop, r.titleBottom, r.visibleAtTop, r.rowsEnd]) });
+    check('larger: raised, the panel reaches down to "Return to lobby" and its rows end 14 px or more above it; not raised, the list ends 14 px or more above it (0.1.1)',
+      [...results, ...standard].every(r => r.rowsEnd <= r.buttonTop - 14 + 0.5 && (r.raised ? Math.abs(r.listBottom - r.buttonTop) <= 0.5 : true)),
+      { results: [...results, ...standard].map(r => [r.text, r.size, r.state, r.raised, r.listBottom, r.rowsEnd, r.buttonTop]) });
   });
 
   await guarded('refusal', async () => {
