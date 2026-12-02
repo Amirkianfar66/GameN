@@ -1,0 +1,421 @@
+{
+  "scope": "Local phone review builds of the real native app with synthetic authorized transport and the Blackout tuple. Seven staging header values verified on responses received by Chromium. No Firebase ports reserved by these probes.",
+  "selectedWidths": [
+    [
+      390,
+      844
+    ],
+    [
+      402,
+      742
+    ],
+    [
+      430,
+      932
+    ]
+  ],
+  "candidate": "7891a098648fc87032159dd4c449282d4f0dc6dc",
+  "basePullRequestHead": "7fc40bf76b3a316d0379754a4110a8fea7bf6622",
+  "native": [
+    {
+      "before": {
+        "head": "b4b828214b1827c09979550a6a2dcf554ccf5200",
+        "render": {
+          "gitBlob": "0f0e1a337d516ae57a8cae8cdd17b39bbf83f98e",
+          "sha256": "63de29a8282c005e27fd3526f942c46627a097185842f7cc23dba660496a1a50"
+        },
+        "canonicalRoom": {
+          "gitBlob": "abe59c58b57cdb9385cc593dea19a3d31711a011",
+          "sha256": "92ec4cc5baa746e2fc48c954b9032f178dfb6940a45d9f2062ce3ace0aed39e6"
+        },
+        "browser": "Chrome/158.0.8127.89",
+        "cases": 9,
+        "browserProblems": 6,
+        "caseResults": [
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 1
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 1
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 1
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 1
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 1
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 1
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          }
+        ]
+      },
+      "final": {
+        "head": "747acdc694401ac063ae2f03075dfef7ba517efe",
+        "render": {
+          "gitBlob": "d15fa259c6fb7758c98b3a9b7d143fa92e1f7c70",
+          "sha256": "2187b7ff7d051566c15d2a9a538e80e7ab038de6048bca2bd74ae45ef2f19c50"
+        },
+        "canonicalRoom": {
+          "gitBlob": "abe59c58b57cdb9385cc593dea19a3d31711a011",
+          "sha256": "92ec4cc5baa746e2fc48c954b9032f178dfb6940a45d9f2062ce3ace0aed39e6"
+        },
+        "browser": "Chrome/158.0.8127.89",
+        "cases": 18,
+        "browserProblems": 0,
+        "caseResults": [
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-conceal",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-reconnect",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "blackout-privacy-recovery",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-conceal",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-reconnect",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "blackout-privacy-recovery",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-conceal",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-reconnect",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "blackout-privacy-recovery",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          }
+        ]
+      }
+    },
+    {
+      "before": {
+        "head": "4968f11b2604865b22e50e0ef2f94a1cf6808586",
+        "render": {
+          "gitBlob": "124e9d26ce72a5b4da5f3099c40e655a598f8deb",
+          "sha256": "bfe393e25186598b2fe001fc476c578e60ffe009076fcc63910fbc3211e06c76"
+        },
+        "canonicalRoom": {
+          "gitBlob": "f38a14474e8d4c239ecec4034965a1883b93414e",
+          "sha256": "fd2691def5e0e8aee31bb3ec35d64c4662738589ac940230f5d716782050c31d"
+        },
+        "browser": "Chrome/158.0.8127.89",
+        "cases": 9,
+        "browserProblems": 6,
+        "caseResults": [
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 1
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 1
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 1
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 1
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 1
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 1
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          }
+        ]
+      },
+      "final": {
+        "head": "3810b5cf9e824c867afca793e8b9fd3efa1bf9ae",
+        "render": {
+          "gitBlob": "dca4a2e0db3f1b61307f6ab0bfb779c981856e0a",
+          "sha256": "4d7e44b0d57313870f3174ed06b6a63d1a8acbde5383acb1a561600080cfd920"
+        },
+        "canonicalRoom": {
+          "gitBlob": "f38a14474e8d4c239ecec4034965a1883b93414e",
+          "sha256": "fd2691def5e0e8aee31bb3ec35d64c4662738589ac940230f5d716782050c31d"
+        },
+        "browser": "Chrome/158.0.8127.89",
+        "cases": 18,
+        "browserProblems": 0,
+        "caseResults": [
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-conceal",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-reconnect",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "blackout-privacy-recovery",
+            "width": 390,
+            "height": 844,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-conceal",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-reconnect",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "blackout-privacy-recovery",
+            "width": 402,
+            "height": 742,
+            "browserProblems": 0
+          },
+          {
+            "case": "mounted-room-becomes-zero-height",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-at-zero-width",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "hidden-match-root-then-restored",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-conceal",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "first-room-mount-zero-width-reconnect",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          },
+          {
+            "case": "blackout-privacy-recovery",
+            "width": 430,
+            "height": 932,
+            "browserProblems": 0
+          }
+        ]
+      }
+    }
+  ],
+  "frontend": {
+    "head": "3810b5cf9e824c867afca793e8b9fd3efa1bf9ae",
+    "typecheck": "passed",
+    "presentationTestsPassed": 226,
+    "gameTestsPassed": 943,
+    "productionExclusion": "passed",
+    "focusedRoomTestsPassed": 28
+  }
+}

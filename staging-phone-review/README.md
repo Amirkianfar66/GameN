@@ -67,3 +67,5 @@ The comparison tool supports 390 × 844 and 430 × 932. The interaction table al
 [Comparison report](pairs-430/compare.json)
 
 [All 21 match states on the new room release](room-release-screens/README.md)
+
+[Final three-size match comparisons and room lifecycle checks](verified-release/README.md)
