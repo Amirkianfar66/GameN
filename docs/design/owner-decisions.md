@@ -6,6 +6,31 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 2 December 2026: the four fixed rooms approved
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 14:39 UTC). The owner had asked how to check the fixed rooms. The Lead pointed to [Four Fixed Rooms](https://claude.ai/artifact/HeCroqCLCeWV89orw43vzU) at version `1795993762-7610` and asked only whether each room looks right.
+
+The owner, word for word:
+
+> I approve them
+
+**What it approves:**
+- **The four fixed rooms' painted pictures, as the page shows them.** Each is AI-generated, recorded as such:
+  - Command Room `FC-3c`;
+  - Hospital `FH-2c`;
+  - Jail `FJ-3c`;
+  - Private Room `FP-2c`.
+- **The changes from the plan the owner approved,** as the page lists them:
+  - **Command Room:** the food capsule built into the console's end, the table and chairs lower with the two back chairs left out, and the floor's seams clear of the furniture.
+  - **Hospital:** the drip stand left out, and the beds where the painting put them.
+  - **Jail:** the ration hatch right of the keypad, larger than planned.
+  - **Private Room:** the table larger and nearer, standing clear in front of the door.
+- **The pictures are done.** They're saved to GitHub with Rooms A and B.
+
+**Not decided here:**
+- The people on the page are stand-ins. Their moves, the drone, the visits to the food units and the Captain console's inset come from the Motion & Cinematics builder after its hold.
+- The fixed rooms reach the game through the room scene's painted path, as Room B does, once Integration admits their release.
+
 ## 2 December 2026: Room B in the game approved as shown, and the last two changes approved
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 13:35 UTC). The Lead's message just before it pointed to two things:
