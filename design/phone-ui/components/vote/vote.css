@@ -19,6 +19,8 @@
 @container ms-k-grid (width > 13em) {
   .ms-vote-ballot .ms-vote-grid .ms-k-cell { padding-top: 7px; }
 }
+/* A refused ballot's words (0.1.1, R2): the kit's inline error under the roster, spaced as the office's. */
+.ms-vote-ballot .ms-ballot-error { margin-top: 14px; }
 
 /* ── The result window: over the stage for the 5 s result (sheets 37, 38, 56) ── */
 /* Mounted in the shell's cover layer (slot('cover')), exactly over the stage, between the bars: the pack's

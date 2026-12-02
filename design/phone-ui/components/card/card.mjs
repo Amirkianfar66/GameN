@@ -7,6 +7,8 @@
 // content in the shell's sheetBody:
 //   - the card, fitted (the role stage's role card, role-stage/role-card.mjs, mounted as it is);
 //   - Card, Knowledge and Resources (the kit's segmented control);
+//   - in the Card view, the role's guide sentence under the control (Frontend's words, `guide`; 0.1.1): the card
+//     gives up the height the sentence needs, so it is read whole without scrolling (the Lead, 1 December 2026);
 //   - the Knowledge rows, with the Hacker's Scans, and the Resources rows;
 //   - hidden: the card's back, "Hidden" and Show, and nothing else.
 //
@@ -19,7 +21,7 @@
 import { checkRoleCard, mountRoleCard } from '../role-stage/role-card.mjs';
 import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 
-export const CARD_SHEET_VERSION = 'card-sheet-0.1.0';
+export const CARD_SHEET_VERSION = 'card-sheet-0.1.1';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const VIEWS = Object.freeze(['card', 'knowledge', 'resources']);
 const FACTIONS = Object.freeze(['Blue', 'Red', 'Alien']);
@@ -53,10 +55,10 @@ export const RESOURCE_KINDS = Object.freeze({
 /** Every input, with its default: nothing of this viewer's until Frontend gives it. */
 export const CARD_SHEET_DEFAULTS = Object.freeze({
   status: 'live', interactive: true, reducedMotion: false, viewer: null, versions: null,
-  view: 'card', hidden: false, card: null, knowledge: null, resources: null,
+  view: 'card', hidden: false, card: null, knowledge: null, resources: null, guide: null,
 });
 /** This viewer's own inputs: dropped while concealed, and for a new viewer unless the update gives theirs. */
-const VIEWER_KEYS = Object.freeze(['view', 'hidden', 'card', 'knowledge', 'resources']);
+const VIEWER_KEYS = Object.freeze(['view', 'hidden', 'card', 'knowledge', 'resources', 'guide']);
 
 const isText = value => typeof value === 'string' && value.length > 0;
 const seatOf = id => seatNumber({ seat: id });
@@ -112,6 +114,9 @@ export function checkCardSheet(input = {}) {
   } else next.card = null;
   next.knowledge = checkKnowledge(next.knowledge);
   next.resources = checkResources(next.resources);
+  // The role's guide sentence: Frontend's words as they are, or null (0.1.1).
+  if (next.guide === undefined) next.guide = null;
+  if (next.guide !== null && !isText(next.guide)) throw new TypeError('guide is Frontend\'s words, or null');
   return next;
 }
 
@@ -235,13 +240,19 @@ export function mountCardSheet(host, input = {}, handlers = {}) {
   const row = props => kit.row({ tag: 'div', ...props });
   function paintPanel() {
     const s = state;
-    const view = s.status === 'concealed' || s.hidden ? null : s.view === 'card' ? null : s.view;
-    const key = JSON.stringify([view, view === 'knowledge' ? s.knowledge : view === 'resources' ? s.resources : null]);
+    // In the Card view the place of the rows holds the role's guide while the card shows face up (0.1.1).
+    const view = s.status === 'concealed' || s.hidden ? null : s.view === 'card' ? (s.card && s.guide ? 'card' : null) : s.view;
+    const key = JSON.stringify([view, view === 'knowledge' ? s.knowledge : view === 'resources' ? s.resources : view === 'card' ? s.guide : null]);
     if (key === panelKey) return;
     panelKey = key;
     // Removed, never only hidden: hidden or concealed, no private word stays in the page.
     const nodes = [];
-    if (view === 'knowledge' && s.knowledge) {
+    if (view === 'card') {
+      // The kit's note (its type and colour, as the empty Knowledge line), placed under the segmented control.
+      const guide = kit.groupNote(s.guide);
+      guide.classList.add('ms-card-guide');
+      nodes.push(guide);
+    } else if (view === 'knowledge' && s.knowledge) {
       const k = knowledgeRows(s.knowledge);
       if (k.facts.length) nodes.push(kit.list(...k.facts.map(f => row({ icon: 'info', tint: 'paper', title: f.title, value: f.value }))));
       if (k.scans.length) nodes.push(kit.groupLabel(CARD_SHEET_WORDS.scans), kit.list(...k.scans.map(x => row({ icon: 'scan', tint: 'paper', title: x.title, sub: x.sub }))));

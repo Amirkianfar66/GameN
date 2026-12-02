@@ -5,8 +5,8 @@
  * (screens.css .route and .registered, and screens-more.mjs captain, officer and nav; sheets 40 and 41), scoped under
  * .ms-office-decisions so nothing here reaches the rest of the app and nothing of the app's reaches in. The 3 × 3, its
  * cells, the waiting block, the block's notice (0.7.0, decision 2), the rows, the note and the buttons are the shared
- * kit's (../kit/kit.css); the sheet's frame, footer and glass the phone shell's. Its own: the route map's box, and the
- * tie's two buttons side by side.
+ * kit's (../kit/kit.css); the sheet's frame, footer and glass the phone shell's. Its own: the route map's box, the
+ * tie's two buttons side by side, and the room above a refused command's words (0.1.1).
  */
 
 .ms-office-decisions:focus { outline: none; }
@@ -19,3 +19,6 @@
 
 /* The tie: Blue and Red side by side, 10 px under the note (sheet 41's inline styles). */
 .ms-office-decisions .ms-od-tie { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+/* A refused Appoint or Block (0.1.1): the kit's inline error 14 px under the 3 × 3, as Promises' and Actions' (R2). */
+.ms-office-decisions .ms-od-error { margin-top: 14px; }

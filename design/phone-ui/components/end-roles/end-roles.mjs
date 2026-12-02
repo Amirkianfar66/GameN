@@ -16,7 +16,9 @@
 
 import { createControlPolicy, createKit } from '../kit/kit.mjs';
 
-export const END_ROLES_VERSION = 'end-roles-0.1.0';
+export const END_ROLES_VERSION = 'end-roles-0.1.1';
+/** The raised panel's padding above "Roles" (end-roles.css .ms-er-list[data-raised]), counted in its room (0.1.1). */
+const RAISED_PAD = 10;
 /** The teams a seat's faction may take: the contract's PlanetFaction. */
 export const TEAMS = Object.freeze(['Blue', 'Red', 'Alien']);
 /** The pack's words (screens-more.mjs end()), and the team's words for assistive technology (the chip shows a colour). */
@@ -150,7 +152,7 @@ export function mountEndRoles(host, input = {}, handlers = {}) {
   const accepts = () => !disposed && !suspended && state.interactive && state.status !== 'concealed';
   const policy = createControlPolicy({ root, accepts, defaultReason: () => null, onFocusReturn: detail => handlers.onFocusReturn?.(detail) });
   const uid = `ms-er-${(mountEndRoles.count = (mountEndRoles.count ?? 0) + 1)}`;
-  let list = null, label = null, rows = null, note = null, actions = null, button = null;
+  let list = null, label = null, rows = null, note = null, actions = null, button = null, sizes = null, watched = null;
   const rowNodes = new Map();
 
   const motionQuery = doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
@@ -284,8 +286,44 @@ export function mountEndRoles(host, input = {}, handlers = {}) {
     if (shownFor !== null && shownFor !== key()) { shownFor = null; if (list) list.scrollTop = 0; }
     paintList();
     paintActions();
+    fit();
     appear();
   }
+
+  /**
+   * 0.1.1 (the Lead, 1 December 2026: the 200 % findings on #340): the Roles stay in view at a large text size on a
+   * small phone. The list ends above "Return to lobby" as the button is, measured, so it never runs under the button
+   * when the button's words take two lines. And when the end scene's title leaves the list less room than "Roles" and
+   * its first two rows as drawn, the list rises over the title's lower lines as a panel (data-raised) with that room,
+   * and scrolls there; it never rises above the middle of the cover, so the stamp stays in view (there, the rows that
+   * fit). At the Standard text on the development phones nothing moves.
+   */
+  function fit() {
+    if (!list || state.status === 'concealed') return;
+    const whole = root.clientHeight;
+    if (!whole) return;
+    if (actions && actions !== watched) { sizes?.observe(actions); watched = actions; }
+    // 82 px above the safe area at the Standard text, as 0.1.0 and the pack: the button 18 px up, its 50 px, then 14 px
+    // (kit 0.8.0). A taller button (its words on two lines at a large text size) takes the list's end up with it.
+    const lift = actions ? actions.getBoundingClientRect().height + 18 : 68, foot = Math.max(82, lift + 14);
+    // "Roles" with its margin, then the first two rows as they are drawn (a row is taller when its words wrap).
+    const [first, second] = rows ? [...rows.children] : [];
+    const one = first?.offsetHeight || 48, two = one + (second?.offsetHeight || one);
+    const labelStyle = label ? doc.defaultView.getComputedStyle(label) : null;
+    const wanted = (label ? label.offsetHeight + parseFloat(labelStyle.marginTop) + parseFloat(labelStyle.marginBottom) : 0) + two;
+    const top = Math.max(whole * 0.58, (state.clear.top ?? 0) + 13), bottom = whole - state.safe.bottom - foot;
+    const raised = bottom - top < wanted;
+    // Raised, the panel's own 10 px above "Roles" (end-roles.css [data-raised]) is room too.
+    if (raised) root.style.setProperty('--ms-er-top', `${Math.round(Math.max(bottom - wanted - RAISED_PAD, whole / 2))}px`); else root.style.removeProperty('--ms-er-top');
+    // Raised, the panel reaches down to the button, so nothing of the scene shows between them; the room under the
+    // rows becomes the panel's own padding (--ms-er-gap), so the rows end where they would.
+    root.style.setProperty('--ms-er-foot', `${raised ? lift : foot}px`);
+    root.style.setProperty('--ms-er-gap', `${foot - lift}px`);
+    kit.attr(list, 'data-raised', raised ? '' : null);
+  }
+  // The cover's size and the button's (its words take two lines at a large text size) move the list: fit() again.
+  sizes = typeof doc.defaultView?.ResizeObserver === 'function' ? new doc.defaultView.ResizeObserver(() => { if (!disposed) fit(); }) : null;
+  sizes?.observe(root);
 
   function update(next = {}) {
     if (disposed) return;
@@ -297,6 +335,7 @@ export function mountEndRoles(host, input = {}, handlers = {}) {
   function dispose() {
     if (disposed) return;
     clearTimeout(timer); timer = null;
+    sizes?.disconnect();
     if (actions) policy.remove(actions);
     disposed = true;
     motionQuery?.removeEventListener?.('change', onMotion);
