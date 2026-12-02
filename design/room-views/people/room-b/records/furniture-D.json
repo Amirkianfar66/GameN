@@ -1,0 +1,1742 @@
+{
+ "what": "view D: walkers against the furniture, by the drawn feet",
+ "unitsPerMetre": 139.36,
+ "rows": [
+  {
+   "view": "D",
+   "id": "c8",
+   "who": "Mira",
+   "way": "there",
+   "shown": 9,
+   "offPathM": 0.11,
+   "nearest": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.23,
+    "drawing": 0
+   },
+   "nearestListed": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.23
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 0,
+     "m": 0,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 1,
+     "m": 0.06,
+     "showing": 1,
+     "offPx": [
+      0.57,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 2,
+     "m": 0.18,
+     "showing": 1,
+     "offPx": [
+      2.13,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 3,
+     "m": 0.29,
+     "showing": 0.92,
+     "offPx": [
+      3.2,
+      -0.06
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 4,
+     "m": 0.41,
+     "showing": 0.76,
+     "offPx": [
+      5.14,
+      -0.06
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 5,
+     "m": 0.53,
+     "showing": 0.61,
+     "offPx": [
+      8.57,
+      -0.06
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 6,
+     "m": 0.65,
+     "showing": 0.46,
+     "offPx": [
+      13.2,
+      -0.17
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 7,
+     "m": 0.77,
+     "showing": 0.33,
+     "offPx": [
+      21.43,
+      -0.17
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 8,
+     "m": 0.88,
+     "showing": 0.21,
+     "offPx": [
+      35.89,
+      -0.17
+     ],
+     "offM": 0.11
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c8",
+   "who": "Mira",
+   "way": "back",
+   "shown": 9,
+   "offPathM": 0.1,
+   "nearest": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.23,
+    "drawing": 11
+   },
+   "nearestListed": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.23
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 3,
+     "m": 0.29,
+     "showing": 0.19,
+     "offPx": [
+      32.43,
+      -0.12
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 4,
+     "m": 0.41,
+     "showing": 0.32,
+     "offPx": [
+      19.78,
+      -0.12
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 5,
+     "m": 0.53,
+     "showing": 0.46,
+     "offPx": [
+      13.02,
+      -0.12
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 6,
+     "m": 0.65,
+     "showing": 0.61,
+     "offPx": [
+      7.87,
+      -0.04
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 7,
+     "m": 0.77,
+     "showing": 0.76,
+     "offPx": [
+      5.03,
+      -0.04
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 8,
+     "m": 0.88,
+     "showing": 0.93,
+     "offPx": [
+      3.57,
+      -0.04
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 9,
+     "m": 1,
+     "showing": 1,
+     "offPx": [
+      1.39,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 10,
+     "m": 1.12,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 11,
+     "m": 1.18,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c7",
+   "who": "Juno",
+   "way": "there",
+   "shown": 18,
+   "offPathM": 0.14,
+   "nearest": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.9,
+    "drawing": 27
+   },
+   "nearestListed": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.9
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 13,
+     "m": 1.41,
+     "showing": 0.22,
+     "offPx": [
+      -30.37,
+      0
+     ],
+     "offM": 0.11
+    },
+    {
+     "k": 14,
+     "m": 1.52,
+     "showing": 0.37,
+     "offPx": [
+      -24.74,
+      0
+     ],
+     "offM": 0.09
+    },
+    {
+     "k": 15,
+     "m": 1.63,
+     "showing": 0.51,
+     "offPx": [
+      -16.14,
+      0
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 16,
+     "m": 1.75,
+     "showing": 0.66,
+     "offPx": [
+      -9.96,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 17,
+     "m": 1.86,
+     "showing": 0.82,
+     "offPx": [
+      -6.3,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 18,
+     "m": 1.97,
+     "showing": 0.99,
+     "offPx": [
+      -2.42,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 19,
+     "m": 2.09,
+     "showing": 1,
+     "offPx": [
+      -0.84,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 20,
+     "m": 2.2,
+     "showing": 1,
+     "offPx": [
+      -0.94,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 21,
+     "m": 2.31,
+     "showing": 1,
+     "offPx": [
+      -0.07,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 22,
+     "m": 2.42,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 23,
+     "m": 2.54,
+     "showing": 1,
+     "offPx": [
+      0.55,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 24,
+     "m": 2.65,
+     "showing": 1,
+     "offPx": [
+      0.36,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 25,
+     "m": 2.76,
+     "showing": 1,
+     "offPx": [
+      1.86,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 26,
+     "m": 2.87,
+     "showing": 0.83,
+     "offPx": [
+      5.06,
+      2.57
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 27,
+     "m": 2.99,
+     "showing": 0.71,
+     "offPx": [
+      20.16,
+      -12.43
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 28,
+     "m": 3.1,
+     "showing": 0.57,
+     "offPx": [
+      37.53,
+      -27.19
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 29,
+     "m": 3.21,
+     "showing": 0.39,
+     "offPx": [
+      52.63,
+      -27.19
+     ],
+     "offM": 0.12
+    },
+    {
+     "k": 30,
+     "m": 3.32,
+     "showing": 0.2,
+     "offPx": [
+      67.75,
+      -27.19
+     ],
+     "offM": 0.14
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c7",
+   "who": "Juno",
+   "way": "back",
+   "shown": 18,
+   "offPathM": 0.11,
+   "nearest": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.85,
+    "drawing": 4
+   },
+   "nearestListed": {
+    "piece": "Mira’s tablet console",
+    "metres": 0.9
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 2,
+     "m": 0.17,
+     "showing": 0.09,
+     "offPx": [
+      42.29,
+      -46.66
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 3,
+     "m": 0.28,
+     "showing": 0.22,
+     "offPx": [
+      16.39,
+      -46.66
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 4,
+     "m": 0.39,
+     "showing": 0.39,
+     "offPx": [
+      3.14,
+      -46.66
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 5,
+     "m": 0.51,
+     "showing": 0.67,
+     "offPx": [
+      13.77,
+      2.82
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 6,
+     "m": 0.62,
+     "showing": 0.84,
+     "offPx": [
+      6.49,
+      0.54
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 7,
+     "m": 0.73,
+     "showing": 1,
+     "offPx": [
+      2.65,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 8,
+     "m": 0.85,
+     "showing": 1,
+     "offPx": [
+      1.73,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 9,
+     "m": 0.96,
+     "showing": 1,
+     "offPx": [
+      0.19,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 10,
+     "m": 1.07,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 11,
+     "m": 1.18,
+     "showing": 1,
+     "offPx": [
+      -0.15,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 12,
+     "m": 1.3,
+     "showing": 1,
+     "offPx": [
+      -0.11,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 13,
+     "m": 1.41,
+     "showing": 1,
+     "offPx": [
+      -1.28,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 14,
+     "m": 1.52,
+     "showing": 1,
+     "offPx": [
+      -4.53,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 15,
+     "m": 1.63,
+     "showing": 0.82,
+     "offPx": [
+      -5.75,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 16,
+     "m": 1.75,
+     "showing": 0.65,
+     "offPx": [
+      -9.36,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 17,
+     "m": 1.86,
+     "showing": 0.5,
+     "offPx": [
+      -15.48,
+      0
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 18,
+     "m": 1.97,
+     "showing": 0.35,
+     "offPx": [
+      -21.78,
+      0
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 19,
+     "m": 2.09,
+     "showing": 0.22,
+     "offPx": [
+      -30.42,
+      0
+     ],
+     "offM": 0.11
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c3",
+   "who": "Lyra",
+   "way": "there",
+   "shown": 28,
+   "offPathM": 0.12,
+   "nearest": {
+    "piece": "Lyra’s console",
+    "metres": 0.25,
+    "drawing": 0
+   },
+   "nearestListed": {
+    "piece": "Lyra’s console",
+    "metres": 0.25
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 0,
+     "m": 0,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 1,
+     "m": 0.06,
+     "showing": 1,
+     "offPx": [
+      0.26,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 2,
+     "m": 0.17,
+     "showing": 1,
+     "offPx": [
+      0.76,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 3,
+     "m": 0.28,
+     "showing": 1,
+     "offPx": [
+      1.47,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 4,
+     "m": 0.39,
+     "showing": 1,
+     "offPx": [
+      2.13,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 5,
+     "m": 0.51,
+     "showing": 1,
+     "offPx": [
+      2.73,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 6,
+     "m": 0.62,
+     "showing": 1,
+     "offPx": [
+      3.26,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 7,
+     "m": 0.73,
+     "showing": 1,
+     "offPx": [
+      3.71,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 8,
+     "m": 0.84,
+     "showing": 1,
+     "offPx": [
+      4.07,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 9,
+     "m": 0.95,
+     "showing": 1,
+     "offPx": [
+      4.71,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 10,
+     "m": 1.07,
+     "showing": 1,
+     "offPx": [
+      5.23,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 11,
+     "m": 1.18,
+     "showing": 1,
+     "offPx": [
+      5.62,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 12,
+     "m": 1.29,
+     "showing": 1,
+     "offPx": [
+      5.94,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 13,
+     "m": 1.4,
+     "showing": 1,
+     "offPx": [
+      6.11,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 14,
+     "m": 1.52,
+     "showing": 1,
+     "offPx": [
+      6.13,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 15,
+     "m": 1.63,
+     "showing": 1,
+     "offPx": [
+      6.39,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 16,
+     "m": 1.74,
+     "showing": 1,
+     "offPx": [
+      6.48,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 17,
+     "m": 1.85,
+     "showing": 1,
+     "offPx": [
+      6.49,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 18,
+     "m": 1.96,
+     "showing": 1,
+     "offPx": [
+      6.49,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 19,
+     "m": 2.08,
+     "showing": 1,
+     "offPx": [
+      6.66,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 20,
+     "m": 2.19,
+     "showing": 1,
+     "offPx": [
+      7.39,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 21,
+     "m": 2.3,
+     "showing": 1,
+     "offPx": [
+      7.5,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 22,
+     "m": 2.41,
+     "showing": 1,
+     "offPx": [
+      8.86,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 23,
+     "m": 2.53,
+     "showing": 0.91,
+     "offPx": [
+      12.61,
+      0
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 24,
+     "m": 2.64,
+     "showing": 0.67,
+     "offPx": [
+      12.64,
+      0.96
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 25,
+     "m": 2.75,
+     "showing": 0.46,
+     "offPx": [
+      16.93,
+      5.08
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 26,
+     "m": 2.86,
+     "showing": 0.3,
+     "offPx": [
+      33.37,
+      5.08
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 27,
+     "m": 2.97,
+     "showing": 0.12,
+     "offPx": [
+      48.47,
+      5.08
+     ],
+     "offM": 0.12
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c3",
+   "who": "Lyra",
+   "way": "back",
+   "shown": 28,
+   "offPathM": 0.14,
+   "nearest": {
+    "piece": "Lyra’s console",
+    "metres": 0.25,
+    "drawing": 29
+   },
+   "nearestListed": {
+    "piece": "Lyra’s console",
+    "metres": 0.25
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 2,
+     "m": 0.17,
+     "showing": 0.16,
+     "offPx": [
+      59.6,
+      -0.16
+     ],
+     "offM": 0.14
+    },
+    {
+     "k": 3,
+     "m": 0.28,
+     "showing": 0.3,
+     "offPx": [
+      33.73,
+      -0.16
+     ],
+     "offM": 0.09
+    },
+    {
+     "k": 4,
+     "m": 0.39,
+     "showing": 0.47,
+     "offPx": [
+      20.46,
+      -0.16
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 5,
+     "m": 0.51,
+     "showing": 0.71,
+     "offPx": [
+      20.63,
+      2.47
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 6,
+     "m": 0.62,
+     "showing": 0.9,
+     "offPx": [
+      11.29,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 7,
+     "m": 0.73,
+     "showing": 1,
+     "offPx": [
+      8.64,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 8,
+     "m": 0.84,
+     "showing": 1,
+     "offPx": [
+      8.1,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 9,
+     "m": 0.95,
+     "showing": 1,
+     "offPx": [
+      6.66,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 10,
+     "m": 1.07,
+     "showing": 1,
+     "offPx": [
+      6.2,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 11,
+     "m": 1.18,
+     "showing": 1,
+     "offPx": [
+      6.16,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 12,
+     "m": 1.29,
+     "showing": 1,
+     "offPx": [
+      6.13,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 13,
+     "m": 1.4,
+     "showing": 1,
+     "offPx": [
+      6.1,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 14,
+     "m": 1.52,
+     "showing": 1,
+     "offPx": [
+      5.95,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 15,
+     "m": 1.63,
+     "showing": 1,
+     "offPx": [
+      5.97,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 16,
+     "m": 1.74,
+     "showing": 1,
+     "offPx": [
+      5.87,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 17,
+     "m": 1.85,
+     "showing": 1,
+     "offPx": [
+      5.6,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 18,
+     "m": 1.96,
+     "showing": 1,
+     "offPx": [
+      5.28,
+      0
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 19,
+     "m": 2.08,
+     "showing": 1,
+     "offPx": [
+      4.81,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 20,
+     "m": 2.19,
+     "showing": 1,
+     "offPx": [
+      4.21,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 21,
+     "m": 2.3,
+     "showing": 1,
+     "offPx": [
+      3.89,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 22,
+     "m": 2.41,
+     "showing": 1,
+     "offPx": [
+      3.47,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 23,
+     "m": 2.53,
+     "showing": 1,
+     "offPx": [
+      2.96,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 24,
+     "m": 2.64,
+     "showing": 1,
+     "offPx": [
+      2.38,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 25,
+     "m": 2.75,
+     "showing": 1,
+     "offPx": [
+      1.73,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 26,
+     "m": 2.86,
+     "showing": 1,
+     "offPx": [
+      1.02,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 27,
+     "m": 2.97,
+     "showing": 1,
+     "offPx": [
+      0.53,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 28,
+     "m": 3.09,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 29,
+     "m": 3.14,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c1",
+   "who": "Vega",
+   "way": "there",
+   "shown": 22,
+   "offPathM": 0.11,
+   "nearest": {
+    "piece": "Vega’s bench",
+    "metres": 0.2,
+    "drawing": 2
+   },
+   "nearestListed": {
+    "piece": "Vega’s bench",
+    "metres": 0.2
+   },
+   "under10cm": 0,
+   "behind": [
+    "Vega’s bench"
+   ],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 0,
+     "m": 0,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 1,
+     "m": 0.06,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 2,
+     "m": 0.18,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 3,
+     "m": 0.3,
+     "showing": 1,
+     "offPx": [
+      0.02,
+      -0.03
+     ],
+     "offM": 0
+    },
+    {
+     "k": 4,
+     "m": 0.42,
+     "showing": 1,
+     "offPx": [
+      0.02,
+      -0.03
+     ],
+     "offM": 0
+    },
+    {
+     "k": 5,
+     "m": 0.54,
+     "showing": 1,
+     "offPx": [
+      0.02,
+      -0.03
+     ],
+     "offM": 0
+    },
+    {
+     "k": 6,
+     "m": 0.66,
+     "showing": 1,
+     "offPx": [
+      0.04,
+      -0.07
+     ],
+     "offM": 0
+    },
+    {
+     "k": 7,
+     "m": 0.78,
+     "showing": 1,
+     "offPx": [
+      0.07,
+      -0.07
+     ],
+     "offM": 0
+    },
+    {
+     "k": 8,
+     "m": 0.9,
+     "showing": 1,
+     "offPx": [
+      0.12,
+      -0.07
+     ],
+     "offM": 0
+    },
+    {
+     "k": 9,
+     "m": 1.02,
+     "showing": 1,
+     "offPx": [
+      0.15,
+      -0.13
+     ],
+     "offM": 0
+    },
+    {
+     "k": 10,
+     "m": 1.14,
+     "showing": 1,
+     "offPx": [
+      0.18,
+      -0.13
+     ],
+     "offM": 0
+    },
+    {
+     "k": 11,
+     "m": 1.26,
+     "showing": 1,
+     "offPx": [
+      0.27,
+      -0.13
+     ],
+     "offM": 0
+    },
+    {
+     "k": 12,
+     "m": 1.38,
+     "showing": 1,
+     "offPx": [
+      0.49,
+      -0.21
+     ],
+     "offM": 0
+    },
+    {
+     "k": 13,
+     "m": 1.5,
+     "showing": 1,
+     "offPx": [
+      0.87,
+      -0.21
+     ],
+     "offM": 0
+    },
+    {
+     "k": 14,
+     "m": 1.62,
+     "showing": 1,
+     "offPx": [
+      1.55,
+      -0.21
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 15,
+     "m": 1.74,
+     "showing": 1,
+     "offPx": [
+      1.85,
+      -0.06
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 16,
+     "m": 1.86,
+     "showing": 1,
+     "offPx": [
+      -0.24,
+      2.25
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 17,
+     "m": 1.98,
+     "showing": 0.87,
+     "offPx": [
+      -0.22,
+      3.77
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 18,
+     "m": 2.1,
+     "showing": 0.66,
+     "offPx": [
+      3.11,
+      3.53
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 19,
+     "m": 2.22,
+     "showing": 0.46,
+     "offPx": [
+      10.95,
+      3.53
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 20,
+     "m": 2.34,
+     "showing": 0.3,
+     "offPx": [
+      26.91,
+      3.53
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 21,
+     "m": 2.46,
+     "showing": 0.11,
+     "offPx": [
+      41.34,
+      3.14
+     ],
+     "offM": 0.11
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "id": "c1",
+   "who": "Vega",
+   "way": "back",
+   "shown": 22,
+   "offPathM": 0.14,
+   "nearest": {
+    "piece": "Vega’s bench",
+    "metres": 0.2,
+    "drawing": 21
+   },
+   "nearestListed": {
+    "piece": "Vega’s bench",
+    "metres": 0.2
+   },
+   "under10cm": 0,
+   "behind": [
+    "Vega’s bench"
+   ],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 2,
+     "m": 0.18,
+     "showing": 0.15,
+     "offPx": [
+      52.48,
+      8.01
+     ],
+     "offM": 0.14
+    },
+    {
+     "k": 3,
+     "m": 0.3,
+     "showing": 0.3,
+     "offPx": [
+      26.37,
+      8.3
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 4,
+     "m": 0.42,
+     "showing": 0.48,
+     "offPx": [
+      13.5,
+      8.3
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 5,
+     "m": 0.54,
+     "showing": 0.69,
+     "offPx": [
+      8.17,
+      8.3
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 6,
+     "m": 0.66,
+     "showing": 0.89,
+     "offPx": [
+      3.08,
+      8.43
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 7,
+     "m": 0.78,
+     "showing": 1,
+     "offPx": [
+      2.08,
+      4.21
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 8,
+     "m": 0.9,
+     "showing": 1,
+     "offPx": [
+      2.19,
+      -0.56
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 9,
+     "m": 1.02,
+     "showing": 1,
+     "offPx": [
+      1.3,
+      -0.17
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 10,
+     "m": 1.14,
+     "showing": 1,
+     "offPx": [
+      0.72,
+      -0.17
+     ],
+     "offM": 0
+    },
+    {
+     "k": 11,
+     "m": 1.26,
+     "showing": 1,
+     "offPx": [
+      0.43,
+      -0.17
+     ],
+     "offM": 0
+    },
+    {
+     "k": 12,
+     "m": 1.38,
+     "showing": 1,
+     "offPx": [
+      0.25,
+      -0.1
+     ],
+     "offM": 0
+    },
+    {
+     "k": 13,
+     "m": 1.5,
+     "showing": 1,
+     "offPx": [
+      0.19,
+      -0.1
+     ],
+     "offM": 0
+    },
+    {
+     "k": 14,
+     "m": 1.62,
+     "showing": 1,
+     "offPx": [
+      0.19,
+      -0.1
+     ],
+     "offM": 0
+    },
+    {
+     "k": 15,
+     "m": 1.74,
+     "showing": 1,
+     "offPx": [
+      0.09,
+      -0.06
+     ],
+     "offM": 0
+    },
+    {
+     "k": 16,
+     "m": 1.86,
+     "showing": 1,
+     "offPx": [
+      0.05,
+      -0.06
+     ],
+     "offM": 0
+    },
+    {
+     "k": 17,
+     "m": 1.98,
+     "showing": 1,
+     "offPx": [
+      0.03,
+      -0.06
+     ],
+     "offM": 0
+    },
+    {
+     "k": 18,
+     "m": 2.1,
+     "showing": 1,
+     "offPx": [
+      0.01,
+      -0.03
+     ],
+     "offM": 0
+    },
+    {
+     "k": 19,
+     "m": 2.22,
+     "showing": 1,
+     "offPx": [
+      0.01,
+      -0.03
+     ],
+     "offM": 0
+    },
+    {
+     "k": 20,
+     "m": 2.34,
+     "showing": 1,
+     "offPx": [
+      0.02,
+      -0.03
+     ],
+     "offM": 0
+    },
+    {
+     "k": 21,
+     "m": 2.46,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 22,
+     "m": 2.58,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 23,
+     "m": 2.64,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    }
+   ]
+  }
+ ]
+}

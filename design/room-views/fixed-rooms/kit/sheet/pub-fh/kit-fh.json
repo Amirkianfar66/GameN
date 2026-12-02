@@ -1,0 +1,633 @@
+{
+ "sheet": "FH",
+ "pieces": [
+  {
+   "grey": 20,
+   "name": "berth H1 blanket",
+   "step": 2,
+   "parts": [
+    "berth H1 blanket",
+    "berth H1 frame"
+   ],
+   "depthM": 2.04,
+   "px": 115313,
+   "bbox": [
+    0,
+    909,
+    339,
+    1411
+   ],
+   "visibleCentreX": 133,
+   "visibleCentreY": 1113,
+   "cutByEdge": true
+  },
+  {
+   "grey": 10,
+   "name": "berth H1 head",
+   "step": 2,
+   "parts": [
+    "berth H1 head unit",
+    "berth H1 pillow end"
+   ],
+   "depthM": 3.09,
+   "px": 41572,
+   "bbox": [
+    117,
+    652,
+    339,
+    914
+   ],
+   "visibleCentreX": 257,
+   "visibleCentreY": 783,
+   "cutByEdge": false
+  },
+  {
+   "grey": 60,
+   "name": "berth H3 blanket",
+   "step": 2,
+   "parts": [
+    "berth H3 blanket",
+    "berth H3 frame"
+   ],
+   "depthM": 3.77,
+   "px": 18670,
+   "bbox": [
+    321,
+    836,
+    450,
+    1026
+   ],
+   "visibleCentreX": 387,
+   "visibleCentreY": 925,
+   "cutByEdge": false
+  },
+  {
+   "grey": 50,
+   "name": "berth H3 head",
+   "step": 2,
+   "parts": [
+    "berth H3 head unit",
+    "berth H3 pillow end"
+   ],
+   "depthM": 4.82,
+   "px": 16603,
+   "bbox": [
+    339,
+    673,
+    447,
+    844
+   ],
+   "visibleCentreX": 395,
+   "visibleCentreY": 755,
+   "cutByEdge": false
+  },
+  {
+   "grey": 70,
+   "name": "berth H4 head",
+   "step": 2,
+   "parts": [
+    "berth H4 head unit",
+    "berth H4 pillow end"
+   ],
+   "depthM": 4.82,
+   "px": 16603,
+   "bbox": [
+    577,
+    673,
+    685,
+    844
+   ],
+   "visibleCentreX": 628,
+   "visibleCentreY": 755,
+   "cutByEdge": false
+  },
+  {
+   "grey": 80,
+   "name": "berth H4 blanket",
+   "step": 2,
+   "parts": [
+    "berth H4 blanket",
+    "berth H4 frame"
+   ],
+   "depthM": 3.77,
+   "px": 18671,
+   "bbox": [
+    574,
+    836,
+    703,
+    1026
+   ],
+   "visibleCentreX": 636,
+   "visibleCentreY": 925,
+   "cutByEdge": false
+  },
+  {
+   "grey": 30,
+   "name": "berth H2 head",
+   "step": 2,
+   "parts": [
+    "berth H2 head unit",
+    "berth H2 pillow end"
+   ],
+   "depthM": 3.09,
+   "px": 41572,
+   "bbox": [
+    685,
+    652,
+    907,
+    914
+   ],
+   "visibleCentreX": 766,
+   "visibleCentreY": 783,
+   "cutByEdge": false
+  },
+  {
+   "grey": 40,
+   "name": "berth H2 blanket",
+   "step": 2,
+   "parts": [
+    "berth H2 blanket",
+    "berth H2 frame"
+   ],
+   "depthM": 2.04,
+   "px": 115325,
+   "bbox": [
+    685,
+    909,
+    1024,
+    1411
+   ],
+   "visibleCentreX": 890,
+   "visibleCentreY": 1113,
+   "cutByEdge": true
+  }
+ ],
+ "shapes": [
+  {
+   "pieces": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "px": 204889,
+   "bbox": [
+    0,
+    646,
+    456,
+    1417
+   ],
+   "visibleCentreX": 210,
+   "cutByEdge": true,
+   "tall": 1.69
+  },
+  {
+   "pieces": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "px": 204902,
+   "bbox": [
+    568,
+    646,
+    1024,
+    1417
+   ],
+   "visibleCentreX": 813,
+   "cutByEdge": true,
+   "tall": 1.69
+  }
+ ],
+ "split": {
+  "berth H1 blanket": 20,
+  "berth H1 head": 10,
+  "berth H3 blanket": 60,
+  "berth H3 head": 50,
+  "berth H4 head": 70,
+  "berth H4 blanket": 80,
+  "berth H2 head": 30,
+  "berth H2 blanket": 40
+ },
+ "outlineShare": 0.2443,
+ "gaps": {
+  "berth H1 blanket / berth H1 head": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H1 blanket / berth H3 blanket": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H1 blanket / berth H3 head": {
+   "tightPx": 73,
+   "grownPx": 73
+  },
+  "berth H1 blanket / berth H4 head": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 blanket / berth H4 blanket": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 blanket / berth H2 head": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 blanket / berth H2 blanket": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 head / berth H3 blanket": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H1 head / berth H3 head": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H1 head / berth H4 head": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 head / berth H4 blanket": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 head / berth H2 head": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H1 head / berth H2 blanket": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H3 blanket / berth H3 head": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H3 blanket / berth H4 head": {
+   "tightPx": 127,
+   "grownPx": 115
+  },
+  "berth H3 blanket / berth H4 blanket": {
+   "tightPx": 124,
+   "grownPx": 112
+  },
+  "berth H3 blanket / berth H2 head": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H3 blanket / berth H2 blanket": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H3 head / berth H4 head": {
+   "tightPx": 130,
+   "grownPx": 118
+  },
+  "berth H3 head / berth H4 blanket": {
+   "tightPx": 127,
+   "grownPx": 115
+  },
+  "berth H3 head / berth H2 head": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H3 head / berth H2 blanket": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "berth H4 head / berth H4 blanket": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H4 head / berth H2 head": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H4 head / berth H2 blanket": {
+   "tightPx": 73,
+   "grownPx": 73
+  },
+  "berth H4 blanket / berth H2 head": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H4 blanket / berth H2 blanket": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "berth H2 head / berth H2 blanket": {
+   "tightPx": 0,
+   "grownPx": 0
+  }
+ },
+ "pieces3": [],
+ "shapes3": [],
+ "split3": {},
+ "outlineShare3": null,
+ "openingsTest": {
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px",
+  "minClearPx": 15,
+  "passed": true,
+  "openings": [
+   {
+    "name": "tall window",
+    "kind": "window",
+    "grey": 8,
+    "px": 16318,
+    "bbox": [
+     471,
+     589,
+     553,
+     788
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 19,
+    "clearOfStep3MaskPx": null,
+    "passes": true
+   },
+   {
+    "name": "wall ECG",
+    "kind": "screen",
+    "grey": 16,
+    "px": 7345,
+    "bbox": [
+     710,
+     561,
+     823,
+     626
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 20,
+    "clearOfStep3MaskPx": null,
+    "passes": true
+   },
+   {
+    "name": "drone dock",
+    "kind": "dock",
+    "grey": 24,
+    "px": 4414,
+    "bbox": [
+     451,
+     453,
+     573,
+     492
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 154,
+    "clearOfStep3MaskPx": null,
+    "passes": true
+   },
+   {
+    "name": "berth H1 monitor",
+    "kind": "screen",
+    "grey": 32,
+    "px": 5643,
+    "bbox": [
+     206,
+     675,
+     305,
+     732
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 29,
+    "passes": true
+   },
+   {
+    "name": "berth H1 status plate",
+    "kind": "plate",
+    "grey": 40,
+    "px": 1863,
+    "bbox": [
+     195,
+     744,
+     276,
+     767
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 20,
+    "passes": true
+   },
+   {
+    "name": "berth H1 status lamp",
+    "kind": "lamp",
+    "grey": 48,
+    "px": 399,
+    "bbox": [
+     287,
+     746,
+     308,
+     765
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 59,
+    "passes": true
+   },
+   {
+    "name": "berth H1 bed light",
+    "kind": "lamp",
+    "grey": 56,
+    "px": 568,
+    "bbox": [
+     220,
+     656,
+     291,
+     664
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 10,
+    "passes": true
+   },
+   {
+    "name": "berth H2 monitor",
+    "kind": "screen",
+    "grey": 64,
+    "px": 5643,
+    "bbox": [
+     719,
+     675,
+     818,
+     732
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 29,
+    "passes": true
+   },
+   {
+    "name": "berth H2 status plate",
+    "kind": "plate",
+    "grey": 72,
+    "px": 1886,
+    "bbox": [
+     708,
+     744,
+     790,
+     767
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 59,
+    "passes": true
+   },
+   {
+    "name": "berth H2 status lamp",
+    "kind": "lamp",
+    "grey": 80,
+    "px": 399,
+    "bbox": [
+     801,
+     746,
+     822,
+     765
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 27,
+    "passes": true
+   },
+   {
+    "name": "berth H2 bed light",
+    "kind": "lamp",
+    "grey": 88,
+    "px": 568,
+    "bbox": [
+     733,
+     656,
+     804,
+     664
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 10,
+    "passes": true
+   },
+   {
+    "name": "berth H3 monitor",
+    "kind": "screen",
+    "grey": 96,
+    "px": 2508,
+    "bbox": [
+     361,
+     688,
+     427,
+     726
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 21,
+    "passes": true
+   },
+   {
+    "name": "berth H3 status plate",
+    "kind": "plate",
+    "grey": 104,
+    "px": 810,
+    "bbox": [
+     354,
+     734,
+     408,
+     749
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 44,
+    "passes": true
+   },
+   {
+    "name": "berth H3 status lamp",
+    "kind": "lamp",
+    "grey": 112,
+    "px": 182,
+    "bbox": [
+     415,
+     735,
+     429,
+     748
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 23,
+    "passes": true
+   },
+   {
+    "name": "berth H3 bed light",
+    "kind": "lamp",
+    "grey": 120,
+    "px": 288,
+    "bbox": [
+     370,
+     675,
+     418,
+     681
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 8,
+    "passes": true
+   },
+   {
+    "name": "berth H4 monitor",
+    "kind": "screen",
+    "grey": 128,
+    "px": 2508,
+    "bbox": [
+     597,
+     688,
+     663,
+     726
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 21,
+    "passes": true
+   },
+   {
+    "name": "berth H4 status plate",
+    "kind": "plate",
+    "grey": 136,
+    "px": 810,
+    "bbox": [
+     590,
+     734,
+     644,
+     749
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 18,
+    "passes": true
+   },
+   {
+    "name": "berth H4 status lamp",
+    "kind": "lamp",
+    "grey": 144,
+    "px": 182,
+    "bbox": [
+     651,
+     735,
+     665,
+     748
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 59,
+    "passes": true
+   },
+   {
+    "name": "berth H4 bed light",
+    "kind": "lamp",
+    "grey": 152,
+    "px": 282,
+    "bbox": [
+     606,
+     675,
+     653,
+     681
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 8,
+    "passes": true
+   }
+  ]
+ },
+ "expected": {
+  "s2": {
+   "maskedShare": 0.2605,
+   "rawMaskAlpha": "e97db722d83bda199ae86e3118f799ed12496c3b0a6f3f54f398b12b8823c0d3"
+  }
+ }
+}

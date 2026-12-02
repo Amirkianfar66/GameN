@@ -1,0 +1,108 @@
+{
+ "what": "the skylight masks, and the held ambient sources against the repository",
+ "commit": "4955301a",
+ "branch": "claude/designer-room-scene",
+ "views": {
+  "A": {
+   "file": "mask-skylight.png",
+   "sha256": "8372fd1e0a933b302051201cad88aee1351c70f74ae019a685bba1527daa1baf",
+   "derived": false,
+   "pixels": 213318,
+   "box": [
+    377,
+    0,
+    1024,
+    408
+   ],
+   "openings": "9f48553a2be40b5b1f6590c866ca0720d8793b60b6547b5aa9f037283f21a0fb",
+   "derivedPixels": 212654,
+   "differ": 1188
+  },
+  "B": {
+   "file": "mask-skylight.png",
+   "sha256": "faaae57775acb9f38acf0edd77085de2977db1723abc1c99eef6e5796b86b4d8",
+   "derived": false,
+   "pixels": 225625,
+   "box": [
+    255,
+    0,
+    1024,
+    386
+   ],
+   "openings": "0c2ecf5dc01e5cba520276f0c026255a4c06f88b52694d90a83f542932ba698a",
+   "derivedPixels": 225721,
+   "differ": 106
+  },
+  "C": {
+   "file": "mask-skylight.png",
+   "sha256": "b1f9f5d9b147b25d8263a48163e1d9031265512b3284ea51c04540b7787d1588",
+   "derived": false,
+   "pixels": 246010,
+   "box": [
+    206,
+    0,
+    1024,
+    397
+   ],
+   "openings": "209f9e9a8b68c043ec69a129047e3691086421feed28de3e914c4832c28112d8",
+   "derivedPixels": 245513,
+   "differ": 1165
+  },
+  "D": {
+   "file": "mask-skylight.png",
+   "sha256": "e1c005d1a211253e8156f10870807f52f835d596b072be26256029c769afc8ee",
+   "derived": false,
+   "pixels": 209023,
+   "box": [
+    329,
+    0,
+    1024,
+    383
+   ],
+   "openings": "530f8c59c8fcfafbb4e220b617d40d4b930b8eab75d0b7279912ae50b0cc817b",
+   "derivedPixels": 209305,
+   "differ": 1150
+  },
+  "E": {
+   "file": "mask-skylight.png",
+   "sha256": "e3a6b5fbfdf48f740a3a212da671a0b2db07793a003fbea29e5f653a2930a827",
+   "derived": false,
+   "pixels": 252007,
+   "box": [
+    289,
+    0,
+    1024,
+    431
+   ],
+   "openings": "2d823aa836c08aad81248d1fa7bc4a190fd2c5c69b6e04af6100920af19736ae",
+   "derivedPixels": 251983,
+   "differ": 482
+  }
+ },
+ "held": [
+  {
+   "path": "design/phone-ui/components/room-scene/ambient.mjs",
+   "repo": "ac73c36c4be4e46533c9d41fa4529e4a9e8ceaa4",
+   "copy": "ac73c36c4be4e46533c9d41fa4529e4a9e8ceaa4",
+   "same": true
+  },
+  {
+   "path": "design/phone-ui/components/room-scene/ambient.css",
+   "repo": "6326f01835ecf8fe43bbb5b45c966e1da4152400",
+   "copy": "6326f01835ecf8fe43bbb5b45c966e1da4152400",
+   "same": true
+  },
+  {
+   "path": "apps/game/hosted/board-v2-drawing/lighting.mjs",
+   "repo": "5f6d8f2967e628b6b602d4a26dd37332b4d9cf2e",
+   "copy": "5f6d8f2967e628b6b602d4a26dd37332b4d9cf2e",
+   "same": true
+  },
+  {
+   "path": "apps/game/hosted/board-v2-drawing/scene-kit.mjs",
+   "repo": "c4f8adb4d16cb94c434fd0d44d5291fd0873688f",
+   "copy": "c4f8adb4d16cb94c434fd0d44d5291fd0873688f",
+   "same": true
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "paceMps": 1.2,
+ "longWalkM": 2.5,
+ "views": {
+  "A": {
+   "eatAt": [
+    -1.297,
+    0.523
+   ],
+   "eatNote": "",
+   "walks": [
+    {
+     "id": "c7",
+     "who": "Juno",
+     "lengthM": 2.91,
+     "sheetSeconds": 2.43,
+     "drawings": 27,
+     "seconds": 2.25,
+     "shownThere": 20,
+     "shownBack": 20,
+     "bites": 1,
+     "leaves": [
+      "right"
+     ]
+    },
+    {
+     "id": "c3",
+     "who": "Lyra",
+     "lengthM": 2.65,
+     "sheetSeconds": 2.21,
+     "drawings": 24,
+     "seconds": 2,
+     "shownThere": 20,
+     "shownBack": 20,
+     "bites": 1,
+     "leaves": [
+      "right"
+     ]
+    },
+    {
+     "id": "c4",
+     "who": "Atlas",
+     "lengthM": 2.85,
+     "sheetSeconds": 2.38,
+     "drawings": 27,
+     "seconds": 2.25,
+     "shownThere": 6,
+     "shownBack": 7,
+     "bites": 1,
+     "leaves": []
+    },
+    {
+     "id": "c1",
+     "who": "Vega",
+     "lengthM": 2.19,
+     "sheetSeconds": 1.83,
+     "drawings": 21,
+     "seconds": 1.75,
+     "shownThere": 17,
+     "shownBack": 17,
+     "bites": 2,
+     "leaves": [
+      "right"
+     ]
+    }
+   ]
+  },
+  "B": {
+   "eatAt": [
+    -1.297,
+    0.873
+   ],
+   "eatNote": "Atlas's bench and the unit on it stand 0.35 m north in this view",
+   "walks": [
+    {
+     "id": "c8",
+     "who": "Mira",
+     "lengthM": 0.85,
+     "sheetSeconds": 0.71,
+     "drawings": 9,
+     "seconds": 0.75,
+     "shownThere": 9,
+     "shownBack": 9,
+     "bites": 2,
+     "leaves": []
+    },
+    {
+     "id": "c3",
+     "who": "Lyra",
+     "lengthM": 2.75,
+     "sheetSeconds": 2.29,
+     "drawings": 27,
+     "seconds": 2.25,
+     "shownThere": 22,
+     "shownBack": 22,
+     "bites": 1,
+     "leaves": []
+    },
+    {
+     "id": "c4",
+     "who": "Atlas",
+     "lengthM": 2.85,
+     "sheetSeconds": 2.38,
+     "drawings": 27,
+     "seconds": 2.25,
+     "shownThere": 27,
+     "shownBack": 27,
+     "bites": 1,
+     "leaves": []
+    },
+    {
+     "id": "c1",
+     "who": "Vega",
+     "lengthM": 1.88,
+     "sheetSeconds": 1.57,
+     "drawings": 18,
+     "seconds": 1.5,
+     "shownThere": 18,
+     "shownBack": 18,
+     "bites": 2,
+     "leaves": []
+    }
+   ]
+  },
+  "C": {
+   "eatAt": [
+    -1.297,
+    0.523
+   ],
+   "eatNote": "",
+   "walks": [
+    {
+     "id": "c8",
+     "who": "Mira",
+     "lengthM": 1.1,
+     "sheetSeconds": 0.92,
+     "drawings": 12,
+     "seconds": 1,
+     "shownThere": 12,
+     "shownBack": 12,
+     "bites": 2,
+     "leaves": []
+    },
+    {
+     "id": "c7",
+     "who": "Juno",
+     "lengthM": 2.07,
+     "sheetSeconds": 1.73,
+     "drawings": 21,
+     "seconds": 1.75,
+     "shownThere": 21,
+     "shownBack": 21,
+     "bites": 2,
+     "leaves": []
+    },
+    {
+     "id": "c4",
+     "who": "Atlas",
+     "lengthM": 2.85,
+     "sheetSeconds": 2.38,
+     "drawings": 27,
+     "seconds": 2.25,
+     "shownThere": 27,
+     "shownBack": 27,
+     "bites": 1,
+     "leaves": []
+    },
+    {
+     "id": "c1",
+     "who": "Vega",
+     "lengthM": 2.19,
+     "sheetSeconds": 1.83,
+     "drawings": 21,
+     "seconds": 1.75,
+     "shownThere": 14,
+     "shownBack": 14,
+     "bites": 2,
+     "leaves": []
+    }
+   ]
+  },
+  "D": {
+   "eatAt": [
+    -1.787,
+    0.653
+   ],
+   "eatNote": "in this view only, the eating spot is 0.51 m from the shared one (toward 285°), out of the frame on both phones while they eat (the Lead, 18 November); this view never draws the unit, which stands on Atlas's own bench",
+   "walks": [
+    {
+     "id": "c8",
+     "who": "Mira",
+     "lengthM": 1.18,
+     "sheetSeconds": 0.98,
+     "drawings": 12,
+     "seconds": 1,
+     "shownThere": 9,
+     "shownBack": 9,
+     "bites": 2,
+     "leaves": [
+      "left"
+     ]
+    },
+    {
+     "id": "c7",
+     "who": "Juno",
+     "lengthM": 3.49,
+     "sheetSeconds": 2.91,
+     "drawings": 33,
+     "seconds": 2.75,
+     "shownThere": 18,
+     "shownBack": 18,
+     "bites": 1,
+     "leaves": []
+    },
+    {
+     "id": "c3",
+     "who": "Lyra",
+     "lengthM": 3.14,
+     "sheetSeconds": 2.62,
+     "drawings": 30,
+     "seconds": 2.5,
+     "shownThere": 28,
+     "shownBack": 28,
+     "bites": 1,
+     "leaves": [
+      "left"
+     ]
+    },
+    {
+     "id": "c1",
+     "who": "Vega",
+     "lengthM": 2.64,
+     "sheetSeconds": 2.2,
+     "drawings": 24,
+     "seconds": 2,
+     "shownThere": 22,
+     "shownBack": 22,
+     "bites": 1,
+     "leaves": [
+      "left"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "eatAt": [
+    -1.297,
+    0.523
+   ],
+   "eatNote": "",
+   "walks": [
+    {
+     "id": "c8",
+     "who": "Mira",
+     "lengthM": 1.19,
+     "sheetSeconds": 0.99,
+     "drawings": 12,
+     "seconds": 1,
+     "shownThere": 0,
+     "shownBack": 0,
+     "bites": 2,
+     "leaves": []
+    },
+    {
+     "id": "c7",
+     "who": "Juno",
+     "lengthM": 2.91,
+     "sheetSeconds": 2.43,
+     "drawings": 27,
+     "seconds": 2.25,
+     "shownThere": 25,
+     "shownBack": 25,
+     "bites": 1,
+     "leaves": [
+      "right"
+     ]
+    },
+    {
+     "id": "c3",
+     "who": "Lyra",
+     "lengthM": 2.66,
+     "sheetSeconds": 2.22,
+     "drawings": 24,
+     "seconds": 2,
+     "shownThere": 21,
+     "shownBack": 21,
+     "bites": 1,
+     "leaves": [
+      "right"
+     ]
+    },
+    {
+     "id": "c4",
+     "who": "Atlas",
+     "lengthM": 2.42,
+     "sheetSeconds": 2.02,
+     "drawings": 24,
+     "seconds": 2,
+     "shownThere": 21,
+     "shownBack": 21,
+     "bites": 2,
+     "leaves": [
+      "right"
+     ]
+    }
+   ]
+  }
+ }
+}

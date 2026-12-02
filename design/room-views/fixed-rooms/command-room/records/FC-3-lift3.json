@@ -1,0 +1,32 @@
+{
+ "view": "FC",
+ "step": 3,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "start": {
+  "pinnedStart": "FC-2c",
+  "isThePinnedStart": true
+ },
+ "pieces": {
+  "food capsule": {
+   "file": "FC-3-food-capsule.png",
+   "sha256": "1dc09815b2c62646982986e5efed76a71a199cdfbd4bd2be2e19ee348a7a088a",
+   "px": 1182,
+   "x": [
+    820,
+    864
+   ],
+   "y": [
+    789,
+    827
+   ],
+   "shareOfItsOutline": 0.9712
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0058,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FC-3-lift3.json",
+  "originalSha256": "9e07f97cedd1c3758c7a886479092151a7c94fc843ab52b290512f0aa43bd9b5",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

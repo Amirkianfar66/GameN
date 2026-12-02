@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>head sheet</title>
+<style>html, body { margin: 0; background: #4A3350; } #solo { position: relative; overflow: hidden; }</style>
+<div id="solo"></div>
+<script type="module">
+  // One drawing of a walk on a plain ground at a phone's scale, with the head it has today or a sketched one: for
+  // the head sketch sheet. A tool's page: nothing here is published.
+  import {planWalk, drawEntry, placeOn} from '../module/room-b-views/walker.mjs';
+  import {VIEW} from '../module/room-b-people/draw.mjs';
+  import {crew, head as headDrawing} from '../module/room-b-people/lib.mjs';
+  import {feetOf, viewed} from '../module/room-b-visit/walk.mjs';
+  import {cameraOf} from '../module/room-b-views/camera.mjs';
+  import {SKETCHED_HEADS} from '../module/room-b-views/heads-more.mjs';
+
+  const plans = new Map();
+  const planOf = (view, id, way) => { const key = `${view}|${id}|${way}`; if (!plans.has(key)) plans.set(key, planWalk(view, id, way)); return plans.get(key); };
+  const svg = (part, {feet, unit}) => {
+    const [bx, by, bw, bh] = VIEW.box, [ax, ay] = VIEW.anchor;
+    return `<svg viewBox="${VIEW.box.join(' ')}" style="position:absolute;display:block;overflow:visible;left:${feet[0] - (ax - bx) * unit}px;top:${feet[1] - (ay - by) * unit}px;width:${bw * unit}px;height:${bh * unit}px"><defs>${part.defs}</defs><g transform="${VIEW.mirror}">${part.body}</g></svg>`;
+  };
+  window.sheet = {
+    /** The drawings of a walk, in numbers. */
+    list(view, id, way) { return planOf(view, id, way).drawings.map((d, k) => ({k, drawing: d.drawing, seen: d.seen, depth: d.depth, inFrame: d.inFrame})); },
+    /**
+     * Puts one drawing of a walk on the stage of a phone, on a plain ground. head: 'today' (the head the page draws
+     * now) or 'sketch' (the sketched head turned as the body is). Returns where the figure's box is on the stage.
+     */
+    show({view, id, way, k, head = 'today', phone = '390x844'}) {
+      const d = {...planOf(view, id, way).drawings[k]}, st = cameraOf(view).stage(phone);
+      if (head === 'sketch') {
+        // The sketched head, turned with the body: a head held in three dimensions and drawn for the angle it is seen at.
+        d.pose = {...d.pose, head: {kind: 'turned', yaw: 0, pitch: 0}, skull: [0, d.pose.neck[1] + 26.2, d.pose.neck[2] + 7.2]};
+        d.v = viewed(d.pose, d.seen, {distance: d.distance, off: d.off});
+        d.heads = SKETCHED_HEADS;
+      }
+      const drawn = drawEntry(id, d, {prefix: `hs-${head}`, art: null}), at = placeOn(view, phone, d.at);
+      const solo = document.getElementById('solo');
+      solo.style.width = `${st.width}px`;
+      solo.style.height = `${st.height}px`;
+      solo.style.background = `linear-gradient(#3A2848 0, #46305A ${st.hy}px, #573C63 ${st.hy}px, #6B4A6E 100%)`;
+      solo.innerHTML = svg(drawn.shadow, at) + svg(drawn.figure, at);
+      return {feet: at.feet, unit: at.unit, box: [at.feet[0] - 46 * at.unit, at.feet[1] - 250 * at.unit, at.feet[0] + 46 * at.unit, at.feet[1] + 8 * at.unit], seen: d.seen, depth: d.depth};
+    },
+    crew: id => crew.CREW[id],
+  };
+</script>

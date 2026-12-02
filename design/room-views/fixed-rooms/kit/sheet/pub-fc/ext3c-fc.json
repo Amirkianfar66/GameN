@@ -1,0 +1,188 @@
+{
+ "sheet": "FC",
+ "version": 6,
+ "on": "FC-3c's traced outlines (composite-FC3c.json)",
+ "picture": "50b232d57f2f5b448838f4398d89069e3b8d524ca724b9b2d9ea8d6b1304dd1f",
+ "lensAgainstTheConsoleTop": {
+  "flat": {
+   "continuousPx": 9.64,
+   "lensPoint": [
+    833.72,
+    784.5
+   ],
+   "edgePoint": [
+    838.17,
+    775.95
+   ]
+  },
+  "slopedCorner": {
+   "continuousPx": 6.61,
+   "lensPoint": [
+    844.0,
+    793.22
+   ],
+   "edgePoint": [
+    849.95,
+    790.35
+   ]
+  },
+  "leadMeasurePx": 5.8,
+  "needPx": 10,
+  "passes": false,
+  "departure": "the lens as painted (the Lead, about 19:11 UTC: option (i)): it sits inside the face's own frame, as a lens set high on a panel would; moving it would put its edge on the face's left ink and 1 px above the plate"
+ },
+ "clearances": [
+  {
+   "part": "plate",
+   "against": "window",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 83.0,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "console screen 1",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 513.4,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "console screen 2",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 401.4,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "console screen 3",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 124.5,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "console screen 4",
+   "leadMeasurePx": 16.5,
+   "continuousPx": 16.8,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "console keys",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 255.7,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "chart table",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 137.4,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "chair, left",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 571.5,
+   "passes": true
+  },
+  {
+   "part": "plate",
+   "against": "chair, right",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 62.4,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "window",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 69.5,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "console screen 1",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 513.0,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "console screen 2",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 401.0,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "console screen 3",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 126.7,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "console screen 4",
+   "leadMeasurePx": 19.9,
+   "continuousPx": 20.3,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "console keys",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 256.8,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "chart table",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 156.2,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "chair, left",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 577.5,
+   "passes": true
+  },
+  {
+   "part": "lens",
+   "against": "chair, right",
+   "leadMeasurePx": "> 48",
+   "continuousPx": 93.4,
+   "passes": true
+  }
+ ],
+ "screen4": {
+  "plate": {
+   "leadMeasurePx": 16.5,
+   "continuousPx": 16.8,
+   "passes": true
+  },
+  "lens": {
+   "leadMeasurePx": 19.9,
+   "continuousPx": 20.3,
+   "passes": true
+  }
+ },
+ "inside": {
+  "hatchInThePlatePx": 0,
+  "hatchRule": "a hatch pixel lies in the plate where its centre's signed distance to the plate's outline is 0 or more (the composite paints it wholly from the raw); row 829's centres lie on the cut (0)",
+  "lensInTheConsolePx": 0,
+  "plateInTheConsolePx": 0,
+  "lensToConsoleOutlinePx": 6.61,
+  "plateToConsoleOutlinePx": 1.05,
+  "lensToPlatePx": 4.2
+ },
+ "paintedLines": "no new run: the lens and the plate lie inside the console's traced outline, so the pieces' union is FC-2c's and ext2c-fc.json stands",
+ "passed": true,
+ "departures": [
+  "the lens against the console top edge (recorded): 9.64 px from the flat top edge and 6.61 px from the sloped corner, against 10"
+ ]
+}

@@ -1,0 +1,543 @@
+{
+ "rooms": {
+  "FC": {
+   "plate": {
+    "file": "img/fc/FC-3c.png",
+    "name": "FC-3c",
+    "sha256": "3e1cf3e24a42b4503d48f294f3528fdb011d57bad08292497488baf7ee23f750",
+    "pixelsSha256": "50b232d57f2f5b448838f4398d89069e3b8d524ca724b9b2d9ea8d6b1304dd1f",
+    "bytes": 2579206,
+    "sourceSha256": "3e6b872c051e53f537adb92b86e0680e658afc10e54c1a41caa62d49b5455d9f",
+    "reencoded": 4
+   },
+   "layers": {
+    "console-bank": {
+     "file": "img/fc/layer-console-bank.png",
+     "name": "console bank",
+     "step": 2,
+     "box": [
+      150,
+      768,
+      874,
+      917
+     ],
+     "alphaPx": 93026,
+     "alphaSha256": "dda5a2cbe79fca76e94787f85ec6407d26bcc56dbf1bb6ad871218c9adad90d0",
+     "lift": {
+      "record": "fc-l2-lift.json",
+      "file": "fc-l2-console-bank.png",
+      "sha256": "1dc2ab8ec40a853ea6585d06cb9fc48fd04ad889d5271af0702694f847a82b5b",
+      "kept": "FC-2c",
+      "shareOfItsOutline": 0.9972
+     },
+     "sha256": "01434f5afd223f2f22dc97a60cdb90c5e0522bbc7b546db6208436689fd1c80e",
+     "bytes": 204666,
+     "reencoded": null
+    },
+    "food-capsule": {
+     "file": "img/fc/layer-food-capsule.png",
+     "name": "food capsule",
+     "step": 3,
+     "box": [
+      820,
+      783,
+      867,
+      830
+     ],
+     "alphaPx": 1380,
+     "alphaSha256": "66c2f701ef1cac9dfc7bf4fc086bc4605b36262a47e7eb2fe20f3f4239c21ee2",
+     "lift": {
+      "record": "fc-l3-lift3.json",
+      "file": "fc-l3-food-capsule.png",
+      "sha256": "3e6ce395b822511596abc881fc1af0465b862924e00fb1e1f8c6bd667c0506bf",
+      "kept": "FC-3c",
+      "shareOfItsOutline": 0.8567
+     },
+     "sha256": "566f6fd8f8b93629141aa073fef85b326db12a2fa63ce04529774107e2ddc568",
+     "bytes": 6190,
+     "reencoded": null
+    },
+    "chart-table": {
+     "file": "img/fc/layer-chart-table.png",
+     "name": "chart table",
+     "step": 2,
+     "box": [
+      267,
+      886,
+      748,
+      1179
+     ],
+     "alphaPx": 88344,
+     "alphaSha256": "01cb53b49d6825aaebe8416ea6597c7f4e31be5fbf42fcf9586caff32a5e1762",
+     "lift": {
+      "record": "fc-l2-lift.json",
+      "file": "fc-l2-chart-table.png",
+      "sha256": "962eb41c90a1afa874e8b1b0474e7547160fae21a3185a8cc61dc42949588b0d",
+      "kept": "FC-2c",
+      "shareOfItsOutline": 0.9993
+     },
+     "sha256": "2a32c5f215f19dccf055c2c603c91e3ed2aeaa9490f9700cd9d67b996316ea85",
+     "bytes": 279700,
+     "reencoded": null
+    },
+    "chair-left": {
+     "file": "img/fc/layer-chair-left.png",
+     "name": "chair, left",
+     "step": 2,
+     "box": [
+      106,
+      888,
+      296,
+      1175
+     ],
+     "alphaPx": 25167,
+     "alphaSha256": "3abafc9cb6b887330e497ca0897bbe2187a8c665528ba1cff44097a49b07e68f",
+     "lift": {
+      "record": "fc-l2-lift.json",
+      "file": "fc-l2-chair-left.png",
+      "sha256": "8456b59493e9d806445dec27c29e49feaa6aa169d1857dc3433e723c786ab368",
+      "kept": "FC-2c",
+      "shareOfItsOutline": 0.9939
+     },
+     "sha256": "53ca04dfc9570e11dca4a7fee016b74cda31287bdb7cc8ad8fc389314df66785",
+     "bytes": 118337,
+     "reencoded": null
+    },
+    "chair-right": {
+     "file": "img/fc/layer-chair-right.png",
+     "name": "chair, right",
+     "step": 2,
+     "box": [
+      719,
+      888,
+      913,
+      1175
+     ],
+     "alphaPx": 25165,
+     "alphaSha256": "9ef6802a510c987e102ff9b9aafaa4185911c367bef5b089923f1b8174f64b37",
+     "lift": {
+      "record": "fc-l2-lift.json",
+      "file": "fc-l2-chair-right.png",
+      "sha256": "4379fbfae4f134e05bac4165c28aa8502e6d073320342329b604bd04bef9d70e",
+      "kept": "FC-2c",
+      "shareOfItsOutline": 0.9937
+     },
+     "sha256": "e91721f785682e990527f099e6f76068ee88910b6c4a82cdaafbb208db131dc6",
+     "bytes": 120774,
+     "reencoded": null
+    }
+   },
+   "people": {
+    "C1": {
+     "file": "img/people/command-room-C1.png",
+     "sha256": "2806f92f746c1cbee80f42a095d43f2c5d9532e69e9e7bad05ccf14627e88a0b",
+     "bytes": 86906,
+     "standIn": true,
+     "sourceSha256": "2806f92f746c1cbee80f42a095d43f2c5d9532e69e9e7bad05ccf14627e88a0b",
+     "reencoded": null
+    }
+   }
+  },
+  "FH": {
+   "plate": {
+    "file": "img/fh/FH-2c.png",
+    "name": "FH-2c",
+    "sha256": "c1a4094ea404c6dc442e80e905f403780e3a5840fb01ad89baae710c30e1105d",
+    "pixelsSha256": "9b1bb05c69b4b8956d65a2fa4b0774a9dc89e8ede2110c2f340bc3ddf8508276",
+    "bytes": 2350628,
+    "sourceSha256": "c1a4094ea404c6dc442e80e905f403780e3a5840fb01ad89baae710c30e1105d",
+    "reencoded": null
+   },
+   "layers": {
+    "berth-H1-head": {
+     "file": "img/fh/layer-berth-H1-head.png",
+     "name": "berth H1 head",
+     "step": 2,
+     "box": [
+      0,
+      698,
+      314,
+      1032
+     ],
+     "alphaPx": 69308,
+     "alphaSha256": "b0d23efb968d542125762c0ebc19dc9e0df9abc7fd7630a505b0014788ba873a",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H1-head.png",
+      "sha256": "2f7313251ee1f8cf931446eb7ea4063d37deb0f867dcbb4c0da93567ea4c545f",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9952
+     },
+     "sha256": "4c09f6019b9a08abfdaa60ae538c621cd03ff34d1fb32c96eb2aa24c5efa181f",
+     "bytes": 191382,
+     "reencoded": null
+    },
+    "berth-H1-blanket": {
+     "file": "img/fh/layer-berth-H1-blanket.png",
+     "name": "berth H1 blanket",
+     "step": 2,
+     "box": [
+      0,
+      1022,
+      314,
+      1412
+     ],
+     "alphaPx": 99084,
+     "alphaSha256": "c53624661e1e65adaea141bb2c0b0800f28ab53aa28510b9f167a6e9090a0c6f",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H1-blanket.png",
+      "sha256": "3886a38eefce488cc65f51af4a47941009c65b6f51393df71ed1855172fbd73e",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9821
+     },
+     "sha256": "2a8c5f91a83a9cb906fa4eb194963978f5ce92b22b696be077c1dd15ccf0ad32",
+     "bytes": 220068,
+     "reencoded": null
+    },
+    "berth-H2-head": {
+     "file": "img/fh/layer-berth-H2-head.png",
+     "name": "berth H2 head",
+     "step": 2,
+     "box": [
+      711,
+      698,
+      1024,
+      1034
+     ],
+     "alphaPx": 70090,
+     "alphaSha256": "85f0ba3b298f22ca2a3258eed261c65ecd2a513c04e55f99dc624fdeac8d6a63",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H2-head.png",
+      "sha256": "2ce3e91d0b76bb1cbf05dd1b03b23cc30ea25063a27c4a4b744600cd8309137d",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9964
+     },
+     "sha256": "401354eb194fc945ebb84579d774421a0bab37acd25762706d5a0cc5b95bab05",
+     "bytes": 191413,
+     "reencoded": null
+    },
+    "berth-H2-blanket": {
+     "file": "img/fh/layer-berth-H2-blanket.png",
+     "name": "berth H2 blanket",
+     "step": 2,
+     "box": [
+      709,
+      1020,
+      1024,
+      1409
+     ],
+     "alphaPx": 95862,
+     "alphaSha256": "0ef4653856d285bc7899b1cb726be06ea467d2b803c2cdf8b64d4c37a03fc3e7",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H2-blanket.png",
+      "sha256": "1bee2c79934d8241348244e55fcb0b4d1637167985018ced2bf4c39a25f657ad",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.994
+     },
+     "sha256": "d4dfc66eb98f72f1638e5a59eab0ca12d728b5b94f82e91ebfa847d42e987b44",
+     "bytes": 220551,
+     "reencoded": null
+    },
+    "berth-H3-head": {
+     "file": "img/fh/layer-berth-H3-head.png",
+     "name": "berth H3 head",
+     "step": 2,
+     "box": [
+      261,
+      669,
+      446,
+      882
+     ],
+     "alphaPx": 30309,
+     "alphaSha256": "cb62628c96065f5432ed2af9dd7670455ae4e2ff817da5d9dc1c91cbb50d490c",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H3-head.png",
+      "sha256": "dfd11708f19d1627f6a421043abb8afb46cd3e9410523f86b5d79115ebdf8db8",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9989
+     },
+     "sha256": "fed4b0069d0680ffb0fb39193b79e0d5e544572e484c6ab6c7683ea964dbd851",
+     "bytes": 73199,
+     "reencoded": null
+    },
+    "berth-H3-blanket": {
+     "file": "img/fh/layer-berth-H3-blanket.png",
+     "name": "berth H3 blanket",
+     "step": 2,
+     "box": [
+      244,
+      867,
+      445,
+      1017
+     ],
+     "alphaPx": 21303,
+     "alphaSha256": "e624f4c27c4786fba06327132771ff9e6b3508de5cf245ac4931278c1f62dc62",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H3-blanket.png",
+      "sha256": "67ee07ec1e52575bf75eeffe3289a25151713a42432e9920fdefaa3541c29f98",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9996
+     },
+     "sha256": "e0c86582da4c5a2c00bc1fa1a3a284a81d24de45fa66092925e0e5de9da15e2b",
+     "bytes": 63168,
+     "reencoded": null
+    },
+    "berth-H4-head": {
+     "file": "img/fh/layer-berth-H4-head.png",
+     "name": "berth H4 head",
+     "step": 2,
+     "box": [
+      579,
+      668,
+      766,
+      880
+     ],
+     "alphaPx": 30326,
+     "alphaSha256": "57550d0919145e22c17a8a386698e297a2c73ea13ed88f4ad75f5bdf5fa61bba",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H4-head.png",
+      "sha256": "7065fb9aa3d4166286ce4dbb2df52676b65c0e3f66d1a2c184a488ad094e0724",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9987
+     },
+     "sha256": "4269c85699872d2e61f07818557690d46788071d470bc5992c4df71ac0462ddf",
+     "bytes": 72431,
+     "reencoded": null
+    },
+    "berth-H4-blanket": {
+     "file": "img/fh/layer-berth-H4-blanket.png",
+     "name": "berth H4 blanket",
+     "step": 2,
+     "box": [
+      579,
+      872,
+      785,
+      1017
+     ],
+     "alphaPx": 21525,
+     "alphaSha256": "874d5ebb533237e59256ccc343251b3158ed78781019585dadd01685bd029b23",
+     "lift": {
+      "record": "fh-l2-lift.json",
+      "file": "fh-l2-berth-H4-blanket.png",
+      "sha256": "c62b2add033e31115f182d02b71a4289a128e17a20a39feee6912bf45dddfb43",
+      "kept": "FH-2c",
+      "shareOfItsOutline": 0.9993
+     },
+     "sha256": "0a386bdfdc44a1ff40f2b1388ad557b8af32da9d5d4e43e83f085077425ef6ce",
+     "bytes": 63094,
+     "reencoded": null
+    }
+   },
+   "people": {
+    "H1": {
+     "file": "img/people/hospital-H1.png",
+     "sha256": "0fb104b6608d49eca1ad8bfe5ee90c484d2e8ee77fdecb5edf9b534e49d0467a",
+     "bytes": 67443,
+     "standIn": true,
+     "sourceSha256": "0fb104b6608d49eca1ad8bfe5ee90c484d2e8ee77fdecb5edf9b534e49d0467a",
+     "reencoded": null
+    },
+    "H2": {
+     "file": "img/people/hospital-H2.png",
+     "sha256": "aeb3c79611c6b473d5847c5be65ce42ec3adace88681fe9fb5065687217bee63",
+     "bytes": 78270,
+     "standIn": true,
+     "sourceSha256": "e80c4bc304935b1c9852deca632b8b763d38e0e01ec4e7c104c4b5b631344a63",
+     "reencoded": 9
+    },
+    "H3": {
+     "file": "img/people/hospital-H3.png",
+     "sha256": "474f3b66cb41ceb2fdead2683698662df3f8f57008d501615759560c3517f75d",
+     "bytes": 83676,
+     "standIn": true,
+     "sourceSha256": "474f3b66cb41ceb2fdead2683698662df3f8f57008d501615759560c3517f75d",
+     "reencoded": null
+    },
+    "H4": {
+     "file": "img/people/hospital-H4.png",
+     "sha256": "6991a4605bfc9ab22365071e40078fa4e0f13cda9111ec3a195bb906137fb2b6",
+     "bytes": 67159,
+     "standIn": true,
+     "sourceSha256": "6991a4605bfc9ab22365071e40078fa4e0f13cda9111ec3a195bb906137fb2b6",
+     "reencoded": null
+    }
+   }
+  },
+  "FJ": {
+   "plate": {
+    "file": "img/fj/FJ-3c.png",
+    "name": "FJ-3c",
+    "sha256": "ba9e48b6cc2ff14d05c238b56e96dcd1b2e21bf044d0cacb7c80c8620ff7118b",
+    "pixelsSha256": "2344ab50bd49b9a77e6ba2c11c6207fea8a9fe9160822341c83fcd4b20e4e18c",
+    "bytes": 2676871,
+    "sourceSha256": "861b357f1ef44f725cbc00fdadcdebb0862f6e61b61ee59b5eec20fc1028207e",
+    "reencoded": 4
+   },
+   "layers": {
+    "ration-hatch": {
+     "file": "img/fj/layer-ration-hatch.png",
+     "name": "ration hatch",
+     "step": 3,
+     "box": [
+      746,
+      673,
+      801,
+      759
+     ],
+     "alphaPx": 4627,
+     "alphaSha256": "ad39882e8940af6d5b9aa8898de3cd4c09022dbaea21cfca3aff41feb851c1c5",
+     "lift": {
+      "record": "fj-l3-lift3.json",
+      "file": "fj-l3-ration-hatch.png",
+      "sha256": "c5472068515994f6d2aedf461336cf12a263159837cb9fef1c949fcc2cdb825c",
+      "kept": "FJ-3c",
+      "shareOfItsOutline": 0.9719
+     },
+     "sha256": "ab0dde4c39d511300c911e093a68de3af28a6165996447a9c4c36c5219595da8",
+     "bytes": 10298,
+     "reencoded": null
+    }
+   },
+   "people": {
+    "J1": {
+     "file": "img/people/jail-J1.png",
+     "sha256": "754278bbb9fc101b1a485d3696efa6197d4ffde24b35c5ff8cf07af56fd185bb",
+     "bytes": 85456,
+     "standIn": true,
+     "sourceSha256": "754278bbb9fc101b1a485d3696efa6197d4ffde24b35c5ff8cf07af56fd185bb",
+     "reencoded": null
+    },
+    "J2": {
+     "file": "img/people/jail-J2.png",
+     "sha256": "8a4af101aff857eee3c2a2b7de6f0d6a437939a763ab831c5649aac8afc2b5d4",
+     "bytes": 88636,
+     "standIn": true,
+     "sourceSha256": "8a4af101aff857eee3c2a2b7de6f0d6a437939a763ab831c5649aac8afc2b5d4",
+     "reencoded": null
+    },
+    "J3": {
+     "file": "img/people/jail-J3.png",
+     "sha256": "2342f0091e8975fc08465c22722633c6690f6d6f93d49f0123bc1c60f70e68af",
+     "bytes": 120686,
+     "standIn": true,
+     "sourceSha256": "2342f0091e8975fc08465c22722633c6690f6d6f93d49f0123bc1c60f70e68af",
+     "reencoded": null
+    },
+    "J4": {
+     "file": "img/people/jail-J4.png",
+     "sha256": "3769efb81546c1b1abc26023bf7edb45ba907a68619fcfe1ddb6b0c3e8de0d3c",
+     "bytes": 92913,
+     "standIn": true,
+     "sourceSha256": "3769efb81546c1b1abc26023bf7edb45ba907a68619fcfe1ddb6b0c3e8de0d3c",
+     "reencoded": null
+    }
+   }
+  },
+  "FP": {
+   "plate": {
+    "file": "img/fp/FP-2c.png",
+    "name": "FP-2c",
+    "sha256": "38fc127c5dc8123a0289bfe235da1cb7fe65987071261bcfccde72b172fc763a",
+    "pixelsSha256": "51012457f671d9a0b28828c8a8889dbcdfb08669070a557e3332a0a0a9ec7e4b",
+    "bytes": 2587496,
+    "sourceSha256": "38fc127c5dc8123a0289bfe235da1cb7fe65987071261bcfccde72b172fc763a",
+    "reencoded": null
+   },
+   "layers": {
+    "left-chair": {
+     "file": "img/fp/layer-left-chair.png",
+     "name": "left chair",
+     "step": 2,
+     "box": [
+      239,
+      820,
+      402,
+      1117
+     ],
+     "alphaPx": 22311,
+     "alphaSha256": "a8bf2b45fc109dca5100df55e94b31370baf9c677a260820c0b4f351ad026dce",
+     "lift": {
+      "record": "fp-l2-lift.json",
+      "file": "fp-l2-left-chair.png",
+      "sha256": "98ed2bb32c1b5f4b69169e974c51a5b1fd65a792c6c04d1ac3f3fa98787fe5ec",
+      "kept": "FP-2c",
+      "shareOfItsOutline": 0.9881
+     },
+     "sha256": "058159db93d5d0fc02801686d7e05724697d232ee25ce6a4eeb85cc789689943",
+     "bytes": 100755,
+     "reencoded": null
+    },
+    "right-chair": {
+     "file": "img/fp/layer-right-chair.png",
+     "name": "right chair",
+     "step": 2,
+     "box": [
+      622,
+      819,
+      785,
+      1116
+     ],
+     "alphaPx": 22201,
+     "alphaSha256": "7b7e1be9e39784f730a7c8c11abcf18b71486df5ac7ae7faa8136ae497d8f956",
+     "lift": {
+      "record": "fp-l2-lift.json",
+      "file": "fp-l2-right-chair.png",
+      "sha256": "8af0dd323cbce76f263da72e0ed63169025a47690aac3b16cf8c7513ad4617a7",
+      "kept": "FP-2c",
+      "shareOfItsOutline": 0.9889
+     },
+     "sha256": "c094a32bdd200ac987b1f5118a1dedd1c192212e34c72be54c1a8857a4ea125e",
+     "bytes": 100639,
+     "reencoded": null
+    },
+    "round-table": {
+     "file": "img/fp/layer-round-table.png",
+     "name": "round table",
+     "step": 2,
+     "box": [
+      393,
+      900,
+      632,
+      1126
+     ],
+     "alphaPx": 23038,
+     "alphaSha256": "7e98bb41989dc3958e657a086a7cba7bbaec253ceb6a0c240e8e9aa6fdb0b3a3",
+     "lift": {
+      "record": "fp-l2-lift.json",
+      "file": "fp-l2-round-table.png",
+      "sha256": "19e3d8748b169ac1e72ec8cf1e43c2b270d753b2460d4e45ee9d7cdc27b1ab78",
+      "kept": "FP-2c",
+      "shareOfItsOutline": 0.9916
+     },
+     "sha256": "88bc9a36a17f3e92215976059c103f14a3e0ad9bcc13186d445c0487220f970b",
+     "bytes": 123271,
+     "reencoded": null
+    }
+   },
+   "people": {
+    "P1": {
+     "file": "img/people/capsule-P1.png",
+     "sha256": "c84e4bc9c9726a650f8de5eef3f2ae19f85d475763f72bf3290928f8432146fc",
+     "bytes": 90840,
+     "standIn": true,
+     "sourceSha256": "c84e4bc9c9726a650f8de5eef3f2ae19f85d475763f72bf3290928f8432146fc",
+     "reencoded": null
+    },
+    "P2": {
+     "file": "img/people/capsule-P2.png",
+     "sha256": "31550404daf8d99a51331a2b46270cae4422ebfda73650a04ca7da5c7e898019",
+     "bytes": 86000,
+     "standIn": true,
+     "sourceSha256": "31550404daf8d99a51331a2b46270cae4422ebfda73650a04ca7da5c7e898019",
+     "reencoded": null
+    }
+   }
+  }
+ }
+}

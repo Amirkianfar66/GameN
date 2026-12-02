@@ -1,0 +1,2691 @@
+{
+ "sheet": "FH",
+ "name": "Sheet FH",
+ "room": "Hospital",
+ "roomId": "hospital",
+ "version": "1.3",
+ "date": "2026-11-29",
+ "about": "The Hospital's one shared view, painted as Rooms A and B's PV6 views were: two pictures, the empty room and the furniture, each step checked before the next. No people are painted: code draws them, their tags and everything the game changes (screens, lamps, the doors' motion) over the picture.",
+ "plan": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "rules": [
+  "No picture is made before the Lead has reviewed this sheet and named its version and hashes.",
+  "Every picture is AI-generated and is labelled so, with its record (the tool, the prompt, the date, the settings and the terms).",
+  "None of the owner's reference pictures is used, as an input or otherwise.",
+  "A step whose check fails is run again at most once; a second failure goes back to the Lead before any more pictures."
+ ],
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the room view's stage between the app's bars: 70 degrees across, 5 down, a centred crop of the painting",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      653
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      52,
+      939.3,
+      1482.8
+     ],
+     "scale": 2.191
+    },
+    "430x932": {
+     "stage": [
+      430,
+      741
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      31.1,
+      939.3,
+      1503.6
+     ],
+     "scale": 1.9872
+    },
+    "402x742": {
+     "stage": [
+      402,
+      551
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      181.8,
+      939.3,
+      1353
+     ],
+     "scale": 2.1256
+    }
+   }
+  },
+  "report": {
+   "file": "camera-report-fh.json",
+   "version": 1,
+   "sha256": "afefc09eef873507b755413e6a55212906d5752f1adc6fb18b949733629884d6"
+  }
+ },
+ "kit": {
+  "views": {
+   "FH": {
+    "files": {
+     "empty": {
+      "published": "img/fh-empty.png",
+      "sha256": "fd5bad0cb81a1b73e038acac03d722267b7d85410f8b94736df3970743e35dcb"
+     },
+     "emptyRegions": {
+      "published": "img/fh-empty-regions.png",
+      "sha256": "14c3a6d709ba8bb813bb798feee707e8f285f428530a79b1f9faad286e37dc32"
+     },
+     "emptyAnnotated": {
+      "published": "img/fh-empty-annotated.png",
+      "sha256": "91e0d793ad69debbf4c48b9e92ca7acf3dd02b49c13d2263bf9c2b5c90986c21"
+     },
+     "guideS2": {
+      "published": "img/fh-guide-s2.png",
+      "sha256": "d7e9b345be41e287a020c28f1036d7ab68c3171f32804d322a3a7ac117e40e00"
+     },
+     "regions": {
+      "published": "img/fh-regions-fitted.png",
+      "sha256": "39f74aab696424d3a366a7b0a3f583e0ef4ed574f4bf163ce085152461ae1daf"
+     },
+     "place": {
+      "published": "img/fh-place.png",
+      "sha256": "c2b71deb7536f64846b781ef9eec9d15eba5165bd7b1496befdeadcdbf5ee03f"
+     },
+     "split": {
+      "published": "img/fh-split.png",
+      "sha256": "83de9d84b9823eb62feb6f67e1aef75ce4b7baf0ec2d1bfbbb142d153854406f"
+     },
+     "openings": {
+      "published": "img/fh-openings.png",
+      "sha256": "80149612d569216705906f38ca8002ba0a345c5961e025ebe35846a27e8e62d1"
+     },
+     "preview": {
+      "published": "img/fh-preview.png",
+      "sha256": "9514ac83bbf185f9fcbaf4d67f4fbce7be0cdcd28a878704a965ea1e79b461f0"
+     },
+     "phone402": {
+      "published": "img/fh-phone-402.png",
+      "sha256": "b2e2acb1d9a8815ca49acecad8c73ea7fa13c7a7fee2bdb6dd12e7665d94ff21"
+     },
+     "phone390": {
+      "published": "img/fh-phone-390.png",
+      "sha256": "8066937ca4c2293d75ff0becd70ac7ea4315fed6eadf929645c2068d92959023"
+     },
+     "phone430": {
+      "published": "img/fh-phone-430.png",
+      "sha256": "f3e127c5f6bbb60ca1ae27d483b37143cb4244c97bc94d7ab5d21db9a4217f25"
+     },
+     "regionsV1": {
+      "published": "img/fh-regions.png",
+      "sha256": "7ddfe604843ef3739fafa9eedd2c888eedb192d51ad67bd17d68e0d26cce1922"
+     },
+     "openingsFitted": {
+      "published": "img/fh-openings-fitted.png",
+      "sha256": "8b718d39b587aac283d8692df879d3aff0872fc199f6d6272ec337b37ae24c4e"
+     },
+     "placeLift": {
+      "published": "img/fh-place-2c.png",
+      "sha256": "52f84d3bd2e9b0d9f7457954d711796c0ca46a4d3df397358219fa5b583099e5"
+     },
+     "splitLift": {
+      "published": "img/fh-split-2c.png",
+      "sha256": "768ceffb4d33defd886e9fa972d45173fbf0ad77f472cf3b196f9af196f362bf"
+     }
+    },
+    "prompts": {
+     "s1": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep teal shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: clean but lived-in, cyber, illustrated science fiction, lit and readable: pale clinical light against deep teal shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Hospital, the ship's ward, in the same illustrated world: sea-green steel, lit pale. The whole room is one teal family, the colours of the attached guide: deep teal in the shadows and corners (#0E3A3A, #155B58), teal on the walls and the floor (#1F8A80), turning pale jade where the light falls (#57BBA8, #A6DFD0). The light is pale and clean: the ceiling lamp glows cream-white along its length (#FCE3A0), with a pale glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper teal; nothing is neutral grey, and nothing is red, tan, olive, blue or purple. The shadows are deep teal, never black or grey. Labels, bedding and paper are blank, in a warm paper white (#F4EBDD). The window and the wall screen are flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Hospital, the ship's ward, 6.2 m wide and 5.4 m deep with a 3.1 m ceiling, here with no beds in it. The ceiling is solid panels with one long lamp set into it, glowing behind a plain diffuser, lighting the ceiling around it and throwing a pool of pale light on the floor below; near the back, a small round dock is set into the ceiling. In the middle of the back wall, a tall narrow window in a pale frame, from about 0.9 m above the floor to 2.8 m; high on the back wall's left, a medicine cabinet with a plain cross on its doors; high on its right, a wall screen. The walls are smooth panels with conduits, clean but worn, darker toward the floor; the floor is metal plates with seams. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the ward's open front, in the middle, at standing eye height, looking straight in at the back wall, which faces the viewer square on, a little above the middle, with the window in the middle of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "3824dce6b81dbc60c0fa3383410c54412ef4a79f0cc94cd90b8365f50e1cdae0",
+      "chars": 3936
+     },
+     "s2": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep teal shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: clean but lived-in, cyber, illustrated science fiction, lit and readable: pale clinical light against deep teal shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Hospital, the ship's ward, in the same illustrated world: sea-green steel, lit pale. The whole room is one teal family, the colours of the attached guide: deep teal in the shadows and corners (#0E3A3A, #155B58), teal on the walls and the floor (#1F8A80), turning pale jade where the light falls (#57BBA8, #A6DFD0). The light is pale and clean: the ceiling lamp glows cream-white along its length (#FCE3A0), with a pale glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper teal; nothing is neutral grey, and nothing is red, tan, olive, blue or purple. The shadows are deep teal, never black or grey. Labels, bedding and paper are blank, in a warm paper white (#F4EBDD). The window and the wall screen are flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked areas, and leave everything outside them exactly as it is. The two masked areas hold four hospital berths, each piece filling its own part exactly, painted in full detail in the picture's style and light. Each berth is a bed with its head at the far end against a tall steel head unit and its foot toward the viewer: the head unit is an upright panel about 0.84 m wide and 1.95 m tall, with a flat black monitor near its top, a blank paper-white plate and a small unlit lamp below the monitor, and a short light strip along its top; the bed is about 0.95 m wide and 2 m long, its mattress about 0.6 m high, with a white pillow at the head and a pale jade blanket from the foot up to the middle. Two berths stand at the front, one on each side, and two stand further back, nearer the middle, between them. Every monitor stays flat black, every plate blank, every small lamp unlit.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "0d4cbfc2d6f3e1727ba78b3d915537bb6879eb776cc99e0706cf8a5eca096222",
+      "chars": 3244
+     }
+    },
+    "split": {
+     "berth H1 blanket": 20,
+     "berth H1 head": 10,
+     "berth H3 blanket": 60,
+     "berth H3 head": 50,
+     "berth H4 head": 70,
+     "berth H4 blanket": 80,
+     "berth H2 head": 30,
+     "berth H2 blanket": 40
+    },
+    "expected": {
+     "s2": {
+      "maskedShare": 0.2605,
+      "rawMaskAlpha": "e97db722d83bda199ae86e3118f799ed12496c3b0a6f3f54f398b12b8823c0d3"
+     },
+     "lift": {
+      "maskedShare": 0.2789,
+      "rawMaskAlpha": "b902a3a90c5fa19d4a1fbfdc7a80d31fffa8d448d6c1eb535a75abb03d12e24d",
+      "keptName": "FH-2c",
+      "keptPixels": "9b1bb05c69b4b8956d65a2fa4b0774a9dc89e8ede2110c2f340bc3ddf8508276",
+      "keptFileSha256": "c1a4094ea404c6dc442e80e905f403780e3a5840fb01ad89baae710c30e1105d",
+      "keptBuiltBy": "compositeFH2c.py <records folder>, from FH-1 and FH-2-raw as the records page holds them"
+     }
+    },
+    "splitLift": {
+     "berth H1 blanket": 20,
+     "berth H1 head": 10,
+     "berth H3 blanket": 60,
+     "berth H3 head": 50,
+     "berth H4 head": 70,
+     "berth H4 blanket": 80,
+     "berth H2 head": 30,
+     "berth H2 blanket": 40
+    }
+   }
+  },
+  "lift": {
+   "file": "lift5.py",
+   "sha256": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+   "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask"
+  },
+  "colourCheck": {
+   "file": "colour-check-f1.py",
+   "sha256": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+   "version": 1
+  },
+  "tool": {
+   "file": "f1_tools.py",
+   "sha256": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+   "version": "1.3"
+  },
+  "more": [
+   {
+    "published": "camera-report-fh.json",
+    "sha256": "afefc09eef873507b755413e6a55212906d5752f1adc6fb18b949733629884d6"
+   },
+   {
+    "published": "kit-fh.json",
+    "sha256": "03ed38af9593883a4da4c44deb77638a2024a94d49a037f61e1bec73d48b6ce3"
+   },
+   {
+    "published": "openings-fh.json",
+    "sha256": "efcd7ae7bfb9dfb27b560be21a3fe53822e5c3edb883751cd536666832862b35"
+   },
+   {
+    "published": "fh-prompts.txt",
+    "sha256": "fb773a1696a2b9bbd590d9bd20696b9ce71744e31a967566e40bb10c3f8e877d"
+   },
+   {
+    "published": "openings-fh-fitted.json",
+    "sha256": "eed0bd74b7219460ad938ce71bd73debb23b12987a5fea42017af00db48a193d"
+   },
+   {
+    "published": "composite-FH2c.json",
+    "sha256": "4d27262338960766ce144feaebac9027f9b1ae17df0b3e0e81d91b3f15f5f688"
+   },
+   {
+    "published": "maps-fh.json",
+    "sha256": "f0c36b6d0c88bf286e721fa74a71a284b2309101a3c3f8ec8e030daf28755c19"
+   },
+   {
+    "published": "patients-fh-fitted.json",
+    "sha256": "c25e461e5a0a2f8082c0d7bacbe3e3e2f27a619f53d8d36c8446249023d4dfc1"
+   },
+   {
+    "published": "views-fh.json",
+    "sha256": "48178c810071c6d481d92c9f974f4cd9343fdddb96317f0e76052997b1b741d7"
+   },
+   {
+    "published": "platecheck-fh.json",
+    "sha256": "bec3a3d12a59b13539836c42133cf3869072ff2ec42a6004656b5132a14a924d"
+   },
+   {
+    "published": "compositeFH2c.py",
+    "sha256": "cdd727f3783dcae672eda746b7ece05532eb1acd151266206ea11b09e1e358f5"
+   },
+   {
+    "published": "fitFH.py",
+    "sha256": "b3af6d81ff80c2d1e52c73efec4e96981dfd4323a332e73d79582294c1edb4e6"
+   },
+   {
+    "published": "mapFH.py",
+    "sha256": "910f988d58299d0a0a51c2e1c4eca7319dee4666839f1f5b44ef3cbec67068cd"
+   },
+   {
+    "published": "patientsFH.py",
+    "sha256": "4d76e603747729ee9ed594f26623d53cd5e786d57a2ddf1b92f24a0cf83e441f"
+   },
+   {
+    "published": "zoomsFH2c.py",
+    "sha256": "4eb6ac018e0073574e73dd0971cd65c2fb8467d7b6ab805f19d2968dea81981d"
+   },
+   {
+    "published": "img/check/zoom-fh2c-h1-side.png",
+    "sha256": "9e65ba1f791882a97c2258efc12912e8a7f213eb94d3443d6b82d9dae6d39348"
+   },
+   {
+    "published": "img/check/zoom-fh2c-h3-foot.png",
+    "sha256": "b1618fc25659365db18434ae5cdbf8472fff16a07faa9209e31eadc4a2eb4b41"
+   },
+   {
+    "published": "img/check/zoom-fh2c-h2-side.png",
+    "sha256": "85b8e565971d0cdec952bf314f2aa0981e872b58d59aff665507c1041780a266"
+   },
+   {
+    "published": "img/check/zoom-fh2c-plan-spot.png",
+    "sha256": "75b0130221543f1ba8c873a2007cd1daf3ebbe4096102e7123d4a29d5db5c1e7"
+   },
+   {
+    "published": "img/check/split-fh2c.png",
+    "sha256": "c3e7167526fe60fe0c184b931e96374e3e5afb725f6db54a0177e6daccf26792"
+   },
+   {
+    "published": "img/check/view-fh2c-402.png",
+    "sha256": "d480fab7a19aa4547d9a45fceefa24706fff1ed5004a1fe17b7cb24b403aec91"
+   },
+   {
+    "published": "shadowzoomsFH.py",
+    "sha256": "07cc2997b023ee14ffed8a83919f6bccf3e4aa182756930751833154c43e6142"
+   },
+   {
+    "published": "img/check/shadow-cabinet-corner.png",
+    "sha256": "a29d761464185188da3c515a7767a3f21b885e1a42d23d815a5919a3fd6ce732"
+   },
+   {
+    "published": "img/check/shadow-wall-above-h2.png",
+    "sha256": "eb5631a563c630d921a8cff8e00b7301942213aece7e054ef26101e4048e5280"
+   },
+   {
+    "published": "img/check/shadow-left-wall.png",
+    "sha256": "aafbb32d754d664a5841e054510636770ba71960d425504cc87b78070fba496e"
+   },
+   {
+    "published": "img/check/shadow-right-wall.png",
+    "sha256": "d60127da049135780f685a62b5a1c602e101d080de2d220527a3854ee778171c"
+   },
+   {
+    "published": "zoomsFH13.py",
+    "sha256": "07538bd8ba3ae9c0dc000367b6451bfa8fc73ab827ad25ae89c2de1fa7c32e79"
+   },
+   {
+    "published": "img/check/h3-left-fh2c.png",
+    "sha256": "20091582624938eefdb18de426f1841ed645b79fe03a229faf34b0708b87a0b8"
+   },
+   {
+    "published": "img/check/h1-foot-fh2c.png",
+    "sha256": "797a5555d3339b218f7dc16fcfd1d90472c34da9e0b58db6c7be7342935ef10e"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "what": "the empty room, a first pass",
+   "inputs": [
+    "img/fh-empty.png"
+   ],
+   "mask": "none",
+   "secondPicture": "none",
+   "prompt": "s1",
+   "check": "f1_tools.py colours FH 1 (colour-check-f1.py with img/fh-empty-regions.png), and the lines against img/fh-empty-annotated.png: the horizon at y 714, the corners, the openings where the guide has them",
+   "done": "FH-1 (057506cf\u2026), accepted by the Lead"
+  },
+  {
+   "step": 2,
+   "what": "the furniture, one masked PLACE edit of step 1's kept picture",
+   "inputs": [
+    "step 1's kept picture, with img/fh-guide-s2.png inside the PLACE mask (f1_tools.py s2)"
+   ],
+   "mask": "img/fh-place.png (alpha 0 = repaint), the pieces' outlines grown 6 px",
+   "secondPicture": "none",
+   "prompt": "s2",
+   "check": "f1_tools.py keep, then lift (every piece lifted), then colours FH 2; the furniture where the guide puts it; from version 1.1 the lift takes the outline and split map traced on FH-2c (img/fh-place-2c.png, img/fh-split-2c.png; lift FH <FH-1> <FH-2c>), and the colours use img/fh-regions-fitted.png",
+   "done": "FH-2: its berths accepted where step 2's raw paints them (raw 58b4c0ac\u2026); its kept picture (9d5d3fe1\u2026) superseded by FH-2c, the raw's berths composited on FH-1 in code, its shadows by the Lead's rule (version 1.2), its outlines on the ink's outer edge (version 1.3)"
+  }
+ ],
+ "pieces": {
+  "step2": [
+   {
+    "name": "berth H1 blanket",
+    "parts": [
+     "berth H1 blanket",
+     "berth H1 frame"
+    ],
+    "grey": 20,
+    "depthM": 2.04,
+    "px": 115313,
+    "bbox": [
+     0,
+     909,
+     339,
+     1411
+    ],
+    "cutByEdge": true
+   },
+   {
+    "name": "berth H1 head",
+    "parts": [
+     "berth H1 head unit",
+     "berth H1 pillow end"
+    ],
+    "grey": 10,
+    "depthM": 3.09,
+    "px": 41572,
+    "bbox": [
+     117,
+     652,
+     339,
+     914
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "berth H3 blanket",
+    "parts": [
+     "berth H3 blanket",
+     "berth H3 frame"
+    ],
+    "grey": 60,
+    "depthM": 3.77,
+    "px": 18670,
+    "bbox": [
+     321,
+     836,
+     450,
+     1026
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "berth H3 head",
+    "parts": [
+     "berth H3 head unit",
+     "berth H3 pillow end"
+    ],
+    "grey": 50,
+    "depthM": 4.82,
+    "px": 16603,
+    "bbox": [
+     339,
+     673,
+     447,
+     844
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "berth H4 head",
+    "parts": [
+     "berth H4 head unit",
+     "berth H4 pillow end"
+    ],
+    "grey": 70,
+    "depthM": 4.82,
+    "px": 16603,
+    "bbox": [
+     577,
+     673,
+     685,
+     844
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "berth H4 blanket",
+    "parts": [
+     "berth H4 blanket",
+     "berth H4 frame"
+    ],
+    "grey": 80,
+    "depthM": 3.77,
+    "px": 18671,
+    "bbox": [
+     574,
+     836,
+     703,
+     1026
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "berth H2 head",
+    "parts": [
+     "berth H2 head unit",
+     "berth H2 pillow end"
+    ],
+    "grey": 30,
+    "depthM": 3.09,
+    "px": 41572,
+    "bbox": [
+     685,
+     652,
+     907,
+     914
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "berth H2 blanket",
+    "parts": [
+     "berth H2 blanket",
+     "berth H2 frame"
+    ],
+    "grey": 40,
+    "depthM": 2.04,
+    "px": 115325,
+    "bbox": [
+     685,
+     909,
+     1024,
+     1411
+    ],
+    "cutByEdge": true
+   }
+  ]
+ },
+ "openings": {
+  "file": "openings-fh.json",
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px",
+  "test": [
+   {
+    "name": "tall window",
+    "kind": "window",
+    "step": 1,
+    "clearOfStep2MaskPx": 19,
+    "clearOfStep3MaskPx": null
+   },
+   {
+    "name": "wall ECG",
+    "kind": "screen",
+    "step": 1,
+    "clearOfStep2MaskPx": 20,
+    "clearOfStep3MaskPx": null
+   },
+   {
+    "name": "drone dock",
+    "kind": "dock",
+    "step": 1,
+    "clearOfStep2MaskPx": 154,
+    "clearOfStep3MaskPx": null
+   },
+   {
+    "name": "berth H1 monitor",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 29
+   },
+   {
+    "name": "berth H1 status plate",
+    "kind": "plate",
+    "step": 2,
+    "insidePx": 20
+   },
+   {
+    "name": "berth H1 status lamp",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 59
+   },
+   {
+    "name": "berth H1 bed light",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 10
+   },
+   {
+    "name": "berth H2 monitor",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 29
+   },
+   {
+    "name": "berth H2 status plate",
+    "kind": "plate",
+    "step": 2,
+    "insidePx": 59
+   },
+   {
+    "name": "berth H2 status lamp",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 27
+   },
+   {
+    "name": "berth H2 bed light",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 10
+   },
+   {
+    "name": "berth H3 monitor",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 21
+   },
+   {
+    "name": "berth H3 status plate",
+    "kind": "plate",
+    "step": 2,
+    "insidePx": 44
+   },
+   {
+    "name": "berth H3 status lamp",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 23
+   },
+   {
+    "name": "berth H3 bed light",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 8
+   },
+   {
+    "name": "berth H4 monitor",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 21
+   },
+   {
+    "name": "berth H4 status plate",
+    "kind": "plate",
+    "step": 2,
+    "insidePx": 18
+   },
+   {
+    "name": "berth H4 status lamp",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 59
+   },
+   {
+    "name": "berth H4 bed light",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 8
+   }
+  ],
+  "fitted": {
+   "file": "openings-fh-fitted.json",
+   "map": "img/fh-openings-fitted.png"
+  }
+ },
+ "style": {
+  "base": "the owner's style text (pv1-shared version 2)",
+  "changes": [
+   {
+    "from": "Use controlled colour palettes with selective luminous accents, giving each location its own atmosphere.",
+    "to": "Use controlled colour palettes with pale luminous accents against deep teal shadow, giving each location its own atmosphere."
+   },
+   {
+    "from": "Overall: dark, cyber, noir, illustrated science fiction.",
+    "to": "Overall: clean but lived-in, cyber, illustrated science fiction, lit and readable: pale clinical light against deep teal shadow, dark only in the corners."
+   }
+  ]
+ },
+ "departures": [
+  {
+   "what": "The back berths (H3, H4) stand 0.18 m further apart: their middles 1.0 m either side of the room's middle, not 0.82.",
+   "why": "The 15 px rule: on the approved page the window was 6 px from their head units' mask. Now it is 19 px clear. The patients stay in their berths and their order.",
+   "decided": "The Lead\u2019s call, 28 November (about 19:09 UTC): accepted."
+  },
+  {
+   "what": "The wall screen (the ECG) is 0.13 m higher: 2.38 to 2.95 m above the floor, not 2.25 to 2.85.",
+   "why": "The 15 px rule: on the approved page it was 6 px above the front-right head unit's mask. Now it is 20 px clear.",
+   "decided": "The Lead\u2019s call, 28 November (about 19:09 UTC): accepted."
+  },
+  {
+   "what": "The IV stand is left out.",
+   "why": "At eye level, every place it could stand is hidden behind a front berth's head unit, or in front of the window or a patient. It has no state in the game.",
+   "decided": "The Lead\u2019s call, 28 November (about 19:09 UTC): accepted."
+  },
+  {
+   "what": "The four berths stand where step 2's raw paints them, not where the guide put them: in the picture the front two stand about 109 px further out (their head units' middles at x 148 and 880, not 256 and 768) and lower, the back two about 29 px further out (x 368 and 662, not 394 and 630); each is bigger than its area.",
+   "why": "The raw paints all four whole and well, and FH-2c takes them from it. The patients are fitted to the painted beds and pillows, and the openings to the painted spots; the six phone views pass with them.",
+   "decided": "The Lead\u2019s call, 28 November (about 19:26 UTC): accepted."
+  }
+ ],
+ "settings": {
+  "size": "1024x1536",
+  "n": 1
+ },
+ "cost": {
+  "picturesAtMost": 4,
+  "estimate": "about $0.23 at most",
+  "capForTheFour": "under $5",
+  "spentSoFar": "about $0.12 (FH-1 and FH-2, from the image records)"
+ },
+ "v11": {
+  "status": "Version 1.1 \u00b7 FH-2c, the fitted openings and patients, for the Lead\u2019s review",
+  "spent": "about $0.12",
+  "what": "Version 1.1 records the Lead's calls on version 1 and its two pictures, and adds FH-2c (step 2's picture, the raw's four berths composited on FH-1 in code), the maps traced on it (the lift's outline and split map, the colour check's map), the openings fitted to the painted spots, the four status lamps on plain spots, the patients fitted to the painted beds and pillows, and the six phone views run again with them. The Hospital has no step 3: FH-2c is the room's picture.",
+  "calls": [
+   {
+    "at": "19:09 UTC",
+    "call": "Sheet FH accepted at version 1795892530-1e01 (manifest 46490cd3\u2026). Its three departures accepted as the Lead\u2019s call: the back berths at \u00b11.0 m, the wall screen at 2.38\u20132.95 m, no IV stand."
+   },
+   {
+    "at": "19:18 UTC",
+    "call": "FH-1 accepted (057506cf\u2026). Fit every opening by its connected flat black, not by dark runs: the window, the screen and the dock from FH-1; each head unit\u2019s monitor, plate, lamp and strip from FH-2."
+   },
+   {
+    "at": "19:26 UTC",
+    "call": "FH-2\u2019s berths accepted where step 2\u2019s raw paints them (raw 58b4c0ac\u2026); its kept picture (9d5d3fe1\u2026) is superseded. FH-2c: the raw inside the traced outlines of the four berths, on FH-1, with contact shadows in code; new maps on FH-2c; the lift and the colours; the openings and the patients fitted; the six views; the berths\u2019 place recorded as the Lead\u2019s call."
+   }
+  ],
+  "fh2c": {
+   "output": {
+    "file": "fh-2c.png",
+    "sha256": "857d88800df5ea9016cfff4d9db30b5f8d45fb527faf16762c0ac2e3ee8153e2",
+    "pixelsSha256": "a07d2319f53f1401129255a269625fe1840f3744fa349a9ace68341f2dd1c8b7",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "inputs": {
+    "FH-1": {
+     "file": "img/FH-1.png",
+     "sha256": "057506cf3d4485d5e9c525e07404df41f6784986e1494a822750790d1859739a"
+    },
+    "FH-2 raw": {
+     "file": "img/FH-2-raw.png",
+     "sha256": "58b4c0ac889594f89361b6c70e3cc75e8604c3d01198a3dd452f292fb74969f3"
+    }
+   },
+   "changedAgainstFH1": {
+    "pixels": 559550,
+    "insideTheOutlines": 430971,
+    "shadowsOnly": 128579
+   },
+   "unchangedOutsideTheOutlines": {
+    "pixels": 1013273,
+    "of": 1141852
+   },
+   "shadows": {
+    "how": "outside the outlines and under their feather, within 40 px: FH-1 times the raw's shading (luma ratio raw / FH-1, 7 x 7 means, 5 x 5 closing), at least 0.4, in full to 28 px, easing to none at 40 px",
+    "shadedPx": 128579
+   },
+   "feather": "1 px outside each outline: alpha = clip(1 + signed distance, 0, 1)",
+   "outlines": {
+    "H1": {
+     "box": [
+      -0.61,
+      700.85,
+      311.35,
+      1408.0
+     ],
+     "anchors": 24
+    },
+    "H2": {
+     "box": [
+      711.84,
+      701.0,
+      1024.0,
+      1408.55
+     ],
+     "anchors": 26
+    },
+    "H3": {
+     "box": [
+      246.0,
+      671.64,
+      442.92,
+      1013.0
+     ],
+     "anchors": 22
+    },
+    "H4": {
+     "box": [
+      580.75,
+      668.46,
+      786.03,
+      1013.0
+     ],
+     "anchors": 24
+    }
+   }
+  },
+  "headUnits": {
+   "H1": {
+    "painted": 148.1,
+    "guide": 255.5,
+    "furtherOutPx": 107.4
+   },
+   "H2": {
+    "painted": 879.9,
+    "guide": 768.5,
+    "furtherOutPx": 111.4
+   },
+   "H3": {
+    "painted": 367.6,
+    "guide": 394.2,
+    "furtherOutPx": 26.6
+   },
+   "H4": {
+    "painted": 661.5,
+    "guide": 629.8,
+    "furtherOutPx": 31.7
+   }
+  },
+  "maps": {
+   "place": {
+    "px": 431585,
+    "share": 0.2744
+   },
+   "pieces": {
+    "berth H1 head": 67790,
+    "berth H1 blanket": 98908,
+    "berth H2 head": 68912,
+    "berth H2 blanket": 95253,
+    "berth H3 head": 29098,
+    "berth H3 blanket": 21003,
+    "berth H4 head": 29189,
+    "berth H4 blanket": 21432
+   },
+   "overlapFrontOwns": {
+    "H1/H3": 600,
+    "H2/H4": 161,
+    "H1/H2": 0,
+    "H3/H4": 0
+   },
+   "splitLines": {
+    "H1": [
+     [
+      -1,
+      1026
+     ],
+     [
+      25,
+      1026
+     ],
+     [
+      60,
+      1024
+     ],
+     [
+      100,
+      1024
+     ],
+     [
+      150,
+      1027
+     ],
+     [
+      190,
+      1023
+     ],
+     [
+      230,
+      1027
+     ],
+     [
+      250,
+      1033
+     ],
+     [
+      340,
+      1033
+     ]
+    ],
+    "H2": [
+     [
+      684,
+      1035
+     ],
+     [
+      774,
+      1035
+     ],
+     [
+      794,
+      1026
+     ],
+     [
+      834,
+      1021
+     ],
+     [
+      864,
+      1022
+     ],
+     [
+      904,
+      1026
+     ],
+     [
+      944,
+      1024
+     ],
+     [
+      984,
+      1025
+     ],
+     [
+      1025,
+      1025
+     ]
+    ],
+    "H3": [
+     [
+      230,
+      868
+     ],
+     [
+      300,
+      868
+     ],
+     [
+      315,
+      873
+     ],
+     [
+      340,
+      874
+     ],
+     [
+      360,
+      874
+     ],
+     [
+      380,
+      873
+     ],
+     [
+      400,
+      877
+     ],
+     [
+      412,
+      883
+     ],
+     [
+      470,
+      883
+     ]
+    ],
+    "H4": [
+     [
+      550,
+      881
+     ],
+     [
+      616,
+      881
+     ],
+     [
+      629,
+      877
+     ],
+     [
+      644,
+      874
+     ],
+     [
+      664,
+      874
+     ],
+     [
+      684,
+      875
+     ],
+     [
+      704,
+      873
+     ],
+     [
+      724,
+      874
+     ],
+     [
+      734,
+      875
+     ],
+     [
+      790,
+      875
+     ]
+    ]
+   }
+  },
+  "lift": {
+   "start": "FH-1",
+   "kept": "FH-2c",
+   "pieces": {
+    "berth H1 blanket": {
+     "px": 97123,
+     "shareOfItsOutline": 0.982
+    },
+    "berth H1 head": {
+     "px": 67639,
+     "shareOfItsOutline": 0.9978
+    },
+    "berth H3 blanket": {
+     "px": 20986,
+     "shareOfItsOutline": 0.9992
+    },
+    "berth H3 head": {
+     "px": 29082,
+     "shareOfItsOutline": 0.9995
+    },
+    "berth H4 head": {
+     "px": 29180,
+     "shareOfItsOutline": 0.9997
+    },
+    "berth H4 blanket": {
+     "px": 21369,
+     "shareOfItsOutline": 0.9971
+    },
+    "berth H2 head": {
+     "px": 68650,
+     "shareOfItsOutline": 0.9962
+    },
+    "berth H2 blanket": {
+     "px": 94693,
+     "shareOfItsOutline": 0.9941
+    }
+   },
+   "missing": [],
+   "rebuildMeanAbsDiff": 1.4652
+  },
+  "openings": [
+   {
+    "name": "tall window",
+    "kind": "window",
+    "picture": "FH-1",
+    "by": "flat black, L < 0.12",
+    "box": [
+     470,
+     588,
+     554,
+     790
+    ],
+    "values": {
+     "px": 16905,
+     "p95L": 0.085,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 13596,
+      "p95L": 0.067,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    }
+   },
+   {
+    "name": "wall ECG",
+    "kind": "screen",
+    "picture": "FH-1",
+    "by": "flat black, L < 0.12",
+    "box": [
+     707,
+     560,
+     831,
+     631
+    ],
+    "values": {
+     "px": 8673,
+     "p95L": 0.097,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 6456,
+      "p95L": 0.067,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    }
+   },
+   {
+    "name": "drone dock",
+    "kind": "dock",
+    "picture": "FH-1",
+    "by": "bright, L > 0.50",
+    "box": [
+     481,
+     480,
+     544,
+     498
+    ],
+    "values": {
+     "px": 891,
+     "p95L": 0.952,
+     "medianL": 0.799,
+     "p5L": 0.446
+    }
+   },
+   {
+    "name": "berth H1 monitor",
+    "kind": "screen",
+    "picture": "FH-2c",
+    "by": "flat black, L < 0.12",
+    "box": [
+     105,
+     743,
+     210,
+     808
+    ],
+    "values": {
+     "px": 6608,
+     "p95L": 0.088,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 4668,
+      "p95L": 0.067,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    }
+   },
+   {
+    "name": "berth H2 monitor",
+    "kind": "screen",
+    "picture": "FH-2c",
+    "by": "flat black, L < 0.12",
+    "box": [
+     817,
+     743,
+     924,
+     808
+    ],
+    "values": {
+     "px": 6833,
+     "p95L": 0.09,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 4912,
+      "p95L": 0.065,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    }
+   },
+   {
+    "name": "berth H3 monitor",
+    "kind": "screen",
+    "picture": "FH-2c",
+    "by": "flat black, L < 0.12",
+    "box": [
+     338,
+     705,
+     412,
+     747
+    ],
+    "values": {
+     "px": 3079,
+     "p95L": 0.108,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 1809,
+      "p95L": 0.067,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    }
+   },
+   {
+    "name": "berth H4 monitor",
+    "kind": "screen",
+    "picture": "FH-2c",
+    "by": "flat black, L < 0.12",
+    "box": [
+     612,
+     705,
+     686,
+     747
+    ],
+    "values": {
+     "px": 3070,
+     "p95L": 0.106,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 1830,
+      "p95L": 0.067,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    }
+   },
+   {
+    "name": "berth H1 status plate",
+    "kind": "plate",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     111,
+     824,
+     208,
+     860
+    ],
+    "values": {
+     "px": 3390,
+     "p95L": 0.938,
+     "medianL": 0.9,
+     "p5L": 0.87
+    }
+   },
+   {
+    "name": "berth H2 status plate",
+    "kind": "plate",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     819,
+     824,
+     918,
+     860
+    ],
+    "values": {
+     "px": 3461,
+     "p95L": 0.935,
+     "medianL": 0.897,
+     "p5L": 0.866
+    }
+   },
+   {
+    "name": "berth H3 status plate",
+    "kind": "plate",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     342,
+     759,
+     408,
+     782
+    ],
+    "values": {
+     "px": 1460,
+     "p95L": 0.952,
+     "medianL": 0.901,
+     "p5L": 0.832
+    }
+   },
+   {
+    "name": "berth H4 status plate",
+    "kind": "plate",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     616,
+     759,
+     682,
+     782
+    ],
+    "values": {
+     "px": 1435,
+     "p95L": 0.941,
+     "medianL": 0.893,
+     "p5L": 0.857
+    }
+   },
+   {
+    "name": "berth H1 bed light",
+    "kind": "lamp",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     102,
+     716,
+     212,
+     724
+    ],
+    "values": {
+     "px": 872,
+     "p95L": 0.972,
+     "medianL": 0.948,
+     "p5L": 0.875
+    }
+   },
+   {
+    "name": "berth H2 bed light",
+    "kind": "lamp",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     816,
+     716,
+     927,
+     724
+    ],
+    "values": {
+     "px": 884,
+     "p95L": 0.974,
+     "medianL": 0.948,
+     "p5L": 0.873
+    }
+   },
+   {
+    "name": "berth H3 bed light",
+    "kind": "lamp",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     337,
+     685,
+     411,
+     690
+    ],
+    "values": {
+     "px": 369,
+     "p95L": 0.986,
+     "medianL": 0.965,
+     "p5L": 0.868
+    }
+   },
+   {
+    "name": "berth H4 bed light",
+    "kind": "lamp",
+    "picture": "FH-2c",
+    "by": "paper white or bright, L > 0.80",
+    "box": [
+     612,
+     685,
+     687,
+     690
+    ],
+    "values": {
+     "px": 373,
+     "p95L": 0.986,
+     "medianL": 0.96,
+     "p5L": 0.862
+    }
+   }
+  ],
+  "openingsSameOnTheRaw": "Each monitor, plate and light strip fitted on FH-2c is the same part, pixel for pixel, as the one fitted on step 2's raw (FH-2c is the raw inside the outlines)",
+  "lamps": [
+   {
+    "name": "berth H1 status lamp",
+    "centre": [
+     106,
+     918
+    ],
+    "radiusPx": 6,
+    "spot": {
+     "spread": 0.01,
+     "medianL": 0.55,
+     "inkClearPx": 9.2,
+     "openingsClearPx": 53.1,
+     "plain": true
+    },
+    "gapToNearestPatientPx": 21.4
+   },
+   {
+    "name": "berth H2 status lamp",
+    "centre": [
+     817,
+     896
+    ],
+    "radiusPx": 6,
+    "spot": {
+     "spread": 0.013,
+     "medianL": 0.604,
+     "inkClearPx": 13.5,
+     "openingsClearPx": 31.8,
+     "plain": true
+    },
+    "gapToNearestPatientPx": 9.4
+   },
+   {
+    "name": "berth H3 status lamp",
+    "centre": [
+     408,
+     808
+    ],
+    "radiusPx": 4,
+    "spot": {
+     "spread": 0.007,
+     "medianL": 0.603,
+     "inkClearPx": 13.5,
+     "openingsClearPx": 22.6,
+     "plain": true
+    },
+    "gapToNearestPatientPx": 10.0
+   },
+   {
+    "name": "berth H4 status lamp",
+    "centre": [
+     681,
+     801
+    ],
+    "radiusPx": 4,
+    "spot": {
+     "spread": 0.007,
+     "medianL": 0.553,
+     "inkClearPx": 11.9,
+     "openingsClearPx": 16.5,
+     "plain": true
+    },
+    "gapToNearestPatientPx": 24.0
+   }
+  ],
+  "openingsTest": {
+   "rule": "each opening FH-1 paints 15+ px clear of step 2's mask (the one the edit used) and of the berths as painted (the lift's outline); each opening on a head unit inside its berth's head piece by 2+ px",
+   "openings": [
+    {
+     "name": "tall window",
+     "kind": "window",
+     "picture": "FH-1",
+     "px": 16905,
+     "clearOfStep2MaskPx": 18,
+     "clearOfPaintedBerthsPx": 34,
+     "passes": true
+    },
+    {
+     "name": "wall ECG",
+     "kind": "screen",
+     "picture": "FH-1",
+     "px": 8673,
+     "clearOfStep2MaskPx": 15,
+     "clearOfPaintedBerthsPx": 36,
+     "passes": true
+    },
+    {
+     "name": "drone dock",
+     "kind": "dock",
+     "picture": "FH-1",
+     "px": 891,
+     "clearOfStep2MaskPx": 150,
+     "clearOfPaintedBerthsPx": 170,
+     "passes": true
+    },
+    {
+     "name": "berth H1 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 6608,
+     "insideHeadPiecePx": 30,
+     "passes": true
+    },
+    {
+     "name": "berth H2 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 6833,
+     "insideHeadPiecePx": 31,
+     "passes": true
+    },
+    {
+     "name": "berth H3 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 3079,
+     "insideHeadPiecePx": 22,
+     "passes": true
+    },
+    {
+     "name": "berth H4 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 3070,
+     "insideHeadPiecePx": 22,
+     "passes": true
+    },
+    {
+     "name": "berth H1 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 3390,
+     "insideHeadPiecePx": 32,
+     "passes": true
+    },
+    {
+     "name": "berth H2 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 3461,
+     "insideHeadPiecePx": 33,
+     "passes": true
+    },
+    {
+     "name": "berth H3 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 1460,
+     "insideHeadPiecePx": 26,
+     "passes": true
+    },
+    {
+     "name": "berth H4 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 1435,
+     "insideHeadPiecePx": 26,
+     "passes": true
+    },
+    {
+     "name": "berth H1 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 872,
+     "insideHeadPiecePx": 15,
+     "passes": true
+    },
+    {
+     "name": "berth H2 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 884,
+     "insideHeadPiecePx": 15,
+     "passes": true
+    },
+    {
+     "name": "berth H3 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 369,
+     "insideHeadPiecePx": 14,
+     "passes": true
+    },
+    {
+     "name": "berth H4 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 373,
+     "insideHeadPiecePx": 14,
+     "passes": true
+    },
+    {
+     "name": "berth H1 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 112,
+     "insideHeadPiecePx": 36,
+     "passes": true
+    },
+    {
+     "name": "berth H2 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 112,
+     "insideHeadPiecePx": 25,
+     "passes": true
+    },
+    {
+     "name": "berth H3 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 52,
+     "insideHeadPiecePx": 22,
+     "passes": true
+    },
+    {
+     "name": "berth H4 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 52,
+     "insideHeadPiecePx": 43,
+     "passes": true
+    }
+   ],
+   "passed": true
+  },
+  "colours2": {
+   "picture": "FH-2c",
+   "map": "img/fh-regions-fitted.png",
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 33271,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9703,
+    "grey": 0.0127,
+    "foreignTotal": 0.0,
+    "medianL": 0.5,
+    "medianHueOfReadable": 184.7
+   },
+   "strayShare": 0.00094,
+   "onVersion1Map": {
+    "pass": true,
+    "openings": {
+     "pixels": 18373,
+     "p95L": 0.067,
+     "medianL": 0.0
+    }
+   }
+  },
+  "patients": [
+   {
+    "berth": "H1",
+    "name": "Mira",
+    "pose": "bedLying",
+    "mirror": false,
+    "place": {
+     "x": -1.323,
+     "y": 0.246,
+     "z": 2.527
+    },
+    "onThePicture": {
+     "anchor": [
+      192.629,
+      1041.627
+     ],
+     "head": [
+      161.438,
+      960.183
+     ],
+     "unitPx": 1.733,
+     "headRadiusPx": 51.985,
+     "heightPx": 415.362
+    },
+    "measured": {
+     "pillow": {
+      "box": [
+       80,
+       931,
+       232,
+       992
+      ],
+      "centre": [
+       161.438,
+       960.183
+      ],
+      "bottom": 988.0,
+      "px": 6554
+     },
+     "bed": {
+      "row": 1000,
+      "outerX": [
+       59,
+       286
+      ],
+      "outerPx": 227,
+      "rowDistanceM": 2.527,
+      "mattressHeightM": 0.416
+     }
+    }
+   },
+   {
+    "berth": "H2",
+    "name": "Juno",
+    "pose": "bedSitting",
+    "mirror": true,
+    "place": {
+     "x": 1.468,
+     "y": 0.321,
+     "z": 2.538
+    },
+    "onThePicture": {
+     "anchor": [
+      864.906,
+      1022.091
+     ],
+     "head": [
+      868.356,
+      861.646
+     ],
+     "unitPx": 1.725,
+     "headRadiusPx": 51.756,
+     "heightPx": 413.532
+    },
+    "measured": {
+     "pillow": {
+      "box": [
+       796,
+       931,
+       947,
+       992
+      ],
+      "centre": [
+       864.906,
+       958.928
+      ],
+      "bottom": 984.0,
+      "px": 6485
+     },
+     "bed": {
+      "row": 996,
+      "outerX": [
+       738,
+       964
+      ],
+      "outerPx": 226,
+      "rowDistanceM": 2.538,
+      "mattressHeightM": 0.428
+     },
+     "blanketTopAtPelvis": 1022.091
+    }
+   },
+   {
+    "berth": "H3",
+    "name": "Orion",
+    "pose": "bedSitting",
+    "mirror": false,
+    "place": {
+     "x": -1.089,
+     "y": 0.386,
+     "z": 4.663
+    },
+    "onThePicture": {
+     "anchor": [
+      369.556,
+      873.522
+     ],
+     "head": [
+      367.678,
+      786.201
+     ],
+     "unitPx": 0.939,
+     "headRadiusPx": 28.168,
+     "heightPx": 225.064
+    },
+    "measured": {
+     "pillow": {
+      "box": [
+       320,
+       828,
+       415,
+       861
+      ],
+      "centre": [
+       369.556,
+       842.588
+      ],
+      "bottom": 856.0,
+      "px": 2079
+     },
+     "bed": {
+      "row": 868,
+      "outerX": [
+       302,
+       425
+      ],
+      "outerPx": 123,
+      "rowDistanceM": 4.663,
+      "mattressHeightM": 0.424
+     },
+     "blanketTopAtPelvis": 873.522
+    }
+   },
+   {
+    "berth": "H4",
+    "name": "Nova",
+    "pose": "bedLying",
+    "mirror": true,
+    "place": {
+     "x": 0.988,
+     "y": 0.255,
+     "z": 4.82
+    },
+    "onThePicture": {
+     "anchor": [
+      637.049,
+      884.911
+     ],
+     "head": [
+      653.4,
+      842.216
+     ],
+     "unitPx": 0.908,
+     "headRadiusPx": 27.252,
+     "heightPx": 217.745
+    },
+    "measured": {
+     "pillow": {
+      "box": [
+       610,
+       828,
+       704,
+       861
+      ],
+      "centre": [
+       653.4,
+       842.216
+      ],
+      "bottom": 856.0,
+      "px": 1986
+     },
+     "bed": {
+      "row": 868,
+      "outerX": [
+       605,
+       724
+      ],
+      "outerPx": 119,
+      "rowDistanceM": 4.82,
+      "mattressHeightM": 0.384
+     }
+    }
+   }
+  ],
+  "views": {
+   "runs": 24,
+   "how": "three phones (402 \u00d7 742, 390 \u00d7 844, 430 \u00d7 932), each at 100% and 200% text, with each patient in turn the viewer. The plan page\u2019s view code checks whole figures, tags, press areas, the overlays, and faces against faces and tags, with the plan\u2019s berth boxes taken out; what the painted layers cover, and what the patients cover, is measured on FH-2c",
+   "issues": [],
+   "perPhone": {
+    "402x742": {
+     "minHeadMarginPx": 14,
+     "tagsInside": true,
+     "issues": [],
+     "tagPlaces": [
+      "the accepted place",
+      "the feet"
+     ]
+    },
+    "390x844": {
+     "minHeadMarginPx": 13,
+     "tagsInside": true,
+     "issues": [],
+     "tagPlaces": [
+      "the accepted place",
+      "the feet"
+     ]
+    },
+    "430x932": {
+     "minHeadMarginPx": 15,
+     "tagsInside": true,
+     "issues": [],
+     "tagPlaces": [
+      "the accepted place",
+      "the feet",
+      "the feet, nudged 1 px"
+     ]
+    }
+   },
+   "faces": {
+    "Mira": {
+     "points": 197,
+     "coveredPct": {},
+     "under10": true
+    },
+    "Juno": {
+     "points": 197,
+     "coveredPct": {},
+     "under10": true
+    },
+    "Orion": {
+     "points": 197,
+     "coveredPct": {},
+     "under10": true
+    },
+    "Nova": {
+     "points": 197,
+     "coveredPct": {},
+     "under10": true
+    }
+   },
+   "openingsCovered": {
+    "berth H2 status plate": {
+     "Juno": 77.9
+    },
+    "berth H3 status plate": {
+     "Orion": 52.5
+    }
+   },
+   "openingsInsideEverySlice": true,
+   "slices": {
+    "402x742": {
+     "x0": 84.75,
+     "x1": 939.25,
+     "y0": 182.39,
+     "k": 2.1256,
+     "y1": 1353.61
+    },
+    "390x844": {
+     "x0": 84.75,
+     "x1": 939.25,
+     "y0": 52.63,
+     "k": 2.191,
+     "y1": 1483.37
+    },
+    "430x932": {
+     "x0": 84.75,
+     "x1": 939.25,
+     "y0": 31.74,
+     "k": 1.9872,
+     "y1": 1504.27
+    }
+   }
+  },
+  "plates": {
+   "what": "The two patients sitting up cover their berths\u2019 status plates: Juno 78% of H2\u2019s, Orion 53% of H3\u2019s (on the approved plan, Orion covered 42% of H3\u2019s plate and Juno 85% of H2\u2019s status lamp; neither was among the things the views keep clear). The four status lamps, the monitors, the window and the screen are clear of everyone.",
+   "ask": "If the plates must show their words, the Lead\u2019s call: keep them as they are (the lamp carries the state), or let code write the status beside the lamp instead.",
+   "decided": "Keep them as they are: the plate carries no state (the lamp and the tag do), so the sitting patients may cover their plates and no status words go into the scene. The Lead\u2019s call, about 20:58 UTC."
+  },
+  "images": {
+   "zooms": [
+    "img/check/zoom-fh2c-h1-side.png",
+    "img/check/zoom-fh2c-h3-foot.png",
+    "img/check/zoom-fh2c-h2-side.png",
+    "img/check/zoom-fh2c-plan-spot.png"
+   ],
+   "split": "img/check/split-fh2c.png",
+   "view402": "img/check/view-fh2c-402.png",
+   "label": "AI-generated: code composites and crops of AI-generated pictures, for checking only, not assets"
+  }
+ },
+ "v12": {
+  "status": "Version 1.2 \u00b7 FH-2c\u2019s shadows by the Lead\u2019s rule \u00b7 for the Lead\u2019s review",
+  "what": "Version 1.2 records the Lead's call on version 1.1 and gives FH-2c its shadows by where things stand: contact shadows on the floor under and round the beds, as before; a soft band of at most 8 px beside the back units on the back wall; nothing on the walls round the front units, and never on the cabinet, the window, the screen, their frames or the conduits. FH-2c is pinned again; the lift, the colours, the openings test and the 24 view runs are run again on it. Inside the outlines nothing changes.",
+  "calls": [
+   {
+    "at": "20:58 UTC",
+    "call": "Version 1.1 accepted (manifest b5dac420\u2026, FH-2c a07d2319\u2026): the outlines, the fitted openings, the status lamps\u2019 places, the patients\u2019 sizes and poses and the 24 view runs. The status plates stay as they are: the plate carries no state. FH-2c\u2019s wall shadows need one more pass, by where things stand: the floor as now; the back units a soft band of at most 8 px on the back wall; the front units nothing on any wall; never on the cabinet, the screen, the window, their frames or the conduits."
+   }
+  ],
+  "fh2c": {
+   "output": {
+    "file": "fh-2c.png",
+    "sha256": "e529cf1e2d28329037c68cb6158d869081399b9465407edb785afdabd74fe435",
+    "pixelsSha256": "98769b23a32349bf5240f755aa7ef251c2770051fd82ea476931470b8c1b175f",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "was": {
+    "file": "fh-2c.png",
+    "sha256": "857d88800df5ea9016cfff4d9db30b5f8d45fb527faf16762c0ac2e3ee8153e2",
+    "pixelsSha256": "a07d2319f53f1401129255a269625fe1840f3744fa349a9ace68341f2dd1c8b7",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "changedAgainstFH1": {
+    "pixels": 490174,
+    "insideTheOutlines": 430965,
+    "shadowsOnly": 59209
+   },
+   "unchangedOutsideTheOutlines": {
+    "pixels": 1082643,
+    "of": 1141852
+   },
+   "shadows": {
+    "how": "by where things stand (the Lead's rule): on the floor, within 40 px of the outlines, FH-1 times the raw's shading (luma ratio raw / FH-1, 7 x 7 means, 5 x 5 closing), at least 0.4, in full to 28 px, easing to none at 40 px; on the back wall beside H3 and H4 only, the same shading, at least 0.75, easing to none at 8 px, on plain wall only (never the cabinet, the window, the screen, their frames or the conduits); nowhere else",
+    "shadedPx": 59209,
+    "onTheFloorPx": 53368,
+    "onTheBackWallBesideH3H4Px": 5841,
+    "offTheFloorDarkerBy12": {
+     "px": 812,
+     "what": "FH-2c darker than FH-1 by more than 12 levels of luma, 2 px or more outside the outlines, off the floor"
+    }
+   },
+   "insideTheOutlinesAsVersion11": true
+  },
+  "measure": {
+   "what": "FH-2c darker than FH-1 by more than 12 levels of luma, 2 px or more outside the outlines, off the floor",
+   "v11px": 31421,
+   "v12px": 633,
+   "v12within8pxOfH3H4": 633,
+   "v12maxLevels": 21.0,
+   "areas": [
+    {
+     "where": "the cabinet\u2019s right corner",
+     "box": [
+      267,
+      642,
+      336,
+      665
+     ],
+     "v11": {
+      "mean": 30.73,
+      "max": 145.2
+     },
+     "v12": {
+      "mean": 0.0,
+      "max": 0.0
+     }
+    },
+    {
+     "where": "the wall above H2\u2019s unit",
+     "box": [
+      686,
+      655,
+      852,
+      671
+     ],
+     "v11": {
+      "mean": 15.62,
+      "max": 70.8
+     },
+     "v12": {
+      "mean": 0.4,
+      "max": 15.1
+     }
+    },
+    {
+     "where": "the left side wall beside H1",
+     "box": [
+      26,
+      680,
+      108,
+      901
+     ],
+     "v11": {
+      "mean": 15.55,
+      "max": 132.7
+     },
+     "v12": {
+      "mean": 0.0,
+      "max": 0.0
+     }
+    },
+    {
+     "where": "the right wall\u2019s panel",
+     "box": [
+      942,
+      682,
+      1012,
+      976
+     ],
+     "v11": {
+      "mean": 18.45,
+      "max": 149.1
+     },
+     "v12": {
+      "mean": 0.0,
+      "max": 0.0
+     }
+    },
+    {
+     "where": "the back wall round H4",
+     "box": [
+      565,
+      636,
+      785,
+      842
+     ],
+     "v11": {
+      "mean": 18.11,
+      "max": 129.8
+     },
+     "v12": {
+      "mean": 0.63,
+      "max": 16.9
+     }
+    },
+    {
+     "where": "the back wall left of H3",
+     "box": [
+      370,
+      656,
+      459,
+      847
+     ],
+     "v11": {
+      "mean": 15.97,
+      "max": 55.6
+     },
+     "v12": {
+      "mean": 1.17,
+      "max": 21.0
+     }
+    }
+   ]
+  },
+  "lift": {
+   "pieces": {
+    "berth H1 blanket": {
+     "px": 97123,
+     "shareOfItsOutline": 0.982
+    },
+    "berth H1 head": {
+     "px": 67584,
+     "shareOfItsOutline": 0.997
+    },
+    "berth H3 blanket": {
+     "px": 20976,
+     "shareOfItsOutline": 0.9987
+    },
+    "berth H3 head": {
+     "px": 29063,
+     "shareOfItsOutline": 0.9988
+    },
+    "berth H4 head": {
+     "px": 29155,
+     "shareOfItsOutline": 0.9988
+    },
+    "berth H4 blanket": {
+     "px": 21357,
+     "shareOfItsOutline": 0.9965
+    },
+    "berth H2 head": {
+     "px": 68602,
+     "shareOfItsOutline": 0.9955
+    },
+    "berth H2 blanket": {
+     "px": 94693,
+     "shareOfItsOutline": 0.9941
+    }
+   },
+   "missing": []
+  },
+  "colours2": {
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 33271,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9708,
+    "grey": 0.0123,
+    "foreignTotal": 0.0,
+    "medianL": 0.503,
+    "medianHueOfReadable": 184.7
+   }
+  },
+  "openingsTest": {
+   "passed": true,
+   "note": "the openings and the outlines are as in version 1.1, so the test reads the same"
+  },
+  "views": {
+   "runs": 24,
+   "issues": [],
+   "facesCovered": {
+    "Mira": {},
+    "Juno": {},
+    "Orion": {},
+    "Nova": {}
+   },
+   "same": "the patients, the outlines and the openings are as in version 1.1, so the 24 runs read the same"
+  },
+  "tagNote": "The \u201cYou\u201d tag over H1\u2019s monitor comes from the room scene\u2019s own tag layout as the views call it: its keep-clear list holds only the overlays and the faces. For the room scene\u2019s next version (0.6.0): tags keep the monitors clear, and the Jail\u2019s hatch too.",
+  "images": {
+   "shadows": [
+    "img/check/shadow-cabinet-corner.png",
+    "img/check/shadow-wall-above-h2.png",
+    "img/check/shadow-left-wall.png",
+    "img/check/shadow-right-wall.png"
+   ],
+   "label": "AI-generated: code composites and crops of AI-generated pictures, for checking only, not assets"
+  }
+ },
+ "v13": {
+  "status": "Version 1.3 \u00b7 FH-2c\u2019s outlines on the ink\u2019s outer edge \u00b7 for the Lead\u2019s review",
+  "what": "Version 1.3 corrects FH-2c's outlines: each live-wire point now moves along its outward normal, so the outlines sit on the ink's outer edge and the raw's outer ink lines are kept. The record carries the outer-ink check. FH-2c is pinned again; the maps, the lift, the colours and the openings test are run again on it. The openings fitted, the status lamps and the patients do not move; the views and the plate check read the same.",
+  "calls": [
+   {
+    "at": "21:47 UTC",
+    "call": "FH-2c corrected now, before the owner page, after FJ-2c: the outward normal, the outlines on the ink\u2019s outer edge, the outer-ink check in the record (median, 90th percentile, max; the target a median of 0.5 px or less). The lift, colours FH 2, the openings test and the 24 view runs run again; the patients and the openings should not move."
+   }
+  ],
+  "fh2c": {
+   "output": {
+    "file": "fh-2c.png",
+    "sha256": "c1a4094ea404c6dc442e80e905f403780e3a5840fb01ad89baae710c30e1105d",
+    "pixelsSha256": "9b1bb05c69b4b8956d65a2fa4b0774a9dc89e8ede2110c2f340bc3ddf8508276",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "previous": {
+    "version 1.2": {
+     "pixelsSha256": "98769b23a32349bf5240f755aa7ef251c2770051fd82ea476931470b8c1b175f"
+    },
+    "version 1.1": {
+     "pixelsSha256": "a07d2319f53f1401129255a269625fe1840f3744fa349a9ace68341f2dd1c8b7"
+    },
+    "note": "their outlines on the ink's inner edge (moved along the inward normal)"
+   },
+   "outerInkCheck": {
+    "H1": {
+     "points": 1428,
+     "read": 1340,
+     "medianPx": 0.02,
+     "p90Px": 0.32,
+     "maxPx": 4.09,
+     "signedMedianPx": 0.01,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    },
+    "H2": {
+     "points": 1304,
+     "read": 1244,
+     "medianPx": 0.02,
+     "p90Px": 0.3,
+     "maxPx": 4.59,
+     "signedMedianPx": 0.01,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    },
+    "H3": {
+     "points": 865,
+     "read": 834,
+     "medianPx": 0.02,
+     "p90Px": 0.48,
+     "maxPx": 4.6,
+     "signedMedianPx": 0.01,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    },
+    "H4": {
+     "points": 862,
+     "read": 825,
+     "medianPx": 0.02,
+     "p90Px": 0.58,
+     "maxPx": 3.84,
+     "signedMedianPx": 0.01,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    }
+   },
+   "changedAgainstFH1": {
+    "pixels": 495805,
+    "insideTheOutlines": 438315,
+    "shadowsOnly": 57490
+   },
+   "unchangedOutsideTheOutlines": {
+    "pixels": 1077015,
+    "of": 1134505
+   },
+   "shadows": {
+    "shadedPx": 57490,
+    "onTheFloorPx": 51852,
+    "onTheBackWallBesideH3H4Px": 5638,
+    "offTheFloorDarkerBy12": {
+     "px": 721,
+     "what": "FH-2c darker than FH-1 by more than 12 levels of luma, 2 px or more outside the outlines, off the floor"
+    }
+   },
+   "boxes": {
+    "H1": [
+     0.0,
+     699.04,
+     313.23,
+     1410.84
+    ],
+    "H2": [
+     710.49,
+     698.86,
+     1024.0,
+     1408.0
+    ],
+    "H3": [
+     245.33,
+     669.73,
+     444.29,
+     1015.54
+    ],
+    "H4": [
+     579.91,
+     669.5,
+     787.26,
+     1015.55
+    ]
+   },
+   "boxesV12": {
+    "H1": [
+     -0.61,
+     700.85,
+     311.35,
+     1408.0
+    ],
+    "H2": [
+     711.84,
+     701.0,
+     1024.0,
+     1408.55
+    ],
+    "H3": [
+     246.0,
+     671.64,
+     442.92,
+     1013.0
+    ],
+    "H4": [
+     580.75,
+     668.46,
+     786.03,
+     1013.0
+    ]
+   }
+  },
+  "maps": {
+   "pieces": {
+    "berth H1 head": {
+     "v12": 67790,
+     "v13": 69308
+    },
+    "berth H1 blanket": {
+     "v12": 98908,
+     "v13": 99924
+    },
+    "berth H2 head": {
+     "v12": 68912,
+     "v13": 70090
+    },
+    "berth H2 blanket": {
+     "v12": 95253,
+     "v13": 95955
+    },
+    "berth H3 head": {
+     "v12": 29098,
+     "v13": 30309
+    },
+    "berth H3 blanket": {
+     "v12": 21003,
+     "v13": 21303
+    },
+    "berth H4 head": {
+     "v12": 29189,
+     "v13": 30326
+    },
+    "berth H4 blanket": {
+     "v12": 21432,
+     "v13": 21525
+    }
+   },
+   "placeShare": {
+    "v12": 0.2744,
+    "v13": 0.2789
+   },
+   "foldLines": "as version 1.2\u2019s"
+  },
+  "lift": {
+   "pieces": {
+    "berth H1 blanket": {
+     "px": 98132,
+     "shareOfItsOutline": 0.9821
+    },
+    "berth H1 head": {
+     "px": 68972,
+     "shareOfItsOutline": 0.9952
+    },
+    "berth H3 blanket": {
+     "px": 21294,
+     "shareOfItsOutline": 0.9996
+    },
+    "berth H3 head": {
+     "px": 30275,
+     "shareOfItsOutline": 0.9989
+    },
+    "berth H4 head": {
+     "px": 30287,
+     "shareOfItsOutline": 0.9987
+    },
+    "berth H4 blanket": {
+     "px": 21509,
+     "shareOfItsOutline": 0.9993
+    },
+    "berth H2 head": {
+     "px": 69835,
+     "shareOfItsOutline": 0.9964
+    },
+    "berth H2 blanket": {
+     "px": 95375,
+     "shareOfItsOutline": 0.994
+    }
+   },
+   "missing": []
+  },
+  "colours2": {
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 33271,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9714,
+    "grey": 0.012,
+    "foreignTotal": 0.0,
+    "medianL": 0.503,
+    "medianHueOfReadable": 184.8
+   }
+  },
+  "openingsTest": {
+   "rule": "each opening FH-1 paints 15+ px clear of step 2's mask (the one the edit used) and of the berths as painted (the lift's outline); each opening on a head unit inside its berth's head piece by 2+ px",
+   "openings": [
+    {
+     "name": "tall window",
+     "kind": "window",
+     "picture": "FH-1",
+     "px": 16905,
+     "clearOfStep2MaskPx": 18,
+     "clearOfPaintedBerthsPx": 32,
+     "passes": true
+    },
+    {
+     "name": "wall ECG",
+     "kind": "screen",
+     "picture": "FH-1",
+     "px": 8673,
+     "clearOfStep2MaskPx": 15,
+     "clearOfPaintedBerthsPx": 37,
+     "passes": true
+    },
+    {
+     "name": "drone dock",
+     "kind": "dock",
+     "picture": "FH-1",
+     "px": 891,
+     "clearOfStep2MaskPx": 150,
+     "clearOfPaintedBerthsPx": 171,
+     "passes": true
+    },
+    {
+     "name": "berth H1 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 6608,
+     "insideHeadPiecePx": 31,
+     "passes": true
+    },
+    {
+     "name": "berth H2 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 6833,
+     "insideHeadPiecePx": 32,
+     "passes": true
+    },
+    {
+     "name": "berth H3 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 3079,
+     "insideHeadPiecePx": 24,
+     "passes": true
+    },
+    {
+     "name": "berth H4 monitor",
+     "kind": "screen",
+     "picture": "FH-2c",
+     "px": 3070,
+     "insideHeadPiecePx": 24,
+     "passes": true
+    },
+    {
+     "name": "berth H1 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 3390,
+     "insideHeadPiecePx": 33,
+     "passes": true
+    },
+    {
+     "name": "berth H2 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 3461,
+     "insideHeadPiecePx": 34,
+     "passes": true
+    },
+    {
+     "name": "berth H3 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 1460,
+     "insideHeadPiecePx": 29,
+     "passes": true
+    },
+    {
+     "name": "berth H4 status plate",
+     "kind": "plate",
+     "picture": "FH-2c",
+     "px": 1435,
+     "insideHeadPiecePx": 28,
+     "passes": true
+    },
+    {
+     "name": "berth H1 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 872,
+     "insideHeadPiecePx": 17,
+     "passes": true
+    },
+    {
+     "name": "berth H2 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 884,
+     "insideHeadPiecePx": 17,
+     "passes": true
+    },
+    {
+     "name": "berth H3 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 369,
+     "insideHeadPiecePx": 16,
+     "passes": true
+    },
+    {
+     "name": "berth H4 bed light",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 373,
+     "insideHeadPiecePx": 16,
+     "passes": true
+    },
+    {
+     "name": "berth H1 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 112,
+     "insideHeadPiecePx": 38,
+     "passes": true
+    },
+    {
+     "name": "berth H2 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 112,
+     "insideHeadPiecePx": 26,
+     "passes": true
+    },
+    {
+     "name": "berth H3 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 52,
+     "insideHeadPiecePx": 24,
+     "passes": true
+    },
+    {
+     "name": "berth H4 status lamp",
+     "kind": "lamp",
+     "picture": "FH-2c",
+     "px": 52,
+     "insideHeadPiecePx": 46,
+     "passes": true
+    }
+   ],
+   "passed": true,
+   "changes": {
+    "tall window": {
+     "clearOfPaintedBerthsPx": [
+      34,
+      32
+     ]
+    },
+    "wall ECG": {
+     "clearOfPaintedBerthsPx": [
+      36,
+      37
+     ]
+    },
+    "drone dock": {
+     "clearOfPaintedBerthsPx": [
+      170,
+      171
+     ]
+    },
+    "berth H1 monitor": {
+     "insideHeadPiecePx": [
+      30,
+      31
+     ]
+    },
+    "berth H2 monitor": {
+     "insideHeadPiecePx": [
+      31,
+      32
+     ]
+    },
+    "berth H3 monitor": {
+     "insideHeadPiecePx": [
+      22,
+      24
+     ]
+    },
+    "berth H4 monitor": {
+     "insideHeadPiecePx": [
+      22,
+      24
+     ]
+    },
+    "berth H1 status plate": {
+     "insideHeadPiecePx": [
+      32,
+      33
+     ]
+    },
+    "berth H2 status plate": {
+     "insideHeadPiecePx": [
+      33,
+      34
+     ]
+    },
+    "berth H3 status plate": {
+     "insideHeadPiecePx": [
+      26,
+      29
+     ]
+    },
+    "berth H4 status plate": {
+     "insideHeadPiecePx": [
+      26,
+      28
+     ]
+    },
+    "berth H1 bed light": {
+     "insideHeadPiecePx": [
+      15,
+      17
+     ]
+    },
+    "berth H2 bed light": {
+     "insideHeadPiecePx": [
+      15,
+      17
+     ]
+    },
+    "berth H3 bed light": {
+     "insideHeadPiecePx": [
+      14,
+      16
+     ]
+    },
+    "berth H4 bed light": {
+     "insideHeadPiecePx": [
+      14,
+      16
+     ]
+    },
+    "berth H1 status lamp": {
+     "insideHeadPiecePx": [
+      36,
+      38
+     ]
+    },
+    "berth H2 status lamp": {
+     "insideHeadPiecePx": [
+      25,
+      26
+     ]
+    },
+    "berth H3 status lamp": {
+     "insideHeadPiecePx": [
+      22,
+      24
+     ]
+    },
+    "berth H4 status lamp": {
+     "insideHeadPiecePx": [
+      43,
+      46
+     ]
+    }
+   }
+  },
+  "unchanged": {
+   "openings": "openings-fh-fitted.json differs from version 1.2 only in its picture pin: no opening or lamp moves",
+   "patients": "patients-fh-fitted.json differs from version 1.2 only in its picture pin: no patient moves or changes size",
+   "views": "views-fh.json is version 1.2\u2019s byte for byte: the 24 runs read the same",
+   "plateCheck": "platecheck-fh.json reads the same"
+  },
+  "images": {
+   "h3Left": "img/check/h3-left-fh2c.png",
+   "h1Foot": "img/check/h1-foot-fh2c.png",
+   "label": "AI-generated: code-drawn marks on AI-generated pictures, for checking only, not assets"
+  }
+ }
+}

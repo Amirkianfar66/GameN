@@ -1,0 +1,18 @@
+{
+ "B": {
+  "file": "shots/screen-B.webp",
+  "width": 130,
+  "height": 110,
+  "caption": "the screen on the side wall, seen aslant",
+  "phone": "390x844",
+  "state": "held"
+ },
+ "C": {
+  "file": "shots/screen-C.webp",
+  "width": 130,
+  "height": 95,
+  "caption": "the screen on the far wall, with Mira in front of its corner",
+  "phone": "390x844",
+  "state": "held"
+ }
+}

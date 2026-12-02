@@ -1,0 +1,316 @@
+{
+ "band": [
+  100,
+  118
+ ],
+ "run": 4,
+ "changed": 40,
+ "shown": {
+  "Lyra": {
+   "A": 2,
+   "B": 6,
+   "D": 6,
+   "E": 9
+  },
+  "Atlas": {
+   "B": 2,
+   "C": 1,
+   "E": 2
+  }
+ },
+ "steadied": [
+  {
+   "view": "E",
+   "who": "Atlas",
+   "way": "back",
+   "from": 20,
+   "to": 22,
+   "seen": [
+    115,
+    118
+   ],
+   "byAngle": "side",
+   "has": "back",
+   "shown": true
+  }
+ ],
+ "flips": 0,
+ "walks": 40,
+ "steps": [
+  {
+   "view": "A",
+   "who": "Lyra",
+   "of": 105,
+   "runs": [
+    {
+     "from": 84,
+     "to": 85,
+     "since": 110,
+     "until": 115,
+     "part": "back"
+    }
+   ]
+  },
+  {
+   "view": "B",
+   "who": "Lyra",
+   "of": 104,
+   "runs": [
+    {
+     "from": 14,
+     "to": 19,
+     "since": 102,
+     "until": 116,
+     "part": "there"
+    }
+   ]
+  },
+  {
+   "view": "B",
+   "who": "Atlas",
+   "of": 110,
+   "runs": [
+    {
+     "from": 19,
+     "to": 19,
+     "since": 101,
+     "until": 101,
+     "part": "there"
+    },
+    {
+     "from": 98,
+     "to": 98,
+     "since": 102,
+     "until": 102,
+     "part": "back"
+    }
+   ]
+  },
+  {
+   "view": "C",
+   "who": "Atlas",
+   "of": 110,
+   "runs": [
+    {
+     "from": 93,
+     "to": 93,
+     "since": 107,
+     "until": 107,
+     "part": "back"
+    }
+   ]
+  },
+  {
+   "view": "D",
+   "who": "Lyra",
+   "of": 117,
+   "runs": [
+    {
+     "from": 90,
+     "to": 95,
+     "since": 105,
+     "until": 118,
+     "part": "back"
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "who": "Lyra",
+   "of": 105,
+   "runs": [
+    {
+     "from": 18,
+     "to": 22,
+     "since": 101,
+     "until": 116,
+     "part": "there"
+    },
+    {
+     "from": 100,
+     "to": 103,
+     "since": 103,
+     "until": 112,
+     "part": "back"
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "who": "Atlas",
+   "of": 112,
+   "runs": [
+    {
+     "from": 27,
+     "to": 27,
+     "since": 105,
+     "until": 105,
+     "part": "there"
+    },
+    {
+     "from": 95,
+     "to": 95,
+     "since": 107,
+     "until": 107,
+     "part": "back"
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "file": "shots/atlas-B-there-11.webp",
+   "who": "atlas",
+   "view": "B",
+   "way": "there",
+   "drawing": 12,
+   "seen": 97,
+   "width": 144,
+   "height": 369,
+   "head": "face"
+  },
+  {
+   "file": "shots/atlas-B-there-12.webp",
+   "who": "atlas",
+   "view": "B",
+   "way": "there",
+   "drawing": 13,
+   "seen": 101,
+   "width": 141,
+   "height": 360,
+   "head": "side"
+  },
+  {
+   "file": "shots/atlas-B-there-13.webp",
+   "who": "atlas",
+   "view": "B",
+   "way": "there",
+   "drawing": 14,
+   "seen": 119,
+   "width": 138,
+   "height": 351,
+   "head": "back"
+  },
+  {
+   "file": "shots/atlas-B-back-16.webp",
+   "who": "atlas",
+   "view": "B",
+   "way": "back",
+   "drawing": 17,
+   "seen": 87,
+   "width": 148,
+   "height": 378,
+   "head": "face"
+  },
+  {
+   "file": "shots/atlas-B-back-17.webp",
+   "who": "atlas",
+   "view": "B",
+   "way": "back",
+   "drawing": 18,
+   "seen": 102,
+   "width": 151,
+   "height": 388,
+   "head": "side"
+  },
+  {
+   "file": "shots/atlas-B-back-18.webp",
+   "who": "atlas",
+   "view": "B",
+   "way": "back",
+   "drawing": 19,
+   "seen": 123,
+   "width": 134,
+   "height": 389,
+   "head": "back"
+  },
+  {
+   "file": "shots/lyra-D-back-3.webp",
+   "who": "lyra",
+   "view": "D",
+   "way": "back",
+   "drawing": 4,
+   "seen": 99,
+   "width": 89,
+   "height": 432,
+   "head": "face"
+  },
+  {
+   "file": "shots/lyra-D-back-4.webp",
+   "who": "lyra",
+   "view": "D",
+   "way": "back",
+   "drawing": 5,
+   "seen": 105,
+   "width": 113,
+   "height": 424,
+   "head": "side"
+  },
+  {
+   "file": "shots/lyra-D-back-9.webp",
+   "who": "lyra",
+   "view": "D",
+   "way": "back",
+   "drawing": 10,
+   "seen": 118,
+   "width": 170,
+   "height": 405,
+   "head": "side"
+  },
+  {
+   "file": "shots/lyra-D-back-10.webp",
+   "who": "lyra",
+   "view": "D",
+   "way": "back",
+   "drawing": 11,
+   "seen": 122,
+   "width": 162,
+   "height": 402,
+   "head": "back"
+  },
+  {
+   "file": "shots/lyra-B-there-9.webp",
+   "who": "lyra",
+   "view": "B",
+   "way": "there",
+   "drawing": 10,
+   "seen": 99,
+   "width": 108,
+   "height": 324,
+   "head": "face"
+  },
+  {
+   "file": "shots/lyra-B-there-10.webp",
+   "who": "lyra",
+   "view": "B",
+   "way": "there",
+   "drawing": 11,
+   "seen": 102,
+   "width": 124,
+   "height": 312,
+   "head": "side"
+  },
+  {
+   "file": "shots/lyra-B-there-15.webp",
+   "who": "lyra",
+   "view": "B",
+   "way": "there",
+   "drawing": 16,
+   "seen": 116,
+   "width": 107,
+   "height": 265,
+   "head": "side"
+  },
+  {
+   "file": "shots/lyra-B-there-16.webp",
+   "who": "lyra",
+   "view": "B",
+   "way": "there",
+   "drawing": 17,
+   "seen": 119,
+   "width": 104,
+   "height": 257,
+   "head": "back"
+  }
+ ]
+}

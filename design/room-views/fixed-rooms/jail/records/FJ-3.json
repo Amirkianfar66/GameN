@@ -1,0 +1,162 @@
+{
+ "piece": "FJ",
+ "room": "the Jail",
+ "pass": "step 3: the ration hatch, one masked edit of FJ-2c",
+ "attempt": 1,
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image and a mask)",
+ "date": "2026-11-28T21:15:11+00:00",
+ "request_id": "req_fc6ef8c9047f4ce38c898f919e65deab",
+ "authority": "the Lead's go of 28 November 2026 (about 21:14 UTC) for the Jail's step 3 (FJ-3), one call",
+ "sheet": {
+  "page": "Sheet FJ Jail",
+  "version": "1795900336-3cf8 (1.2)",
+  "manifest": {
+   "file": "sheet-fj.json",
+   "sha256": "a0d62496c44edb1deb8205ee90b7d2630f305e84c1ed02450edf48e5424f5095"
+  },
+  "prompts": {
+   "file": "fj-prompts.txt",
+   "sha256": "b4dafb29dbb471626e911b7e9c164259223dafe08b0b88582e7a164977ddb5cc"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "7bdd748b11db7e3361a7c1a27ed710334dd2cdcf60c0a8caee30c31f4df91949",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "compositeFJ2c.py": "93b71a56a34bd8d4fc4e738e0b01e86d9bed619f9903ae88e5f7f18c56cd8b88",
+  "kitCheck": "all 43 files of version 1.2 downloaded into a fresh folder; the check run alone before the call: exit 0, 'all files and expected hashes match'"
+ },
+ "start": {
+  "name": "FJ-2c",
+  "rebuiltWith": "python3 -I compositeFJ2c.py <records folder> <out>, from this page's img/FJ-1.png, img/FJ-2.png, img/FJ-2-raw.png",
+  "file": "d5490bc20c2bf8396f4747ae1afd539f337d29772d5e4634f9185cf3aa0608e0",
+  "pixels": "5ba5bac69242092e83e7aeaf0b9804b8511b5cf0f261ddabdaedc68c7dd04c70",
+  "matchesGo": true
+ },
+ "prompt_key": "s3",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Jail, the ship's holding cell, in the same illustrated world: red steel, lit pale. The whole room is one red family, the colours of the attached guide: deep oxblood in the shadows and corners (#45100F, #7E1B19), brick red on the walls and the floor (#BE2D26), turning warm coral where the light falls (#E85C44, #F6A78F). The light is pale and hard: the ceiling lamp glows cream along its length (#FCE3A0), with a pale warm glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels, the pipe and the floor plates take their colour from that family; worn edges, rivets and plate seams show darker oxblood; nothing is neutral grey, and nothing is blue, teal, purple, gold or olive. The shadows are deep oxblood, never black-brown or grey. Labels and paper are blank, in a warm paper white (#F4EBDD); the door's diagonal warning stripes are paper white on the door's red. The door's small signal light and the lamp in the cage over the door are dark and unlit; the keypad is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked shape, and leave everything outside it exactly as it is. The masked shape holds one small food dispenser that fills the shape exactly, with nothing of it outside the shape, painted in full detail in the picture's style and light. It is a ration hatch set flush into the back wall, to the right of the keypad and above the basin, at chest height: a heavy steel frame about 0.2 m wide and 0.4 m tall in the wall's own colours, and inside it a small round lens high on its front, unlit and dark; below it, a large closed hatch of warm paper-white filling most of the front, with a small dark handle along its bottom edge; no vent slots; nothing written, printed or lit on it. Paint it in the same metal, paint and wear as the door's frame.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "35be0ac70bd08311925ea47871391c208d0ce52d86ca3a4fe68667f95c7711f1",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "FJ-3-S3-input.png",
+   "sha256": "e835b6698eb779dd34408156a959716e043a85e34a8d76563bd3908b0915ff26"
+  }
+ ],
+ "mask": {
+  "file": "FJ-3-S3-mask.png",
+  "sha256": "f96b0c8050ce2c76265d5e144f26287f1f3318ecac04715bf81d02b72680a840",
+  "convention": "alpha 0 = repaint",
+  "source": "img/fj-place3.png 88718fafb9d43c1a336a0096ea6b8006c8ce7134360b74bc38a3412f72158335",
+  "share": 0.0008,
+  "rawMaskAlpha": "1603013b44560d33835caac73bd54cc1e1aa501cc4e1cdfc70c0826444725468",
+  "box": "x 760-785, y 710-758"
+ },
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "raw": {
+   "file": "FJ-3-raw.png",
+   "sha256": "5522a15ce13c4728cc7fb4163e6ff1c0375bc93a499a340f61fc8f5ac2b291df"
+  },
+  "kept": {
+   "file": "FJ-3.png",
+   "sha256": "7fdcf68bf249fb7cce72e736a2ed98bfb8255b477abf76105d1408cee3fe1df8"
+  },
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2277,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 741
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3649
+ },
+ "cost_usd_est": 0.0572,
+ "fourRoomsRunningTotal": {
+  "images": 5,
+  "usd": 0.2877,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "check": {
+  "by": "Image builder (f1_tools.py keep3, lift3, colours FJ 3; the raw's hatch frame read from its dark-ink rows and columns and on a 6x gridded zoom; the rest by eye). Not the Designer's review.",
+  "keepOutsideMask": {
+   "moreThan4pxOutside": {
+    "meanAbsDiff": 0.0001,
+    "maxAbsDiff": 1
+   }
+  },
+  "lift": {
+   "ration hatch": 1159,
+   "dryRun": 1080,
+   "missing": []
+  },
+  "colour": {
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "wallsAndFloorInBase": 0.9937,
+   "grey": 0.0002,
+   "medianL": 0.414,
+   "strayShare": 8e-05,
+   "openingsP95L": 0.067
+  },
+  "rawHatch": {
+   "frame": "x 744-795, y 699-782 (about 51 x 83 px against the mask's 26 x 49)",
+   "lens": "dark red, unlit, centre about (770, 717)",
+   "paperHatch": "about x 752-788, y 734-774",
+   "handle": "dark, about x 759-780, y 766-774",
+   "toKeypadUnit": "31 px (unit right edge x 713)",
+   "toBasinOutline": "overlaps: 27 points of the basin's outline (its wall plate top, about x 778-795, y 775) lie inside the frame's box; the frame's bottom right runs about 7 px over it"
+  },
+  "keptHatch": "the keep holds only the lens and the upper part of the paper hatch, with a 2 px feathered edge: no frame, no handle, soft edges"
+ },
+ "review": {
+  "result": "accepted for completion in code (FJ-3c): the raw's whole hatch, moved about 23 px up to clear the basin's plate by 15 px; the Lead's call",
+  "by": "the Lead, 28 November 2026 (about 21:19 UTC)",
+  "hold": "held by the Image builder: the kept hatch is not whole, and the raw's whole hatch runs over the basin's wall plate; the hold and its measurements are kept as recorded",
+  "acceptedPicture": {
+   "raw": "5522a15ce13c4728cc7fb4163e6ff1c0375bc93a499a340f61fc8f5ac2b291df"
+  },
+  "supersededKept": {
+   "sha256": "7fdcf68bf249fb7cce72e736a2ed98bfb8255b477abf76105d1408cee3fe1df8",
+   "why": "it cuts the frame and the handle"
+  },
+  "reasons": [
+   "The raw's hatch is painted whole and well, exactly as described.",
+   "At about twice the planned size it reads better on a phone.",
+   "It is flush on a wall that faces the viewer square on, so moving it straight up is exact.",
+   "About 23 px up clears every neighbour by 15 px or more: the basin's plate 15-16 px, the plate above 17, the left seam 21, the corner seam 28, the keypad 31.",
+   "A re-run would most likely paint it big again."
+  ],
+  "completion": "Rooms makes FJ-3c on FJ-2c.",
+  "rerun": "none"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FJ-3.json",
+  "originalSha256": "5dd3ba600bb0d34d7bc0927f8797e6bd4f517e2631264f6b5a5323493a2c941e",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

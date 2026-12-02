@@ -1,0 +1,1965 @@
+{
+ "sheet": "FP",
+ "name": "Sheet FP",
+ "room": "Private Room",
+ "roomId": "capsule",
+ "version": 5,
+ "previous": {
+  "version": 4,
+  "published": "1795972347-14ae",
+  "manifestSha256": "f5e535061b6c01b592974d544764f3675ccaa17d64133f07367c8dd4fa36af12",
+  "accepted": "the Lead, 29 November, about 17:13 UTC; step 2 had the go"
+ },
+ "history": [
+  {
+   "version": 1,
+   "published": "1795962653-2ae5",
+   "manifestSha256": "5dc43f29af460ebf79aa7b4c9fc286a85c27605c1deb0b9599ad3275315f4439"
+  },
+  {
+   "version": 2,
+   "published": "1795967026-b23a",
+   "manifestSha256": "9c72b67ebbc74bb1a3471f81f8e30308900d8a2dbe660074eb463b881fed2fb1",
+   "accepted": "the Lead, 29 November, about 15:48 UTC; step 1 had the go"
+  },
+  {
+   "version": 3,
+   "published": "1795968223-f928",
+   "manifestSha256": "640e79083c86403501e6da365a5f8c7ff85082145cc719493abfb1cc4543b097",
+   "accepted": "the Lead, 29 November, about 16:06 UTC; FP-1 kept as step 1 on its map"
+  },
+  {
+   "version": 4,
+   "published": "1795972347-14ae",
+   "manifestSha256": "f5e535061b6c01b592974d544764f3675ccaa17d64133f07367c8dd4fa36af12",
+   "accepted": "the Lead, 29 November, about 17:13 UTC; step 2 had the go"
+  }
+ ],
+ "v3": {
+  "status": "Version 3 \u00b7 the lamp in the colour map \u00b7 FP-1 to be checked again",
+  "call": "The Lead, 29 November, about 15:55 UTC",
+  "what": "The colour check's maps (img/fp-empty-regions.png and img/fp-regions.png). The lamps region now holds the lamp (its cord, shade and bulb) and its pool of light: the floor disc 1.3 m in radius under the lamp, at x 0 and z 3.0 m. The radius is where the guide's own floor glow falls to half its centre strength across the room (0.57 of its radius, 1.28 m from the lamp's foot), rounded. It is defined from the plan, not traced from a picture. The colour check leaves the lamps region out of the walls' and floor's gates. Nothing else changes: the guides, the masks, the prompts and the kit are version 2's, byte for byte. The camera report's label now says version 2, the version its content dates from (the pair moved then).",
+  "why": "FP-1, painted on version 2, has the right lines and contents, and failed one gate of the colour check (colours FP 1): other rooms' colours, 5.18% of the walls and floor (Room B's purple 3.52%, red 1.66%). Nearly all of it is the lamp's warm pool on the floor, which s1 asks for. Its record shows the lamps at 0 px: version 2's map had no lamps region at all. The paper notes count a little toward the red share; they are asked for, and stay in the gate.",
+  "next": "The image builder runs colours FP 1 on FP-1 again with this map. If it passes, FP-1 is kept as step 1, with a record of the map change and why. If it still fails, it goes back to the Lead."
+ },
+ "v4": {
+  "status": "Version 4 \u00b7 the chairs on one central post, the table on FP-1\u2019s painted lines \u00b7 for the Lead\u2019s review \u00b7 step 2 waits",
+  "call": "The Lead, 29 November, about 16:31 and 16:53 UTC",
+  "what": "Three changes; FP-1 stays step 1. (1) s2's chair sentence now reads \"two simple steel chairs, each on one central post, facing each other across the table, each with a tall back on its outer side\", as FC's s2 does since its version 4, so the painting can match the guide's post slots; the table's size in s2 follows the guide (\"about 0.92 m across\"). s1 is version 3's byte for byte. (2) The round table is 0.92 m across, not 0.84, and its top 0.70 m high, not 0.72, sized on FP-1's painted lines: FP-1 paints the door frame wider than the guide (its outer ink at x 413.85 and 609.2, the guide's frame at 425.9 and 598.1), and the table's widest points (x 398.1 and 625.9) now stand 15.7 and 16.7 px outside it; FP-1 paints the back wall's dark band top at y 897.5 (ink half-width 1.42), 11.5 px under the guide's, which a 0.72 m top would pass 13 px under. The chairs (0.75 m either side) and the pair stay where they are; the seats stand 6.9 px from the rim, with no overlap. (3) The extended test runs against FP-1's painted lines as well as the guide's (edges-fp-painted.json, fitedgesF.py), and the painted ones decide; each gap is measured from the ink's edge and the reach counts the same half-width. Step 1's guide (img/fp-empty.png, its input) and map (img/fp-empty-regions.png) are version 3's byte for byte; the annotated guide, which draws the pieces for checking, shows the new table; the step-2 guide, mask, split, map and kit change with it.",
+  "why": "FP-2, painted on version 3 from a sentence that names no post, has four-legged chairs whose inner legs stand on the floor seams at x \u00b10.5 m for about 90 px; and FP-1 paints the door frame wider than the guide, so the frame passed behind the raw's table ends 13 to 14 px in. The Lead's call (about 16:31 UTC): a new step 2 under version 4 and FP-2c stopped; the table sized against FP-1's painted frame; from now on, step 2's extended test runs against step 1's painted lines too. The Lead's answers (about 16:53 UTC): the table 0.92 m across with its top at 0.70 m, the chairs and the pair unchanged; the reach counts the ink's half-width.",
+  "changes": [
+   [
+    "On its left and on its right: two simple steel chairs facing each other across the table, each with a tall back on its outer side.",
+    "On its left and on its right: two simple steel chairs, each on one central post, facing each other across the table, each with a tall back on its outer side."
+   ]
+  ],
+  "ownerLine": "The table is a little larger and a little lower and, with the two seats, sits a little nearer, so it stands clear in front of the door instead of lining up with its frame.",
+  "fp2": "FP-2 (made on version 3; raw 263a4e7e\u2026) stays on record as made and not kept; FP-2c was stopped (the Lead, about 16:31 UTC)."
+ },
+ "date": "2026-11-29",
+ "about": "The Private Room's one shared view, painted as Rooms A and B's PV6 views were: two pictures, the empty room and the furniture, each step checked before the next. No people are painted: code draws them, their tags and everything the game changes (screens, lamps, the doors' motion) over the picture.",
+ "plan": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "rules": [
+  "No picture is made before the Lead has reviewed this sheet and named its version and hashes.",
+  "Every picture is AI-generated and is labelled so, with its record (the tool, the prompt, the date, the settings and the terms).",
+  "None of the owner's reference pictures is used, as an input or otherwise.",
+  "A step whose check fails is run again at most once; a second failure goes back to the Lead before any more pictures.",
+  "Clearances (the Lead, 28 November, about 21:50 UTC): an opening, anything code fills or lights, stands 15 px or more clear of every other opening and of long painted edges (seams, plates, frames, pieces such as the basin), and 10 px or more clear of small painted details (rivet dots, corner points such as a plate's chamfer). The measure (about 21:56 UTC, confirmed on 29 November): a gap is the whole rows or columns of clear wall between the two ink lines, with the continuous figure reported beside it; on a diagonal, it is the straight gap between the nearest pixels' corners.",
+  "The extended test (the Lead, 29 November, about 14:40 UTC; FC and FP from version 2, run on the guide before any picture): no piece's outline covers an opening, in any step, the same step included, and every piece stands 15 px or more clear of every opening; an overlap the plan sets on purpose is recorded, not gated. A piece's outline and a long painted edge (the shell's corners, the walls' foot lines, the floor's seams, the frames' outer edges, the rails) stand 15 px or more apart or cross clearly, and never run within 15 px alongside each other, whether the edge shows or runs hidden behind the piece: every point where they stand within 15 px lies within 21.2 px, along the edge, of where the edge passes behind the outline (a crossing at 45 degrees or more)."
+ ],
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the talk screen's stage, under its top bar: 70 degrees across where the painting covers the stage's height, else as much of the painting's height as stays inside it (66.7 at 390 x 844, 66.0 at 430 x 932)",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      745
+     ],
+     "fovDeg": 66.7,
+     "paintingRect": [
+      110.3,
+      0,
+      913.7,
+      1534.8
+     ],
+     "scale": 2.0601
+    },
+    "430x932": {
+     "stage": [
+      430,
+      833
+     ],
+     "fovDeg": 66,
+     "paintingRect": [
+      115.9,
+      0,
+      908.1,
+      1534.8
+     ],
+     "scale": 1.8425
+    },
+    "402x742": {
+     "stage": [
+      402,
+      643
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      84,
+      939.3,
+      1450.8
+     ],
+     "scale": 2.1256
+    }
+   }
+  },
+  "report": {
+   "file": "camera-report-fp.json",
+   "version": 2,
+   "sha256": "1a36cd5eef87e518a0969e3ea5131927701e851e81937047593ad24e6f371b52"
+  }
+ },
+ "kit": {
+  "views": {
+   "FP": {
+    "files": {
+     "empty": {
+      "published": "img/fp-empty.png",
+      "sha256": "b32e579aea1231b7ef36c62a2dae8150b66b068a55ffbee20a34a953a85e950a"
+     },
+     "emptyRegions": {
+      "published": "img/fp-empty-regions.png",
+      "sha256": "14eb84b9c8696644655d54b42c7a2602cce203714b15e1a2df3412cf2920309f"
+     },
+     "emptyAnnotated": {
+      "published": "img/fp-empty-annotated.png",
+      "sha256": "07941807f3bbd4665e74595803dd65a162b02b7de0f560fbb154cd3b780862be"
+     },
+     "guideS2": {
+      "published": "img/fp-guide-s2.png",
+      "sha256": "3aee149108ec5ba70dd4c6c62f9b4d91c3a21413e5690cff40b301e5cc799b36"
+     },
+     "regions": {
+      "published": "img/fp-regions-fitted.png",
+      "sha256": "9af294ca07f775fdfe079f626fa62ef2340d6e812a60ca4359ce65136910c59f"
+     },
+     "place": {
+      "published": "img/fp-place.png",
+      "sha256": "ac26cd7bd5d1bc325064418c5a9b9c7dd0e2c8449f39e7030e02ba62f829ea0a"
+     },
+     "split": {
+      "published": "img/fp-split.png",
+      "sha256": "7ff6e8a3771a0d7b550695fd348c4bd8065dfafc5dad4e089cd0a9dc41060390"
+     },
+     "openings": {
+      "published": "img/fp-openings.png",
+      "sha256": "b06fea96d081fa201a9c04e0bd1baf8c6921c2693251224bcf50e80a290d644d"
+     },
+     "preview": {
+      "published": "img/fp-preview.png",
+      "sha256": "5c8045e4571a34485d24c8b62ba2d1c1d4d15702c8ce7ffe04fe65828f7541fa"
+     },
+     "phone402": {
+      "published": "img/fp-phone-402.png",
+      "sha256": "3a68e4e402c44fa8bcb10baf6ee3d208c3017a220fc8c678ef61262d57a2cd6c"
+     },
+     "phone390": {
+      "published": "img/fp-phone-390.png",
+      "sha256": "aaa2af2c41ed7c29c6ec5830ab5e9415b5fb839d6a78fee9740a73dbf176e0bd"
+     },
+     "phone430": {
+      "published": "img/fp-phone-430.png",
+      "sha256": "ac5c90c3437c26ed1b9d7651d76b24738cf65170fd9b54ae9e2b1fb17c4b9576"
+     },
+     "edgesMap": {
+      "published": "img/fp-edges.png",
+      "sha256": "efcb399d1c56ad9ab33b9aec45db319d53e4fd96fef2bf568411a37690bbfa7e"
+     },
+     "regionsV4": {
+      "published": "img/fp-regions.png",
+      "sha256": "876c4c05215b1aaf6d85f225a15d77bbcde6b8fbbbe972920a4b2d2ed0b45385"
+     },
+     "openingsFitted": {
+      "published": "img/fp-openings-fitted.png",
+      "sha256": "a4d2270a3a28c6ee37f75f6d472c571d5f4ca391fe2b02859aebc7d01f3d715b"
+     },
+     "placeLift": {
+      "published": "img/fp-place-2c.png",
+      "sha256": "7ccd748ccb30852d4cb23de764fcb53d7ead10d90dde8b710b9b1a9ca2a77ec8"
+     },
+     "splitLift": {
+      "published": "img/fp-split-2c.png",
+      "sha256": "4fa080b23dfc89539ac4115be474aea9db3405ea6e406fa5621716cc6fbbb781"
+     }
+    },
+    "prompts": {
+     "s1": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep navy shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: quiet, close, cyber, illustrated science fiction, lit and readable: warm yellow lamplight against deep navy shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Private Room, a small cabin for two, in the same illustrated world: dark navy metal, lit by one warm lamp. The whole room is one navy family, the colours of the attached guide: deep navy in the shadows and corners (#0D1733, #1B2A57), navy blue on the walls and the floor (#303F80), turning periwinkle where the light falls (#5763A9, #9C9CD9). The light is warm: the lamp hanging over the middle of the room glows yellow (#F7C52B, #F9E48C), with a warm pool of light on the floor below it. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper navy; nothing is neutral grey, and nothing is red, gold, olive, teal or bright purple. The shadows are deep navy, never black. Labels and paper are blank, in a warm paper white (#F4EBDD). The small light over the door is dark and unlit, and the panel on the right wall is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Private Room, a small cabin 3.4 m wide and 4.4 m deep with a 2.7 m ceiling, here with no furniture in it. In the middle of the back wall stands a sliding double door in a raised frame, each leaf with a small dark window; above the door, a small light. A plain rail runs along the back wall at waist height on either side of the door. On the right wall, a small panel; on the left wall, a ventilation grille. Over the middle of the room, a lamp hangs from the ceiling on a thin cord, its shade open below, glowing warm and throwing a pool of light on the floor. The walls are steel panels, worn, darker toward the floor; the floor is metal plates with seams. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the cabin's open front, in the middle, at standing eye height, looking straight in at the back wall, which faces the viewer square on, a little above the middle, with the door in the middle of it and the lamp hanging in front of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "7b11d03049ed81bacdc5d82ea2d977f731b33a3877ac8a3922b0f3142ea79a2e",
+      "chars": 3962
+     },
+     "s2": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep navy shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: quiet, close, cyber, illustrated science fiction, lit and readable: warm yellow lamplight against deep navy shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Private Room, a small cabin for two, in the same illustrated world: dark navy metal, lit by one warm lamp. The whole room is one navy family, the colours of the attached guide: deep navy in the shadows and corners (#0D1733, #1B2A57), navy blue on the walls and the floor (#303F80), turning periwinkle where the light falls (#5763A9, #9C9CD9). The light is warm: the lamp hanging over the middle of the room glows yellow (#F7C52B, #F9E48C), with a warm pool of light on the floor below it. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper navy; nothing is neutral grey, and nothing is red, gold, olive, teal or bright purple. The shadows are deep navy, never black. Labels and paper are blank, in a warm paper white (#F4EBDD). The small light over the door is dark and unlit, and the panel on the right wall is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked area, and leave everything outside it exactly as it is. The masked area holds the cabin's furniture, each piece filling its own part exactly, painted in full detail in the picture's style and light. In the middle: a small round table about 0.92 m across, on a single slim post. On its left and on its right: two simple steel chairs, each on one central post, facing each other across the table, each with a tall back on its outer side.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "d0673d436650b3e7f2cbb4746abc7360206559707ff6c405129fa6fd5893c9e2",
+      "chars": 2821
+     }
+    },
+    "split": {
+     "left chair": 20,
+     "round table": 10,
+     "right chair": 30
+    },
+    "expected": {
+     "s2": {
+      "maskedShare": 0.0467,
+      "rawMaskAlpha": "f73c4265178b803e268696832db0253399b322e070d22076409668106c2c690c"
+     },
+     "lift": {
+      "maskedShare": 0.0429,
+      "rawMaskAlpha": "d1320b4f3292b87f5d1629152bd54457d922e61037c4218cdc83e3c24e6e3a8c",
+      "keptName": "FP-2c",
+      "keptPixels": "51012457f671d9a0b28828c8a8889dbcdfb08669070a557e3332a0a0a9ec7e4b",
+      "keptFileSha256": "38fc127c5dc8123a0289bfe235da1cb7fe65987071261bcfccde72b172fc763a",
+      "keptBuiltBy": "compositeFP2c.py <records folder>, from FP-1 and FP-2 version 4's raw and kept picture as the records page holds them"
+     }
+    },
+    "splitLift": {
+     "left chair": 20,
+     "round table": 10,
+     "right chair": 30
+    }
+   }
+  },
+  "lift": {
+   "file": "lift5.py",
+   "sha256": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+   "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask"
+  },
+  "colourCheck": {
+   "file": "colour-check-f1.py",
+   "sha256": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+   "version": 1
+  },
+  "tool": {
+   "file": "f1_tools.py",
+   "sha256": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+   "version": 1
+  },
+  "more": [
+   {
+    "published": "camera-report-fp.json",
+    "sha256": "1a36cd5eef87e518a0969e3ea5131927701e851e81937047593ad24e6f371b52"
+   },
+   {
+    "published": "kit-fp.json",
+    "sha256": "349d430fd03501d6723364a9e981717b0568b0144494ad272ce16981d8888dce"
+   },
+   {
+    "published": "openings-fp.json",
+    "sha256": "1e5928ad570ac7f683e6a6a0d567f2aae681d4e9bb34603ee214e50b8892caaa"
+   },
+   {
+    "published": "fp-prompts.txt",
+    "sha256": "e4382f720dfc85eb3f96ea272f3bda143403d8efebaa938c09a433ecd669790c"
+   },
+   {
+    "published": "edges-fp.json",
+    "sha256": "1d1da25be4c8e51ba408c8e8ada57402047b2de0b57d1aaa6592b44e775d23a7"
+   },
+   {
+    "published": "outlines-fp.json",
+    "sha256": "8b867984521312896943e68473738a1d2af4ac7890d8c29e316af0b6bd6bd97d"
+   },
+   {
+    "published": "edges-fp-painted.json",
+    "sha256": "57c9d9fd04339a670a5c38d4ec2bec611a7d85d2f73eec02cf44772dbed2063c"
+   },
+   {
+    "published": "fitedgesF.py",
+    "sha256": "fefd9af6b4ce72a5f450ccbfd588a0f8374096283c062e3bd6e946fc1672e837"
+   },
+   {
+    "published": "extF.py",
+    "sha256": "8e46dd60fcdce85613e979c8677b3dbafff2fc9da9f286752695fa8ee12d4cf8"
+   },
+   {
+    "published": "openings-fp-fitted.json",
+    "sha256": "b583bd4153224891f1a678f1f56d4faba8a6738bc43f35994d6e132b1c90aae3"
+   },
+   {
+    "published": "composite-FP2c.json",
+    "sha256": "cc602ccfec5f56f764483c1d58a5c932b0432ea84f56437dbff165a6c07b348a"
+   },
+   {
+    "published": "compositeFP2c.py",
+    "sha256": "873a4f16e9a51adefa66b4b5a6a381c8eec4c5c4b98a9b94f057799139da0eb1"
+   },
+   {
+    "published": "fitFP.py",
+    "sha256": "22f6035a1949ef2829e8352d08d3a2abc1404ec021360fe18e77129226fd1380"
+   },
+   {
+    "published": "mapFP.py",
+    "sha256": "55cda062a8bf54923833347961287d5002333deb1fcd5484c24263065500965a"
+   },
+   {
+    "published": "maps-fp.json",
+    "sha256": "41a89b833232f47bbd241daba848c632024ce24eafd74d5dde103beae443c370"
+   },
+   {
+    "published": "ext2cFP.py",
+    "sha256": "8b4a5ee0d47b2bd4cabc2c2e902e0ed4c8847cf585000364ef262b04d022cca6"
+   },
+   {
+    "published": "ext2c-fp.json",
+    "sha256": "0ab3dd2fdc4d2cd78c461fe88ea1fe2424ba630863bfeefaf81d1ad6b4a6164c"
+   },
+   {
+    "published": "ext2c-fp-aspainted.json",
+    "sha256": "ebbda1d9a43953535a0d8678107fb8cddc9a164020215c24f5b7d6045b603a0e"
+   },
+   {
+    "published": "img/check/band-left.png",
+    "sha256": "e28efa955b34b299f16eb1868982340304da462c7fe04e4b5ec0f45f284bfc8c"
+   },
+   {
+    "published": "img/check/band-right.png",
+    "sha256": "ffd419762e3d4671d8b83f89486de35f8f891da7d861d02533b4a354995174ad"
+   },
+   {
+    "published": "img/check/rail-left.png",
+    "sha256": "79e98b62ad77ee188014e5c88e25bc550225cb23c81b72050d00449dff49f7f4"
+   },
+   {
+    "published": "img/check/rail-right.png",
+    "sha256": "ba18dd6dd96ac5ef1ed0b14067e4575cd3a7bafd1167d9542bc5992e1a06d8fc"
+   },
+   {
+    "published": "img/check/wall-left.png",
+    "sha256": "e2ef4a12ceda599aae2b6864254e13dd070eb93c91a78d11a81ff070004cfa89"
+   },
+   {
+    "published": "img/check/wall-right.png",
+    "sha256": "08562d08f61ce3591dad526813ebd34765601a9e55b75dc6db72d3b77ca1795e"
+   },
+   {
+    "published": "img/check/gap-left.png",
+    "sha256": "42fba524abaf7a2bc7bf5ecd102fc5ca5c8dabe4768bc3c7705a3daaab7c58c1"
+   },
+   {
+    "published": "img/check/gap-right.png",
+    "sha256": "a4070f44147a87153e37481ba366ba501cce7e6d6c9db60bfbf52b2c0daaa184"
+   },
+   {
+    "published": "img/check/shadows-cast.png",
+    "sha256": "76262fc0b7bb34ac288dd35b661688bb7265b732fb8fb88c9fa7a308079d60da"
+   },
+   {
+    "published": "img/check/shadows-band.png",
+    "sha256": "68ebb27b211baa5c5c1120a09e042f2b9e600e7b55ba6d96376c380de032be21"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "what": "the empty room, a first pass",
+   "inputs": [
+    "img/fp-empty.png"
+   ],
+   "mask": "none",
+   "secondPicture": "none",
+   "prompt": "s1",
+   "check": "f1_tools.py colours FP 1 (colour-check-f1.py with img/fp-empty-regions.png), and the lines against img/fp-empty-annotated.png: the horizon at y 714, the corners, the openings where the guide has them"
+  },
+  {
+   "step": 2,
+   "what": "the furniture, one masked PLACE edit of step 1's kept picture",
+   "inputs": [
+    "step 1's kept picture, with img/fp-guide-s2.png inside the PLACE mask (f1_tools.py s2)"
+   ],
+   "mask": "img/fp-place.png (alpha 0 = repaint), the pieces' outlines grown 6 px",
+   "secondPicture": "none",
+   "prompt": "s2",
+   "check": "f1_tools.py keep, then lift (every piece lifted), then colours FP 2; the furniture where the guide puts it; from version 5 the lift takes the outline and split map traced on FP-2c (img/fp-place-2c.png, img/fp-split-2c.png; lift FP <FP-1> <FP-2c>), and the colours use img/fp-regions-fitted.png",
+   "done": "FP-2 (under version 4): its raw (94cc667c\u2026) accepted, its kept picture (55504a37\u2026) not used; step 2's picture is FP-2c, the raw's three pieces composited on FP-1 in code, the table moved 5 px lower and the chairs 2 px lower"
+  }
+ ],
+ "pieces": {
+  "step2": [
+   {
+    "name": "left chair",
+    "parts": [
+     "left chair seat",
+     "left chair back",
+     "left chair post"
+    ],
+    "grey": 20,
+    "depthM": 2.5,
+    "px": 17473,
+    "bbox": [
+     249,
+     823,
+     393,
+     1111
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "round table",
+    "parts": [
+     "round table",
+     "table foot"
+    ],
+    "grey": 10,
+    "depthM": 2.5,
+    "px": 22616,
+    "bbox": [
+     398,
+     900,
+     626,
+     1116
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "right chair",
+    "parts": [
+     "right chair seat",
+     "right chair back",
+     "right chair post"
+    ],
+    "grey": 30,
+    "depthM": 2.5,
+    "px": 17475,
+    "bbox": [
+     631,
+     823,
+     775,
+     1111
+    ],
+    "cutByEdge": false
+   }
+  ]
+ },
+ "openings": {
+  "file": "openings-fp.json",
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px; door stands behind the round table by the plan: its overlap with step 2's mask is recorded, not gated",
+  "test": [
+   {
+    "name": "door",
+    "kind": "door",
+    "step": 1,
+    "behindStep2": {
+     "piece": "the round table",
+     "px": 5761,
+     "share": 0.14,
+     "rows": [
+      894,
+      935
+     ],
+     "gated": false
+    },
+    "clearOfStep3MaskPx": null
+   },
+   {
+    "name": "door light",
+    "kind": "lamp",
+    "step": 1,
+    "clearOfStep2MaskPx": 189,
+    "clearOfStep3MaskPx": null
+   },
+   {
+    "name": "wall panel",
+    "kind": "screen",
+    "step": 1,
+    "clearOfStep2MaskPx": 54,
+    "clearOfStep3MaskPx": null
+   },
+   {
+    "name": "lamp",
+    "kind": "lamp",
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": null
+   }
+  ],
+  "fitted": {
+   "file": "openings-fp-fitted.json",
+   "map": "img/fp-openings-fitted.png",
+   "note": "all four fitted on FP-1, which paints them (fitFP.py); FP-2c keeps FP-1's pixels in them, but where the round table covers the door's foot (planned, recorded)"
+  },
+  "testOnFP2c": [
+   {
+    "name": "door",
+    "piece": "round table",
+    "coversPx": 6025,
+    "clearPx": -1.0,
+    "passes": true,
+    "planned": "the plan sets the door behind the round table (approved); code draws the door's film under the table's lifted layer"
+   },
+   {
+    "name": "door",
+    "piece": "left chair",
+    "coversPx": 0,
+    "clearPx": 44.7,
+    "passes": true
+   },
+   {
+    "name": "door",
+    "piece": "right chair",
+    "coversPx": 0,
+    "clearPx": 46.3,
+    "passes": true
+   },
+   {
+    "name": "door light",
+    "piece": "round table",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "door light",
+    "piece": "left chair",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "door light",
+    "piece": "right chair",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "wall panel",
+    "piece": "round table",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "wall panel",
+    "piece": "left chair",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "wall panel",
+    "piece": "right chair",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "lamp",
+    "piece": "round table",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "lamp",
+    "piece": "left chair",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   },
+   {
+    "name": "lamp",
+    "piece": "right chair",
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "passes": true
+   }
+  ]
+ },
+ "style": {
+  "base": "the owner's style text (pv1-shared version 2)",
+  "changes": [
+   {
+    "from": "Use controlled colour palettes with selective luminous accents, giving each location its own atmosphere.",
+    "to": "Use controlled colour palettes with warm luminous accents against deep navy shadow, giving each location its own atmosphere."
+   },
+   {
+    "from": "Overall: dark, cyber, noir, illustrated science fiction.",
+    "to": "Overall: quiet, close, cyber, illustrated science fiction, lit and readable: warm yellow lamplight against deep navy shadow, dark only in the corners."
+   }
+  ]
+ },
+ "departures": [
+  {
+   "what": "The round table is 0.92 m across, not 0.84, and its top 0.70 m high, not 0.72.",
+   "since": "version 4",
+   "decided": "The Lead\u2019s call, 29 November, about 16:53 UTC: accepted, with the owner-page line.",
+   "why": "Sized on FP-1's painted lines (the Lead's call, about 16:31 UTC): the painted door frame's outer ink stands at x 413.85 and 609.2, 12 and 11 px wider than the guide's, and the table's widest points now stand 15.7 and 16.7 px outside it; the painted dark band top lies at y 897.5, and the top 2 cm lower keeps the far rim 15 px or more under it (at 0.72 m no size passed both). The chairs and the pair stay; the seats stand 6.9 px from the rim.",
+   "owner": "The table is a little larger and a little lower and, with the two seats, sits a little nearer, so it stands clear in front of the door instead of lining up with its frame."
+  },
+  {
+   "what": "The round table, both chairs and the pair stand 0.5 m nearer: 2.5 m from the camera, not 3.0.",
+   "since": "version 2",
+   "why": "The extended test (the Lead's call): at 3.0 m the table lined up with the doorway, its widest points at x 426 and 598 against the door frame's outer edges at 424 and 600, and its rim's front against the door's foot. Now its widest points are at x 398.1 and 625.9, 28 and 28 whole columns outside the frame's outer edges (x 425.9 and 598.1), and each edge of the frame crosses the table's far rim at 70.1 and 70.1 degrees. The door stands behind the table by the plan: 5761 px of it, 14%, rows 894 to 935, inside step 2's mask (recorded, not gated). The plan's six Private Room views were checked again: all pass, each viewer in turn, and the door and the door light stay fully in view, clear of the pair, who sit 2.61 m from the camera, not 3.12, and show a fifth larger.",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The chairs stand 0.75 m from the middle, not 0.86, and the pair with them.",
+   "since": "version 2",
+   "why": "The extended test's long-edge rule: at 2.5 m from the camera, chairs at 0.86 m would put their backs' edges on the back wall's corners, 0.7 px apart. At 0.75 m each corner runs behind its chair's back, entering at its top at 66 degrees and staying 15 px or more inside it; the seats stand 0.11 m from the table's rim.",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The lamp stays where it hung, 3.0 m from the camera, now 0.5 m beyond the table's middle (0.08 m beyond its far rim).",
+   "since": "version 2",
+   "why": "The Lead's call: keep the lamp unless moving it keeps it 15 px or more from the ceiling's edge. Over the table at 2.5 m, its shade would sit 11 px over the ceiling's edge; at 3.0 m the ceiling's edge crosses behind the shade at 90 degrees on each side (step 1 paints both; reported, not gated).",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The floor's seams run 0.5 m either side of the middle, and across at 1.45 m and 2.9 m from the camera, not every metre: three plates each way.",
+   "since": "version 2",
+   "why": "The extended test's long-edge rule: with the table and chairs at 2.5 m, the seams every metre ran along the seats' edges (across at 3 m and 4 m), crossed the chairs at 32 degrees (1 m from the middle) and ran up the table's slim post (the middle). The new seams stand 15 px or more clear of every piece or cross it at 45 degrees or more.",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "In FP-2c the round table stands 5 px lower than step 2's raw paints it (about 3 cm nearer the camera), and both chairs 2 px lower, moved in code: each piece's raw pixels inside its traced outline shifted whole, FP-1's floor where it stood, its cast shadow moved with it.",
+   "why": "As the raw paints them, FP-1's painted dark band tops end at the door frame 11 px above the table's back rim (over 9.5 and 10 px), and the right wall rail's painted foot line runs 13 px above the right chair back's top (over 20.5 px). Moved, every painted line stands 15 px or more clear of the pieces or crosses them at 45\u00b0 or more. The chairs move 2 px, not 1: at 1 px the right rail still runs 14 px above the back's top, over 8 px.",
+   "decided": "The Lead's calls, 29 November: code moves (about 17:37 UTC: option (b), falling back to (a)); the chairs 2 px lower accepted (about 18:01 UTC).",
+   "since": "version 5"
+  }
+ ],
+ "rulesPainted": [
+  "From FP version 4 (the Lead, 29 November 2026, about 16:31 UTC): once step 1's picture is accepted, step 2's extended test runs against step 1's painted lines as well as the guide's: the seams, the corners, the foot lines, the frames and the rails, each line read on the picture (fitedgesF.py: its ink's centre and half-width). Where they differ, the painted ones decide.",
+  "The reach counts the ink's half-width (the Lead, about 16:53 UTC): every gap is measured from a line's ink edge, and a near point must lie within (15 + the half-width) / sin 45 degrees of a crossing, along the line, so a line drawn thicker never fails where its hairline would pass.",
+  "A hidden stretch counts only where it lies within about 3 px of the outline (the Lead, about 17:05 UTC): there the line's ink and the outline's would touch; deeper behind a piece nothing of the line shows, so it does not count."
+ ],
+ "extendedTest": {
+  "file": "kit-fp.json",
+  "key": "extendedTest",
+  "passed": true,
+  "rule": {
+   "openings": "no piece's outline covers an opening, in any step, the same step included; each piece stands 15+ px clear of every opening (the piece an opening rides or stands on apart); an overlap the plan sets on purpose is recorded, not gated",
+   "edges": "a piece's outline and a long painted edge stand 15+ px apart or cross clearly; they never run within 15 px alongside each other, whether the edge shows or runs hidden behind the piece (hidden, within 3 px of the outline): every crossing is at 45 degrees or more to the outline it passes, and every point where they stand within 15 px is within (15 + the edge's half-width) / sin 45 deg (21.2 px for a hairline), along the edge, of a crossing",
+   "measure": "whole rows or columns of clear wall between the ink lines; on a diagonal, the straight gap between the nearest pixels' corners; the continuous figure beside it (the Lead, 28 and 29 November)",
+   "edgePixels": "an edge's own pixels are those whose centres lie on its far side (a corner, a frame, a rail) or within its half-width (a seam)",
+   "reachPx": 21.2,
+   "reachRule": "(15 + the half-width the gap subtracts) / sin 45 deg: a seam's half-width on the guide, a painted line's ink half-width (the Lead, 29 November 2026, about 16:53 UTC)",
+   "hiddenRule": "a hidden stretch counts only within 3 px of the outline, where the line's ink and the outline's would touch; deeper behind a piece nothing shows (the Lead, 29 November 2026, about 17:05 UTC)",
+   "by": "the Lead, 29 November 2026, about 14:40 UTC; the reach rule about 16:53 UTC",
+   "painted": "the long edges are read again as step 1's picture paints them (each line's ink centre and half-width; the gap from the ink's edge), and the test runs against both; where they differ, the painted ones decide (the Lead, 29 November 2026, about 16:31 UTC)"
+  },
+  "openings": {
+   "pairs": 12,
+   "planned": [
+    {
+     "opening": "door",
+     "piece": "round table",
+     "coversPx": 4798,
+     "note": "the plan sets the door behind the round table (approved); code draws the door's film under the table's lifted layer"
+    }
+   ],
+   "nearestPerPiece": [
+    {
+     "piece": "round table",
+     "nearest": "more than 48 px clear of door light (271.6 continuous)"
+    },
+    {
+     "piece": "left chair",
+     "nearest": "more than 48 px clear of door (54.8 continuous)"
+    },
+    {
+     "piece": "right chair",
+     "nearest": "more than 48 px clear of door (54.8 continuous)"
+    }
+   ]
+  },
+  "edges": {
+   "count": 27,
+   "crossings": 28,
+   "each": [
+    {
+     "edge": "back wall foot",
+     "kind": "corner",
+     "crossings": [
+      "left chair at 90 deg",
+      "round table at 81.7 deg",
+      "round table at 81.7 deg",
+      "right chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "back wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back left corner",
+     "kind": "corner",
+     "crossings": [
+      "left chair at 64.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "back right corner",
+     "kind": "corner",
+     "crossings": [
+      "right chair at 64.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "left wall foot",
+     "kind": "corner",
+     "crossings": [
+      "left chair at 46.7 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 15
+    },
+    {
+     "edge": "left wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "right wall foot",
+     "kind": "corner",
+     "crossings": [
+      "right chair at 46.7 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 15
+    },
+    {
+     "edge": "right wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back wall skirting top (1 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 90 deg",
+      "round table at 48.8 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 16
+    },
+    {
+     "edge": "back wall skirting top (2 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "round table at 48.8 deg",
+      "right chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 16
+    },
+    {
+     "edge": "left wall skirting top",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 48.2 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 16
+    },
+    {
+     "edge": "right wall skirting top",
+     "kind": "foot",
+     "crossings": [
+      "right chair at 48.2 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 16
+    },
+    {
+     "edge": "back wall dark band top (1 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "back wall dark band top (2 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "right chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "left wall dark band top",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 53.9 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 17
+    },
+    {
+     "edge": "right wall dark band top",
+     "kind": "foot",
+     "crossings": [
+      "right chair at 53.9 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 17
+    },
+    {
+     "edge": "floor seam at x -0.5 m",
+     "kind": "seam",
+     "crossings": [
+      "round table at 86.4 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 22
+    },
+    {
+     "edge": "floor seam at x 0.5 m",
+     "kind": "seam",
+     "crossings": [
+      "round table at 86.4 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 22
+    },
+    {
+     "edge": "floor seam at z 1.45 m",
+     "kind": "seam",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "floor seam at z 2.9 m",
+     "kind": "seam",
+     "crossings": [
+      "right chair at 90 deg",
+      "right chair at 90 deg",
+      "round table at 90 deg",
+      "round table at 90 deg",
+      "left chair at 90 deg",
+      "left chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "door frame, right side",
+     "kind": "frame",
+     "crossings": [
+      "round table at 70.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "door frame, top",
+     "kind": "frame",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "door frame, left side",
+     "kind": "frame",
+     "crossings": [
+      "round table at 70.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "wall rail left of the door, foot",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 26
+    },
+    {
+     "edge": "wall rail left of the door, top",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 34
+    },
+    {
+     "edge": "wall rail right of the door, foot",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 26
+    },
+    {
+     "edge": "wall rail right of the door, top",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 34
+    }
+   ]
+  },
+  "painted": {
+   "file": "edges-fp-painted.json",
+   "from": "FP-1's painted lines, fitted by fitedgesF.py on FP-1 (c5a02f24...): each line's centre; the guide's line kept where too few samples read a painted line",
+   "passed": true,
+   "decides": true,
+   "rule": "the long edges are read again as step 1's picture paints them (each line's ink centre and half-width; the gap from the ink's edge), and the test runs against both; where they differ, the painted ones decide (the Lead, 29 November 2026, about 16:31 UTC)",
+   "reachRule": "(15 + the half-width the gap subtracts) / sin 45 deg: a seam's half-width on the guide, a painted line's ink half-width (the Lead, 29 November 2026, about 16:53 UTC)",
+   "guidePassed": true,
+   "guideFailures": [],
+   "hiddenRule": "a hidden stretch counts only within 3 px of the outline, where the line's ink and the outline's would touch; deeper behind a piece nothing shows (the Lead, 29 November 2026, about 17:05 UTC)",
+   "fits": [
+    {
+     "edge": "back wall foot",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 5.5,
+      "atB": 5.5
+     },
+     "hwPx": 1.14,
+     "read": 151,
+     "samples": 155,
+     "used": 139,
+     "residualPx": 0.46
+    },
+    {
+     "edge": "back wall top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -4,
+      "atB": -4
+     },
+     "hwPx": 2.17,
+     "read": 95,
+     "samples": 155,
+     "used": 70,
+     "residualPx": 0.26
+    },
+    {
+     "edge": "back left corner",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 6.25,
+      "atB": 6.25
+     },
+     "hwPx": 0.45,
+     "read": 90,
+     "samples": 123,
+     "used": 56,
+     "residualPx": 0
+    },
+    {
+     "edge": "back right corner",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -3.25,
+      "atB": -3.25
+     },
+     "hwPx": 0.6,
+     "read": 87,
+     "samples": 123,
+     "used": 84,
+     "residualPx": 0
+    },
+    {
+     "edge": "left wall foot",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -0.05,
+      "atB": -3.03
+     },
+     "hwPx": 1.27,
+     "read": 116,
+     "samples": 124,
+     "used": 114,
+     "residualPx": 0.23
+    },
+    {
+     "edge": "left wall top",
+     "fitted": false,
+     "why": "23 of 108 samples read a painted line: the guide's line is kept"
+    },
+    {
+     "edge": "right wall foot",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -2.72,
+      "atB": 2.77
+     },
+     "hwPx": 1.34,
+     "read": 122,
+     "samples": 124,
+     "used": 122,
+     "residualPx": 0.23
+    },
+    {
+     "edge": "right wall top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -0.75,
+      "atB": -8.13
+     },
+     "hwPx": 1.93,
+     "read": 37,
+     "samples": 108,
+     "used": 25,
+     "residualPx": 0.64
+    },
+    {
+     "edge": "back wall skirting top (1 of 2)",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 6.75,
+      "atB": 6.75
+     },
+     "hwPx": 0.32,
+     "read": 34,
+     "samples": 48,
+     "used": 34,
+     "residualPx": 0
+    },
+    {
+     "edge": "back wall skirting top (2 of 2)",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 6.75,
+      "atB": 6.75
+     },
+     "hwPx": 0.35,
+     "read": 38,
+     "samples": 48,
+     "used": 37,
+     "residualPx": 0
+    },
+    {
+     "edge": "left wall skirting top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -5.49,
+      "atB": 8.37
+     },
+     "hwPx": 0.84,
+     "read": 92,
+     "samples": 121,
+     "used": 37,
+     "residualPx": 0.83
+    },
+    {
+     "edge": "right wall skirting top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 3.04,
+      "atB": -7.45
+     },
+     "hwPx": 0.66,
+     "read": 98,
+     "samples": 121,
+     "used": 35,
+     "residualPx": 0.76
+    },
+    {
+     "edge": "back wall dark band top (1 of 2)",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 11.5,
+      "atB": 11.5
+     },
+     "hwPx": 1.42,
+     "read": 46,
+     "samples": 48,
+     "used": 44,
+     "residualPx": 0.53
+    },
+    {
+     "edge": "back wall dark band top (2 of 2)",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 10.75,
+      "atB": 10.75
+     },
+     "hwPx": 1.42,
+     "read": 46,
+     "samples": 48,
+     "used": 45,
+     "residualPx": 0.4
+    },
+    {
+     "edge": "left wall dark band top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -5.89,
+      "atB": -0.11
+     },
+     "hwPx": 1.12,
+     "read": 105,
+     "samples": 112,
+     "used": 105,
+     "residualPx": 0.28
+    },
+    {
+     "edge": "right wall dark band top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 1.76,
+      "atB": 1.33
+     },
+     "hwPx": 1.2,
+     "read": 102,
+     "samples": 112,
+     "used": 97,
+     "residualPx": 0.23
+    },
+    {
+     "edge": "floor seam at x -0.5 m",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 4.12,
+      "atB": -4.78
+     },
+     "hwPx": 0.98,
+     "read": 202,
+     "samples": 208,
+     "used": 196,
+     "residualPx": 0.65
+    },
+    {
+     "edge": "floor seam at x 0.5 m",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -1.05,
+      "atB": 2.82
+     },
+     "hwPx": 0.97,
+     "read": 203,
+     "samples": 208,
+     "used": 199,
+     "residualPx": 0.36
+    },
+    {
+     "edge": "floor seam at z 1.45 m",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -2.02,
+      "atB": -2
+     },
+     "hwPx": 0.83,
+     "read": 183,
+     "samples": 339,
+     "used": 161,
+     "residualPx": 0.08
+    },
+    {
+     "edge": "floor seam at z 2.9 m",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -1.36,
+      "atB": -1.35
+     },
+     "hwPx": 1.03,
+     "read": 236,
+     "samples": 236,
+     "used": 235,
+     "residualPx": 0.28
+    },
+    {
+     "edge": "door frame, right side",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 9.5,
+      "atB": 9.5
+     },
+     "hwPx": 1.6,
+     "read": 97,
+     "samples": 98,
+     "used": 97,
+     "residualPx": 0.08
+    },
+    {
+     "edge": "door frame, top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 0.75,
+      "atB": 0.75
+     },
+     "hwPx": 0.68,
+     "read": 38,
+     "samples": 55,
+     "used": 16,
+     "residualPx": 0.59
+    },
+    {
+     "edge": "door frame, left side",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 10.5,
+      "atB": 10.5
+     },
+     "hwPx": 1.55,
+     "read": 98,
+     "samples": 98,
+     "used": 98,
+     "residualPx": 0.03
+    },
+    {
+     "edge": "wall rail left of the door, foot",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 6.25,
+      "atB": 6.25
+     },
+     "hwPx": 0.82,
+     "read": 27,
+     "samples": 48,
+     "used": 18,
+     "residualPx": 0
+    },
+    {
+     "edge": "wall rail left of the door, top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -3.5,
+      "atB": -3.5
+     },
+     "hwPx": 0.63,
+     "read": 45,
+     "samples": 48,
+     "used": 37,
+     "residualPx": 0.23
+    },
+    {
+     "edge": "wall rail right of the door, foot",
+     "fitted": true,
+     "offsetPx": {
+      "atA": 6.25,
+      "atB": 6.25
+     },
+     "hwPx": 1.04,
+     "read": 27,
+     "samples": 48,
+     "used": 19,
+     "residualPx": 0
+    },
+    {
+     "edge": "wall rail right of the door, top",
+     "fitted": true,
+     "offsetPx": {
+      "atA": -3.5,
+      "atB": -3.5
+     },
+     "hwPx": 0.62,
+     "read": 45,
+     "samples": 48,
+     "used": 38,
+     "residualPx": 0.23
+    }
+   ],
+   "each": [
+    {
+     "edge": "back wall foot",
+     "kind": "corner",
+     "crossings": [
+      "left chair at 90 deg",
+      "round table at 81.7 deg",
+      "round table at 81.7 deg",
+      "right chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "back wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back left corner",
+     "kind": "corner",
+     "crossings": [
+      "left chair at 64.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "back right corner",
+     "kind": "corner",
+     "crossings": [
+      "right chair at 64.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "left wall foot",
+     "kind": "corner",
+     "crossings": [
+      "left chair at 46.3 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 15
+    },
+    {
+     "edge": "left wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "right wall foot",
+     "kind": "corner",
+     "crossings": [
+      "right chair at 45.9 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 15
+    },
+    {
+     "edge": "right wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back wall skirting top (1 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 90 deg",
+      "round table at 48.8 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "back wall skirting top (2 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "round table at 48.8 deg",
+      "right chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "left wall skirting top",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 50.3 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 17
+    },
+    {
+     "edge": "right wall skirting top",
+     "kind": "foot",
+     "crossings": [
+      "right chair at 49.8 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 16
+    },
+    {
+     "edge": "back wall dark band top (1 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "back wall dark band top (2 of 2)",
+     "kind": "foot",
+     "crossings": [
+      "right chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "left wall dark band top",
+     "kind": "foot",
+     "crossings": [
+      "left chair at 54.9 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "right wall dark band top",
+     "kind": "foot",
+     "crossings": [
+      "right chair at 54 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "floor seam at x -0.5 m",
+     "kind": "seam",
+     "crossings": [
+      "round table at 85.6 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "floor seam at x 0.5 m",
+     "kind": "seam",
+     "crossings": [
+      "round table at 86.1 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "floor seam at z 1.45 m",
+     "kind": "seam",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "floor seam at z 2.9 m",
+     "kind": "seam",
+     "crossings": [
+      "right chair at 90 deg",
+      "right chair at 90 deg",
+      "round table at 90 deg",
+      "round table at 90 deg",
+      "left chair at 90 deg",
+      "left chair at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "door frame, right side",
+     "kind": "frame",
+     "crossings": [
+      "round table at 59.5 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "door frame, top",
+     "kind": "frame",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "door frame, left side",
+     "kind": "frame",
+     "crossings": [
+      "round table at 59.5 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "wall rail left of the door, foot",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "wall rail left of the door, top",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 30
+    },
+    {
+     "edge": "wall rail right of the door, foot",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "wall rail right of the door, top",
+     "kind": "rail",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 30
+    }
+   ]
+  },
+  "step1Objects": {
+   "note": "step 1 paints these with the room: their outlines against the long edges, reported, not gated",
+   "edges": [
+    {
+     "edge": "back wall top",
+     "crossings": [
+      "90 deg at 454, 561.5",
+      "90 deg at 570, 561.5"
+     ],
+     "near": [
+      "the approach to a crossing",
+      "the approach to a crossing"
+     ]
+    }
+   ]
+  },
+  "onFP2c": {
+   "file": "ext2c-fp.json",
+   "on": "FP-2c's traced outlines, after the code moves (composite-FP2c.json)",
+   "passed": true,
+   "paintedPassed": true,
+   "paintedFailures": [],
+   "openingsFittedPassed": true,
+   "openingsPlannedPassed": true,
+   "guidePassed": false,
+   "guideFailures": [
+    "back wall skirting top (1 of 2): ; crosses round table at 44.7 degrees at [400.8, 924.8]",
+    "back wall skirting top (2 of 2): ; crosses round table at 38.5 degrees at [624.2, 924.8]"
+   ],
+   "asPainted": {
+    "file": "ext2c-fp-aspainted.json",
+    "passed": false,
+    "paintedFailures": [
+     "back wall dark band top (1 of 2): runs alongside the outline, showing (round table) at [404.8, 897.5]-[413.8, 897.5], 9.5 px long, clear 11 px",
+     "back wall dark band top (2 of 2): runs alongside the outline, showing (round table) at [609.2, 896.7]-[618.7, 896.7], 10.0 px long, clear 11 px",
+     "wall rail right of the door, foot: runs alongside the outline, showing (right chair) at [728.1, 803.6]-[748.1, 803.6], 20.5 px long, clear 13 px"
+    ],
+    "note": "the same test on the outlines where the raw paints the pieces: the three items the code moves clear"
+   },
+   "note": "the painted lines and the fitted openings decide; the guide's lines are listed and do not gate (the Lead, about 18:01 UTC)",
+   "precision": "the outlines' points are kept to 6 decimals from version 5, so the maps re-rasterise the composite's feather exactly. On them the guide's back wall skirting top crosses the table at 38.5\u00b0 on the right and 44.7\u00b0 on the left; on the 2-decimal points the Lead saw, at 38.7\u00b0 and 45.0\u00b0"
+  }
+ },
+ "settings": {
+  "size": "1024x1536",
+  "n": 1
+ },
+ "cost": {
+  "picturesAtMost": 4,
+  "estimate": "about $0.23 at most",
+  "capForTheFour": "under $5",
+  "spentSoFar": "about $0.63 for the four rooms by FP-2 version 4 (the image builder's running estimate, in FP-2 version 4's record)",
+  "spentPill": "about $0.63"
+ },
+ "v5": {
+  "status": "Version 5 \u00b7 FP-2c, step 2 completed in code, with its maps, the fitted openings and the lift \u00b7 for the Lead\u2019s review",
+  "calls": [
+   {
+    "at": "17:13 UTC",
+    "call": "Sheet FP version 4 accepted (1795972347-14ae, manifest f5e53506\u2026), and the go for step 2."
+   },
+   {
+    "at": "17:17 UTC",
+    "call": "FP-2 version 4's raw (94cc667c\u2026) accepted, and the stray-accents gate (0.218 %) with a note: the lamp's light on the furniture. FP-2c: the raw checked against FP-1's painted lines first, then the table, the chairs, the posts and the whole foot plates traced, with contact shadows in code, FP-2c's own lift outline and split, and the extended test on the traced outlines; the door behind the table recorded."
+   },
+   {
+    "at": "17:37 UTC",
+    "call": "(b), falling back to (a): the table about 5 px lower and both chairs lower, moved in code, with the contact shadows at the new places and FP-1's floor where the pieces stood. The drum against the seats is not gated, as long as the nearer piece takes any overlap cleanly and the two outlines do not merge into one line. The painted-lines test re-run on the moved outlines."
+   },
+   {
+    "at": "18:01 UTC",
+    "call": "The chairs 2 px lower, accepted. The contact shadows are the raw's whole cast shadows, the method recorded in FP-2c's record. The drum and the seats at 4.1 and 4.4 px, accepted. The guide's skirting at 38.7\u00b0 does not gate. Stray accents at 0.224 % fall under the lamp note. Then FP-2c's maps and lift, then version 5."
+   }
+  ],
+  "what": "Version 5 records the Lead's calls on version 4 and FP-2's raw, and adds FP-2c (step 2's picture: the raw's three pieces composited on FP-1 in code, moved, with the raw's cast shadows), the maps traced on it, the openings fitted to the painting, the lift and colour checks on it, and the painted-lines test on its traced outlines. Steps 1 and 2 are unchanged: their guides, masks, maps and prompts are version 4's, byte for byte.",
+  "fp2c": {
+   "output": {
+    "file": "fp-2c.png",
+    "sha256": "38fc127c5dc8123a0289bfe235da1cb7fe65987071261bcfccde72b172fc763a",
+    "pixelsSha256": "51012457f671d9a0b28828c8a8889dbcdfb08669070a557e3332a0a0a9ec7e4b",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "inputs": {
+    "FP-1": {
+     "file": "img/FP-1.png",
+     "sha256": "c5a02f244b7eff2932fbe9d4a2b68a191f6118e6140814d47c3abfde49ad4025"
+    },
+    "FP-2 v4 raw": {
+     "file": "img/FP-2v4-raw.png",
+     "sha256": "94cc667cdc740817f7516732cc30017aaeec79fe75d3ae28071362a07d076396"
+    },
+    "FP-2 v4 kept": {
+     "file": "img/FP-2v4.png",
+     "sha256": "55504a37d2a9a2e9c06472418afb2c93cf8efab8f7ce3edddd63733e18325631"
+    }
+   },
+   "changedAgainstFP1": {
+    "pixels": 92947,
+    "insideTheOutlines": 67517,
+    "shadowsOnly": 25430
+   },
+   "unchangedOutsideTheOutlines": {
+    "pixels": 1479884,
+    "of": 1505314
+   },
+   "feather": "1 px outside each outline: alpha = clip(1 + signed distance, 0, 1)",
+   "moves": {
+    "what": "the Lead's code moves (29 November, about 17:37 UTC): each piece's raw pixels inside its traced outline shifted whole, FP-1's floor where it stood, its contact shadows drawn at the new place",
+    "byPiece": {
+     "round table": {
+      "dx": 0,
+      "dy": 5
+     },
+     "left chair": {
+      "dx": 0,
+      "dy": 2
+     },
+     "right chair": {
+      "dx": 0,
+      "dy": 2
+     }
+    },
+    "why": {
+     "round table": "5 px lower (about 3 cm nearer): as the raw paints it, FP-1's painted dark band tops end at the door frame 11 px above the table's back rim (over 9.5 and 10 px); moved, 15 px or more",
+     "left chair": "2 px lower, so the pair stays level",
+     "right chair": "2 px lower: as the raw paints it, the right wall rail's painted foot line runs 13 px above the back's top (over 20.5 px); 1 px lower, as the Lead first asked, still 14 px (over 8 px); 2 px lower, 15 px"
+    }
+   },
+   "shadows": {
+    "how": "the raw's whole cast shadows (the Lead's call, 29 November, about 18:01 UTC): FP-1 times the raw's shading (luma ratio raw / FP-1, 7 x 7 means, 5 x 5 closing) where the raw's floor is darker than FP-1's (ratio under 0.95), only in the parts that touch a piece (within 6 px), each part moved with the piece it touches most; at least 0.4, easing in over the ratio's last 0.1; on the floor only, nowhere on the walls",
+    "whyNotTheBand": "FC-2c's rule (in full to 28 px from the outlines, easing to none at 40 px) cut the overhead lamp's cast ellipses into boxes along the posts and foot plates; the Lead compared both side by side",
+    "shadedPx": 25430,
+    "onTheFloorPx": 25430,
+    "offTheFloorPx": 0
+   },
+   "maskOutsideOutlines": {
+    "what": "step 2's PLACE mask (img/fp-place.png, the mask the edit used) outside the moved outlines and their feather: where the kept picture cut the pieces, and where the moved pieces stood",
+    "px": 9510,
+    "keptCarriesTheRawPx": 4009,
+    "fp2cIsFP1ShadedPx": 9510,
+    "pass": true
+   },
+   "drumAndSeats": {
+    "rule": "the Lead's two conditions (17:37): where the table meets a seat's inner corner, the nearer piece takes the overlap cleanly, and the two outlines do not merge into one line (within about 2 px without a clear overlap)",
+    "pairs": {
+     "round table / left chair": {
+      "asPainted": {
+       "overlapPx": 0,
+       "outlineGapPx": 6.33
+      },
+      "moved": {
+       "overlapPx": 0,
+       "outlineGapPx": 4.1
+      }
+     },
+     "round table / right chair": {
+      "asPainted": {
+       "overlapPx": 0,
+       "outlineGapPx": 6.8
+      },
+      "moved": {
+       "overlapPx": 0,
+       "outlineGapPx": 4.4
+      }
+     }
+    }
+   },
+   "colourNote": "step 2's picture (FP-2 version 4's kept picture, img/FP-2v4.png, where colours FP 2 runs) fails one gate of colours FP 2, stray accents 0.218 % against 0.2 % (by 0.018 points): the lamp's warm light on the furniture under it, as the prompt asks; accepted by the Lead with a note, 29 November (about 17:17 UTC). FP-2c measures 0.224 % on the same gate, the same lamp light (the Lead, about 18:01 UTC: it falls under that note)",
+   "outerInkCheck": {
+    "left chair": {
+     "medianPx": 0.01,
+     "p90Px": 0.22,
+     "maxPx": 4.19,
+     "pass": true
+    },
+    "round table": {
+     "medianPx": 0.02,
+     "p90Px": 0.23,
+     "maxPx": 4.29,
+     "pass": true
+    },
+    "right chair": {
+     "medianPx": 0.02,
+     "p90Px": 0.23,
+     "maxPx": 4.15,
+     "pass": true
+    }
+   },
+   "outlines": {
+    "round table": {
+     "box": [
+      393.63,
+      900.79,
+      630.66,
+      1124.82
+     ],
+     "anchors": 40
+    },
+    "left chair": {
+     "box": [
+      240.19,
+      820.61,
+      401.47,
+      1115.62
+     ],
+     "anchors": 53
+    },
+    "right chair": {
+     "box": [
+      622.77,
+      820.41,
+      783.86,
+      1115.31
+     ],
+     "anchors": 53
+    }
+   }
+  },
+  "maps": {
+   "place": {
+    "px": 67550,
+    "share": 0.0429,
+    "what": "the composite's alpha above 0: inside the three outlines and their 1 px feather"
+   },
+   "pieces": {
+    "round table": 23038,
+    "left chair": 22311,
+    "right chair": 22201
+   },
+   "overlapNearerOwns": {
+    "round table/left chair": 0,
+    "round table/right chair": 0,
+    "left chair/right chair": 0
+   }
+  },
+  "lift": {
+   "start": "FP-1",
+   "kept": "FP-2c",
+   "pieces": {
+    "left chair": {
+     "px": 22045,
+     "shareOfItsOutline": 0.9881
+    },
+    "round table": {
+     "px": 22845,
+     "shareOfItsOutline": 0.9916
+    },
+    "right chair": {
+     "px": 21954,
+     "shareOfItsOutline": 0.9889
+    }
+   },
+   "missing": [],
+   "rebuildMeanAbsDiff": 0.8044
+  },
+  "openings": [
+   {
+    "name": "door",
+    "kind": "door",
+    "box": [
+     436,
+     655,
+     587,
+     943
+    ],
+    "by": "the ink: L's median across the door (rows 660-685 and 790-889) and down it (columns 445-457, 470-494, 530-559 and 568-579), each line the dark run under L 0.35 round its darkest point",
+    "values": null,
+    "gate": null,
+    "onFP2c": {
+     "samePx": 37309,
+     "differPx": 6179,
+     "differOutsideTheOutlines": 0,
+     "coveredByOutlines": {
+      "round table": 6180
+     },
+     "behindTheTable": {
+      "piece": "round table",
+      "px": 6180,
+      "shareOfTheDoor": 0.142,
+      "rows": [
+       900,
+       942
+      ],
+      "gated": false,
+      "note": "the plan sets the door behind the round table (approved): code draws the door's film under the table's lifted layer"
+     }
+    },
+    "note": "fitted by their ink, not gated: the Motion builder's door film needs the leaves' and windows' shapes; the leaves' states and motion are drawn in code, under the round table's lifted layer"
+   },
+   {
+    "name": "door light",
+    "kind": "lamp",
+    "box": [
+     478,
+     616,
+     546,
+     626
+    ],
+    "by": "dark: the part where L < 0.30 inside its light frame, holes filled, and its box",
+    "values": {
+     "px": 679,
+     "p95L": 0.282,
+     "medianL": 0.25,
+     "p5L": 0.164
+    },
+    "gate": null,
+    "onFP2c": {
+     "samePx": 680,
+     "differPx": 0,
+     "differOutsideTheOutlines": 0,
+     "coveredByOutlines": {}
+    },
+    "note": "painted dark and unlit, as the prompt asks: code lights it; reported, not gated"
+   },
+   {
+    "name": "wall panel",
+    "kind": "screen",
+    "box": [
+     836,
+     672,
+     917,
+     807
+    ],
+    "by": "flat black: the part where L < 0.12, holes filled",
+    "values": {
+     "px": 9739,
+     "p95L": 0.071,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "gate": {
+     "eroded6": {
+      "px": 7309,
+      "p95L": 0.065,
+      "medianL": 0.0,
+      "p5L": 0.0
+     },
+     "pass": true
+    },
+    "onFP2c": {
+     "samePx": 9739,
+     "differPx": 0,
+     "differOutsideTheOutlines": 0,
+     "coveredByOutlines": {}
+    },
+    "note": "painted flat black, as the prompt asks; code fills it"
+   },
+   {
+    "name": "lamp",
+    "kind": "lamp",
+    "box": [
+     454,
+     581,
+     570,
+     600
+    ],
+    "by": "bright: the part where L > 0.60, holes filled",
+    "values": {
+     "px": 2029,
+     "p95L": 0.965,
+     "medianL": 0.858,
+     "p5L": 0.699
+    },
+    "gate": null,
+    "onFP2c": {
+     "samePx": 2029,
+     "differPx": 0,
+     "differOutsideTheOutlines": 0,
+     "coveredByOutlines": {}
+    },
+    "note": "the shade's open bottom, painted glowing: code lights it; reported, not gated"
+   }
+  ],
+  "door": {
+   "leaves": {
+    "left": [
+     436,
+     655,
+     512,
+     943
+    ],
+    "right": [
+     512,
+     655,
+     587,
+     943
+    ],
+    "seamMiddleX": 512,
+    "what": "each leaf the panel inside its own outline, its ink included; split at the seam's middle"
+   },
+   "frameInnerEdge": [
+    434,
+    652,
+    589,
+    943
+   ],
+   "windows": {
+    "left": [
+     460,
+     693,
+     489,
+     771
+    ],
+    "right": [
+     535,
+     693,
+     564,
+     771
+    ]
+   },
+   "behindTheTable": {
+    "piece": "round table",
+    "px": 6180,
+    "shareOfTheDoor": 0.142,
+    "rows": [
+     900,
+     942
+    ],
+    "gated": false,
+    "note": "the plan sets the door behind the round table (approved): code draws the door's film under the table's lifted layer"
+   }
+  },
+  "colours2": {
+   "picture": "FP-2c",
+   "map": "img/fp-regions-fitted.png",
+   "pass": false,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": false,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 7309,
+    "p95L": 0.065,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9605,
+    "grey": 0.0056,
+    "foreignTotal": 0.0134,
+    "medianL": 0.33,
+    "medianHueOfReadable": 270.4
+   },
+   "strayShare": 0.00224,
+   "strayPixels": 3523,
+   "onVersion4Map": {
+    "pass": false,
+    "strayShare": 0.00224,
+    "inBase": 0.9602
+   },
+   "fp1OnTheSameMap": {
+    "pass": true,
+    "strayShare": 0.00033,
+    "inBase": 0.9605
+   },
+   "note": "one gate over: stray accents, the lamp's warm light on the furniture under it, as the prompt asks. It falls under the note the Lead accepted on step 2's picture (0.218 %, about 17:17 UTC; FP-2c's 0.224 %, about 18:01 UTC). Every other gate passes; FP-1 alone passes all seven on the same map."
+  },
+  "ownerLine": "The table is a little larger and a little lower and, with the two seats, sits a little nearer, so it stands clear in front of the door instead of lining up with its frame.",
+  "ownerLineNote": "version 4's line stands: the code moves keep the table and the seats a little nearer, clear in front of the door",
+  "motion": "the openings fitted on FP-1 (openings-fp-fitted.json: the door's two leaves, their windows and the frame's inner edge; the door light; the wall panel; the lamp's open shade) are for the Motion builder's door film and lights, under the round table's lifted layer",
+  "images": {
+   "zooms": [
+    "img/check/band-left.png",
+    "img/check/band-right.png",
+    "img/check/rail-left.png",
+    "img/check/rail-right.png",
+    "img/check/wall-left.png",
+    "img/check/wall-right.png",
+    "img/check/gap-left.png",
+    "img/check/gap-right.png"
+   ],
+   "shadows": [
+    "img/check/shadows-cast.png",
+    "img/check/shadows-band.png"
+   ],
+   "label": "AI-generated: crops and code composites of AI-generated pictures with code-drawn marks, for checking only, not assets"
+  }
+ }
+}

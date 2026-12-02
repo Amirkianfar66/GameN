@@ -1,0 +1,341 @@
+{
+ "what": "Room A view A: a visitor's head against everything drawn over the visitor, every drawing of every visit, from the pixels (stage px)",
+ "kind": "stocked",
+ "reachPx": 60,
+ "rows": [
+  {
+   "id": "c8",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 105,
+   "shown": 102,
+   "covered": [],
+   "least": {
+    "i": 82,
+    "part": "back",
+    "key": "back-2",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     101.5,
+     301,
+     156.5,
+     362
+    ],
+    "coveredPx": 0,
+    "headPx": 2021.3,
+    "gap": 6.5
+   },
+   "leastBy": {
+    "there": {
+     "gap": 22.4,
+     "i": 22,
+     "label": null
+    },
+    "at": {
+     "gap": 10.6,
+     "i": 79,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 6.5,
+     "i": 82,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 82,
+   "shown": 79,
+   "covered": [],
+   "least": {
+    "i": 70,
+    "part": "back",
+    "key": "back-1",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     89.5,
+     304.5,
+     138.5,
+     348
+    ],
+    "coveredPx": 0,
+    "headPx": 1504.5,
+    "gap": 19.5
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 74.4,
+     "i": 3,
+     "label": null
+    },
+    "there": {
+     "gap": 22.9,
+     "i": 14,
+     "label": null
+    },
+    "at": {
+     "gap": 20.7,
+     "i": 67,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 19.5,
+     "i": 70,
+     "label": null
+    },
+    "settle": {
+     "gap": 74.4,
+     "i": 81,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c3",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 88,
+   "shown": 85,
+   "covered": [],
+   "least": null,
+   "leastBy": {}
+  },
+  {
+   "id": "c8",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 105,
+   "shown": 102,
+   "covered": [],
+   "least": {
+    "i": 82,
+    "part": "back",
+    "key": "back-2",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     104,
+     249,
+     161,
+     312
+    ],
+    "coveredPx": 0,
+    "headPx": 2146.8,
+    "gap": 6.3
+   },
+   "leastBy": {
+    "there": {
+     "gap": 23.1,
+     "i": 22,
+     "label": null
+    },
+    "at": {
+     "gap": 10.5,
+     "i": 79,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 6.3,
+     "i": 82,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 82,
+   "shown": 79,
+   "covered": [],
+   "least": {
+    "i": 70,
+    "part": "back",
+    "key": "back-1",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     92.5,
+     252.5,
+     142.5,
+     297.5
+    ],
+    "coveredPx": 0,
+    "headPx": 1598.8,
+    "gap": 19.5
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 80.8,
+     "i": 3,
+     "label": null
+    },
+    "there": {
+     "gap": 23.6,
+     "i": 14,
+     "label": null
+    },
+    "at": {
+     "gap": 21,
+     "i": 67,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 19.5,
+     "i": 70,
+     "label": null
+    },
+    "settle": {
+     "gap": 80.8,
+     "i": 81,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c3",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 88,
+   "shown": 85,
+   "covered": [],
+   "least": null,
+   "leastBy": {}
+  },
+  {
+   "id": "c8",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 105,
+   "shown": 102,
+   "covered": [],
+   "least": {
+    "i": 82,
+    "part": "back",
+    "key": "back-2",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     112,
+     341.5,
+     173,
+     408.5
+    ],
+    "coveredPx": 0,
+    "headPx": 2455.3,
+    "gap": 7.9
+   },
+   "leastBy": {
+    "there": {
+     "gap": 24.6,
+     "i": 22,
+     "label": null
+    },
+    "at": {
+     "gap": 12,
+     "i": 79,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 7.9,
+     "i": 82,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 82,
+   "shown": 79,
+   "covered": [],
+   "least": {
+    "i": 70,
+    "part": "back",
+    "key": "back-1",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     98.5,
+     345.5,
+     152,
+     393.5
+    ],
+    "coveredPx": 0,
+    "headPx": 1822.3,
+    "gap": 22
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 86.3,
+     "i": 3,
+     "label": null
+    },
+    "there": {
+     "gap": 25.9,
+     "i": 14,
+     "label": null
+    },
+    "at": {
+     "gap": 23,
+     "i": 68,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 22,
+     "i": 70,
+     "label": null
+    },
+    "settle": {
+     "gap": 86.3,
+     "i": 81,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c3",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 88,
+   "shown": 85,
+   "covered": [],
+   "least": null,
+   "leastBy": {}
+  }
+ ],
+ "problems": []
+}

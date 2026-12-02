@@ -1,0 +1,229 @@
+{
+ "piece": "FH",
+ "room": "the Hospital",
+ "pass": "step 2, PLACE: the four berths, one masked edit of FH-1",
+ "attempt": 1,
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image and a mask)",
+ "date": "2026-11-28T19:18:24+00:00",
+ "request_id": "req_5617f628ee754f73806aa109ca9e1b0e",
+ "authority": "the Lead's go of 28 November 2026 (about 19:18 UTC) for the Hospital's step 2 (FH-2), one call",
+ "sheet": {
+  "page": "Sheet FH Hospital",
+  "version": "1795892530-1e01",
+  "manifest": {
+   "file": "sheet-fh.json",
+   "sha256": "46490cd3590f9c4fe3376738286d160057b1a322ab6b26223cc00b5ae7a47946"
+  },
+  "prompts": {
+   "file": "fh-prompts.txt",
+   "sha256": "fb773a1696a2b9bbd590d9bd20696b9ce71744e31a967566e40bb10c3f8e877d"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "54171150be10bf89b6a3af180667530baf4819df671f21ecf24e3c411fa60243",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "run alone before the call: exit 0, 'all files and expected hashes match'; mask c2b71deb…, guide d7e9b345…, start FH-1 057506cf… confirmed"
+ },
+ "prompt_key": "s2",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep teal shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: clean but lived-in, cyber, illustrated science fiction, lit and readable: pale clinical light against deep teal shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Hospital, the ship's ward, in the same illustrated world: sea-green steel, lit pale. The whole room is one teal family, the colours of the attached guide: deep teal in the shadows and corners (#0E3A3A, #155B58), teal on the walls and the floor (#1F8A80), turning pale jade where the light falls (#57BBA8, #A6DFD0). The light is pale and clean: the ceiling lamp glows cream-white along its length (#FCE3A0), with a pale glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper teal; nothing is neutral grey, and nothing is red, tan, olive, blue or purple. The shadows are deep teal, never black or grey. Labels, bedding and paper are blank, in a warm paper white (#F4EBDD). The window and the wall screen are flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked areas, and leave everything outside them exactly as it is. The two masked areas hold four hospital berths, each piece filling its own part exactly, painted in full detail in the picture's style and light. Each berth is a bed with its head at the far end against a tall steel head unit and its foot toward the viewer: the head unit is an upright panel about 0.84 m wide and 1.95 m tall, with a flat black monitor near its top, a blank paper-white plate and a small unlit lamp below the monitor, and a short light strip along its top; the bed is about 0.95 m wide and 2 m long, its mattress about 0.6 m high, with a white pillow at the head and a pale jade blanket from the foot up to the middle. Two berths stand at the front, one on each side, and two stand further back, nearer the middle, between them. Every monitor stays flat black, every plate blank, every small lamp unlit.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "0d4cbfc2d6f3e1727ba78b3d915537bb6879eb776cc99e0706cf8a5eca096222",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "FH-2-S2-input.png",
+   "sha256": "5cd6e43fb641aa1b90600f6b89e2836f80e12e4ab81e231a99316e63f030750e"
+  }
+ ],
+ "mask": {
+  "file": "FH-2-S2-mask.png",
+  "sha256": "1e1099bb4c1d963b121e91ceaee1c482f0e8d10662643d0934248214de2978c4",
+  "convention": "alpha 0 = repaint",
+  "source": "img/fh-place.png c2b71deb7536f64846b781ef9eec9d15eba5165bd7b1496befdeadcdbf5ee03f",
+  "share": 0.2605,
+  "rawMaskAlpha": "e97db722d83bda199ae86e3118f799ed12496c3b0a6f3f54f398b12b8823c0d3"
+ },
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "raw": {
+   "file": "FH-2-raw.png",
+   "sha256": "58b4c0ac889594f89361b6c70e3cc75e8604c3d01198a3dd452f292fb74969f3"
+  },
+  "kept": {
+   "file": "FH-2.png",
+   "sha256": "9d5d3fe1fc0d0d7f2908ce0405d6df678f62393adb1977ac7b152e9101c0b89c",
+   "how": "the raw over FH-1 inside the PLACE mask, feathered by a 2 px Gaussian"
+  },
+  "width": 1024,
+  "height": 1536,
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2276,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 740
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3648
+ },
+ "cost_usd_est": 0.0571,
+ "fourRoomsRunningTotal": {
+  "images": 4,
+  "usd": 0.2305,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "check": {
+  "by": "Image builder (f1_tools.py keep, lift, colours FH 2; the head-unit parts found as connected flat black (OKLab L under 0.12), paper white and bright components in y 600-860, against openings-fh.json; the rest by eye). Not the Designer's review.",
+  "keepOutsideMask": {
+   "moreThan4pxOutside": {
+    "meanAbsDiff": 0.0004,
+    "maxAbsDiff": 2
+   }
+  },
+  "lift": {
+   "berth H1 blanket": 119736,
+   "berth H1 head": 44148,
+   "berth H3 blanket": 19576,
+   "berth H3 head": 16284,
+   "berth H4 head": 16230,
+   "berth H4 blanket": 19482,
+   "berth H2 head": 44269,
+   "berth H2 blanket": 120800
+  },
+  "liftMissing": [],
+  "rebuildMeanAbsDiff": 0.1131,
+  "colour": {
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "wallsAndFloorInBase": 0.9702,
+   "grey": 0.012,
+   "medianL": 0.502,
+   "strayShare": 0.00075
+  },
+  "headUnitParts": {
+   "H1": {
+    "monitor": {
+     "raw": "x 105-209, y 743-807",
+     "map": "x 206-305, y 675-732",
+     "off": "about 100 px left, 68 px low"
+    },
+    "strip": {
+     "raw": "x 102-210, y 716-723",
+     "map": "x 220-291, y 656-664",
+     "off": "about 110 px left, 60 px low"
+    },
+    "plate": {
+     "raw": "x 111-207, y 824-859+",
+     "map": "x 195-276, y 744-767",
+     "off": "about 80 px left, 80 px low"
+    },
+    "lamp": "no status lamp at the map's place; a dark gooseneck reading lamp is painted on the panel's side",
+    "keep": "the head unit is painted at x 56-236 in the raw, mostly outside the mask; the keep cuts it at about x 176, leaving a sliver of monitor, plate and strip"
+   },
+   "H2": {
+    "monitor": {
+     "raw": "x 817-923, y 743-807",
+     "map": "x 719-818, y 675-732",
+     "off": "about 100 px right, 68 px low"
+    },
+    "strip": {
+     "raw": "x 816-926, y 716-723",
+     "map": "x 733-804, y 656-664",
+     "off": "about 85-120 px right, 60 px low"
+    },
+    "plate": {
+     "raw": "x 819-917, y 824-859+",
+     "map": "x 708-790, y 744-767",
+     "off": "about 110 px right, 80 px low"
+    },
+    "lamp": "as H1",
+    "keep": "mirrors H1: cut at about x 850"
+   },
+   "H3": {
+    "monitor": {
+     "raw": "x 338-411, y 705-746",
+     "map": "x 361-427, y 688-726",
+     "off": "about 16-23 px left, 17-20 px low"
+    },
+    "strip": {
+     "raw": "x 337-410, y 685-689",
+     "map": "x 370-418, y 675-681",
+     "off": "wider, 8-33 px left, about 9 px low"
+    },
+    "plate": {
+     "raw": "x 343-407, y 759-780",
+     "map": "x 354-408, y 734-749",
+     "off": "about 25-31 px low"
+    },
+    "lamp": "no status lamp at the map's place; a dark gooseneck reading lamp below the plate"
+   },
+   "H4": {
+    "monitor": {
+     "raw": "x 612-685, y 705-746",
+     "map": "x 597-663, y 688-726",
+     "off": "about 15-22 px right, 17-20 px low"
+    },
+    "strip": {
+     "raw": "x 612-686, y 685-689",
+     "map": "x 606-654, y 675-681",
+     "off": "wider, 6-32 px right, about 9 px low"
+    },
+    "plate": {
+     "raw": "x 616-681, y 759-780",
+     "map": "x 590-644, y 734-749",
+     "off": "about 26-37 px right, 25-31 px low"
+    },
+    "lamp": "as H3"
+   }
+  }
+ },
+ "review": {
+  "result": "accepted for completion in code at the raw's places (FH-2c), the Lead's call",
+  "by": "the Lead, 28 November 2026 (about 19:26 UTC)",
+  "hold": "held by the Image builder: point 2 fails (the parts are far from the map's places and the front head units are cut by the keep); the hold and its measurements are kept as recorded",
+  "acceptedPicture": {
+   "raw": "58b4c0ac889594f89361b6c70e3cc75e8604c3d01198a3dd452f292fb74969f3"
+  },
+  "supersededKept": {
+   "sha256": "9d5d3fe1fc0d0d7f2908ce0405d6df678f62393adb1977ac7b152e9101c0b89c",
+   "why": "it cuts the front head units"
+  },
+  "reasons": [
+   "The raw paints all four berths whole, well formed and in the room's light.",
+   "It keeps the window and the screen where FH-1 has them; the Lead's measure of the raw's flat black: window x 470-553, y 588-789; screen x 706-830, y 560-630.",
+   "The front head units moved toward the side walls, where this masked edit wants them (its input already showed the guide's berths in place), so a re-run would most likely drift again.",
+   "The new places still sit inside the phones' slice and cover the back patients' faces less than the plan did."
+  ],
+  "completion": "Rooms fits the map to the painted places; the owner sees the change, flagged, on the combined page.",
+  "lamps": "The gooseneck reading lamps stay as decoration, dark and unlit; code draws each status lamp on a plain spot of its head unit.",
+  "rerun": "none"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FH-2.json",
+  "originalSha256": "21ba41db5f3c61baba0a233171d921111ea5c9facbb9c65c4288e3611805820a",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

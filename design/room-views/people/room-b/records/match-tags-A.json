@@ -1,0 +1,101 @@
+{
+ "what": "name tags while a match plays, read on every frame",
+ "view": "A",
+ "seconds": 95,
+ "runs": [
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "samples": 3542,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "samples": 3459,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": [
+    {
+     "issue": "c1: tag on the Windows control",
+     "chips": [
+      "c7",
+      "c3",
+      "c4"
+     ],
+     "walking": [
+      "c7",
+      "c3"
+     ],
+     "samples": 104,
+     "first": 51.3,
+     "tags": [
+      {
+       "id": "c1",
+       "box": [
+        4,
+        577,
+        146,
+        629
+       ]
+      }
+     ],
+     "walkerTags": []
+    },
+    {
+     "issue": "a tag does not fit inside",
+     "chips": [
+      "c7",
+      "c3",
+      "c4"
+     ],
+     "walking": [
+      "c7",
+      "c3"
+     ],
+     "samples": 104,
+     "first": 51.3,
+     "tags": [
+      {
+       "id": "c1",
+       "box": [
+        4,
+        577,
+        146,
+        629
+       ]
+      }
+     ],
+     "walkerTags": []
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "samples": 3585,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "samples": 4553,
+   "mostChips": 3,
+   "mostWalkers": 3,
+   "mostOut": 2,
+   "rounds": 4,
+   "issues": []
+  }
+ ],
+ "problems": []
+}

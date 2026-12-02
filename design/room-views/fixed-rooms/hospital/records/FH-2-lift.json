@@ -1,0 +1,126 @@
+{
+ "view": "FH",
+ "step": 2,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "pieces": {
+  "berth H1 blanket": {
+   "file": "FH-2-berth-H1-blanket.png",
+   "sha256": "a7ed7978c897788ea0cbc43480d722d476cb2425f8a83c761b737ccbc3377e98",
+   "px": 119736,
+   "x": [
+    0,
+    344
+   ],
+   "y": [
+    903,
+    1416
+   ],
+   "shareOfItsOutline": 0.9758
+  },
+  "berth H1 head": {
+   "file": "FH-2-berth-H1-head.png",
+   "sha256": "7c661551f0f8b219f829687f8fdc8e71d7a9b6a4155cf5c9f7e8076b6f5edc26",
+   "px": 44148,
+   "x": [
+    111,
+    344
+   ],
+   "y": [
+    646,
+    907
+   ],
+   "shareOfItsOutline": 0.9886
+  },
+  "berth H3 blanket": {
+   "file": "FH-2-berth-H3-blanket.png",
+   "sha256": "69de075ae7a20762b44f2b34c8822024941317c31ee5df52feeff89927b0e295",
+   "px": 19576,
+   "x": [
+    327,
+    455
+   ],
+   "y": [
+    830,
+    1031
+   ],
+   "shareOfItsOutline": 0.9787
+  },
+  "berth H3 head": {
+   "file": "FH-2-berth-H3-head.png",
+   "sha256": "74fa738bec83e368334dd7555e9ff516b65f2f832fcb3f69b9af763e4e4cef70",
+   "px": 16284,
+   "x": [
+    345,
+    450
+   ],
+   "y": [
+    667,
+    837
+   ],
+   "shareOfItsOutline": 0.929
+  },
+  "berth H4 head": {
+   "file": "FH-2-berth-H4-head.png",
+   "sha256": "6928458e8a7f529249cea9f80d1f351937bffdcdc80e7138132172c09e914959",
+   "px": 16230,
+   "x": [
+    571,
+    678
+   ],
+   "y": [
+    667,
+    837
+   ],
+   "shareOfItsOutline": 0.9259
+  },
+  "berth H4 blanket": {
+   "file": "FH-2-berth-H4-blanket.png",
+   "sha256": "4367eb461932074675a7ef9b79ff63786a0fd90c340e4498ac54a2b3e125577c",
+   "px": 19482,
+   "x": [
+    568,
+    696
+   ],
+   "y": [
+    830,
+    1031
+   ],
+   "shareOfItsOutline": 0.974
+  },
+  "berth H2 head": {
+   "file": "FH-2-berth-H2-head.png",
+   "sha256": "729667073545f7743c436d8fdd16c9ea16f81e30ca51ac330ffe439ad5fa8bc4",
+   "px": 44269,
+   "x": [
+    679,
+    911
+   ],
+   "y": [
+    646,
+    907
+   ],
+   "shareOfItsOutline": 0.9913
+  },
+  "berth H2 blanket": {
+   "file": "FH-2-berth-H2-blanket.png",
+   "sha256": "cf3dd1d069c6586c8cbddd7d619b48e549940a6a8c3c12a3ba42823386266ed5",
+   "px": 120800,
+   "x": [
+    679,
+    1023
+   ],
+   "y": [
+    903,
+    1416
+   ],
+   "shareOfItsOutline": 0.9844
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.1131,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FH-2-lift.json",
+  "originalSha256": "72a4622162bdab148701fe8cae6c7bffa678a2a56bc76c14d534a191e763c6fc",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

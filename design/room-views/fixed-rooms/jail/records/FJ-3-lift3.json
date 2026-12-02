@@ -1,0 +1,32 @@
+{
+ "view": "FJ",
+ "step": 3,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "start": {
+  "pinnedStart": "FJ-2c",
+  "isThePinnedStart": true
+ },
+ "pieces": {
+  "ration hatch": {
+   "file": "FJ-3-ration-hatch.png",
+   "sha256": "a67e778cbf29bc507b635ca92fb794e99ac3f21a40f8a6202c4847cc55b0dec8",
+   "px": 1159,
+   "x": [
+    760,
+    785
+   ],
+   "y": [
+    710,
+    758
+   ],
+   "shareOfItsOutline": 0.9097
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0065,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FJ-3-lift3.json",
+  "originalSha256": "82e899e71f7978e77707c8101ccd45becd3c640eefa0d13175f19f37eb4b0cfa",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}
