@@ -61,6 +61,12 @@
 .ms-room-scene .ms-rs-tag__office .ms-rs-ic { width: 1em; height: 1em; }
 .ms-room-scene .ms-rs-tag__status { color: var(--ms-rs-text-2); font-weight: 500; }
 
+/* The Officer's block (0.6.0, sheet 21): the pack's paper pill, 24 px high at 12 px words, with the
+   block icon, over its person's tag. In its own em, so it grows with the game's text size as the tags do. */
+.ms-room-scene .ms-rs-blocked { position: absolute; z-index: 3150; pointer-events: none; display: inline-flex; align-items: center; gap: calc(6em / 12); min-height: calc(24em / 12); padding: 0 calc(11em / 12); border-radius: 999px; background: var(--ms-rs-paper); color: var(--ms-rs-ink); font: 600 0.75rem/1 var(--ms-rs-font); white-space: nowrap; transform: translateX(-50%); --ic-knock: var(--ms-rs-paper); }
+.ms-room-scene .ms-rs-blocked .ms-rs-ic { width: calc(15em / 12); height: calc(15em / 12); }
+.ms-room-scene .ms-rs-blocked[data-dim] { background: #CFC7B9; color: #2A2C31; --ic-knock: #CFC7B9; }
+
 /* The turn mark over whoever's turn it is. */
 .ms-room-scene .ms-rs-turn { position: absolute; z-index: 3001; width: 22px; height: 22px; transform: translateX(-50%); color: var(--ms-rs-accent); filter: drop-shadow(0 2px 0 #05070B); }
 .ms-room-scene .ms-rs-turn .ms-rs-ic { width: 22px; height: 22px; transform: rotate(180deg); }

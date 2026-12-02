@@ -1,6 +1,8 @@
 # Room scene: Designer's runtime component
 
-**Version:** `room-scene-0.5.1`. **Status (17 November 2026):** 0.5.1 answers two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added, and is ready for Frontend to connect. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). It is not in the game yet. Integration first admits its module graph to the hosted build and registers the room art's version. It is not a release.
+**Version:** `room-scene-0.6.0`. **Status (2 December 2026):** 0.6.0 is the first step of the painted rooms' path into the room view (the owner's approval is recorded on #280). It adds three things, all code with no new art: offered people and positions step clear of the shell's overlays, the tags keep clear of the boxes they are given, and the ambient layer can draw the voyage in a painted view's own windows. It also draws the Officer's "Blocked" pill of sheet 21. Without the new inputs it draws what 0.5.1 drew. Its base is main at `273b0e0f`.
+
+0.5.1 answered two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). Integration admits its module graph to the hosted build and registers the room art's version. It is not a release.
 
 **What it is:** the room surface of the phone's room view, as the phone pack draws it. The game imports it as it is, and the preview mounts the same files. It follows the owner's decisions of 14 and 15 November 2026 ([ownership](../../architecture/visual-component-ownership.md)): Designer builds the visual component once; Frontend connects data, actions, navigation and lifecycle, and does not rebuild, restyle or copy it.
 
@@ -11,7 +13,28 @@
 - the ambient motion on sheet 55 (DSN-REQ-23);
 - the framing, the room's own control and the name tags of #222 items 1 and 34;
 - the approved room pictures, `room-drawing-1.0.0` (DSN-REQ-18), through the art bundles;
-- the owner's "a fifth wider" framing, with the rooms' extension above and below the pictures (11 November).
+- the owner's "a fifth wider" framing, with the rooms' extension above and below the pictures (11 November);
+- the Officer's "Blocked" pill on sheet 21 (0.6.0).
+
+## What changed in 0.6.0
+
+The Lead's step 1 of the painted rooms' path (30 November): three changes the painted views need, made first in the component as it is, with today's pictures.
+
+- **The shell's overlays (`overlays`).** The shell lays its own boxes over the room: a choice's bar across the top (sheet 29), the "Other rooms · n" chip at the foot. At the Largest text that chip is 340 px wide, and on the owner's phone it lay over Lyra's press area in Room A's painted view A (#335's open case).
+  - Now a press square under an overlay steps clear of it. It moves the least distance that keeps it 4 px from every overlay, still on its own place (its centre inside the place's painted outline, standing or down) and inside the scene.
+  - Where no step can do that, the square stays where it is, and `layout().covered` names the place, so Frontend can offer that choice another way (the board's List).
+  - The frame never moves for an overlay. An overlay comes and goes with a choice, while T1 holds the room still. In a Blackout window the frame stays held, and only the squares an overlay meets step aside, then step back when it goes.
+  - The tags and the Blocked pill keep clear of every overlay too.
+- **The tags' kept-clear boxes.** The tags already kept clear of the room's name and its control. Now they also keep clear of the overlays and of the boxes the room's art keeps clear: a window's voyage, a screen, a hatch. `roomSceneKeepClear()` places those art boxes with the frame. Today's pictures keep none, so their tags are exactly where 0.5.1 put them. The painted views bring theirs in 0.7.0.
+- **The windows option.** `ambientLayer(room, frame, { dark, windows })` draws the voyage in the windows given, and nothing else of the room's moving parts. A painted view draws its own screens and lights.
+  - `fitWindow(room, panes, { unit })` makes such a window from a view's panes. It uses the room's own view of the voyage, placed in that glass as the room's window places it.
+  - On the Command Room's and the Hospital's painted panes, it gives exactly the window that the fixed rooms' parts module (`fixed-room-parts-0.1.0`) fits today. That module can therefore pass its windows here instead of editing the room scene's list while it draws.
+  - A window that is not one is refused (`TypeError`): a bad shape, path data that is not plain, a home world other than the cream one, or a glass too wide for the voyage's loop.
+  - Without `windows`, the layer is byte for byte 0.5.1's, in every room, lit and dark.
+- **The Officer's block (`blocked`).** Sheet 21's paper pill, "Blocked" with the block icon, is centred over the blocked person's tag and 8 px above it, as the pack draws it. It grows with the text size and keeps clear of every tag, the room's name and control, and the overlays.
+  - It shows only while the lit room shows that person.
+  - It is public, but concealment drops it with the people, so a wake with the status alone shows none.
+  - The connection still draws its own 16 px badge on the press square. It moves to this pill when the connection takes 0.6.0's inputs.
 
 ## What changed in 0.5.1
 
@@ -96,11 +119,11 @@ Designer's, runtime-safe, in `design/phone-ui/components/`:
 
 | Path | What |
 | --- | --- |
-| `room-scene/room-scene.mjs` | `mountRoomScene()`, `nextRoomSceneInput()`, `roomSceneFrame()`, `roomScenePlaces()`, `seatNumber()`, `ROOM_NAMES`, `ROOM_SCENE_DEFAULTS`, `ROOM_SCENE_VERSION` |
+| `room-scene/room-scene.mjs` | `mountRoomScene()`, `nextRoomSceneInput()`, `roomSceneFrame()`, `roomScenePlaces()`, `roomSceneKeepClear()` (0.6.0), `seatNumber()`, `ROOM_NAMES`, `ROOM_SCENE_DEFAULTS`, `ROOM_SCENE_VERSION` |
 | `room-scene/room-scene.css` | Every style, scoped under `.ms-room-scene`; it imports `ambient.css` |
-| `room-scene/framing.mjs` | `phoneFrame`, `paintedExtent`, `pressRects`: the pack's framing (T1 as corrected in #229) |
+| `room-scene/framing.mjs` | `phoneFrame`, `paintedExtent`, `pressRects`: the pack's framing (T1 as corrected in #229); `clearOfOverlays` and `OVERLAY_CLEAR` (0.6.0): the press squares clear of the shell's overlays |
 | `room-scene/figure-extents.mjs` | The measured outlines the framing needs, written by `design/tools/phone-ui-figure-extents.mjs` |
-| `room-scene/ambient.mjs`, `ambient.css` | The ambient layer and its keyframes |
+| `room-scene/ambient.mjs`, `ambient.css` | The ambient layer and its keyframes; `fitWindow()` and the `windows` option (0.6.0) |
 | `room-scene/room-art.mjs` | `ROOM_ART` and `roomLayers()`: each room's pictures by the CSS property its bundle defines |
 | `room-scene/room-extension.mjs` | `WIDER`, `zoomFor()`, `REACH`, `ROOM_EXTENSION` and `extensionLayer()`: which art is framed a fifth wider, and each room's extension pictures by the CSS property its bundle will define |
 | `room-scene/assets/` | The ten extension pictures, `<room>.extend.svg` and `<room>.extend-dark.svg`, written by `design/tools/room-scene-extend.mjs` |
@@ -171,6 +194,7 @@ scene.dispose();               // removes the element, its listener and the crew
   frame: { k, tx, ty, panel: { width, height }, held, window, cold },
   places: [{ slot, left, top, side }],   // each place's press square: the room's neutral geometry
   people: [{ seat, slot, left, top, side }],  // who is where: only while the lit room shows them
+  covered: [slot],                     // 0.6.0: places whose press square an overlay covers, with no step clear of it
 }
 ```
 
@@ -191,7 +215,7 @@ scene.dispose();               // removes the element, its listener and the crew
 | The turn mark | 3001 |
 | An offered position | 3050 |
 | A press square | 3100 |
-| A tag | 3150 |
+| A tag, and the Blocked pill (0.6.0) | 3150 |
 | The room's name and its control | 3200 |
 
 - **Coordinates:** CSS pixels from the scene's top left, as in `layout()`. `layout().frame` (`k`, `tx`, `ty`) places the room's 1024 × 768 drawing.
@@ -233,6 +257,8 @@ No input carries a role, a team or any other private fact.
 | `brace` | Public | `null` | 0.4.0: `{ seat, dx, dy }`, the recoil: that person's figure moves by `dx`, `dy` CSS pixels |
 | `heldFrame` | Public | `null` | 0.5.1: another scene's `hold()`, given when this room is mounted again in the same Blackout window (Board → Room). Coordinates only; anything else is refused |
 | `roomArt` | Public | `null` | The room-art release the match's bundles carry. `'room-drawing-1.0.0'` frames a fifth wider, with the extension; anything else, or `null`, keeps the pack's framing. A change frames afresh, even within a hold |
+| `overlays` | Phone | `[]` | 0.6.0: the boxes the shell lays over the scene, `{ left, top, width, height }` in CSS pixels from its top left: a choice's bar, the "Other rooms · n" chip. Offered people and positions step clear of them, on their own place; the tags and the Blocked pill keep clear; the frame never moves for them. Kept while concealed: they are the shell's geometry |
+| `blocked` | Public | `null` | 0.6.0: the seat the Officer has blocked: sheet 21's "Blocked" pill over that person's tag, while the lit room shows them. Dropped when concealed |
 
 ## Callbacks
 
@@ -339,7 +365,6 @@ These are listed, not omitted:
 | --- | --- |
 | The private-talk capsule (sheet 25) | Its component, built in #293 |
 | The board's panels (sheet 26) | Its name tags and the zoom, built in #298 |
-| The Officer's "Blocked" pill (sheet 21) | Its component, next |
 | The room films: rescue, attack, eject, Blackhole | The next components |
 | Ship life (#230) | The gameplay contract |
 | The top bar, the tabs and Pass | In the shell component ([phone-shell](phone-shell.md), #265), which hosts this scene in its stage |
@@ -347,7 +372,38 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **Tests:**
+- **0.6.0, on main at `273b0e0f`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ba6c6be8` with the source clean; the build and the tests on the commit that records it:
+
+  | Check | Result |
+  | --- | --- |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 16 of 16 |
+  | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 10 of 10 |
+  | `npm run build`, then `npm run test:design` | The build passes. 522 of 547: the 3 new tests pass. The other 25 stop at `Food consumer source: content differs: design/phone-ui/components/room-scene/ambient.mjs`. Main's match-phone registration pins the room graph's reviewed inputs (on `273b0e0f`, `docs/integration/pregame-next-wave-source-2026-12-01.json`, at the same hashes as `match-phone-screens-source-2026-12-01.json`; first registered by `4b9184ac`), and 0.6.0 changes four of them: `ambient.mjs`, `framing.mjs`, `room-scene.css` and `room-scene.mjs`. Main without 0.6.0, with its own install and the same build: 544 of 544. Integration registers the new version when it admits it |
+  | `npm run test:tooling` | 288 of 356. All 68 failures stop at the same registration: 67 tests, and 1 file that fails as it loads. Main without 0.6.0: 360 of 360 |
+  | `node design/tools/room-scene-check.mjs` | 22 of 22 captures, and 38 of 38 probe checks |
+
+  - **The new tests:**
+    - The inputs: their refusals; concealment drops the block and keeps the overlays.
+    - The press squares, in every room, roster and phone (390 × 653, 430 × 741, 402 × 551 and 320 × 438):
+      - none moves without an overlay, and the frame never moves for one;
+      - under a choice's bar and the Largest text's 340 px chip, and then with a 120 × 44 chip on each square in turn, every square that steps is clear of the overlay, on its own place, inside the scene and moved the least distance;
+      - of the 240 squares with a chip on them, 237 step clear. The Jail's lowest cot (J4) at 320 × 568 is covered at every roster.
+    - The windows option: lit and dark, the voyage in the given windows only, the layer grown to reach them, and its refusals.
+    - `fitWindow()` against a room's own window.
+  - **Run beside the tests, not committed:**
+    - Without `windows`, the ambient layer's markup, attributes and styles equal 0.5.1's in all 14 cases: six rooms and an unknown one, lit and dark.
+    - `fitWindow()` gives, character for character, the window that `fixed-room-parts-0.1.0` (`28c0f24e…`) fits on the Command Room's three panes and the Hospital's one.
+  - **The probe's seven new checks:**
+    - overlays (4): offered people step clear and back, with the frame held still and the tags clear; the covered report; positions in a Blackout window; the tags at the Largest text.
+    - blocked (3): the pill as sheet 21 draws it; its clearance at the Largest text; none in the dark or after concealment.
+  - **Run against 0.5.1's component** (the new probe, 0.5.1's four files): both new groups fail. The overlays group throws because `layout().covered` does not exist, and the blocked group draws no pill. In that run one 0.5.0 time check also failed ("back in motion, on the clock again"); it passed in both 0.6.0 runs.
+  - **The captures** differ from main's (0.5.1's) only in the crew's idle motion:
+    - 10 of the 22 are unchanged byte for byte;
+    - the other 12 differ in at most 692 pixels by more than 32 of 255 (the two "stale" captures in none), all where the crew stand;
+    - in a crop of the largest difference from an earlier run (961 pixels), only the heads move.
+  - **The record** (`review/check.json`) and the captures were recorded on `ba6c6be8` (0.6.0), with the source clean; 0.5.1's on `28b74a97`. The headers' SHA-256 is unchanged.
+
+- **0.5.1, as recorded before:**
 
   | Check | Result |
   | --- | --- |
@@ -359,7 +415,7 @@ These are listed, not omitted:
   | `node design/tools/phone-ui-figure-extents.mjs --check` | Current |
   | `node design/tools/room-scene-extend.mjs --check` | Current; the five lit pictures' drawing is byte-identical to #230's |
 
-- **`node design/tools/room-scene-check.mjs`:**
+- **`node design/tools/room-scene-check.mjs` on 0.5.1:**
   - The preview is bundled by Vite and served with the hosted game's production response headers, including the Content Security Policy as it is on `main` after #260.
   - **Captures:** eleven states at 390 × 844 and 430 × 932: 22 of 22 pass. Ten show the approved pictures a fifth wider; `today` shows older art in the pack's framing.
   - **The lifecycle probe** (`preview/probe.mjs`), in the same bundle under the same headers: 31 of 31 checks pass.
