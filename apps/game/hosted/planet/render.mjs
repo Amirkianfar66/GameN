@@ -690,7 +690,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   const shellBars=shell.layout()??{size:{width:win.innerWidth,height:win.innerHeight},bars:{top:0,bottom:0},covered:{bottom:0}};
   shellStage=shellBars.stage??null;
   // A collapsed stage can report zero through onLayout. Preserve the room mount and its held frame until it has a box.
-  const roomWaitingForLayout=shellStage&&!(shellStage.width>0&&shellStage.height>0)&&wantsRoomScene({surface:model.surface,view:sceneMode,room:currentRoom});
+  const roomWaitingForLayout=shellStage!==null&&!(shellStage.width>0&&shellStage.height>0)&&wantsRoomScene({surface:model.surface,view:sceneMode,room:currentRoom});
   const top=shellBars.bars.top,bottom=Math.max(shellBars.bars.bottom,shellBars.covered.bottom);
   root.style.setProperty('--phone-top',`${top}px`);
   // Keep this coordinate-only cache through conceal/reconnect. Fresh phase data or
@@ -700,7 +700,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   layout=allLayouts?.[sceneMode]??null;
   // While the model withholds the room (hidden, or reconnecting) a mounted scene stays and takes only its
   // status: its frame, held through a Blackout window, survives, as the board's coordinate cache does.
-  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||roomWaitingForLayout}),nextScene=!['none','dispose'].includes(step);
+  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||(roomWaitingForLayout&&!!scene)}),nextScene=!['none','dispose'].includes(step);
   if(nextScene!==sceneOn){sceneOn=nextScene;retireBoardPaint();if(!sceneOn)closeScene();}
   if(step==='remount'){closeScene();retireBoardPaint();}
   if(step==='status'){const status=roomSceneStatus(model);if(sceneInput!==`viewless:${status}`){sceneInput=`viewless:${status}`;scene.update({status});}}
