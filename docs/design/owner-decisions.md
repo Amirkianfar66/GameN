@@ -6,6 +6,28 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 2 December 2026: the test game goes ahead without the work on hold
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 17:25 UTC). The owner had asked what is left. The Lead's answer listed the work of Bars & Icons and Motion & Cinematics, on hold until 7 December. Under the rule of 30 November ([below](#30-november-2026-the-painted-rooms-go-into-the-game-and-the-test-game-waits-for-everything-agreed)), the test game waits for that work. The Lead added that the owner could test without it.
+
+The owner, word for word:
+
+> Lets have the twst without 	Bars & Icons and  Motion & Cinematics
+
+**What it decides:**
+- **The test game no longer waits for the two builders' held work.** For this test, it replaces the 30 November rule that the test game carries everything agreed.
+- **Left out of this test, and still agreed for later:**
+  - from Bars & Icons: the bottom bar without its tiles, the new words for Connection lost (29 November), and the Hospital keypad keys' visible edge (2 December);
+  - from Motion & Cinematics: the people in Room A's views, and the people and moving parts in the four fixed rooms (the drone, the food visits and the console's screen).
+- **In their place, the test shows what the game has today:** the bottom bar with its tiles, today's reconnecting words and today's Hospital keys.
+- **The rooms, as the Lead reads it:**
+  - Room B goes in painted, as approved today.
+  - Room A and the four fixed rooms keep today's drawn rooms (`room-drawing-1.0.0`) in this test, because their people come from Motion & Cinematics. This follows the order recorded on 30 November: Room A once its people are done, then the fixed rooms.
+- **What stays the same:**
+  - The hold on the two builders runs until 7 December, as the owner set it. After it, their work goes into a later version of the game.
+  - The beta's phone sizes, as recorded today.
+  - Integration merges, admits releases and deploys. A staging deploy needs the owner's own go-ahead in Codex's chat.
+
 ## 2 December 2026: the four fixed rooms approved
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 14:39 UTC). The owner had asked how to check the fixed rooms. The Lead pointed to [Four Fixed Rooms](https://claude.ai/artifact/HeCroqCLCeWV89orw43vzU) at version `1795993762-7610` and asked only whether each room looks right.
