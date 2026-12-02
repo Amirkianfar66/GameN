@@ -1,0 +1,27 @@
+{
+ "name": "fp-door-FP-1.png",
+ "from": {
+  "name": "FP-1",
+  "sha256": "c5a02f244b7eff2932fbe9d4a2b68a191f6118e6140814d47c3abfde49ad4025"
+ },
+ "box": [
+  434,
+  652,
+  589,
+  943
+ ],
+ "size": [
+  155,
+  291
+ ],
+ "sha256": "754c3bcd3cdceb2a83b00382704bce62442ecdc9810445b145202e8802cf1012",
+ "pixelsSha256": "9e67640861a89246915278b5633f65c27d6bbeeb093fe349922e51d7524b2f56",
+ "differsFromFP2c": {
+  "px": 6320,
+  "rows": [
+   900,
+   942
+  ]
+ },
+ "label": "AI-generated: a crop of FP-1, an AI-generated picture, for the Motion builder's door (pictureFor('door')); not used until the parts' check page"
+}

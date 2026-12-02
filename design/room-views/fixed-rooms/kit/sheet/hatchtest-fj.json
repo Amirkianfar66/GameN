@@ -1,0 +1,95 @@
+{
+ "sheet": "FJ",
+ "version": "1.2",
+ "picture": {
+  "name": "FJ-2c",
+  "pixelsSha256": "5ba5bac69242092e83e7aeaf0b9804b8511b5cf0f261ddabdaedc68c7dd04c70"
+ },
+ "mask": {
+  "file": "img/fj-place3.png",
+  "box": [
+   760,
+   710,
+   786,
+   759
+  ],
+  "px": 1274
+ },
+ "rule": "15 px or more between step 3\u2019s mask and every opening and painted feature",
+ "features": [
+  {
+   "what": "the keypad\u2019s painted unit",
+   "gapPx": 47.0,
+   "passes": true
+  },
+  {
+   "what": "the keypad\u2019s black",
+   "gapPx": 55.0,
+   "passes": true
+  },
+  {
+   "what": "the inspection slit",
+   "gapPx": 217.5,
+   "passes": true
+  },
+  {
+   "what": "the door signal",
+   "gapPx": 238.1,
+   "passes": true
+  },
+  {
+   "what": "the caged lamp",
+   "gapPx": 239.4,
+   "passes": true
+  },
+  {
+   "what": "the door\u2019s leaf",
+   "gapPx": 164.0,
+   "passes": true
+  },
+  {
+   "what": "the door frame\u2019s inner edge",
+   "gapPx": 157.0,
+   "passes": true
+  },
+  {
+   "what": "the basin\u2019s painted outline (its wall plate on top)",
+   "gapPx": 15.7,
+   "passes": true
+  },
+  {
+   "what": "the panel seam to the left",
+   "gapPx": 37.0,
+   "passes": true
+  },
+  {
+   "what": "the corner seam to the right",
+   "gapPx": 37.0,
+   "passes": true
+  },
+  {
+   "what": "the plate above",
+   "gapPx": 51.0,
+   "passes": true
+  }
+ ],
+ "lines": {
+  "panelSeam": {
+   "x": [
+    722,
+    723
+   ],
+   "darkestL": 0.117
+  },
+  "cornerSeam": {
+   "x": [
+    823,
+    824
+   ],
+   "darkestL": 0.162
+  },
+  "plateAboveFootY": 659
+ },
+ "nearestStrongInkPx": 18.8,
+ "passed": true
+}

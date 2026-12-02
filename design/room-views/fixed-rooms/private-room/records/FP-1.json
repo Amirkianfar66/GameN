@@ -1,0 +1,202 @@
+{
+ "piece": "FP",
+ "room": "the Private Room",
+ "pass": "step 1, the empty room, from the guide alone",
+ "attempt": 1,
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image, no mask)",
+ "date": "2026-11-29T15:49:41+00:00",
+ "request_id": "req_f2d6f77de2d248e4966ebd2a96a69765",
+ "authority": "the Lead's go of 29 November 2026 (about 15:48 UTC) for step 1 of sheets FC and FP, one picture each, one re-run at most on a failed check",
+ "sheet": {
+  "page": "Sheet FP Private Room",
+  "version": "1795967026-b23a (version 2)",
+  "manifest": {
+   "file": "sheet-fp.json",
+   "sha256": "9c72b67ebbc74bb1a3471f81f8e30308900d8a2dbe660074eb463b881fed2fb1"
+  },
+  "kit": {
+   "file": "kit-fp.json",
+   "sha256": "644970ae73efab5be522af42dc1d260a65d5cea31789c206d2777958fc80df98"
+  },
+  "prompts": {
+   "file": "fp-prompts.txt",
+   "sha256": "1152a51d37fd1bc3da6fd63370cf4be68ec956b54c9f6f4949b7bb01d39b82fe"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "every file of the sheet's version downloaded into a fresh folder; the check run alone before the call: exit 0, 'all files and expected hashes match'"
+ },
+ "prompt_key": "s1",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep navy shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: quiet, close, cyber, illustrated science fiction, lit and readable: warm yellow lamplight against deep navy shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Private Room, a small cabin for two, in the same illustrated world: dark navy metal, lit by one warm lamp. The whole room is one navy family, the colours of the attached guide: deep navy in the shadows and corners (#0D1733, #1B2A57), navy blue on the walls and the floor (#303F80), turning periwinkle where the light falls (#5763A9, #9C9CD9). The light is warm: the lamp hanging over the middle of the room glows yellow (#F7C52B, #F9E48C), with a warm pool of light on the floor below it. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper navy; nothing is neutral grey, and nothing is red, gold, olive, teal or bright purple. The shadows are deep navy, never black. Labels and paper are blank, in a warm paper white (#F4EBDD). The small light over the door is dark and unlit, and the panel on the right wall is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Private Room, a small cabin 3.4 m wide and 4.4 m deep with a 2.7 m ceiling, here with no furniture in it. In the middle of the back wall stands a sliding double door in a raised frame, each leaf with a small dark window; above the door, a small light. A plain rail runs along the back wall at waist height on either side of the door. On the right wall, a small panel; on the left wall, a ventilation grille. Over the middle of the room, a lamp hangs from the ceiling on a thin cord, its shade open below, glowing warm and throwing a pool of light on the floor. The walls are steel panels, worn, darker toward the floor; the floor is metal plates with seams. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the cabin's open front, in the middle, at standing eye height, looking straight in at the back wall, which faces the viewer square on, a little above the middle, with the door in the middle of it and the lamp hanging in front of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "7b11d03049ed81bacdc5d82ea2d977f731b33a3877ac8a3922b0f3142ea79a2e",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "fp-empty.png",
+   "sha256": "b32e579aea1231b7ef36c62a2dae8150b66b068a55ffbee20a34a953a85e950a"
+  }
+ ],
+ "mask": null,
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "file": "FP-1.png",
+  "sha256": "c5a02f244b7eff2932fbe9d4a2b68a191f6118e6140814d47c3abfde49ad4025",
+  "width": 1024,
+  "height": 1536,
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2441,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 905
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3813
+ },
+ "cost_usd_est": 0.058,
+ "fourRoomsRunningTotal": {
+  "images": 7,
+  "usd": 0.4035,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "ownerReferencePictures": "none used",
+ "check": {
+  "by": "Image builder (f1_tools.py colours FP 1; the sheet's edges-fp.json lines drawn over the picture; the rest by eye). Not the Designer's review.",
+  "colour": {
+   "pass": false,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": false,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "hueBand": [
+    251.8,
+    298.9
+   ],
+   "wallsAndFloor": {
+    "inBase": 0.908,
+    "foreign": {
+     "red": 0.0166,
+     "tan and olive": 0.0,
+     "teal": 0.0,
+     "Room B's purple": 0.0352
+    },
+    "foreignTotal": 0.0518,
+    "grey": 0.0083,
+    "medianL": 0.347,
+    "medianHueOfReadable": 271.0,
+    "medianChroma": 0.097
+   },
+   "byArea": {
+    "walls and floor": {
+     "inBase": 0.908,
+     "foreign": {
+      "red": 0.0166,
+      "tan and olive": 0.0,
+      "teal": 0.0,
+      "Room B's purple": 0.0352
+     },
+     "medianHue": 271.0
+    },
+    "back wall": {
+     "inBase": 0.9748,
+     "foreign": {
+      "red": 0.0013,
+      "tan and olive": 0.0,
+      "teal": 0.0,
+      "Room B's purple": 0.0086
+     },
+     "medianHue": 272.7
+    },
+    "side walls": {
+     "inBase": 0.9178,
+     "foreign": {
+      "red": 0.0144,
+      "tan and olive": 0.0,
+      "teal": 0.0,
+      "Room B's purple": 0.0139
+     },
+     "medianHue": 270.9
+    },
+    "floor": {
+     "inBase": 0.8936,
+     "foreign": {
+      "red": 0.0199,
+      "tan and olive": 0.0,
+      "teal": 0.0,
+      "Room B's purple": 0.0497
+     },
+     "medianHue": 270.8
+    }
+   },
+   "openingsP95L": 0.065,
+   "accents": {
+    "brightSaturated": 0.0063,
+    "strayShare": 0.00033,
+    "strayPixels": 512
+   },
+   "light": {
+    "cream": 0.002
+   },
+   "absent": [
+    "lamps"
+   ]
+  },
+  "lines": "the sheet's painted edges (corners, wall feet and tops, skirting and dark band, floor seams, door frame, rails) fall on the painted lines; horizon at 714",
+  "why": "other rooms' colours 5.18% against 3%: 'Room B's purple' 3.52% (hue about 314, L 0.65) and red 1.66% (hue about 42, L 0.79), almost all in the lamp's warm pool on the floor (y about 910-1130, x about 330-700) where the prompt's yellow light (#F7C52B) mixes with the navy, plus two paper notes; the base 90.8%, every other gate passes",
+  "other": "the left wall has the ventilation grille, the right wall's panel is flat black; the door light is dark; the lamp hangs on its cord and glows yellow; two blank paper notes on the left wall and one on the right; no people, words or logos",
+  "colourV3Map": {
+   "map": "sheet FP version 3 (1795968223-f928), img/fp-empty-regions.png 14eb84b9c8696644655d54b42c7a2602cce203714b15e1a2df3412cf2920309f: the lamp and its pool added as lamps",
+   "kitCheck": "version 3's kit check run alone first: exit 0",
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "inBase": 0.9603,
+   "foreignTotal": 0.0135,
+   "grey": 0.0057,
+   "medianL": 0.329,
+   "strayShare": 0.00033,
+   "agreesWithLead": "the Lead's run: 96.0% in the base, other rooms' colours 1.35%"
+  }
+ },
+ "rerun": "not attempted: the failure comes from the prompt's own warm pool of light (see the review), so a re-run would most likely fail the same way",
+ "review": {
+  "result": "accepted as step 1 with the map change (sheet FP version 3); no new picture",
+  "by": "the Lead's go of 29 November 2026 (about 16:06 UTC): if the re-check passes, FP-1 is step 1",
+  "history": "held on version 2's map (no lamps region); kept as recorded"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FP-1.json",
+  "originalSha256": "df5cb729c80f58bd3358296fb0fea48202e36d655a335b0b8d5c02f7d2630211",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "sheet": "FH",
+ "room": "the Hospital",
+ "picture": "../out-fh/FH-1.png",
+ "map": "Sheet FH Hospital, version 1795892530-1e01, img/fh-empty-regions.png",
+ "method": "OKLCH",
+ "family": {
+  "deep": "#0E3A3A",
+  "shadow": "#155B58",
+  "mid": "#1F8A80",
+  "light": "#57BBA8",
+  "pale": "#A6DFD0"
+ },
+ "familyLCH": {
+  "deep": [
+   0.319,
+   0.047,
+   195.1
+  ],
+  "shadow": [
+   0.429,
+   0.066,
+   190.7
+  ],
+  "mid": [
+   0.574,
+   0.093,
+   185.4
+  ],
+  "light": [
+   0.727,
+   0.098,
+   179.2
+  ],
+  "pale": [
+   0.86,
+   0.062,
+   176.7
+  ]
+ },
+ "hueBand": [
+  161.7,
+  210.1
+ ],
+ "lRange": [
+  0.339,
+  0.694
+ ],
+ "foreignBands": {
+  "red": [
+   10.0,
+   53.0
+  ],
+  "tan and olive": [
+   70.0,
+   115.0
+  ],
+  "blue and purple": [
+   233.0,
+   355.0
+  ]
+ },
+ "areas": {
+  "walls and floor": {
+   "pixels": 890441,
+   "inBase": 0.9714,
+   "foreign": {
+    "red": 0.0,
+    "tan and olive": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0126,
+   "tooDark": 0.01,
+   "medianL": 0.503,
+   "medianChroma": 0.081,
+   "medianHueOfReadable": 183.6
+  },
+  "back wall": {
+   "pixels": 152351,
+   "inBase": 0.956,
+   "foreign": {
+    "red": 0.0,
+    "tan and olive": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0199,
+   "tooDark": 0.0108,
+   "medianL": 0.553,
+   "medianChroma": 0.09,
+   "medianHueOfReadable": 178.0
+  },
+  "side walls": {
+   "pixels": 114174,
+   "inBase": 0.9089,
+   "foreign": {
+    "red": 0.0,
+    "tan and olive": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0376,
+   "tooDark": 0.0338,
+   "medianL": 0.522,
+   "medianChroma": 0.084,
+   "medianHueOfReadable": 179.4
+  },
+  "floor": {
+   "pixels": 623916,
+   "inBase": 0.9866,
+   "foreign": {
+    "red": 0.0,
+    "tan and olive": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0063,
+   "tooDark": 0.0054,
+   "medianL": 0.487,
+   "medianChroma": 0.079,
+   "medianHueOfReadable": 185.3
+  },
+  "openings": {
+   "pixels": 18373,
+   "p95L": 0.067,
+   "medianL": 0.0
+  },
+  "lamps": {
+   "pixels": 19290,
+   "p95L": 0.961,
+   "medianL": 0.937
+  }
+ },
+ "light": {
+  "cream": 0.0176
+ },
+ "accents": {
+  "brightSaturated": 0.2076,
+  "strayShare": 0.00022,
+  "strayPixels": 343
+ },
+ "result": {
+  "walls and floor in the base": true,
+  "each wall and the floor in the base": true,
+  "not other rooms' colours": true,
+  "not grey": true,
+  "median lightness": true,
+  "accents only the base, the lamps and the capsule": true,
+  "openings flat black": true
+ },
+ "pass": true,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FH-1-colours.json",
+  "originalSha256": "aaf6831b9aef5465237537b627620681ddde1c48ec80040a4dee6588d5465e93",
+  "changes": "a copy with the model field removed, each page link replaced by the page’s name, and the colour map’s working path replaced by its sheet’s name, version and file; everything else as on the page"
+ }
+}

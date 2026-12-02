@@ -1,0 +1,140 @@
+{
+ "piece": "FC",
+ "room": "the Command Room",
+ "pass": "step 2, PLACE: the console bank, the chart table and two chairs, one masked edit of FC-1 v3",
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image and a mask)",
+ "date": "2026-11-29T16:20:02+00:00",
+ "request_id": "req_680dbd0864ee41cbbb5213a5868d8d8c",
+ "authority": "the Lead's go of 29 November 2026 (about 16:19 UTC) for FC step 2 under sheet FC version 4, one picture, one re-run at most on a failed check",
+ "sheet": {
+  "page": "Sheet FC Command Room",
+  "version": "1795969069-248a (version 4)",
+  "manifest": {
+   "file": "sheet-fc.json",
+   "sha256": "8a2ca2a116b81c582e0df18dce55ebcffdb2bc7f082baf087c51c34d0b06e867"
+  },
+  "prompts": {
+   "file": "fc-prompts.txt",
+   "sha256": "e92aa47d28006f45fc99b4c7d482c29c9867bb300e7cbf723cffff6c0724be0b"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "every file of the sheet's version downloaded into a fresh folder; the check run alone before the call: exit 0"
+ },
+ "start": {
+  "file": "FC-1v3.png",
+  "sha256": "325af387dcd4d535aa66f5f976dfff1e7d06ad727c7774336337ffd56e658d4b"
+ },
+ "prompt_key": "s2",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Command Room, the ship's bridge, in the same illustrated world: gold and brass steel, lit warm. The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C), dark gold on the walls and the floor (#C4950F), turning bright gold and pale where the light falls (#EFC62F, #F9E48C). The light is warm: the three ceiling lamps glow cream (#FCE3A0), with a warm paper-white glow (#F4EBDD) on the ceiling around them and soft pools of light on the floor below. Walls, panels, conduits and floor plates take their colour from that family; worn edges and seams show darker brown; nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey. Labels and paper are blank, in a warm paper white (#F4EBDD). The window is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked area, and leave everything outside it exactly as it is. The masked area holds the bridge's furniture, each piece filling its own part exactly, painted in full detail in the picture's style and light. Along the window wall, under the window: a long console bank about 1 m high, its face set with four flat black screens, two on each side, and two rows of five small dark keys in the middle; the screens stay flat black and the keys unlit. In the middle of the room: a round chart table about 1.5 m across and 0.85 m high, on one central pedestal, its top a plain surface with a narrow rim. One at each side of the table: a simple steel chair on one central post, its back about 0.95 m high.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "be4d5a7c8e246d0f027be9c12960bd7202e5b0ec813ba0485188620e496a8dee",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "FC-2-S2-input.png",
+   "sha256": "6558c1757d1fc725b4d3f4834ad44727b594d09cbadf27c7f712b499583c7f51"
+  }
+ ],
+ "mask": {
+  "file": "FC-2-S2-mask.png",
+  "sha256": "265e7ed1d9ca79c28c8b80086ba9194dc53b5db3c3d2d250d81cc2064bfa61f6",
+  "convention": "alpha 0 = repaint"
+ },
+ "maskSource": {
+  "file": "img/fc-place.png",
+  "rawMaskAlpha": "d6a28380eff193fcf2f451834f47f0f789134f65f71d2f8f8b69fdb653edcf51",
+  "share": 0.1316
+ },
+ "guide": "img/fc-guide-s2.png 46330d2ea1dbcb95a50732752e5b1c9a1872c73a4cb54630a89fae9763fff4e4",
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "raw": {
+   "file": "FC-2-raw.png",
+   "sha256": "ad3366725f45359bb285557a28cfb70a1bafc8cafe14633828e04ac75990aa58"
+  },
+  "kept": {
+   "file": "FC-2.png",
+   "sha256": "4ab3f839da60bce5afe2090b36cd318febcc793a6da0d7f5737fda18c6579f9e"
+  },
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2235,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 699
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3607
+ },
+ "cost_usd_est": 0.0569,
+ "fourRoomsRunningTotal": {
+  "images": 10,
+  "usd": 0.5748,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "ownerReferencePictures": "none used",
+ "keep": {
+  "moreThan4pxOutsideMask": {
+   "meanAbsDiff": 0.0004,
+   "maxAbsDiff": 2
+  }
+ },
+ "lift": {
+  "chair, left": 30381,
+  "console bank": 67131,
+  "chart table": 78635,
+  "chair, right": 30320
+ },
+ "liftMissing": [],
+ "rebuildMeanAbsDiff": 0.0865,
+ "colour": {
+  "pass": true,
+  "result": {
+   "walls and floor in the base": true,
+   "each wall and the floor in the base": true,
+   "not other rooms' colours": true,
+   "not grey": true,
+   "median lightness": true,
+   "accents only the base, the lamps and the capsule": true,
+   "openings flat black": true
+  },
+  "inBase": 0.6177,
+  "medianHue": 68.8,
+  "foreignTotal": 0.0025,
+  "grey": 0.0048,
+  "medianL": 0.509,
+  "strayShare": 0.00148,
+  "openingsP95L": 0.067
+ },
+ "byEye": "the raw paints the console bank, the round chart table and two chairs whole, in the room's gold; each chair stands on one central post with a round foot, as version 4 asks. The table and chairs are painted larger and lower than their outlines: the kept picture clips the table top's sides, drops the pedestal's round foot, and cuts the chairs' seat edges and the posts' feet. The console bank fits its outline: four flat black screens and, in its middle, a 2 x 5 grid of square unlit buttons (noted against the rule on panels that look like game controls). No people, words or logos.",
+ "rerun": "none: the colour check passed",
+ "review": {
+  "result": "accepted as a raw, the Lead's call (29 November 2026, about 16:22 UTC); the plain kept picture (4ab3f839…) is not used",
+  "why": "the console, the table and both chairs are whole and gold, each chair on one post with a round foot; the kept picture cuts the table and chairs",
+  "consoleKeys": "the 2 x 5 grid is the plan's console keys: s2 asks for them and code lights them; not a breach of the game-controls rule (the Lead)",
+  "next": "Rooms makes FC-2c from the raw; step 3 waits until the Lead has reviewed FC-2c and it is pinned as step 3's start in the next FC version"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FC-2.json",
+  "originalSha256": "ffc3bf8babd0e9ac86294aa005cb72c2a80a3d2c579c7cc033eddd6252d686cc",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

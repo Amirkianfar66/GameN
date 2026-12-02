@@ -1,0 +1,150 @@
+{
+ "sheet": "FJ",
+ "room": "the Jail",
+ "picture": "../out-fj/FJ-2.png",
+ "map": "Sheet FJ Jail, version 1795891914-b555, img/fj-regions.png",
+ "method": "OKLCH",
+ "family": {
+  "deep": "#45100F",
+  "shadow": "#7E1B19",
+  "mid": "#BE2D26",
+  "light": "#E85C44",
+  "pale": "#F6A78F"
+ },
+ "familyLCH": {
+  "deep": [
+   0.265,
+   0.081,
+   25.5
+  ],
+  "shadow": [
+   0.391,
+   0.134,
+   26.9
+  ],
+  "mid": [
+   0.528,
+   0.183,
+   28.1
+  ],
+  "light": [
+   0.652,
+   0.179,
+   31.9
+  ],
+  "pale": [
+   0.799,
+   0.1,
+   37.6
+  ]
+ },
+ "hueBand": [
+  10.5,
+  52.6
+ ],
+ "lRange": [
+  0.285,
+  0.648
+ ],
+ "foreignBands": {
+  "teal": [
+   162.0,
+   210.0
+  ],
+  "blue and purple": [
+   233.0,
+   355.0
+  ]
+ },
+ "areas": {
+  "walls and floor": {
+   "pixels": 816560,
+   "inBase": 0.9937,
+   "foreign": {
+    "teal": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0002,
+   "tooDark": 0.0025,
+   "medianL": 0.416,
+   "medianChroma": 0.149,
+   "medianHueOfReadable": 28.3
+  },
+  "back wall": {
+   "pixels": 100076,
+   "inBase": 0.9948,
+   "foreign": {
+    "teal": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0001,
+   "tooDark": 0.0048,
+   "medianL": 0.497,
+   "medianChroma": 0.18,
+   "medianHueOfReadable": 29.1
+  },
+  "side walls": {
+   "pixels": 120059,
+   "inBase": 0.9909,
+   "foreign": {
+    "teal": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0013,
+   "tooDark": 0.0075,
+   "medianL": 0.427,
+   "medianChroma": 0.156,
+   "medianHueOfReadable": 28.5
+  },
+  "floor": {
+   "pixels": 596425,
+   "inBase": 0.9941,
+   "foreign": {
+    "teal": 0.0,
+    "blue and purple": 0.0
+   },
+   "foreignTotal": 0.0,
+   "grey": 0.0001,
+   "tooDark": 0.0011,
+   "medianL": 0.399,
+   "medianChroma": 0.143,
+   "medianHueOfReadable": 28.0
+  },
+  "openings": {
+   "pixels": 1200,
+   "p95L": 0.503,
+   "medianL": 0.0
+  },
+  "lamps": {
+   "pixels": 9218,
+   "p95L": 0.958,
+   "medianL": 0.947
+  }
+ },
+ "light": {
+  "cream": 0.0088
+ },
+ "accents": {
+  "brightSaturated": 0.1342,
+  "strayShare": 1e-05,
+  "strayPixels": 22
+ },
+ "result": {
+  "walls and floor in the base": true,
+  "each wall and the floor in the base": true,
+  "not other rooms' colours": true,
+  "not grey": true,
+  "median lightness": true,
+  "accents only the base, the lamps and the capsule": true,
+  "openings flat black": false
+ },
+ "pass": false,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FJ-2-colours.json",
+  "originalSha256": "1e06a346ee5f6eec37bcfa286284179a689c66d5469b66e344c768120be14269",
+  "changes": "a copy with the model field removed, each page link replaced by the page’s name, and the colour map’s working path replaced by its sheet’s name, version and file; everything else as on the page"
+ }
+}

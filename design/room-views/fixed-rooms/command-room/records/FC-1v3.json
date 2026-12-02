@@ -1,0 +1,107 @@
+{
+ "piece": "FC",
+ "room": "the Command Room",
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "date": "2026-11-29T16:06:56+00:00",
+ "request_id": "req_2832a4858f12425a94c95f3c5a73d3b9",
+ "authority": "the Lead's go of 29 November 2026 (about 16:06 UTC)",
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "usage": {
+  "input_tokens": 2409,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 873
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3781
+ },
+ "cost_usd_est": 0.0578,
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "ownerReferencePictures": "none used",
+ "tools": {
+  "f1_tools.py": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "every file of the sheet's version downloaded into a fresh folder; the check run alone before the call: exit 0"
+ },
+ "prompt_key": "s1",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Command Room, the ship's bridge, in the same illustrated world: gold and brass steel, lit warm. The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C), dark gold on the walls and the floor (#C4950F), turning bright gold and pale where the light falls (#EFC62F, #F9E48C). The light is warm: the three ceiling lamps glow cream (#FCE3A0), with a warm paper-white glow (#F4EBDD) on the ceiling around them and soft pools of light on the floor below. Walls, panels, conduits and floor plates take their colour from that family; worn edges and seams show darker brown; nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey. Labels and paper are blank, in a warm paper white (#F4EBDD). The window is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Command Room, the ship's bridge, 6.2 m wide and 5.8 m deep with a 3.2 m ceiling, here with no furniture in it. The ceiling is solid steel panels with three lamps set into it near the back, each glowing cream behind a plain diffuser, lighting the ceiling around it and throwing soft pools of light on the floor below. The back wall holds one wide window of three panes, from about 1.2 m above the floor nearly to the ceiling, in a heavy pale frame. The walls are steel panels with conduits and cable runs, worn and polished, darker toward the floor; the floor is metal plates with seams and scuffs. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the bridge's open front, in the middle, at standing eye height, looking straight in at the window wall, which faces the viewer square on, a little above the middle, with the window across the middle of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "2da722c2944ab7e3e34bc5c44d99e279ac4efd6cb459508cf914afcf1635f362",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "fc-empty.png",
+   "sha256": "709916b090402f69878772fe59568eabdc556a161b594e3c20680178aecba736"
+  }
+ ],
+ "mask": null,
+ "colour": {
+  "pass": true,
+  "result": {
+   "walls and floor in the base": true,
+   "each wall and the floor in the base": true,
+   "not other rooms' colours": true,
+   "not grey": true,
+   "median lightness": true,
+   "accents only the base, the lamps and the capsule": true,
+   "openings flat black": true
+  },
+  "inBase": 0.6884,
+  "medianHue": 69.6,
+  "foreignTotal": 0.0024,
+  "grey": 0.0043,
+  "medianL": 0.541,
+  "strayShare": 0.00121,
+  "openingsP95L": 0.067
+ },
+ "rerun": "none needed",
+ "pass": "step 1, the empty room, from the guide alone (sheet FC version 3)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image, no mask)",
+ "sheet": {
+  "page": "Sheet FC Command Room",
+  "version": "1795968220-cc9c (version 3)",
+  "manifest": {
+   "file": "sheet-fc.json",
+   "sha256": "b4af23c0a4b64d83dd9db6e94320949c80ec9a06deb61b903b76119775ac56bb"
+  },
+  "prompts": {
+   "file": "fc-prompts.txt",
+   "sha256": "c85faeafbec34c9dbef07bf8bbc9a6cee772f88eda57e1224bfcf7b64afb46bd"
+  }
+ },
+ "output": {
+  "file": "FC-1v3.png",
+  "sha256": "325af387dcd4d535aa66f5f976dfff1e7d06ad727c7774336337ffd56e658d4b",
+  "retouched": false
+ },
+ "lines": "the sheet's 24 painted edges fall on the painted lines; horizon at 714",
+ "byEye": "three cream ceiling lamps; the wide three-pane window flat black; pipes, conduits, junction boxes and vents on the walls, a blank plate below the window, blank clipboards on the side walls; an open floor; no people, words or logos",
+ "note": "the median hue 69.6 sits near the band's lower edge (68.1): the room reads yellow-gold with warm shadows",
+ "review": {
+  "result": "accepted as FC step 1, the Lead's call (29 November 2026, about 16:12 UTC)",
+  "why": "it reads yellow-gold, not orange; the lines and contents are right",
+  "underV4": "sheet FC version 4 changes only step 2's chair sentence and step 3's capsule colour; s1 is unchanged, so FC-1 v3 stays step 1"
+ },
+ "fourRoomsRunningTotal": {
+  "images": 8,
+  "usd": 0.4613,
+  "cap": 5
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FC-1v3.json",
+  "originalSha256": "399ebd9d68fe4ce249a19154f48118edcb414da39d252773429a4fbe78811405",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "view": "FJ",
+ "step": 2,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "pieces": {
+  "bench": {
+   "file": "FJ-2-bench.png",
+   "sha256": "75ab2ad2f9dd4b3aa00d9638be7a2ce4f6377f9082f6bed0ad62bc5b4963f93d",
+   "px": 26620,
+   "x": [
+    7,
+    249
+   ],
+   "y": [
+    847,
+    1015
+   ],
+   "shareOfItsOutline": 0.9523
+  },
+  "basin": {
+   "file": "FJ-2-basin.png",
+   "sha256": "74290747ccd5ab00ad458231834b751ed9ee1f12cb1aaf60a150db5250bd3ac7",
+   "px": 2586,
+   "x": [
+    784,
+    868
+   ],
+   "y": [
+    791,
+    828
+   ],
+   "shareOfItsOutline": 0.8074
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0141,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FJ-2-lift.json",
+  "originalSha256": "2b23e517c46347b2139f53202c081324d3111571cc6ce28922527c90a5471a3e",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

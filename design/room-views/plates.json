@@ -1,5 +1,5 @@
 {
- "about": "Rooms A and B, every view’s plate. Every plate is an AI-generated picture: Room A’s are code composites of the image tool’s pictures, Room B’s are the image tool’s own files, kept byte for byte with the tool’s embedded content credentials (its own disclosure that they are AI-generated). pixelsSha256 is the sha256 of the decoded 8-bit RGB pixels, row by row.",
+ "about": "Rooms A and B, every view’s plate, and the four fixed rooms’ plates (one view each). Every plate is an AI-generated picture: Room A’s are code composites of the image tool’s pictures, the fixed rooms’ are code composites too, and Room B’s are the image tool’s own files, kept byte for byte with the tool’s embedded content credentials (its own disclosure that they are AI-generated). pixelsSha256 is the sha256 of the decoded 8-bit RGB pixels, row by row.",
  "plates": [
   {
    "room": "A",
@@ -216,6 +216,286 @@
    "contentCredentials": true,
    "records": [
     "room-b/view-e/records/PV6-E-1.json"
+   ]
+  },
+  {
+   "room": "Command Room",
+   "view": "the room’s one view",
+   "file": "fixed-rooms/command-room/FC-3c.png",
+   "bytes": 2579206,
+   "sha256": "3e1cf3e24a42b4503d48f294f3528fdb011d57bad08292497488baf7ee23f750",
+   "pixelsSha256": "50b232d57f2f5b448838f4398d89069e3b8d524ca724b9b2d9ea8d6b1304dd1f",
+   "aiGenerated": true,
+   "made": "FC-3 raw’s food hatch composited onto FC-2c in code (sheet FC version 6, compositeFC3c.py); FC-2c is FC-1 v3 with FC-2 raw’s console bank, chart table and two chairs composited in code (compositeFC2c.py)",
+   "contentCredentials": false,
+   "sheetFile": {
+    "sha256": "3e6b872c051e53f537adb92b86e0680e658afc10e54c1a41caa62d49b5455d9f",
+    "note": "the file the sheet’s composite record pins; the same pixels, encoded again for the owner’s page"
+   },
+   "records": [
+    "fixed-rooms/command-room/records/FC-1v3.json",
+    "fixed-rooms/command-room/records/FC-2.json",
+    "fixed-rooms/command-room/records/FC-3.json",
+    "fixed-rooms/command-room/records/FC-1v3-colours.json",
+    "fixed-rooms/command-room/records/FC-2-colours.json",
+    "fixed-rooms/command-room/records/FC-2-lift.json",
+    "fixed-rooms/command-room/records/FC-3-colours.json",
+    "fixed-rooms/command-room/records/FC-3-lift3.json"
+   ],
+   "layers": [
+    {
+     "piece": "console bank",
+     "file": "fixed-rooms/command-room/layers/layer-console-bank.png",
+     "bytes": 204666,
+     "sha256": "01434f5afd223f2f22dc97a60cdb90c5e0522bbc7b546db6208436689fd1c80e",
+     "rgbaSha256": "fa6987fb6b4edea3620bdff610e8a2416c386db96c7dd33e4686ecb464128260",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/command-room/data/lift/fc-l2-console-bank.png (fc-l2-lift.json, lifted from FC-2c)",
+     "colourFrom": "FC-3c"
+    },
+    {
+     "piece": "food capsule",
+     "file": "fixed-rooms/command-room/layers/layer-food-capsule.png",
+     "bytes": 6190,
+     "sha256": "566f6fd8f8b93629141aa073fef85b326db12a2fa63ce04529774107e2ddc568",
+     "rgbaSha256": "db386865892f65832d95e51dd62c2b79423ee59d327a07465a5a8ce49c6297fc",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/command-room/data/lift/fc-l3-food-capsule.png (fc-l3-lift3.json, lifted from FC-3c)",
+     "colourFrom": "FC-3c"
+    },
+    {
+     "piece": "chart table",
+     "file": "fixed-rooms/command-room/layers/layer-chart-table.png",
+     "bytes": 279700,
+     "sha256": "2a32c5f215f19dccf055c2c603c91e3ed2aeaa9490f9700cd9d67b996316ea85",
+     "rgbaSha256": "2e66b3854353657e01a3a2776702ad482f49d3be7278556bcd6373d77ef74d84",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/command-room/data/lift/fc-l2-chart-table.png (fc-l2-lift.json, lifted from FC-2c)",
+     "colourFrom": "FC-3c"
+    },
+    {
+     "piece": "chair, left",
+     "file": "fixed-rooms/command-room/layers/layer-chair-left.png",
+     "bytes": 118337,
+     "sha256": "53ca04dfc9570e11dca4a7fee016b74cda31287bdb7cc8ad8fc389314df66785",
+     "rgbaSha256": "c59f21201f13d3828c872caee296e8b36ab2fba337b640e7784798a24a794f63",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/command-room/data/lift/fc-l2-chair-left.png (fc-l2-lift.json, lifted from FC-2c)",
+     "colourFrom": "FC-3c"
+    },
+    {
+     "piece": "chair, right",
+     "file": "fixed-rooms/command-room/layers/layer-chair-right.png",
+     "bytes": 120774,
+     "sha256": "e91721f785682e990527f099e6f76068ee88910b6c4a82cdaafbb208db131dc6",
+     "rgbaSha256": "581853d052416286bce9ad257de8ebd07d924baa7b41294c91632b37267ae229",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/command-room/data/lift/fc-l2-chair-right.png (fc-l2-lift.json, lifted from FC-2c)",
+     "colourFrom": "FC-3c"
+    }
+   ],
+   "layersNote": "furniture that people pass behind: each layer’s alpha is the sheet’s lift of the code composite it came from, and its colour is the final plate’s, so it matches the plate pixel for pixel (kit/owner/layersF.py); the lifted pieces and their records are in data/lift/"
+  },
+  {
+   "room": "Hospital",
+   "view": "the room’s one view",
+   "file": "fixed-rooms/hospital/FH-2c.png",
+   "bytes": 2350628,
+   "sha256": "c1a4094ea404c6dc442e80e905f403780e3a5840fb01ad89baae710c30e1105d",
+   "pixelsSha256": "9b1bb05c69b4b8956d65a2fa4b0774a9dc89e8ede2110c2f340bc3ddf8508276",
+   "aiGenerated": true,
+   "made": "FH-2 raw’s four berths composited onto FH-1 in code at the raw’s places (sheet FH version 1.3, compositeFH2c.py)",
+   "contentCredentials": false,
+   "records": [
+    "fixed-rooms/hospital/records/FH-1.json",
+    "fixed-rooms/hospital/records/FH-2.json",
+    "fixed-rooms/hospital/records/FH-1-colours.json",
+    "fixed-rooms/hospital/records/FH-2-colours.json",
+    "fixed-rooms/hospital/records/FH-2-lift.json"
+   ],
+   "layers": [
+    {
+     "piece": "berth H1 head",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H1-head.png",
+     "bytes": 191382,
+     "sha256": "4c09f6019b9a08abfdaa60ae538c621cd03ff34d1fb32c96eb2aa24c5efa181f",
+     "rgbaSha256": "ebce971bca4b9f0d7b5a2bfb3e7e4993072cdd813205e067c9e082981fca75b4",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H1-head.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H1 blanket",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H1-blanket.png",
+     "bytes": 220068,
+     "sha256": "2a8c5f91a83a9cb906fa4eb194963978f5ce92b22b696be077c1dd15ccf0ad32",
+     "rgbaSha256": "ae16addc0cb9c54953660e2227aca9901ba43916d307b654d58633c4e64d288c",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H1-blanket.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H2 head",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H2-head.png",
+     "bytes": 191413,
+     "sha256": "401354eb194fc945ebb84579d774421a0bab37acd25762706d5a0cc5b95bab05",
+     "rgbaSha256": "1cd612f5fa64d9b8f84ff461abccc8efd9d63897582dfe8fc762a588bf92d715",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H2-head.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H2 blanket",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H2-blanket.png",
+     "bytes": 220551,
+     "sha256": "d4dfc66eb98f72f1638e5a59eab0ca12d728b5b94f82e91ebfa847d42e987b44",
+     "rgbaSha256": "67e3afdbb881579406c28570c7194a530f1a44756200e318260c892f084ab477",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H2-blanket.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H3 head",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H3-head.png",
+     "bytes": 73199,
+     "sha256": "fed4b0069d0680ffb0fb39193b79e0d5e544572e484c6ab6c7683ea964dbd851",
+     "rgbaSha256": "870fa2bceec7a994eece675e3dc1cc4eef461ffccb9298b387c3be103ad1f559",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H3-head.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H3 blanket",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H3-blanket.png",
+     "bytes": 63168,
+     "sha256": "e0c86582da4c5a2c00bc1fa1a3a284a81d24de45fa66092925e0e5de9da15e2b",
+     "rgbaSha256": "9c2e5eb612153a91ef910068e20f50c074a063dc4092176b7440204d782ac974",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H3-blanket.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H4 head",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H4-head.png",
+     "bytes": 72431,
+     "sha256": "4269c85699872d2e61f07818557690d46788071d470bc5992c4df71ac0462ddf",
+     "rgbaSha256": "40bc7d1301efd7d78576e8a215b89cf92e0ec4e40cc8d525b427d3c5523e7016",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H4-head.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    },
+    {
+     "piece": "berth H4 blanket",
+     "file": "fixed-rooms/hospital/layers/layer-berth-H4-blanket.png",
+     "bytes": 63094,
+     "sha256": "0a386bdfdc44a1ff40f2b1388ad557b8af32da9d5d4e43e83f085077425ef6ce",
+     "rgbaSha256": "621234b00b6e1a5b70fe475bbbaa65c33e62d993fdf95253321dc846566a25f3",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/hospital/data/lift/fh-l2-berth-H4-blanket.png (fh-l2-lift.json, lifted from FH-2c)",
+     "colourFrom": "FH-2c"
+    }
+   ],
+   "layersNote": "furniture that people pass behind: each layer’s alpha is the sheet’s lift of the code composite it came from, and its colour is the final plate’s, so it matches the plate pixel for pixel (kit/owner/layersF.py); the lifted pieces and their records are in data/lift/"
+  },
+  {
+   "room": "Jail",
+   "view": "the room’s one view",
+   "file": "fixed-rooms/jail/FJ-3c.png",
+   "bytes": 2676871,
+   "sha256": "ba9e48b6cc2ff14d05c238b56e96dcd1b2e21bf044d0cacb7c80c8620ff7118b",
+   "pixelsSha256": "2344ab50bd49b9a77e6ba2c11c6207fea8a9fe9160822341c83fcd4b20e4e18c",
+   "aiGenerated": true,
+   "made": "FJ-3 raw’s whole ration hatch, moved 23 px up, composited onto FJ-2c in code (sheet FJ version 1.3, compositeFJ3c.py); FJ-2c is FJ-1 with FJ-2 raw’s bench and basin composited in code (compositeFJ2c.py)",
+   "contentCredentials": false,
+   "sheetFile": {
+    "sha256": "861b357f1ef44f725cbc00fdadcdebb0862f6e61b61ee59b5eec20fc1028207e",
+    "note": "the file the sheet’s composite record pins; the same pixels, encoded again for the owner’s page"
+   },
+   "records": [
+    "fixed-rooms/jail/records/FJ-1.json",
+    "fixed-rooms/jail/records/FJ-2.json",
+    "fixed-rooms/jail/records/FJ-3.json",
+    "fixed-rooms/jail/records/FJ-1-colours.json",
+    "fixed-rooms/jail/records/FJ-2-colours.json",
+    "fixed-rooms/jail/records/FJ-2-lift.json",
+    "fixed-rooms/jail/records/FJ-3-colours.json",
+    "fixed-rooms/jail/records/FJ-3-lift3.json"
+   ],
+   "layers": [
+    {
+     "piece": "ration hatch",
+     "file": "fixed-rooms/jail/layers/layer-ration-hatch.png",
+     "bytes": 10298,
+     "sha256": "ab0dde4c39d511300c911e093a68de3af28a6165996447a9c4c36c5219595da8",
+     "rgbaSha256": "a8cf1b337a8bc7ac25f83b53ac4c48f3cda7467ed94d7c8b35076db40afb2e2e",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/jail/data/lift/fj-l3-ration-hatch.png (fj-l3-lift3.json, lifted from FJ-3c)",
+     "colourFrom": "FJ-3c"
+    }
+   ],
+   "layersNote": "furniture that people pass behind: each layer’s alpha is the sheet’s lift of the code composite it came from, and its colour is the final plate’s, so it matches the plate pixel for pixel (kit/owner/layersF.py); the lifted pieces and their records are in data/lift/"
+  },
+  {
+   "room": "Private Room",
+   "view": "the room’s one view",
+   "file": "fixed-rooms/private-room/FP-2c.png",
+   "bytes": 2587496,
+   "sha256": "38fc127c5dc8123a0289bfe235da1cb7fe65987071261bcfccde72b172fc763a",
+   "pixelsSha256": "51012457f671d9a0b28828c8a8889dbcdfb08669070a557e3332a0a0a9ec7e4b",
+   "aiGenerated": true,
+   "made": "FP-2 v4 raw’s two chairs and table composited onto FP-1 in code (sheet FP version 5, compositeFP2c.py)",
+   "contentCredentials": false,
+   "records": [
+    "fixed-rooms/private-room/records/FP-1.json",
+    "fixed-rooms/private-room/records/FP-2v4.json",
+    "fixed-rooms/private-room/records/FP-1-colours.json",
+    "fixed-rooms/private-room/records/FP-1-colours-v3map.json",
+    "fixed-rooms/private-room/records/FP-2v4-colours.json",
+    "fixed-rooms/private-room/records/FP-2v4-lift.json"
+   ],
+   "layers": [
+    {
+     "piece": "left chair",
+     "file": "fixed-rooms/private-room/layers/layer-left-chair.png",
+     "bytes": 100755,
+     "sha256": "058159db93d5d0fc02801686d7e05724697d232ee25ce6a4eeb85cc789689943",
+     "rgbaSha256": "c90b551a5e1cf0eb525cc1b787fa7ecc4fdb007976d3196cdf20326619dfe886",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/private-room/data/lift/fp-l2-left-chair.png (fp-l2-lift.json, lifted from FP-2c)",
+     "colourFrom": "FP-2c"
+    },
+    {
+     "piece": "right chair",
+     "file": "fixed-rooms/private-room/layers/layer-right-chair.png",
+     "bytes": 100639,
+     "sha256": "c094a32bdd200ac987b1f5118a1dedd1c192212e34c72be54c1a8857a4ea125e",
+     "rgbaSha256": "0e8a8491b7f8daba805b6d85b68e0c4aa6291467398f6faa094f09e4b66468cf",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/private-room/data/lift/fp-l2-right-chair.png (fp-l2-lift.json, lifted from FP-2c)",
+     "colourFrom": "FP-2c"
+    },
+    {
+     "piece": "round table",
+     "file": "fixed-rooms/private-room/layers/layer-round-table.png",
+     "bytes": 123271,
+     "sha256": "88bc9a36a17f3e92215976059c103f14a3e0ad9bcc13186d445c0487220f970b",
+     "rgbaSha256": "0fac60f123a2be6ae13ff3b88f5b3b128bd156908739ed5324c654959535a8d2",
+     "aiGenerated": true,
+     "alphaFrom": "fixed-rooms/private-room/data/lift/fp-l2-round-table.png (fp-l2-lift.json, lifted from FP-2c)",
+     "colourFrom": "FP-2c"
+    }
+   ],
+   "layersNote": "furniture that people pass behind: each layer’s alpha is the sheet’s lift of the code composite it came from, and its colour is the final plate’s, so it matches the plate pixel for pixel (kit/owner/layersF.py); the lifted pieces and their records are in data/lift/",
+   "parts": [
+    {
+     "piece": "the door",
+     "file": "fixed-rooms/private-room/parts/door-FP-1.png",
+     "bytes": 67536,
+     "sha256": "754c3bcd3cdceb2a83b00382704bce62442ecdc9810445b145202e8802cf1012",
+     "rgbaSha256": "1722e4afba8e8f98d91c5130a8796ce3e01a8bbb58002536d1d84a61812251dd",
+     "aiGenerated": true,
+     "from": "a crop of FP-1 (fixed-rooms/private-room/data/fp-door-FP-1.json), for the Motion & Cinematics builder’s door"
+    }
    ]
   }
  ],
@@ -489,6 +769,149 @@
     "bytes": 2493037,
     "sha256": "b8b3bd22300eeb08444cf0f9ea0328abaa093311b1e9f58e97cbaf4b6688d0f8",
     "page": "Room B Four Views, version 1795044447-5e2a, img/PV6-E-4-raw.png"
+   },
+   {
+    "room": "Command Room",
+    "picture": "FC-1v3",
+    "kind": "kept step picture",
+    "bytes": 2597391,
+    "sha256": "325af387dcd4d535aa66f5f976dfff1e7d06ad727c7774336337ffd56e658d4b",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FC-1v3.png"
+   },
+   {
+    "room": "Command Room",
+    "picture": "FC-2",
+    "kind": "kept step picture",
+    "bytes": 2560115,
+    "sha256": "4ab3f839da60bce5afe2090b36cd318febcc793a6da0d7f5737fda18c6579f9e",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FC-2.png"
+   },
+   {
+    "room": "Command Room",
+    "picture": "FC-2-raw",
+    "kind": "raw edit",
+    "bytes": 2992536,
+    "sha256": "ad3366725f45359bb285557a28cfb70a1bafc8cafe14633828e04ac75990aa58",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FC-2-raw.png"
+   },
+   {
+    "room": "Command Room",
+    "picture": "FC-2c",
+    "kind": "code composite",
+    "bytes": 2564880,
+    "sha256": "37508eb01f007fc40f958216bc0007f1e7fb061a8f02adc4d2ae7e2bdf060a02",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FC-2c.png"
+   },
+   {
+    "room": "Command Room",
+    "picture": "FC-3",
+    "kind": "kept step picture",
+    "bytes": 2564906,
+    "sha256": "883d1b67831a4cc903a48415bcff95363f674faf8eb1e51e0bc794bdd47cdeb0",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FC-3.png"
+   },
+   {
+    "room": "Command Room",
+    "picture": "FC-3-raw",
+    "kind": "raw edit",
+    "bytes": 2620361,
+    "sha256": "ccded99e4179c8347a6af85e3476c4a4696a44bacc8f8ea884f4f12fe798abad",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FC-3-raw.png"
+   },
+   {
+    "room": "Hospital",
+    "picture": "FH-1",
+    "kind": "kept step picture",
+    "bytes": 2411028,
+    "sha256": "057506cf3d4485d5e9c525e07404df41f6784986e1494a822750790d1859739a",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FH-1.png"
+   },
+   {
+    "room": "Hospital",
+    "picture": "FH-2",
+    "kind": "kept step picture",
+    "bytes": 2347892,
+    "sha256": "9d5d3fe1fc0d0d7f2908ce0405d6df678f62393adb1977ac7b152e9101c0b89c",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FH-2.png"
+   },
+   {
+    "room": "Hospital",
+    "picture": "FH-2-raw",
+    "kind": "raw edit",
+    "bytes": 2311725,
+    "sha256": "58b4c0ac889594f89361b6c70e3cc75e8604c3d01198a3dd452f292fb74969f3",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FH-2-raw.png"
+   },
+   {
+    "room": "Jail",
+    "picture": "FJ-1",
+    "kind": "kept step picture",
+    "bytes": 2732439,
+    "sha256": "2a28fd4e4bcbdaa989346f0046b652db95ce18303c7eea3cd8752fdf2717368b",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FJ-1.png"
+   },
+   {
+    "room": "Jail",
+    "picture": "FJ-2",
+    "kind": "kept step picture",
+    "bytes": 2652523,
+    "sha256": "d7146651394c65a7b4c8d87289ae1ff8fdc397d51fbf5d2900c0a995a63f2c84",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FJ-2.png"
+   },
+   {
+    "room": "Jail",
+    "picture": "FJ-2-raw",
+    "kind": "raw edit",
+    "bytes": 2505019,
+    "sha256": "eee5ced3e5b12a5118a733157c76dffe1332680da18732fda8aa88bfbba41a8b",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FJ-2-raw.png"
+   },
+   {
+    "room": "Jail",
+    "picture": "FJ-3",
+    "kind": "kept step picture",
+    "bytes": 2655973,
+    "sha256": "7fdcf68bf249fb7cce72e736a2ed98bfb8255b477abf76105d1408cee3fe1df8",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FJ-3.png"
+   },
+   {
+    "room": "Jail",
+    "picture": "FJ-3-raw",
+    "kind": "raw edit",
+    "bytes": 2591947,
+    "sha256": "5522a15ce13c4728cc7fb4163e6ff1c0375bc93a499a340f61fc8f5ac2b291df",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FJ-3-raw.png"
+   },
+   {
+    "room": "Private Room",
+    "picture": "FP-1",
+    "kind": "kept step picture",
+    "bytes": 2710817,
+    "sha256": "c5a02f244b7eff2932fbe9d4a2b68a191f6118e6140814d47c3abfde49ad4025",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FP-1.png"
+   },
+   {
+    "room": "Private Room",
+    "picture": "FP-2v4",
+    "kind": "kept step picture",
+    "bytes": 2586234,
+    "sha256": "55504a37d2a9a2e9c06472418afb2c93cf8efab8f7ce3edddd63733e18325631",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FP-2v4.png"
+   },
+   {
+    "room": "Private Room",
+    "picture": "FP-2v4-raw",
+    "kind": "raw edit",
+    "bytes": 2652953,
+    "sha256": "94cc667cdc740817f7516732cc30017aaeec79fe75d3ae28071362a07d076396",
+    "page": "Fixed Rooms Records, version 1795977303-a1f0, img/FP-2v4-raw.png"
+   },
+   {
+    "room": "Jail",
+    "picture": "FJ-2c",
+    "kind": "code composite",
+    "sha256": "63422846ca6dcbfa7f3d7f7c4c674e77fc50704da040473f2c4f7c8cb3534026",
+    "note": "not kept: compositeFJ2c.py rebuilds it from FJ-1, FJ-2 and FJ-2 raw"
    }
   ]
  }

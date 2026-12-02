@@ -1,0 +1,127 @@
+{
+ "view": "FH",
+ "step": 2,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "kept": {
+  "pinnedKept": "FH-2c",
+  "isThePinnedKept": true
+ },
+ "outline": "img/fh-place-2c.png",
+ "split": "img/fh-split-2c.png",
+ "pieces": {
+  "berth H1 blanket": {
+   "file": "fh-l2-berth-H1-blanket.png",
+   "sha256": "3886a38eefce488cc65f51af4a47941009c65b6f51393df71ed1855172fbd73e",
+   "px": 98132,
+   "x": [
+    0,
+    313
+   ],
+   "y": [
+    1022,
+    1411
+   ],
+   "shareOfItsOutline": 0.9821
+  },
+  "berth H1 head": {
+   "file": "fh-l2-berth-H1-head.png",
+   "sha256": "2f7313251ee1f8cf931446eb7ea4063d37deb0f867dcbb4c0da93567ea4c545f",
+   "px": 68972,
+   "x": [
+    0,
+    313
+   ],
+   "y": [
+    699,
+    1031
+   ],
+   "shareOfItsOutline": 0.9952
+  },
+  "berth H3 blanket": {
+   "file": "fh-l2-berth-H3-blanket.png",
+   "sha256": "67ee07ec1e52575bf75eeffe3289a25151713a42432e9920fdefaa3541c29f98",
+   "px": 21294,
+   "x": [
+    244,
+    444
+   ],
+   "y": [
+    867,
+    1016
+   ],
+   "shareOfItsOutline": 0.9996
+  },
+  "berth H3 head": {
+   "file": "fh-l2-berth-H3-head.png",
+   "sha256": "dfd11708f19d1627f6a421043abb8afb46cd3e9410523f86b5d79115ebdf8db8",
+   "px": 30275,
+   "x": [
+    261,
+    444
+   ],
+   "y": [
+    669,
+    881
+   ],
+   "shareOfItsOutline": 0.9989
+  },
+  "berth H4 head": {
+   "file": "fh-l2-berth-H4-head.png",
+   "sha256": "7065fb9aa3d4166286ce4dbb2df52676b65c0e3f66d1a2c184a488ad094e0724",
+   "px": 30287,
+   "x": [
+    579,
+    765
+   ],
+   "y": [
+    668,
+    879
+   ],
+   "shareOfItsOutline": 0.9987
+  },
+  "berth H4 blanket": {
+   "file": "fh-l2-berth-H4-blanket.png",
+   "sha256": "c62b2add033e31115f182d02b71a4289a128e17a20a39feee6912bf45dddfb43",
+   "px": 21509,
+   "x": [
+    579,
+    784
+   ],
+   "y": [
+    872,
+    1016
+   ],
+   "shareOfItsOutline": 0.9993
+  },
+  "berth H2 head": {
+   "file": "fh-l2-berth-H2-head.png",
+   "sha256": "2ce3e91d0b76bb1cbf05dd1b03b23cc30ea25063a27c4a4b744600cd8309137d",
+   "px": 69835,
+   "x": [
+    711,
+    1023
+   ],
+   "y": [
+    698,
+    1033
+   ],
+   "shareOfItsOutline": 0.9964
+  },
+  "berth H2 blanket": {
+   "file": "fh-l2-berth-H2-blanket.png",
+   "sha256": "1bee2c79934d8241348244e55fcb0b4d1637167985018ced2bf4c39a25f657ad",
+   "px": 95375,
+   "x": [
+    709,
+    1023
+   ],
+   "y": [
+    1020,
+    1408
+   ],
+   "shareOfItsOutline": 0.994
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.6968
+}

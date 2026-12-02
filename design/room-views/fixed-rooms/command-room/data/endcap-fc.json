@@ -1,0 +1,125 @@
+{
+ "sheet": "FC",
+ "version": 5,
+ "what": "step 3's place: the food capsule built into the console's right end cap, traced on FC-2c (the Lead's call, 29 November, about 17:47 UTC)",
+ "picture": {
+  "name": "FC-2c",
+  "pixelsSha256": "4b3cf0dc76458433fcab250db1c84c7fe4c39a8928eed4b68dba51113061f69a"
+ },
+ "inks": {
+  "left": {
+   "k": 0.2659,
+   "b": 608.43,
+   "rows": 38,
+   "residualMaxPx": 0.49,
+   "what": "the end cap's left ink, x = k y + b (ink centres)"
+  },
+  "outer": {
+   "k": 0.4464,
+   "b": 496.71,
+   "rows": 39,
+   "residualMaxPx": 0.59,
+   "what": "the end cap's outer ink, x = k y + b (ink centres); the console's traced outline lies 1 px outside it"
+  },
+  "bands": {
+   "top": "rows 785-789 (the face starts at 789.5)",
+   "bottom": "rows 829-830 (the face ends at 828.5)"
+  }
+ },
+ "face": {
+  "polygon": [
+   [
+    819.86,
+    789.5
+   ],
+   [
+    847.64,
+    789.5
+   ],
+   [
+    865.05,
+    828.5
+   ],
+   [
+    830.23,
+    828.5
+   ]
+  ],
+  "px": 1217,
+  "box": [
+   820,
+   789,
+   864,
+   827
+  ],
+  "what": "step 3's mask: the end cap's angled face inside its own inks (1.5 px in from each ink's centre)"
+ },
+ "hatch": {
+  "polygon": [
+   [
+    825.5,
+    797.0
+   ],
+   [
+    848.49,
+    797.0
+   ],
+   [
+    860.99,
+    825.0
+   ],
+   [
+    832.95,
+    825.0
+   ]
+  ],
+  "px": 715,
+  "box": [
+   826,
+   797,
+   860,
+   824
+  ],
+  "what": "the capsule's opening: the closed hatch, code draws its states over it; refitted to the painting after step 3"
+ },
+ "lens": {
+  "centre": [
+   836.56,
+   792.8
+  ],
+  "radiusPx": 2.2
+ },
+ "handle": [
+  [
+   844.16,
+   822.0
+  ],
+  [
+   854.82,
+   822.0
+  ]
+ ],
+ "tests": {
+  "hatchInsideTheFacePx": 2,
+  "faceInsideTheConsolePx": 2,
+  "windowClearOfTheMaskPx": 67.2,
+  "hatchClearOf": {
+   "window": 77.1,
+   "console screen 1": 516.0,
+   "console screen 2": 404.0,
+   "console screen 3": 128.6,
+   "console screen 4": 21.6,
+   "console keys": 259.1,
+   "chart table": 140.1,
+   "chair, left": 574.7,
+   "chair, right": 67.5
+  },
+  "rule": "the hatch 15 px or more (the Lead's measure) from every other opening (the screens fitted to FC-2c, the keys, the window) and from the table and chairs; inside the face by 2 px or more; the face inside the console's traced outline; the window 15 px or more from the mask",
+  "passed": true
+ },
+ "files": {
+  "fc-place3.png": "b302e97dd884a3ef8a18c3467f3b7710ad98a3a806991a6d429dea967fff12d5",
+  "fc-split3.png": "fac8076ddda31f5ff92c2b410873a3e84347e4e4dd54d5c8a8ef8a9a7af1fa4f",
+  "fc-guide-s3.png": "598709d1ec624bf461e5380d5d97cf8dc8d4df1ba38242a82be5f326789d0e88"
+ }
+}

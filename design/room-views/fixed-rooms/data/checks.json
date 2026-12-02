@@ -1,0 +1,219 @@
+{
+ "rooms": {
+  "FC": {
+   "faces": {
+    "C1": {
+     "name": "Atlas",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": [
+      "chart-table",
+      "chair-left",
+      "chair-right"
+     ]
+    }
+   },
+   "keptClear": {
+    "the window": {
+     "px": 83105,
+     "coveredBy": {
+      "Atlas": 0.2
+     }
+    },
+    "the console screens": {
+     "px": 15979,
+     "coveredBy": {}
+    },
+    "the food capsule": {
+     "px": 533,
+     "coveredBy": {}
+    }
+   },
+   "layersOverPeoplePx": {
+    "C1": {
+     "chart-table": 7794
+    }
+   }
+  },
+  "FH": {
+   "faces": {
+    "H1": {
+     "name": "Mira",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": [
+      "berth-H1-blanket",
+      "berth-H2-blanket"
+     ]
+    },
+    "H2": {
+     "name": "Juno",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": [
+      "berth-H1-blanket",
+      "berth-H2-blanket"
+     ]
+    },
+    "H3": {
+     "name": "Orion",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": [
+      "berth-H3-blanket",
+      "berth-H4-blanket",
+      "berth-H1-head",
+      "berth-H2-head",
+      "berth-H1-blanket",
+      "berth-H2-blanket"
+     ]
+    },
+    "H4": {
+     "name": "Nova",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": [
+      "berth-H3-blanket",
+      "berth-H4-blanket",
+      "berth-H1-head",
+      "berth-H2-head",
+      "berth-H1-blanket",
+      "berth-H2-blanket"
+     ]
+    }
+   },
+   "keptClear": {
+    "the tall window": {
+     "px": 16905,
+     "coveredBy": {}
+    },
+    "the wall ECG": {
+     "px": 8673,
+     "coveredBy": {}
+    },
+    "berth H1\u2019s monitor": {
+     "px": 6608,
+     "coveredBy": {}
+    },
+    "berth H2\u2019s monitor": {
+     "px": 6833,
+     "coveredBy": {
+      "Juno": 0.1
+     }
+    },
+    "berth H3\u2019s monitor": {
+     "px": 3079,
+     "coveredBy": {}
+    },
+    "berth H4\u2019s monitor": {
+     "px": 3070,
+     "coveredBy": {}
+    },
+    "berth H1\u2019s status lamp": {
+     "px": 118,
+     "coveredBy": {}
+    },
+    "berth H2\u2019s status lamp": {
+     "px": 118,
+     "coveredBy": {}
+    },
+    "berth H3\u2019s status lamp": {
+     "px": 52,
+     "coveredBy": {}
+    },
+    "berth H4\u2019s status lamp": {
+     "px": 52,
+     "coveredBy": {}
+    }
+   },
+   "layersOverPeoplePx": {
+    "H1": {
+     "berth-H1-blanket": 5616
+    },
+    "H2": {
+     "berth-H2-blanket": 3659
+    },
+    "H3": {
+     "berth-H3-blanket": 1133
+    },
+    "H4": {
+     "berth-H4-blanket": 1476
+    }
+   }
+  },
+  "FJ": {
+   "faces": {
+    "J1": {
+     "name": "Lyra",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": []
+    },
+    "J2": {
+     "name": "Echo",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": []
+    },
+    "J3": {
+     "name": "Vega",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": []
+    },
+    "J4": {
+     "name": "Rigel",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": []
+    }
+   },
+   "keptClear": {
+    "the door": {
+     "px": 45024,
+     "coveredBy": {}
+    },
+    "the keypad": {
+     "px": 1736,
+     "coveredBy": {}
+    },
+    "the lamp": {
+     "px": 3226,
+     "coveredBy": {}
+    },
+    "the ration hatch": {
+     "px": 4362,
+     "coveredBy": {}
+    }
+   },
+   "layersOverPeoplePx": {}
+  },
+  "FP": {
+   "faces": {
+    "P1": {
+     "name": "Mira",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": []
+    },
+    "P2": {
+     "name": "Atlas",
+     "points": 197,
+     "coveredPct": {},
+     "layersDrawnOver": []
+    }
+   },
+   "keptClear": {
+    "the door": {
+     "px": 43488,
+     "coveredBy": {}
+    },
+    "the door light": {
+     "px": 680,
+     "coveredBy": {}
+    }
+   },
+   "layersOverPeoplePx": {}
+  }
+ }
+}
