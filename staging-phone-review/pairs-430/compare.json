@@ -1,0 +1,614 @@
+{
+  "tool": "design/tools/phone-ui-native-compare.mjs",
+  "createdAt": "2026-12-02T22:22:08.277Z",
+  "browser": "Google Chrome 158.0.8127.89",
+  "view": "Drawn at each part's phone size, 1.5\u00d7 pixels",
+  "pack": {
+    "commit": "43d8b62d6a973d303e770095975611b969b8a0b9",
+    "dirty": false
+  },
+  "build": {
+    "head": "43d8b62d6a973d303e770095975611b969b8a0b9",
+    "dirty": false,
+    "artwork": "b70d3b261ad4676cc9fd0f8c22339a5f27f3dc09"
+  },
+  "findingsDate": null,
+  "count": 9,
+  "parts": [
+    {
+      "id": "hospital",
+      "stage": "rooms",
+      "title": "Hospital",
+      "sheet": "23",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?room=hospital&s=room&safe=59%2C34",
+        "image": "img/hospital-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=hospital&count=9&tuple=phone",
+        "steps": [],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=hospital&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/hospital-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "The worst case: the ward small at the top over an empty band, the patients tiny. The \u201cHospital panel\u201d control is missing."
+      },
+      "now": null
+    },
+    {
+      "id": "registered",
+      "stage": "turn",
+      "title": "After Register",
+      "sheet": "29.1",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?act=rescue&active=4&role=Doctor&s=actions&state=registered&target=1&safe=59%2C34",
+        "image": "img/registered-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=doctor&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-actions, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"actions\"]"
+          ],
+          [
+            "wait",
+            500
+          ],
+          [
+            "tapText",
+            "Rescue"
+          ],
+          [
+            "wait",
+            600
+          ],
+          [
+            "tapText",
+            "Crew|Player \\d",
+            {
+              "exclude": "nav|top|pass"
+            }
+          ],
+          [
+            "wait",
+            600
+          ],
+          [
+            "tapText",
+            "^Register"
+          ],
+          [
+            "wait",
+            1200
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=doctor&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/registered-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Actions",
+          "tapText: Rescue, 1 injection Rescue1 injection1",
+          "tapText: Crew 3, player 3",
+          "tapText: Register Rescue"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "\u201cRegistered. Resolution is pending.\u201d (Scan says \u201cWaiting for the authoritative view.\u201d) The design says what will happen and when, with a REGISTERED stamp and a time line."
+      },
+      "now": null
+    },
+    {
+      "id": "scan",
+      "stage": "turn",
+      "title": "Hacker: Scan",
+      "sheet": "42",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?s=scan&state=target&safe=59%2C34",
+        "image": "img/scan-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=hacker&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-actions, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"actions\"]"
+          ],
+          [
+            "wait",
+            500
+          ],
+          [
+            "tapText",
+            "^Scan"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=hacker&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/scan-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Actions",
+          "tapText: Scan, Your room ScanYour room"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "Choosing whom to scan opens the whole board, and the guess that follows is three plain buttons. The design keeps your room with a Scan bar, then puts the person and the guess on one card."
+      },
+      "now": null
+    },
+    {
+      "id": "code",
+      "stage": "turn",
+      "title": "Hacker: final Code",
+      "sheet": "42",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?s=code&state=pick&safe=59%2C34",
+        "image": "img/code-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=hacker&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-actions, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"actions\"]"
+          ],
+          [
+            "wait",
+            500
+          ],
+          [
+            "tapText",
+            "final Code"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=hacker&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/code-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Actions",
+          "tapText: Final Code, One attempt Final CodeOne attempt"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "Nine \u201cPlayer n\u201d text buttons. The design uses the nine portraits with names and marks Pick 1\u20134."
+      },
+      "now": null
+    },
+    {
+      "id": "clone",
+      "stage": "turn",
+      "title": "Alien: Clone",
+      "sheet": "29.2",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?act=clone&active=4&role=Alien&s=actions&state=registered&safe=59%2C34",
+        "image": "img/clone-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=alien&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-card, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"card\"]"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=alien&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/clone-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Card"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "The \u201cCLONE ACTIVE\u201d stamp is drawn over its own sentence. The design confirms the Clone with an ACTIVE stamp and a time line."
+      },
+      "now": null
+    },
+    {
+      "id": "card",
+      "stage": "turn",
+      "title": "Card",
+      "sheet": "31",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?role=Hacker&s=card&safe=59%2C34",
+        "image": "img/card-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=board&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-card, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"card\"]"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=board&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/card-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Card"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "A dark box of paragraphs. The design shows the large illustrated card with Card, Knowledge and Resources, and a Hide button."
+      },
+      "now": null
+    },
+    {
+      "id": "jail-ballot",
+      "stage": "votes",
+      "title": "Jail vote",
+      "sheet": "35",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?kind=jail&s=vote&safe=59%2C34",
+        "image": "img/jail-ballot-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=board&count=9&tuple=phone",
+        "steps": [
+          [
+            "eval",
+            "window.planetHarness.openJailVote()"
+          ],
+          [
+            "wait",
+            900
+          ],
+          [
+            "tap",
+            "#planet-pass, .ms-ps-tabs [data-intent=\"hero\"]"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=board&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/jail-ballot-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          null,
+          "tap: Open the ballot Vote"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "close",
+        "note": "The 3 \u00d7 3 roster and Abstain."
+      },
+      "now": null
+    },
+    {
+      "id": "appointment",
+      "stage": "votes",
+      "title": "Officer appointment",
+      "sheet": "40",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?s=captain&state=appoint&safe=59%2C34",
+        "image": "img/appointment-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=appointment&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-actions, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"actions\"]"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=appointment&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/appointment-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Actions"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "A row inside Actions. The design opens \u201cChoose your Officer\u201d by itself for its 30 seconds, with portraits and the reason someone can\u2019t be chosen."
+      },
+      "now": null
+    },
+    {
+      "id": "block",
+      "stage": "votes",
+      "title": "Officer\u2019s block",
+      "sheet": "40",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?s=officer&state=pick&safe=59%2C34",
+        "image": "img/block-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=block&count=9&tuple=phone",
+        "steps": [
+          [
+            "tap",
+            "#planet-nav-actions, .ms-ps-tabs [data-intent=\"tab\"][data-value=\"actions\"]"
+          ],
+          [
+            "wait",
+            700
+          ]
+        ],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=block&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/block-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [
+          "tap: Actions"
+        ],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "A row inside Actions. The design opens \u201cBlock movement\u201d by itself, with portraits, Skip and Block."
+      },
+      "now": null
+    },
+    {
+      "id": "end",
+      "stage": "end",
+      "title": "End of the match",
+      "sheet": "44",
+      "view": {
+        "size": "430x932",
+        "text": 1
+      },
+      "pack": {
+        "address": "/design/phone-ui/prototype/index.html?s=end&winner=Red&safe=59%2C34",
+        "image": "img/end-pack.jpg",
+        "width": 645,
+        "height": 1398,
+        "problems": []
+      },
+      "build": {
+        "address": "/?scenario=finished&count=9&tuple=phone",
+        "steps": [],
+        "policy": {
+          "documentUrl": "http://127.0.0.1:64339/?scenario=finished&count=9&tuple=phone",
+          "verifiedResponses": 33,
+          "headers": {
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+          }
+        },
+        "image": "img/end-build.jpg",
+        "width": 645,
+        "height": 1398,
+        "log": [],
+        "problems": []
+      },
+      "was": {
+        "date": "2026-11-11",
+        "verdict": "differs",
+        "note": "A text list on glass. The design shows the planet and the ship, the \u201cRED WINS\u201d stamp, and every player\u2019s portrait with their role."
+      },
+      "now": null
+    }
+  ]
+}

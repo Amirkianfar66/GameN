@@ -1,0 +1,1400 @@
+{
+  "scope": "Synthetic native phone harness. All seven headers matched the live staging response and the Chromium responses. Desktop Chromium phone emulation.",
+  "verifiedStagingHeaders": {
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "x-robots-tag": "noindex, nofollow",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "revision": "43d8b62d6a973d303e770095975611b969b8a0b9",
+  "artwork": "b70d3b261ad4676cc9fd0f8c22339a5f27f3dc09",
+  "browser": "Google Chrome 158.0.8127.89",
+  "results": [
+    {
+      "part": "jail-ballot",
+      "state": "vote-eligible-waiting",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "eligible": true,
+        "offer": false,
+        "footer": [
+          "Abstain",
+          "Vote"
+        ],
+        "disabled": true
+      },
+      "pictures": [
+        {
+          "file": "vote-eligible-waiting-390x844.png",
+          "sha256": "a80471a550314eec536c2785cbd3f8e600767787729ae3b69187ab5fa18efee1"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-watch-sheet-36",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "eligible": false,
+        "offer": false,
+        "roundButtonUnchanged": true
+      },
+      "pictures": [
+        {
+          "file": "vote-watch-sheet-36-390x844.png",
+          "sha256": "b9ae0d1eb66140db47b5ca3b86f65eb201d73066b706b99abf747be4bc0da6f6"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-refusal",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "inline": "Your vote was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 372,
+          "top": 599.4649658203125,
+          "bottom": 639.7149658203125,
+          "width": 354,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "vote-refusal-390x844.png",
+          "sha256": "2e63f517765b64df314ac7a113e3aefc3c759d9fa8d4528560afa884b042b404"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-confirmed-closed",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "closedByReceipt": true,
+        "statusQuiet": true
+      },
+      "pictures": [
+        {
+          "file": "vote-confirmed-closed-390x844.png",
+          "sha256": "1009c931d59031c15c0972f67be057db667dc4601dc53b94b71c6dd4c3e25068"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "appointment",
+      "state": "office-appoint-refusal",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "inline": "Your choice was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 372,
+          "top": 610.869384765625,
+          "bottom": 651.119384765625,
+          "width": 354,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "office-appoint-refusal-390x844.png",
+          "sha256": "112630466f5f20ac599c1a419b82a7dd2b2ad3cfa440b856a0c9c96a49106530"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "block",
+      "state": "office-block-refusal",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "inline": "Your choice was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 372,
+          "top": 600.7442016601562,
+          "bottom": 640.9942016601562,
+          "width": 354,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "office-block-refusal-390x844.png",
+          "sha256": "b5949eb5a13a8d2e0c9f0a7a6cdf3bef924574cfef7c6c21382983741f24273b"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-guide",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "guide": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+        "bounds": {
+          "left": 20,
+          "right": 370,
+          "top": 705.8125,
+          "bottom": 776,
+          "width": 350,
+          "height": 70.1875
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-guide-390x844.png",
+          "sha256": "3a10405240b53be3c42c694b9b81f5b982c3236cc0048fde6274abfaac3e2401"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-resources-library",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "resourcesOnly": true,
+        "bounds": {
+          "left": 16,
+          "right": 374,
+          "top": 485.296875,
+          "bottom": 611.6875,
+          "width": 358,
+          "height": 126.390625
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-resources-library-390x844.png",
+          "sha256": "56b6002cb62f60e39525e4caf0f591ce02e3c78310651d164dcdd97b7c5a1724"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-resources-injections",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "injections": "2 of 2"
+      },
+      "pictures": [
+        {
+          "file": "card-resources-injections-390x844.png",
+          "sha256": "9114ded9eacc5f2baa9ca76671d9453f769dbc7a881c969242940b136dd9b09d"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-engineer-knowledge",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "line": "Captured in Round 6: Player 3, Player 7.",
+        "bounds": {
+          "left": 16,
+          "right": 374,
+          "top": 229,
+          "bottom": 249.296875,
+          "width": 358,
+          "height": 20.296875
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-engineer-knowledge-390x844.png",
+          "sha256": "d62a75b2252680e90a69beb73c5e82bd956f9f08b35bf60950ca0f5d6b2ffd04"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-registered-wait",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "registered": true,
+        "capture": false
+      },
+      "pictures": [
+        {
+          "file": "engineer-registered-wait-390x844.png",
+          "sha256": "2d25ac17fcb3f48715a2eb7f5289c51704142e1ec37bd0da29c74a69dffa5566"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-capture-three",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "count": 3,
+        "timeline": [
+          "CapturedRound 6",
+          "This round’s navigationTheir weight is removed"
+        ]
+      },
+      "pictures": [
+        {
+          "file": "engineer-capture-three-390x844.png",
+          "sha256": "5e85f8ad72837f2c1526a999fcc6e27ff071c9e63fb9a6fb5098c3ee19a34fdc"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-capture-empty",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "count": 0,
+        "timeline": [
+          "CapturedRound 6"
+        ]
+      },
+      "pictures": [
+        {
+          "file": "engineer-capture-empty-390x844.png",
+          "sha256": "0e0f9a3456f1bb44938ff72e0b262aea6496d352e816623fe3ce5aaec6de490b"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "clone",
+      "state": "clone-wording",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "timeline": "Active nowRound 6"
+      },
+      "pictures": [
+        {
+          "file": "clone-wording-390x844.png",
+          "sha256": "8682f3e95934a8c671568728124229657c388a32b5cc4f1fce4d011cb56807f1"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-other-refusal",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "wording": "That was not accepted."
+      },
+      "pictures": [
+        {
+          "file": "scan-other-refusal-390x844.png",
+          "sha256": "d709149d486b42dbe5eeaae47461259d8cd2a185df27f3c7d239459c8d8ccc41"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-pending",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "busy": true,
+        "cancelOff": true,
+        "noDone": true,
+        "accepted": true
+      },
+      "pictures": [
+        {
+          "file": "scan-pending-390x844.png",
+          "sha256": "6621492b61ec09f779e151e5d9c6a5dad8abcc5b891614b7da7a16bb4387cfa6"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-result",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "projected": true,
+        "bounds": {
+          "left": 16,
+          "right": 374,
+          "top": 549.75,
+          "bottom": 705,
+          "width": 358,
+          "height": 155.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "scan-result-390x844.png",
+          "sha256": "eaeb5539f9173768cd015bf4da58e7e6e83373ca7fe4842e82086d40d3357fee"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "code",
+      "state": "code-pending-in-blackout",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "busy": true,
+        "cancelOff": true,
+        "noDone": true,
+        "accepted": true
+      },
+      "pictures": [
+        {
+          "file": "code-pending-in-blackout-390x844.png",
+          "sha256": "ffe9c21f5f5d2d02b8581d32b0111fa47c4b8e849ac8874b84b3d97db1780fa7"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "code",
+      "state": "code-result-in-blackout",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "projected": true,
+        "wrong": true,
+        "bounds": {
+          "left": 16,
+          "right": 374,
+          "top": 157.25,
+          "bottom": 280.75,
+          "width": 358,
+          "height": 123.5
+        }
+      },
+      "pictures": [
+        {
+          "file": "code-result-in-blackout-390x844.png",
+          "sha256": "15e6f460b4e8faa88ca1b4c3007148b49af397697266458be08ae3f04257ac78"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "hospital",
+      "state": "hospital-expired",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "expired": true,
+        "roomControl": false
+      },
+      "pictures": [
+        {
+          "file": "hospital-before-expiry-390x844.png",
+          "sha256": "a8f584203a7910902fdb309206d3d674cb2c3f0629c64634ccb2335797dde56f"
+        },
+        {
+          "file": "hospital-expired-390x844.png",
+          "sha256": "1b2313e6924a3200d0376abde4e7c49026a465c723d860cac5569f1e76048ea0"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "end",
+      "state": "end-roles",
+      "width": 390,
+      "height": 844,
+      "proof": {
+        "count": 9,
+        "lastRow": {
+          "left": 12,
+          "right": 378,
+          "top": 713.109375,
+          "bottom": 762.109375,
+          "width": 366,
+          "height": 49
+        }
+      },
+      "pictures": [
+        {
+          "file": "end-roles-390x844.png",
+          "sha256": "9bad8275eb0251f974f0cb879de15693eb758a03b483a6ee20f6daeb9cf2e3bd"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-eligible-waiting",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "eligible": true,
+        "offer": false,
+        "footer": [
+          "Abstain",
+          "Vote"
+        ],
+        "disabled": true
+      },
+      "pictures": [
+        {
+          "file": "vote-eligible-waiting-402x742.png",
+          "sha256": "33c751c6b5f063fa3641742eac9847eb4822f65a4ca3141cd6b50562691ddda1"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-watch-sheet-36",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "eligible": false,
+        "offer": false,
+        "roundButtonUnchanged": true
+      },
+      "pictures": [
+        {
+          "file": "vote-watch-sheet-36-402x742.png",
+          "sha256": "6fb62e6530b93ae9852888eedb790625f3b777f623f00082447546f8e734f992"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-refusal",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "inline": "Your vote was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 384,
+          "top": 564.4625854492188,
+          "bottom": 604.7125854492188,
+          "width": 366,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "vote-refusal-402x742.png",
+          "sha256": "5e3cc60901dcc6f0f1994ea592580968d46a15786bf82923761397596fb0c68d"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-confirmed-closed",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "closedByReceipt": true,
+        "statusQuiet": true
+      },
+      "pictures": [
+        {
+          "file": "vote-confirmed-closed-402x742.png",
+          "sha256": "e9bd52d6057fc125bea84cd97f6b9248a0b25e2a866bd6e40f517e1f06343070"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "appointment",
+      "state": "office-appoint-refusal",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "inline": "Your choice was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 384,
+          "top": 564.8593139648438,
+          "bottom": 605.1093139648438,
+          "width": 366,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "office-appoint-refusal-402x742.png",
+          "sha256": "e6596d75ced21a835f879ce6a5dbe6aaf99ad4fcd2cfbe461812bf08330aa578"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "block",
+      "state": "office-block-refusal",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "inline": "Your choice was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 384,
+          "top": 561.1871948242188,
+          "bottom": 601.4371948242188,
+          "width": 366,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "office-block-refusal-402x742.png",
+          "sha256": "795e01496888932d88475e1c78854dd92acb1f0cb30818c4801ca7a052f47b78"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-guide",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "guide": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+        "bounds": {
+          "left": 20,
+          "right": 382,
+          "top": 603.8125,
+          "bottom": 674,
+          "width": 362,
+          "height": 70.1875
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-guide-402x742.png",
+          "sha256": "d249e1a7a26f33919a4c1f5dbf1f1f87f11b0c8ea760d9a1069d9ecc01e011db"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-resources-library",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "resourcesOnly": true,
+        "bounds": {
+          "left": 16,
+          "right": 386,
+          "top": 485.296875,
+          "bottom": 611.6875,
+          "width": 370,
+          "height": 126.390625
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-resources-library-402x742.png",
+          "sha256": "15476234162e1c972c64d1a92a027fe3f8050c2edf15118d40cbb88fe6305fd9"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-resources-injections",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "injections": "2 of 2"
+      },
+      "pictures": [
+        {
+          "file": "card-resources-injections-402x742.png",
+          "sha256": "ea2b4a2466ce34f6de0378d27000968b26b1e87bca9a8666485fa274c8f4c836"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-engineer-knowledge",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "line": "Captured in Round 6: Player 3, Player 7.",
+        "bounds": {
+          "left": 16,
+          "right": 386,
+          "top": 229,
+          "bottom": 249.296875,
+          "width": 370,
+          "height": 20.296875
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-engineer-knowledge-402x742.png",
+          "sha256": "86cb3fad7e239b84604ba6ef5bb6ca8eba0e80d71d123f6b4ed05c92f29992a7"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-registered-wait",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "registered": true,
+        "capture": false
+      },
+      "pictures": [
+        {
+          "file": "engineer-registered-wait-402x742.png",
+          "sha256": "b45256e398de648c4ddc346a694c4bf946ce1b6fdbb1bb51a12097d5671a33ec"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-capture-three",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "count": 3,
+        "timeline": [
+          "CapturedRound 6",
+          "This round’s navigationTheir weight is removed"
+        ]
+      },
+      "pictures": [
+        {
+          "file": "engineer-capture-three-402x742.png",
+          "sha256": "d4cc817aa7d0a8f94109f90e70d8b6ffff3a1ef9e1f15a075ce83205ff3cd72a"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-capture-empty",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "count": 0,
+        "timeline": [
+          "CapturedRound 6"
+        ]
+      },
+      "pictures": [
+        {
+          "file": "engineer-capture-empty-402x742.png",
+          "sha256": "83ed5211cd420fdcea1155c0e1116ef1a3e8fc087ab4fe8d63119f44b77b41c8"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "clone",
+      "state": "clone-wording",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "timeline": "Active nowRound 6"
+      },
+      "pictures": [
+        {
+          "file": "clone-wording-402x742.png",
+          "sha256": "169fde54a9226e2c68ad572f21058a448f29ac998b5fef9f1ffa7294528f9395"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-other-refusal",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "wording": "That was not accepted."
+      },
+      "pictures": [
+        {
+          "file": "scan-other-refusal-402x742.png",
+          "sha256": "6706a5a57652f37a7399014cd87c8cf5420cefd29c22b7d128e65f078612e20c"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-pending",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "busy": true,
+        "cancelOff": true,
+        "noDone": true,
+        "accepted": true
+      },
+      "pictures": [
+        {
+          "file": "scan-pending-402x742.png",
+          "sha256": "130d41dfe6a9ce1edc15c2f1e54f0daeaf1d0d3c5d3624226a08eefcc813f59b"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-result",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "projected": true,
+        "bounds": {
+          "left": 16,
+          "right": 386,
+          "top": 447.75,
+          "bottom": 603,
+          "width": 370,
+          "height": 155.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "scan-result-402x742.png",
+          "sha256": "d5d81146a4cb346ee6c3b2e4a5e550740c8143e1933d1d137d5aa9bac7ccee5e"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "code",
+      "state": "code-pending-in-blackout",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "busy": true,
+        "cancelOff": true,
+        "noDone": true,
+        "accepted": true
+      },
+      "pictures": [
+        {
+          "file": "code-pending-in-blackout-402x742.png",
+          "sha256": "82090e7311828701bf99b03bc3e8e46865081375f63bf92de4c745721c89b098"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "code",
+      "state": "code-result-in-blackout",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "projected": true,
+        "wrong": true,
+        "bounds": {
+          "left": 16,
+          "right": 386,
+          "top": 157.25,
+          "bottom": 280.75,
+          "width": 370,
+          "height": 123.5
+        }
+      },
+      "pictures": [
+        {
+          "file": "code-result-in-blackout-402x742.png",
+          "sha256": "758c2636a1c51286ae0094188dba7c890cfd4936363f4dc3563953d34ceb4a18"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "hospital",
+      "state": "hospital-expired",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "expired": true,
+        "roomControl": false
+      },
+      "pictures": [
+        {
+          "file": "hospital-before-expiry-402x742.png",
+          "sha256": "4ceae6c0fbe6fc5d16254fdb4608541428892662459f63dc95e0c19ff651d2f1"
+        },
+        {
+          "file": "hospital-expired-402x742.png",
+          "sha256": "66a5e9e054a8e74da7cd7c969c0169bae232964bbbb5e0200ef6aea576c9a458"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "end",
+      "state": "end-roles",
+      "width": 402,
+      "height": 742,
+      "proof": {
+        "count": 9,
+        "lastRow": {
+          "left": 12,
+          "right": 390,
+          "top": 610.953125,
+          "bottom": 659.953125,
+          "width": 378,
+          "height": 49
+        }
+      },
+      "pictures": [
+        {
+          "file": "end-roles-402x742.png",
+          "sha256": "20c3c2b1f38721eaaf7282ba77bcaa67fadac406e64f98410840b5d5ec2a0308"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-eligible-waiting",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "eligible": true,
+        "offer": false,
+        "footer": [
+          "Abstain",
+          "Vote"
+        ],
+        "disabled": true
+      },
+      "pictures": [
+        {
+          "file": "vote-eligible-waiting-430x932.png",
+          "sha256": "8262d8be8c564ae7b4217eaf12b7917b24affa8fa7f809ad80a625f4d72633a8"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-watch-sheet-36",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "eligible": false,
+        "offer": false,
+        "roundButtonUnchanged": true
+      },
+      "pictures": [
+        {
+          "file": "vote-watch-sheet-36-430x932.png",
+          "sha256": "78f8d1defa3261e4810e96db3d32a7d1c7076afbeb31117c821927547d8c7392"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-refusal",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "inline": "Your vote was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 412,
+          "top": 605.0972900390625,
+          "bottom": 645.3472900390625,
+          "width": 394,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "vote-refusal-430x932.png",
+          "sha256": "9452a4ecbeb47fbfd2e21cee99daf1dd0053c2f8e2862eb14c3daffe29b9d11c"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "jail-ballot",
+      "state": "vote-confirmed-closed",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "closedByReceipt": true,
+        "statusQuiet": true
+      },
+      "pictures": [
+        {
+          "file": "vote-confirmed-closed-430x932.png",
+          "sha256": "513c6f75f828ee07df911f174fbc55018a1283309e6cf6a3a54a664eb8b5f8bc"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "appointment",
+      "state": "office-appoint-refusal",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "inline": "Your choice was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 412,
+          "top": 610.8760375976562,
+          "bottom": 651.1260375976562,
+          "width": 394,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "office-appoint-refusal-430x932.png",
+          "sha256": "e2693ca60a4dc0e307d8cc992fb7a95e9a92bf5c778f15e063232dc7a87f6802"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "block",
+      "state": "office-block-refusal",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "inline": "Your choice was not accepted.",
+        "statusQuiet": true,
+        "bounds": {
+          "left": 18,
+          "right": 412,
+          "top": 600.7367553710938,
+          "bottom": 640.9867553710938,
+          "width": 394,
+          "height": 40.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "office-block-refusal-430x932.png",
+          "sha256": "246c13908e2226482c8e3966ba20c896ac3534c88ada465ac824370d5a49e930"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-guide",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "guide": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+        "bounds": {
+          "left": 20,
+          "right": 410,
+          "top": 793.8125,
+          "bottom": 864,
+          "width": 390,
+          "height": 70.1875
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-guide-430x932.png",
+          "sha256": "750165bd9abe643a5dda92af3a6e775a18177c475250b7322fcffeff5d2d2772"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-resources-library",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "resourcesOnly": true,
+        "bounds": {
+          "left": 16,
+          "right": 414,
+          "top": 485.296875,
+          "bottom": 611.6875,
+          "width": 398,
+          "height": 126.390625
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-resources-library-430x932.png",
+          "sha256": "7acf80ed67e5ac7b23f3de00fcf930adf3df59dcc04e1d3bc4a5df20cbb3bfbe"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-resources-injections",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "injections": "2 of 2"
+      },
+      "pictures": [
+        {
+          "file": "card-resources-injections-430x932.png",
+          "sha256": "7aa3712d1965e43c63e8a915281b9e79d1583c71f99d02a1b19426574b9ea470"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "card",
+      "state": "card-engineer-knowledge",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "line": "Captured in Round 6: Player 3, Player 7.",
+        "bounds": {
+          "left": 16,
+          "right": 414,
+          "top": 229,
+          "bottom": 249.296875,
+          "width": 398,
+          "height": 20.296875
+        }
+      },
+      "pictures": [
+        {
+          "file": "card-engineer-knowledge-430x932.png",
+          "sha256": "edef1cf3b03a9a998a56476870e66f17cd243092f0558d2e722a2dc91f5e3a52"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-registered-wait",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "registered": true,
+        "capture": false
+      },
+      "pictures": [
+        {
+          "file": "engineer-registered-wait-430x932.png",
+          "sha256": "52b032f9eb3db7f39d2e0b58bf15146c26b5be20bdbb2dd7192026e7c10afc37"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-capture-three",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "count": 3,
+        "timeline": [
+          "CapturedRound 6",
+          "This round’s navigationTheir weight is removed"
+        ]
+      },
+      "pictures": [
+        {
+          "file": "engineer-capture-three-430x932.png",
+          "sha256": "a2c7d8283b05919a75e5d40cb5ba00ea1999be63c938c6a79fe5d68ddc8ceacd"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "registered",
+      "state": "engineer-capture-empty",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "count": 0,
+        "timeline": [
+          "CapturedRound 6"
+        ]
+      },
+      "pictures": [
+        {
+          "file": "engineer-capture-empty-430x932.png",
+          "sha256": "0c80fab47149b6cf32f2627f8f748bf3491146bb7931ecb0d04d1e0927c93e6f"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "clone",
+      "state": "clone-wording",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "timeline": "Active nowRound 6"
+      },
+      "pictures": [
+        {
+          "file": "clone-wording-430x932.png",
+          "sha256": "e8b3efa1e6611dc6e669acf8b4067f3bfd2ab54e6c7a30c5c0292cdc152ecaba"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-other-refusal",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "wording": "That was not accepted."
+      },
+      "pictures": [
+        {
+          "file": "scan-other-refusal-430x932.png",
+          "sha256": "a3e0f52d91aef014424bccefd4a858d39e3e96648d6fb5abb600c0a0c9ea8f9b"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-pending",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "busy": true,
+        "cancelOff": true,
+        "noDone": true,
+        "accepted": true
+      },
+      "pictures": [
+        {
+          "file": "scan-pending-430x932.png",
+          "sha256": "1c68d5e30b0a1aee336af6a88f20bf18cdd04f26e68ff02af7996053ed4ae865"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "scan",
+      "state": "scan-result",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "projected": true,
+        "bounds": {
+          "left": 16,
+          "right": 414,
+          "top": 637.75,
+          "bottom": 793,
+          "width": 398,
+          "height": 155.25
+        }
+      },
+      "pictures": [
+        {
+          "file": "scan-result-430x932.png",
+          "sha256": "1a69233e8727d338404d564e80d3a1fc7b33ccfcec4823698c82a55ee0c56827"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "code",
+      "state": "code-pending-in-blackout",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "busy": true,
+        "cancelOff": true,
+        "noDone": true,
+        "accepted": true
+      },
+      "pictures": [
+        {
+          "file": "code-pending-in-blackout-430x932.png",
+          "sha256": "4dfc450a0b75bacbd1ac2ef2dc34861194fb3220f2fd0dc4b4b02c6ad31366fe"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "code",
+      "state": "code-result-in-blackout",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "projected": true,
+        "wrong": true,
+        "bounds": {
+          "left": 16,
+          "right": 414,
+          "top": 157.25,
+          "bottom": 280.75,
+          "width": 398,
+          "height": 123.5
+        }
+      },
+      "pictures": [
+        {
+          "file": "code-result-in-blackout-430x932.png",
+          "sha256": "2246e8f5bde8ee784802d668fde2818bdf117a0e9027990236d4d6cbca877e71"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "hospital",
+      "state": "hospital-expired",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "expired": true,
+        "roomControl": false
+      },
+      "pictures": [
+        {
+          "file": "hospital-before-expiry-430x932.png",
+          "sha256": "fc24bba9bc133e5d2d57bc2d1d9c29541a29e55bac7c18e90079e348541f9d97"
+        },
+        {
+          "file": "hospital-expired-430x932.png",
+          "sha256": "9ec237bed80b9a3af80cc7bbce82aec9a50a6dd0e84817a11de78d1f6e4de780"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "part": "end",
+      "state": "end-roles",
+      "width": 430,
+      "height": 932,
+      "proof": {
+        "count": 9,
+        "lastRow": {
+          "left": 12,
+          "right": 418,
+          "top": 801.140625,
+          "bottom": 850.140625,
+          "width": 406,
+          "height": 49
+        }
+      },
+      "pictures": [
+        {
+          "file": "end-roles-430x932.png",
+          "sha256": "01e39808fa2444aa2ff2df5211699bb516d62fc9a6921e58239f1810c609ff16"
+        }
+      ],
+      "responses": 33,
+      "caughtCapabilityProbes": 1
+    }
+  ]
+}
