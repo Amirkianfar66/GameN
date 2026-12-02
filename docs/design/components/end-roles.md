@@ -126,12 +126,12 @@ For the Lead. Nothing here changes the agreed interface:
 
   | Check | Result |
   | --- | --- |
-  | `packages/design-tokens/test/end-roles.test.mjs` | 0.1.1 before its commit: 7 of 8, the eighth being the record's clean-source check, which waits for the record on the commit; with that one assertion lifted once, 8 of 8. Added for 0.1.1: the raised panel's selector, surface and hairline (no colour of its own), the 0.1.1 place rule with 0.1.0's as its fallbacks, the panel's 10 px in the source and the style alike, and in the record, at 320 × 568, the list ending above the button, raised at the Largest text, never above the middle, and never raised at the development sizes |
-  | `npm run test:design` | 412 of 413 on 0.1.1 before its commit; the one is the End roles record's clean-source check above |
+  | `packages/design-tokens/test/end-roles.test.mjs` | 0.1.1, on the record made on its commit `e2d277e3`: 8 of 8. Before that commit, 7 of 8, the eighth being the record's clean-source check; with that one assertion lifted once, 8 of 8. Added for 0.1.1: the raised panel's selector, surface and hairline (no colour of its own), the 0.1.1 place rule with 0.1.0's as its fallbacks, the panel's 10 px in the source and the style alike, and in the record, at 320 × 568, the list ending above the button, raised at the Largest text, never above the middle, and never raised at the development sizes |
+  | `npm run test:design` | 413 of 413 on 0.1.1's record (412 of 413 before its commit, the one being the End roles record's clean-source check) |
   | `check:toolchain`, `check:workspace`, `check:sources`, `typecheck` | Pass on 0.1.1 |
   | `node design/tools/check-assets.mjs` | 15 passed on 0.1.1 |
 
-- **`node design/tools/end-roles-check.mjs`:** run on 0.1.1 over `9cf3aefc`, before its commit; it is recorded again on the commit, with the source clean. Every check passes, and two runs drew the same pictures:
+- **`node design/tools/end-roles-check.mjs`:** run on 0.1.1 over `9cf3aefc` before its commit, where two runs drew the same pictures, and recorded on its commit `e2d277e3`, with the source clean. Every check passes:
   - **The setup:** the preview is bundled by Vite and served with the hosted game's production response headers, including the Content Security Policy, through the shared `design/tools/lib/component-check.mjs`. The headers' SHA-256 is `424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb`, the same as the other components'. The list is mounted in the shell's cover over the real end scene (`end-scene-0.1.1`), with the scene's `layout().titleBottom`, as Frontend would.
   - **Captures:** 73 of 73 pass.
     - 13 states at 390 × 844 and 430 × 932, in full motion and with the device's Reduce motion emulated (52);

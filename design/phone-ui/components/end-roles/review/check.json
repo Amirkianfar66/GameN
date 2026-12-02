@@ -1,8 +1,8 @@
 {
   "tool": "design/tools/end-roles-check.mjs",
   "component": "design/phone-ui/components/end-roles",
-  "version": "end-roles-0.1.0",
-  "sourceCommit": "be3ef7cee21e9922cf17d1c63574e874378d4cb4",
+  "version": "end-roles-0.1.1",
+  "sourceCommit": "e2d277e3d6a79ca5e4239a328f8e67caa940ad79",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a screen reader, not a performance measure.",
   "headers": [
@@ -49,7 +49,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -81,6 +81,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -96,7 +98,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -128,6 +130,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -143,7 +147,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -175,6 +179,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -190,7 +196,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -222,6 +228,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -237,7 +245,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -269,6 +277,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -284,7 +294,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -316,6 +326,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -331,7 +343,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -363,6 +375,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -378,7 +392,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -410,6 +424,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -425,7 +441,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -453,6 +469,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 0,
       "problems": []
     },
@@ -468,7 +486,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -496,6 +514,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 0,
       "problems": []
     },
@@ -511,7 +531,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -535,6 +555,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 0,
       "problems": []
     },
@@ -550,7 +572,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -574,6 +596,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 0,
       "problems": []
     },
@@ -589,7 +613,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -621,12 +645,14 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
     "430x932/reduced/full": {
       "file": "design/phone-ui/components/end-roles/review/430x932-reduced.jpg",
-      "sha256": "912e9f958757ca6f399c708057905afef01fe253ef9a529b61556c56a2e07df4",
+      "sha256": "67e818e3eb55e68a161bd2e197a6eaae2c49c04cd3a717a65bc8b9af64456e19",
       "ok": true,
       "drawn": true,
       "placed": true,
@@ -636,7 +662,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -668,6 +694,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -683,7 +711,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -715,6 +743,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -730,7 +760,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -762,6 +792,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -777,7 +809,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -801,6 +833,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 0,
       "problems": []
     },
@@ -816,7 +850,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -840,6 +874,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 0,
       "problems": []
     },
@@ -855,7 +891,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -875,6 +911,8 @@
         "actions": null,
         "title": null
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 0,
       "problems": []
     },
@@ -890,7 +928,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -910,6 +948,8 @@
         "actions": null,
         "title": null
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 0,
       "problems": []
     },
@@ -925,7 +965,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -957,6 +997,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -972,7 +1014,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1004,6 +1046,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1019,7 +1063,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1047,6 +1091,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1062,7 +1108,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1090,6 +1136,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1105,7 +1153,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1137,6 +1185,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1152,7 +1202,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1184,6 +1234,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1199,7 +1251,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1231,6 +1283,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1246,7 +1300,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1278,6 +1332,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1293,7 +1349,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1325,12 +1381,14 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
     "430x932/red/reduced": {
       "file": "design/phone-ui/components/end-roles/review/430x932-red-reduced.jpg",
-      "sha256": "912e9f958757ca6f399c708057905afef01fe253ef9a529b61556c56a2e07df4",
+      "sha256": "67e818e3eb55e68a161bd2e197a6eaae2c49c04cd3a717a65bc8b9af64456e19",
       "ok": true,
       "drawn": true,
       "placed": true,
@@ -1340,7 +1398,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1372,6 +1430,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1387,7 +1447,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1419,6 +1479,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1434,7 +1496,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1466,12 +1528,14 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
     "390x844/none/reduced": {
       "file": "design/phone-ui/components/end-roles/review/390x844-none-reduced.jpg",
-      "sha256": "0c005d3607dd7451c44d510a7482719a0721e66b60eb91238da13546cb186cca",
+      "sha256": "a2f70e02c9a4cb9e1d59fdf701a50f73b2e573441cfc097b0acdae4787149871",
       "ok": true,
       "drawn": true,
       "placed": true,
@@ -1481,7 +1545,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1513,6 +1577,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1528,7 +1594,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1560,6 +1626,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1575,7 +1643,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1603,6 +1671,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 0,
       "problems": []
     },
@@ -1618,7 +1688,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1646,6 +1716,8 @@
           "h": 108.09
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 0,
       "problems": []
     },
@@ -1661,7 +1733,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1693,6 +1765,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1708,7 +1782,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1740,6 +1814,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1755,7 +1831,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1787,6 +1863,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1802,7 +1880,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1834,6 +1912,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1849,7 +1929,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1881,6 +1961,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1896,7 +1978,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1928,6 +2010,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -1943,7 +2027,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1975,6 +2059,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -1990,7 +2076,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2022,6 +2108,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -2037,7 +2125,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2057,6 +2145,8 @@
         "actions": null,
         "title": null
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 0,
       "problems": []
     },
@@ -2072,7 +2162,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2092,6 +2182,8 @@
         "actions": null,
         "title": null
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 0,
       "problems": []
     },
@@ -2107,7 +2199,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2139,6 +2231,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -2154,7 +2248,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2186,6 +2280,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -2201,7 +2297,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2229,6 +2325,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -2244,7 +2342,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2272,6 +2370,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -2287,7 +2387,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2319,6 +2419,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -2334,7 +2436,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2366,6 +2468,8 @@
           "h": 141.69
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -2381,7 +2485,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2413,6 +2517,8 @@
           "h": 168.88
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 3,
       "problems": []
     },
@@ -2428,7 +2534,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2460,6 +2566,8 @@
           "h": 168.88
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 4,
       "problems": []
     },
@@ -2475,7 +2583,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2507,6 +2615,8 @@
           "h": 196.38
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 3,
       "problems": []
     },
@@ -2522,7 +2632,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2554,6 +2664,8 @@
           "h": 168.88
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 4,
       "problems": []
     },
@@ -2569,7 +2681,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2601,6 +2713,8 @@
           "h": 126.88
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 4,
       "problems": []
     },
@@ -2616,7 +2730,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2648,6 +2762,8 @@
           "h": 126.88
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 5,
       "problems": []
     },
@@ -2663,7 +2779,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2695,6 +2811,8 @@
           "h": 168.88
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 2,
       "problems": []
     },
@@ -2710,7 +2828,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2742,6 +2860,8 @@
           "h": 168.88
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 4,
       "problems": []
     },
@@ -2757,7 +2877,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2789,6 +2909,8 @@
           "h": 196.38
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 2,
       "problems": []
     },
@@ -2804,7 +2926,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2836,6 +2958,8 @@
           "h": 168.88
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 4,
       "problems": []
     },
@@ -2851,7 +2975,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2883,12 +3007,14 @@
           "h": 126.88
         }
       },
+      "raised": false,
+      "middle": 422,
       "visibleRows": 3,
       "problems": []
     },
     "430x932/none/text200/full": {
       "file": "design/phone-ui/components/end-roles/review/430x932-none-text200.jpg",
-      "sha256": "ec134a8d0daf31172b6e7a7eff881b024818a94c71f83638d0c26f275fc577ad",
+      "sha256": "7db758d1bb492e7944215abe08a2727f0674f1d2de300c6558863f35de489056",
       "ok": true,
       "drawn": true,
       "placed": true,
@@ -2898,7 +3024,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2930,7 +3056,450 @@
           "h": 126.88
         }
       },
+      "raised": false,
+      "middle": 466,
       "visibleRows": 4,
+      "problems": []
+    },
+    "320x568/blue/text100/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-blue-text100.jpg",
+      "sha256": "17a0c3a5a15250f02d0f5d070483428f067e68d77a47e7b76d6b23c4b7751945",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "BLUE WINS",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 355,
+          "bottom": 500,
+          "h": 145
+        },
+        "actions": {
+          "y": 500,
+          "bottom": 550,
+          "h": 50
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 354.8,
+          "h": 141.69
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 2,
+      "problems": []
+    },
+    "320x568/alien/text100/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-alien-text100.jpg",
+      "sha256": "5a0db32e4785d5a89497a1956c2b19dc11005b5ed9aa434b508517ce2f770a5c",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "BLUE WINS · ALIEN TOO",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 355,
+          "bottom": 500,
+          "h": 145
+        },
+        "actions": {
+          "y": 500,
+          "bottom": 550,
+          "h": 50
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 376.8,
+          "h": 163.69
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 2,
+      "problems": []
+    },
+    "320x568/none/text100/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-none-text100.jpg",
+      "sha256": "8b5fbb7d6554743acdf77e438b08bd27180be9e77075e241d5f8e1d9be06df9a",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "NO WINNER",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 334.19,
+          "bottom": 486,
+          "h": 151.81
+        },
+        "actions": {
+          "y": 500,
+          "bottom": 550,
+          "h": 50
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 321.2,
+          "h": 108.09
+        }
+      },
+      "raised": false,
+      "middle": 284,
+      "visibleRows": 2,
+      "problems": []
+    },
+    "320x568/blue/text150/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-blue-text150.jpg",
+      "sha256": "49333a5470f711a1a723e0a3a1aaf528d70512647d0a7486909535a74cc2958e",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "BLUE WINS",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 348,
+          "bottom": 500,
+          "h": 152
+        },
+        "actions": {
+          "y": 500,
+          "bottom": 550,
+          "h": 50
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 465.98,
+          "h": 252.88
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 2,
+      "problems": []
+    },
+    "320x568/alien/text150/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-alien-text150.jpg",
+      "sha256": "7c01b2a14964cb448c7b6c144ce6b1d822878f8649d8d6582e362bbf42fd23a8",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "BLUE WINS · ALIEN TOO",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 348,
+          "bottom": 500,
+          "h": 152
+        },
+        "actions": {
+          "y": 500,
+          "bottom": 550,
+          "h": 50
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 517.86,
+          "h": 304.75
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 2,
+      "problems": []
+    },
+    "320x568/none/text150/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-none-text150.jpg",
+      "sha256": "b4ae9d1ec3e4b11311885913b37f0c65cc278d8744504d0bfafef2f132767bfd",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "NO WINNER",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 348,
+          "bottom": 500,
+          "h": 152
+        },
+        "actions": {
+          "y": 500,
+          "bottom": 550,
+          "h": 50
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 381.98,
+          "h": 168.88
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 2,
+      "problems": []
+    },
+    "320x568/blue/text200/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-blue-text200.jpg",
+      "sha256": "00979bdfbedc1f1177e9dcfe45eecab08313c7e1bd68cb67ea0114d2983d444a",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "BLUE WINS",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 284,
+          "bottom": 468.41,
+          "h": 184.41
+        },
+        "actions": {
+          "y": 468.41,
+          "bottom": 550,
+          "h": 81.59
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 465.98,
+          "h": 252.88
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 1,
+      "problems": []
+    },
+    "320x568/alien/text200/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-alien-text200.jpg",
+      "sha256": "f0dbdf40eb36da1b2acf69f21e4b25ad9fd5b9f9a856e9daf2a2ca333fcc3ab6",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "BLUE WINS · ALIEN TOO",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 284,
+          "bottom": 468.41,
+          "h": 184.41
+        },
+        "actions": {
+          "y": 468.41,
+          "bottom": 550,
+          "h": 81.59
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 517.86,
+          "h": 304.75
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 1,
+      "problems": []
+    },
+    "320x568/none/text200/full": {
+      "file": "design/phone-ui/components/end-roles/review/320x568-none-text200.jpg",
+      "sha256": "d828cc0161492c07f23882fc7c528ac1cd8fe8e51f2851346ef8c475471f9203",
+      "ok": true,
+      "drawn": true,
+      "placed": true,
+      "mismatched": [],
+      "leaked": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-15DqWXHt.js",
+          "line": 1,
+          "column": 3717,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "motion": null,
+      "label": "Roles",
+      "rows": "1 · Ava=Doctor:Blue|2 · Ben=Insider:Blue|3 · Cleo=Blue Disabler:Blue|4 · Dev (you)=Supplier:Blue|5 · Eli=Engineer:Blue|6 · Fay=Undercover:Red|7 · Gus=Hacker:Red|8 · Hana=Red Disabler:Red|9 · Ike=Alien:Alien",
+      "note": "Original Code: Players 2, 5, 6, 9",
+      "button": "Return to lobby",
+      "squares": 9,
+      "stamp": "NO WINNER",
+      "banner": null,
+      "boxes": {
+        "list": {
+          "y": 284,
+          "bottom": 468.41,
+          "h": 184.41
+        },
+        "actions": {
+          "y": 468.41,
+          "bottom": 550,
+          "h": 81.59
+        },
+        "title": {
+          "y": 213.11,
+          "bottom": 381.98,
+          "h": 168.88
+        }
+      },
+      "raised": true,
+      "middle": 284,
+      "visibleRows": 1,
       "problems": []
     }
   },
@@ -3452,7 +4021,7 @@
               "list": "rise",
               "actions": "rise"
             },
-            "t": 4202.199951171875
+            "t": 4202.89990234375
           }
         },
         {
@@ -3656,7 +4225,13 @@
                   49
                 ],
                 "visibleAtTop": 3,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 150,
@@ -3681,7 +4256,13 @@
                   49
                 ],
                 "visibleAtTop": 3,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 150,
@@ -3706,7 +4287,13 @@
                   49
                 ],
                 "visibleAtTop": 3,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 150,
@@ -3731,7 +4318,13 @@
                   49
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 150,
@@ -3756,7 +4349,13 @@
                   49
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 150,
@@ -3781,7 +4380,13 @@
                   49
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 150,
@@ -3806,7 +4411,13 @@
                   49
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 150,
@@ -3831,7 +4442,13 @@
                   49
                 ],
                 "visibleAtTop": 5,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 200,
@@ -3856,7 +4473,13 @@
                   51
                 ],
                 "visibleAtTop": 2,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 200,
@@ -3881,7 +4504,13 @@
                   51
                 ],
                 "visibleAtTop": 2,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 200,
@@ -3906,7 +4535,13 @@
                   51
                 ],
                 "visibleAtTop": 2,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 200,
@@ -3931,7 +4566,13 @@
                   51
                 ],
                 "visibleAtTop": 3,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 422,
+                "buttonTop": 742,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 728
               },
               {
                 "text": 200,
@@ -3956,7 +4597,13 @@
                   51
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 200,
@@ -3981,7 +4628,13 @@
                   51
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 200,
@@ -4006,7 +4659,13 @@
                   51
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               },
               {
                 "text": 200,
@@ -4031,7 +4690,13 @@
                   51
                 ],
                 "visibleAtTop": 4,
-                "overlap": 0
+                "overlap": 0,
+                "raised": false,
+                "middle": 466,
+                "buttonTop": 830,
+                "top": null,
+                "foot": "82px",
+                "rowsEnd": 816
               }
             ]
           }
@@ -4173,6 +4838,918 @@
           }
         },
         {
+          "id": "larger: at 320 × 568 (0.1.1), every result's list shows \"Roles\" and two rows, or, raised as far as the middle, \"Roles\" and the first row whole",
+          "ok": true,
+          "detail": {
+            "results": [
+              [
+                150,
+                "blue",
+                true,
+                348,
+                284,
+                2,
+                [
+                  49,
+                  49
+                ]
+              ],
+              [
+                150,
+                "red",
+                true,
+                348,
+                284,
+                2,
+                [
+                  49,
+                  49
+                ]
+              ],
+              [
+                150,
+                "alien",
+                true,
+                348,
+                284,
+                2,
+                [
+                  49,
+                  49
+                ]
+              ],
+              [
+                150,
+                "none",
+                true,
+                348,
+                284,
+                2,
+                [
+                  49,
+                  49
+                ]
+              ],
+              [
+                200,
+                "blue",
+                true,
+                284,
+                284,
+                1,
+                [
+                  51,
+                  87
+                ]
+              ],
+              [
+                200,
+                "red",
+                true,
+                284,
+                284,
+                1,
+                [
+                  51,
+                  87
+                ]
+              ],
+              [
+                200,
+                "alien",
+                true,
+                284,
+                284,
+                1,
+                [
+                  51,
+                  87
+                ]
+              ],
+              [
+                200,
+                "none",
+                true,
+                284,
+                284,
+                1,
+                [
+                  51,
+                  87
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "larger: at 320 × 568 (0.1.1), the list keeps 13 px under the title block, or, raised over its lower lines, never above the middle of the cover",
+          "ok": true,
+          "detail": {
+            "results": [
+              [
+                150,
+                "blue",
+                true,
+                348,
+                284,
+                465.984375,
+                "348px"
+              ],
+              [
+                150,
+                "red",
+                true,
+                348,
+                284,
+                423.984375,
+                "348px"
+              ],
+              [
+                150,
+                "alien",
+                true,
+                348,
+                284,
+                517.86,
+                "348px"
+              ],
+              [
+                150,
+                "none",
+                true,
+                348,
+                284,
+                381.984375,
+                "348px"
+              ],
+              [
+                200,
+                "blue",
+                true,
+                284,
+                284,
+                465.984375,
+                "284px"
+              ],
+              [
+                200,
+                "red",
+                true,
+                284,
+                284,
+                423.984375,
+                "284px"
+              ],
+              [
+                200,
+                "alien",
+                true,
+                284,
+                284,
+                517.86,
+                "284px"
+              ],
+              [
+                200,
+                "none",
+                true,
+                284,
+                284,
+                381.984375,
+                "284px"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "larger: at 320 × 568 with the Largest text the title leaves less than two rows, so the list rises (0.1.1)",
+          "ok": true,
+          "detail": {
+            "results": [
+              [
+                "blue",
+                true,
+                284,
+                465.984375
+              ],
+              [
+                "red",
+                true,
+                284,
+                423.984375
+              ],
+              [
+                "alien",
+                true,
+                284,
+                517.86
+              ],
+              [
+                "none",
+                true,
+                284,
+                381.984375
+              ]
+            ]
+          }
+        },
+        {
+          "id": "larger: at every size and text size, the list ends above \"Return to lobby\" (0.1.1)",
+          "ok": true,
+          "detail": {
+            "results": [
+              [
+                150,
+                "390x844",
+                "blue",
+                728,
+                742
+              ],
+              [
+                150,
+                "390x844",
+                "red",
+                728,
+                742
+              ],
+              [
+                150,
+                "390x844",
+                "alien",
+                728,
+                742
+              ],
+              [
+                150,
+                "390x844",
+                "none",
+                728,
+                742
+              ],
+              [
+                150,
+                "430x932",
+                "blue",
+                816,
+                830
+              ],
+              [
+                150,
+                "430x932",
+                "red",
+                816,
+                830
+              ],
+              [
+                150,
+                "430x932",
+                "alien",
+                816,
+                830
+              ],
+              [
+                150,
+                "430x932",
+                "none",
+                816,
+                830
+              ],
+              [
+                150,
+                "320x568",
+                "blue",
+                500,
+                500
+              ],
+              [
+                150,
+                "320x568",
+                "red",
+                500,
+                500
+              ],
+              [
+                150,
+                "320x568",
+                "alien",
+                500,
+                500
+              ],
+              [
+                150,
+                "320x568",
+                "none",
+                500,
+                500
+              ],
+              [
+                200,
+                "390x844",
+                "blue",
+                728,
+                742
+              ],
+              [
+                200,
+                "390x844",
+                "red",
+                728,
+                742
+              ],
+              [
+                200,
+                "390x844",
+                "alien",
+                728,
+                742
+              ],
+              [
+                200,
+                "390x844",
+                "none",
+                728,
+                742
+              ],
+              [
+                200,
+                "430x932",
+                "blue",
+                816,
+                830
+              ],
+              [
+                200,
+                "430x932",
+                "red",
+                816,
+                830
+              ],
+              [
+                200,
+                "430x932",
+                "alien",
+                816,
+                830
+              ],
+              [
+                200,
+                "430x932",
+                "none",
+                816,
+                830
+              ],
+              [
+                200,
+                "320x568",
+                "blue",
+                468.41,
+                468.41
+              ],
+              [
+                200,
+                "320x568",
+                "red",
+                468.41,
+                468.41
+              ],
+              [
+                200,
+                "320x568",
+                "alien",
+                468.41,
+                468.41
+              ],
+              [
+                200,
+                "320x568",
+                "none",
+                468.41,
+                468.41
+              ],
+              [
+                100,
+                "390x844",
+                "blue",
+                728,
+                742
+              ],
+              [
+                100,
+                "390x844",
+                "red",
+                728,
+                742
+              ],
+              [
+                100,
+                "390x844",
+                "alien",
+                728,
+                742
+              ],
+              [
+                100,
+                "390x844",
+                "none",
+                728,
+                742
+              ],
+              [
+                100,
+                "430x932",
+                "blue",
+                816,
+                830
+              ],
+              [
+                100,
+                "430x932",
+                "red",
+                816,
+                830
+              ],
+              [
+                100,
+                "430x932",
+                "alien",
+                816,
+                830
+              ],
+              [
+                100,
+                "430x932",
+                "none",
+                816,
+                830
+              ],
+              [
+                100,
+                "320x568",
+                "blue",
+                500,
+                500
+              ],
+              [
+                100,
+                "320x568",
+                "red",
+                500,
+                500
+              ],
+              [
+                100,
+                "320x568",
+                "alien",
+                500,
+                500
+              ],
+              [
+                100,
+                "320x568",
+                "none",
+                486,
+                500
+              ]
+            ]
+          }
+        },
+        {
+          "id": "larger: at the Standard text on both development sizes nothing moves: no list raised, and the list ends 82 px above the safe area as in 0.1.0 (0.1.1)",
+          "ok": true,
+          "detail": {
+            "standard": [
+              [
+                "390x844",
+                "blue",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "390x844",
+                "red",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "390x844",
+                "alien",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "390x844",
+                "none",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "430x932",
+                "blue",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "430x932",
+                "red",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "430x932",
+                "alien",
+                false,
+                null,
+                "82px"
+              ],
+              [
+                "430x932",
+                "none",
+                false,
+                null,
+                "82px"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "larger: at the Standard text at 320 × 568 (0.1.1), the list ends 82 px above the safe area, and shows \"Roles\" and two rows, raised where the title leaves less",
+          "ok": true,
+          "detail": {
+            "standard": [
+              [
+                "blue",
+                true,
+                355,
+                354.8,
+                2,
+                486
+              ],
+              [
+                "red",
+                true,
+                355,
+                354.8,
+                2,
+                486
+              ],
+              [
+                "alien",
+                true,
+                355,
+                376.8,
+                2,
+                486
+              ],
+              [
+                "none",
+                false,
+                334.19,
+                321.203125,
+                2,
+                486
+              ]
+            ]
+          }
+        },
+        {
+          "id": "larger: raised, the panel reaches down to \"Return to lobby\" and its rows end 14 px or more above it; not raised, the list ends 14 px or more above it (0.1.1)",
+          "ok": true,
+          "detail": {
+            "results": [
+              [
+                150,
+                "390x844",
+                "blue",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                150,
+                "390x844",
+                "red",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                150,
+                "390x844",
+                "alien",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                150,
+                "390x844",
+                "none",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                150,
+                "430x932",
+                "blue",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                150,
+                "430x932",
+                "red",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                150,
+                "430x932",
+                "alien",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                150,
+                "430x932",
+                "none",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                150,
+                "320x568",
+                "blue",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                150,
+                "320x568",
+                "red",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                150,
+                "320x568",
+                "alien",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                150,
+                "320x568",
+                "none",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                200,
+                "390x844",
+                "blue",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                200,
+                "390x844",
+                "red",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                200,
+                "390x844",
+                "alien",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                200,
+                "390x844",
+                "none",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                200,
+                "430x932",
+                "blue",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                200,
+                "430x932",
+                "red",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                200,
+                "430x932",
+                "alien",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                200,
+                "430x932",
+                "none",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                200,
+                "320x568",
+                "blue",
+                true,
+                468.41,
+                454.41,
+                468.41
+              ],
+              [
+                200,
+                "320x568",
+                "red",
+                true,
+                468.41,
+                454.41,
+                468.41
+              ],
+              [
+                200,
+                "320x568",
+                "alien",
+                true,
+                468.41,
+                454.41,
+                468.41
+              ],
+              [
+                200,
+                "320x568",
+                "none",
+                true,
+                468.41,
+                454.41,
+                468.41
+              ],
+              [
+                100,
+                "390x844",
+                "blue",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                100,
+                "390x844",
+                "red",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                100,
+                "390x844",
+                "alien",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                100,
+                "390x844",
+                "none",
+                false,
+                728,
+                728,
+                742
+              ],
+              [
+                100,
+                "430x932",
+                "blue",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                100,
+                "430x932",
+                "red",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                100,
+                "430x932",
+                "alien",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                100,
+                "430x932",
+                "none",
+                false,
+                816,
+                816,
+                830
+              ],
+              [
+                100,
+                "320x568",
+                "blue",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                100,
+                "320x568",
+                "red",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                100,
+                "320x568",
+                "alien",
+                true,
+                500,
+                486,
+                500
+              ],
+              [
+                100,
+                "320x568",
+                "none",
+                false,
+                486,
+                486,
+                500
+              ]
+            ]
+          }
+        },
+        {
           "id": "refusal: every input it does not know is refused, at every level, and a reveal that does not hold together",
           "ok": true,
           "detail": {
@@ -4273,7 +5850,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4421,7 +5998,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-Dxr_HGfx.js",
+          "source": "assets/index-15DqWXHt.js",
           "line": 1,
           "column": 3717,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4896,7 +6473,7 @@
       {
         "directive": "script-src",
         "blocked": "eval",
-        "source": "assets/index-Dxr_HGfx.js",
+        "source": "assets/index-15DqWXHt.js",
         "line": 1,
         "column": 3717,
         "kind": "known: zod eval probe, caught; the live game bundle has it too"
