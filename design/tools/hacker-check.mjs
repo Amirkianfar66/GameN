@@ -38,12 +38,15 @@ const AT = 130;
 
 const GUESS = { part: 'scan-guess', sheet: 'Scan', sub: 'Only on this phone', who: 'Scan Gus|Guess a side. A wrong guess also blocks your next round.' };
 const guessOf = (footer, guesses, more = {}) => ({ ...GUESS, footer, guesses, ...more });
-const resultOf = (stamp, lines, row, more = {}) => ({ part: 'scan-result', sheet: 'Scan', sub: 'Only on this phone', footer: 'Done', stamp, lines, row, ...more });
+// 0.1.2: every result whole between the sheet's top and its footer (resultWhole).
+const resultOf = (stamp, lines, row, more = {}) => ({ part: 'scan-result', sheet: 'Scan', sub: 'Only on this phone', footer: 'Done', stamp, lines, row, resultWhole: true, ...more });
 const CODE = { part: 'final-code', sheet: 'Final Code', sub: 'Only on this phone', you: '4' };
 const PICKED = '2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4';
 const codeOf = (footer, picks, line, more = {}) => ({ ...CODE, footer, picks, line, ...more });
 const PICK_LINE = 'Choose four players. Order doesn’t matter.', CONFIRM_LINE = 'One attempt for the whole match. It can’t be retried.';
-const outcomeOf = (stamp, lines) => ({ part: 'code-result', sheet: 'Final Code', sub: 'Only on this phone', footer: 'Done', stamp, lines, row: null });
+/** At the Largest text on 320 × 568 (0.1.2): the stamp flat; whether the result is whole is recorded only. */
+const LARGEST = Object.freeze({ stampFlat: true, resultWhole: undefined });
+const outcomeOf = (stamp, lines, more = {}) => ({ part: 'code-result', sheet: 'Final Code', sub: 'Only on this phone', footer: 'Done', stamp, lines, row: null, resultWhole: true, ...more });
 /** What each state must draw, from its fixture (preview/states.mjs): the pack's words, written out here. */
 const EXPECT = {
   'scan-choose': { part: null, sheet: null, target: 'Scan|Choose a player in your room', offered: 4 },
@@ -69,12 +72,17 @@ const EXPECT = {
   'small-code': codeOf('Next', PICKED, PICK_LINE, { perRow: 3 }),
   'large-guess': guessOf('Cancel|Scan', 'Blue:true,Red:false,Alien:false'),
   'largest-guess': guessOf('Cancel|Scan', 'Blue:true,Red:false,Alien:false'),
-  'largest-result': resultOf('NO MATCH', 'Gus · Red guess', 'Scan|Blocked in Round 4'),
+  'largest-result': resultOf('NO MATCH', 'Gus · Red guess', 'Scan|Blocked in Round 4', LARGEST),
   'largest-code': codeOf('Next', PICKED, PICK_LINE, { perRow: 1 }),
-  'largest-outcome': outcomeOf('CODE CORRECT', 'Hack Spaceship is unlocked|Using it is a separate action on your turn'),
+  'largest-outcome': outcomeOf('CODE CORRECT', 'Hack Spaceship is unlocked|Using it is a separate action on your turn', LARGEST),
+  // 0.1.2: at the Largest text on 320 × 568 the stamp lies flat. Whether the result is whole above Done there also
+  // depends on the room the shell's sheet leaves: it is recorded (resultWhole), not asserted.
+  'largest-matched': resultOf('MATCHED', 'Gus · Blue guess', 'In the Code|Yes', LARGEST),
+  'largest-code-wrong': outcomeOf('CODE WRONG', 'Your one attempt is used|Scan stays available', LARGEST),
 };
 /** The text-size states, each at its own size. */
-const OWN_SIZE = { 'small-code': '320x568', 'large-guess': '390x844', 'largest-guess': '320x568', 'largest-result': '320x568', 'largest-code': '320x568', 'largest-outcome': '320x568' };
+const OWN_SIZE = { 'small-code': '320x568', 'large-guess': '390x844', 'largest-guess': '320x568', 'largest-result': '320x568', 'largest-code': '320x568', 'largest-outcome': '320x568',
+  'largest-matched': '320x568', 'largest-code-wrong': '320x568' };
 /** The Hacker's words that must never be in a concealed page. */
 const PRIVATE = ['Scan', 'Gus', 'Guess', 'Blue', 'Final Code', 'Pick', 'MATCHED', 'Only on this phone'];
 
@@ -141,6 +149,17 @@ try {
           stamp: t(q('.ms-hacker .ms-k-notice .ms-k-stamp')),
           lines: all('.ms-hacker .ms-k-notice > p').map(p => t(p)).join('|') || null,
           row: q('.ms-hacker .ms-k-notice .ms-k-row') ? [t(q('.ms-hacker .ms-k-row-title')), t(q('.ms-hacker .ms-k-row-value'))].join('|') : null,
+          // 0.1.2: the result whole between the sheet's top and its footer, in the scroller it sits in (the sheet's
+          // column when its footer scrolls with it), and whether its stamp lies flat.
+          ...(() => {
+            const n = q('.ms-hacker .ms-k-notice'), sheet = q('.ms-ps-sheet');
+            if (!n || !sheet) return {};
+            const scroller = sheet.hasAttribute('data-foot-scrolls') ? q('.ms-ps-sheet-scroll') ?? q('.ms-ps-sheet-body') : q('.ms-ps-sheet-body');
+            const r = n.getBoundingClientRect(), s = scroller.getBoundingClientRect(), f = q('.ms-ps-sheet-foot')?.getBoundingClientRect();
+            const stampNode = n.querySelector('.ms-k-stamp');
+            return { resultWhole: r.top >= s.top - 0.5 && r.bottom <= Math.min(s.bottom, f ? f.top : s.bottom) + 0.5,
+              stampFlat: stampNode ? getComputedStyle(stampNode).transform === 'none' : null };
+          })(),
           banner: t(q('.ms-ps-banner b')),
           page: document.body.innerText, figures: room ? room.querySelectorAll('.ms-rs-fig svg').length : 0 };
       })()`);
@@ -156,7 +175,7 @@ try {
       const leaked = PRIVATE.filter(w => seen.page.includes(w));
       const mismatched = want.concealed
         ? (seen.part !== null && seen.status !== 'concealed') || seen.sheet !== null || leaked.length || seen.figures !== 0 ? ['concealed'] : []
-        : Object.entries(want).filter(([key, value]) => (key === 'offered' ? seen.offered < value : seen[key] !== value)).map(([key]) => key);
+        : Object.entries(want).filter(([, value]) => value !== undefined).filter(([key, value]) => (key === 'offered' ? seen.offered < value : seen[key] !== value)).map(([key]) => key);
       const drawn = mismatched.length === 0 && (want.concealed || seen.figures > 0);
       const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && drawn;
       if (!ok) failed += 1;

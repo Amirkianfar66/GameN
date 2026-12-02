@@ -86,6 +86,9 @@ export const HACKER_STATES = Object.freeze({
   'largest-result': { ...resultState('Largest text · no match', '56-like', { guess: 'Red', matched: false, blockedRound: 4 }), sizes: ['320x568'], text: 200 },
   'largest-code': { ...codeState('Largest text · the Code as a list of whole names', '56-like', { step: 'pick' }), sizes: ['320x568'], text: 200 },
   'largest-outcome': { ...outcomeState('Largest text · Code correct', '56-like', true), sizes: ['320x568'], text: 200 },
+  // 0.1.2: the compact form (sheet 56's rule for results): each result whole above the footer at the Largest text.
+  'largest-matched': { ...resultState('Largest text · matched, in the Code', '56-like', { guess: 'Blue', matched: true, inCode: true }), sizes: ['320x568'], text: 200 },
+  'largest-code-wrong': { ...outcomeState('Largest text · Code wrong', '56-like', false), sizes: ['320x568'], text: 200 },
 });
 
 /** The pack's frame each state is compared with (screens-more.mjs scan() and code()). */

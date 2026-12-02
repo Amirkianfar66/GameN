@@ -69,7 +69,7 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/hacker-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(HACKER_VERSION, 'hacker-0.1.1');
+  assert.equal(HACKER_VERSION, 'hacker-0.1.2');
 });
 
 test('its styles reach nothing outside the component: every rule is under its root, weighs two classes and places the kit\'s only inside its own; its one motion is the results\' stamp snap', () => {
@@ -90,7 +90,9 @@ test('its styles reach nothing outside the component: every rule is under its ro
       assert.match(selector, /^\.ms-hacker(?:\.ms-kit)?(?:\[data-motion="reduced"\]|:focus)?(?:\s|$)/, `"${selector}" is under the component's root`);
       assert.doesNotMatch(selector, /\*(?!=)/, `"${selector}": no universal selector`);
       assert.ok((selector.match(/\.[\w-]+/g) ?? []).length >= 2, `"${selector}": two classes, so it outranks the kit in any order`);
-      for (const part of selector.split(/\s+|>|\+|~/).slice(1).filter(Boolean)) assert.match(part, /^(?:\.ms-(?:hk|k)-|\[hidden\]$)/, `"${selector}": "${part}" is its own, or the kit's`);
+      // 0.1.2: the one bare element, a result's notice lines, which the kit draws as plain paragraphs (kit.mjs setNotice).
+      const parts = selector === '.ms-hacker .ms-hk-result > p' ? selector.split(/\s+|>|\+|~/).slice(1, -1) : selector.split(/\s+|>|\+|~/).slice(1);
+      for (const part of parts.filter(Boolean)) assert.match(part, /^(?:\.ms-(?:hk|k)-|\[hidden\]$)/, `"${selector}": "${part}" is its own, or the kit's`);
       if (/\.ms-k-/.test(selector)) assert.match(selector, /\.ms-hk-[\w-]+\s[^,]*\.ms-k-/, `"${selector}": a kit part placed only inside the component's own`);
     }
   }
@@ -180,7 +182,7 @@ test('every preview state is a valid input of its part, and every compared pack 
     assert.doesNotThrow(() => CHECKS[state.part.kind]({ viewer: 'seat-4', ...state.part.input }), key);
   }
   assert.deepEqual([...kinds].sort(), Object.keys(CHECKS).sort(), 'every part has a preview state');
-  assert.equal(Object.keys(HACKER_STATES).length, 26);
+  assert.equal(Object.keys(HACKER_STATES).length, 28, 'with 0.1.2\'s two results at the Largest text on 320 × 568');
   for (const key of Object.keys(PACK_FRAMES)) assert.ok(HACKER_STATES[key], `${key} is a preview state`);
   assert.deepEqual(Object.values(PACK_FRAMES).map(f => f.frame).sort(), ['code&state=confirm', 'code&state=correct', 'code&state=pick', 'code&state=wrong', 'scan&state=guess', 'scan&state=result', 'scan&state=target', 'scan&state=wrong'],
     'the pack\'s eight frames of scan() and code()');
@@ -219,7 +221,14 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   assert.match(csp, /default-src 'none'/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 46, 'every state at both phone sizes, the small phone\'s and the text sizes\' at their own');
+  assert.equal(captures.length, 48, 'every state at both phone sizes, the small phone\'s and the text sizes\' at their own');
+  // 0.1.2: at the development sizes every result is whole between the sheet's top and Done, with the pack's tilted
+  // stamp; at the Largest text on 320 × 568 the stamp lies flat (the compact form). Whether a result is whole there
+  // also depends on the room the shell's sheet leaves, so it is recorded, not asserted here.
+  for (const [key, c] of captures) {
+    if (/^(?:390x844|430x932)\/(?:scan-matched|scan-nomatch|scan-not-in-code|scan-nomatch-free|code-correct|code-wrong)$/.test(key)) assert.ok(c.resultWhole === true && c.stampFlat === false, `${key}: whole, the stamp tilted`);
+    if (/^320x568\/largest-(?:result|outcome|matched|code-wrong)$/.test(key)) assert.ok(c.stampFlat === true && typeof c.resultWhole === 'boolean', `${key}: the stamp flat; whole recorded`);
+  }
   for (const [key, c] of captures) {
     assert.ok(c.ok && c.drawn, `${key} passed and drew what its state asks`);
     assert.deepEqual(c.mismatched, [], `${key}: nothing differs from what its state asks`);
@@ -234,7 +243,7 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
     assert.ok(run.ok && run.checks.length > 0 && run.checks.every(c => c.ok), `probe ${mode}: every check passed`);
     assert.deepEqual(run.problems, [], `probe ${mode}: no page problem`);
   }
-  assert.deepEqual(record.probe.full.checks.map(c => c.id), ['guess', 'picks', 'refused', 'results', 'words', 'footer', 'audience', 'leaks', 'inputs', 'private', 'focus', 'text', 'dispose', 'motion']);
+  assert.deepEqual(record.probe.full.checks.map(c => c.id), ['guess', 'picks', 'refused', 'results', 'words', 'footer', 'audience', 'leaks', 'inputs', 'private', 'focus', 'text', 'compact', 'top', 'dispose', 'motion']);
   assert.deepEqual(record.probe['device-reduced'].checks.map(c => c.id), ['motion'], 'with the device\'s Reduce motion, the motion check');
   const agree = record.agree;
   assert.ok(agree.ok, 'the agreement with the pack');

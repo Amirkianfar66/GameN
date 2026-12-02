@@ -20,10 +20,16 @@
 // the console, the layout or a callback but onGuess and onPick. The guesses are kept by their place, not their
 // side. A cell's accessible name is the pack's ("Player 2, Ben, Pick 1"), but read from words in the page
 // (aria-labelledby, visually hidden), so the pick is in no attribute's value.
+//
+// 0.1.2 (the Lead, 1 December 2026, the 200 % findings on #340): a result opens at its top, its outcome first,
+// wherever the step before had scrolled the sheet; and on a small phone at a large text size (the part under 14 of
+// its own em, as sheet 56 has it for the vote's results) the stamp steps aside into a flat headline that stops
+// growing at 30 px, with tighter spacing, so the scan's answer and the Code's "Scan stays available" are not cut
+// by the footer at 320 × 568 and the Largest text. (An earlier local 0.1.2, the registered note, was dropped.)
 
 import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 
-export const HACKER_VERSION = 'hacker-0.1.1';
+export const HACKER_VERSION = 'hacker-0.1.2';
 /** The sides a guess may take: the contract's PlanetFaction, in the pack's order. */
 export const SIDES = Object.freeze(['Blue', 'Red', 'Alien']);
 /**
@@ -332,7 +338,23 @@ function paintResult(ctx, holder, props, row) {
     if (!holder.row) { holder.row = kit.row(row); holder.list = kit.list(holder.row); } else kit.setRow(holder.row, row);
   } else holder.list = holder.row = null;
   const next = { ...props, extra: holder.list };
-  if (!holder.notice) { holder.notice = kit.notice(next); holder.notice.classList.add('ms-hk-result'); root.prepend(holder.notice); } else kit.setNotice(holder.notice, next);
+  if (!holder.notice) {
+    holder.notice = kit.notice(next); holder.notice.classList.add('ms-hk-result'); root.prepend(holder.notice);
+    showTop(ctx, holder.notice);
+  } else kit.setNotice(holder.notice, next);
+}
+/**
+ * A result opens at its top (0.1.2): the scroller it sits in, the sheet's, shows the outcome first, whatever the step
+ * before had scrolled to (the guess's sides, the Code's Submit). Only that one scroller moves.
+ */
+function showTop({ doc, root }, node) {
+  const win = doc.defaultView;
+  for (let n = root.parentElement; n; n = n.parentElement) {
+    if (!/auto|scroll/.test(win.getComputedStyle(n).overflowY) || n.scrollHeight <= n.clientHeight) continue;
+    const above = node.getBoundingClientRect().top - n.getBoundingClientRect().top;
+    if (above < 0 || above > n.clientHeight / 2) n.scrollTop = Math.max(0, n.scrollTop + above);
+    return;
+  }
 }
 const emptyResult = holder => { holder.notice?.remove(); holder.notice = holder.list = holder.row = null; };
 

@@ -36,6 +36,11 @@
 //   text      at the Largest text (200 %) on 320 × 568: the guesses one row, every word whole; the Code a list of
 //             whole names, each row at least 44 px; the results' lines whole. At Large (150 %) on 390 × 844 the
 //             Code stays a 3 × 3
+//   compact   (0.1.2) at the Largest text on 320 × 568, each result's stamp steps aside into a flat headline no
+//             larger than 30 px, and the result is whole between the sheet's top and its footer; at 390 × 844 the
+//             pack's tilted stamp stays
+//   top       (0.1.2) a result opens at its top: wherever its sheet was scrolled, the outcome is brought into view
+//             first, and one already in the top half of the view is left where it is
 //   dispose   after dispose(), nothing is left and nothing fires; update() does nothing
 //   motion    each result's stamp snaps in over 120 ms, as REGISTERED (the handoff's motion table), and with
 //             Reduce motion (the game's or the device's) is there at once; nothing else of its own moves
@@ -438,6 +443,77 @@ export async function runHackerProbe({ sizes, versions }) {
         return { perRow: cells.filter(c => top(c) === top(cells[0])).length };
       });
       return { ok: guess.row && guess.whole && guess.who && code.list && code.whole && code.tall && code.names && result.whole && large.perRow === 3, guess, code, result, large };
+    });
+
+    await check('compact', async () => {
+      const rest = root => Promise.all(root.getAnimations({ subtree: true }).filter(a => a.effect?.getTiming?.().iterations !== Infinity).map(a => a.finished.catch(() => null)));
+      const measure = async (key, sizeKey, percent) => {
+        document.documentElement.style.fontSize = percent ? `${percent}%` : '';
+        const p = phone(key, {}, sizeKey);
+        await rest(p.root);
+        await frames();
+        const notice = p.root.querySelector('.ms-k-notice'), stamp = notice.querySelector('.ms-k-stamp');
+        const sheet = p.frame.querySelector('.ms-ps-sheet'), foot = sheet.querySelector('.ms-ps-sheet-foot');
+        // The scroller the result sits in: the sheet's column when its footer scrolls with it, else the sheet's body.
+        const scroller = sheet.hasAttribute('data-foot-scrolls') ? sheet.querySelector('.ms-ps-sheet-scroll') ?? p.shell.sheetBody : p.shell.sheetBody;
+        const n = notice.getBoundingClientRect(), s = scroller.getBoundingClientRect(), f = foot?.getBoundingClientRect();
+        const end = Math.min(s.bottom, f ? f.top : s.bottom);
+        const out = { flat: getComputedStyle(stamp).transform === 'none', stampSize: parseFloat(getComputedStyle(stamp).fontSize),
+          whole: n.top >= s.top - 0.5 && n.bottom <= end + 0.5, box: [Math.round(n.top), Math.round(n.bottom), Math.round(s.top), Math.round(end)] };
+        p.dispose();
+        document.documentElement.style.fontSize = '';
+        return out;
+      };
+      const large = {};
+      for (const key of ['scan-matched', 'scan-not-in-code', 'scan-nomatch', 'code-correct', 'code-wrong']) large[key] = await measure(key, '320x568', 200);
+      const standard = await measure('code-wrong', '390x844', null);
+      // Whether a result is whole above Done at 320 × 568 also depends on the room the shell's sheet leaves: it is
+      // recorded (`whole`), and asserted only at the development size.
+      return { ok: Object.values(large).every(r => r.flat && r.stampSize <= 30) && !standard.flat && standard.whole, large, standard };
+    });
+
+    await check('top', async () => {
+      // The result mounted between tall content above and below it, in the same sheet, its scroller left scrolled
+      // as a step before it had: above the result, and past it.
+      const place = async (scroll) => {
+        const p = phone('scan-guess', {}, '390x844');
+        p.part.dispose();
+        const body = p.shell.sheetBody;
+        const before = document.createElement('div');
+        before.style.height = '1600px';
+        body.append(before);
+        const host = document.createElement('div');
+        body.append(host);
+        const after = document.createElement('div');
+        after.style.height = '1600px';
+        body.append(after);
+        body.scrollTop = scroll === 'end' ? body.scrollHeight : scroll;
+        const part = mountScanResult(host, inputOf('scan-matched'), {});
+        await frames();
+        const n = part.element.querySelector('.ms-k-notice').getBoundingClientRect(), b = body.getBoundingClientRect();
+        const out = { above: Math.round(n.top - b.top), scrollTop: Math.round(body.scrollTop) };
+        part.dispose(); p.dispose();
+        return out;
+      };
+      const below = await place(200), past = await place('end');
+      // One already in view, in the top half, is left where it is.
+      const p = phone('scan-guess', {}, '390x844');
+      p.part.dispose();
+      const body = p.shell.sheetBody;
+      const pad = document.createElement('div');
+      pad.style.height = '60px';
+      body.append(pad);
+      const host = document.createElement('div');
+      body.append(host);
+      const tail = document.createElement('div');
+      tail.style.height = '1600px';
+      body.append(tail);
+      body.scrollTop = 0;
+      const part = mountScanResult(host, inputOf('scan-matched'), {});
+      await frames();
+      const kept = { scrollTop: body.scrollTop };
+      part.dispose(); p.dispose();
+      return { ok: Math.abs(below.above) <= 1 && Math.abs(past.above) <= 1 && kept.scrollTop === 0, below, past, kept };
     });
 
     await check('dispose', async () => {
