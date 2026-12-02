@@ -6,6 +6,43 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 2 December 2026: the beta is for recent iPhones, and small phones come after it
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 13:30 UTC). The Gameplay UI builder had just asked the owner about the Hacker's results on small phones at the largest text.
+
+The owner, word for word:
+
+> I already talked with you today we just build the beta game which support recently iphones, but the agent ask me about small phones which is the concern of after beta or current version make it clear for all of agents we are not focusing currently on different size screen
+
+**What it decides:**
+- **The beta game is for recent iPhones.** Designer designs and checks for them at three sizes:
+  - 402 × 742, the owner's phone, first;
+  - 390 × 844;
+  - 430 × 932.
+- **Small phones come after the beta.**
+  - Builders don't build, check or hold work for them, and don't ask the owner about them.
+  - The 320 × 568 sets at the Largest text are no longer gates for the beta.
+  - What's already built for small phones stays; nothing is taken out.
+- **As the Lead reads it,** this is about screen sizes. The text sizes already built stay as they are.
+- **Who was told:**
+  - the Rooms, Gameplay UI, Bars & Icons and Motion & Cinematics builders;
+  - Integration, [on #343](https://github.com/Amirkianfar66/GameN/pull/343#issuecomment-7346925002).
+
+**The same day, in the Gameplay UI builder's chat** (about 13:25 UTC, relayed to the Lead by that builder). The builder had asked about two of the four changes on the Lead's page [Test Game Design Changes](https://claude.ai/artifact/Dd4LMsXvm1aMAfSyTGLfvq). The owner, word for word:
+
+> I approved both
+
+**What it approves:**
+- **The Engineer's capture words** (the page's item 3). They depart from sheets 29.1 and 29.2, which name the room:
+  - "Captured now: the 3 players in the other room. Their navigation weight is removed this round. Only you are told."
+  - when no one was there, "Captured now: no one was in the other room. Only you are told."
+  - the time lines "Captured · Round N" and, for the Clone, "Active now · Round N".
+- **The Hacker's compact results** (the page's item 4). With large text, a result's stamp becomes a flat headline, as sheet 56's rule does for vote results. It departs from sheet 42.
+
+**Still open on that page:**
+- Item 1: the round Vote button keeps its look while a watcher's ballot is open. This departs from sheet 36.
+- Item 2: the Hospital keypad keys get a visible edge.
+
 ## 30 November 2026: the painted rooms go into the game, and the test game waits for everything agreed
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 15:12 UTC).
