@@ -4,6 +4,7 @@ import { comicAssetsPlugin } from './comic-assets.mjs';
 import { planetLibraryAssetsPlugin } from './build/planet-library-art.mjs';
 import { crewDrawingAssetsPlugin } from '../../../scripts/crew-drawing-art.mjs';
 import { pregameAssetsPlugin } from '../../../scripts/pregame-art-release.mjs';
+import { roomDrawingAssetsPlugin } from '../../../scripts/room-drawing-release.mjs';
 import { foodSupplyAssetsPlugin } from '../../../scripts/food-supply-art.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
@@ -18,7 +19,7 @@ export default {
   // All Firebase services must register with the client SDK's one app factory.
   // Admin dependencies can otherwise contribute another hoisted @firebase/app.
   resolve: { dedupe: ['@firebase/app'] },
-  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), {
+  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), roomDrawingAssetsPlugin(repositoryRoot), {
     name: 'hosted-preview-source-boundary',
     transform(_code, id) {
       const path = id.split('?')[0];

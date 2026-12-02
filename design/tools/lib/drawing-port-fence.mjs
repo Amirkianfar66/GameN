@@ -149,6 +149,12 @@ export function readDrawingPolicy(root) {
   if (next) {
     if (!connection) throw Error('Next-wave phone drawing parent is missing');
     policy.metadataFiles = { ...policy.metadataFiles, ...next.metadataFiles };
+    // A named successor may update a registered builder's bytes while retaining its full dependency fence.
+    for (const [path, digest] of Object.entries(next.buildHashes ?? {})) {
+      if (!Object.hasOwn(policy.buildFiles, path) || !/^[a-f0-9]{64}$/.test(digest))
+        throw Error('A next-wave drawing builder needs an existing registration and an exact hash');
+      policy.buildFiles[path] = {...policy.buildFiles[path], sha256: digest};
+    }
   }
   return policy;
 }
