@@ -19,7 +19,7 @@ import {FRAME} from '../scene-drawing/body.mjs';
 import {INJURED} from '../scene-drawing/gestures.mjs';
 import {outfitFor} from '../scene-drawing/wardrobe.mjs';
 import {mountRoomScene,roomSceneFrame,roomScenePlaces,ROOM_SCENE_DEFAULTS} from '../../../../design/phone-ui/components/room-scene/room-scene.mjs';
-import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomScenePeople,roomSceneStatus} from './room-scene-input.mjs';
+import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
 import {connectShellLifecycle,createServerClock,ownPersonSeen,phaseClosed,shellFocusOrder,shellHandlers,shellHostSheet,shellInput,shellHeldEnter,shellOpenerKeeps,shellRuns,shellSheetEntered,shellSheetFocus,shellStatus,SHELL_SHEET_TITLE} from './shell-input.mjs';
 import {mountActionCheck,mountActions,mountAfterRegister,mountOutcomeUnknown,mountPassNote,mountTargetList} from '../../../../design/phone-ui/components/actions/actions.mjs';
@@ -116,7 +116,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // The shell's state here: its last input, the frame of its open sheet, the board's List, the round last seen
  // live (the reconnecting bar names it), a toast (kept, so it shows its whole time once), its layout, and the
  // model painted before this one (a phase that closed under an open choice is told from the two: phaseClosed()).
- let shellKey=null,shellFrame=null,listOpen=false,listKey=null,lastRound=null,ownSeen=null,seenVersions=null,toast=null,shellRunning=true,shellLayout=null,choosing=false,opener=null,before=null,sheetWas=null,sheetNow=null,sheetEntered=false,confirmWas=false,pressed=null;
+ let shellKey=null,shellFrame=null,listOpen=false,listKey=null,lastRound=null,ownSeen=null,seenVersions=null,toast=null,shellRunning=true,shellStage=null,choosing=false,opener=null,before=null,sheetWas=null,sheetNow=null,sheetEntered=false,confirmWas=false,pressed=null;
  // The match's trusted server time (G18), observed on each model: the round stamp's clock, with shell-input.mjs roundStart().
  const serverClock=createServerClock({monotonic:()=>win.performance.now()});
  // Actions (release 3): this phone's own pick in its action (actions-input.mjs actionsFlow), and the part mounted
@@ -229,7 +229,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   openList:()=>{calm();listOpen=true;render(controller.getModel());},
   closeList:()=>{calm();listOpen=false;render(controller.getModel());},
   reconnect:()=>reconnect?.(),
-  layout:next=>{shellLayout=next;render(controller.getModel());},
+  layout:()=>render(controller.getModel()),
   // `pressed` is the shell control pressed in this task: it is gone again before anything else can open a sheet.
   opened:detail=>{opener=detail;pressed=detail;queueMicrotask(()=>{if(pressed===detail)pressed=null;});},
   focusReturn:ended=>focusBack(ended),
@@ -412,8 +412,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  function closeScene(){if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
  function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else scene.suspend();}}
  function paintScene(){
-  // The room area is the shell's stage (layout().stage, kept current by onLayout).
-  const shown=shellLayout?.stage??shell.layout()?.stage,size={width:shown?.width??allLayouts.width,height:shown?.height??allLayouts.stageHeight};
+  const size=shellStage??{width:allLayouts.width,height:allLayouts.stageHeight};
   const input=roomSceneInput(model,{room:currentRoom,size,dark:blackout.sample()?.dark===true,reducedMotion:reduced(),interactive:!foodSurface.active,artReady:roomSceneArtReady(document.documentElement.dataset),monotonic:()=>win.performance.now(),flow});
   // The pack hides the room's own control under a docked sheet (the shell's handoff, "A sheet").
   if(shellFrame)input.control=null;
@@ -656,20 +655,23 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   // The bars' heights and the stage come from the shell: its layout() is measured after the update above. The
   // private talk's two buttons cover the stage's foot, which the board's layout keeps clear.
   const shellBars=shell.layout()??{size:{width:win.innerWidth,height:win.innerHeight},bars:{top:0,bottom:0},covered:{bottom:0}};
+  shellStage=shellBars.stage??null;
+  // A collapsed stage can report zero through onLayout. Preserve the room mount and its held frame until it has a box.
+  const roomWaitingForLayout=shellStage&&!(shellStage.width>0&&shellStage.height>0)&&wantsRoomScene({surface:model.surface,view:sceneMode,room:currentRoom});
   const top=shellBars.bars.top,bottom=Math.max(shellBars.bars.bottom,shellBars.covered.bottom);
   root.style.setProperty('--phone-top',`${top}px`);
   // Keep this coordinate-only cache through conceal/reconnect. Fresh phase data or
   // disposal retires it; no people, names, identities or private selections enter it.
-  allLayouts=model.playerCount?blackoutGeometry.read(model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId:null,()=>phoneLayouts({width:shellBars.size.width,height:shellBars.size.height,top,nav:bottom},model.playerCount)):null;
+  allLayouts=model.playerCount&&!roomWaitingForLayout?blackoutGeometry.read(model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId:null,()=>phoneLayouts({width:shellBars.size.width,height:shellBars.size.height,top,nav:bottom},model.playerCount)):null;
   if(allLayouts)root.style.setProperty('--phone-top',`${allLayouts.top}px`);
   layout=allLayouts?.[sceneMode]??null;
   // While the model withholds the room (hidden, or reconnecting) a mounted scene stays and takes only its
   // status: its frame, held through a Blackout window, survives, as the board's coordinate cache does.
-  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits}),nextScene=!['none','dispose'].includes(step);
+  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||roomWaitingForLayout}),nextScene=!['none','dispose'].includes(step);
   if(nextScene!==sceneOn){sceneOn=nextScene;retireBoardPaint();if(!sceneOn)closeScene();}
   if(step==='remount'){closeScene();retireBoardPaint();}
   if(step==='status'){const status=roomSceneStatus(model);if(sceneInput!==`viewless:${status}`){sceneInput=`viewless:${status}`;scene.update({status});}}
-  sceneHost.hidden=!sceneOn||foodSurface.exclusive;holder.style.pointerEvents=sceneOn?'none':'';syncSceneActivity();
+  sceneHost.hidden=!sceneOn||foodSurface.exclusive||roomWaitingForLayout;holder.style.pointerEvents=sceneOn?'none':'';syncSceneActivity();
   holder.hidden=model.concealed||foodSurface.exclusive||!layout?.fits;stage.inert=foodSurface.exclusive;
   if(layout?.fits){
    holder.style.height=`${layout.contentHeight}px`;holder.style.width=`${allLayouts.width}px`;targets.style.width=`${allLayouts.width}px`;targets.style.height=`${layout.contentHeight}px`;stage.dataset.view=sceneMode;
