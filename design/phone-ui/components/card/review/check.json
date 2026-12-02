@@ -1,0 +1,1744 @@
+{
+  "tool": "design/tools/card-check.mjs",
+  "component": "design/phone-ui/components/card",
+  "sourceCommit": "d25d702112508117011394a5a8cd0d3278178b84",
+  "sourceClean": true,
+  "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
+  "headers": [
+    {
+      "key": "Cache-Control",
+      "value": "no-store"
+    },
+    {
+      "key": "Content-Security-Policy",
+      "value": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/"
+    },
+    {
+      "key": "X-Content-Type-Options",
+      "value": "nosniff"
+    },
+    {
+      "key": "X-Frame-Options",
+      "value": "DENY"
+    },
+    {
+      "key": "Referrer-Policy",
+      "value": "no-referrer"
+    },
+    {
+      "key": "X-Robots-Tag",
+      "value": "noindex, nofollow"
+    },
+    {
+      "key": "Permissions-Policy",
+      "value": "camera=(), microphone=(), geolocation=()"
+    }
+  ],
+  "headersSha256": "424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb",
+  "voyageAt": 130,
+  "captures": {
+    "390x844/card": {
+      "file": "design/phone-ui/components/card/review/390x844-card.jpg",
+      "sha256": "83c83e8d7b95149a0a2ad87bab8d99f7d80a13c34e7cd165e830d2b03fe62401",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 478,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Two shared injections",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "430x932/card": {
+      "file": "design/phone-ui/components/card/review/430x932-card.jpg",
+      "sha256": "23c316b0e58bfed9390aec19cd695dbb43ae8d6cba6fda025f9167c1329f612c",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 566,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Two shared injections",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "390x844/knowledge-hacker": {
+      "file": "design/phone-ui/components/card/review/390x844-knowledge-hacker.jpg",
+      "sha256": "bd4afc1aa8fefe1b51ed771673a99f2151a01c8faad01d3f95d9e0dfdf05c047",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [
+        "Undercover",
+        "Round 2 · Player 7"
+      ],
+      "label": "Scans",
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Undercover",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/knowledge-hacker": {
+      "file": "design/phone-ui/components/card/review/430x932-knowledge-hacker.jpg",
+      "sha256": "c930316d0fcb5fa1ee3cafe69a3ea5f2fd227748fcb3900138c8e43f80720ef5",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [
+        "Undercover",
+        "Round 2 · Player 7"
+      ],
+      "label": "Scans",
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Undercover",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/resources": {
+      "file": "design/phone-ui/components/card/review/390x844-resources.jpg",
+      "sha256": "f6f12a9f8fdb72791ec501963a0e7cbcaa3996b19ac5524143fc1a8fa26b123b",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "resources",
+      "card": null,
+      "back": null,
+      "open": "Resources",
+      "local": true,
+      "rows": [
+        "Weapons",
+        "Role Action",
+        "Move",
+        "Shared injections",
+        "Promises"
+      ],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Weapons",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/resources": {
+      "file": "design/phone-ui/components/card/review/430x932-resources.jpg",
+      "sha256": "15e16c71f8d1a865735c25b6cbbe5091f48d15c7a60f2b235458d6266071673e",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "resources",
+      "card": null,
+      "back": null,
+      "open": "Resources",
+      "local": true,
+      "rows": [
+        "Weapons",
+        "Role Action",
+        "Move",
+        "Shared injections",
+        "Promises"
+      ],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Weapons",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/hidden": {
+      "file": "design/phone-ui/components/card/review/390x844-hidden.jpg",
+      "sha256": "aa05aab9eea100757ffe75fde7cfd082ab4de9018c5f312c568e920a9e3ccd8b",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "hidden",
+      "card": null,
+      "back": "Hidden",
+      "open": null,
+      "local": null,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 336,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/hidden": {
+      "file": "design/phone-ui/components/card/review/430x932-hidden.jpg",
+      "sha256": "c5d2c509571581fa52c24ecd9682f3c075df17c4b803e08625c0f59842fb1f25",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "hidden",
+      "card": null,
+      "back": "Hidden",
+      "open": null,
+      "local": null,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 336,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/knowledge-empty": {
+      "file": "design/phone-ui/components/card/review/390x844-knowledge-empty.jpg",
+      "sha256": "0f0a44939dc26f5d9212e422c1211a64905a5cd71bbfe265bad5d5efeea97375",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "You have no knowledge of other players.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/knowledge-empty": {
+      "file": "design/phone-ui/components/card/review/430x932-knowledge-empty.jpg",
+      "sha256": "edb174fcac1d873a42724fa9763202d763ae0a989c630c4b3d44f4c6b93a7e14",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "You have no knowledge of other players.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/knowledge-insider": {
+      "file": "design/phone-ui/components/card/review/390x844-knowledge-insider.jpg",
+      "sha256": "1574aab6748b80c8c8c6c48c1836899130f8a5d625a2e9a73e10932392a526be",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [
+        "Unmapped trio"
+      ],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/knowledge-insider": {
+      "file": "design/phone-ui/components/card/review/430x932-knowledge-insider.jpg",
+      "sha256": "73d45c717c9c1b3f15c0b43c7d8d517572dbf72ed681ce6e4c41445e49c687c2",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [
+        "Unmapped trio"
+      ],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/card-hacker": {
+      "file": "design/phone-ui/components/card/review/390x844-card-hacker.jpg",
+      "sha256": "e7e632731c9fbcb82c3d7bb8258f2050cf04d028e01d51c4872ed613d0900e1a",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "HACKER",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 478,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-hacker.held.svg"
+      ],
+      "problems": []
+    },
+    "430x932/card-hacker": {
+      "file": "design/phone-ui/components/card/review/430x932-card-hacker.jpg",
+      "sha256": "7b4a786be73ff4a035b77f9e6152a65ac5b9cefaf14d28ad8090581fc5e2d50e",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "HACKER",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 566,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-hacker.held.svg"
+      ],
+      "problems": []
+    },
+    "390x844/stale": {
+      "file": "design/phone-ui/components/card/review/390x844-stale.jpg",
+      "sha256": "3dba992599625bf040ba3c8d7f2e9de013b04c069b3959b536a2b2fa29266e21",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": "Connection lost",
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 402,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Two shared injections",
+        "Your role"
+      ],
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "430x932/stale": {
+      "file": "design/phone-ui/components/card/review/430x932-stale.jpg",
+      "sha256": "06421a0e02e0643950dd91cebbe27296a9371f4bfc814a2ac46d99be52c17eea",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": "Connection lost",
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 504,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Two shared injections",
+        "Your role"
+      ],
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "390x844/concealed": {
+      "file": "design/phone-ui/components/card/review/390x844-concealed.jpg",
+      "sha256": "649dbe13ae4e54b8e322e001f19dbe58ec7d4567d1b6f3d698305dafd1fa2a64",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": null,
+      "card": null,
+      "back": null,
+      "open": null,
+      "local": null,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": null,
+      "guide": null,
+      "guideInView": false,
+      "place": null,
+      "scrolls": false,
+      "figures": 0,
+      "leaked": [],
+      "art": [],
+      "problems": []
+    },
+    "430x932/concealed": {
+      "file": "design/phone-ui/components/card/review/430x932-concealed.jpg",
+      "sha256": "445de7686b89b61f0258ed6ccec3ddc72b3d488b1cc35495ca0932aff73c1839",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": null,
+      "card": null,
+      "back": null,
+      "open": null,
+      "local": null,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": null,
+      "guide": null,
+      "guideInView": false,
+      "place": null,
+      "scrolls": false,
+      "figures": 0,
+      "leaked": [],
+      "art": [],
+      "problems": []
+    },
+    "320x568/large-card-150": {
+      "file": "design/phone-ui/components/card/review/320x568-large-card-150.jpg",
+      "sha256": "b68734c4a8f234c9ba007452ffccd594dd618b731cd13503846237be54d7914a",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 240,
+      "scrolls": true,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-card": {
+      "file": "design/phone-ui/components/card/review/320x568-large-card.jpg",
+      "sha256": "0470d3990d561e015cb7ec9192848eda820d4305f5c25cf71d75ea0b9526af03",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 240,
+      "scrolls": true,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-knowledge": {
+      "file": "design/phone-ui/components/card/review/320x568-large-knowledge.jpg",
+      "sha256": "999946313aa7aaf973b25a406225aee1071761618d46c576941641791ab0f69c",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "knowledge",
+      "card": null,
+      "back": null,
+      "open": "Knowledge",
+      "local": true,
+      "rows": [
+        "Undercover",
+        "Round 2 · Player 7"
+      ],
+      "label": "Scans",
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": true,
+      "figures": 4,
+      "leaked": [
+        "Undercover",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-resources": {
+      "file": "design/phone-ui/components/card/review/320x568-large-resources.jpg",
+      "sha256": "1f5d4c221b8807985c82c320381ebd8155fb8bb70807fee029249b12d630c304",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "resources",
+      "card": null,
+      "back": null,
+      "open": "Resources",
+      "local": true,
+      "rows": [
+        "Weapons",
+        "Role Action",
+        "Move",
+        "Shared injections",
+        "Promises"
+      ],
+      "label": null,
+      "note": null,
+      "banner": null,
+      "sheet": "Your role",
+      "guide": null,
+      "guideInView": false,
+      "place": 0,
+      "scrolls": true,
+      "figures": 4,
+      "leaked": [
+        "Weapons",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/card-guide": {
+      "file": "design/phone-ui/components/card/review/390x844-card-guide.jpg",
+      "sha256": "308be46a4e4afd54e8922b77aded1bb7efccb69674ba1f9049f01ede5d8d5775",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "guideInView": true,
+      "place": 411.36,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Two shared injections",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "430x932/card-guide": {
+      "file": "design/phone-ui/components/card/review/430x932-card-guide.jpg",
+      "sha256": "5fd731fc11c81374c70092dd4b9bb24d1ac8424eca35aad4b2c8bc92c55cdb4d",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "guideInView": true,
+      "place": 499.36,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Two shared injections",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "390x844/card-guide-hacker": {
+      "file": "design/phone-ui/components/card/review/390x844-card-guide-hacker.jpg",
+      "sha256": "6945482e1c877a1e644f10527e68bd52f0d82046c55e6b2bf880807e8f85fe5d",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "HACKER",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+      "guideInView": true,
+      "place": 393.81,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-hacker.held.svg"
+      ],
+      "problems": []
+    },
+    "430x932/card-guide-hacker": {
+      "file": "design/phone-ui/components/card/review/430x932-card-guide-hacker.jpg",
+      "sha256": "d09718e7abb80ee2371682788b757ff4afe3d6b6285960e185bac03ac6cb15a2",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "HACKER",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+      "guideInView": true,
+      "place": 481.81,
+      "scrolls": false,
+      "figures": 4,
+      "leaked": [
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-hacker.held.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-card-guide-150": {
+      "file": "design/phone-ui/components/card/review/320x568-large-card-guide-150.jpg",
+      "sha256": "da0bd817f30f98b6db31e99c0c9ec0c5d72b001034094596fb3019570593fd75",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "guideInView": false,
+      "place": 240,
+      "scrolls": true,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-card-guide": {
+      "file": "design/phone-ui/components/card/review/320x568-large-card-guide.jpg",
+      "sha256": "0ed79a448c2d02de7c5ed99b712d2719e845e4805fa42e1b7c5530fd76fb9616",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "view": "card",
+      "card": "DOCTOR",
+      "back": null,
+      "open": "Card",
+      "local": true,
+      "rows": [],
+      "label": null,
+      "note": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "banner": null,
+      "sheet": "Your role",
+      "guide": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+      "guideInView": false,
+      "place": 240,
+      "scrolls": true,
+      "figures": 4,
+      "leaked": [
+        "Blue team",
+        "Your role"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "crew-drawing/assets/cards/card-c1.svg",
+        "crew-drawing/assets/roles/device-cracker.held.svg"
+      ],
+      "problems": []
+    }
+  },
+  "probe": {
+    "full": {
+      "emulated": {},
+      "mode": "full",
+      "ok": true,
+      "checks": [
+        {
+          "id": "view",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "reported": [
+              "knowledge"
+            ],
+            "unchanged": true,
+            "view": "knowledge",
+            "kept": true,
+            "checked": "true",
+            "rows": [],
+            "cardShown": false,
+            "segFirst": true
+          }
+        },
+        {
+          "id": "hide",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "head": [
+              [
+                "hide",
+                "Hide card"
+              ]
+            ],
+            "headHidden": [],
+            "text": "HiddenShowCardKnowledgeResources",
+            "secrets": [],
+            "showReported": 1,
+            "view": "hidden",
+            "back": true,
+            "seg": false
+          }
+        },
+        {
+          "id": "refused",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "offTaps": 0,
+            "disabled": "true",
+            "staleTaps": [
+              "resources"
+            ],
+            "staleShow": 1,
+            "offShow": 1
+          }
+        },
+        {
+          "id": "private",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "concealed": {
+              "text": "HiddenShowCardKnowledgeResources",
+              "hidden": "true",
+              "card": 0,
+              "rows": 0
+            },
+            "back": {
+              "text": "HiddenShowCardKnowledgeResources",
+              "rows": 0,
+              "card": 0,
+              "view": "card"
+            },
+            "other": {
+              "text": "HiddenShowCardKnowledgeResources",
+              "rows": 0,
+              "card": 0
+            }
+          }
+        },
+        {
+          "id": "knowledge",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "knowledge-hacker": {
+              "rows": [
+                [
+                  "Undercover",
+                  "Player 6",
+                  null
+                ],
+                [
+                  "Round 2 · Player 7",
+                  null,
+                  "Guess Blue · matched · in the Code"
+                ]
+              ],
+              "label": "Scans",
+              "note": null
+            },
+            "knowledge-insider": {
+              "rows": [
+                [
+                  "Unmapped trio",
+                  "Players 2, 6, 8",
+                  null
+                ]
+              ],
+              "label": null,
+              "note": null
+            },
+            "knowledge-empty": {
+              "rows": [],
+              "label": null,
+              "note": "You have no knowledge of other players."
+            },
+            "notGiven": {
+              "text": "",
+              "shown": false
+            }
+          }
+        },
+        {
+          "id": "resources",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "rows": [
+              [
+                "Weapons",
+                "0"
+              ],
+              [
+                "Role Action",
+                "Available"
+              ],
+              [
+                "Move",
+                "Used this round"
+              ],
+              [
+                "Shared injections",
+                "2 of 2"
+              ],
+              [
+                "Promises",
+                "Given 0/1 · Received 1/1"
+              ]
+            ],
+            "given": [
+              [
+                "Promises",
+                "Given 1/1 · Received 0/1"
+              ],
+              [
+                "Weapons",
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "fit",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "card": {
+              "w": 314,
+              "h": 440,
+              "ratio": 0.714,
+              "centred": true,
+              "inBody": true,
+              "aboveSeg": true,
+              "segShown": true,
+              "labels": [
+                {
+                  "text": "Card",
+                  "whole": true
+                },
+                {
+                  "text": "Knowledge",
+                  "whole": true
+                },
+                {
+                  "text": "Resources",
+                  "whole": true
+                }
+              ],
+              "scrolls": false
+            },
+            "hidden": {
+              "w": 240,
+              "h": 336,
+              "ratio": 0.714,
+              "centred": true,
+              "inBody": true,
+              "aboveSeg": null,
+              "segShown": false,
+              "labels": [
+                {
+                  "text": "Card",
+                  "whole": true
+                },
+                {
+                  "text": "Knowledge",
+                  "whole": true
+                },
+                {
+                  "text": "Resources",
+                  "whole": true
+                }
+              ],
+              "scrolls": false
+            },
+            "larger": {
+              "w": 169,
+              "h": 236,
+              "ratio": 0.714,
+              "centred": true,
+              "inBody": true,
+              "aboveSeg": true,
+              "segShown": true,
+              "labels": [
+                {
+                  "text": "Card",
+                  "whole": true
+                },
+                {
+                  "text": "Knowledge",
+                  "whole": true
+                },
+                {
+                  "text": "Resources",
+                  "whole": true
+                }
+              ],
+              "scrolls": true
+            },
+            "large": {
+              "w": 169,
+              "h": 236,
+              "ratio": 0.714,
+              "centred": true,
+              "inBody": true,
+              "aboveSeg": true,
+              "segShown": true,
+              "labels": [
+                {
+                  "text": "Card",
+                  "whole": true
+                },
+                {
+                  "text": "Knowledge",
+                  "whole": true
+                },
+                {
+                  "text": "Resources",
+                  "whole": true
+                }
+              ],
+              "scrolls": true
+            },
+            "small": {
+              "w": 185,
+              "h": 259,
+              "ratio": 0.714,
+              "centred": true,
+              "inBody": true,
+              "aboveSeg": true,
+              "segShown": true,
+              "labels": [
+                {
+                  "text": "Card",
+                  "whole": true
+                },
+                {
+                  "text": "Knowledge",
+                  "whole": true
+                },
+                {
+                  "text": "Resources",
+                  "whole": true
+                }
+              ],
+              "scrolls": false
+            }
+          }
+        },
+        {
+          "id": "guide",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "doctor": {
+              "words": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+              "place": 411,
+              "scrolls": false,
+              "under": true,
+              "whole": true,
+              "inView": true,
+              "type": "13px",
+              "reached": true,
+              "endInView": true,
+              "height": 53,
+              "bodyHeight": 570
+            },
+            "hacker": {
+              "words": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+              "place": 394,
+              "scrolls": false,
+              "under": true,
+              "whole": true,
+              "inView": true,
+              "type": "13px",
+              "reached": true,
+              "endInView": true,
+              "height": 70,
+              "bodyHeight": 570
+            },
+            "hacker430": {
+              "words": "Scan privately; a wrong guess blocks the whole next round. From Round 2 you have one final Code attempt. Correct Code unlocks Hack Spaceship without activating it; eligible activation uses your Role Action.",
+              "place": 482,
+              "scrolls": false,
+              "under": true,
+              "whole": true,
+              "inView": true,
+              "type": "13px",
+              "reached": true,
+              "endInView": true,
+              "height": 70,
+              "bodyHeight": 658
+            },
+            "plain": {
+              "words": null,
+              "place": 478,
+              "scrolls": false
+            },
+            "large": {
+              "words": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+              "place": 240,
+              "scrolls": true,
+              "under": true,
+              "whole": true,
+              "inView": false,
+              "type": "26px",
+              "reached": false,
+              "endInView": true,
+              "height": 281,
+              "bodyHeight": 240
+            },
+            "life": {
+              "knowledge": null,
+              "resources": null,
+              "back": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+              "hidden": null,
+              "shown": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+              "replaced": "Other words.",
+              "cleared": null,
+              "concealed": null,
+              "afterConcealed": null,
+              "given": "Two injections are shared with the Hospital panel in your current state. A registered Rescue resolves later; it does not revive an eliminated player.",
+              "newViewer": null
+            }
+          }
+        },
+        {
+          "id": "dispose",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "left": 0,
+            "taps": 0
+          }
+        },
+        {
+          "id": "motion",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "deviceReduced": false,
+            "as-set": {
+              "moving": 0,
+              "attr": null
+            },
+            "game-reduced": {
+              "moving": 0,
+              "attr": "reduced"
+            }
+          }
+        }
+      ],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "problems": []
+    },
+    "device-reduced": {
+      "emulated": {
+        "prefers-reduced-motion": "reduce"
+      },
+      "mode": "device-reduced",
+      "ok": true,
+      "checks": [
+        {
+          "id": "motion",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "deviceReduced": true,
+            "as-set": {
+              "moving": 0,
+              "attr": null
+            },
+            "game-reduced": {
+              "moving": 0,
+              "attr": "reduced"
+            }
+          }
+        }
+      ],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BDQazmxQ.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "problems": []
+    }
+  },
+  "agree": {
+    "emulated": {},
+    "mode": "agree",
+    "ok": true,
+    "checks": [
+      {
+        "id": "agree: card (card&role=Doctor)",
+        "ok": true,
+        "detail": {
+          "differences": [],
+          "accepted": []
+        }
+      },
+      {
+        "id": "agree: knowledge-hacker (card&role=Hacker&state=knows)",
+        "ok": true,
+        "detail": {
+          "differences": [],
+          "accepted": []
+        }
+      },
+      {
+        "id": "agree: resources (card&role=Doctor&state=holds)",
+        "ok": true,
+        "detail": {
+          "differences": [],
+          "accepted": []
+        }
+      },
+      {
+        "id": "agree: hidden (card&role=Doctor&state=hidden)",
+        "ok": true,
+        "detail": {
+          "differences": [],
+          "accepted": []
+        }
+      },
+      {
+        "id": "agree: knowledge-empty (card&role=Doctor&state=knows)",
+        "ok": true,
+        "detail": {
+          "differences": [],
+          "accepted": [
+            {
+              "part": "knowledge",
+              "what": "empty line",
+              "pack": "Your role starts with no knowledge of other players.",
+              "amended": "You have no knowledge of other players.",
+              "why": "T3's principle (the owner, 11 November 2026: the phone never works out anything from the rules itself): the Lead's decision on #270, confirmed by the owner on 15 November 2026"
+            }
+          ]
+        }
+      },
+      {
+        "id": "agree: card-hacker (card&role=Hacker)",
+        "ok": true,
+        "detail": {
+          "differences": [],
+          "accepted": []
+        }
+      }
+    ],
+    "violations": [
+      {
+        "directive": "script-src",
+        "blocked": "eval",
+        "source": "assets/index-BDQazmxQ.js",
+        "line": 1,
+        "column": 6048,
+        "kind": "known: zod eval probe, caught; the live game bundle has it too"
+      }
+    ],
+    "problems": []
+  }
+}
