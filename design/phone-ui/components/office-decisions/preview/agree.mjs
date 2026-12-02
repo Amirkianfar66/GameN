@@ -14,8 +14,8 @@
 // grid in its own .grid-wrap, and says so in its record.
 //
 // Not compared: the room behind the sheet (the room scene's own agreement), the top bar and the tabs (the phone
-// shell's), and what the pack does not draw: a command in flight or refused, and reconnecting (the probe and the
-// captures check them).
+// shell's), and what the pack does not draw: a command in flight or refused, reconnecting, and a dimmed cell with no
+// note given (the probe and the captures check them).
 
 import { MORE_SCREENS } from '../../../prototype/screens-more.mjs';
 

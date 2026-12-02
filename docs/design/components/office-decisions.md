@@ -1,6 +1,10 @@
 # Office decisions: Designer's runtime component
 
-**Version:** `office-decisions-0.1.0`. **Status (16 November 2026):** built to the interface the Lead Designer approved with the answers below (#300), without waiting for Frontend (the owner's 16 November decision, `docs/design/owner-decisions.md`, #280). Its check's record is at the end.
+**Version:** `office-decisions-0.1.1`. **Status (16 November 2026):** built to the interface the Lead Designer approved with the answers below (#300), without waiting for Frontend (the owner's 16 November decision, `docs/design/owner-decisions.md`, #280). Its check's record is at the end.
+
+**0.1.1 (30 November 2026), the Lead Designer's answers O2 and O3 for the match connection:**
+- **A refused Appoint or Block says why, in the open sheet** (O2, #310's R2 rule, as Promises' 0.1.1 says a refused Offer). Frontend gives its words for the command just refused as `error`. They appear in the kit's inline error, the last thing in the body: under the 3 × 3, above the footer's Appoint, or Skip and Block, and brought into view as they appear. Only in those two views; the component never composes them. Keeping the pick after a refusal is Frontend's half of O2.
+- **A dimmed cell with no note says why to a screen reader only** (O3, as T3 allows). No note is drawn: six repeats of "Not available now" would be noise. Its accessible name ends with "not available now" ("Player 2, Ben, not available now"). A note Frontend gives is drawn and ends the name, as before.
 
 **What it is:** the Captain's and the Officer's own decisions, which open by themselves, as sheets 40 and 41 draw them. It covers #222 item 17 (P2):
 - "Choose your Officer" for its 30 s and "Block movement" for its 15 s, as portraits with reasons, with Skip and Block.
@@ -74,13 +78,14 @@ offices.dispose();                                        // when the phase ends
 | --- | --- | --- |
 | `view` | This phone | `appoint`, `appointing`, `block`, `blocked` or `navigation`: Frontend's, from the phase and this player's office |
 | `status`, `interactive`, `viewer`, `versions` | This phone | As the shell's |
-| `seats` | Public | Every seat in order, for the 3 × 3: `[{ seat, name, character, note }]`. `note` is Frontend's words under a cell that can't be chosen ("In Hospital", "Blocked last round"), drawn only when given; the component works out no reason (decision 3, as T3) |
+| `seats` | Public | Every seat in order, for the 3 × 3: `[{ seat, name, character, note }]`. `note` is Frontend's words under a cell that can't be chosen ("In Hospital", "Blocked last round"), drawn only when given; the component works out no reason (decision 3, as T3). With none, the cell's accessible name ends with "not available now", and nothing more is drawn (0.1.1, O3) |
 | `choices` | The office's | The seats that can be chosen: exactly the offer's `targetSeatIds` (`APPOINT_OFFICER` or `BLOCK_MOVE`). Every other cell is dimmed |
 | `chosen` | This phone | The seat chosen so far, one of `choices`, or `null`: Frontend's |
 | `command` | The office's | `{ enabled, busy, reason }` for the footer's command (Appoint, Block, Acknowledge) or the tie's direction |
 | `captain` | Public | `{ seat, name, character }`, for "Ben is choosing an Officer" |
 | `blocked` | Public | `{ seat, name }`, for the Officer's "BLOCKED" notice (the projection's `offices.blockedSeatId`) |
 | `offices` | Public | `{ captain, officer }`: their seats. The Navigation view is refused unless the viewer is one of them |
+| `error` | This phone | `null`, or Frontend's words for the command just refused (0.1.1): Appoint in `appoint`, Block in `block`. Drawn as given, only in those two views; never composed here. Dropped at a new view or viewer and while concealed, as the choices are, and never back by itself |
 | `navigation` | The offices' only | `{ position, direction, tie, confirmation, next }`, from the projection's `privateNavigation`: `position` is the contract's route position; `direction` `Blue`, `Red` or `null`; `tie` whether this Officer chooses; `confirmation` whether this office acknowledges; `next` the position the move goes to (Frontend's, decision 5) |
 
 ## Callbacks
@@ -98,7 +103,8 @@ Each reports a tap, and only that.
 
 | Part | Drawn |
 | --- | --- |
-| The 3 × 3 | The kit's grid of nine cells, in seat order: the portrait, the number and name; available, selected ("Selected" under it, amber ring) or dimmed with its note; "You" on this player's cell. At the Largest text, the kit's list form |
+| The 3 × 3 | The kit's grid of nine cells, in seat order: the portrait, the number and name; available, selected ("Selected" under it, amber ring) or dimmed with its note; "You" on this player's cell. At the Largest text, the kit's list form. A dimmed cell with no note given draws none; its accessible name says "not available now" (0.1.1) |
+| A refused command (0.1.1) | Frontend's words in the kit's inline error (paper and ink, the filled warning shape, never red), 14 px under the 3 × 3, the last thing in the body, as Promises' and Actions'. Its role, alert, says it once |
 | The footer's command | "Appoint Cleo" (the officer icon) or "Block Gus" (the block icon), naming the chosen one; off until a cell is chosen. Skip beside Block |
 | The waiting block | The Captain's portrait at 44 px (the pack's `.pt` rule sizes every portrait at 44, and `kit.wait` records the same), "Ben is choosing an Officer", "Chosen at random if time runs out" |
 | The notice | The kit's notice: the amber "BLOCKED" stamp, then "Gus can't move this round" and "Everyone sees the block", centred |
@@ -121,6 +127,8 @@ Anything that names one person or one move comes from Frontend: the Captain, the
 - **A command in flight:** the shell's busy footer button; the tie's Blue and Red busy in place.
 - **Reconnecting:** Blue and Red are refused, not dimmed, and described by the banner's words, as the shell's footer refuses its commands.
 - **The route map's name:** `role="img"` with the name built from the position. The pack names the box but gives it no role, so its name isn't read.
+- **A refused Appoint or Block (0.1.1):** the kit's inline error, the one rule for a refused command in an open sheet (R2), as Promises' and Actions'. At the Largest text it starts in view as it appears, and the record says whether its end is too.
+- **A dimmed cell with no reason given (0.1.1, O3):** dimmed, with nothing under its name; a screen reader hears "not available now".
 - **The Largest text:** the 3 × 3 takes the pack's own list form (`kit.css` `.grid-wrap`, as the pack's vote sheet draws it). The kit's `grid9()` always wraps its grid. The pack's appoint sheet leaves its grid unwrapped, so at that size it keeps three columns and cuts the names to a letter. The agreement compares that case with the pack's grid in its own `.grid-wrap`, and records it.
 
 ## Frontend's connection
@@ -134,6 +142,7 @@ Anything that names one person or one move comes from Frontend: the Captain, the
 2. Give `seats`, `choices` (the offer's `targetSeatIds`), `captain`, `blocked`, `offices` and `navigation` from the projection, and `chosen` as the player taps.
 3. Send `APPOINT_OFFICER`, `BLOCK_MOVE`, `CHOOSE_NAV_DIRECTION` and `CONFIRM_NAVIGATION` on the callbacks. On `skip`, send nothing: close the sheet, let the block's window run out with no block, and don't reopen the sheet in the same window.
 4. Today's rows in Actions and Panels for these decisions leave the screen.
+5. **A refused Appoint or Block (0.1.1):** give Frontend's words for it as `error`, the player's words the Lead ruled on 1 December 2026 ("Your choice was not accepted."), never the server's sentence; clear them at the next update from the game or the player's next tap. Keep the pick (O2, Frontend's half, with V6).
 
 ## Decisions (the Lead Designer, 16 November 2026, #300)
 
@@ -154,11 +163,11 @@ Anything that names one person or one move comes from Frontend: the Captain, the
 ## The check
 
 `node design/tools/office-decisions-check.mjs` bundles the preview as the game bundles the component, serves it with the hosted game's production headers, and writes `design/phone-ui/components/office-decisions/review/`:
-- **20 captures:** the offices' states of sheets 40 and 41 (choosing an Officer, everyone else waiting, choosing a block, the block made, and Navigation's route, tie and acknowledgement), Appoint in flight, reconnecting and the Largest text, at 390 × 844 and 430 × 932;
-- **the probe, 17 checks:** the choices and their notes, the footer's commands and Skip, the words, the tie, the route map, the offices' privacy, reconnecting, focus, the layout at both sizes and the Largest text, dispose, and motion (also with the device's Reduce motion);
-- **the agreement, 15 cases:** the sheet beside the frozen pack's `captain`, `officer` and `nav` in each of their states at both sizes, and choosing an Officer at the Largest text: the same words, states, look and boxes to within half a pixel, and the route map shape by shape.
+- **28 captures:** the offices' states of sheets 40 and 41 (choosing an Officer, everyone else waiting, choosing a block, the block made, and Navigation's route, tie and acknowledgement), Appoint in flight, reconnecting, the Largest text, a refused Appoint and a refused Block (0.1.1; Appoint also at the Largest text) and the dimmed cells with no note given (0.1.1), at 390 × 844 and 430 × 932;
+- **the probe, 20 checks:** the choices and their notes, the dimmed cells' names (0.1.1), a refused command's words (0.1.1), the footer's commands and Skip, the words, the tie, the route map, the offices' privacy, reconnecting, focus, the layout at both sizes and the Largest text (a refused Appoint among its cases), dispose, and motion (also with the device's Reduce motion);
+- **the agreement, 15 cases:** the sheet beside the frozen pack's `captain`, `officer` and `nav` in each of their states at both sizes, and choosing an Officer at the Largest text: the same words, states, look and boxes to within half a pixel, and the route map shape by shape. Not compared: a refused command and a dimmed cell with no note given (0.1.1), which the pack draws in no frame of its own.
 
-**Recorded against** (the check's `sourceCommit`): `594142c0`, clean: 20 of 20 captures, the probe 17 of 17, the agreement 15 of 15.
+**Recorded against** (the check's `sourceCommit`): `594142c0`, clean: 20 of 20 captures, the probe 17 of 17, the agreement 15 of 15 (0.1.0, kit 0.7.0). **0.1.1**, run on this branch over `5cc694c7` (kit 0.7.0, the same production headers) before its commit: 28 of 28 captures, the probe 20 of 20, the agreement 15 of 15; recorded again, clean, with its commit. The refused states use the words the Lead ruled for a refused Appoint or Block, "Your choice was not accepted." (1 December 2026), as Frontend gives them.
 
 ## Not in this version
 

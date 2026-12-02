@@ -5,8 +5,9 @@
 // response headers (design/tools/lib/component-check.mjs), and captures every state of sheets 40 and 41 that is the
 // offices' (the Captain choosing an Officer, everyone else waiting, the Officer choosing a block, the block made, and
 // Navigation's route, tie and acknowledgement) and the ones around them (Appoint in flight, reconnecting, the Largest
-// text), in the phone shell's sheet over the room the pack draws, at the two development phone sizes, 390 × 844 and
-// 430 × 932, in desktop Chromium at 2× pixels.
+// text; 0.1.1's refused Appoint and Block, also at the Largest text, and the dimmed cells with no note given), in the
+// phone shell's sheet over the room the pack draws, at the two development phone sizes, 390 × 844 and 430 × 932, in
+// desktop Chromium at 2× pixels.
 // A capture passes with no policy violation, no failed or refused request and no page error, with the sheet drawn as
 // the state asks.
 // It then runs, in the same bundle under the same headers:
@@ -33,9 +34,13 @@ const COMPONENT = join(REPO, 'design/phone-ui/components/office-decisions');
 const REVIEW = join(COMPONENT, 'review');
 const SIZES = { '390x844': [390, 844], '430x932': [430, 932] };
 /** Each state at the two development sizes (preview.mjs PREVIEW_STATES). */
-const STATES = ['appoint', 'appointing', 'sending', 'block', 'blocked', 'route', 'tie', 'confirm', 'stale', 'largest'];
+const STATES = ['appoint', 'appointing', 'sending', 'block', 'blocked', 'route', 'tie', 'confirm', 'stale', 'largest', 'refused', 'block-refused', 'refused-largest', 'no-notes'];
 const RECONNECTING = 'Controls return when the match is current';
 const APPOINT_NOTES = 'In Hospital|Selected|You are Captain|Injured|In Jail|Out';
+/** Frontend's words in the preview (preview.mjs REFUSED): the player's words for a refused Appoint or Block. */
+const REFUSED = 'Your choice was not accepted.';
+/** The dimmed cells' names with no note given (0.1.1, O3): said, not drawn. */
+const UNNOTED = [[2, 'Ben'], [4, 'Dev'], [5, 'Eli'], [6, 'Fay'], [9, 'Ike']].map(([n, name]) => `Player ${n}, ${name}, not available now`).join('|');
 
 /** The preview bundled as the game bundles the component (component-check.mjs). */
 const bundle = () => bundlePreview({ repo: REPO, root: join(COMPONENT, 'preview'), name: 'office-decisions-check' });
@@ -52,13 +57,17 @@ let agreement = null;
 let failed = 0;
 /** What every state shows, and what each one adds, from the sheet's own DOM. */
 const common = (s, title, line = null) => s.cut.length === 0 && s.name === `group:${title}` && s.title === title && (s.line || null) === line && !s.back && !s.close && s.detent === 'large' && s.openTab === null;
+const grid = s => s.cells === 9 && s.error === null;
 const appoint = s => common(s, 'Choose your Officer') && s.cells === 9 && s.selected === '3' && s.choosable === '1,3,7,8' && s.notes === APPOINT_NOTES && s.you === '4';
+const blockGrid = s => common(s, 'Block movement', 'Optional · once a round') && s.cells === 9 && s.selected === '7' && s.choosable === '1,2,3,4,5,6,7' && s.notes === 'Selected|Blocked last round|Out';
 const nav = s => common(s, 'Navigation', 'Only the Captain and Officer see this') && s.map === 'img:Route: the ship is at B1 on the Blue arm';
+/** A refused command (0.1.1): Frontend's words in the kit's alert, the last thing in the body, starting in view above the footer. */
+const refusal = (s, words) => s.error === words && s.errorRole === 'alert' && s.errorLast && s.errorStarts;
 const EXPECT = {
-  appoint: s => appoint(s) && s.foot === 'Appoint Cleo' && !s.footBusy && s.list === false && s.root === 16,
+  appoint: s => appoint(s) && grid(s) && s.foot === 'Appoint Cleo' && !s.footBusy && s.list === false && s.root === 16,
   appointing: s => common(s, 'Officer appointment') && s.wait === 'Ben is choosing an Officer|Chosen at random if time runs out' && s.portrait === 44 && s.foot === '',
   sending: s => appoint(s) && s.foot === 'Appoint Cleo' && s.footBusy,
-  block: s => common(s, 'Block movement', 'Optional · once a round') && s.cells === 9 && s.selected === '7' && s.choosable === '1,2,3,4,5,6,7' && s.notes === 'Selected|Blocked last round|Out' && s.foot === 'Skip|Block Gus',
+  block: s => blockGrid(s) && grid(s) && s.foot === 'Skip|Block Gus',
   blocked: s => common(s, 'Block movement', 'Optional · once a round') && s.notice === 'BLOCKED|Gus can’t move this round|Everyone sees the block' && s.foot === '',
   route: s => nav(s) && s.rows === 'Position::B1|Next move::Being set' && s.foot === '' && s.dashed === 0 && !s.tieLine,
   tie: s => nav(s) && s.note === 'A genuine tie. Choose the direction; no choice means a random draw.' && s.directions === 'Blue|Red' && s.tieLine && s.foot === '' && s.directionsWait === null,
@@ -66,6 +75,13 @@ const EXPECT = {
   // Reconnecting: Blue and Red wait with the banner's words.
   stale: s => nav(s) && s.banner && s.directions === 'Blue|Red' && s.directionsWait === RECONNECTING,
   largest: s => appoint(s) && s.foot === 'Appoint Cleo' && s.list === true && s.root === 32,
+  // 0.1.1 (O2, R2): a refused Appoint keeps the pick and Appoint, a refused Block Skip and Block; whole in view at both sizes.
+  refused: s => appoint(s) && s.foot === 'Appoint Cleo' && refusal(s, REFUSED) && s.errorWhole && s.list === false && s.root === 16,
+  'block-refused': s => blockGrid(s) && s.foot === 'Skip|Block Gus' && refusal(s, REFUSED) && s.errorWhole && s.root === 16,
+  // At the Largest text the list form; the note starts in view as it appears, and whether its end is too is recorded.
+  'refused-largest': s => appoint(s) && s.foot === 'Appoint Cleo' && s.list === true && refusal(s, REFUSED) && s.root === 32,
+  // 0.1.1 (O3): no note given, the dimmed cells draw none and are named "not available now".
+  'no-notes': s => common(s, 'Choose your Officer') && grid(s) && s.selected === '3' && s.choosable === '1,3,7,8' && s.notes === 'Selected' && s.said === UNNOTED && s.foot === 'Appoint Cleo',
 };
 try {
   await mkdir(REVIEW, { recursive: true });
@@ -104,7 +120,18 @@ try {
           directionsWait: dirs[0]?.getAttribute('aria-disabled') === 'true' ? describedBy(dirs[0]) : null,
           foot: foot.map(b => b.textContent.trim()).join('|'), footBusy: foot.some(b => b.getAttribute('aria-busy') === 'true'),
           banner: shown(shell.querySelector('.ms-ps-banner')),
-          cut: qa('.ms-k-cell-label, .ms-k-cell-note, .ms-k-row-title, .ms-k-row-sub, .ms-k-row-value, .ms-k-group-note, .ms-k-btn-label, .ms-k-notice > p, .ms-k-wait-title, .ms-k-wait-line').filter(shown).filter(n => n.scrollWidth > n.clientWidth + 0.5).map(n => n.textContent) };
+          said: cells.filter(c => c.dataset.state === 'ineligible').map(c => c.getAttribute('aria-label')).join('|'),
+          ...(() => {
+            const note = q('.ms-od-error'), body = sheet.querySelector('.ms-ps-sheet-body').getBoundingClientRect(), footTop = sheet.querySelector('.ms-ps-sheet-foot')?.getBoundingClientRect().top ?? body.bottom;
+            if (!note) return { error: null };
+            const r = note.getBoundingClientRect(), w = note.querySelector('.ms-k-error-text').getBoundingClientRect(), bottom = Math.min(body.bottom, footTop);
+            // The note's box, and its words alone: both whole when the box is; the words can be whole while the box's edge is not.
+            return { error: note.textContent, errorRole: note.getAttribute('role'), errorLast: note === root.lastElementChild,
+              errorStarts: shown(note) && r.top >= body.top - 0.5 && r.top < bottom, errorWhole: shown(note) && r.top >= body.top - 0.5 && r.bottom <= bottom + 0.5,
+              errorWordsWhole: shown(note) && w.top >= body.top - 0.5 && w.bottom <= bottom + 0.5,
+              errorBox: { top: Math.round(r.top), bottom: Math.round(r.bottom), wordsBottom: Math.round(w.bottom), bodyTop: Math.round(body.top), bodyBottom: Math.round(bottom) } };
+          })(),
+          cut: qa('.ms-k-cell-label, .ms-k-cell-note, .ms-k-row-title, .ms-k-row-sub, .ms-k-row-value, .ms-k-group-note, .ms-k-btn-label, .ms-k-notice > p, .ms-k-wait-title, .ms-k-wait-line, .ms-k-error-text').filter(shown).filter(n => n.scrollWidth > n.clientWidth + 0.5).map(n => n.textContent) };
       })()`);
       const requests = page.requests().filter(url => /\.svg$/.test(url)).map(url => url.slice(origin.length + 1));
       // The browser asks for /favicon.ico by itself; the preview has none, as the live site has none.

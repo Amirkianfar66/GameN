@@ -107,7 +107,11 @@ test('its words are the pack\'s (sheets 40 and 41); the rule-stating ones are li
   for (const words of ['In Hospital', 'Injured', 'In Jail', '\'Out\'', 'Blocked last round', 'You are Captain']) assert.ok(!source.includes(words), `no note of its own: ${words}`);
   assert.equal(W.route('R2'), 'Route: the ship is at R2 on the Red arm');
   assert.equal(W.route('Junction'), 'Route: the ship is at Junction');
-  assert.equal(OFFICE_DECISIONS_VERSION, 'office-decisions-0.1.0');
+  // 0.1.1 (O3): said, never drawn: a dimmed cell's name ends with T3's "Not available now" when no note is given.
+  assert.equal(W.notAvailableSaid, 'Not available now'.toLowerCase());
+  // 0.1.1 (R2): a refused command's words are Frontend's, never the component's.
+  for (const words of ['not accepted', 'no longer offered', 'did not allow', 'not allowed', 'Try again']) assert.ok(!source.replace(/^\s*\*.*$/gm, '').includes(words), `no refusal words of its own: ${words}`);
+  assert.equal(OFFICE_DECISIONS_VERSION, 'office-decisions-0.1.1');
 });
 
 test('the positions, directions and commands are the contract\'s; Skip has no command', () => {
@@ -138,8 +142,12 @@ test('its inputs are checked, and refused with a reason', () => {
   refuses({ navigation: { position: 'B3' } }, /navigation\.position is Start, Junction/);
   refuses({ navigation: { position: 'B1', direction: 'Green' } }, /direction is Blue, Red, or null/);
   refuses({ navigation: { position: 'B1', confirmation: true, direction: 'Blue' } }, /confirmation names its direction and next position/);
+  refuses({ error: 5 }, /error is words, or null/);
+  refuses({ error: '' }, /error is words, or null/);
   const d = live({});
-  assert.deepEqual([d.view, d.seats, d.choices, d.chosen, d.command.enabled, d.captain, d.navigation], ['appointing', [], [], null, false, null, null], 'nothing to choose until Frontend gives it');
+  assert.deepEqual([d.view, d.seats, d.choices, d.chosen, d.command.enabled, d.captain, d.navigation, d.error], ['appointing', [], [], null, false, null, null, null], 'nothing to choose or say until Frontend gives it');
+  assert.equal(live(appoint({ error: 'Your choice was not accepted.' })).error, 'Your choice was not accepted.', 'a refused command\'s words exactly as given (0.1.1)');
+  assert.ok(Object.hasOwn(OFFICE_DECISIONS_DEFAULTS, 'error') && OFFICE_DECISIONS_DEFAULTS.error === null, 'error is one of its inputs, null until given');
   const once = live(appoint({ seats: SEATS.map(s => (s.seat === 2 ? { ...s, note: 'In Hospital' } : s)) }));
   assert.deepEqual(nextOfficeDecisionsInput(once, {}), once, 'the checked form is stable');
   assert.equal(once.seats[1].note, 'In Hospital', 'a note exactly as given');
@@ -160,6 +168,15 @@ test('the offices\' privacy (decision 6): Navigation is the Captain\'s and the O
   const chosen = live(appoint());
   assert.deepEqual([nextOfficeDecisionsInput(chosen, { viewer: 5 }).chosen, nextOfficeDecisionsInput(chosen, { viewer: 5 }).choices], [null, []], 'the choices and the choice too');
   assert.equal(nextOfficeDecisionsInput(chosen, { viewer: 4 }).chosen, 3, 'the same viewer again drops nothing');
+  // 0.1.1: a refused command's words are this view's and this viewer's too.
+  const refused = live(appoint({ error: 'Your choice was not accepted.' }));
+  assert.equal(nextOfficeDecisionsInput(refused, { viewer: 5 }).error, null, 'a new viewer: the words are dropped');
+  assert.equal(nextOfficeDecisionsInput(refused, { view: 'appointing' }).error, null, 'a new view: dropped');
+  assert.equal(nextOfficeDecisionsInput(refused, { view: 'block', error: 'That was not accepted.' }).error, 'That was not accepted.', 'unless the same update gives the new one\'s');
+  const quiet = nextOfficeDecisionsInput(refused, { status: 'concealed' });
+  assert.equal(quiet.error, null, 'concealed: dropped');
+  assert.equal(nextOfficeDecisionsInput(quiet, { status: 'live' }).error, null, 'and they never come back by themselves');
+  assert.equal(nextOfficeDecisionsInput(refused, { chosen: 7 }).error, 'Your choice was not accepted.', 'another pick leaves them: clearing them is Frontend\'s');
 });
 
 test('the sheet it gives the shell: the pack\'s titles and lines, no ✕, large; the commands with Frontend\'s state; Skip this phone\'s own', () => {
@@ -176,6 +193,8 @@ test('the sheet it gives the shell: the pack\'s titles and lines, no ✕, large;
   assert.deepEqual(officeDecisionsSheet(nav({ direction: 'Blue', next: 'B2', confirmation: true }, { command: { enabled: false, reason: 'Acknowledged' } })).actions,
     [{ id: 'acknowledge', label: 'Acknowledge', kind: 'primary', icon: 'acknowledge', enabled: false, busy: false, reason: 'Acknowledged' }], 'Acknowledge, with Frontend\'s reason as given');
   assert.deepEqual(officeDecisionsSheet(nav({ tie: true }, { offices: { captain: 2, officer: 4 } })).actions, [], 'the tie\'s Blue and Red are in the sheet\'s body');
+  // 0.1.1: a refused command's words are in the body; the sheet's frame and footer stay as they are.
+  assert.deepEqual(officeDecisionsSheet(appoint({ error: 'Your choice was not accepted.' })), officeDecisionsSheet(appoint()), 'Appoint stays as Frontend gives it');
 });
 
 test('the check\'s record: every capture, probe check and agreement case passed under the production headers', () => {
@@ -186,7 +205,7 @@ test('the check\'s record: every capture, probe check and agreement case passed 
   assert.match(csp, /default-src 'none'/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 20, 'the offices\' states of sheets 40 and 41, Appoint in flight, reconnecting and the Largest text, at two sizes');
+  assert.equal(captures.length, 28, 'the offices\' states of sheets 40 and 41, Appoint in flight, reconnecting, the Largest text, a refused Appoint and Block (also at the Largest text) and no notes given, at two sizes');
   for (const [key, c] of captures) {
     assert.ok(c.ok && c.drawn, `${key} passed and drew what its state asks`);
     assert.deepEqual(c.problems, [], `${key}: no page error or failed request`);
@@ -199,6 +218,13 @@ test('the check\'s record: every capture, probe check and agreement case passed 
     assert.equal(record.captures[`${size}/stale`].directionsWait, 'Controls return when the match is current', `${size}: reconnecting, Blue and Red wait with the banner's words`);
     assert.equal(record.captures[`${size}/appointing`].portrait, 44, `${size}: the Captain's portrait at 44 px, as drawn`);
     assert.equal(record.captures[`${size}/largest`].list, true, `${size}: the 3 × 3's list form at the Largest text`);
+    for (const [state, words] of [['refused', 'Your choice was not accepted.'], ['block-refused', 'Your choice was not accepted.'], ['refused-largest', 'Your choice was not accepted.']]) {
+      const c = record.captures[`${size}/${state}`];
+      assert.ok(c.error === words && c.errorRole === 'alert' && c.errorLast && c.errorStarts, `${size} ${state}: Frontend's words in the kit's alert, last, starting in view (0.1.1)`);
+    }
+    assert.ok(record.captures[`${size}/refused`].errorWhole && record.captures[`${size}/block-refused`].errorWhole, `${size}: the refused words whole above the footer at the Standard text`);
+    assert.equal(record.captures[`${size}/no-notes`].notes, 'Selected', `${size}: no note given, none drawn (0.1.1, O3)`);
+    assert.match(record.captures[`${size}/no-notes`].said, /^(Player \d, \w+, not available now\|?){5}$/, `${size}: each dimmed cell named "not available now"`);
   }
   assert.deepEqual(Object.keys(record.probe).sort(), ['device-reduced', 'full']);
   for (const [mode, run] of Object.entries(record.probe)) {
@@ -206,7 +232,7 @@ test('the check\'s record: every capture, probe check and agreement case passed 
     assert.deepEqual(run.problems, [], `probe ${mode}: no page problem`);
   }
   const ids = record.probe.full.checks.map(c => c.id);
-  for (const group of ['choose', 'footer', 'words', 'tie', 'route', 'privacy', 'reconnect', 'focus', 'layout', 'dispose', 'motion']) assert.ok(ids.some(id => id.startsWith(`${group}:`)), `probe group ${group}`);
+  for (const group of ['choose', 'names', 'refused', 'footer', 'words', 'tie', 'route', 'privacy', 'reconnect', 'focus', 'layout', 'dispose', 'motion']) assert.ok(ids.some(id => id.startsWith(`${group}:`)), `probe group ${group}`);
   const agree = record.agree;
   assert.ok(agree.ok && agree.checks.length === 15 && agree.checks.every(c => c.ok && c.detail.differences.length === 0), 'the sheet agrees with the frozen pack\'s captain, officer and nav screens in each state');
   assert.deepEqual(agree.problems, [], 'agreement: no page problem');

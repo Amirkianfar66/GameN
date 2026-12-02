@@ -66,6 +66,13 @@ const phase = (icon, title, sub, round, seconds) => ({ kind: 'phase', icon, titl
 const seatsWith = notes => ROSTER.map(p => ({ ...person(p.seat), note: notes[p.seat] ?? null }));
 export const APPOINT_SEATS = Object.freeze(seatsWith({ 2: 'In Hospital', 4: 'You are Captain', 5: 'Injured', 6: 'In Jail', 9: 'Out' }));
 export const BLOCK_SEATS = Object.freeze(seatsWith({ 8: 'Blocked last round', 9: 'Out' }));
+/** No note given (0.1.1, O3): the game's projection gives no reasons (T3). */
+export const QUIET_SEATS = Object.freeze(seatsWith({}));
+/**
+ * Frontend's words for a refused Appoint or Block (0.1.1, R2): the player's words the Lead ruled on 1 December 2026, never
+ * the server's sentence. Other words, for the probe's replacement in place: the ruled words for any other command.
+ */
+export const REFUSED = 'Your choice was not accepted.', OTHER_REFUSED = 'That was not accepted.';
 const ON = Object.freeze({ enabled: true });
 export const appointOf = (extra = {}) => ({ view: 'appoint', viewer: SELF, versions, seats: APPOINT_SEATS, choices: [1, 3, 7, 8], chosen: 3, command: ON, offices: { captain: SELF, officer: null }, ...extra });
 export const blockOf = (extra = {}) => ({ view: 'block', viewer: SELF, versions, seats: BLOCK_SEATS, choices: [1, 2, 3, 4, 5, 6, 7], chosen: 7, command: ON, offices: { captain: 2, officer: SELF }, ...extra });
@@ -84,6 +91,12 @@ export const PREVIEW_STATES = Object.freeze({
   confirm: { caption: 'Navigation · acknowledge, no veto · sheet 41', input: navOf({ direction: 'Blue', next: 'B2', confirmation: true }), bar: phase('course', 'Setting course', 'Captain · private', 3, 13), scene: COMMAND },
   stale: { caption: 'Reconnecting · the tie waits with the banner\'s words', input: tieOf({ status: 'stale' }), bar: phase('course', 'Setting course', 'Officer · private', 3, 9), scene: COMMAND, shell: { status: 'stale', banner: { kind: 'reconnecting' } } },
   largest: { caption: 'Choose your Officer · Largest text (200 %)', input: appointOf(), bar: phase('officer', 'Appoint Officer', 'Random if time runs out', 2, 22), scene: COMMAND_APPOINT, text: 200 },
+  // 0.1.1 (O2, R2): a refused Appoint or Block is said in the open sheet, in Frontend's words as given.
+  refused: { caption: 'Appoint refused · Frontend\'s words (R2)', input: appointOf({ error: REFUSED }), bar: phase('officer', 'Appoint Officer', 'Random if time runs out', 2, 16), scene: COMMAND_APPOINT },
+  'block-refused': { caption: 'Block refused · Frontend\'s words (R2)', input: blockOf({ error: REFUSED }), bar: phase('officer', 'Block a move', 'Before turns · Officer', 3, 8), scene: ROOM_B },
+  'refused-largest': { caption: 'Appoint refused · Largest text (200 %)', input: appointOf({ error: REFUSED }), bar: phase('officer', 'Appoint Officer', 'Random if time runs out', 2, 16), scene: COMMAND_APPOINT, text: 200 },
+  // 0.1.1 (O3): no notes given, the dimmed cells draw none; each is named "not available now".
+  'no-notes': { caption: 'Choose your Officer · no notes given: the dimmed cells say "not available now" to a screen reader (O3)', input: appointOf({ seats: QUIET_SEATS }), bar: phase('officer', 'Appoint Officer', 'Random if time runs out', 2, 22), scene: COMMAND_APPOINT },
 });
 
 /** The shell around the sheet: the pack's phase bar and the tabs with the hero off; the sheet from officeDecisionsSheet(). */
@@ -132,7 +145,7 @@ if (params.get('agree')) {
     .catch(error => ({ mode: 'error', ok: false, checks: [], error: String(error?.stack ?? error) }));
 } else if (params.get('probe')) {
   document.body.classList.add('pv-single');
-  probe = document.fonts.ready.then(() => import('./probe.mjs')).then(m => m.runOfficeDecisionsProbe({ sizes: PREVIEW_SIZES, mountState, disposeState, appointOf, blockOf, navOf, tieOf, person, APPOINT_SEATS, BLOCK_SEATS }))
+  probe = document.fonts.ready.then(() => import('./probe.mjs')).then(m => m.runOfficeDecisionsProbe({ sizes: PREVIEW_SIZES, mountState, disposeState, appointOf, blockOf, navOf, tieOf, person, APPOINT_SEATS, BLOCK_SEATS, QUIET_SEATS, REFUSED, OTHER_REFUSED }))
     .catch(error => ({ mode: 'error', ok: false, checks: [], error: String(error?.stack ?? error) }));
 } else if (params.get('single')) {
   document.body.classList.add('pv-single');

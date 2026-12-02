@@ -22,12 +22,19 @@
 // change or veto it", and the tie's two lines.
 //
 // Private (decision 6): the Navigation view is the offices' only, refused unless the viewer is the Captain or the
-// Officer. The direction and the tie, the choices and the choice leave the page when the view or the viewer changes
-// (unless the same update gives the new one's) and when concealed.
+// Officer. The direction and the tie, the choices and the choice, and a refused command's words leave the page when
+// the view or the viewer changes (unless the same update gives the new one's) and when concealed.
+//
+// 0.1.1 (the Lead, 30 November 2026, O2 and O3 of the match connection):
+//   - A refused Appoint or Block is said in the open sheet, by #310's R2 rule, as Promises' 0.1.1 says a refused
+//     Offer: Frontend's words for the command just refused (`error`), in the kit's inline error, the last thing in the
+//     body. Drawn as given, only in the Appoint and Block views; never composed here.
+//   - A dimmed cell with no note from Frontend still draws none (six of "Not available now" would be noise); its
+//     accessible name says "not available now" (T3), so a screen reader hears why it can't be chosen.
 
 import { createControlPolicy, createKit } from '../kit/kit.mjs';
 
-export const OFFICE_DECISIONS_VERSION = 'office-decisions-0.1.0';
+export const OFFICE_DECISIONS_VERSION = 'office-decisions-0.1.1';
 const VIEWS = Object.freeze(['appoint', 'appointing', 'block', 'blocked', 'navigation']);
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 /** The sheet's id, the same for every view, so the shell keeps its body (and this content) through them. */
@@ -40,6 +47,8 @@ const RECONNECTING_REASON = 'Controls return when the match is current';
 /** The pack's fixed words (screens-more.mjs captain, officer and nav; sheets 40 and 41). Names and moves are Frontend's. */
 export const OFFICE_WORDS = Object.freeze({
   appointTitle: 'Choose your Officer', appoint: name => (name ? `Appoint ${name}` : 'Appoint'), selected: 'Selected',
+  // Said, never drawn (0.1.1, O3): a dimmed cell's accessible name ends with it when Frontend gives no note (T3).
+  notAvailableSaid: 'not available now',
   appointingTitle: 'Officer appointment', choosing: name => `${name} is choosing an Officer`,
   // A rule (decision 7): it changes with the rules.
   random: 'Chosen at random if time runs out',
@@ -65,10 +74,10 @@ const OFF = Object.freeze({ enabled: false, busy: false, reason: null });
 export const OFFICE_DECISIONS_DEFAULTS = Object.freeze({
   view: 'appointing', status: 'live', interactive: true, reducedMotion: false, viewer: null, versions: null,
   seats: Object.freeze([]), choices: Object.freeze([]), chosen: null, command: OFF,
-  captain: null, blocked: null, offices: Object.freeze({ captain: null, officer: null }), navigation: null,
+  captain: null, blocked: null, offices: Object.freeze({ captain: null, officer: null }), navigation: null, error: null,
 });
 /** What belongs to this viewer's office and this view, dropped when either changes or the sheet is concealed. */
-const VIEWERS_OWN = Object.freeze(['choices', 'chosen', 'command', 'navigation']);
+const VIEWERS_OWN = Object.freeze(['choices', 'chosen', 'command', 'navigation', 'error']);
 
 const isText = value => typeof value === 'string' && value.length > 0;
 const isSeat = value => Number.isSafeInteger(value) && value >= 1 && value <= 9;
@@ -130,8 +139,9 @@ function checkNavigation(nav) {
 
 /**
  * The next input from the previous one and an update. Each key an update gives replaces that key's value; the rest
- * stay. What is this office's and this view's (the choices, the choice, the command, the navigation) is dropped while
- * concealed and when the viewer or the view changes, unless the same update gives the new one's.
+ * stay. What is this office's and this view's (the choices, the choice, the command, the navigation, a refused
+ * command's words) is dropped while concealed and when the viewer or the view changes, unless the same update gives
+ * the new one's.
  */
 export function nextOfficeDecisionsInput(previous, input = {}) {
   const next = { ...previous, ...input };
@@ -152,6 +162,8 @@ export function nextOfficeDecisionsInput(previous, input = {}) {
   next.blocked = checkPerson(next.blocked, 'blocked');
   next.offices = checkOffices(next.offices);
   next.navigation = checkNavigation(next.navigation);
+  // Frontend's words for the command just refused (0.1.1), as given.
+  next.error = optionalText(next.error, 'error');
   // The offices' only (decision 6): the contract's own audience, kept on the phone.
   if (next.view === 'navigation' && next.status !== 'concealed' && (next.viewer === null || ![next.offices.captain, next.offices.officer].includes(next.viewer))) {
     throw new TypeError('The Navigation view is the offices\' only: the viewer is the Captain or the Officer');
@@ -259,7 +271,11 @@ export function mountOfficeDecisions(host, input = {}, handlers = {}) {
     root.append(wrap);
     parts = { wrap, cells };
   }
-  /** The 3 × 3 (sheets 40 and 41): every seat in order; exactly the given choices can be chosen; the rest dimmed with Frontend's note. */
+  /**
+   * The 3 × 3 (sheets 40 and 41): every seat in order; exactly the given choices can be chosen; the rest dimmed with
+   * Frontend's note, or, with none, named "not available now" without drawing it (0.1.1, O3). Then a refused command's
+   * words, last.
+   */
   function paintGrid() {
     const s = state;
     parts.cells.forEach((node, i) => {
@@ -267,9 +283,28 @@ export function mountOfficeDecisions(host, input = {}, handlers = {}) {
       const choosable = !!seat && s.choices.includes(seat.seat), chosen = !!seat && s.chosen === seat.seat;
       const cellState = !seat ? 'empty' : chosen ? 'selected' : choosable ? 'available' : 'ineligible';
       const note = chosen ? W.selected : choosable ? null : seat?.note ?? null;
-      kit.setCell(node, { person: seat ?? { seat: i + 1, name: '' }, state: cellState, note, you: !!seat && seat.seat === s.viewer, intent: 'choose', versions: s.versions });
+      const label = cellState === 'ineligible' && !note ? [`Player ${seat.seat}`, seat.name, W.notAvailableSaid].join(', ') : undefined;
+      kit.setCell(node, { person: seat ?? { seat: i + 1, name: '' }, state: cellState, note, label, you: !!seat && seat.seat === s.viewer, intent: 'choose', versions: s.versions });
       policy.control(node, { off: !choosable });
     });
+    paintError();
+  }
+  /**
+   * A refused Appoint or Block (0.1.1, R2): Frontend's words in the kit's inline error, the last thing in the body, so
+   * it sits under the 3 × 3 and above the footer's Appoint, or Skip and Block. Brought into view as it appears, so it
+   * is whole at the Largest text on the smallest phone. Its role, alert, says it once.
+   */
+  function paintError() {
+    const p = parts, words = state.error;
+    if (p.errorWords === words) return;
+    p.errorNote?.remove();
+    p.errorNote = null;
+    p.errorWords = words;
+    if (!words) return;
+    p.errorNote = kit.errorNote(words);
+    p.errorNote.classList.add('ms-od-error');
+    root.append(p.errorNote);
+    p.errorNote.scrollIntoView?.({ block: 'nearest' });
   }
   function buildWaiting() {
     parts = { wait: null, portrait: null };

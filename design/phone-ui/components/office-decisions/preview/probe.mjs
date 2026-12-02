@@ -6,6 +6,10 @@
 // #300):
 //   choose    exactly the given choices can be chosen, each reporting its seat; the rest dimmed and refused, each with
 //             Frontend's note only when given; the chosen one "Selected"; "You" on this player's cell
+//   names     (0.1.1, O3) a dimmed cell with no note given draws none and is named "not available now"; with a note, the
+//             note ends its name; a cell that can be chosen is named by its seat and name; an empty seat is hidden
+//   refused   (0.1.1, R2) Frontend's words for a refused Appoint or Block, as given, in the kit's alert, last in the body
+//             and nowhere else; replaced in place; gone when cleared, on a view or viewer change and while concealed
 //   footer    Appoint, Block and Acknowledge are the commands, Appoint and Block naming the choice and waiting for it;
 //             Skip is this phone's own and sends nothing; no ✕; the sheet's frame and footer for each view
 //   words     the Captain's waiting block, the block's notice, the route's rows and the acknowledgement, with the
@@ -19,7 +23,7 @@
 //   reconnect choosing a cell and Skip still work; Appoint, Block, Acknowledge, Blue and Red wait with the banner's words
 //   focus     a cell keeps its element and the focus; a focus in what ends returns to the content, once
 //   layout    the content 16 px in at both sizes, the route map at 210 px; at the Largest text the 3 × 3's list form with
-//             every name whole, the last part reached by scrolling and the footer in view
+//             every name whole, the last part (a refused command's words, 0.1.1) reached by scrolling and the footer in view
 //   dispose   after dispose(), nothing is left and nothing fires
 //   motion    none of its own, with or without Reduce motion
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
@@ -28,7 +32,7 @@ import { OFFICE_WORDS, officeDecisionsSheet, nextOfficeDecisionsInput, OFFICE_DE
 
 const frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
 
-export async function runOfficeDecisionsProbe({ sizes, mountState, disposeState, appointOf, blockOf, navOf, tieOf, person }) {
+export async function runOfficeDecisionsProbe({ sizes, mountState, disposeState, appointOf, blockOf, navOf, tieOf, person, APPOINT_SEATS, QUIET_SEATS, REFUSED, OTHER_REFUSED }) {
   const W = OFFICE_WORDS;
   const deviceReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mode = deviceReduced ? 'device-reduced' : 'full';
@@ -52,7 +56,7 @@ export async function runOfficeDecisionsProbe({ sizes, mountState, disposeState,
     const root = m.host.element;
     const q = s => root.querySelector(s);
     // As Frontend does: a new view or viewer holds nothing of the last one's, unless the same update gives the new one's.
-    const OWN = ['choices', 'chosen', 'command', 'navigation'];
+    const OWN = ['choices', 'chosen', 'command', 'navigation', 'error'];
     const update = (next, extra = {}) => {
       const changed = ('viewer' in next && next.viewer !== current.viewer) || ('view' in next && next.view !== current.view);
       if (changed) current = Object.fromEntries(Object.entries(current).filter(([k]) => !OWN.includes(k) || k in next));
@@ -95,6 +99,68 @@ export async function runOfficeDecisionsProbe({ sizes, mountState, disposeState,
       const expect = ['1:available:on:', '2:ineligible:off:In Hospital', '3:available:on:', '4:ineligible:off:You are Captain', '5:ineligible:off:Injured', '6:ineligible:off:In Jail', '7:available:on:', '8:available:on:', '9:ineligible:off:Out'];
       return { ok: got.join() === '1,3,7,8,7' && states.join('|') === expect.join('|') && chosen.state === 'selected' && chosen.note === W.selected && chosen.pressed === 'true' && you.join() === '4' && quiet && asGiven === 'Taken to Hospital this round',
         got, states, chosen, you, quiet, asGiven };
+    });
+    await check('names: a dimmed cell with no note given draws none and is named "not available now"; a given note ends its name; a cell that can be chosen says its seat and name; an empty seat is hidden (0.1.1, O3)', async () => {
+      const names = s => [...s.root.querySelectorAll('.ms-k-cell')].map(c => {
+        const note = c.querySelector('.ms-k-cell-note');
+        return `${c.dataset.value}:${c.getAttribute('aria-hidden') === 'true' ? 'hidden' : c.getAttribute('aria-label')}:${note.hidden ? '' : note.textContent}`;
+      });
+      const s = mount(appointOf({ seats: QUIET_SEATS }));
+      const quiet = names(s);
+      s.update({ seats: APPOINT_SEATS });
+      const given = names(s);
+      // A seven-player match: seats 8 and 9 are empty frames, hidden from a screen reader, with no name.
+      s.update({ seats: QUIET_SEATS.slice(0, 7), choices: [1, 3, 7], chosen: 3 });
+      const seven = names(s).slice(7);
+      s.update({ view: 'block', seats: QUIET_SEATS, choices: [1, 2, 3, 4, 5, 6, 7], chosen: 7, command: ON, offices: { captain: 2, officer: 4 } });
+      const block = names(s).slice(7);
+      disposeState(s.m);
+      const n = (seat, name, said = null, note = '') => `${seat}:Player ${seat}, ${name}${said ? `, ${said}` : ''}:${note}`;
+      const gone = W.notAvailableSaid;
+      const expectQuiet = [n(1, 'Ava'), n(2, 'Ben', gone), n(3, 'Cleo', W.selected, W.selected), n(4, 'Dev', gone), n(5, 'Eli', gone), n(6, 'Fay', gone), n(7, 'Gus'), n(8, 'Hana'), n(9, 'Ike', gone)];
+      const expectGiven = [n(1, 'Ava'), n(2, 'Ben', 'In Hospital', 'In Hospital'), n(3, 'Cleo', W.selected, W.selected), n(4, 'Dev', 'You are Captain', 'You are Captain'), n(5, 'Eli', 'Injured', 'Injured'),
+        n(6, 'Fay', 'In Jail', 'In Jail'), n(7, 'Gus'), n(8, 'Hana'), n(9, 'Ike', 'Out', 'Out')];
+      return { ok: gone === 'not available now' && quiet.join('|') === expectQuiet.join('|') && given.join('|') === expectGiven.join('|') && seven.join('|') === '8:hidden:|9:hidden:'
+        && block.join('|') === [n(8, 'Hana', gone), n(9, 'Ike', gone)].join('|'), quiet, given, seven, block };
+    });
+    await check('refused: Frontend\'s words for a refused Appoint or Block, as given, in the kit\'s alert, last in the body and nowhere else; replaced in place; gone when cleared, on a view or viewer change and while concealed, and never back by themselves (0.1.1, R2)', async () => {
+      const note = s => s.q('.ms-od-error');
+      const seen = s => { const n = note(s); return n ? { words: n.textContent, role: n.getAttribute('role'), kit: n.classList.contains('ms-k-error'), last: n === s.root.lastElementChild, shown: shown(n), foot: s.footer().map(b => b.textContent.trim()).join('|') } : null; };
+      const s = mount(appointOf({ error: REFUSED }));
+      const appoint = seen(s), first = note(s);
+      s.update({ error: REFUSED });
+      const same = note(s) === first;
+      s.update({ error: OTHER_REFUSED });
+      const replaced = seen(s);
+      // Another pick leaves the words: they are Frontend's to clear, at the game's next update or the player's next tap.
+      s.update({ chosen: 7 });
+      const picked = seen(s);
+      s.update({ error: null });
+      const cleared = note(s) === null && !inPage(REFUSED) && !inPage(OTHER_REFUSED);
+      // Only in Appoint and Block (0.1.1): not while everyone waits for the Captain, nor in Navigation.
+      s.update({ view: 'appointing', captain: person(2), error: OTHER_REFUSED });
+      const waiting = inPage(OTHER_REFUSED);
+      s.update({ view: 'block', seats: blockOf().seats, choices: blockOf().choices, chosen: 7, command: ON, offices: { captain: 2, officer: 4 } });
+      const viewChange = inPage(OTHER_REFUSED);
+      s.update({ error: OTHER_REFUSED });
+      const block = seen(s);
+      s.update({ viewer: 5 });
+      const newViewer = inPage(OTHER_REFUSED);
+      disposeState(s.m);
+      const c = mount(blockOf({ error: OTHER_REFUSED }), {}, 'block');
+      const before = inPage(OTHER_REFUSED);
+      c.update({ status: 'concealed' });
+      const concealed = inPage(OTHER_REFUSED);
+      c.update({ status: 'live' });
+      const back = inPage(OTHER_REFUSED);
+      disposeState(c.m);
+      const v = mount(navOf({ direction: 'Blue', next: 'B2', confirmation: true }, { error: OTHER_REFUSED }), {}, 'confirm');
+      const nav = inPage(OTHER_REFUSED);
+      disposeState(v.m);
+      const ok = appoint?.words === REFUSED && appoint.role === 'alert' && appoint.kit && appoint.last && appoint.shown && appoint.foot === 'Appoint Cleo' && same
+        && replaced?.words === OTHER_REFUSED && replaced.last && picked?.words === OTHER_REFUSED && picked.last && picked.foot === 'Appoint Gus' && cleared && !waiting && !viewChange
+        && block?.words === OTHER_REFUSED && block.last && block.shown && block.foot === 'Skip|Block Gus' && !newViewer && before && !concealed && !back && !nav;
+      return { ok, appoint, same, replaced, picked, cleared, waiting, viewChange, block, newViewer, before, concealed, back, nav };
     });
     await check('footer: Appoint, Block and Acknowledge the commands, naming the choice and waiting for it; Skip this phone\'s own; no ✕; each view\'s frame', async () => {
       const sheets = {
@@ -257,12 +323,13 @@ export async function runOfficeDecisionsProbe({ sizes, mountState, disposeState,
       });
     }
     size = sizeTo('390x844');
-    for (const [which, input, key] of [['Choose your Officer', appointOf(), 'appoint'], ['Block movement', blockOf(), 'block'], ['Navigation, acknowledge', navOf({ direction: 'Blue', next: 'B2', confirmation: true }), 'confirm'], ['the tie', tieOf(), 'tie']]) {
+    for (const [which, input, key] of [['Choose your Officer', appointOf(), 'appoint'], ['Block movement', blockOf(), 'block'], ['Navigation, acknowledge', navOf({ direction: 'Blue', next: 'B2', confirmation: true }), 'confirm'], ['the tie', tieOf(), 'tie'],
+      ['a refused Appoint', appointOf({ error: REFUSED }), 'refused-largest']]){
       await check(`layout: ${which} with the Largest text (200 %): every word whole, the last part reached by scrolling, the footer in view`, async () => {
         document.documentElement.style.fontSize = '200%';
         const s = mount(input, {}, key);
         await frames();
-        const parts = [...s.root.querySelectorAll('.ms-k-cell-label, .ms-k-cell-note, .ms-k-row-title, .ms-k-row-sub, .ms-k-row-value, .ms-k-group-note, .ms-k-btn-label, .ms-k-notice > p, .ms-k-wait-title, .ms-k-wait-line')].filter(shown);
+        const parts = [...s.root.querySelectorAll('.ms-k-cell-label, .ms-k-cell-note, .ms-k-row-title, .ms-k-row-sub, .ms-k-row-value, .ms-k-group-note, .ms-k-btn-label, .ms-k-notice > p, .ms-k-wait-title, .ms-k-wait-line, .ms-k-error-text')].filter(shown);
         const cut = parts.filter(n => n.scrollWidth > n.clientWidth + 0.5).map(n => n.textContent);
         const list = s.q('.ms-k-grid9') ? getComputedStyle(s.q('.ms-k-grid9')).gridTemplateColumns.split(' ').length === 1 : null;
         const body = s.m.shell.sheetBody, last = [...s.root.children].filter(n => shown(n) && !n.classList.contains('ms-k-vh')).pop();
