@@ -65,3 +65,5 @@ The comparison tool supports 390 × 844 and 430 × 932. The interaction table al
 | End of the match | [Designer](pairs-430/img/end-pack.jpg) | [Game](pairs-430/img/end-build.jpg) |
 
 [Comparison report](pairs-430/compare.json)
+
+[All 21 match states on the new room release](room-release-screens/README.md)
