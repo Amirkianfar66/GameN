@@ -37,19 +37,27 @@ const resultBar = kind => ({
 });
 const tabs = hero => ({ variant: 'game', view: 'room', hero });
 
-/** A ballot state: the shell's bar and round button, and the ballot's own input. */
-function ballot(kind, { count = 9, runoff = false, selected = null, own = null, mode = 'open', timer, reason = null } = {}) {
+/**
+ * A ballot state: the shell's bar and round button, and the ballot's own input. `error` is Frontend's words for a
+ * refused ballot (0.1.1); `interactive: false` with the vote open is a voter whose vote the server does not offer
+ * right now (0.1.1, waiting): the round button is off with the same "Not available now" (T3).
+ */
+function ballot(kind, { count = 9, runoff = false, selected = null, own = null, mode = 'open', timer, reason = null, error = null, interactive = true } = {}) {
   const hero = mode === 'cannot' ? { mode: 'vote', enabled: false, reason: 'Eliminated players don’t vote' }
-    : own !== null ? { mode: 'voted' } : { mode: 'vote', enabled: mode === 'open' };
+    : own !== null ? { mode: 'voted' }
+    : !interactive ? { mode: 'vote', enabled: false, reason: 'Not available now' } : { mode: 'vote', enabled: mode === 'open' };
   return {
     shell: { viewer: SELF, bar: voteBar(kind, { runoff, timer: mode === 'closed' ? seconds(0) : timer }), tabs: tabs(hero) },
     ballot: {
-      viewer: SELF, kind, runoff: runoff ? { tied: [...TARGETS.runoff] } : null,
+      viewer: SELF, interactive, kind, runoff: runoff ? { tied: [...TARGETS.runoff] } : null,
       roster: withCandidates(runoff ? TARGETS.runoff : TARGETS[kind].filter(s => s <= count), count),
-      selected, own, mode, busy: null, reason,
+      selected, own, mode, busy: null, reason, error,
     },
   };
 }
+
+/** Frontend's words for a refused ballot (the game's controller, #343): drawn as they come, never chosen here. */
+const REFUSED = 'Your vote was not accepted.';
 
 /** The pack's result fixtures (screens-vote.mjs RESULTS), as `lastTally` would carry them. */
 const id = n => `seat-${n}`;
@@ -95,6 +103,10 @@ export const VOTE_STATES = Object.freeze({
   'jail-7': { sheet: '36', caption: 'Jail vote · 7 players', ...ballot('jail', { count: 7 }) },
   // The reason is this viewer's, from the projection (the pack's words for an eliminated player).
   'jail-cannot': { sheet: '36', caption: 'Jail vote · you can’t vote', ...ballot('jail', { mode: 'cannot', reason: 'Eliminated players don’t vote.' }) },
+  // 0.1.1, not drawn by the pack as frames of their own. Refused: the kit's inline error (ui.mjs errorNote, R2) under
+  // the roster, the pick kept. Waiting: the open ballot with its controls off and the pack's "Not available now" (T3).
+  'jail-refused': { sheet: '35', caption: 'Jail vote · vote refused, Ava still selected', ...ballot('jail', { selected: 1, error: REFUSED }) },
+  'jail-waiting': { sheet: '35', caption: 'Jail vote · not available now', ...ballot('jail', { interactive: false }) },
   // Sheet 37: the Captain election's results.
   'result-elected': { sheet: '37', caption: 'Result · Ben is Captain', ...result('CAPTAIN_ELECTED') },
   'result-runoff': { sheet: '37', caption: 'Result · tie, runoff', ...result('RUNOFF_REQUIRED') },
@@ -111,6 +123,8 @@ export const VOTE_STATES = Object.freeze({
   'large-jail-selected': { sheet: '56', caption: 'Largest text · Jail ballot, Ava selected', ...large(ballot('jail', { selected: 1 })) },
   'large-captain': { sheet: '56', caption: 'Largest text · Captain ballot', ...large(ballot('captain')) },
   'large-runoff': { sheet: '56', caption: 'Largest text · runoff ballot', ...large(ballot('captain', { runoff: true, timer: seconds(52) })) },
+  'large-jail-refused': { sheet: '56', caption: 'Largest text · vote refused, Ava still selected', ...large(ballot('jail', { selected: 1, error: REFUSED })) },
+  'large-jail-waiting': { sheet: '56', caption: 'Largest text · not available now', ...large(ballot('jail', { interactive: false })) },
   // Not drawn by the pack as its own frame; the shell's and the component's policies.
   'jail-stale': { sheet: '45', caption: 'Jail vote · reconnecting, cells refused', ...ballot('jail', { selected: 1 }), status: 'stale' },
   'jail-concealed': { sheet: '—', caption: 'Jail vote · concealed: nothing private', ...ballot('jail', { selected: 1 }), status: 'concealed' },

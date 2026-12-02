@@ -9,11 +9,12 @@
 // phone shell, with the room scene in the shell's stage, as in the game.
 // A capture passes with no policy violation, no failed or refused request and no page error, with each
 // seat's cell in the state the fixture gives it, the sheet's words or the result's headline as the pack
-// writes them, and the room's crew drawn behind.
+// writes them, and the room's crew drawn behind; a refused ballot's words under the roster and in view, and
+// none elsewhere; waiting, every control off and saying "Not available now".
 // It then runs, in the same bundle under the same headers:
 //   the lifecycle probe (preview/probe.mjs), once as the page comes and once with the device's Reduce
-//   motion emulated: select, refused taps, reconnecting, focus, privacy, the result, the words, the
-//   compact form, dispose and motion;
+//   motion emulated: select, refused taps, a refused ballot's words, waiting, reconnecting, focus, privacy,
+//   the result, the words, the compact form, dispose and motion;
 //   the agreement (preview/agree.mjs): the component beside the pinned pack's own drawing of each vote
 //   and result frame, the same words, cell states and boxes to within half a pixel.
 // It writes design/phone-ui/components/vote/review/: one JPEG per state and size, and check.json (the
@@ -49,6 +50,8 @@ const CELLS = {
   'large-result-jailed': 'aaaaaiwai', 'large-result-elected': 'awaaiiaai', 'large-result-runoff': 'wwaaiiaai',
   'large-jail-selected': 'saaaaiaai', 'large-captain': 'aaaaiiaai', 'large-runoff': 'aaiiiiiii',
   'jail-stale': 'saaaaiaai', 'jail-concealed': '', 'result-concealed': '',
+  // 0.1.1: a refused ballot keeps the pick; a waiting one keeps the open ballot's look.
+  'jail-refused': 'saaaaiaai', 'jail-waiting': 'aaaaaiaai', 'large-jail-refused': 'saaaaiaai', 'large-jail-waiting': 'aaaaaiaai',
 };
 const LETTER = { available: 'a', selected: 's', confirmed: 'c', faded: 'f', ineligible: 'i', empty: 'e', winner: 'w' };
 /** What else a state must show: the sheet's title and footer, or the result's headline and line. */
@@ -68,6 +71,11 @@ const WORDS = {
   'large-jail-selected': { sheet: 'Jail vote', foot: 'Abstain|Vote for Ava' }, 'large-captain': { sheet: 'Captain election', foot: 'Abstain|Vote' },
   'large-runoff': { sheet: 'Captain runoff', foot: 'Abstain|Vote' },
   'jail-stale': { sheet: 'Jail vote', foot: 'Abstain|Vote for Ava', banner: 'Connection lost' }, 'jail-concealed': {}, 'result-concealed': {},
+  // 0.1.1: Frontend's words under the roster and in view, the footer as given; waiting, every control off and saying why.
+  'jail-refused': { sheet: 'Jail vote', foot: 'Abstain|Vote for Ava', error: 'Your vote was not accepted.' },
+  'large-jail-refused': { sheet: 'Jail vote', foot: 'Abstain|Vote for Ava', error: 'Your vote was not accepted.' },
+  'jail-waiting': { sheet: 'Jail vote', foot: 'Abstain|Vote', off: 'Not available now' },
+  'large-jail-waiting': { sheet: 'Jail vote', foot: 'Abstain|Vote', off: 'Not available now' },
 };
 const LARGE = new Set(Object.keys(CELLS).filter(k => k.startsWith('large-')));
 /**
@@ -112,11 +120,19 @@ try {
         const grid = q('.ms-vote-grid') ?? q('.ms-vote-result:not([hidden]) .ms-k-grid9');
         const cells = grid ? [...grid.children].map(c => c.dataset.state) : [];
         const room = document.querySelector('.ms-room-scene');
+        const why = n => { const id = n.getAttribute('aria-describedby'); return id ? document.getElementById(id)?.textContent ?? null : null; };
+        const foots = [...document.querySelectorAll('.ms-ps-sheet-foot .ms-k-btn')];
+        const error = q('.ms-ballot-error'), body = q('.ms-ps-sheet-body');
+        const inView = (n, v) => { const a = n.getBoundingClientRect(), b = v.getBoundingClientRect(); return a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5; };
         return { violations: window.__policy, status: shell?.dataset.status ?? null, cells,
           refused: grid ? [...grid.querySelectorAll('button.ms-k-cell')].every(b => b.getAttribute('aria-disabled') === 'true') : null,
           columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0,
           sheet: t('.ms-ps-sheet-title h2'), sub: t('.ms-ps-sheet-title p'), foot: [...document.querySelectorAll('.ms-ps-sheet-foot .ms-k-btn')].map(b => b.innerText.trim()).join('|'),
-          note: t('.ms-ballot-notes'), title: t('.ms-result-title'), line: t('.ms-result-line'), banner: t('.ms-ps-banner b'),
+          note: t('.ms-ballot-notes'), error: t('.ms-ballot-error'), errorInView: !!error && !!body && inView(error, body) && inView(error, document.documentElement),
+          errorBelow: !!error && !!grid && error.getBoundingClientRect().top >= grid.getBoundingClientRect().bottom,
+          footOff: foots.map(b => b.hasAttribute('data-off')), footWhy: foots.map(why),
+          why: grid ? [...new Set([...grid.querySelectorAll('button.ms-k-cell:not([data-off])')].map(why))] : [],
+          title: t('.ms-result-title'), line: t('.ms-result-line'), banner: t('.ms-ps-banner b'),
           window: shown(q('.ms-vote-result')), names: (document.querySelector('.ms-vote-ballot, .ms-vote-result')?.textContent ?? '').trim().length,
           figures: room ? room.querySelectorAll('.ms-rs-fig svg').length : 0 };
       })()`);
@@ -133,6 +149,8 @@ try {
         && (!want.sheet || seen.sheet === want.sheet) && (!want.sub || seen.sub === want.sub) && (!want.foot || seen.foot === want.foot)
         && (!want.note || seen.note === want.note) && (!want.title || seen.title === want.title) && (!want.line || seen.line === want.line)
         && (!want.banner || (seen.banner === want.banner && seen.refused))
+        && (want.error ? seen.error === want.error && seen.errorInView && seen.errorBelow : seen.error === null)
+        && (!want.off || (seen.refused && seen.footOff.every(Boolean) && seen.footWhy.every(w => w === want.off) && seen.why.length === 1 && seen.why[0] === want.off))
         && (!LARGE.has(state) || seen.columns === 1)
         && (state.endsWith('concealed') ? seen.cells.length === 0 && !seen.window && seen.sheet === null && seen.figures === 0 : seen.figures > 0);
       const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && drawn;

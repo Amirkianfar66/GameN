@@ -16,11 +16,16 @@
 // result window receives only the public tally and never shows who voted for whom. This viewer's own
 // inputs (the pick, the ballot sent, whether they may vote) are dropped when the phone is concealed or
 // its viewer changes.
+//
+// 0.1.1 (the Lead, 1 December 2026; V6 and V7 on #340): a refused ballot's words in the open ballot, R2's inline
+// error (`error`), and an eligible voter whose vote the server does not offer right now: the open ballot with its
+// controls off and the pack's "Not available now" (T3), never "You can't vote", which stays for a seat outside the
+// ballot's voters (`mode: 'cannot'`).
 
 import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 import { RESULT_ART } from '../../../../apps/game/hosted/scene-drawing/phone-kit-art.mjs';
 
-export const VOTE_VERSION = 'vote-0.1.0';
+export const VOTE_VERSION = 'vote-0.1.1';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const KINDS = Object.freeze(['jail', 'captain']);
 const MODES = Object.freeze(['open', 'closed', 'cannot']);
@@ -95,10 +100,11 @@ export const BALLOT_DEFAULTS = Object.freeze({
   status: 'live', interactive: true, reducedMotion: false, viewer: null, versions: null,
   kind: 'jail', runoff: null, roster: null,
   // This viewer's: the seat picked and not yet sent, the ballot sent, whether this viewer may vote now,
-  // the request being sent, and why this viewer can't vote. Dropped while concealed or for a new viewer.
-  selected: null, own: null, mode: 'closed', busy: null, reason: null,
+  // the request being sent, why this viewer can't vote, and Frontend's words for a refused ballot (0.1.1).
+  // Dropped while concealed or for a new viewer.
+  selected: null, own: null, mode: 'closed', busy: null, reason: null, error: null,
 });
-const BALLOT_VIEWER_KEYS = Object.freeze(['selected', 'own', 'mode', 'busy', 'reason']);
+const BALLOT_VIEWER_KEYS = Object.freeze(['selected', 'own', 'mode', 'busy', 'reason', 'error']);
 
 /** The ballot's input, checked: `{ …input, roster, runoff, own }` with seats as numbers. */
 export function checkBallot(input) {
@@ -130,6 +136,7 @@ export function checkBallot(input) {
   if (!BUSY.includes(next.busy ?? null)) throw new TypeError('busy is \'vote\', \'abstain\' or null');
   next.busy = next.busy ?? null;
   next.reason = optionalText(next.reason, 'reason');
+  next.error = optionalText(next.error, 'error');
   return next;
 }
 
@@ -146,6 +153,14 @@ export function nextBallotInput(previous, input) {
   else if (viewerChanged) for (const key of BALLOT_VIEWER_KEYS) if (!(key in input)) merged[key] = BALLOT_DEFAULTS[key];
   return checkBallot(merged);
 }
+
+/**
+ * Whether the ballot waits (0.1.1, V7): open, nothing of this viewer's sent or sending, and the server not offering
+ * the vote right now (`interactive: false`). Its controls are off, with the pack's "Not available now" (T3).
+ */
+const waits = s => s.mode === 'open' && !s.own && s.busy === null && !s.interactive && s.status === 'live';
+/** Frontend's words for a refused ballot, drawn in an open ballot only (0.1.1, V6): never over a sent or closed one. */
+const errorWords = s => (s.status !== 'concealed' && s.mode === 'open' && !s.own ? s.error : null);
 
 /** A cell's look and words, from the inputs alone. */
 function ballotCell(state, p) {
@@ -201,6 +216,11 @@ export function ballotSheet(input) {
   else if (s.own) actions = s.own.abstained ? done('abstained', VOTE_WORDS.abstainedFoot, 'check') : done('registered', VOTE_WORDS.registered, 'check');
   else if (s.mode === 'closed') actions = done('closed', VOTE_WORDS.votingClosed, 'check');
   else if (s.mode === 'cannot') actions = done('cannot', VOTE_WORDS.cannotFoot, 'eliminated');
+  else if (waits(s)) actions = [
+    // Waiting (0.1.1, V7): both off, with the pack's words for a control the server does not offer now (T3).
+    { id: 'abstain', label: VOTE_WORDS.abstain, kind: 'secondary', enabled: false, busy: false, reason: VOTE_WORDS.notAvailable },
+    { id: 'vote', label: pick ? VOTE_WORDS.voteFor(pick.name) : VOTE_WORDS.vote, kind: 'primary', enabled: false, busy: false, reason: VOTE_WORDS.notAvailable },
+  ];
   else actions = [
     { id: 'abstain', label: VOTE_WORDS.abstain, kind: 'secondary', enabled: s.busy === null, busy: s.busy === 'abstain' },
     { id: 'vote', label: pick ? VOTE_WORDS.voteFor(pick.name) : VOTE_WORDS.vote, kind: 'primary', enabled: !!pick && s.busy === null,
@@ -223,7 +243,7 @@ export function mountBallot(host, input = {}, handlers = {}) {
   const kit = createKit(doc);
   const on = { onSelect: handlers.onSelect ?? null, onFocusReturn: handlers.onFocusReturn ?? null };
   let state = nextBallotInput(BALLOT_DEFAULTS, input);
-  let disposed = false, suspended = false, notesKey = null;
+  let disposed = false, suspended = false, notesKey = null, errorNote = null, errorShown = null;
 
   const root = kit.h('div', 'ms-vote ms-vote-ballot ms-kit', { tabindex: '-1' });
   const notes = kit.h('div', 'ms-ballot-notes');
@@ -237,7 +257,8 @@ export function mountBallot(host, input = {}, handlers = {}) {
 
   const accepts = () => !disposed && !suspended && state.interactive && state.status === 'live' && state.busy === null;
   const policy = createControlPolicy({ root, accepts,
-    defaultReason: () => (state.status === 'stale' ? VOTE_WORDS.stale : null),
+    // A cell the ballot does not take now says why: the stale words, or, waiting (0.1.1), "Not available now".
+    defaultReason: () => (state.status === 'stale' ? VOTE_WORDS.stale : waits(state) ? VOTE_WORDS.notAvailable : null),
     onFocusReturn: detail => on.onFocusReturn?.(detail) });
   const onClick = event => {
     const target = event.target.closest?.('button[data-intent="select"]');
@@ -259,6 +280,24 @@ export function mountBallot(host, input = {}, handlers = {}) {
     notes.replaceChildren(...(!want ? [] : want[0] === 'pill' ? [kit.pill({ text: want[1], icon: want[2], tone: 'paper' })] : [kit.groupNote(want[1])]));
     notes.hidden = !want;
     attr(notes, 'data-note', want ? want[0] : null);
+  }
+
+  /**
+   * A refused ballot (0.1.1, R2): Frontend's words in the kit's inline error, the last thing in the ballot, under the
+   * roster and above the footer's Abstain and Vote. Brought into view as it appears, so it is whole at the Largest
+   * text on the smallest phone. Its role, alert, says it once.
+   */
+  function paintError() {
+    const words = errorWords(state);
+    if (words === errorShown) return;
+    errorNote?.remove();
+    errorNote = null;
+    errorShown = words;
+    if (!words) return;
+    errorNote = kit.errorNote(words);
+    errorNote.classList.add('ms-ballot-error');
+    root.append(errorNote);
+    errorNote.scrollIntoView?.({ block: 'nearest' });
   }
 
   function paintCells() {
@@ -301,6 +340,7 @@ export function mountBallot(host, input = {}, handlers = {}) {
     if (suspended) root.dataset.suspended = ''; else delete root.dataset.suspended;
     paintNotes();
     paintCells();
+    paintError();
   }
   function update(next = {}) {
     if (disposed) return;
@@ -316,6 +356,7 @@ export function mountBallot(host, input = {}, handlers = {}) {
     root.removeEventListener('click', onClick);
     policy.dispose();
     cells.clear();
+    errorNote = null;
     root.remove();
   }
   render();

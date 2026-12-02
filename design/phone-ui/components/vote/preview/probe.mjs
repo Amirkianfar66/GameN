@@ -7,6 +7,11 @@
 //             when it is given back), and the shell's footer says "Vote for Ava" and reports `vote`
 //   refused   a cell that can't be chosen, a ballot already sent, a busy request and a non-interactive
 //             phone take no tap; an unavailable cell keeps its focus and says why
+//   error     a refused ballot (0.1.1): Frontend's words in the kit's inline error, the last thing in the ballot,
+//             under the roster and in view, said once; the pick and the footer as given; none over a sent, closed or
+//             concealed ballot, and dropped while concealed or for a new viewer
+//   waiting   a voter whose vote the server does not offer now (0.1.1): the open ballot, its cells' look kept, no
+//             tap taken, every cell and both of Abstain and Vote off with "Not available now"; offered, taps again
 //   stale     reconnecting, every cell is refused, keeps its look and says "Controls return…"
 //   focus     a focused cell keeps its element and the focus through updates; a cell that ends moves the
 //             focus to the ballot and reports it once
@@ -119,6 +124,79 @@ export async function runVoteProbe({ sizes, versions, room }) {
         && busyTaps === 0 && offTaps === 0 && sentTaps === 0
         && after[0].state === 'faded' && after[1].state === 'confirmed' && after[1].note === 'Your vote' && after[2].state === 'ineligible' && after[2].note === 'Not available now'
         && open.length === 1 && open[0] === 1, ineligible, busyTaps, offTaps, sentTaps, after, open };
+    });
+
+    await check('error', async () => {
+      const input = ballotInput('jail-refused');
+      const p = phone('390x844', { sheet: ballotSheet(input) });
+      const ballot = mountBallot(p.shell.sheetBody, input, {});
+      await frames();
+      const root = ballot.element, grid = root.querySelector('.ms-vote-grid'), body = p.shell.sheetBody;
+      const note = () => root.querySelector('.ms-ballot-error');
+      const first = note();
+      const box = first?.getBoundingClientRect(), view = body.getBoundingClientRect();
+      const shown = { words: first?.textContent.trim() ?? null, role: first?.getAttribute('role') ?? null, last: root.lastElementChild === first,
+        below: first ? Math.round(box.top - grid.getBoundingClientRect().bottom) : null, inView: !!box && box.top >= view.top - 0.5 && box.bottom <= view.bottom + 0.5,
+        picked: cellOf(root, 1).dataset.state, foot: [...p.frame.querySelectorAll('.ms-ps-sheet-foot .ms-k-btn')].map(b => `${b.textContent.trim()}${b.hasAttribute('data-off') ? ' (off)' : ''}`) };
+      // The same words given again: the same note, said once.
+      ballot.update({ error: input.error, selected: 1 });
+      const once = note() === first;
+      // Frontend clears it with the next pick or a fresh ballot.
+      ballot.update({ error: null });
+      const cleared = note() === null;
+      ballot.update({ error: input.error });
+      // Never over a sent or closed ballot.
+      ballot.update({ own: { seat: 1 } });
+      const sent = note() === null;
+      ballot.update({ own: null, mode: 'closed' });
+      const closed = note() === null;
+      ballot.update({ mode: 'open' });
+      // Concealed: nothing; shown again without the words given again, none.
+      ballot.update({ status: 'concealed' });
+      const concealed = note() === null && root.textContent.trim() === '';
+      ballot.update({ status: 'live', mode: 'open' });
+      const dropped = note() === null;
+      // A new viewer on this phone, without their own inputs: the last viewer's words are gone.
+      ballot.update({ selected: 1, error: input.error });
+      const again = note()?.textContent.trim() ?? null;
+      ballot.update({ viewer: 7 });
+      const newViewer = note() === null;
+      ballot.dispose(); p.dispose();
+      return { ok: shown.words === 'Your vote was not accepted.' && shown.role === 'alert' && shown.last && shown.below >= 0 && shown.inView && shown.picked === 'selected'
+        && shown.foot.join('|') === 'Abstain|Vote for Ava' && once && cleared && sent && closed && concealed && dropped && again === 'Your vote was not accepted.' && newViewer,
+      ...shown, once, cleared, sent, closed, concealed, dropped, again, newViewer };
+    });
+
+    await check('waiting', async () => {
+      const input = ballotInput('jail-waiting');
+      const p = phone('390x844', { sheet: ballotSheet(input) });
+      const seen = [];
+      const ballot = mountBallot(p.shell.sheetBody, input, { onSelect: n => seen.push(n) });
+      const root = ballot.element, ava = cellOf(root, 1);
+      const before = [...root.querySelectorAll('.ms-k-cell')].map(c => c.dataset.state).join();
+      tap(ava);
+      const foot = [...p.frame.querySelectorAll('.ms-ps-sheet-foot .ms-k-btn')];
+      foot.forEach(tap);
+      const detail = { cells: before, taps: seen.length, sent: p.intents.filter(i => i[0] === 'onSheetAction').length,
+        cell: { disabled: ava.getAttribute('aria-disabled'), off: ava.hasAttribute('data-off'), why: described(ava) },
+        foot: foot.map(b => ({ label: b.textContent.trim(), off: b.hasAttribute('data-off'), why: described(b) })),
+        note: root.querySelector('.ms-ballot-notes')?.textContent.trim() ?? '', cannot: /can.t vote/i.test(p.frame.textContent) };
+      // Offered again: the ballot takes a tap, and Abstain is on.
+      ballot.update({ interactive: true });
+      p.shell.update({ sheet: ballotSheet({ ...input, interactive: true }) });
+      tap(cellOf(root, 1));
+      detail.offered = { taps: seen.slice(), why: described(cellOf(root, 1)), abstain: !p.frame.querySelector('.ms-ps-sheet-foot [data-value="abstain"]').hasAttribute('data-off') };
+      // Not waiting: a ballot sent, closed, not this viewer's to cast, or a request sending.
+      const ids = over => ballotSheet({ ...input, ...over }).actions.map(a => a.id).join();
+      detail.others = { sent: ids({ own: { seat: 1 } }), closed: ids({ mode: 'closed' }), cannot: ids({ mode: 'cannot' }),
+        busy: ballotSheet({ ...input, busy: 'vote' }).actions.map(a => a.reason ?? null) };
+      ballot.dispose(); p.dispose();
+      const off = 'Not available now';
+      const asOpen = input.roster.map(q => (q.candidate ? 'available' : 'ineligible')).join();
+      return { ok: detail.cells === asOpen && detail.taps === 0 && detail.sent === 0 && detail.cell.disabled === 'true' && !detail.cell.off && detail.cell.why === off
+        && detail.foot.map(b => b.label).join('|') === 'Abstain|Vote' && detail.foot.every(b => b.off && b.why === off) && detail.note === '' && !detail.cannot
+        && detail.offered.taps.length === 1 && detail.offered.taps[0] === 1 && detail.offered.why === null && detail.offered.abstain
+        && detail.others.sent === 'registered' && detail.others.closed === 'closed' && detail.others.cannot === 'cannot' && detail.others.busy.every(r => r !== off), ...detail };
     });
 
     await check('stale', async () => {

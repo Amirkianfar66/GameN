@@ -57,7 +57,7 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/vote-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(VOTE_VERSION, 'vote-0.1.0');
+  assert.equal(VOTE_VERSION, 'vote-0.1.1');
 });
 
 test('its styles reach nothing outside the component: every rule is under its own root, and kit controls only inside its parts', () => {
@@ -185,6 +185,10 @@ test('each seat\'s cell follows the inputs alone: candidates from the public bal
   assert.deepEqual(ballotCells(ballot('jail-selected'))[0], { seat: 1, state: 'selected', note: 'Selected', mark: 'check', off: false });
   assert.deepEqual(ballotCells(ballot('jail-submitted'))[0], { seat: 1, state: 'confirmed', note: 'Your vote', mark: 'check', off: true });
   assert.ok(ballotCells(ballot('jail-submitted')).every(c => c.off), 'a ballot sent: nothing more to choose');
+  // 0.1.1: a refused ballot keeps the pick as Frontend gives it back; a waiting one keeps the open ballot's look (its
+  // cells take no tap, which is the mounted ballot's control policy, checked by the probe).
+  assert.equal(letters(ballotCells(ballot('jail-refused'))), 'saaaaiaai');
+  assert.deepEqual(ballotCells(ballot('jail-waiting')), ballotCells(ballot('jail-open')));
 });
 
 test('the sheet\'s words and footer follow the ballot: Abstain and "Vote for Ava", or what is done', () => {
@@ -196,6 +200,22 @@ test('the sheet\'s words and footer follow the ballot: Abstain and "Vote for Ava
   assert.equal(foot('jail-closed'), 'closed:Voting closed:off');
   assert.equal(foot('jail-cannot'), 'cannot:You can’t vote:off');
   assert.equal(ballotSheet(ballot('jail-open')).actions[1].reason, 'Choose a player first');
+  // 0.1.1: a refused ballot's footer is as given (Frontend's words go under the roster, not into the footer).
+  assert.deepEqual(ballotSheet(ballot('jail-refused')).actions, ballotSheet(ballot('jail-selected')).actions);
+  // 0.1.1, waiting: an eligible voter whose vote the server does not offer now. Both off, with the T3 words; never
+  // "You can't vote", which stays for a seat outside the ballot's voters.
+  const waiting = ballotSheet(ballot('jail-waiting')).actions;
+  assert.equal(foot('jail-waiting'), 'abstain:Abstain:off | vote:Vote:off');
+  assert.deepEqual(waiting.map(a => a.reason), ['Not available now', 'Not available now']);
+  assert.equal(ballotSheet({ ...ballot('jail-waiting'), selected: 1 }).actions[1].label, 'Vote for Ava', 'a pick given while waiting is kept in the words');
+  const offered = (over, want) => assert.equal(ballotSheet({ ...ballot('jail-waiting'), ...over }).actions.map(a => a.id).join(), want);
+  offered({ own: { seat: 1 } }, 'registered');
+  offered({ own: { abstained: true } }, 'abstained');
+  offered({ mode: 'closed' }, 'closed');
+  offered({ mode: 'cannot' }, 'cannot');
+  assert.ok(ballotSheet({ ...ballot('jail-waiting'), busy: 'vote' }).actions.every(a => a.reason !== 'Not available now'), 'a request sending is busy, not waiting');
+  assert.ok(ballotSheet({ ...ballot('jail-waiting'), status: 'stale' }).actions.every(a => a.reason !== 'Not available now'), 'reconnecting is the shell\'s, not waiting');
+  assert.ok(ballotSheet({ ...ballot('jail-waiting'), interactive: true }).actions[0].enabled, 'offered: Abstain on');
   const busy = ballotSheet({ ...ballot('jail-selected'), busy: 'vote' }).actions;
   assert.deepEqual(busy.map(a => [a.enabled, a.busy]), [[false, false], [false, true]], 'one request at a time');
   assert.deepEqual(ballotSheet(ballot('captain-8-selected')), { id: 'ballot', title: 'Captain election', sub: '8 players', back: false, close: true, detent: 'large',
@@ -220,6 +240,7 @@ test('inputs are checked, and refused with a reason', () => {
   refusesBallot({ own: { seat: 12 } }, /own is \{ seat \}/);
   refusesBallot({ busy: 'pass' }, /busy is/);
   refusesBallot({ reason: 3 }, /reason is text/);
+  refusesBallot({ error: 3 }, /error is text/);
   const refusesResult = (input, pattern) => assert.throws(() => checkResult({ ...result('result-jailed'), ...input }), pattern);
   const tally = result('result-jailed').tally;
   refusesResult({ tally: null }, /tally is the projection's lastTally/);
@@ -260,6 +281,14 @@ test('this viewer\'s inputs are dropped while concealed, and when the viewer cha
   assert.deepEqual([given.selected, given.mode, given.own.seat], [null, 'open', 2]);
   // The same viewer again drops nothing.
   assert.equal(nextBallotInput(shown, { viewer: 4 }).selected, 1);
+  // 0.1.1: a refused ballot's words are this viewer's too.
+  const refused = nextBallotInput(BALLOT_DEFAULTS, ballot('jail-refused'));
+  assert.equal(refused.error, 'Your vote was not accepted.');
+  assert.equal(nextBallotInput(refused, { status: 'concealed' }).error, null, 'dropped while concealed');
+  assert.equal(nextBallotInput(nextBallotInput(refused, { status: 'concealed' }), { status: 'live' }).error, null, 'and not back by itself');
+  assert.equal(nextBallotInput(refused, { viewer: 7 }).error, null, 'dropped for a new viewer');
+  assert.equal(nextBallotInput(refused, { viewer: 7, mode: 'open', error: 'Not accepted.' }).error, 'Not accepted.', 'unless the update gives the new viewer\'s');
+  assert.equal(nextBallotInput(refused, { viewer: 4 }).error, 'Your vote was not accepted.', 'the same viewer keeps them');
   // The result's input has nothing per voter: a tally of totals only.
   const r = checkResult(result('result-jailed'));
   assert.deepEqual(Object.keys(r.result).sort(), ['counts', 'kind', 'outcome', 'selected', 'tied', 'voters']);
@@ -275,7 +304,7 @@ test('the check\'s record: every capture, probe check and agreement frame passed
   assert.match(csp, /img-src 'self' data:/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 46, 'twenty states at two sizes, and sheet 56\'s six at 320 × 568 with the Largest text');
+  assert.equal(captures.length, 52, 'twenty-two states at two sizes, and sheet 56\'s eight at 320 × 568 with the Largest text');
   for (const [key, c] of captures) {
     assert.ok(c.ok && c.drawn, `${key} passed and drew what its state asks`);
     assert.deepEqual(c.problems, [], `${key}: no page error or failed request`);
@@ -289,13 +318,24 @@ test('the check\'s record: every capture, probe check and agreement frame passed
     }
     assert.ok(record.captures[`${size}/jail-stale`].refused, `${size}: reconnecting, every cell refused`);
   }
+  // 0.1.1: a refused ballot's words under the roster and in view, at both sizes and at 320 × 568 with the Largest text;
+  // none in any other state. Waiting: every cell refused, and every control off with the T3 words.
+  for (const key of ['390x844/jail-refused', '430x932/jail-refused', '320x568/large-jail-refused']) {
+    const c = record.captures[key];
+    assert.deepEqual([c.error, c.errorInView, c.errorBelow, c.cells[0]], ['Your vote was not accepted.', true, true, 'selected'], `${key}: the words, in view, under the roster; the pick kept`);
+  }
+  for (const [key, c] of captures) if (!/refused$/.test(key)) assert.equal(c.error, null, `${key}: no refusal words`);
+  for (const key of ['390x844/jail-waiting', '430x932/jail-waiting', '320x568/large-jail-waiting']) {
+    const c = record.captures[key];
+    assert.ok(c.refused && c.footOff.every(Boolean) && c.footWhy.every(w => w === 'Not available now') && c.why.join() === 'Not available now', `${key}: waiting`);
+  }
   assert.deepEqual(Object.keys(record.probe).sort(), ['device-reduced', 'full']);
   for (const [mode, run] of Object.entries(record.probe)) {
     assert.ok(run.ok && run.checks.length > 0 && run.checks.every(c => c.ok), `probe ${mode}: every check passed`);
     assert.deepEqual(run.problems, [], `probe ${mode}: no page problem`);
   }
   const groups = record.probe.full.checks.map(c => c.id);
-  for (const group of ['select', 'refused', 'stale', 'focus', 'private', 'result', 'words', 'compact', 'dispose', 'motion']) assert.ok(groups.includes(group), `probe ${group}`);
+  for (const group of ['select', 'refused', 'error', 'waiting', 'stale', 'focus', 'private', 'result', 'words', 'compact', 'dispose', 'motion']) assert.ok(groups.includes(group), `probe ${group}`);
   // The agreement with the pinned pack: 23 frames, every word, state and count the same.
   const agree = record.agree;
   assert.deepEqual(agree.problems, [], 'agreement: no page problem');
