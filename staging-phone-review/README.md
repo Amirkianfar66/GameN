@@ -1,6 +1,6 @@
 # GameN match-screen review, 2 December
 
-The combined application was built from `43d8b62d6a973d303e770095975611b969b8a0b9`. All 21 synthetic interaction checks passed at each requested iPhone size under seven staging headers. The images use desktop Chromium phone emulation and synthetic players. The five room drawings are under separate release verification.
+The combined application was built from `43d8b62d6a973d303e770095975611b969b8a0b9`. All 21 synthetic interaction checks passed at each requested iPhone size under seven staging headers. The images use desktop Chromium phone emulation and synthetic players. [Five approved room drawings in the native phone and shared display](rooms/README.md) contains the separate lit, dark and historical comparisons.
 
 [Screen evidence and image hashes](captures.json)
 

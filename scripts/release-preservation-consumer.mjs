@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {lstatSync, readFileSync} from 'node:fs';
 import {posix, resolve} from 'node:path';
+import {acceptsMatchPhoneConnectionSource, readMatchPhoneConnectionSource} from './match-phone-connection-source.mjs';
 
 export const RELEASE_PRESERVATION_APPROVAL = 'docs/integration/release-preservation-consumer-approval-2026-11-15.json';
 export const RELEASE_PRESERVATION_APPROVAL_SHA256 = 'a9fcc88754aa81a1b3ab7d1392a8a2d5d5068d6a6f4af7777b7e3c4399201788';
@@ -58,7 +59,15 @@ export function readReleasePreservationApproval(root) {
       pin(root, predecessor);
     }
   }
-  for (const reference of approval.dependencies) pin(root, reference);
+  let connection;
+  for (const reference of approval.dependencies) {
+    const bytes = read(root, reference.path);
+    const digest = sha(bytes);
+    if (digest === reference.sha256 && bytes.length === reference.bytes) continue;
+    connection ??= readMatchPhoneConnectionSource(root);
+    check(acceptsMatchPhoneConnectionSource(connection, reference.path, reference.sha256, digest),
+      `content differs: ${reference.path}`);
+  }
   const acceptance = JSON.parse(pin(root, approval.designerAcceptance));
   check(acceptance.verdict === 'accepted' && acceptance.reviewedCommit === approval.reviewedCommit &&
     acceptance.url === 'https://github.com/Amirkianfar66/GameN/pull/266#issuecomment-6896469964' &&

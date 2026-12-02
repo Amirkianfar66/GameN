@@ -1,0 +1,1079 @@
+{
+  "scope": "Synthetic authorized session inputs to the production app mount. Desktop Chromium under live staging response headers. Includes the unchanged Integration CSS generator.",
+  "revision": "164db714138ed1ba88661c8806b4ac00c39f7ee2",
+  "artwork": "590a17b43b0417d05bab53cc62089d8b59e4cf05",
+  "browser": "Google Chrome 158.0.8127.89",
+  "headers": {
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "x-robots-tag": "noindex, nofollow",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "supplement": {
+    "path": "/art/room-drawing.art.7644d57136.css",
+    "sha256": "7644d57136b3d5a32ad1c350b61bff24fc7a44550e4a34e927f9c6de0dcb5064"
+  },
+  "results": [
+    {
+      "id": "phone-room-a",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "lit": [
+          {
+            "room": "room-a",
+            "layer": "back",
+            "digest": "7afcf022570930297b656d31e29978622f073461088bea591c028039776f3bf8"
+          }
+        ],
+        "frame": {
+          "left": "-243.046px",
+          "top": "70.893px",
+          "width": 825.952,
+          "height": 619.464,
+          "extension": true,
+          "layers": [
+            "back",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "room-a",
+            "layer": "dark",
+            "digest": "cf3c9a8c90bba0f63d735296e1bb0308d1bcaba51318b827111c8fd0fdfbaadc"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-room-a-lit-390x844.png",
+          "sha256": "20467b060a5cbafc64d2e4bee4b0e9087cb98738543440bb6f2567c5970fdf9e"
+        },
+        {
+          "file": "phone-room-a-dark-390x844.png",
+          "sha256": "faf027a452a55a9412002117c058b92a6f6525d6e18c3ce0b4c7bd7e0b91a19c"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-room-b",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "lit": [
+          {
+            "room": "room-b",
+            "layer": "back",
+            "digest": "1e64b95cc54f46cdb26da20e5bfac31b473f234cf66aad907f725de01c45520e"
+          },
+          {
+            "room": "room-b",
+            "layer": "bench",
+            "digest": "1feacaf2ed97d4d256484673dda8de2fe2871feabde093290bdd648fbe06b6b8"
+          }
+        ],
+        "frame": {
+          "left": "-264.758px",
+          "top": "11.2252px",
+          "width": 825.952,
+          "height": 619.464,
+          "extension": true,
+          "layers": [
+            "back",
+            "bench",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "room-b",
+            "layer": "dark",
+            "digest": "f33e59d7f4c64b91d5e7f86c3ce061c60e71c85c81ae8da612951760df6f9bf5"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-room-b-lit-390x844.png",
+          "sha256": "8d2b1b01d83d50a71a7410923a773404d63822d99740e65c960b5a4f9f8cbd47"
+        },
+        {
+          "file": "phone-room-b-board-390x844.png",
+          "sha256": "264e98a5e966c0816ef303760772b4f8356da19f628842555556a050115f67fd"
+        },
+        {
+          "file": "phone-room-b-dark-390x844.png",
+          "sha256": "506dc414b78791fc1b73afa4158c9d754a7816431b24fe4b6d918dd6710d4a66"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-command-room",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "lit": [
+          {
+            "room": "command-room",
+            "layer": "back",
+            "digest": "fe57eabca9ad533524feab1dd437889f811678411997a48284cb5ffff546ca00"
+          },
+          {
+            "room": "command-room",
+            "layer": "table",
+            "digest": "7cda0f00304f9abb297720ada9683c8221af39df05041063132cb41fdf967618"
+          }
+        ],
+        "frame": {
+          "left": "-217.976px",
+          "top": "27.4047px",
+          "width": 825.952,
+          "height": 619.464,
+          "extension": true,
+          "layers": [
+            "back",
+            "table",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "command-room",
+            "layer": "dark",
+            "digest": "72b68d796ce42ee4eb2e6835ae6ba768b9ad26a1fa8c371d620214c8b02eb1ff"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-command-room-lit-390x844.png",
+          "sha256": "e7d7708212476da6b95c87b78423ac0524edd4162616370332b75298c76bee47"
+        },
+        {
+          "file": "phone-command-room-dark-390x844.png",
+          "sha256": "5c739713df95974300caaffa7581e31f828430b8c4887de21031a4fcf7bec428"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-hospital",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "lit": [
+          {
+            "room": "hospital",
+            "layer": "back",
+            "digest": "dcf715266b396a7ef1b57e28a3e7c35148809f2a012cf33334d28c6a1a24abdb"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h3",
+            "digest": "e74a0dba22760cca3b0d14a609ce15a557cc20209a48f51e46dc4e0c8c27b297"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h4",
+            "digest": "36a35e8c76842666c8e3fa68320950f6a8c61eda4f7b3794eb220e267517646e"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1-head",
+            "digest": "defbe5a8bdf9eed36ee057742dd073ff4ad3d52baba2c9760aeb053ca4ee4895"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2-head",
+            "digest": "8a124bf3c1b0593909bafa3bf6433ec070d446425787179baba907ae1a1c8f27"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1",
+            "digest": "f1ec9f3e88c543176310bb115e21fe7bd7aadcc4d4b99aeb425c6a3e270ec4a8"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2",
+            "digest": "6f62227148ed33c3d6737f7bfb4329f043884b5da5331cf49bcbb6fa6e5dba1d"
+          }
+        ],
+        "frame": {
+          "left": "-217.976px",
+          "top": "-46.7824px",
+          "width": 825.952,
+          "height": 619.464,
+          "extension": true,
+          "layers": [
+            "back",
+            "berth-four-h3",
+            "berth-four-h4",
+            "berth-four-h1-head",
+            "berth-four-h2-head",
+            "berth-four-h1",
+            "berth-four-h2",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "hospital",
+            "layer": "dark",
+            "digest": "855b2b454f5c4bd3c99ba2d2af8c465f0f1fa598e56d05057ad9f50030ed87e1"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-hospital-lit-390x844.png",
+          "sha256": "3c35bde28ae6984ecced678b99f16a6290c53bdf3ab239b809f808dd86afc185"
+        },
+        {
+          "file": "phone-hospital-dark-390x844.png",
+          "sha256": "d4d45f5a75e33f4cc85910dc47d88b7c5509a360f40b73826f6e7754ce6638f1"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-jail",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "lit": [
+          {
+            "room": "jail",
+            "layer": "back",
+            "digest": "78168810dc7c6ac040e3bd0d9c0a94850e297205adc868c3ad98db62d95e0baf"
+          }
+        ],
+        "frame": {
+          "left": "-150.422px",
+          "top": "23.942px",
+          "width": 825.952,
+          "height": 619.464,
+          "extension": true,
+          "layers": [
+            "back",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "jail",
+            "layer": "dark",
+            "digest": "d409e19a9ad958819a9f54c3f009efd94a50f9641e30a0927d40aca789ab13e9"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-jail-lit-390x844.png",
+          "sha256": "4fe2ab4834fe72c2bbd57d54a9cf317f9dad51f89eadcfd9aba4a4ba14d6ab50"
+        },
+        {
+          "file": "phone-jail-dark-390x844.png",
+          "sha256": "e5acd4cde3b22686d6decd85feffd628ba13dc87da9424df88181a570e0fb3bf"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-room-a",
+      "width": 402,
+      "height": 742,
+      "facts": {
+        "lit": [
+          {
+            "room": "room-a",
+            "layer": "back",
+            "digest": "7afcf022570930297b656d31e29978622f073461088bea591c028039776f3bf8"
+          }
+        ],
+        "frame": {
+          "left": "-154.587px",
+          "top": "63.6817px",
+          "width": 711.174,
+          "height": 533.38,
+          "extension": true,
+          "layers": [
+            "back",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "room-a",
+            "layer": "dark",
+            "digest": "cf3c9a8c90bba0f63d735296e1bb0308d1bcaba51318b827111c8fd0fdfbaadc"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-room-a-lit-402x742.png",
+          "sha256": "b45875cd77efb72b5f6f05addcd0ab52e38553f5a26f18009660ba8585c7f7d7"
+        },
+        {
+          "file": "phone-room-a-dark-402x742.png",
+          "sha256": "9ed291e2ecd983bb381e6af8c058fa962a01746cbfa760ff0898b44cfd3d24af"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-room-b",
+      "width": 402,
+      "height": 742,
+      "facts": {
+        "lit": [
+          {
+            "room": "room-b",
+            "layer": "back",
+            "digest": "1e64b95cc54f46cdb26da20e5bfac31b473f234cf66aad907f725de01c45520e"
+          },
+          {
+            "room": "room-b",
+            "layer": "bench",
+            "digest": "1feacaf2ed97d4d256484673dda8de2fe2871feabde093290bdd648fbe06b6b8"
+          }
+        ],
+        "frame": {
+          "left": "-194.868px",
+          "top": "12.3057px",
+          "width": 711.174,
+          "height": 533.38,
+          "extension": true,
+          "layers": [
+            "back",
+            "bench",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "room-b",
+            "layer": "dark",
+            "digest": "f33e59d7f4c64b91d5e7f86c3ce061c60e71c85c81ae8da612951760df6f9bf5"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-room-b-lit-402x742.png",
+          "sha256": "0dc9bea66799c46a38a12fb66580367e37b845740453934c40c705f72c4f08c8"
+        },
+        {
+          "file": "phone-room-b-board-402x742.png",
+          "sha256": "78cb7b1fd132ba04f48bbf24a1138576302fdff4595fdc5e37c2fc424af3fc9b"
+        },
+        {
+          "file": "phone-room-b-dark-402x742.png",
+          "sha256": "97b46f9e8213728932b12dd85eab414bd6d39c3ff574b2a6c87fe2e4b4fba931"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-command-room",
+      "width": 402,
+      "height": 742,
+      "facts": {
+        "lit": [
+          {
+            "room": "command-room",
+            "layer": "back",
+            "digest": "fe57eabca9ad533524feab1dd437889f811678411997a48284cb5ffff546ca00"
+          },
+          {
+            "room": "command-room",
+            "layer": "table",
+            "digest": "7cda0f00304f9abb297720ada9683c8221af39df05041063132cb41fdf967618"
+          }
+        ],
+        "frame": {
+          "left": "-154.587px",
+          "top": "26.2367px",
+          "width": 711.174,
+          "height": 533.38,
+          "extension": true,
+          "layers": [
+            "back",
+            "table",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "command-room",
+            "layer": "dark",
+            "digest": "72b68d796ce42ee4eb2e6835ae6ba768b9ad26a1fa8c371d620214c8b02eb1ff"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-command-room-lit-402x742.png",
+          "sha256": "a54f743cbabf4cdf48f0c07829837e9531243721041590fe048ff6d125d314b5"
+        },
+        {
+          "file": "phone-command-room-dark-402x742.png",
+          "sha256": "bc2dac1046cb13df6efe33e86dc7acb7052c5e4a6ed5a968fd611723c5475b47"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-hospital",
+      "width": 402,
+      "height": 742,
+      "facts": {
+        "lit": [
+          {
+            "room": "hospital",
+            "layer": "back",
+            "digest": "dcf715266b396a7ef1b57e28a3e7c35148809f2a012cf33334d28c6a1a24abdb"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h3",
+            "digest": "e74a0dba22760cca3b0d14a609ce15a557cc20209a48f51e46dc4e0c8c27b297"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h4",
+            "digest": "36a35e8c76842666c8e3fa68320950f6a8c61eda4f7b3794eb220e267517646e"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1-head",
+            "digest": "defbe5a8bdf9eed36ee057742dd073ff4ad3d52baba2c9760aeb053ca4ee4895"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2-head",
+            "digest": "8a124bf3c1b0593909bafa3bf6433ec070d446425787179baba907ae1a1c8f27"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1",
+            "digest": "f1ec9f3e88c543176310bb115e21fe7bd7aadcc4d4b99aeb425c6a3e270ec4a8"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2",
+            "digest": "6f62227148ed33c3d6737f7bfb4329f043884b5da5331cf49bcbb6fa6e5dba1d"
+          }
+        ],
+        "frame": {
+          "left": "-154.587px",
+          "top": "-40.2813px",
+          "width": 711.174,
+          "height": 533.38,
+          "extension": true,
+          "layers": [
+            "back",
+            "berth-four-h3",
+            "berth-four-h4",
+            "berth-four-h1-head",
+            "berth-four-h2-head",
+            "berth-four-h1",
+            "berth-four-h2",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "hospital",
+            "layer": "dark",
+            "digest": "855b2b454f5c4bd3c99ba2d2af8c465f0f1fa598e56d05057ad9f50030ed87e1"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-hospital-lit-402x742.png",
+          "sha256": "1aaed0ea018ec55a168d30b3a489f676aeee5597b7b0c71eb7c8f260a1683f96"
+        },
+        {
+          "file": "phone-hospital-dark-402x742.png",
+          "sha256": "33f5362adf2e424a7a3027c4a28b338d819e18e1ff513ba0ad78ab154659c32a"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-jail",
+      "width": 402,
+      "height": 742,
+      "facts": {
+        "lit": [
+          {
+            "room": "jail",
+            "layer": "back",
+            "digest": "78168810dc7c6ac040e3bd0d9c0a94850e297205adc868c3ad98db62d95e0baf"
+          }
+        ],
+        "frame": {
+          "left": "-122.848px",
+          "top": "23.2552px",
+          "width": 711.174,
+          "height": 533.38,
+          "extension": true,
+          "layers": [
+            "back",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "jail",
+            "layer": "dark",
+            "digest": "d409e19a9ad958819a9f54c3f009efd94a50f9641e30a0927d40aca789ab13e9"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-jail-lit-402x742.png",
+          "sha256": "58bea526335b772fecf185def2f95b5396a7ab44e8a9da31abbe055250777496"
+        },
+        {
+          "file": "phone-jail-dark-402x742.png",
+          "sha256": "be1fb45ca25c605b41815c86455b75fbe624568a218a62fdc35eae1a5b0b262f"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-room-a",
+      "width": 430,
+      "height": 932,
+      "facts": {
+        "lit": [
+          {
+            "room": "room-a",
+            "layer": "back",
+            "digest": "7afcf022570930297b656d31e29978622f073461088bea591c028039776f3bf8"
+          }
+        ],
+        "frame": {
+          "left": "-272.002px",
+          "top": "80.351px",
+          "width": 916.492,
+          "height": 687.369,
+          "extension": true,
+          "layers": [
+            "back",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "room-a",
+            "layer": "dark",
+            "digest": "cf3c9a8c90bba0f63d735296e1bb0308d1bcaba51318b827111c8fd0fdfbaadc"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-room-a-lit-430x932.png",
+          "sha256": "0886d2678b8573273f16b880053b4b1354a886fc1acd3fb0d21066a9ebf79b83"
+        },
+        {
+          "file": "phone-room-a-dark-430x932.png",
+          "sha256": "43243ad8c75a3b90546de24bc2beb3b5221f3a8838642438c776e107ee36cfb1"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-room-b",
+      "width": 430,
+      "height": 932,
+      "facts": {
+        "lit": [
+          {
+            "room": "room-b",
+            "layer": "back",
+            "digest": "1e64b95cc54f46cdb26da20e5bfac31b473f234cf66aad907f725de01c45520e"
+          },
+          {
+            "room": "room-b",
+            "layer": "bench",
+            "digest": "1feacaf2ed97d4d256484673dda8de2fe2871feabde093290bdd648fbe06b6b8"
+          }
+        ],
+        "frame": {
+          "left": "-299.879px",
+          "top": "10.2931px",
+          "width": 924.976,
+          "height": 693.732,
+          "extension": true,
+          "layers": [
+            "back",
+            "bench",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "room-b",
+            "layer": "dark",
+            "digest": "f33e59d7f4c64b91d5e7f86c3ce061c60e71c85c81ae8da612951760df6f9bf5"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-room-b-lit-430x932.png",
+          "sha256": "6783abcb16e24b05bdf5fb490bcdd6def5127b34d5ae2148bf8c158ff86a5c5e"
+        },
+        {
+          "file": "phone-room-b-board-430x932.png",
+          "sha256": "f60b61c4d5a27caf317848f15fda730aab11f805f5489f1a0d7d54538691a89d"
+        },
+        {
+          "file": "phone-room-b-dark-430x932.png",
+          "sha256": "90ce22b76f883fbb0d002564c6b5ca7fa73f90090217dd6f7b1f0554ad559a2f"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-command-room",
+      "width": 430,
+      "height": 932,
+      "facts": {
+        "lit": [
+          {
+            "room": "command-room",
+            "layer": "back",
+            "digest": "fe57eabca9ad533524feab1dd437889f811678411997a48284cb5ffff546ca00"
+          },
+          {
+            "room": "command-room",
+            "layer": "table",
+            "digest": "7cda0f00304f9abb297720ada9683c8221af39df05041063132cb41fdf967618"
+          }
+        ],
+        "frame": {
+          "left": "-247.488px",
+          "top": "28.4124px",
+          "width": 924.976,
+          "height": 693.732,
+          "extension": true,
+          "layers": [
+            "back",
+            "table",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "command-room",
+            "layer": "dark",
+            "digest": "72b68d796ce42ee4eb2e6835ae6ba768b9ad26a1fa8c371d620214c8b02eb1ff"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-command-room-lit-430x932.png",
+          "sha256": "495987417e6f09b59b8973cb200d80d3bdae2a14f23c074fd6d5a1ef98571f05"
+        },
+        {
+          "file": "phone-command-room-dark-430x932.png",
+          "sha256": "f1c75063cd6bc8ad9b7989b7deea708dcdcfeb1cc1180bcc339e49d9e34ba775"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-hospital",
+      "width": 430,
+      "height": 932,
+      "facts": {
+        "lit": [
+          {
+            "room": "hospital",
+            "layer": "back",
+            "digest": "dcf715266b396a7ef1b57e28a3e7c35148809f2a012cf33334d28c6a1a24abdb"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h3",
+            "digest": "e74a0dba22760cca3b0d14a609ce15a557cc20209a48f51e46dc4e0c8c27b297"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h4",
+            "digest": "36a35e8c76842666c8e3fa68320950f6a8c61eda4f7b3794eb220e267517646e"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1-head",
+            "digest": "defbe5a8bdf9eed36ee057742dd073ff4ad3d52baba2c9760aeb053ca4ee4895"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2-head",
+            "digest": "8a124bf3c1b0593909bafa3bf6433ec070d446425787179baba907ae1a1c8f27"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1",
+            "digest": "f1ec9f3e88c543176310bb115e21fe7bd7aadcc4d4b99aeb425c6a3e270ec4a8"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2",
+            "digest": "6f62227148ed33c3d6737f7bfb4329f043884b5da5331cf49bcbb6fa6e5dba1d"
+          }
+        ],
+        "frame": {
+          "left": "-247.05px",
+          "top": "-52.3912px",
+          "width": 924.976,
+          "height": 693.732,
+          "extension": true,
+          "layers": [
+            "back",
+            "berth-four-h3",
+            "berth-four-h4",
+            "berth-four-h1-head",
+            "berth-four-h2-head",
+            "berth-four-h1",
+            "berth-four-h2",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "hospital",
+            "layer": "dark",
+            "digest": "855b2b454f5c4bd3c99ba2d2af8c465f0f1fa598e56d05057ad9f50030ed87e1"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-hospital-lit-430x932.png",
+          "sha256": "38b7b4a2b78e38eb927607e846998f7bb1b764da949e3c5ffba4bc59c8102e95"
+        },
+        {
+          "file": "phone-hospital-dark-430x932.png",
+          "sha256": "3d72c4981a0abd8716f8363f4a11e56dd0ae9abaa33a781bc6d3cf9b2ca4f6f7"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "phone-jail",
+      "width": 430,
+      "height": 932,
+      "facts": {
+        "lit": [
+          {
+            "room": "jail",
+            "layer": "back",
+            "digest": "78168810dc7c6ac040e3bd0d9c0a94850e297205adc868c3ad98db62d95e0baf"
+          }
+        ],
+        "frame": {
+          "left": "-174.211px",
+          "top": "24.5345px",
+          "width": 924.976,
+          "height": 693.732,
+          "extension": true,
+          "layers": [
+            "back",
+            "extend"
+          ]
+        },
+        "phoneBoard": 13,
+        "dark": [
+          {
+            "room": "jail",
+            "layer": "dark",
+            "digest": "d409e19a9ad958819a9f54c3f009efd94a50f9641e30a0927d40aca789ab13e9"
+          }
+        ],
+        "frozen": true
+      },
+      "captures": [
+        {
+          "file": "phone-jail-lit-430x932.png",
+          "sha256": "205a87bb8eb579ec8eb28d189be519880c9dc7e337ecfc1ee824af1b4d5e8b1a"
+        },
+        {
+          "file": "phone-jail-dark-430x932.png",
+          "sha256": "8a995ef2b22462f3e341ce5ad63fded29c991e7a6ca3a34195c83424e4858d1b"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "display",
+      "width": 1280,
+      "height": 720,
+      "facts": {
+        "lit": [
+          {
+            "room": "command-room",
+            "layer": "back",
+            "digest": "fe57eabca9ad533524feab1dd437889f811678411997a48284cb5ffff546ca00"
+          },
+          {
+            "room": "command-room",
+            "layer": "table",
+            "digest": "7cda0f00304f9abb297720ada9683c8221af39df05041063132cb41fdf967618"
+          },
+          {
+            "room": "room-a",
+            "layer": "back",
+            "digest": "7afcf022570930297b656d31e29978622f073461088bea591c028039776f3bf8"
+          },
+          {
+            "room": "room-b",
+            "layer": "back",
+            "digest": "1e64b95cc54f46cdb26da20e5bfac31b473f234cf66aad907f725de01c45520e"
+          },
+          {
+            "room": "room-b",
+            "layer": "bench",
+            "digest": "1feacaf2ed97d4d256484673dda8de2fe2871feabde093290bdd648fbe06b6b8"
+          },
+          {
+            "room": "hospital",
+            "layer": "back",
+            "digest": "dcf715266b396a7ef1b57e28a3e7c35148809f2a012cf33334d28c6a1a24abdb"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h3",
+            "digest": "e74a0dba22760cca3b0d14a609ce15a557cc20209a48f51e46dc4e0c8c27b297"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h4",
+            "digest": "36a35e8c76842666c8e3fa68320950f6a8c61eda4f7b3794eb220e267517646e"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1-head",
+            "digest": "defbe5a8bdf9eed36ee057742dd073ff4ad3d52baba2c9760aeb053ca4ee4895"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2-head",
+            "digest": "8a124bf3c1b0593909bafa3bf6433ec070d446425787179baba907ae1a1c8f27"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h1",
+            "digest": "f1ec9f3e88c543176310bb115e21fe7bd7aadcc4d4b99aeb425c6a3e270ec4a8"
+          },
+          {
+            "room": "hospital",
+            "layer": "berth-four-h2",
+            "digest": "6f62227148ed33c3d6737f7bfb4329f043884b5da5331cf49bcbb6fa6e5dba1d"
+          },
+          {
+            "room": "jail",
+            "layer": "back",
+            "digest": "78168810dc7c6ac040e3bd0d9c0a94850e297205adc868c3ad98db62d95e0baf"
+          }
+        ],
+        "dark": [
+          {
+            "room": "command-room",
+            "layer": "dark",
+            "digest": "72b68d796ce42ee4eb2e6835ae6ba768b9ad26a1fa8c371d620214c8b02eb1ff"
+          },
+          {
+            "room": "room-a",
+            "layer": "dark",
+            "digest": "cf3c9a8c90bba0f63d735296e1bb0308d1bcaba51318b827111c8fd0fdfbaadc"
+          },
+          {
+            "room": "room-b",
+            "layer": "dark",
+            "digest": "f33e59d7f4c64b91d5e7f86c3ce061c60e71c85c81ae8da612951760df6f9bf5"
+          },
+          {
+            "room": "hospital",
+            "layer": "dark",
+            "digest": "855b2b454f5c4bd3c99ba2d2af8c465f0f1fa598e56d05057ad9f50030ed87e1"
+          },
+          {
+            "room": "jail",
+            "layer": "dark",
+            "digest": "d409e19a9ad958819a9f54c3f009efd94a50f9641e30a0927d40aca789ab13e9"
+          }
+        ],
+        "decoded": 18
+      },
+      "captures": [
+        {
+          "file": "display-lit-1280x720.png",
+          "sha256": "180be863721871f095ca8f28a9a768d757387413a6b82db1c299759826307882"
+        },
+        {
+          "file": "display-dark-1280x720.png",
+          "sha256": "f77143758511e52ce773fc9f58b3284bba35a381567cd0ad161f6027fbf30e75"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "historical-food",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "legacyPicture": true,
+        "frame": {
+          "left": "-321.421px",
+          "top": "13.9314px",
+          "width": 941.516,
+          "height": 706.137,
+          "extension": false,
+          "layers": [
+            "back",
+            "bench"
+          ]
+        },
+        "approvedFrameWidth": 825.952
+      },
+      "captures": [
+        {
+          "file": "historical-food-lit-390x844.png",
+          "sha256": "056a6bf82cbdd70291f1a03d94f40ae6aa5d409a0b069547e10e8af242b7a07b"
+        }
+      ],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "historical-blackout",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "legacyPicture": true,
+        "frame": {
+          "left": "-321.421px",
+          "top": "13.9314px",
+          "width": 941.516,
+          "height": 706.137,
+          "extension": false,
+          "layers": [
+            "back",
+            "bench"
+          ]
+        },
+        "approvedFrameWidth": 825.952
+      },
+      "captures": [
+        {
+          "file": "historical-blackout-lit-390x844.png",
+          "sha256": "9315323339a884833894fe14f9a857694d6858cd56ca4eee78b151df7663ebce"
+        }
+      ],
+      "responses": 34,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "lifecycle",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "retainedDuringReconnect": true,
+        "retainedDuringConcealment": true,
+        "removedOnAuthorizationError": true,
+        "clearedOnReturnAndHistoricMatch": true,
+        "disposeCleared": true
+      },
+      "captures": [
+        {
+          "file": "lifecycle-historical-after-drawn-390x844.png",
+          "sha256": "ef62d8f63f90fc4408e5c75eda6f82c7685355529e79e4b5555ee247a2f61a68"
+        }
+      ],
+      "responses": 81,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "disposed-display",
+      "width": 1280,
+      "height": 720,
+      "facts": {
+        "disposed": true
+      },
+      "captures": [],
+      "responses": 71,
+      "caughtCapabilityProbes": 1
+    },
+    {
+      "id": "unrecognized-release",
+      "width": 390,
+      "height": 844,
+      "facts": {
+        "failedClosed": true
+      },
+      "captures": [],
+      "responses": 24,
+      "caughtCapabilityProbes": 1
+    }
+  ]
+}

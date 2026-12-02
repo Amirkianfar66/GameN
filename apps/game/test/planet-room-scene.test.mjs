@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
 import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneControl,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneRemount,
  roomSceneStatus,roomSceneTargets,trustedClock,wantsRoomScene,ROOM_SCENE_ROOMS} from '../hosted/planet/room-scene-input.mjs';
 
@@ -27,12 +28,25 @@ test('the scene is given this room\'s public board, its offices, the turn and th
  ]);
  assert.equal(input.active,'seat-5');assert.equal(input.self,'seat-4');assert.equal(input.lighting,'lit');assert.equal(input.hold,null);
  assert.equal(input.status,'live');assert.equal(input.interactive,true);assert.deepEqual(input.versions,model().versions);
- // Today's pictures until Integration registers room-drawing-1.0.0 for a match's art version.
  assert.equal(input.roomArt,null);assert.equal(roomArtFor(model().versions),null);
  for(const room of ROOM_SCENE_ROOMS)assert.ok(roomSceneInput(model(),{...view,room}).people.every(p=>seats.find(s=>s.seatId===p.seat).location!==null));
  assert.deepEqual(roomSceneInput(model(),{...view,room:'jail'}).people.map(p=>p.seat),['seat-8']);
  // The turn mark is the ordinary turn's only.
  assert.equal(roomSceneInput(model({phase:{id:'v',kind:'JAIL_VOTE',trusted:true,expired:false}}),view).active,null);
+});
+
+test('only the exact room-drawing release selects the widened room framing',()=>{
+ const versions={...PLANET_FOOD_TASK_PINS,assetManifestVersion:'design-0.10.0'};
+ assert.equal(roomArtFor(versions),'room-drawing-1.0.0');
+ for(const room of ROOM_SCENE_ROOMS){
+  assert.equal(roomSceneInput(model({versions}),{...view,room}).roomArt,'room-drawing-1.0.0');
+ }
+ for(const other of [null,{assetManifestVersion:versions.assetManifestVersion},
+  {...PLANET_BLACKOUT_PINS,assetManifestVersion:'design-0.8.0'},
+  {...PLANET_BLACKOUT_PINS,assetManifestVersion:versions.assetManifestVersion},
+  {...versions,assetManifestVersion:'design-0.9.0'},
+  {...versions,assetManifestVersion:'unregistered-room-release'},
+  {...versions,rulesetHash:'0'.repeat(64)}])assert.equal(roomArtFor(other),null);
 });
 
 test('people away on the Food Supply Task are not drawn; the model keeps every seat',()=>{

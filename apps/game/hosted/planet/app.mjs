@@ -3,6 +3,7 @@ import {createPlanetSession,createPlanetController,createPlanetPregame,readFoodR
 import {planetHasLibraryArt,planetHasFood} from '@mothership/presentation';
 import {loadArt} from '../art.mjs';
 import {mountPlanetRenderer} from './render.mjs';
+import {roomArtFor} from './room-scene-input.mjs';
 import {createPlanetLibraryAssets} from './art.mjs';
 import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 import {mountPregamePresentation} from './pregame.mjs';
@@ -140,8 +141,17 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,
    renderer:renderer??{navigate(){},foodSurface(){},get view(){return 'room';},bars(){return {top:0,bottom:0};}}});
  }
+ function setRoomArt(versions){
+  const drawing=roomArtFor(versions),data=document.documentElement.dataset;
+  if(drawing===null)delete data.roomArt;
+  else if(data.roomArt!==drawing)data.roomArt=drawing;
+ }
  function render(next){
   if(disposed)return;model=next;if(planetHasFood(model.versions)&&!foodAssets){foodAssets=createFoodAssets(document);void foodAssets.load();}
+  // Both surfaces share the approved CSS properties. Keep those pictures across a transient read of
+  // the same match, and clear the selector after an admission error or a change of match.
+  if(model.connection==='error')setRoomArt(null);
+  else if(model.versions||model.matchId!==artSeen?.matchId)setRoomArt(model.versions);
   // pre-game connection: while the same match's data is withheld (reconnecting, or back before the first fresh read), its art stays on the last versions seen for it, so a screen kept as last seen keeps its pictures; another match, or none, sets them as before.
   const art=keptArt(model,artSeen);artSeen=art.seen;setCrewPictureSurface(root,art.versions);libraryAssets.setVersions(art.versions);
   if(!model.ownRole)roleOpen=false;
@@ -187,5 +197,5 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const artReady=()=>{sessionKey=null;if(model)render(session.getModel());};
  const concealRole=()=>{roleOpen=false;recoveryShown=false;setupSettings=false;food?.setVisible(false);session.setVisible(false);presentation.clear();};
  document.addEventListener('visibilitychange',visibility);document.addEventListener('mothership:art-ready',artReady);win.addEventListener('blur',concealRole);win.addEventListener('focus',visibility);unsubscribe=session.subscribe(render);session.setVisible(document.visibilityState==='visible');await session.start(matchId);
- return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();delete root.dataset.crewArt;root.replaceChildren();}};
+ return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
 }
