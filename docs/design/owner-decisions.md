@@ -20,9 +20,11 @@ The owner, word for word:
   - from Bars & Icons: the bottom bar without its tiles, the new words for Connection lost (29 November), and the Hospital keypad keys' visible edge (2 December);
   - from Motion & Cinematics: the people in Room A's views, and the people and moving parts in the four fixed rooms (the drone, the food visits and the console's screen).
 - **In their place, the test shows what the game has today:** the bottom bar with its tiles, today's reconnecting words and today's Hospital keys.
-- **The rooms, as the Lead reads it:**
-  - Room B goes in painted, as approved today.
-  - Room A and the four fixed rooms keep today's drawn rooms (`room-drawing-1.0.0`) in this test, because their people come from Motion & Cinematics. This follows the order recorded on 30 November: Room A once its people are done, then the fixed rooms.
+- **The rooms, as the Lead reads it:** all five rooms keep today's drawn rooms (`room-drawing-1.0.0`) in this test.
+  - Painted Room B, approved today, needs its people fitted into its painted views, and that is Motion & Cinematics' held work. The Rooms builder confirmed this at about 17:31 UTC. The room scene's 0.7.0 draws the tags, turn marks, press squares, Blocked pills and out-of-view chips, and leaves the people's bodies to "the people's own module". Without that module, painted Room B would show no people.
+  - Room A and the four fixed rooms wait for the same work. The painted rooms follow after the hold, in the order recorded on 30 November: Room B, then Room A once its people are done, then the fixed rooms.
+  - The room scene's 0.6.0 is not held work, and it goes into the test: offered places kept clear of the bars, and the Officer's Blocked pill.
+  - The Lead first read Room B as going in painted (about 17:28 UTC, on #343). This entry corrects that.
 - **What stays the same:**
   - The hold on the two builders runs until 7 December, as the owner set it. After it, their work goes into a later version of the game.
   - The beta's phone sizes, as recorded today.
