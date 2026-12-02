@@ -372,7 +372,7 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.6.0, on main at `273b0e0f`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4), run on the files before the commit:
+- **0.6.0, on main at `273b0e0f`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ba6c6be8` with the source clean; the build and the tests on the commit that records it:
 
   | Check | Result |
   | --- | --- |
@@ -397,7 +397,11 @@ These are listed, not omitted:
     - overlays (4): offered people step clear and back, with the frame held still and the tags clear; the covered report; positions in a Blackout window; the tags at the Largest text.
     - blocked (3): the pill as sheet 21 draws it; its clearance at the Largest text; none in the dark or after concealment.
   - **Run against 0.5.1's component** (the new probe, 0.5.1's four files): both new groups fail. The overlays group throws because `layout().covered` does not exist, and the blocked group draws no pill. In that run one 0.5.0 time check also failed ("back in motion, on the clock again"); it passed in both 0.6.0 runs.
-  - **The captures and the record** (`review/`) are recorded on this commit in the next one, as 0.5.1's were.
+  - **The captures** differ from main's (0.5.1's) only in the crew's idle motion:
+    - 10 of the 22 are unchanged byte for byte;
+    - the other 12 differ in at most 692 pixels by more than 32 of 255 (the two "stale" captures in none), all where the crew stand;
+    - in a crop of the largest difference from an earlier run (961 pixels), only the heads move.
+  - **The record** (`review/check.json`) and the captures were recorded on `ba6c6be8` (0.6.0), with the source clean; 0.5.1's on `28b74a97`. The headers' SHA-256 is unchanged.
 
 - **0.5.1, as recorded before:**
 
