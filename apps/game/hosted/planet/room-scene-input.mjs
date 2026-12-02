@@ -3,6 +3,7 @@
 // presentation model to the scene's inputs. They read the public board and this viewer's own offers only;
 // nothing here decides who may act. The scene's callbacks report a tap, and the controller checks the
 // current offer before it sends anything.
+import {resolvePlanetReleaseCapabilities} from '@mothership/contracts';
 import {BOARD_ROOMS,LOCATION_OF,slotsOf} from '../board-v2-drawing/slots-four.mjs';
 
 /** The rooms the scene draws; the capsule and the board view stay on the board renderer. */
@@ -10,12 +11,8 @@ export const ROOM_SCENE_ROOMS=Object.freeze([...BOARD_ROOMS]);
 /** The scene's bundles: the room pictures and their lights-out pictures (room-scene/room-art.mjs). */
 export const ROOM_SCENE_ART=Object.freeze(['scene-art','board-v2-motion-art','board-v2-films-art']);
 
-/**
- * The room-art release a match's bundles carry, from its pinned versions. Integration fills this when it
- * registers room-drawing-1.0.0 in the art bundles (DSN-REQ-18): the art version that selects the release
- * maps to 'room-drawing-1.0.0'. Until then every match keeps today's pictures in the pack's framing.
- */
-export function roomArtFor(_versions){return null;}
+/** The room-art release the shared registry admits for this match's complete tuple. */
+export function roomArtFor(versions){return resolvePlanetReleaseCapabilities(versions)?.roomDrawing??null;}
 
 /** Whether this phone's room view is drawn by the scene: a player's phone, the room view, one of the five rooms. */
 export const wantsRoomScene=({surface,view,room})=>surface==='player'&&view==='room'&&ROOM_SCENE_ROOMS.includes(room);
