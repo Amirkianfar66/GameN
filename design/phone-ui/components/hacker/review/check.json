@@ -1,0 +1,3666 @@
+{
+  "tool": "design/tools/hacker-check.mjs",
+  "component": "design/phone-ui/components/hacker",
+  "sourceCommit": "1af10f6811051968af127ce83a8bbbf79c51d022",
+  "sourceClean": true,
+  "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
+  "headers": [
+    {
+      "key": "Cache-Control",
+      "value": "no-store"
+    },
+    {
+      "key": "Content-Security-Policy",
+      "value": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com https://us-central1-gamen-mothership-staging.cloudfunctions.net; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/"
+    },
+    {
+      "key": "X-Content-Type-Options",
+      "value": "nosniff"
+    },
+    {
+      "key": "X-Frame-Options",
+      "value": "DENY"
+    },
+    {
+      "key": "Referrer-Policy",
+      "value": "no-referrer"
+    },
+    {
+      "key": "X-Robots-Tag",
+      "value": "noindex, nofollow"
+    },
+    {
+      "key": "Permissions-Policy",
+      "value": "camera=(), microphone=(), geolocation=()"
+    }
+  ],
+  "headersSha256": "424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb",
+  "voyageAt": 130,
+  "captures": {
+    "390x844/scan-choose": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-choose.jpg",
+      "sha256": "91e20f5e97d2314d680f41147fbd482464f990b0c0702a2a3f4cd4d765a66174",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": null,
+      "status": null,
+      "sheet": null,
+      "sub": null,
+      "footer": null,
+      "off": null,
+      "target": "Scan|Choose a player in your room",
+      "offered": 4,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-choose": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-choose.jpg",
+      "sha256": "95977c39d1791f6a49153b1090440d09745d4d4499aaec80227f899462e13f18",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": null,
+      "status": null,
+      "sheet": null,
+      "sub": null,
+      "footer": null,
+      "off": null,
+      "target": "Scan|Choose a player in your room",
+      "offered": 4,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-guess": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-guess.jpg",
+      "sha256": "9af9c995db901e5be43dbfe4f4d0b4ebaf1829530cf81253a338c07b77b25677",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-guess": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-guess.jpg",
+      "sha256": "9fd3b568d4b46c2e597a96331b8b24e4ac8a2bef023bdee0eba9370d143f3f62",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-matched": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-matched.jpg",
+      "sha256": "7f21ead56c9789f016a21eb40165baa6b85c40328adc8dcef5ef1f8f855f0bd8",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "MATCHED",
+      "lines": "Gus · Blue guess",
+      "row": "In the Code|Yes",
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Blue",
+        "MATCHED",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-matched": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-matched.jpg",
+      "sha256": "177c6381e6e9b9b6e4cad34d3e3f98cf81b345879c816233b44c1b51155d5211",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "MATCHED",
+      "lines": "Gus · Blue guess",
+      "row": "In the Code|Yes",
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Blue",
+        "MATCHED",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-confirm": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-confirm.jpg",
+      "sha256": "b7911505d35cde68f8f1c987e5fae67d4a79c571cb126c325ac8f227de85b15e",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Back|Submit Code",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": true,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "One attempt for the whole match. It can’t be retried.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-confirm": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-confirm.jpg",
+      "sha256": "9fbc8ab803ff285962f17b3b73d997201736ff1a7851259a6e2d7bf1251e3fce",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Back|Submit Code",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": true,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "One attempt for the whole match. It can’t be retried.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-correct": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-correct.jpg",
+      "sha256": "3ae52f2402d96982b85572a25c017a297a0c0c9d00803b620b059cccc9699753",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "code-result",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "CODE CORRECT",
+      "lines": "Hack Spaceship is unlocked|Using it is a separate action on your turn",
+      "row": null,
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-correct": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-correct.jpg",
+      "sha256": "cdb51f66c2d27c68f7fa6300a3e1d9ce05bfffde39abaac9993fa8112786d6d8",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "code-result",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "CODE CORRECT",
+      "lines": "Hack Spaceship is unlocked|Using it is a separate action on your turn",
+      "row": null,
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-nomatch": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-nomatch.jpg",
+      "sha256": "148f90c3dba6456048dc8078beea2c9bbbbb07123231450a9ed939a0b4fa91db",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "NO MATCH",
+      "lines": "Gus · Red guess",
+      "row": "Scan|Blocked in Round 4",
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-nomatch": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-nomatch.jpg",
+      "sha256": "df2e36624bc0e84dd27a0d5442847921d2c7c65fe8597ee4091c84824c1e7d91",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "NO MATCH",
+      "lines": "Gus · Red guess",
+      "row": "Scan|Blocked in Round 4",
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-pick": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-pick.jpg",
+      "sha256": "4e5bcbfde9c0588026b7c16254e7b4ff55f34398b6510d3cefa5d3af01107316",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-pick": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-pick.jpg",
+      "sha256": "1aa2d9a766aa1bd69a0632cfd452e236c319ea051a88946f368f4e5cc956c3fc",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-wrong": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-wrong.jpg",
+      "sha256": "da707269829fd00d35c711d2a096f2645343ab5aa3ef21b8e05e5ab66e2b9355",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "code-result",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "CODE WRONG",
+      "lines": "Your one attempt is used|Scan stays available",
+      "row": null,
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Final Code",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-wrong": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-wrong.jpg",
+      "sha256": "eb6c25f9a1e60e886d840009e024a7cb72670252e8c7531ef392f594e6bff566",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "code-result",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "CODE WRONG",
+      "lines": "Your one attempt is used|Scan stays available",
+      "row": null,
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Final Code",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-no-guess": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-no-guess.jpg",
+      "sha256": "96e694e1edc01a6683e08fad08d914961e36ebb4ac1fc51418365497b16e2794",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": "Scan",
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:false,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-no-guess": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-no-guess.jpg",
+      "sha256": "4da0fb560eef13193fbdd7025710f7b83b66866816c4dc7b481dbe0d7a32ebcc",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": "Scan",
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:false,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-sending": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-sending.jpg",
+      "sha256": "601d8e26a7eff39e97962f829849278b6232aec750800a1e0c588c30d29bca6f",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scanning…",
+      "off": "Cancel",
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": true,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-sending": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-sending.jpg",
+      "sha256": "b280a3bbb7dbefad5368d52c2374a464369cef3b9bcd85ea9d49f8235e386c39",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scanning…",
+      "off": "Cancel",
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": true,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-error": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-error.jpg",
+      "sha256": "207a5077b3f8769edf48157e322f7b3d4ddb55c09dbdcdbe750f07a80ab14335",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": "The server did not accept the scan. Check the player, then scan again.",
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-error": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-error.jpg",
+      "sha256": "4fe9b390c526e49f479e751e62c15e49b8d1641b206f4ad5ccd4ad009b0b534f",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": "The server did not accept the scan. Check the player, then scan again.",
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-not-in-code": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-not-in-code.jpg",
+      "sha256": "be7784025e987e106093ed99f16dcba4ed0e229436c5b253dc421c0f6a171af2",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "MATCHED",
+      "lines": "Gus · Blue guess",
+      "row": "In the Code|No",
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Blue",
+        "MATCHED",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-not-in-code": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-not-in-code.jpg",
+      "sha256": "ee62a0e60393d4218a49778cf92b70e426ee67f9fa6919ec34452f6ee8e5ea5a",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "MATCHED",
+      "lines": "Gus · Blue guess",
+      "row": "In the Code|No",
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Blue",
+        "MATCHED",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/scan-nomatch-free": {
+      "file": "design/phone-ui/components/hacker/review/390x844-scan-nomatch-free.jpg",
+      "sha256": "9617a7101272aed0e5193d5a582df0ad395f43d1a46916c09a1635c10437acd4",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "NO MATCH",
+      "lines": "Gus · Alien guess",
+      "row": null,
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/scan-nomatch-free": {
+      "file": "design/phone-ui/components/hacker/review/430x932-scan-nomatch-free.jpg",
+      "sha256": "42ac8bead9a2195fc164f7c9f805bcc7b791c4f60a288e26ab835ff34cb187cc",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "NO MATCH",
+      "lines": "Gus · Alien guess",
+      "row": null,
+      "resultWhole": true,
+      "stampFlat": false,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-two": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-two.jpg",
+      "sha256": "160188d43100311bb701013e099ddf93c419ade818942ff1986e69bc362aae08",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": "Next",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-two": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-two.jpg",
+      "sha256": "6690d0f88603a7aae3dcfcec27e0cf2505049df341d92ef9752d5f319f569b6e",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": "Next",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-sending": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-sending.jpg",
+      "sha256": "8ae8a1ccd2196ac4ab112846d2fab3a164126a476006dd58fdc0975e59d20458",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Back|Submitting…",
+      "off": "Back",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": true,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "One attempt for the whole match. It can’t be retried.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-sending": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-sending.jpg",
+      "sha256": "a862041a4d3f246e1309939650a0347e70e046b0e8706dabc72c3868116c2689",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Back|Submitting…",
+      "off": "Back",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": true,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "One attempt for the whole match. It can’t be retried.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-error": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-error.jpg",
+      "sha256": "8b0301423cfc8d738a066733c44612846d19a3fdbd2a5e3b9322680bcb5adee2",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Back|Submit Code",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": true,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "One attempt for the whole match. It can’t be retried.",
+      "error": "The server did not accept the Code. Check your four, then submit again.",
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-error": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-error.jpg",
+      "sha256": "e3320791770ee3c32599b57bf8776f4e23a1a1f442253d3a37ca2cca99f0549e",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Back|Submit Code",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": true,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "One attempt for the whole match. It can’t be retried.",
+      "error": "The server did not accept the Code. Check your four, then submit again.",
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-not-offered": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-not-offered.jpg",
+      "sha256": "ef93c76c4ef2ac69a7cb36672a3d4b3b187440e9328633f740bdccbd5aca34f3",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": "Next",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2",
+      "you": "4",
+      "unoffered": "3,9",
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-not-offered": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-not-offered.jpg",
+      "sha256": "2433330a231cdc06d07b7bd37e4c6b8ac4e24f0a3b58c44492992bf40c66606e",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": "Next",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2",
+      "you": "4",
+      "unoffered": "3,9",
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/code-eight": {
+      "file": "design/phone-ui/components/hacker/review/390x844-code-eight.jpg",
+      "sha256": "c5963805f53aa1e9cf799d8a2cdcc45593ca7948d758d255df207852b9a175d6",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": "Next",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3",
+      "you": "4",
+      "unoffered": null,
+      "empty": 1,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg"
+      ],
+      "problems": []
+    },
+    "430x932/code-eight": {
+      "file": "design/phone-ui/components/hacker/review/430x932-code-eight.jpg",
+      "sha256": "72bab54b3a498ffaab1defa309615d2deba5d711ed5b1ae42e2b0174e26b7883",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": "Next",
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3",
+      "you": "4",
+      "unoffered": null,
+      "empty": 1,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg"
+      ],
+      "problems": []
+    },
+    "390x844/stale": {
+      "file": "design/phone-ui/components/hacker/review/390x844-stale.jpg",
+      "sha256": "4c2e09db30f3ee7693ed8096ae0b04c06faf32754592285460a4b75014dfe982",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "stale",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": "Scan",
+      "target": null,
+      "offered": 0,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": true,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": "Connection lost",
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "430x932/stale": {
+      "file": "design/phone-ui/components/hacker/review/430x932-stale.jpg",
+      "sha256": "268f711866bffb15f58f62dcbf34ec974fc07a86976105be5712c39c526a4c92",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "stale",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": "Scan",
+      "target": null,
+      "offered": 0,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": true,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": "Connection lost",
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "390x844/concealed": {
+      "file": "design/phone-ui/components/hacker/review/390x844-concealed.jpg",
+      "sha256": "039658d724e9e54723261c9d3a560ca18a733d75c92c154c95c5873cf83144f4",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": null,
+      "status": null,
+      "sheet": null,
+      "sub": null,
+      "footer": null,
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 0,
+      "leaked": [],
+      "art": [],
+      "problems": []
+    },
+    "430x932/concealed": {
+      "file": "design/phone-ui/components/hacker/review/430x932-concealed.jpg",
+      "sha256": "655961c4e3dcb7e0b9408a04a177e76a1936980f86a29381cd2746bfe989efe2",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": null,
+      "status": null,
+      "sheet": null,
+      "sub": null,
+      "footer": null,
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 0,
+      "leaked": [],
+      "art": [],
+      "problems": []
+    },
+    "320x568/small-code": {
+      "file": "design/phone-ui/components/hacker/review/320x568-small-code.jpg",
+      "sha256": "644b8e2f43757e8eb0b4ef631d0c7f38b7f08fdf1a70312f0346f763314bf99a",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 3,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/large-guess": {
+      "file": "design/phone-ui/components/hacker/review/390x844-large-guess.jpg",
+      "sha256": "ceb383626bf9af3a004eeed4f5dd4fd0439d6a029f9e4f0a0ecada4fb4ce910f",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "320x568/largest-guess": {
+      "file": "design/phone-ui/components/hacker/review/320x568-largest-guess.jpg",
+      "sha256": "282d84c2fcfd44c980c55a2afa10a8cdd3b9ec0e1084577ea85600a36ed1f6dc",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-guess",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Cancel|Scan",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": "Scan Gus|Guess a side. A wrong guess also blocks your next round.",
+      "guesses": "Blue:true,Red:false,Alien:false",
+      "refused": false,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Guess",
+        "Blue",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c5-8TWQDiAs.svg"
+      ],
+      "problems": []
+    },
+    "320x568/largest-result": {
+      "file": "design/phone-ui/components/hacker/review/320x568-largest-result.jpg",
+      "sha256": "b0b437323cdffc6c66525e2b89528164658b84df71be0b4f9cbae69c741644de",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "NO MATCH",
+      "lines": "Gus · Red guess",
+      "row": "Scan|Blocked in Round 4",
+      "resultWhole": false,
+      "stampFlat": true,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "320x568/largest-code": {
+      "file": "design/phone-ui/components/hacker/review/320x568-largest-code.jpg",
+      "sha256": "bbbda475409aa3b2dc15fb636928b195957ab586979916071d782743a8666ede",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "final-code",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Next",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": false,
+      "picks": "2:Pick 1,5:Pick 2,6:Pick 3,8:Pick 4",
+      "you": "4",
+      "unoffered": null,
+      "empty": null,
+      "perRow": 1,
+      "line": "Choose four players. Order doesn’t matter.",
+      "error": null,
+      "stamp": null,
+      "lines": null,
+      "row": null,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Pick",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "320x568/largest-outcome": {
+      "file": "design/phone-ui/components/hacker/review/320x568-largest-outcome.jpg",
+      "sha256": "c33dcceb0e00932fa3ba4b5eafdad683aa6e0bb5105849b769431ca65f051fc2",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "code-result",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "CODE CORRECT",
+      "lines": "Hack Spaceship is unlocked|Using it is a separate action on your turn",
+      "row": null,
+      "resultWhole": false,
+      "stampFlat": true,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Gus",
+        "Final Code",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "320x568/largest-matched": {
+      "file": "design/phone-ui/components/hacker/review/320x568-largest-matched.jpg",
+      "sha256": "1409be05acc0115f52d35d01605c56d32170582ac93f0b4ee5012028b6e183ac",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "scan-result",
+      "status": "live",
+      "sheet": "Scan",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 1,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "MATCHED",
+      "lines": "Gus · Blue guess",
+      "row": "In the Code|Yes",
+      "resultWhole": false,
+      "stampFlat": true,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Blue",
+        "MATCHED",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    },
+    "320x568/largest-code-wrong": {
+      "file": "design/phone-ui/components/hacker/review/320x568-largest-code-wrong.jpg",
+      "sha256": "1fe3de83388db9967dcf77f61d0b79f48d4222d5f35316be30e7d9d5f31376f0",
+      "ok": true,
+      "drawn": true,
+      "mismatched": [],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "part": "code-result",
+      "status": "live",
+      "sheet": "Final Code",
+      "sub": "Only on this phone",
+      "footer": "Done",
+      "off": null,
+      "target": null,
+      "offered": 0,
+      "who": null,
+      "guesses": null,
+      "refused": null,
+      "picks": null,
+      "you": null,
+      "unoffered": null,
+      "empty": null,
+      "perRow": null,
+      "line": null,
+      "error": null,
+      "stamp": "CODE WRONG",
+      "lines": "Your one attempt is used|Scan stays available",
+      "row": null,
+      "resultWhole": false,
+      "stampFlat": true,
+      "banner": null,
+      "figures": 4,
+      "leaked": [
+        "Scan",
+        "Gus",
+        "Final Code",
+        "Only on this phone"
+      ],
+      "art": [
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg"
+      ],
+      "problems": []
+    }
+  },
+  "probe": {
+    "full": {
+      "emulated": {},
+      "mode": "full",
+      "ok": true,
+      "checks": [
+        {
+          "id": "guess",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "none": [
+              "false",
+              "false",
+              "false"
+            ],
+            "told": [
+              "Blue",
+              "Red",
+              "Alien"
+            ],
+            "unchanged": [
+              "false",
+              "false",
+              "false"
+            ],
+            "red": [
+              "false",
+              "true",
+              "false"
+            ],
+            "kept": true,
+            "role": "radiogroup",
+            "label": "Guess",
+            "words": [
+              "Blue",
+              "Red",
+              "Alien"
+            ],
+            "places": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "id": "picks",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "told": [
+              "seat-2",
+              "seat-5",
+              "seat-6",
+              "seat-8"
+            ],
+            "drawn": {
+              "1": [
+                "available",
+                "false",
+                "",
+                false,
+                null
+              ],
+              "2": [
+                "selected",
+                "true",
+                "Pick 2",
+                true,
+                null
+              ],
+              "4": [
+                "available",
+                "false",
+                "",
+                false,
+                null
+              ],
+              "5": [
+                "selected",
+                "true",
+                "Pick 3",
+                true,
+                null
+              ],
+              "6": [
+                "selected",
+                "true",
+                "Pick 4",
+                true,
+                null
+              ],
+              "8": [
+                "selected",
+                "true",
+                "Pick 1",
+                true,
+                null
+              ]
+            },
+            "more": [
+              "seat-2",
+              "seat-1"
+            ],
+            "kept": true,
+            "you": [
+              "4"
+            ],
+            "names": [
+              "Player 8, Hana, Pick 1",
+              "Player 1, Ava"
+            ],
+            "notOffered": {
+              "state": "ineligible",
+              "note": "Not available now",
+              "disabled": "true",
+              "taps": 0,
+              "name": "Player 3, Cleo, Not available now"
+            },
+            "empty": {
+              "cells": 9,
+              "ninth": "empty",
+              "hidden": "true"
+            }
+          }
+        },
+        {
+          "id": "refused",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "scanSending": {
+              "taps": 0,
+              "disabled": "true,true,true"
+            },
+            "codeSending": 0,
+            "confirm": {
+              "taps": 0,
+              "dimmed": 0
+            },
+            "notInteractive": 0,
+            "stale": {
+              "picks": 0,
+              "guesses": 0,
+              "why": [
+                "Controls return when the match is current",
+                "Controls return when the match is current"
+              ]
+            }
+          }
+        },
+        {
+          "id": "results",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "got": {
+              "scan-matched": {
+                "stamp": "MATCHED",
+                "tone": "amber",
+                "lines": [
+                  "Gus · Blue guess"
+                ],
+                "row": [
+                  "In the Code",
+                  "Yes",
+                  "paper"
+                ],
+                "status": "status"
+              },
+              "scan-not-in-code": {
+                "stamp": "MATCHED",
+                "tone": "amber",
+                "lines": [
+                  "Gus · Blue guess"
+                ],
+                "row": [
+                  "In the Code",
+                  "No",
+                  "paper"
+                ],
+                "status": "status"
+              },
+              "scan-nomatch": {
+                "stamp": "NO MATCH",
+                "tone": null,
+                "lines": [
+                  "Gus · Red guess"
+                ],
+                "row": [
+                  "Scan",
+                  "Blocked in Round 4",
+                  "steel"
+                ],
+                "status": "status"
+              },
+              "scan-nomatch-free": {
+                "stamp": "NO MATCH",
+                "tone": null,
+                "lines": [
+                  "Gus · Alien guess"
+                ],
+                "row": null,
+                "status": "status"
+              },
+              "code-correct": {
+                "stamp": "CODE CORRECT",
+                "tone": "amber",
+                "lines": [
+                  "Hack Spaceship is unlocked",
+                  "Using it is a separate action on your turn"
+                ],
+                "row": null,
+                "status": "status"
+              },
+              "code-wrong": {
+                "stamp": "CODE WRONG",
+                "tone": null,
+                "lines": [
+                  "Your one attempt is used",
+                  "Scan stays available"
+                ],
+                "row": null,
+                "status": "status"
+              }
+            },
+            "changed": [
+              "NO MATCH",
+              "Blocked in Round 4",
+              1
+            ],
+            "gone": 0
+          }
+        },
+        {
+          "id": "words",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "bar": {
+              "icon": "scan",
+              "title": "Scan",
+              "sub": "Choose a player in your room"
+            },
+            "said": [
+              [
+                "scan",
+                "Scan",
+                "Only on this phone",
+                false,
+                null,
+                "cancel:Cancel:local|scan:Scan:scan:off"
+              ],
+              [
+                "scan",
+                "Scan",
+                "Only on this phone",
+                false,
+                null,
+                "cancel:Cancel:local|scan:Scan:scan"
+              ],
+              [
+                "scan",
+                "Scan",
+                "Only on this phone",
+                false,
+                null,
+                "cancel:Cancel:local:off|scan:Scanning…:scan:busy"
+              ],
+              [
+                "scan",
+                "Scan",
+                "Only on this phone",
+                false,
+                null,
+                "done:Done:local"
+              ],
+              [
+                "code",
+                "Final Code",
+                "Only on this phone",
+                false,
+                "large",
+                "next:Next:local:off"
+              ],
+              [
+                "code",
+                "Final Code",
+                "Only on this phone",
+                false,
+                "large",
+                "next:Next:local"
+              ],
+              [
+                "code",
+                "Final Code",
+                "Only on this phone",
+                false,
+                "large",
+                "back:Back:local|submit:Submit Code:code"
+              ],
+              [
+                "code",
+                "Final Code",
+                "Only on this phone",
+                false,
+                "large",
+                "back:Back:local:off|submit:Submitting…:code:busy"
+              ],
+              [
+                "code",
+                "Final Code",
+                "Only on this phone",
+                false,
+                "large",
+                "done:Done:local"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "footer",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "live": {
+              "guess": {
+                "taken": [
+                  "scan:cancel",
+                  "scan:scan"
+                ],
+                "why": {
+                  "cancel": null,
+                  "scan": null
+                }
+              },
+              "result": {
+                "taken": [
+                  "scan:done"
+                ],
+                "why": {
+                  "done": null
+                }
+              },
+              "pick": {
+                "taken": [
+                  "code:next"
+                ],
+                "why": {
+                  "next": null
+                }
+              },
+              "confirm": {
+                "taken": [
+                  "code:back",
+                  "code:submit"
+                ],
+                "why": {
+                  "back": null,
+                  "submit": null
+                }
+              },
+              "done": {
+                "taken": [
+                  "code:done"
+                ],
+                "why": {
+                  "done": null
+                }
+              }
+            },
+            "stale": {
+              "guess": {
+                "taken": [
+                  "scan:cancel"
+                ],
+                "why": {
+                  "cancel": null,
+                  "scan": "Controls return when the match is current"
+                }
+              },
+              "result": {
+                "taken": [
+                  "scan:done"
+                ],
+                "why": {
+                  "done": null
+                }
+              },
+              "pick": {
+                "taken": [
+                  "code:next"
+                ],
+                "why": {
+                  "next": null
+                }
+              },
+              "confirm": {
+                "taken": [
+                  "code:back"
+                ],
+                "why": {
+                  "back": null,
+                  "submit": "Controls return when the match is current"
+                }
+              },
+              "done": {
+                "taken": [
+                  "code:done"
+                ],
+                "why": {
+                  "done": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "audience",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "results": {
+              "scan-guess": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "scan-matched": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "scan-not-in-code": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "scan-nomatch": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "scan-nomatch-free": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "code-pick": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "code-confirm": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "code-not-offered": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "code-eight": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "code-correct": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              },
+              "code-wrong": {
+                "sharedParts": 0,
+                "sharedWords": false,
+                "otherParts": 0,
+                "otherWords": false,
+                "handedWords": false
+              }
+            }
+          }
+        },
+        {
+          "id": "leaks",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "hits": [],
+            "console": [],
+            "onLayout": [],
+            "callbacks": [],
+            "layoutsSeen": 17,
+            "callbacksSeen": 24,
+            "names": {
+              "checked": 14,
+              "stayed": []
+            }
+          }
+        },
+        {
+          "id": "inputs",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "errors": [
+              [
+                "an unknown key",
+                true
+              ],
+              [
+                "a guess that is not a side",
+                true
+              ],
+              [
+                "a target without a name",
+                true
+              ],
+              [
+                "a match without inCode",
+                true
+              ],
+              [
+                "inCode without a match",
+                true
+              ],
+              [
+                "a match that blocks a round",
+                true
+              ],
+              [
+                "a round that is not one",
+                true
+              ],
+              [
+                "a result without its target",
+                true
+              ],
+              [
+                "five picks",
+                true
+              ],
+              [
+                "a pick twice",
+                true
+              ],
+              [
+                "a pick not offered",
+                true
+              ],
+              [
+                "a pick not in the match",
+                true
+              ],
+              [
+                "the confirm step without four",
+                true
+              ],
+              [
+                "a person twice",
+                true
+              ],
+              [
+                "correct that is not true or false",
+                true
+              ],
+              [
+                "a sheet step that is not one",
+                true
+              ],
+              [
+                "a count that is not one",
+                true
+              ],
+              [
+                "an unknown key in an update",
+                true
+              ]
+            ],
+            "idempotent": true
+          }
+        },
+        {
+          "id": "private",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "results": {
+              "scan-guess": {
+                "concealed": "",
+                "back": "",
+                "other": "",
+                "leaked": []
+              },
+              "scan-matched": {
+                "concealed": "",
+                "back": "",
+                "other": "",
+                "leaked": []
+              },
+              "scan-nomatch": {
+                "concealed": "",
+                "back": "",
+                "other": "",
+                "leaked": []
+              },
+              "code-confirm": {
+                "concealed": "",
+                "back": "",
+                "other": "",
+                "leaked": []
+              },
+              "code-correct": {
+                "concealed": "",
+                "back": "",
+                "other": "",
+                "leaked": []
+              },
+              "code-wrong": {
+                "concealed": "",
+                "back": "",
+                "other": "",
+                "leaked": []
+              }
+            }
+          }
+        },
+        {
+          "id": "focus",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "guess": {
+              "onRoot": true,
+              "returned": [
+                {
+                  "intent": "guess",
+                  "value": "2"
+                }
+              ]
+            },
+            "code": {
+              "onRoot": true,
+              "returned": [
+                {
+                  "intent": "pick",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "text",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "guess": {
+              "row": true,
+              "whole": true,
+              "who": true
+            },
+            "code": {
+              "list": true,
+              "whole": true,
+              "tall": true,
+              "names": true
+            },
+            "result": {
+              "whole": true
+            },
+            "large": {
+              "perRow": 3
+            }
+          }
+        },
+        {
+          "id": "compact",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "large": {
+              "scan-matched": {
+                "flat": true,
+                "stampSize": 30,
+                "whole": false,
+                "box": [
+                  235,
+                  421,
+                  235,
+                  419
+                ]
+              },
+              "scan-not-in-code": {
+                "flat": true,
+                "stampSize": 30,
+                "whole": false,
+                "box": [
+                  235,
+                  421,
+                  235,
+                  419
+                ]
+              },
+              "scan-nomatch": {
+                "flat": true,
+                "stampSize": 30,
+                "whole": false,
+                "box": [
+                  235,
+                  459,
+                  235,
+                  419
+                ]
+              },
+              "code-correct": {
+                "flat": true,
+                "stampSize": 30,
+                "whole": false,
+                "box": [
+                  235,
+                  474,
+                  235,
+                  419
+                ]
+              },
+              "code-wrong": {
+                "flat": true,
+                "stampSize": 30,
+                "whole": false,
+                "box": [
+                  235,
+                  436,
+                  235,
+                  419
+                ]
+              }
+            },
+            "standard": {
+              "flat": false,
+              "stampSize": 18,
+              "whole": true,
+              "box": [
+                180,
+                304,
+                180,
+                663
+              ]
+            }
+          }
+        },
+        {
+          "id": "top",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "below": {
+              "above": 0,
+              "scrollTop": 1600
+            },
+            "past": {
+              "above": 0,
+              "scrollTop": 1600
+            },
+            "kept": {
+              "scrollTop": 0
+            }
+          }
+        },
+        {
+          "id": "dispose",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "left": false,
+            "taps": 0,
+            "body": 0
+          }
+        },
+        {
+          "id": "motion",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "seen": {
+              "scan-guess": [],
+              "scan-guess reduced": [],
+              "code-pick": [],
+              "code-pick reduced": [],
+              "scan-matched": [
+                {
+                  "name": "ms-hk-stamp-in",
+                  "duration": 120,
+                  "stamp": true
+                }
+              ],
+              "scan-matched reduced": [],
+              "scan-nomatch": [
+                {
+                  "name": "ms-hk-stamp-in",
+                  "duration": 120,
+                  "stamp": true
+                }
+              ],
+              "scan-nomatch reduced": [],
+              "code-correct": [
+                {
+                  "name": "ms-hk-stamp-in",
+                  "duration": 120,
+                  "stamp": true
+                }
+              ],
+              "code-correct reduced": [],
+              "code-wrong": [
+                {
+                  "name": "ms-hk-stamp-in",
+                  "duration": 120,
+                  "stamp": true
+                }
+              ],
+              "code-wrong reduced": []
+            }
+          }
+        }
+      ],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "problems": []
+    },
+    "device-reduced": {
+      "emulated": {
+        "prefers-reduced-motion": "reduce"
+      },
+      "mode": "device-reduced",
+      "ok": true,
+      "checks": [
+        {
+          "id": "motion",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "seen": {
+              "scan-guess": [],
+              "scan-guess reduced": [],
+              "code-pick": [],
+              "code-pick reduced": [],
+              "scan-matched": [],
+              "scan-matched reduced": [],
+              "scan-nomatch": [],
+              "scan-nomatch reduced": [],
+              "code-correct": [],
+              "code-correct reduced": [],
+              "code-wrong": [],
+              "code-wrong reduced": []
+            }
+          }
+        }
+      ],
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-Bn7QPVg5.js",
+          "line": 1,
+          "column": 6047,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "problems": []
+    }
+  },
+  "agree": {
+    "emulated": {},
+    "mode": "agree",
+    "ok": true,
+    "checks": [
+      {
+        "id": "agree: scan-choose (scan&state=target)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: scan-guess (scan&state=guess)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: scan-matched (scan&state=result)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: scan-nomatch (scan&state=wrong)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: code-pick (code&state=pick)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: code-confirm (code&state=confirm)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: code-correct (code&state=correct)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      },
+      {
+        "id": "agree: code-wrong (code&state=wrong)",
+        "ok": true,
+        "detail": {
+          "differences": []
+        }
+      }
+    ],
+    "violations": [
+      {
+        "directive": "script-src",
+        "blocked": "eval",
+        "source": "assets/index-Bn7QPVg5.js",
+        "line": 1,
+        "column": 6047,
+        "kind": "known: zod eval probe, caught; the live game bundle has it too"
+      }
+    ],
+    "problems": []
+  }
+}
