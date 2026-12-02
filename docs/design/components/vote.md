@@ -226,12 +226,12 @@ Listed, not omitted:
 
   | Check | Result |
   | --- | --- |
-  | `packages/design-tokens/test/vote.test.mjs` | 0.1.1 before its commit: 9 of 10, the tenth being the record's clean-source check, which waits for the record on the commit; with that one assertion lifted once, 10 of 10. They check the runtime-safe graph, every style scoped (and kit controls only placed and sized), the pinned pack unchanged, the pack's words, no claim beyond the tally, each cell's rules (T3), the sheet's footer (waiting: both off with "Not available now"; a refused vote's words never in the footer), the inputs' refusals (`error` is text or `null`), the privacy rules (`error` dropped while concealed and for a new viewer) and the check's record |
-  | `npm run test:design` | 392 of 393 on 0.1.1 before its commit, after `npm run build`; the one is the Vote record's clean-source check above |
+  | `packages/design-tokens/test/vote.test.mjs` | 0.1.1, on the record made on its commit `aaf9d951`: 10 of 10. Before that commit, 9 of 10, the tenth being the record's clean-source check; with that one assertion lifted once, 10 of 10. They check the runtime-safe graph, every style scoped (and kit controls only placed and sized), the pinned pack unchanged, the pack's words, no claim beyond the tally, each cell's rules (T3), the sheet's footer (waiting: both off with "Not available now"; a refused vote's words never in the footer), the inputs' refusals (`error` is text or `null`), the privacy rules (`error` dropped while concealed and for a new viewer) and the check's record |
+  | `npm run test:design` | 393 of 393 on 0.1.1's record (392 of 393 before its commit, after `npm run build`, the one being the Vote record's clean-source check) |
   | `check:toolchain`, `check:workspace`, `check:sources`, `typecheck` | Pass on 0.1.1 |
   | `node design/tools/check-assets.mjs` | 15 passed on 0.1.1 |
 
-- **`node design/tools/vote-check.mjs`:** run on 0.1.1 over `f10facb1`, before its commit; it is recorded again on the commit, with the source clean. Every check passes:
+- **`node design/tools/vote-check.mjs`:** run on 0.1.1 over `f10facb1` before its commit, and recorded on its commit `aaf9d951`, with the source clean: 52 of 52 captures, probe 13 of 13, agreement 23 of 23. Every check passes:
   - **The setup:** the preview is bundled by Vite and served with the hosted game's production response headers, including the Content Security Policy, through the shared `design/tools/lib/component-check.mjs`. The headers' SHA-256 is `424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb`, the same as the room scene's and the shell's. The page keeps the browser's 16 px root, as the game does.
   - **Captures:** 52 of 52 pass, each drawing what its state asks: every seat's cell state, the sheet's words and footer or the result's headline and line, and the room's crew behind.
     - Twenty-two states at 390 × 844 and 430 × 932.

@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/vote-check.mjs",
   "component": "design/phone-ui/components/vote",
-  "sourceCommit": "08d61de923c2563571a0978277452e9d59431090",
+  "sourceCommit": "aaf9d95194de4a4f3c2a396eee4ba77fdc72d83d",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -39,16 +39,16 @@
   "captures": {
     "390x844/jail-open": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-open.jpg",
-      "sha256": "1d39efc2afd53641fa126618f2f5293bafeee06f8cd3b25ae1eaaf31cb490b27",
+      "sha256": "09a6af6c6dd9b032dd3e7d8922d048ece795580251014330487ddd54b4ba04f0",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -70,6 +70,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -93,16 +107,16 @@
     },
     "430x932/jail-open": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-open.jpg",
-      "sha256": "5e5e074c670a87dcaa6a121ce03c4e2f845be6d7aeaba8bbe2c0fa7c7c665925",
+      "sha256": "25db6dcfb1bb3a6d9cfc5d6fd5c4402505e77cf22b5dc9816e040cce3824cdc5",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -124,6 +138,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -147,16 +175,16 @@
     },
     "390x844/jail-selected": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-selected.jpg",
-      "sha256": "081e1d7ad38090bc2201950fc769b796903f548f2554aa51a39db37ccc4e4bb0",
+      "sha256": "ef5f05d106a3ce36f1e8a6cb90e35b404e831ceab937f0523bd622a510dae0f7",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -178,6 +206,20 @@
       "sub": null,
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -201,16 +243,16 @@
     },
     "430x932/jail-selected": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-selected.jpg",
-      "sha256": "8f4edef8276d5ba8a914eb4a57cb568ae23c5aa0f15aceaf88c8593bf4a5c2dc",
+      "sha256": "c16ff9339879e1f7d65caa7ad60c7aef2b2435a5ee242c35ad7db171978bc56c",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -232,6 +274,20 @@
       "sub": null,
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -255,16 +311,16 @@
     },
     "390x844/jail-submitted": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-submitted.jpg",
-      "sha256": "22050a0d7aa39fe5ea175d703517aa045d55c24d9432225b01ecdeb18811f5f2",
+      "sha256": "580752004acece7a5c3e9dec3df96040efc02d63d3eb350b5fc59cd044a87555",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -286,6 +342,16 @@
       "sub": null,
       "foot": "Ballot registered",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -309,16 +375,16 @@
     },
     "430x932/jail-submitted": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-submitted.jpg",
-      "sha256": "d1da67966ab9751733864a4ba14ffbd97e113d3bf0426574d14932854db33850",
+      "sha256": "04359cf8f76dc2b66ed1dc20a0cbb5eb66602e2bf57d8473d7c71a9e8181a12d",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -340,6 +406,16 @@
       "sub": null,
       "foot": "Ballot registered",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -363,16 +439,16 @@
     },
     "390x844/jail-abstained": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-abstained.jpg",
-      "sha256": "48edbdcc7f9ee44260cc662e69d45e0bb928ca423bc527ffdab7afdef13df2e5",
+      "sha256": "dcb9a72d21a5c122926028e6fa7455560c8c7242b2d25c094909922693959a84",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -394,6 +470,16 @@
       "sub": null,
       "foot": "Abstained",
       "note": "You abstained",
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -417,16 +503,16 @@
     },
     "430x932/jail-abstained": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-abstained.jpg",
-      "sha256": "a1a287b06965606f8dc7035dffe17b4e2e13afe80bd828fcef7e847db3e5235d",
+      "sha256": "ee34bea09c63ab6a52cb817677a361fd97e732adbbd968bd44608d025efa06b7",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -448,6 +534,16 @@
       "sub": null,
       "foot": "Abstained",
       "note": "You abstained",
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -471,16 +567,16 @@
     },
     "390x844/jail-closed": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-closed.jpg",
-      "sha256": "63660a82aa7e1aa81b76dff9e1b762132af2c47e54b7309d8a0be2f2df486e39",
+      "sha256": "f14fc3aa5d35d295ebb4945645b9c37d3d573726d5cb24f726e3347d6f384375",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -502,6 +598,16 @@
       "sub": null,
       "foot": "Voting closed",
       "note": "Closed · result next",
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -525,16 +631,16 @@
     },
     "430x932/jail-closed": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-closed.jpg",
-      "sha256": "8aa50f6e7045e657297f25a697a60dff93a65e2ed6e2d63d38a5fbf478197598",
+      "sha256": "441c8ca73c0e8c32095d0d46af97313166d78170e2aacf133cefb6432caab680",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -556,6 +662,16 @@
       "sub": null,
       "foot": "Voting closed",
       "note": "Closed · result next",
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -579,16 +695,16 @@
     },
     "390x844/captain-open": {
       "file": "design/phone-ui/components/vote/review/390x844-captain-open.jpg",
-      "sha256": "6f9da069499f051d9293f01683c965445ff4ffc6b6b38e4136a1c4dd6cb57ce6",
+      "sha256": "b40584c9fc12a78304683bc6d7dccc1cb32a93eb4dc6905cb682869be4ea4fe2",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -610,6 +726,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -633,16 +763,16 @@
     },
     "430x932/captain-open": {
       "file": "design/phone-ui/components/vote/review/430x932-captain-open.jpg",
-      "sha256": "dd330ab728f356f73c330c680935aa5ca5463e15612b23b528da2b231d17d7e1",
+      "sha256": "b86c0eb82e0f52f8a61c0d4ad4ef85205e100d1eced83e7c3cb6ad9dd3c2745c",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -664,6 +794,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -687,16 +831,16 @@
     },
     "390x844/captain-runoff": {
       "file": "design/phone-ui/components/vote/review/390x844-captain-runoff.jpg",
-      "sha256": "17f8eb303e96d72533a2638ad7f179a198c4efc567a1086eada250086f5132e6",
+      "sha256": "2d85643ec781dbc4f9cb5e5b8f6b8604e97e12fab2835ce5a3b6183c082feaa8",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -718,6 +862,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -741,16 +899,16 @@
     },
     "430x932/captain-runoff": {
       "file": "design/phone-ui/components/vote/review/430x932-captain-runoff.jpg",
-      "sha256": "8a21ebc57f8e2e1785bb5157113002894c2ffa9df7e9a77d12c3490912b5d7ae",
+      "sha256": "3d7430a69c3a19b42de2ab9f3a6cc193d260e00d1dca67c8aa2c87ce15fff97f",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -772,6 +930,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -795,16 +967,16 @@
     },
     "390x844/captain-8-selected": {
       "file": "design/phone-ui/components/vote/review/390x844-captain-8-selected.jpg",
-      "sha256": "280c9ffc95236c60c832a23d222335b59abdf59d7b87f888bedf5e80d2b199cf",
+      "sha256": "be356a65de4d7f86424e1f82524a0b7b76af92b0a2b842fdbd92e1603f9883ba",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -826,6 +998,20 @@
       "sub": "8 players",
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -848,16 +1034,16 @@
     },
     "430x932/captain-8-selected": {
       "file": "design/phone-ui/components/vote/review/430x932-captain-8-selected.jpg",
-      "sha256": "f00b56604fe3078cab19d4ccbad7d94559cee83ca8f0adb27f0307886f22b1cf",
+      "sha256": "b3897f3c6224a3ea172eeb703e1fb5b343ae9982412315440ac942086d9b4dd8",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -879,6 +1065,20 @@
       "sub": "8 players",
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -901,16 +1101,16 @@
     },
     "390x844/jail-7": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-7.jpg",
-      "sha256": "4063f7a74871ea8409758a895a683dcc734237a76e205cdc3dc3c2f37193eed1",
+      "sha256": "3a1edf63962e911734e2a723fc6488bbc0843fe04d23da70555a3acf6e56e7b5",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -932,6 +1132,20 @@
       "sub": "7 players",
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -953,16 +1167,16 @@
     },
     "430x932/jail-7": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-7.jpg",
-      "sha256": "e44ec18a83d316b2655fd8d5c07ea27e41003ef9670a0e41f97d4d1a4de76714",
+      "sha256": "76001a392fca6a0c7a864a4128ae8440e140fd7fcbc0693e4c0d74450f04a32e",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -984,6 +1198,20 @@
       "sub": "7 players",
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -1005,16 +1233,16 @@
     },
     "390x844/jail-cannot": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-cannot.jpg",
-      "sha256": "d7c9f783409326d1450b94ce28f4e8a0bf2750741962af353e84caa715ccda0c",
+      "sha256": "ba235deeecdc0aa3ad3679f141f495622db78d49ce2acf41af6e804e1c0e2044",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1036,6 +1264,16 @@
       "sub": null,
       "foot": "You can’t vote",
       "note": "Eliminated players don’t vote. You can still watch.",
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -1059,16 +1297,16 @@
     },
     "430x932/jail-cannot": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-cannot.jpg",
-      "sha256": "3b3295efad7a4d22105a7b05a4e382c4da48211c41f9279507b3e6cf5b160ccc",
+      "sha256": "8141131725f76e4b13ae97543cdba4bde7cae5da185760d77db40a6c8d2ae6c8",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1090,6 +1328,16 @@
       "sub": null,
       "foot": "You can’t vote",
       "note": "Eliminated players don’t vote. You can still watch.",
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true
+      ],
+      "footWhy": [
+        null
+      ],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -1120,9 +1368,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1144,6 +1392,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "BEN IS CAPTAIN",
       "line": "8 votes · 8 could vote",
       "banner": null,
@@ -1174,9 +1428,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1198,6 +1452,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "BEN IS CAPTAIN",
       "line": "8 votes · 8 could vote",
       "banner": null,
@@ -1228,9 +1488,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1252,6 +1512,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "TIE · RUNOFF",
       "line": "8 votes · 8 could vote",
       "banner": null,
@@ -1282,9 +1548,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1306,6 +1572,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "TIE · RUNOFF",
       "line": "8 votes · 8 could vote",
       "banner": null,
@@ -1336,9 +1608,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1360,6 +1632,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "NO CAPTAIN",
       "line": "0 votes · 8 could vote",
       "banner": null,
@@ -1390,9 +1668,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1414,6 +1692,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "NO CAPTAIN",
       "line": "0 votes · 8 could vote",
       "banner": null,
@@ -1444,9 +1728,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1468,6 +1752,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS GOES TO JAIL",
       "line": "7 votes · 4 needed of 8",
       "banner": null,
@@ -1498,9 +1788,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1522,6 +1812,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS GOES TO JAIL",
       "line": "7 votes · 4 needed of 8",
       "banner": null,
@@ -1552,9 +1848,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1576,6 +1872,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS CHOSEN · JAIL FULL",
       "line": "Chosen, but every Jail place is taken. Gus stays.",
       "banner": null,
@@ -1606,9 +1908,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1630,6 +1932,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS CHOSEN · JAIL FULL",
       "line": "Chosen, but every Jail place is taken. Gus stays.",
       "banner": null,
@@ -1660,9 +1968,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1684,6 +1992,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "NO ONE GOES TO JAIL",
       "line": "No one reached 4 votes.",
       "banner": null,
@@ -1714,9 +2028,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1738,6 +2052,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "NO ONE GOES TO JAIL",
       "line": "No one reached 4 votes.",
       "banner": null,
@@ -1768,9 +2088,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1792,6 +2112,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS GOES TO JAIL",
       "line": "7 votes · 4 needed of 8",
       "banner": null,
@@ -1821,9 +2147,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1845,6 +2171,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS GOES TO JAIL",
       "line": "7 votes · 4 needed of 8",
       "banner": null,
@@ -1874,9 +2206,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1898,6 +2230,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "GUS GOES TO JAIL",
       "line": "7 votes · 4 needed of 8",
       "banner": null,
@@ -1928,9 +2266,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1952,6 +2290,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "BEN IS CAPTAIN",
       "line": "8 votes · 8 could vote",
       "banner": null,
@@ -1982,9 +2326,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2006,6 +2350,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": "TIE · RUNOFF",
       "line": "8 votes · 8 could vote",
       "banner": null,
@@ -2029,16 +2379,16 @@
     },
     "320x568/large-jail-selected": {
       "file": "design/phone-ui/components/vote/review/320x568-large-jail-selected.jpg",
-      "sha256": "e878b557fc841a1172cf228e6e3e66fa336f4b04e9d9a320ce5fb05370ab9d8c",
+      "sha256": "fb23d9337d7e37043005b2978ea95b5ddd137b7b1f5cf787656456a652fa6670",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2060,6 +2410,20 @@
       "sub": null,
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -2083,16 +2447,16 @@
     },
     "320x568/large-captain": {
       "file": "design/phone-ui/components/vote/review/320x568-large-captain.jpg",
-      "sha256": "799341949ff189bd7517c6f42362ebfed736f1bf36ea3fcbf67521231b774754",
+      "sha256": "91879879984fc95847710f177ae5eb5c4d48b22893135c379490abb40b13b515",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2114,6 +2478,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -2137,16 +2515,16 @@
     },
     "320x568/large-runoff": {
       "file": "design/phone-ui/components/vote/review/320x568-large-runoff.jpg",
-      "sha256": "87fef03b578ae0c448de88eba8d23c27ddf3e9e7c544640f0e3f492e9b973e70",
+      "sha256": "9fb678b25a5a0a93435ec01a16fb99eaec4c1058425c5d41ad3e11adf484f794",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2168,6 +2546,20 @@
       "sub": null,
       "foot": "Abstain|Vote",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        true
+      ],
+      "footWhy": [
+        null,
+        "Choose a player first"
+      ],
+      "why": [
+        null
+      ],
       "title": null,
       "line": null,
       "banner": null,
@@ -2191,16 +2583,16 @@
     },
     "390x844/jail-stale": {
       "file": "design/phone-ui/components/vote/review/390x844-jail-stale.jpg",
-      "sha256": "bae6b092400e01c036bcc0382258027979f631e28d640ec80de4623ae1badb32",
+      "sha256": "fcefc1956f94deaa14ce733e39c0aac13731a5658a376e35908a57ac2d166bcf",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2222,6 +2614,20 @@
       "sub": null,
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        "Controls return when the match is current",
+        "Controls return when the match is current"
+      ],
+      "why": [
+        "Controls return when the match is current"
+      ],
       "title": null,
       "line": null,
       "banner": "Connection lost",
@@ -2245,16 +2651,16 @@
     },
     "430x932/jail-stale": {
       "file": "design/phone-ui/components/vote/review/430x932-jail-stale.jpg",
-      "sha256": "c9607d8d8f7904abc12bce90ac3d0921d6981ab1167a537cc47b7d38beb2027c",
+      "sha256": "a7895db295cb371aa161846c0ff49bd3635b2c9af78896b85e77bc19421218ca",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2276,6 +2682,20 @@
       "sub": null,
       "foot": "Abstain|Vote for Ava",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        "Controls return when the match is current",
+        "Controls return when the match is current"
+      ],
+      "why": [
+        "Controls return when the match is current"
+      ],
       "title": null,
       "line": null,
       "banner": "Connection lost",
@@ -2306,9 +2726,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2320,6 +2740,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -2338,9 +2764,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2352,6 +2778,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -2370,9 +2802,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2384,6 +2816,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -2402,9 +2840,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2416,6 +2854,12 @@
       "sub": null,
       "foot": "",
       "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [],
+      "footWhy": [],
+      "why": [],
       "title": null,
       "line": null,
       "banner": null,
@@ -2423,6 +2867,414 @@
       "names": 0,
       "figures": 0,
       "art": [],
+      "problems": []
+    },
+    "390x844/jail-refused": {
+      "file": "design/phone-ui/components/vote/review/390x844-jail-refused.jpg",
+      "sha256": "58a217d751ebaefaeaac8a2d96e3f1ef93e5c4fd486a3e65fb8536a63d9f02a8",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BaEHOtxH.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "cells": [
+        "selected",
+        "available",
+        "available",
+        "available",
+        "available",
+        "ineligible",
+        "available",
+        "available",
+        "ineligible"
+      ],
+      "refused": false,
+      "columns": 3,
+      "sheet": "Jail vote",
+      "sub": null,
+      "foot": "Abstain|Vote for Ava",
+      "note": null,
+      "error": "Your vote was not accepted.",
+      "errorInView": true,
+      "errorBelow": true,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
+      "title": null,
+      "line": null,
+      "banner": null,
+      "window": false,
+      "names": 110,
+      "figures": 4,
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/jail-refused": {
+      "file": "design/phone-ui/components/vote/review/430x932-jail-refused.jpg",
+      "sha256": "a6527e6ffb471cd30850430814d9e55dce39483bbe8cdf383746347e4b162767",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BaEHOtxH.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "cells": [
+        "selected",
+        "available",
+        "available",
+        "available",
+        "available",
+        "ineligible",
+        "available",
+        "available",
+        "ineligible"
+      ],
+      "refused": false,
+      "columns": 3,
+      "sheet": "Jail vote",
+      "sub": null,
+      "foot": "Abstain|Vote for Ava",
+      "note": null,
+      "error": "Your vote was not accepted.",
+      "errorInView": true,
+      "errorBelow": true,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
+      "title": null,
+      "line": null,
+      "banner": null,
+      "window": false,
+      "names": 110,
+      "figures": 4,
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/jail-waiting": {
+      "file": "design/phone-ui/components/vote/review/390x844-jail-waiting.jpg",
+      "sha256": "be426db7a07d5fcc182d1de7cbbe2633bc758ba092921ab7f92d81204eaf0bdf",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BaEHOtxH.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "cells": [
+        "available",
+        "available",
+        "available",
+        "available",
+        "available",
+        "ineligible",
+        "available",
+        "available",
+        "ineligible"
+      ],
+      "refused": true,
+      "columns": 3,
+      "sheet": "Jail vote",
+      "sub": null,
+      "foot": "Abstain|Vote",
+      "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true,
+        true
+      ],
+      "footWhy": [
+        "Not available now",
+        "Not available now"
+      ],
+      "why": [
+        "Not available now"
+      ],
+      "title": null,
+      "line": null,
+      "banner": null,
+      "window": false,
+      "names": 194,
+      "figures": 4,
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/jail-waiting": {
+      "file": "design/phone-ui/components/vote/review/430x932-jail-waiting.jpg",
+      "sha256": "dd66fd4b82a18bf4d874419f3b80954eb172d08bbd5e7b6166b7c9a1a1c6a9ed",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BaEHOtxH.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "cells": [
+        "available",
+        "available",
+        "available",
+        "available",
+        "available",
+        "ineligible",
+        "available",
+        "available",
+        "ineligible"
+      ],
+      "refused": true,
+      "columns": 3,
+      "sheet": "Jail vote",
+      "sub": null,
+      "foot": "Abstain|Vote",
+      "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true,
+        true
+      ],
+      "footWhy": [
+        "Not available now",
+        "Not available now"
+      ],
+      "why": [
+        "Not available now"
+      ],
+      "title": null,
+      "line": null,
+      "banner": null,
+      "window": false,
+      "names": 194,
+      "figures": 4,
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-jail-refused": {
+      "file": "design/phone-ui/components/vote/review/320x568-large-jail-refused.jpg",
+      "sha256": "14f51b2fd7402ff5b339dcb5ad1c6a79ac7ae791fca59d5fc7bfca71c6af5884",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BaEHOtxH.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "cells": [
+        "selected",
+        "available",
+        "available",
+        "available",
+        "available",
+        "ineligible",
+        "available",
+        "available",
+        "ineligible"
+      ],
+      "refused": false,
+      "columns": 1,
+      "sheet": "Jail vote",
+      "sub": null,
+      "foot": "Abstain|Vote for Ava",
+      "note": null,
+      "error": "Your vote was not accepted.",
+      "errorInView": true,
+      "errorBelow": true,
+      "footOff": [
+        false,
+        false
+      ],
+      "footWhy": [
+        null,
+        null
+      ],
+      "why": [
+        null
+      ],
+      "title": null,
+      "line": null,
+      "banner": null,
+      "window": false,
+      "names": 110,
+      "figures": 4,
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "320x568/large-jail-waiting": {
+      "file": "design/phone-ui/components/vote/review/320x568-large-jail-waiting.jpg",
+      "sha256": "e40a58a76d4f7e325359f6eb383c4a23c12c1f636b650474a87d4804a88d8bae",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BaEHOtxH.js",
+          "line": 1,
+          "column": 6048,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "status": "live",
+      "cells": [
+        "available",
+        "available",
+        "available",
+        "available",
+        "available",
+        "ineligible",
+        "available",
+        "available",
+        "ineligible"
+      ],
+      "refused": true,
+      "columns": 1,
+      "sheet": "Jail vote",
+      "sub": null,
+      "foot": "Abstain|Vote",
+      "note": null,
+      "error": null,
+      "errorInView": false,
+      "errorBelow": false,
+      "footOff": [
+        true,
+        true
+      ],
+      "footWhy": [
+        "Not available now",
+        "Not available now"
+      ],
+      "why": [
+        "Not available now"
+      ],
+      "title": null,
+      "line": null,
+      "banner": null,
+      "window": false,
+      "names": 194,
+      "figures": 4,
+      "art": [
+        "assets/room-a.back-DUOAphCZ.svg",
+        "assets/room-a.extend-B7jEWbRR.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
       "problems": []
     }
   },
@@ -2489,6 +3341,76 @@
             "open": [
               1
             ]
+          }
+        },
+        {
+          "id": "error",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "words": "Your vote was not accepted.",
+            "role": "alert",
+            "last": true,
+            "below": 14,
+            "inView": true,
+            "picked": "selected",
+            "foot": [
+              "Abstain",
+              "Vote for Ava"
+            ],
+            "once": true,
+            "cleared": true,
+            "sent": true,
+            "closed": true,
+            "concealed": true,
+            "dropped": true,
+            "again": "Your vote was not accepted.",
+            "newViewer": true
+          }
+        },
+        {
+          "id": "waiting",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "cells": "available,available,available,available,available,ineligible,available,available,ineligible",
+            "taps": 0,
+            "sent": 0,
+            "cell": {
+              "disabled": "true",
+              "off": false,
+              "why": "Not available now"
+            },
+            "foot": [
+              {
+                "label": "Abstain",
+                "off": true,
+                "why": "Not available now"
+              },
+              {
+                "label": "Vote",
+                "off": true,
+                "why": "Not available now"
+              }
+            ],
+            "note": "",
+            "cannot": false,
+            "offered": {
+              "taps": [
+                1
+              ],
+              "why": null,
+              "abstain": true
+            },
+            "others": {
+              "sent": "registered",
+              "closed": "closed",
+              "cannot": "cannot",
+              "busy": [
+                null,
+                "Choose a player first"
+              ]
+            }
           }
         },
         {
@@ -2752,9 +3674,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2794,9 +3716,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CfcF4ffD.js",
+          "source": "assets/index-BaEHOtxH.js",
           "line": 1,
-          "column": 6047,
+          "column": 6048,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -7326,9 +8248,9 @@
       {
         "directive": "script-src",
         "blocked": "eval",
-        "source": "assets/index-CfcF4ffD.js",
+        "source": "assets/index-BaEHOtxH.js",
         "line": 1,
-        "column": 6047,
+        "column": 6048,
         "kind": "known: zod eval probe, caught; the live game bundle has it too"
       }
     ],
