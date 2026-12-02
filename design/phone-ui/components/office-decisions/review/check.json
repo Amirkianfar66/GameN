@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/office-decisions-check.mjs",
   "component": "design/phone-ui/components/office-decisions",
-  "sourceCommit": "594142c0dd542f6af0f63fd0489db0c6cdd5dfaa",
+  "sourceCommit": "5a95234d7cb1959ded98267c6ac576d1157d989e",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -45,7 +45,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -78,6 +78,8 @@
       "foot": "Appoint Cleo",
       "footBusy": false,
       "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -104,7 +106,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -137,6 +139,8 @@
       "foot": "Appoint Cleo",
       "footBusy": false,
       "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -156,14 +160,14 @@
     },
     "390x844/appointing": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-appointing.jpg",
-      "sha256": "092b2271098b5849c307172b09193aaabce4b831aa9a018e099e76925339581e",
+      "sha256": "bef8d656aa793b242aeedc52ac71392521b1cf5c515a33291354907c7953764a",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -196,6 +200,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -207,14 +213,14 @@
     },
     "430x932/appointing": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-appointing.jpg",
-      "sha256": "355aca37b45c5aa7647f068e772390014bf5042cd34818e2f6f48c90637dfb07",
+      "sha256": "7d2f5d4f9acffb25b723a8bba46310bfdca2d3b7fe318ae784d01c5b471131a0",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -247,6 +253,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -258,14 +266,14 @@
     },
     "390x844/sending": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-sending.jpg",
-      "sha256": "bc45334c205dad778a936bcd5ae8cf43823d898d96f218b9104f0ffd290fcf2b",
+      "sha256": "a3599b41200ab638ee67faad20c240c8ebd804ca4861a3e828f70bd1ab379306",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -298,6 +306,8 @@
       "foot": "Appoint Cleo",
       "footBusy": true,
       "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -317,14 +327,14 @@
     },
     "430x932/sending": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-sending.jpg",
-      "sha256": "ff65482d632a703e58d3008932a033647f296374e96805d4b2f127b3cb842d6f",
+      "sha256": "cf3525350202f40f125797bd2dff1a29a50dc2d7b24b57517edac196f593bf6f",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -357,6 +367,8 @@
       "foot": "Appoint Cleo",
       "footBusy": true,
       "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -376,14 +388,14 @@
     },
     "390x844/block": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-block.jpg",
-      "sha256": "bd995622e0279cdd9892abbe6de09288705d1aa0f7da6d7bf613e44fd91e5cb3",
+      "sha256": "20766188290725b18fd62900916426afd1c8eb5c58975642e769141797013f61",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -416,6 +428,8 @@
       "foot": "Skip|Block Gus",
       "footBusy": false,
       "banner": false,
+      "said": "Player 8, Hana, Blocked last round|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -435,14 +449,14 @@
     },
     "430x932/block": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-block.jpg",
-      "sha256": "0d1dbc4079d6a663e2edcf64253aefbe659115033d23a0b79a6c87098a861bb2",
+      "sha256": "36a77637b7365d80fbe3269cb1f7d982a2ffb4ca9b1f17c9a2fb6655d589c029",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -475,6 +489,8 @@
       "foot": "Skip|Block Gus",
       "footBusy": false,
       "banner": false,
+      "said": "Player 8, Hana, Blocked last round|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -494,14 +510,14 @@
     },
     "390x844/blocked": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-blocked.jpg",
-      "sha256": "1998525a3f53c2164f00c9b8c1ffd65214e42415dd50fa63ce0d352fc4c3e0e1",
+      "sha256": "1e2bb909e0942809ff684c6f6273bfc0c91a0f2e2cd8cc0b94e7db1eb98cfe43",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -534,6 +550,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -544,14 +562,14 @@
     },
     "430x932/blocked": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-blocked.jpg",
-      "sha256": "074b40a8105428f90c6b0388ede85d70e93c58d7a676c2955d13486414f6c626",
+      "sha256": "5d373cc6e7269690595f711e24a1cef82756b1fbf31912a3da44335b7dad6562",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -584,6 +602,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -594,14 +614,14 @@
     },
     "390x844/route": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-route.jpg",
-      "sha256": "93299706b4d60f0c7b56666d077a16d21ef5f2b8d7dbcdc0a10c6af0cf43125d",
+      "sha256": "6037c2525709bc36904e2555e6246733de00c363ed9ebbc0802b482b40459245",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -634,6 +654,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -644,14 +666,14 @@
     },
     "430x932/route": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-route.jpg",
-      "sha256": "92a2a26b613b04f742a112abb2fe6016e8ef7ceb2b1d3818ae08e29bb7f47de2",
+      "sha256": "b16097222d773d9be2328958d36f1f63e2bce72e2eab4e6d011e6881a0724ff1",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -684,6 +706,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -694,14 +718,14 @@
     },
     "390x844/tie": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-tie.jpg",
-      "sha256": "6e921812d89eef97c77f8222b02eab2747d894609b8171a8884ad6333ee5dd07",
+      "sha256": "cb697d3a339ab6bc33c9ebbe2d4be445141eca77d430a9c7b7eb6b059d7813f6",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -734,6 +758,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -744,14 +770,14 @@
     },
     "430x932/tie": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-tie.jpg",
-      "sha256": "8f5dc7e2cf8d0c1ba69cb5d0d958fefe2a3bca45d0d0a7d91413a2aba6e28747",
+      "sha256": "2b412b5e2d15379767289a95c1600dcbe3849595d048f5ed81785f14d93403a1",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -784,6 +810,8 @@
       "foot": "",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -794,14 +822,14 @@
     },
     "390x844/confirm": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-confirm.jpg",
-      "sha256": "d0f0ac4d746977334f56880a3727d250104123773ca3c3993210d27b68de4b01",
+      "sha256": "7e3a50cc2fd24adbaeea50984e194da149f4d8a6895991ddfac4c83bd0bc1908",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -834,6 +862,8 @@
       "foot": "Acknowledge",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -844,14 +874,14 @@
     },
     "430x932/confirm": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-confirm.jpg",
-      "sha256": "7e31c0a966f736290ebcf67e10d14d746d31a99034fea3de2bfa53a8ba74aa2f",
+      "sha256": "0fc3c137cce9dad0612fafcba6ff529316836bafc6be559458df95d0c6d0b042",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -884,6 +914,8 @@
       "foot": "Acknowledge",
       "footBusy": false,
       "banner": false,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -901,7 +933,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -934,6 +966,8 @@
       "foot": "",
       "footBusy": false,
       "banner": true,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -951,7 +985,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -984,6 +1018,8 @@
       "foot": "",
       "footBusy": false,
       "banner": true,
+      "said": "",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -994,14 +1030,14 @@
     },
     "390x844/largest": {
       "file": "design/phone-ui/components/office-decisions/review/390x844-largest.jpg",
-      "sha256": "44c83c2b59f5cc6cb042569c6d337c36a81203b0e2a2c8524dc023eebdc8c61c",
+      "sha256": "939993caa6febe737656f09cf83c8fb3d49d26ff386ceb0c0a760719adf8cac6",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1034,6 +1070,8 @@
       "foot": "Appoint Cleo",
       "footBusy": false,
       "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -1053,14 +1091,14 @@
     },
     "430x932/largest": {
       "file": "design/phone-ui/components/office-decisions/review/430x932-largest.jpg",
-      "sha256": "23660c332be6b195116a22b83ee9a85d8626cc57f1b49a637f0890859009868e",
+      "sha256": "fe318812093f61b3ae146abf1810300a608c027d48caa64bedf6047a85cc66cc",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1093,6 +1131,568 @@
       "foot": "Appoint Cleo",
       "footBusy": false,
       "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": null,
+      "cut": [],
+      "requests": [
+        "assets/command-room.back-C2uzuPed.svg",
+        "assets/command-room.table-D2KkKCKZ.svg",
+        "assets/command-room.extend-DMnYSO8W.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/refused": {
+      "file": "design/phone-ui/components/office-decisions/review/390x844-refused.jpg",
+      "sha256": "a30aa8b8cb6cef85b7befda17bc73c5b8ac1d790b36ef5d8321b4046502339ec",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 16,
+      "name": "group:Choose your Officer",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Choose your Officer",
+      "line": "",
+      "openTab": null,
+      "cells": 9,
+      "selected": "3",
+      "choosable": "1,3,7,8",
+      "notes": "In Hospital|Selected|You are Captain|Injured|In Jail|Out",
+      "you": "4",
+      "list": false,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Appoint Cleo",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": "Your choice was not accepted.",
+      "errorRole": "alert",
+      "errorLast": true,
+      "errorStarts": true,
+      "errorWhole": true,
+      "errorWordsWhole": true,
+      "errorBox": {
+        "top": 623,
+        "bottom": 663,
+        "wordsBottom": 653,
+        "bodyTop": 172,
+        "bodyBottom": 663
+      },
+      "cut": [],
+      "requests": [
+        "assets/command-room.back-C2uzuPed.svg",
+        "assets/command-room.table-D2KkKCKZ.svg",
+        "assets/command-room.extend-DMnYSO8W.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/refused": {
+      "file": "design/phone-ui/components/office-decisions/review/430x932-refused.jpg",
+      "sha256": "c8e399271e859f6a1b163d64935fd718643a8934628bb7b126e26ee7b67c5892",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 16,
+      "name": "group:Choose your Officer",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Choose your Officer",
+      "line": "",
+      "openTab": null,
+      "cells": 9,
+      "selected": "3",
+      "choosable": "1,3,7,8",
+      "notes": "In Hospital|Selected|You are Captain|Injured|In Jail|Out",
+      "you": "4",
+      "list": false,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Appoint Cleo",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": "Your choice was not accepted.",
+      "errorRole": "alert",
+      "errorLast": true,
+      "errorStarts": true,
+      "errorWhole": true,
+      "errorWordsWhole": true,
+      "errorBox": {
+        "top": 666,
+        "bottom": 706,
+        "wordsBottom": 696,
+        "bodyTop": 172,
+        "bodyBottom": 751
+      },
+      "cut": [],
+      "requests": [
+        "assets/command-room.back-C2uzuPed.svg",
+        "assets/command-room.table-D2KkKCKZ.svg",
+        "assets/command-room.extend-DMnYSO8W.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/block-refused": {
+      "file": "design/phone-ui/components/office-decisions/review/390x844-block-refused.jpg",
+      "sha256": "04c2a68a8a759f7b2ab8d89408f4a4d58503147ab4a4a291f6e73d85887e462e",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 16,
+      "name": "group:Block movement",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Block movement",
+      "line": "Optional · once a round",
+      "openTab": null,
+      "cells": 9,
+      "selected": "7",
+      "choosable": "1,2,3,4,5,6,7",
+      "notes": "Selected|Blocked last round|Out",
+      "you": "4",
+      "list": false,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Skip|Block Gus",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 8, Hana, Blocked last round|Player 9, Ike, Out",
+      "error": "Your choice was not accepted.",
+      "errorRole": "alert",
+      "errorLast": true,
+      "errorStarts": true,
+      "errorWhole": true,
+      "errorWordsWhole": true,
+      "errorBox": {
+        "top": 623,
+        "bottom": 663,
+        "wordsBottom": 653,
+        "bodyTop": 180,
+        "bodyBottom": 663
+      },
+      "cut": [],
+      "requests": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/block-refused": {
+      "file": "design/phone-ui/components/office-decisions/review/430x932-block-refused.jpg",
+      "sha256": "db1b6af61503ceb71079413142033417a1c1d214d28537e40c473fe0650fbe78",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 16,
+      "name": "group:Block movement",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Block movement",
+      "line": "Optional · once a round",
+      "openTab": null,
+      "cells": 9,
+      "selected": "7",
+      "choosable": "1,2,3,4,5,6,7",
+      "notes": "Selected|Blocked last round|Out",
+      "you": "4",
+      "list": false,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Skip|Block Gus",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 8, Hana, Blocked last round|Player 9, Ike, Out",
+      "error": "Your choice was not accepted.",
+      "errorRole": "alert",
+      "errorLast": true,
+      "errorStarts": true,
+      "errorWhole": true,
+      "errorWordsWhole": true,
+      "errorBox": {
+        "top": 638,
+        "bottom": 678,
+        "wordsBottom": 668,
+        "bodyTop": 180,
+        "bodyBottom": 751
+      },
+      "cut": [],
+      "requests": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/refused-largest": {
+      "file": "design/phone-ui/components/office-decisions/review/390x844-refused-largest.jpg",
+      "sha256": "4d0098c845580549c3d8ed43cd9933608d8f67c951ffba3343ac8359142af57a",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 32,
+      "name": "group:Choose your Officer",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Choose your Officer",
+      "line": "",
+      "openTab": null,
+      "cells": 9,
+      "selected": "3",
+      "choosable": "1,3,7,8",
+      "notes": "In Hospital|Selected|You are Captain|Injured|In Jail|Out",
+      "you": "4",
+      "list": true,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Appoint Cleo",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": "Your choice was not accepted.",
+      "errorRole": "alert",
+      "errorLast": true,
+      "errorStarts": true,
+      "errorWhole": true,
+      "errorWordsWhole": true,
+      "errorBox": {
+        "top": 560,
+        "bottom": 661,
+        "wordsBottom": 651,
+        "bodyTop": 276,
+        "bodyBottom": 661
+      },
+      "cut": [],
+      "requests": [
+        "assets/command-room.back-C2uzuPed.svg",
+        "assets/command-room.table-D2KkKCKZ.svg",
+        "assets/command-room.extend-DMnYSO8W.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/refused-largest": {
+      "file": "design/phone-ui/components/office-decisions/review/430x932-refused-largest.jpg",
+      "sha256": "51e8130bce23aea0814c53ecf4d8eaebd7d34ac0671591cc16400d58890aab4e",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 32,
+      "name": "group:Choose your Officer",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Choose your Officer",
+      "line": "",
+      "openTab": null,
+      "cells": 9,
+      "selected": "3",
+      "choosable": "1,3,7,8",
+      "notes": "In Hospital|Selected|You are Captain|Injured|In Jail|Out",
+      "you": "4",
+      "list": true,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Appoint Cleo",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 2, Ben, In Hospital|Player 4, Dev, You are Captain|Player 5, Eli, Injured|Player 6, Fay, In Jail|Player 9, Ike, Out",
+      "error": "Your choice was not accepted.",
+      "errorRole": "alert",
+      "errorLast": true,
+      "errorStarts": true,
+      "errorWhole": true,
+      "errorWordsWhole": true,
+      "errorBox": {
+        "top": 648,
+        "bottom": 749,
+        "wordsBottom": 739,
+        "bodyTop": 228,
+        "bodyBottom": 749
+      },
+      "cut": [],
+      "requests": [
+        "assets/command-room.back-C2uzuPed.svg",
+        "assets/command-room.table-D2KkKCKZ.svg",
+        "assets/command-room.extend-DMnYSO8W.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "390x844/no-notes": {
+      "file": "design/phone-ui/components/office-decisions/review/390x844-no-notes.jpg",
+      "sha256": "34894b7808a45cd0c8f1a4355e8e00cc10538cd662f37da09215dc1435536644",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 16,
+      "name": "group:Choose your Officer",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Choose your Officer",
+      "line": "",
+      "openTab": null,
+      "cells": 9,
+      "selected": "3",
+      "choosable": "1,3,7,8",
+      "notes": "Selected",
+      "you": "4",
+      "list": false,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Appoint Cleo",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 2, Ben, not available now|Player 4, Dev, not available now|Player 5, Eli, not available now|Player 6, Fay, not available now|Player 9, Ike, not available now",
+      "error": null,
+      "cut": [],
+      "requests": [
+        "assets/command-room.back-C2uzuPed.svg",
+        "assets/command-room.table-D2KkKCKZ.svg",
+        "assets/command-room.extend-DMnYSO8W.svg",
+        "assets/portrait-c8-CfqMt4EQ.svg",
+        "assets/portrait-c4-B6MdbKNH.svg",
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c3-DRib2vvg.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c5-8TWQDiAs.svg",
+        "assets/portrait-c2-oTWtNY8M.svg",
+        "assets/portrait-c7-DAw8IUe0.svg"
+      ],
+      "problems": []
+    },
+    "430x932/no-notes": {
+      "file": "design/phone-ui/components/office-decisions/review/430x932-no-notes.jpg",
+      "sha256": "b25ef6c77f43656c6fc4357e113a2a49fdcb1662311199988fa449c88fbecd4d",
+      "ok": true,
+      "drawn": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BJJPZ05E.js",
+          "line": 1,
+          "column": 6050,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "root": 16,
+      "name": "group:Choose your Officer",
+      "detent": "large",
+      "back": false,
+      "close": false,
+      "title": "Choose your Officer",
+      "line": "",
+      "openTab": null,
+      "cells": 9,
+      "selected": "3",
+      "choosable": "1,3,7,8",
+      "notes": "Selected",
+      "you": "4",
+      "list": false,
+      "wait": null,
+      "portrait": null,
+      "notice": null,
+      "map": null,
+      "dashed": 0,
+      "tieLine": false,
+      "rows": "",
+      "note": null,
+      "directions": "",
+      "directionsWait": null,
+      "foot": "Appoint Cleo",
+      "footBusy": false,
+      "banner": false,
+      "said": "Player 2, Ben, not available now|Player 4, Dev, not available now|Player 5, Eli, not available now|Player 6, Fay, not available now|Player 9, Ike, not available now",
+      "error": null,
       "cut": [],
       "requests": [
         "assets/command-room.back-C2uzuPed.svg",
@@ -1150,6 +1750,91 @@
             ],
             "quiet": true,
             "asGiven": "Taken to Hospital this round"
+          }
+        },
+        {
+          "id": "names: a dimmed cell with no note given draws none and is named \"not available now\"; a given note ends its name; a cell that can be chosen says its seat and name; an empty seat is hidden (0.1.1, O3)",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "quiet": [
+              "1:Player 1, Ava:",
+              "2:Player 2, Ben, not available now:",
+              "3:Player 3, Cleo, Selected:Selected",
+              "4:Player 4, Dev, not available now:",
+              "5:Player 5, Eli, not available now:",
+              "6:Player 6, Fay, not available now:",
+              "7:Player 7, Gus:",
+              "8:Player 8, Hana:",
+              "9:Player 9, Ike, not available now:"
+            ],
+            "given": [
+              "1:Player 1, Ava:",
+              "2:Player 2, Ben, In Hospital:In Hospital",
+              "3:Player 3, Cleo, Selected:Selected",
+              "4:Player 4, Dev, You are Captain:You are Captain",
+              "5:Player 5, Eli, Injured:Injured",
+              "6:Player 6, Fay, In Jail:In Jail",
+              "7:Player 7, Gus:",
+              "8:Player 8, Hana:",
+              "9:Player 9, Ike, Out:Out"
+            ],
+            "seven": [
+              "8:hidden:",
+              "9:hidden:"
+            ],
+            "block": [
+              "8:Player 8, Hana, not available now:",
+              "9:Player 9, Ike, not available now:"
+            ]
+          }
+        },
+        {
+          "id": "refused: Frontend's words for a refused Appoint or Block, as given, in the kit's alert, last in the body and nowhere else; replaced in place; gone when cleared, on a view or viewer change and while concealed, and never back by themselves (0.1.1, R2)",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "appoint": {
+              "words": "Your choice was not accepted.",
+              "role": "alert",
+              "kit": true,
+              "last": true,
+              "shown": true,
+              "foot": "Appoint Cleo"
+            },
+            "same": true,
+            "replaced": {
+              "words": "That was not accepted.",
+              "role": "alert",
+              "kit": true,
+              "last": true,
+              "shown": true,
+              "foot": "Appoint Cleo"
+            },
+            "picked": {
+              "words": "That was not accepted.",
+              "role": "alert",
+              "kit": true,
+              "last": true,
+              "shown": true,
+              "foot": "Appoint Gus"
+            },
+            "cleared": true,
+            "waiting": false,
+            "viewChange": false,
+            "block": {
+              "words": "That was not accepted.",
+              "role": "alert",
+              "kit": true,
+              "last": true,
+              "shown": true,
+              "foot": "Skip|Block Gus"
+            },
+            "newViewer": false,
+            "before": true,
+            "concealed": false,
+            "back": false,
+            "nav": false
           }
         },
         {
@@ -1422,7 +2107,7 @@
               16,
               16
             ],
-            "height": 209.99998474121094
+            "height": 210.00001525878906
           }
         },
         {
@@ -1474,6 +2159,18 @@
           }
         },
         {
+          "id": "layout: a refused Appoint with the Largest text (200 %): every word whole, the last part reached by scrolling, the footer in view",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "parts": 16,
+            "cut": [],
+            "list": true,
+            "reachable": true,
+            "foot": true
+          }
+        },
+        {
           "id": "dispose: safe twice; afterwards nothing is left in the sheet and nothing fires",
           "ok": true,
           "detail": {
@@ -1505,7 +2202,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1538,7 +2235,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-D_ZFkjVF.js",
+          "source": "assets/index-BJJPZ05E.js",
           "line": 1,
           "column": 6050,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3629,7 +4326,7 @@
       {
         "directive": "script-src",
         "blocked": "eval",
-        "source": "assets/index-D_ZFkjVF.js",
+        "source": "assets/index-BJJPZ05E.js",
         "line": 1,
         "column": 6050,
         "kind": "known: zod eval probe, caught; the live game bundle has it too"
