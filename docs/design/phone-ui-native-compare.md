@@ -14,7 +14,7 @@ Each part names a state twice:
 - **The pack:** its address in the pack's prototype (`design/phone-ui/prototype/index.html?…`), as the sheets and the clickable export name it.
 - **The build:** the scenario in Frontend's review harness (`apps/game/dev/phone`) and the taps that reach the state. The harness runs the native interface's own code with sample matches.
 
-Both sides are drawn at the same phone size and text size: 390 × 844 unless the part says otherwise. The part for the smallest phone uses 320 × 568 with 200 % text. Everything is drawn at 1.5× pixels.
+Both sides use the part’s text scale and phone dimensions by default. Pass `--size 390x844` and `--size 430x932` in separate runs with separate output folders for the two development phones. Each native result in `compare.json` records the document URL, the seven staging headers Chromium received and the number of same-origin responses checked. A missing or different header or a failed native resource fails the comparison. The synthetic design reference uses the pack’s preview server.
 
 Each part also carries Designer's finding of 11 November 2026 (same, close or differs, and why). That is the baseline the next review is read against. It is a record, not a rule.
 
