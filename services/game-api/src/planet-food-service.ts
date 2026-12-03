@@ -251,7 +251,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       finishWait?.();
     }
   }
-  async function acquirePrefixWorker(matchId:string,throughSequence:number,beforeClaim?:(tx:PlanetReadTransaction,at:number)=>Promise<void>,expectMissing=false):Promise<{owner:string|null;expiresAt:number}>{
+  async function acquirePrefixWorker(matchId:string,throughSequence:number,beforeClaim?:(tx:PlanetReadTransaction,at:number)=>Promise<void>,expectMissing=false,recoveryWakeId?:string):Promise<{owner:string|null;expiresAt:number}>{
     const owner=d.newId();
     try{return await store.transaction(async tx=>{
       // The RO observation is advisory. Atomic create decides a missing-lease
@@ -263,13 +263,14 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       if(!Number.isSafeInteger(now)||!Number.isSafeInteger(expiresAt))throw new Error('Invalid prefix lease clock');
       if(beforeClaim)await beforeClaim(tx,now);
       const phaseId=uuid(['food-prefix-worker',matchId,owner,'phase']),deadlineToken=uuid(['food-prefix-worker',matchId,owner,'deadline']);
-      const taskId=hash([matchId,phaseId,deadlineToken]);
+      const taskId=recoveryWakeId??hash([matchId,phaseId,deadlineToken]);
       const write=create??tx.set.bind(tx);
       write(prefixWorkerKey(matchId),{owner,expiresAt,throughSequence,wakeTaskId:taskId} satisfies PrefixWorkerLease);
-      // Exactly one expiry wake per owner; it remains durable if acquisition's ACK
-      // is lost or the owner dies before touching Session. No gameplay context is minted.
-      write('deadline/'+taskId,{matchId,phaseId,deadlineToken,kind:'game',taskId,endsAt:expiresAt,status:'pending',
-        nextAttemptAt:expiresAt,...(throughSequence===0?{sessionWriterRecovery:true}:{ingressSequence:throughSequence})} satisfies PlanetDeadlineJob);
+      // A delivered ingress wake already durably covers this target. Its retry and
+      // repair paths stay live until the exact response is committed.
+      if(recoveryWakeId===undefined)
+        write('deadline/'+taskId,{matchId,phaseId,deadlineToken,kind:'game',taskId,endsAt:expiresAt,status:'pending',
+          nextAttemptAt:expiresAt,...(throughSequence===0?{sessionWriterRecovery:true}:{ingressSequence:throughSequence})} satisfies PlanetDeadlineJob);
       return {owner,expiresAt};
     });}catch(error){
       if(!(error instanceof PlanetAtomicCreateConflict))throw error;
@@ -791,7 +792,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
       if(inboxAuthority&&clock()>=inboxAuthority.owner.expiresAt)throw new LostFoodInboxAuthority();
     });
   }
-  async function drainThrough(matchId:string,sequence:number):Promise<PlanetServiceResponse>{
+  async function drainThrough(matchId:string,sequence:number,recoveryWakeId?:string):Promise<PlanetServiceResponse>{
     let owner:string|null=null,commits=0;
     const started=performance.now();
     const finishDrain=beginPlanetTiming('drain');
@@ -804,7 +805,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
         }));
         if(observed.entry?.response)return observed.entry.response;
         if(owner===null&&(!observed.lease||observed.lease.expiresAt<=clock())){
-          const claim=await acquirePrefixWorker(matchId,sequence,undefined,observed.lease===null);owner=claim.owner;
+          const claim=await acquirePrefixWorker(matchId,sequence,undefined,observed.lease===null,recoveryWakeId);owner=claim.owner;
           if(owner!==null){
             finishLeaseWait?.();finishLeaseWait=undefined;
             continue; // The target may have committed between the RO probe and this claim.
@@ -1147,17 +1148,24 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
   async function tryRunDeadline(job:Pick<PlanetDeadlineJob,'matchId'|'phaseId'|'deadlineToken'|'kind'>):Promise<{
     status:'advanced'|'unchanged'|'too-early';retryAfterMs?:number;
   }|undefined>{
-    const s=await inspect(job.matchId);if(!s||!isFood(s)||!s.state)return undefined;
-    if(s.foodAuthorityProfile&&await readOnly(tx=>activeInboxRoute(tx,s))){
+    const path='deadline/'+hash([job.matchId,job.phaseId,job.deadlineToken]);
+    const current=await readOnly(async tx=>{
+      const stored=await tx.get<PlanetDeadlineJob>(path);
+      if(!stored||stored.kind!==job.kind||stored.status==='complete')return null;
+      const session=await inspectSession(tx,job.matchId);
+      const inbox=session?.foodAuthorityProfile&&await activeInboxRoute(tx,session);
+      return {stored,session,inbox};
+    });
+    if(!current)return {status:'unchanged'};
+    const {stored,session:s,inbox}=current;
+    if(!s||!isFood(s)||!s.state)return undefined;
+    if(inbox){
       await store.transaction(async tx=>{
-        const path='deadline/'+hash([job.matchId,job.phaseId,job.deadlineToken]);
         const old=await tx.get<PlanetDeadlineJob>(path);
         if(old&&old.status!=='complete')tx.set(path,{...old,status:'complete'});
       });
       return {status:'unchanged'};
     }
-    const stored=await readOnly(tx=>tx.get<PlanetDeadlineJob>('deadline/'+hash([job.matchId,job.phaseId,job.deadlineToken])));
-    if(!stored||stored.status==='complete')return {status:'unchanged'};
     if(stored.sessionWriterRecovery!==undefined){
       if(stored.sessionWriterRecovery!==true||stored.ingressSequence!==undefined)throw new Error('Invalid Session writer recovery wake');
       const now=clock();if(now<stored.endsAt)return {status:'too-early',retryAfterMs:stored.endsAt-now};
@@ -1177,7 +1185,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
     if(stored.ingressSequence!==undefined){
       if(!Number.isSafeInteger(stored.ingressSequence)||stored.ingressSequence<1)throw new Error('Invalid ingress wake');
       const now=clock();if(now<stored.endsAt)return {status:'too-early',retryAfterMs:stored.endsAt-now};
-      await drainThrough(job.matchId,stored.ingressSequence);
+      await drainThrough(job.matchId,stored.ingressSequence,stored.taskId);
       await store.transaction(async tx=>{
         const current=await tx.get<PlanetDeadlineJob>('deadline/'+stored.taskId);
         if(current&&current.status!=='complete')tx.set('deadline/'+stored.taskId,{...current,status:'complete'});

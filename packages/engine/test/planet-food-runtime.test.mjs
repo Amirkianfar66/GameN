@@ -71,6 +71,17 @@ test('Planet warning-only query is exact-tuple, active-Task scoped and read-only
   d.deadline(task.deadlineAt);assert.equal(hasOnlyDuePlanetFoodWarnings(d.state,task.deadlineAt),false);
   d.deadline(task.returnsAt);assert.equal(hasOnlyDuePlanetFoodWarnings(d.state,task.returnsAt),false);
 });
+test('closing a Food invitation still rejects reuse of the saved deadline token',()=>{
+  const d=driver(7),cutoff=d.state.food.step.askingEndsAt;
+  d.food('seat-1',{type:'TASK_ASK',partnerSeatId:'seat-2'},cutoff-1);
+  const r=d.state.food.step.invitation,saved=copy(d.state);
+  const request={schemaVersion:1,protocolVersion:3,matchId:saved.matchId,phaseId:saved.phase.id,
+    foodStepId:r.foodStepId,round:r.round,commandId:'reused-deadline-command',
+    command:{type:'TASK_ANSWER',answer:'DECLINE',requestId:r.requestId,requestRevision:r.revision}};
+  const ctx={now:cutoff+1,nextPhaseId:'new-phase-id',nextDeadlineToken:saved.deadlineToken,random:Array(64).fill(.99)};
+  assert.throws(()=>applyPlanetFoodCommand(d.state,'seat-2',request,ctx),/Fresh phase\/deadline identities required/);
+  assert.deepEqual(d.state,saved);
+});
 for(const n of [7,8,9]) {
   for(const stage of ['ASKING','RUNNING','ENDED','KILLED'])test(`${n}: abort archives ${stage} without early ordinary disclosure or active Food controls`,()=>{
     const d=driver(n);
@@ -106,6 +117,47 @@ for(const n of [7,8,9]) {
     const returns=task.returnsAt;
     d.deadline(100000);assert.equal(d.state.phase.kind,'PRE_TURN');assert.equal(d.state.phase.startedAt,returns);
     assert.equal(projectPlanetPublic(d.state).board.checkpoint,'FOOD_RETURNED');d.replay();
+  });
+  for(const kind of ['DECLINED','WITHDRAWN'])for(const askingAlreadyClosed of [false,true])
+    test(`${n}: timely ${kind} after asking closes, with ${askingAlreadyClosed?'a recorded':'an inline'} asking boundary`,()=>{
+      const d=driver(n),cutoff=d.state.food.step.askingEndsAt;
+      d.food('seat-1',{type:'TASK_ASK',partnerSeatId:'seat-2'},cutoff-1);
+      const r=d.state.food.step.invitation,at=r.answerEndsAt-341;
+      if(askingAlreadyClosed)d.deadline(cutoff);
+      const command=kind==='DECLINED'
+        ?{type:'TASK_ANSWER',answer:'DECLINE',requestId:r.requestId,requestRevision:r.revision}
+        :{type:'TASK_ASK_WITHDRAW',requestId:r.requestId,requestRevision:r.revision};
+      const {receipt,request}=d.food(kind==='DECLINED'?'seat-2':'seat-1',command,at);
+      assert.equal(receipt.status,'accepted');
+      assert.equal(receipt.result.state,kind);
+      assert.equal(receipt.receivedAt,at);
+      assert.equal(d.state.phase.kind,'PRE_TURN');
+      assert.equal(d.state.phase.startedAt,at);
+      const [closure]=d.state.food.closures;
+      assert.equal(d.state.food.closures.length,1);
+      assert.equal(closure.state,kind);
+      assert.equal(closure.closedAt,at);
+      const repeat=d.food(kind==='DECLINED'?'seat-2':'seat-1',command,at+1,{raw:request});
+      assert.deepEqual(repeat.receipt,receipt);
+      assert.equal(d.state.food.closures.length,1);
+      d.replay();
+    });
+  test(`${n}: a DECLINE after invitation expiry reports the original expiry without reopening Food`,()=>{
+    const d=driver(n),cutoff=d.state.food.step.askingEndsAt;
+    d.food('seat-1',{type:'TASK_ASK',partnerSeatId:'seat-2'},cutoff-1);
+    const r=d.state.food.step.invitation;
+    d.deadline(cutoff);
+    const at=r.answerEndsAt+1;
+    const {receipt}=d.food('seat-2',{type:'TASK_ANSWER',answer:'DECLINE',requestId:r.requestId,requestRevision:r.revision},at);
+    assert.equal(receipt.status,'rejected');
+    assert.equal(receipt.code,'REQUEST_CLOSED');
+    assert.equal(receipt.receivedAt,at);
+    assert.equal(receipt.requestClosure.state,'EXPIRED');
+    assert.equal(receipt.requestClosure.closedAt,r.answerEndsAt);
+    assert.equal(d.state.phase.kind,'PRE_TURN');
+    assert.equal(d.state.phase.startedAt,r.answerEndsAt);
+    assert.equal(d.state.food.closures.length,1);
+    d.replay();
   });
   test(`${n}: native cooperative Task, independent keys, old receipt and exactly-one Pass meal`,()=>{
     const d=driver(n),m=d.start(),t=m.options.startedAt,w=m.options.winchSeatId,p=m.options.panelSeatId;

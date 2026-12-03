@@ -278,7 +278,13 @@ export function applyPlanetFoodCommand(before:PlanetGameState,actor:SeatId,reque
   }
   const receipt=applyPlanetFoodRequest(state,actor,request,ctx);
   if(state.phase.kind==='FOOD_SUPPLY'&&planetFoodDeadlineAt(state)!<=ctx.now){
-    const advanced=advancePlanetFood(state,ctx);if(advanced.completedAt!==null)foodReturned(state,ctx,advanced.completedAt);
+    const advanced=advancePlanetFood(state,ctx);
+    if(advanced.completedAt!==null){
+      // Check the final phase token against the persisted authority from before the command.
+      // Invitation handling can stamp an intermediate Food token within this same transition.
+      state.deadlineToken=before.deadlineToken;
+      foodReturned(state,ctx,advanced.completedAt);
+    }
   }
   return {state:revisions(before,state),receipt};
 }
