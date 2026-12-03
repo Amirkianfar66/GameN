@@ -8,6 +8,8 @@ import {createPlanetLibraryAssets} from './art.mjs';
 import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 import {mountPregamePresentation} from './pregame.mjs';
 import {createPlanetPreferences} from './preferences.mjs';
+import {PREGAME_MEDIA} from './pregame-media.mjs';
+import {mountLobbyMusic} from './lobby-music.mjs';
 import {mountFoodApp,mountFoodPublic} from './food-app.mjs';
 import {createFoodAssets} from './food-assets.mjs';
 import {labelPhoneControl} from './phone-controls.mjs';
@@ -50,7 +52,6 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  let recoveringEntry=true;
  try{recoveringEntry=!!matchId||stores.resume.load()!==null||stores.requests.load()!==null||ports.unresolved.load()!==null;}catch{}
  const preferences=createPlanetPreferences(document),pregame=createPlanetPregame(ports.clock,store('mothership:planet:films-seen'),{skipEntry:recoveringEntry,skipRoleOnEntry:recoveringEntry});
- const presentation=mountPregamePresentation(root,pregame,{preferences:preferences.get});
  const libraryAssets=createPlanetLibraryAssets(document);
  // Uniform art loading never holds admission, recovery, Ready eligibility or the server clock.
  const commonArt=loadArt('player',document).catch(()=>{});
@@ -63,10 +64,34 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  // END pre-game connection
  const entryDraft={roomCode:'',displayName:'',kind:'player'};
  // BEGIN pre-game connection: the menu, Display settings, host, join, recover, characters, the role stage and boarding.
- const screens=createPregameScreens(root,{session,preferences,draft:entryDraft,hooks:{
+ const screens=createPregameScreens(root,{session,preferences,draft:entryDraft,media:PREGAME_MEDIA,hooks:{
   rerender:()=>{sessionKey=null;if(model)render(session.getModel());},
+  boardingPlaying:()=>pregame.sample()?.kind==='boarding',
+  skipBoarding:()=>presentation.skipBoarding(),
   // As today's recovery form did: no role film replays for a recovered seat.
   beforeRecover:()=>{pregame.suppressRolePlayback();presentation.clear();}}});
+ const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl,{autoplay:!recoveringEntry}):null;
+ const presentation=mountPregamePresentation(root,pregame,{
+  preferences:preferences.get,
+  onEntryEnd:syncPregameMedia,
+  boardingFilm:()=>screens.boardingFilm,
+  boardingWindow:()=>{
+   const {connection:state,status,uncertain,matchId,selfSeatId,setup,setupClock}=session.getModel();
+   if(state!=='live'||status!=='boarding'||uncertain||!setup||setupClock.status!=='synced')return null;
+   if(setupClock.serverNowMs+setupClock.uncertaintyMs>=setup.endsAt)return null;
+   return JSON.stringify([matchId,selfSeatId,setup.id,setup.startedAt,setup.endsAt]);
+  },
+  onBoardingEnd:holder=>{if(holder===screens.boardingFilm)screens.sync(session.getModel(),{boardingEnded:true});},
+  // The seatless host keeps the existing setup screen (G15).
+  legacyBoarding:()=>model?.isHost===true&&model.selfSeatId===null,
+ });
+ function syncPregameMedia(){
+  if(!music||disposed)return;
+  screens.syncMenuFilm(model?.connection==='live'&&document.hasFocus()&&!root.closest('[hidden],[inert]'));
+  music.sync();
+ }
+ const stopMenuFilm=()=>screens.syncMenuFilm(false);
+ if(PREGAME_MEDIA)win.addEventListener('pagehide',stopMenuFilm);
  // END pre-game connection
  const el=(tag,text=null)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;return n;};
  const button=(label,run)=>{const b=el('button',label);b.type='button';b.addEventListener('click',run);return b;};
@@ -155,14 +180,17 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   // pre-game connection: while the same match's data is withheld (reconnecting, or back before the first fresh read), its art stays on the last versions seen for it, so a screen kept as last seen keeps its pictures; another match, or none, sets them as before.
   const art=keptArt(model,artSeen);artSeen=art.seen;setCrewPictureSurface(root,art.versions);libraryAssets.setVersions(art.versions);
   if(!model.ownRole)roleOpen=false;
-  pregame.update(model,{visible:document.visibilityState==='visible',focused:document.hasFocus(),uid:connection.currentUid()});presentation.sync();
+  pregame.update(model,{visible:document.visibilityState==='visible',focused:document.hasFocus(),uid:connection.currentUid()});
   const authorizedAbort=model.status==='aborted'&&model.matchViewKind==='ABORTED';
   const inMatch=['running','finished'].includes(model.status)||authorizedAbort,surface=model.selfSeatId?'player':'display';
   if(model.status==='aborted'){
    // A confirmed abort supersedes the pre-game acknowledgement of a recovered seat.
    screens.ui.recover.pending=null;screens.ui.recover.recovered=null;
   }
-  if(screens.sync(model)){if(key&&!inMatch){disposeGame();key=null;}lastStatus=model.status;sessionKey=null;return;}
+  const screenMounted=screens.sync(model);
+  presentation.sync();
+  syncPregameMedia();
+  if(screenMounted){if(key&&!inMatch){disposeGame();key=null;}lastStatus=model.status;sessionKey=null;return;}
   if(inMatch){
    const nextKey=`${model.matchId}:${surface}:${model.selfSeatId}${planetHasFood(model.versions)?`:${connection.currentUid()}`:''}`;
    if(key!==nextKey){
@@ -197,5 +225,5 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const artReady=()=>{sessionKey=null;if(model)render(session.getModel());};
  const concealRole=()=>{roleOpen=false;recoveryShown=false;setupSettings=false;food?.setVisible(false);session.setVisible(false);presentation.clear();};
  document.addEventListener('visibilitychange',visibility);document.addEventListener('mothership:art-ready',artReady);win.addEventListener('blur',concealRole);win.addEventListener('focus',visibility);unsubscribe=session.subscribe(render);session.setVisible(document.visibilityState==='visible');await session.start(matchId);
- return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
+ return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopMenuFilm);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
 }
