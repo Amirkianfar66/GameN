@@ -13,11 +13,16 @@ function fixture(play = () => Promise.resolve()) {
       super();
       this.tag = tag;
       this.ownerDocument = document;
+      if (tag === 'video') {
+        this.paused = true;
+        this.addEventListener('playing', () => { this.paused = false; });
+      }
     }
     setAttribute(key, value) { this.attrs.set(key, value); }
     set src(value) { this.setAttribute('src', value); }
     get src() { return this.attrs.get('src'); }
     removeAttribute(key) { this.attrs.delete(key); }
+    closest(selector) { return selector === '.ms-main-menu' && this.tag === 'menu' ? this : this.parent?.closest(selector); }
     append(child) { this.children.push(child); child.parent = this; }
     before(child) { this.parent.children.unshift(child); child.parent = this.parent; }
     remove() { this.parent.children = this.parent.children.filter(child => child !== this); }
@@ -26,11 +31,13 @@ function fixture(play = () => Promise.resolve()) {
     load() { this.released = this.src === undefined; }
     requestVideoFrameCallback(callback) { this.presentFrame = callback; }
   }
-  const document = { createElement: tag => new Element(tag) };
-  const frame = document.createElement('frame'), hero = document.createElement('hero');
+  const document = new EventTarget();
+  document.createElement = tag => new Element(tag);
+  const menu = document.createElement('menu'), frame = document.createElement('frame'), hero = document.createElement('hero');
+  menu.append(frame);
   frame.append(hero);
   const film = mountMenuSpaceFilm(hero, media);
-  return { frame, hero, film, layer: frame.children[0] };
+  return { menu, frame, hero, film, layer: frame.children[0] };
 }
 
 test('the decorative menu layer shows its poster before the first submitted video frame', () => {
@@ -68,9 +75,12 @@ test('Reduce Motion, concealment and disposing the hero release its media', () =
   assert.equal(layer.children.length, 1);
 });
 
-test('blocked playback shows the same poster until the menu is revisited', async () => {
+test('unsupported media shows the same poster until the menu is revisited', async () => {
   let attempts = 0;
-  const { layer, film } = fixture(() => { attempts++; return Promise.reject(new Error('blocked')); });
+  const { layer, film } = fixture(() => {
+    attempts++;
+    return Promise.reject(new DOMException('codec', 'NotSupportedError'));
+  });
   film.update({ visible: true, reduced: false });
   await Promise.resolve();
   assert.equal(layer.dataset.picture, 'fallback');
@@ -82,4 +92,45 @@ test('blocked playback shows the same poster until the menu is revisited', async
   film.update({ visible: true, reduced: false });
   assert.equal(attempts, 2);
   await Promise.resolve();
+});
+
+for (const name of ['NotAllowedError', 'AbortError']) {
+  test(name + ' keeps the player and poster through rerenders and synthetic clicks', async () => {
+    let attempts = 0;
+    const { menu, layer, film } = fixture(() => {
+      attempts++;
+      return Promise.reject(new DOMException('playback interrupted', name));
+    });
+    film.update({ visible: true, reduced: false });
+    const movie = layer.children[1];
+    await Promise.resolve();
+    film.update({ visible: true, reduced: false });
+    menu.dispatchEvent(new Event('click'));
+    assert.equal(attempts, 1);
+    assert.equal(layer.children[1], movie);
+    assert.equal(layer.dataset.picture, 'poster');
+    movie.dispatchEvent(new Event('error'));
+    assert.equal(layer.dataset.picture, 'fallback');
+    assert.ok(movie.released);
+    film.dispose();
+  });
+}
+
+test('a late rejection from a released player cannot change its replacement', async () => {
+  let rejectOld;
+  const { layer, film } = fixture(() => {
+    if (rejectOld) return Promise.resolve();
+    return new Promise((_, reject) => { rejectOld = reject; });
+  });
+  film.update({ visible: true, reduced: false });
+  film.update({ visible: false, reduced: false });
+  film.update({ visible: true, reduced: false });
+  const current = layer.children[1];
+  current.dispatchEvent(new Event('playing'));
+  current.presentFrame();
+  rejectOld(new DOMException('stale', 'NotAllowedError'));
+  await Promise.resolve();
+  assert.equal(layer.dataset.picture, 'playing');
+  assert.equal(layer.children[1], current);
+  film.dispose();
 });
