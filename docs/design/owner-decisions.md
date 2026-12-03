@@ -6,6 +6,14 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 3 December 2026 — Night Passage fills the main menu
+
+The owner confirmed that the spaceship film plays on staging and requested the following change to main menu sheet 10.
+
+> Tge background of the Main menu should be full screen not it cut in middle above the button . I want it to continue to full screen
+
+Night Passage extends to every edge of the playable menu, including behind Join, Host and Recover. The same framing applies to its Reduce Motion poster. The Pre-game Screen Designer owns the composition and the Lead Designer reviews the integrated result. [Owner request relayed to Lead Designer](https://github.com/Amirkianfar66/GameN/pull/352#issuecomment-7375256517)
+
 ## 15 November 2026: Designer delivers the usable visual component
 
 **Recorded by Integration from the owner's Integration chat.** The owner clarified the purpose of the direct-component workflow:
