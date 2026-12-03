@@ -8,7 +8,7 @@ import {PREGAME_PRODUCTION_CONSUMER_APPROVAL, readPregameConsumerApproval} from 
 import {PHONE_UI_CONSUMER_APPROVAL, readPhoneUiConsumerApproval, HOST_ABORT_CONSUMER_APPROVAL,
   readHostAbortConsumerApproval} from '../../../scripts/phone-ui-consumer-approval.mjs';
 import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, MATCH_PHONE_CONNECTION_SOURCE, readMatchPhoneConnectionSource} from '../../../scripts/food-consumer-source.mjs';
-import {STEP1_MATCH_PHONE_CONNECTION_SOURCE} from '../../../scripts/match-phone-connection-source.mjs';
+import {FOOD_TRANSPORT_SOURCE, STEP1_MATCH_PHONE_CONNECTION_SOURCE} from '../../../scripts/match-phone-connection-source.mjs';
 import {RELEASE_PRESERVATION_APPROVAL, readReleasePreservationApproval} from '../../../scripts/release-preservation-consumer.mjs';
 import {FOOD_INPUT_CONSUMER_APPROVAL, readFoodInputConsumerApproval} from '../../../scripts/food-input-consumer-approval.mjs';
 
@@ -111,8 +111,16 @@ export function restoreBeforeMatchPhoneConnectionFixture(root, destination) {
   };
   const step1 = JSON.parse(readFileSync(join(root, STEP1_MATCH_PHONE_CONNECTION_SOURCE)));
   if (connection.parentRegistration) {
+    if (existsSync(join(root, FOOD_TRANSPORT_SOURCE))) {
+      const transport = JSON.parse(readFileSync(join(root, FOOD_TRANSPORT_SOURCE)));
+      for (const [path, entry] of Object.entries({...transport.files, ...transport.inputs})) {
+        restore(path, entry.previous.path);
+      }
+      rmSync(join(destination, FOOD_TRANSPORT_SOURCE), {force: true});
+    }
+    const lobby = JSON.parse(readFileSync(join(root, MATCH_PHONE_CONNECTION_SOURCE)));
     const next = JSON.parse(readFileSync(join(root, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY)));
-    for (const [path, entry] of Object.entries(connection.files)) {
+    for (const [path, entry] of Object.entries(lobby.files)) {
       if (!Object.hasOwn(step1.files, path)) restore(path, entry.previous.path);
     }
     for (const [path, entry] of Object.entries(next.predecessorTooling)) restore(path, entry.blob);
