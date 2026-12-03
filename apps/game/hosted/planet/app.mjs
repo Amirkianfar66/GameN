@@ -87,11 +87,11 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  });
  function syncPregameMedia(){
   if(!music||disposed)return;
-  screens.syncMenuFilm(model?.connection==='live'&&document.hasFocus()&&!root.closest('[hidden],[inert]'));
+  screens.syncLobbyFilm(model?.connection==='live'&&document.hasFocus()&&!root.closest('[hidden],[inert]'));
   music.sync();
  }
- const stopMenuFilm=()=>screens.syncMenuFilm(false);
- if(PREGAME_MEDIA)win.addEventListener('pagehide',stopMenuFilm);
+ const stopLobbyFilm=()=>screens.syncLobbyFilm(false);
+ if(PREGAME_MEDIA)win.addEventListener('pagehide',stopLobbyFilm);
  // END pre-game connection
  const el=(tag,text=null)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;return n;};
  const button=(label,run)=>{const b=el('button',label);b.type='button';b.addEventListener('click',run);return b;};
@@ -120,32 +120,32 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  }
  function returnButton(){const b=button('Return to lobby',returnToLobby);b.id='planet-return-lobby';b.className='planet-return-lobby';return b;}
  function lobbyView(){
-  root.className='planet-setup';root.replaceChildren();
+  const content=screens.setupHost();
   root.dataset.setupStatus=model.status??'entry';
   const heading=el('h1',model.status==='choosing'?'Choose your character':model.status==='reading'?'Your role':model.matchId?'Lobby':'Mothership'),top=el('header');top.className='planet-setup-top';
-  const settings=labelPhoneControl(button('Settings',()=>{setupSettings=!setupSettings;sessionKey=null;render(model);}), 'Settings','settings');settings.id='planet-setup-settings';settings.setAttribute('aria-expanded',String(setupSettings));top.append(heading,settings);root.append(top);
-  if(setupSettings){const panel=el('section');panel.className='planet-setup-settings';preferences.controls(panel);if(model.isHost&&model.status!=='lobby')hostControls(panel);root.append(panel);}
-  const status=el('p',model.message??(model.connection==='connecting'?'Connecting…':''));status.setAttribute('role','status');status.hidden=!status.textContent;root.append(status);
-  if(model.uncertain){const retry=button('Retry original session request',()=>void session.retry());retry.disabled=model.busy;root.append(retry);return;}
-  if(model.connection!=='live'){root.append(button('Reconnect',()=>void session.refresh()));return;}
+  const settings=labelPhoneControl(button('Settings',()=>{setupSettings=!setupSettings;sessionKey=null;render(model);}), 'Settings','settings');settings.id='planet-setup-settings';settings.setAttribute('aria-expanded',String(setupSettings));top.append(heading,settings);content.append(top);
+  if(setupSettings){const panel=el('section');panel.className='planet-setup-settings';preferences.controls(panel);if(model.isHost&&model.status!=='lobby')hostControls(panel);content.append(panel);}
+  const status=el('p',model.message??(model.connection==='connecting'?'Connecting…':''));status.setAttribute('role','status');status.hidden=!status.textContent;content.append(status);
+  if(model.uncertain){const retry=button('Retry original session request',()=>void session.retry());retry.disabled=model.busy;content.append(retry);return;}
+  if(model.connection!=='live'){content.append(button('Reconnect',()=>void session.refresh()));return;}
   // Release 4: with no match, the pre-game screens draw the menu and its four screens (pregame-screens.mjs).
   if(!model.matchId)return;
   if(model.status==='lobby'){
    const roomCode=el('section');roomCode.className='planet-room-code';const text=el('strong',model.roomCode??'…'),feedback=el('span');feedback.setAttribute('role','status');feedback.id='planet-copy-status';
-   const copy=button('Copy room code',async()=>{try{await win.navigator.clipboard.writeText(model.roomCode);feedback.textContent='Copied';copy.textContent='Copied ✓';}catch{feedback.textContent='Select the room code to copy.';const range=document.createRange();range.selectNodeContents(text);win.getSelection()?.removeAllRanges();win.getSelection()?.addRange(range);}});copy.id='planet-copy-room-code';roomCode.append(el('small','Room code'),text,copy,feedback);root.append(roomCode);
+   const copy=button('Copy room code',async()=>{try{await win.navigator.clipboard.writeText(model.roomCode);feedback.textContent='Copied';copy.textContent='Copied ✓';}catch{feedback.textContent='Select the room code to copy.';const range=document.createRange();range.selectNodeContents(text);win.getSelection()?.removeAllRanges();win.getSelection()?.addRange(range);}});copy.id='planet-copy-room-code';roomCode.append(el('small','Room code'),text,copy,feedback);content.append(roomCode);
   }
   // Release 4: a seated phone's choosing and reading are the pre-game screens' (character selection, the role stage).
   if(model.status==='boarding'){
-   root.append(el('h2','Boarding'),el('p','The crew is boarding. The match will begin when the server confirms it.'));
+   content.append(el('h2','Boarding'),el('p','The crew is boarding. The match will begin when the server confirms it.'));
   }else if(model.status==='aborted'){
-   root.append(el('h2','Match aborted · No winner'));
-   if(canReturnToLobby())root.append(returnButton());
-   else if(foodPending()){const recovery=food.controller.getModel(),check=button('Check original receipt',async()=>{await food?.controller.checkReceipts();sessionKey=null;render(session.getModel());});check.id='planet-terminal-food-receipts';check.disabled=!recovery.canCheck;root.append(el('p',recovery.message??'The previous Food input still needs its original receipt.'),check);}
-   else if(game){const recovery=game.getModel(),check=button('Check original receipt',async()=>{await game?.checkReceipt();sessionKey=null;render(session.getModel());});check.id='planet-terminal-check-receipt';check.disabled=!recovery.recovery?.canCheck;root.append(el('p',recovery.message??'The previous command still needs its original receipt.'),check);}
+   content.append(el('h2','Match aborted · No winner'));
+   if(canReturnToLobby())content.append(returnButton());
+   else if(foodPending()){const recovery=food.controller.getModel(),check=button('Check original receipt',async()=>{await food?.controller.checkReceipts();sessionKey=null;render(session.getModel());});check.id='planet-terminal-food-receipts';check.disabled=!recovery.canCheck;content.append(el('p',recovery.message??'The previous Food input still needs its original receipt.'),check);}
+   else if(game){const recovery=game.getModel(),check=button('Check original receipt',async()=>{await game?.checkReceipt();sessionKey=null;render(session.getModel());});check.id='planet-terminal-check-receipt';check.disabled=!recovery.recovery?.canCheck;content.append(el('p',recovery.message??'The previous command still needs its original receipt.'),check);}
   }
-  else root.append(el('p',model.isHost?'Host lobby':'Waiting for admission or the next stage.'));
-  const roster=el('ul');for(const member of model.members)roster.append(el('li',`Player ${member.seatId.slice(5)} · ${member.displayName}${member.controller==='bot'?' · Bot':''}${member.ready?' · Ready':''}`));if(['reading','lobby'].includes(model.status)){const details=el('details');details.append(el('summary',model.status==='reading'?`${model.members.filter(m=>m.ready).length} of ${model.playerCount} players ready`:`${model.members.length} of ${model.playerCount} seats filled`),roster);root.append(details);}
-  const timer=el('p');timer.id='planet-setup-timer';root.append(timer);updateTimer();
+  else content.append(el('p',model.isHost?'Host lobby':'Waiting for admission or the next stage.'));
+  const roster=el('ul');for(const member of model.members)roster.append(el('li',`Player ${member.seatId.slice(5)} · ${member.displayName}${member.controller==='bot'?' · Bot':''}${member.ready?' · Ready':''}`));if(['reading','lobby'].includes(model.status)){const details=el('details');details.append(el('summary',model.status==='reading'?`${model.members.filter(m=>m.ready).length} of ${model.playerCount} players ready`:`${model.members.length} of ${model.playerCount} seats filled`),roster);content.append(details);}
+  const timer=el('p');timer.id='planet-setup-timer';content.append(timer);updateTimer();
  }
  function hostControls(parent){
   if(model.uncertain){const status=el('p',model.message),retry=button('Retry original session request',()=>void session.retry());status.setAttribute('role','status');retry.disabled=model.busy;parent.append(status,retry);return;}
@@ -219,11 +219,11 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   }else if(key){disposeGame();key=null;}
   if(lastStatus!==model.status){roleOpen=false;lastStatus=model.status;}
   const nextSessionKey=JSON.stringify({...model,remainingMs:null,setupClock:null,canChoose:model.canChoose,canReady:model.canReady,commandRecovery:game?.getModel().recovery,commandMessage:game?.getModel().message,foodRecovery:food?.controller.getModel().pendingCount,foodMessage:food?.controller.getModel().message});
-  if(sessionKey!==nextSessionKey){const focus=document.activeElement?.id;sessionKey=nextSessionKey;lobbyView();if(focus)document.getElementById(focus)?.focus({preventScroll:true});}updateTimer();
+  if(sessionKey!==nextSessionKey){const focus=document.activeElement?.id;sessionKey=nextSessionKey;lobbyView();syncPregameMedia();if(focus)document.getElementById(focus)?.focus({preventScroll:true});}updateTimer();
  }
  const visibility=()=>{const visible=document.visibilityState==='visible';food?.setVisible(visible);session.setVisible(visible&&(document.hasFocus()||!!food));if(!visible)roleOpen=false;};
  const artReady=()=>{sessionKey=null;if(model)render(session.getModel());};
  const concealRole=()=>{roleOpen=false;recoveryShown=false;setupSettings=false;food?.setVisible(false);session.setVisible(false);presentation.clear();};
  document.addEventListener('visibilitychange',visibility);document.addEventListener('mothership:art-ready',artReady);win.addEventListener('blur',concealRole);win.addEventListener('focus',visibility);unsubscribe=session.subscribe(render);session.setVisible(document.visibilityState==='visible');await session.start(matchId);
- return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopMenuFilm);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
+ return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopLobbyFilm);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
 }

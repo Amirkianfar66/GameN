@@ -64,6 +64,15 @@ export function pregameScreen(model,ui){
  return null;
 }
 
+const LOBBY_FILM_SCREENS=new Set(['menu','display','host-setup','host-lobby','join','join-wait','recover']);
+
+/** Recover can still acknowledge a seat after setup has begun. Only lobby standing enables this background. */
+export function lobbyFilmAllowed(screen,model){
+ if(model.uncertain||model.connection==='error')return false;
+ if(screen==='display-lobby')return model.connection==='live'&&model.status==='lobby'&&!!model.matchId&&!model.isHost&&!model.selfSeatId;
+ return LOBBY_FILM_SCREENS.has(screen)&&(model.status==='lobby'||model.status===null&&(!model.matchId||!!model.pendingAdmission));
+}
+
 /**
  * While the model withholds a matched screen's data (hidden, or reconnecting), the screen already mounted stays
  * and is told only that: 'concealed' while this phone is hidden, 'stale' while the session reconnects. An
