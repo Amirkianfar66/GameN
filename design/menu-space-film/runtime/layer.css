@@ -40,13 +40,18 @@
 }
 .planet-pregame[data-lobby-film] .ms-ep-screen .ms-k-btn-plain { background-color: rgb(16 20 28 / 32%); }
 
-/* The admitted shared display scrolls its public controls over the same stationary frame. */
+/* The admitted shared display scrolls its public controls independently of the film. */
 .planet-setup.planet-pregame[data-lobby-film] { padding: 0; overflow: hidden; }
 .planet-pregame[data-lobby-film] > [data-screen="display-lobby"] {
   box-sizing: border-box;
+  container-type: inline-size;
   overflow: auto;
   padding: calc(env(safe-area-inset-top, 0px) + 12px) max(16px, env(safe-area-inset-right, 0px))
     max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+/* Keep the code and its Copy button on separate rows when the current text size needs the width. */
+@container (max-width: 20em) {
+  .planet-pregame[data-lobby-film] > [data-screen="display-lobby"] > .planet-room-code { grid-template-columns: minmax(0, 1fr); }
 }
 
 .ms-main-menu[data-menu-space-film] .ms-mm-heroframe { height: 100%; }
