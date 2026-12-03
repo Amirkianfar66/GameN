@@ -15,8 +15,40 @@
 .night-passage[data-picture="playing"] > img { visibility: hidden; }
 .night-passage { isolation: isolate; }
 
-/* The media menu fills its host. The playable host normally limits pre-game screens to a 480px column. */
+/* The released menu can also mount the film inside its hero. */
 .planet-pregame:has(> .planet-pregame-host > .ms-main-menu[data-menu-space-film]) { max-width: none; }
+
+/* A shared film sits below the route content, inside this viewport. */
+.planet-pregame[data-lobby-film] {
+  isolation: isolate;
+  max-width: none;
+}
+.planet-pregame[data-lobby-film] > .night-passage { z-index: -1; }
+.planet-pregame[data-lobby-film] > .planet-pregame-host > .ms-entry-parts { background: transparent; }
+
+/* Dim the reading column on entry forms. The menu keeps the unshaded film and its own control positions. */
+.planet-pregame[data-lobby-film] > .planet-pregame-host:not([data-screen="menu"]) {
+  max-width: 480px;
+  margin-inline: auto;
+  background: linear-gradient(to right, transparent, rgb(16 20 28 / 68%) 16px,
+    rgb(16 20 28 / 68%) calc(100% - 16px), transparent);
+}
+.planet-pregame[data-lobby-film] .ms-ep-screen {
+  /* The kit's secondary text colors for type on translucent surfaces. */
+  --ms-k-text-2: #dce3ec;
+  --ms-k-text-3: #d3dbe5;
+}
+.planet-pregame[data-lobby-film] .ms-ep-screen .ms-k-btn-plain { background-color: rgb(16 20 28 / 32%); }
+
+/* The admitted shared display scrolls its public controls over the same stationary frame. */
+.planet-setup.planet-pregame[data-lobby-film] { padding: 0; overflow: hidden; }
+.planet-pregame[data-lobby-film] > [data-screen="display-lobby"] {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+
 .ms-main-menu[data-menu-space-film] .ms-mm-heroframe { height: 100%; }
 .ms-main-menu[data-menu-space-film] .ms-mm-heroframe > :is(.ms-mm-fade, .ms-mm-cover) { display: none; }
 
