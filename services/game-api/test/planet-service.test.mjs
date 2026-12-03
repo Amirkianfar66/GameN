@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {PLANET_GAME_PINS} from '@mothership/contracts';
+import {PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_GAME_PINS} from '@mothership/contracts';
 import {decodePlanetGameState,encodePlanetGameState} from '@mothership/engine';
 import {planetServiceHarness,startPlanetHarness,memoryPlanetStore,ok,denied,digest} from './planet-service-helper.mjs';
 
 for(const count of [7,8,9]) {
   test(`${count}: the playing host counts once, chooses a character, and takes their own turn`,async()=>{
-    const h=await planetServiceHarness({count,humans:2,hostPlayerName:'Player 1',setupFlowVersion:3});
+    const h=await planetServiceHarness({count,humans:2,hostPlayerName:'Player 1',setupFlowVersion:3,
+      engineProfile:PLANET_FOOD_TASK_ENGINE_PROFILE,assetManifestVersion:'design-0.10.0'});
     const match={matchId:h.matchId};
     const lobby=await h.read(h.host);
     assert.equal(lobby.isHost,true);
@@ -32,8 +33,17 @@ for(const count of [7,8,9]) {
     const playing=await h.read(h.host);
     assert.equal(playing.isHost,true);
     assert.equal(playing.playerView.self.seatId,'seat-1');
-    assert.equal((await h.read(h.display)).playerView,null);
-    await h.deadline();
+    assert.equal(playing.foodPlayerView.seatId,'seat-1');
+    const display=await h.read(h.display);
+    assert.equal(display.playerView,null);
+    assert.equal(display.foodPlayerView,null);
+    for(const phase of ['FOOD_SUPPLY','PRE_TURN']){
+      const {playerView}=await h.read(h.host);
+      assert.equal(playerView.phase.kind,phase);
+      h.setTime(playerView.phase.endsAt);
+      ok(await h.invoke(h.host,'advance',match));
+    }
+    assert.equal((await h.read(h.host)).playerView.activeSeatId,'seat-1');
     assert.equal(ok((await h.command(h.host,{type:'PASS_TURN'})).response).receipt.status,'accepted');
   });
 
