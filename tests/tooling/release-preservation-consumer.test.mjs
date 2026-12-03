@@ -20,8 +20,15 @@ function fixture(t) {
   const paths = new Set([RELEASE_PRESERVATION_APPROVAL, ...Object.keys(record.files), ...references.map(r => r.path)]);
   for (const path of paths) {
     mkdirSync(dirname(resolve(folder, path)), {recursive:true});
-    writeFileSync(resolve(folder, path), readFileSync(resolve(root, path)));
+    const live = readFileSync(resolve(root, path));
+    const dependency = record.dependencies.find(entry => entry.path === path);
+    const bytes = dependency && sha(live) !== dependency.sha256
+      ? readFileSync(resolve(root, 'docs/integration/match-phone-predecessors', dependency.sha256))
+      : live;
+    if (dependency) assert.equal(sha(bytes), dependency.sha256);
+    writeFileSync(resolve(folder, path), bytes);
   }
+  assert.ok(readReleasePreservationApproval(folder));
   return folder;
 }
 
@@ -70,4 +77,17 @@ test('historical checkouts do not acquire a correction when its acceptance is ab
   unlinkSync(resolve(folder, RELEASE_PRESERVATION_APPROVAL));
   assert.equal(readReleasePreservationApproval(folder), null);
   assert.equal(acceptsReleasePreservationFile(null, Object.keys(record.files)[0], 'a', 'b'), false);
+});
+
+test('successor registry bytes alone cannot rewrite the historical Food approval', t => {
+  const folder = fixture(t);
+  for (const dependency of record.dependencies) {
+    const current = readFileSync(resolve(root, dependency.path));
+    assert.notEqual(sha(current), dependency.sha256);
+    writeFileSync(resolve(folder, dependency.path), current);
+    assert.throws(() => readReleasePreservationApproval(folder), /content differs/);
+    const original = readFileSync(resolve(root, 'docs/integration/match-phone-predecessors', dependency.sha256));
+    writeFileSync(resolve(folder, dependency.path), original);
+  }
+  assert.ok(readReleasePreservationApproval(root));
 });

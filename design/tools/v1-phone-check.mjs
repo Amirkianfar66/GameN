@@ -13,6 +13,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { planInventory, INVENTORY_PATH } from './v1-phone-docs.mjs';
 import { v1PhoneInputsSha256 } from './lib/v1-phone-inputs.mjs';
+import { readV1EnglishSource, V1_COPY_COMMIT } from './lib/v1-english-source.mjs';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const text = path => readFile(resolve(repoRoot, path), 'utf8');
@@ -113,8 +114,11 @@ const END_STATES = new Set(['end.winner', 'end.draw', 'end.next', 'display.resul
   for (const key of journey.retiredReleaseKeys ?? []) if (screens.includes(`say('${key}')`)) problems.push(`${key}: a screen renders a superseded quote`);
   if (/data-act['"]?: ?['"]confirm-crew|id: ['"]j-name|act: ['"]confirm-crew/.test(screens + app)) problems.push('the compact selection still has a name form or separate confirm control');
   if (/name: ['"]room['"]/.test(screens)) problems.push('the code-only join still asks the player to choose a starting room');
+  // The V1 study quotes the English copy at its recorded refresh commit. Planet copy evolves separately.
+  const historicalCopy = await readV1EnglishSource(repoRoot);
+  if (journey.copyRefresh.sourceCommit !== V1_COPY_COMMIT) problems.push('the V1 study names a different copy refresh commit');
   for (const [key, [path, quote]] of Object.entries(fixtures.RELEASE_COPY)) {
-    const source = await text(path).catch(() => null);
+    const source = path === 'packages/presentation/src/copy/en.ts' ? historicalCopy : await text(path).catch(() => null);
     if (source === null) problems.push(`${key}: ${path} does not exist`);
     else if (!source.includes(quote)) problems.push(`${key}: not found verbatim in ${path}: “${quote}”`);
   }

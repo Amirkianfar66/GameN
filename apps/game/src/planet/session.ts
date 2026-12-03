@@ -20,6 +20,7 @@ export type PlanetSessionAction=SessionAction extends infer R ? R extends {reque
 export interface PlanetSessionModel {
  readonly mode:PlanetServiceConnection['mode'];readonly connection:'connecting'|'live'|'stale'|'error';readonly message:string|null;
  readonly matchId:string|null;readonly roomCode:string|null;readonly status:PlanetSessionSnapshot['status']|null;
+ readonly matchViewKind:NonNullable<PlanetSessionSnapshot['publicView']>['phase']['kind']|null;
  readonly versions:PlanetSessionSnapshot['versions']|null;
  readonly isHost:boolean;readonly selfSeatId:PlanetSessionSnapshot['selfSeatId'];readonly playerCount:7|8|9|null;
  readonly members:PlanetSessionSnapshot['members'];readonly pendingAdmissions:PlanetSessionSnapshot['pendingAdmissions'];
@@ -57,7 +58,7 @@ export function readPlanetServiceAnswer(value:unknown):Answer|null {
 }
 
 /** HTTP snapshots are server-confirmed reads. They are not Firestore cache documents. */
-export function createPlanetSession(connection:PlanetServiceConnection,ports:PlayerPorts,stores:{resume:UnresolvedCommandStore;requests:UnresolvedCommandStore;rolePrivacy?:UnresolvedCommandStore}):PlanetSessionController {
+export function createPlanetSession(connection:PlanetServiceConnection,ports:PlayerPorts,stores:{resume:UnresolvedCommandStore;requests:UnresolvedCommandStore;rolePrivacy?:UnresolvedCommandStore}, projection?:'match-screens-1'):PlanetSessionController {
  const clock=createServerClock(ports.clock),listeners=new Set<(value:PlanetSessionModel)=>void>();
  const feeds=new Set<{surface:'player'|'display';seatId:PlanetSessionSnapshot['selfSeatId'];snapshot(value:PlanetSnapshot):void;error(kind?:'network'|'authorization'):void}>();
  let knownRole:{role:string;faction:string}|null=null;
@@ -96,7 +97,9 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  function getModel():PlanetSessionModel{
   const s=admitted()?snapshot:null,t=clock.read(),remaining=s?.setup&&t.status==='synced'?s.setup.endsAt-t.serverNowMs:null;
   const own=s?.members.find(m=>m.seatId===s.selfSeatId);
-  return {mode:connection.mode,connection:connectionState,message,matchId,versions:s?.versions??null,roomCode:s?.roomCode??null,status:s?.status??null,isHost:s?.isHost??false,selfSeatId:s?.selfSeatId??null,playerCount:s?.playerCount??null,
+  const publicPhase=s?.publicView?.phase,seatPhase=s?.playerView?.phase;
+  const matchPhase=s?.selfSeatId?(publicPhase?.id===seatPhase?.id&&publicPhase?.kind===seatPhase?.kind?seatPhase:null):publicPhase;
+  return {mode:connection.mode,connection:connectionState,message,matchId,matchViewKind:matchPhase?.kind??null,versions:s?.versions??null,roomCode:s?.roomCode??null,status:s?.status??null,isHost:s?.isHost??false,selfSeatId:s?.selfSeatId??null,playerCount:s?.playerCount??null,
    members:s?.members??[],pendingAdmissions:s?.isHost?s.pendingAdmissions:[],setup:s?.setup??null,setupFlowVersion:s?.setupFlowVersion??null,setupClock:admitted()?t:{status:'unsynced'},remainingMs:remaining===null?null:Math.max(0,remaining),
    canChoose:!!s&&s.status==='choosing'&&!!own&&t.status==='synced'&&remaining!==null&&remaining>t.uncertaintyMs&&!busy&&!uncertain,
    canReady:!!s&&s.status==='reading'&&!!own&&!own.ready&&t.status==='synced'&&remaining!==null&&remaining<=-t.uncertaintyMs&&!busy&&!uncertain,
@@ -137,9 +140,12 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
     food:{publicView:snapshot.foodPublicView,...(feed.surface==='player'&&snapshot.foodPlayerView?{playerView:snapshot.foodPlayerView}:{}),serverTimeMs:snapshotServerTimeMs}}:{})});else feed.error('authorization');
   }
  }
+ function readRequest(id:string):Extract<PlanetServiceRequest,{operation:'read'}>{
+  return {operation:'read',matchId:id,...(projection?{projection}:{})};
+ }
  async function read(){
   if(!matchId||!visible||disposed)return;
-  const token=generation,response=await request({operation:'read',matchId});if(token!==generation||disposed)return;
+  const token=generation,response=await request(readRequest(matchId));if(token!==generation||disposed)return;
   if(!response?.ok){
    if(join&&auth()&&!knownAdmitted()){conceal('Your request is registered. Waiting for the server to confirm admission.');return;}
    const denied=response?.code==='FORBIDDEN'||response?.code==='UNAUTHENTICATED';
@@ -304,7 +310,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   gameTransport(surface){
    return {mode:connection.mode,currentUid:()=>connection.currentUid(),
     async authenticate(){if(!started)await start();if(!matchId||!snapshot||!admitted())throw new Error('session unavailable');const seatId=surface==='player'?snapshot.selfSeatId:null;if(surface==='player'&&seatId===null)throw new Error('not a player');return {uid:uid!,matchId,seatId};},
-    async serverTime(){if(!matchId)throw new Error('session unavailable');if(planetHasFood(snapshot?.versions)){await refresh();if(!admitted()||snapshotServerTimeMs===null)throw new Error('server time unavailable');return snapshotServerTimeMs;}const answer=await request({operation:'read',matchId},true);if(!answer?.ok)throw new Error('server time unavailable');return answer.serverTimeMs;},
+    async serverTime(){if(!matchId)throw new Error('session unavailable');if(planetHasFood(snapshot?.versions)){await refresh();if(!admitted()||snapshotServerTimeMs===null)throw new Error('server time unavailable');return snapshotServerTimeMs;}const answer=await request(readRequest(matchId),true);if(!answer?.ok)throw new Error('server time unavailable');return answer.serverTimeMs;},
     ...(planetHasFood(snapshot?.versions)?{readClock:()=>visible&&auth()?clock.read():{status:'unsynced' as const}}:{}),
     listen(audience,listener){const feed={surface,seatId:audience.seatId,...listener};if(audience.matchId!==matchId){listener.error();return()=>{};}feeds.add(feed);projectFeeds();return()=>feeds.delete(feed);},
     async command(command){const answer=await request({operation:'command',request:command});if(!answer?.ok)return null;void refresh(planetHasFood(snapshot?.versions));return {receipt:(answer.result as {receipt:unknown})?.receipt,serverTimeMs:answer.serverTimeMs};},

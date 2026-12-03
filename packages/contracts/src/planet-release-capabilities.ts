@@ -1,6 +1,6 @@
 import {
   PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS, PLANET_PHONE_OFFER_PINS,
-  PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS, PlanetVersionsSchema,
+  PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS, PLANET_ROOM_DRAWING_ART_VERSION, PlanetVersionsSchema,
 } from './planet-game.js';
 import capabilityData from './planet-art-capabilities.json' with {type: 'json'};
 
@@ -11,6 +11,7 @@ export interface PlanetReleaseCapabilities {
   readonly roleFilms: boolean;
   readonly boardingFilm: boolean;
   readonly food: boolean;
+  readonly roomDrawing?: 'room-drawing-1.0.0';
   readonly roleFilmSetupFlows: readonly (2 | 3 | null)[];
   readonly boardingSetupFlows: readonly (2 | 3)[];
 }
@@ -23,12 +24,14 @@ interface ArtRelease {
 }
 const privateFeedback = Object.freeze([PLANET_GAME_PINS, PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS]);
 const historical = Object.freeze([PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, ...privateFeedback]);
+const food = Object.freeze([PLANET_FOOD_TASK_PINS]);
 const pins: Record<keyof typeof capabilityData, readonly Pins[]> = {
   'design-0.5.0': historical,
   'design-0.6.0': privateFeedback,
   'design-0.7.0': privateFeedback,
   'design-0.8.0': privateFeedback,
-  'design-0.9.0': Object.freeze([PLANET_FOOD_TASK_PINS]),
+  'design-0.9.0': food,
+  [PLANET_ROOM_DRAWING_ART_VERSION]: food,
 };
 
 function flow(value: number | null): 2 | 3 | null {
@@ -42,18 +45,23 @@ function flow(value: number | null): 2 | 3 | null {
  * Every successor is explicit. A larger version number grants no compatibility.
  */
 export const PLANET_ART_RELEASES: Readonly<Record<string, ArtRelease>> = Object.freeze(Object.fromEntries(
-  Object.entries(capabilityData).map(([version, entry]) => [version, Object.freeze({
-    parent: entry.parent,
-    pins: pins[version as keyof typeof capabilityData],
-    capabilities: Object.freeze({...entry.capabilities,
-      roleFilmSetupFlows: Object.freeze(entry.capabilities.roleFilmSetupFlows.map(flow)),
-      boardingSetupFlows: Object.freeze(entry.capabilities.boardingSetupFlows.map(value => {
-        const result = flow(value);
-        if (result === null) throw Error('Boarding requires a server-owned setup stage');
-        return result;
-      })),
-    }),
-  })]),
+  Object.entries(capabilityData).map(([version, entry]) => {
+    const {roomDrawing, ...capabilities} = {roomDrawing: undefined, ...entry.capabilities};
+    if (roomDrawing !== undefined && roomDrawing !== 'room-drawing-1.0.0') throw Error('Unregistered room drawing');
+    return [version, Object.freeze({
+      parent: entry.parent,
+      pins: pins[version as keyof typeof capabilityData],
+      capabilities: Object.freeze({...capabilities,
+        ...(roomDrawing === undefined ? {} : {roomDrawing}),
+        roleFilmSetupFlows: Object.freeze(capabilities.roleFilmSetupFlows.map(flow)),
+        boardingSetupFlows: Object.freeze(capabilities.boardingSetupFlows.map(value => {
+          const result = flow(value);
+          if (result === null) throw Error('Boarding requires a server-owned setup stage');
+          return result;
+        })),
+      }),
+    })];
+  }),
 ));
 
 /** Saved sessions remain readable independently of whether their setup flow offers a film. */

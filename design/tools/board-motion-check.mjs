@@ -7,8 +7,8 @@
 // Each is a statement about files in this repository. None says anything about a phone, how
 // the art looks, or whether people understand the board. The browser measurements are
 // design/tools/board-motion-capture.mjs and the clicked flows design/tools/board-motion-flows.mjs;
-// this refuses captures made before an edit. The release's words are compared with the built
-// @mothership/presentation (run `npm run build` first).
+// this refuses captures made before an edit. Release words and functions are compared with
+// the English source at the board study's design base.
 
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -20,6 +20,7 @@ import { offerProblems } from './lib/board-motion-offers.mjs';
 import { productionDrawingProblems } from './lib/drawing-port-fence.mjs';
 import { historicalReleaseCoverageProblems } from './lib/historical-release-actions.mjs';
 import { readReleaseActionCoverage } from './lib/release-action-coverage.mjs';
+import { readV1EnglishSource, V1_ENGLISH_SOURCE } from './lib/v1-english-source.mjs';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const text = path => readFile(resolve(repoRoot, path), 'utf8');
@@ -334,26 +335,24 @@ if (loadError) {
 {
   const problems = [];
   const { COPY, RELEASE_TEXT, PROPOSED } = await load('design/board-motion/js/copy.js');
-  let en = null;
-  try { ({ en } = await load('packages/presentation/dist/copy/en.js')); } catch { problems.push('packages/presentation/dist/copy/en.js is missing: run npm run build'); }
-  if (en) {
-    const SECTIONS = { phase: en.phase, timer: en.timer, marker: en.marker, actions: en.actions, privateArea: en.privateArea, banner: en.banner, tally: en.vote.tally, announce: en.announce, roster: en.roster, result: en.result };
-    const SAMPLES = [[3, false], [4, true], ['Player 4', 'Blue'], [null, null], [1], [2, 9]];
-    const same = (mine, theirs, path) => {
-      if (typeof mine === 'function') {
-        if (typeof theirs !== 'function') { problems.push(`${path}: the release has no such function`); return; }
-        for (const args of SAMPLES) {
-          const a = (() => { try { return mine(...args); } catch { return 'throws'; } })();
-          const b = (() => { try { return theirs(...args); } catch { return 'throws'; } })();
-          if (a !== b) { problems.push(`${path}(${args.join(', ')}): “${a}”, the release says “${b}”`); return; }
-        }
-      } else if (mine && typeof mine === 'object') {
-        if (!theirs || typeof theirs !== 'object') { problems.push(`${path}: the release has no such words`); return; }
-        for (const [key, value] of Object.entries(mine)) same(value, theirs[key], `${path}.${key}`);
-      } else if (mine !== theirs) problems.push(`${path}: “${mine}”, the release says “${theirs}”`);
-    };
-    for (const [key, value] of Object.entries(COPY)) same(value, SECTIONS[key] ?? en.action[key], key);
-  }
+  await readV1EnglishSource(repoRoot);
+  const { en } = await load(V1_ENGLISH_SOURCE);
+  const SECTIONS = { phase: en.phase, timer: en.timer, marker: en.marker, actions: en.actions, privateArea: en.privateArea, banner: en.banner, tally: en.vote.tally, announce: en.announce, roster: en.roster, result: en.result };
+  const SAMPLES = [[3, false], [4, true], ['Player 4', 'Blue'], [null, null], [1], [2, 9]];
+  const same = (mine, theirs, path) => {
+    if (typeof mine === 'function') {
+      if (typeof theirs !== 'function') { problems.push(`${path}: the release has no such function`); return; }
+      for (const args of SAMPLES) {
+        const a = (() => { try { return mine(...args); } catch { return 'throws'; } })();
+        const b = (() => { try { return theirs(...args); } catch { return 'throws'; } })();
+        if (a !== b) { problems.push(`${path}(${args.join(', ')}): “${a}”, the release says “${b}”`); return; }
+      }
+    } else if (mine && typeof mine === 'object') {
+      if (!theirs || typeof theirs !== 'object') { problems.push(`${path}: the release has no such words`); return; }
+      for (const [key, value] of Object.entries(mine)) same(value, theirs[key], `${path}.${key}`);
+    } else if (mine !== theirs) problems.push(`${path}: “${mine}”, the release says “${theirs}”`);
+  };
+  for (const [key, value] of Object.entries(COPY)) same(value, SECTIONS[key] ?? en.action[key], key);
   for (const [key, [path, quote]] of Object.entries(RELEASE_TEXT)) {
     const source = await text(path).catch(() => null);
     if (source === null) problems.push(`${key}: ${path} does not exist`);

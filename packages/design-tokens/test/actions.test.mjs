@@ -68,7 +68,7 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/actions-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(ACTIONS_VERSION, 'actions-0.2.5');
+  assert.equal(ACTIONS_VERSION, 'actions-0.2.6');
 });
 
 test('its styles reach nothing outside the component: every rule is under its root, weighs two classes, and places the kit\'s and the parts\' only inside its own', () => {
@@ -124,11 +124,11 @@ test('its words are the pack\'s (screens-game.mjs, screens-more.mjs, icons.mjs, 
     // The Disabler's position during a Blackout (screens-more.mjs blackout(), sheet 30), word for word.
     W.positionChoose, W.positionAny('Room A'), W.positionFixed('A3'), W.positionLater,
     // After Register (the handoff's table, as screens-game.mjs afterRegister() writes it): every line and step.
-    ...((A = W.after) => [A.registered, A.accepted, A.activeNow, A.captured, A.yourTurn(3), A.whenAccepted(3), A.endOfRound(4), A.round(4), A.rescueResolved,
+    ...((A = W.after) => [A.registered, A.accepted, A.activeNow, A.captured, A.yourTurn(3), A.endOfRound(4), A.round(4), A.rescueResolved,
       A.withTheRound, 'Protection for ', ': active', A.oneWeaponEach, A.shotResolved, A.laterThisRound, A.litThenDark, A.whileDark, A.frozenPosition,
       A.afterThisTurn, 'Up to 15 s for ', ' to declare a side', A.then, A.claimThenTalk, A.cloneEnds, A.navigation, A.weightRemoved,
       A.blackout, A.blackoutDetail, 'Private talk with ', A.clone, A.cloneDetail(4), A.suppress,
-      'Captured now: the ', ' players in Room B. Their navigation weight is removed this round. Only you are told.'])()];
+      'Captured now: the '])()];
   // Move's Register is the Lead's Q1 (the pack draws no check for Move): in the form of the others', recorded below.
   // "Panel request" is the Lead's Q3 (the pack draws no "Outcome unknown" for the Hospital panel), recorded below.
   const added = new Set([ACTION_LOOKS.MOVE.register, ACTION_LOOKS.PANEL_CODE.verb]);
@@ -146,6 +146,11 @@ test('its words are the pack\'s (screens-game.mjs, screens-more.mjs, icons.mjs, 
     assert.ok(doc.includes(`"${w}"`), `"${w}" is recorded in the interface`);
   }
   for (const w of [W.toast.registered('Rescue'), W.toast.accepted('Private talk'), W.toast.active('Clone')]) assert.ok(doc.includes(`"${w}"`), `"${w}" is recorded in the interface`);
+  // CD4 (the Lead, 1 December 2026; 0.2.6): the Engineer's capture with its count and no room, recorded in the interface.
+  for (const w of [W.after.suppressDetail({ count: 3 }), W.after.suppressDetail({ count: 0 })]) {
+    assert.ok(!pack.includes(w), `"${w}" is not the pack's`);
+    assert.ok(doc.includes(`"${w}"`), `"${w}" is recorded in the interface`);
+  }
   // Move's undrawn steps, as the Lead answered them (16 November): the full room (Q3), the toast (Q2), Register (Q1).
   for (const w of [W.moveFull('Room A'), W.moved('A3'), ACTION_LOOKS.MOVE.register]) {
     assert.ok(!pack.includes(w), `"${w}" is not the pack's`);
@@ -238,6 +243,15 @@ test('every preview state is a valid input of its part, and every compared pack 
   }
   assert.deepEqual([...kinds].sort(), Object.keys(CHECKS).sort(), 'every part has a preview state');
   assert.equal(Object.keys(ACTIONS_STATES).length, 63, '61, and the refusal at both sizes and at the Largest text (0.2.5, R2)');
+  // The preview shows what a player sees (0.2.6; the Lead, 2 December 2026): a refused command says the words the
+  // Lead ruled, alone, and a registration after a reload the game's; no state's refusal or headline names the server.
+  const words = key => ACTIONS_STATES[key].part.input;
+  assert.deepEqual(['check-error', 'check-refused', 'largest-check-refused', 'move-error'].map(k => words(k).error), Array(4).fill({ text: 'That was not accepted.' }));
+  assert.equal(words('after-reload').title, 'Registered. Waiting for the game to confirm.');
+  for (const [key, state] of Object.entries(ACTIONS_STATES)) {
+    const input = state.part?.input ?? {};
+    assert.doesNotMatch(JSON.stringify([input.error ?? null, input.title ?? null, input.detail ?? null]), /server/i, `${key}: the player's words`);
+  }
   for (const key of Object.keys(PACK_FRAMES)) assert.ok(ACTIONS_STATES[key], `${key} is a preview state`);
   assert.equal(Object.keys(PACK_FRAMES).length, 31, 'the 31 frames compared with the pack');
   // Sheet 30: the Disabler choosing a position in the dark, and the position fixed.
@@ -368,16 +382,25 @@ test('After Register\'s words (0.2.3): the pack\'s own afterRegister(), given it
     const w = afterWords({ type, round: type === 'REGISTER_SHOT' ? 4 : 3, viewer: SELF,
       targets: ['RESCUE', 'PROTECT', 'REGISTER_SHOT', 'REQUEST_HACK'].includes(type) ? [{ seat: t.seat, name: t.name }] : [],
       expiresAfterRound: type === 'ACTIVATE_CLONE' ? 4 : null, activeFromRound: type === 'PROTECT' ? 4 : null,
-      capture: type === 'ENGINEER_SUPPRESS' ? { room: 'Room B', count: A.people.length } : null });
+      capture: type === 'ENGINEER_SUPPRESS' ? { count: A.people.length } : null });
+    // 0.2.6's departures from the pack's words, as the Lead ruled them (1 December 2026, CD4): no "server" sentence
+    // in a time line ("Round 3 · when the server accepted it" is "Round 3"), and the capture names no room.
+    const detail = type === 'ENGINEER_SUPPRESS' ? A.detail.replace(' in Room B.', ' in the other room.') : A.detail;
+    const sub = text => text.replace(/ · when the server accepted it$/, '');
     // A private talk's detail is Frontend's too (acceptedDetail.hack; the Lead, 17 November): its headline is the pack's.
-    assert.deepEqual(w, { kind: STAMP[A.stamp], title: FRONTEND.has(type) ? null : A.title, detail: FRONTEND.has(type) || type === 'REQUEST_HACK' ? null : A.detail,
-      steps: A.steps.map(([state, title, sub]) => ({ state, title, sub })) }, `${type}, player ${n}`);
+    assert.deepEqual(w, { kind: STAMP[A.stamp], title: FRONTEND.has(type) ? null : A.title, detail: FRONTEND.has(type) || type === 'REQUEST_HACK' ? null : detail,
+      steps: A.steps.map(([state, title, line]) => ({ state, title, sub: sub(line) })) }, `${type}, player ${n}`);
   }
   // What the projection gives and a screen's model may not carry stays out (the Lead, 17 November).
   assert.deepEqual(afterWords({ type: 'ACTIVATE_CLONE', round: 6 }), { kind: 'active', title: 'Clone active.', detail: 'Active from now. It used your main action for this round.',
-    steps: [{ state: 'done', title: 'Active now', sub: 'Round 6 · when the server accepted it' }] }, 'no Clone end: no end in the line or the time line');
+    steps: [{ state: 'done', title: 'Active now', sub: 'Round 6' }] }, 'no Clone end: no end in the line or the time line');
   assert.equal(afterWords({ type: 'ENGINEER_SUPPRESS', round: 6 }).detail, 'Captured now: the players in the other room. Their navigation weight is removed this round. Only you are told.');
-  assert.equal(afterWords({ type: 'ENGINEER_SUPPRESS', round: 6, capture: { room: 'Room B', count: 1 } }).detail.startsWith('Captured now: the 1 player in Room B.'), true);
+  assert.equal(afterWords({ type: 'ENGINEER_SUPPRESS', round: 6, capture: { count: 1 } }).detail.startsWith('Captured now: the 1 player in the other room.'), true);
+  // No one captured (0.2.6): the Lead's sentence, and no weight to remove.
+  assert.deepEqual(afterWords({ type: 'ENGINEER_SUPPRESS', round: 6, capture: { count: 0 } }), { kind: 'captured', title: 'Navigation suppressed.',
+    detail: 'Captured now: no one was in the other room. Only you are told.', steps: [{ state: 'done', title: 'Captured', sub: 'Round 6' }] });
+  assert.throws(() => afterWords({ type: 'ENGINEER_SUPPRESS', round: 6, capture: { room: 'Room B', count: 1 } }), /capture is \{ count \}/, 'the record names no room');
+  assert.doesNotMatch(JSON.stringify(Object.values(ACTION_WORDS.after).map(w => (typeof w === 'function' ? w(3) : w))), /server/, 'no "server" sentence');
   assert.deepEqual(afterWords({ type: 'PROTECT', round: 6, targets: [{ seat: 7, name: 'Gus' }] }).steps.map(s => s.title), ['Registered', 'End of Round 6'], 'no Protection start: no later step');
   // No round, no time line (L6); the private talk's words name the other player once there is a time line.
   assert.deepEqual(afterWords({ type: 'REQUEST_HACK' }), { kind: 'accepted', title: null, detail: null, steps: [] });
@@ -386,7 +409,7 @@ test('After Register\'s words (0.2.3): the pack\'s own afterRegister(), given it
   // Each fact is its action's alone; the round is a round.
   assert.throws(() => afterWords({ type: 'RESCUE', round: 3, expiresAfterRound: 4 }), /the Clone's alone/);
   assert.throws(() => afterWords({ type: 'RESCUE', round: 3, activeFromRound: 4 }), /Protection's alone/);
-  assert.throws(() => afterWords({ type: 'RESCUE', round: 3, capture: { room: 'Room B', count: 2 } }), /the Engineer's alone/);
+  assert.throws(() => afterWords({ type: 'RESCUE', round: 3, capture: { count: 2 } }), /the Engineer's alone/);
   assert.throws(() => afterWords({ type: 'RESCUE', round: 0 }), /round is a round number/);
   // No After Register here: a move (Q2), Hack Ship and Blackhole (L7), the Hacker's, the Hospital panel's.
   assert.throws(() => afterWords({ type: 'MOVE', round: 3 }), /movedToast\(\)/);
@@ -430,15 +453,19 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   assert.deepEqual(agree.problems, [], 'agreement: no page problem');
   assert.equal(agree.checks.length, 31, 'every compared frame');
   for (const c of agree.checks) assert.ok(c.ok, `${c.id} agrees with the pack`);
+  // 0.2.6 (CD4, the Lead's ruling of 1 December 2026, approved by the owner on 2 December): exactly three amendments of the
+  // pack's After Register words, each recorded with its reason; no other word of the pack is amended.
+  const cd4 = agree.checks.flatMap(c => (c.detail.departures ?? []).filter(d => /CD4/.test(d)).map(d => `${c.id.match(/^agree: ([\w-]+)/)[1]}: ${d.split(':')[0]}`));
+  assert.deepEqual(cd4, ['after-clone: step 1', 'after-suppress: detail', 'after-suppress: step 1']);
   // Move as drawn: the room's bar, chip and offered position; the check with the position marked; the toast.
   const at = key => record.captures[`390x844/${key}`];
   assert.deepEqual([at('move-room').target, at('move-room').chip, at('move-room').slots], ['Move within Room A|Choose an empty position · or another room on the Board', 'Other rooms on the Board', 'A5']);
   assert.deepEqual([at('move-check').who, at('move-check').slots, at('move-check').footer], ['Move to A5|Room A', 'A5*', 'Cancel|Register move']);
   assert.deepEqual([at('move-moved').toast, at('passed').toast], ['Moved to A5', 'Turn passed']);
-  // A refusal (0.2.5, R2): Frontend's words, the check kept open with Register off, the words last and in view; at
+  // A refusal (0.2.5, R2): the player's words (0.2.6), the check kept open with Register off, the words last and in view; at
   // 320 × 568 with the Largest text they start in view (the owner accepted the note as drawn there, 18 November).
   for (const c of [at('check-refused'), record.captures['430x932/check-refused'], record.captures['320x568/largest-check-refused']]) {
-    assert.ok(c.error === 'The server did not allow that command.' && c.registerOff && c.errorLast && c.errorStarts && c.footer === 'Cancel|Register Rescue', `${c.file}: the refusal, Register off`);
+    assert.ok(c.error === 'That was not accepted.' && c.registerOff && c.errorLast && c.errorStarts && c.footer === 'Cancel|Register Rescue', `${c.file}: the refusal, Register off`);
   }
   assert.ok(at('check-refused').errorWhole && record.captures['430x932/check-refused'].errorWhole, 'whole in view at both development sizes');
   // The joins as drawn: "Player" with its number and the seat with its "·" in the check, and the Pass line.
@@ -454,8 +481,11 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   // After Register from afterWords() (0.2.3), as drawn: each headline and its time line's length, the pack's own
   // (screens-game.mjs afterRegister()), which the agreement compares with sheets 29.1 and 29.2.
   const AFTER_DRAWN = { 'after-rescue': ['Rescue of Eli registered.', 2], 'after-protect': ['Protection for Gus registered.', 3], 'after-blackout': ['Blackout registered.', 3],
-    'after-talk': ['Private talk with Ava accepted.', 3], 'after-clone': ['Clone active.', 2], 'after-suppress': ['Navigation suppressed.', 2], 'after-reload': ['The server accepted your action.', 0] };
+    'after-talk': ['Private talk with Ava accepted.', 3], 'after-clone': ['Clone active.', 2], 'after-suppress': ['Navigation suppressed.', 2], 'after-reload': ['Registered. Waiting for the game to confirm.', 0] };
   for (const [key, drawn] of Object.entries(AFTER_DRAWN)) assert.deepEqual([at(key).headline, at(key).steps], drawn, key);
+  // As drawn too (0.2.6): no recorded refusal or headline names the server; the refusals are the player's words.
+  for (const [key, c] of Object.entries(record.captures)) assert.doesNotMatch(`${c.error ?? ''}|${c.headline ?? ''}`, /server/i, key);
+  assert.deepEqual(['check-error', 'move-error'].map(k => at(k).error), ['That was not accepted.', 'That was not accepted.']);
   // The pack's room shows its own control on 27.3's third frame: the room scene's, named, not compared here.
   assert.deepEqual(agree.checks.find(c => c.id.startsWith('agree: passed')).detail.notCompared, ['chip "Window · Hospital": the room\'s own control, the room scene\'s (#261)']);
 });

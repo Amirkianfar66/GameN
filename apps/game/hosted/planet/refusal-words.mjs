@@ -1,8 +1,7 @@
 // A refused command's words in the open sheet (R2 with A3, the one inline-error rule: approved by the Lead and,
-// for its look, by the owner on 18 November 2026). The controller gives no structured refusal: no code and no
-// command (R6, on #222, would add one). So the connection tells a refusal only from this phone's own Offer,
-// Accept, Decline or Register, seen under way, and the model's message, verbatim: any words but Frontend's own
-// for a command sending or registered, and for a phase the server has closed.
+// for its look, by the owner on 18 November 2026). Editable commands can use the controller's structured
+// refusal. The older Offer, Accept, Decline and Register flows keep the words for this phone's own command,
+// except while it is sending, once it is registered, or when its phase closed.
 //
 // Frontend's words are pinned here, in one place (the Lead's note 1): planetRegistrationText, imported; and the two
 // the controller writes inline and does not export, each pinned by apps/game/test/planet-refusals.test.mjs against
@@ -19,7 +18,7 @@ export const SENDING_WORDS='Registering…';
  * The controller's words when the server says the phase has closed. The sheet goes with the phase, and the shell's
  * phase-closed toast says it once, so they are never a note in the sheet (the Lead's note 2).
  */
-export const PHASE_CLOSED_WORDS='The server closed that phase.';
+export const PHASE_CLOSED_WORDS='That phase closed.';
 
 /**
  * The model's message as the refusal of `type`, which this phone sent, or null: only on a live connection, with

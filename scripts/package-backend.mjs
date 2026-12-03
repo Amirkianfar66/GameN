@@ -138,9 +138,21 @@ try {
       const engine=await import('@mothership/engine'),api=await import('@mothership/game-api');
       for(const name of ['applyPlanetFoodCommand','setPlanetFoodPresence','projectPlanetFoodPublic','projectPlanetFoodPlayer','hasOnlyDuePlanetFoodWarnings'])
         assert.equal(typeof engine[name],'function',name);
-      const food=api.createProductionPlanetService({store:{transaction:async()=>{throw Error('Packaging must not access state');},listKeys:async()=>[]},
-        enabled:false,assetManifestVersion:'design-0.9.0',engineProfile:contracts.PLANET_FOOD_TASK_ENGINE_PROFILE,setupFlowVersion:3});
-      assert.equal(typeof food.handle,'function');
+      const {assertPlanetRuntimeEnvironment}=await import('./dist/planet-runtime.js');
+      const store={transaction:async()=>{throw Error('Packaging must not access state');},listKeys:async()=>[]};
+      for(const assetManifestVersion of ['design-0.9.0',contracts.PLANET_ROOM_DRAWING_ART_VERSION]){
+        const config=assertPlanetRuntimeEnvironment({GCLOUD_PROJECT:'mothership-package-validation',
+          MOTHERSHIP_PLANET_CREATION_ENABLED:'true',MOTHERSHIP_PLANET_ENGINE_PROFILE:contracts.PLANET_FOOD_TASK_ENGINE_PROFILE,
+          MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION:assetManifestVersion,MOTHERSHIP_PLANET_SETUP_FLOW_VERSION:'3'});
+        assert.equal(config.assetManifestVersion,assetManifestVersion);
+        assert.equal(config.creationEnabled,true);
+        const food=api.createProductionPlanetService({store,enabled:config.creationEnabled,assetManifestVersion:config.assetManifestVersion,
+          engineProfile:config.engineProfile,setupFlowVersion:config.setupFlowVersion});
+        assert.equal(typeof food.handle,'function');
+        const capabilities=contracts.resolvePlanetReleaseCapabilities({...contracts.PLANET_FOOD_TASK_PINS,assetManifestVersion});
+        assert.equal(capabilities?.food,true);
+        assert.equal(capabilities?.roomDrawing,assetManifestVersion==='design-0.9.0'?undefined:'room-drawing-1.0.0');
+      }
       assert.equal(typeof engine.createPlanetGame,'function');assert.equal(typeof engine.assertPlanetGameState,'function');
       assert.equal(typeof api.createProductionPlanetService,'function');assert.equal(typeof api.createFirestorePlanetStore,'function');
       assert.equal(engine.resolveSlice,undefined);assert.equal(api.createGameService,undefined);assert.equal(api.createV1Service,undefined);

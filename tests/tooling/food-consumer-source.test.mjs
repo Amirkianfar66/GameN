@@ -9,7 +9,7 @@ import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, acceptsFoodConsumerSource,
 import {FOOD_STATIC_ART} from '../../scripts/food-supply-art.mjs';
 import {readRuntimeArtRelease} from '../../scripts/runtime-art-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
-import {prototypeReferences} from '../../design/tools/lib/drawing-port-fence.mjs';
+import {prototypeReferences, readDrawingPolicy} from '../../design/tools/lib/drawing-port-fence.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const record = JSON.parse(readFileSync(resolve(root, FOOD_CONSUMER_SOURCE)));
@@ -54,6 +54,30 @@ test('the next-wave phone registration retains the exact Step 1 graphs and consu
     for (const digest of [entry.sha256, entry.previous.sha256, ...entry.earlier.map(prior => prior.sha256)]) {
       assert.ok(accepted.has(digest), path);
     }
+  }
+});
+
+test('one hosted build retains both reviewed phone component sets and their exact consumer predecessors', () => {
+  const connection = readMatchPhoneConnectionSource(root);
+  const policy = readDrawingPolicy(root);
+  assert.deepEqual(connection.reviewedCandidates.map(candidate => candidate.pr), [340, 341]);
+  for (const {source, drawing} of connection.reviewedCandidates) {
+    assert.ok(Object.hasOwn(connection.evidence, source));
+    assert.ok(Object.hasOwn(connection.evidence, drawing));
+    const candidate = JSON.parse(readFileSync(resolve(root, source)));
+    for (const [path, original] of Object.entries(candidate.inputs)) {
+      assert.ok(Object.hasOwn(connection.inputs, path), path);
+      if (path.startsWith('design/phone-ui/components/')) verifyReviewedVisual(connection, path, original);
+    }
+    for (const [path, original] of Object.entries(candidate.files)) {
+      const current = connection.files[path];
+      const history = new Set([current.sha256, current.previous.sha256, ...current.earlier.map(entry => entry.sha256)]);
+      for (const entry of [original, original.previous, ...original.earlier]) assert.ok(history.has(entry.sha256), path);
+    }
+  }
+  for (const drawing of ['end-scene/arrival-art.mjs', 'ship-travel/ship-art.mjs', 'role-stage/role-card.mjs', 'role-stage/role-card.css']) {
+    const path = 'design/phone-ui/components/' + drawing;
+    assert.equal(policy.requiredFiles[path], connection.inputs[path].sha256, path);
   }
 });
 

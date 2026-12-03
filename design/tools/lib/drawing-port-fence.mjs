@@ -22,8 +22,8 @@ export const RELEASE_PRESERVATION_DRAWING_POLICY = 'design/releases/release-pres
 export const RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY = 'design/releases/release-preservation-consumer-drawing.json';
 export const FOOD_INPUT_CONSUMER_DRAWING_POLICY = 'design/releases/food-input-consumer-drawing.json';
 export const MATCH_PHONE_CONNECTION_DRAWING_POLICY = 'docs/integration/match-phone-screens-drawing-2026-12-01.json';
-export const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY = 'docs/integration/room-scene-060-drawing-2026-12-02.json';
-const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256 = '319cc70a9f156d4bd9480d79158e4c5947cbfb7df4534dbbbfa477e852aa9e46';
+export const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY = 'docs/integration/match-room-lifecycle-drawing-2026-12-03.json';
+const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256 = '0f6fed8974b66b511b7ab37f8cf911bc45a10935801ae9002641f13431590f79';
 const MATCH_PHONE_CONNECTION_DRAWING_POLICY_SHA256 = '35ac521fc32ed5d26274d7542e4e356039f20dd05ed0f73f4540125e7033b3d2';
 const FOOD_INPUT_CONSUMER_DRAWING_POLICY_SHA256 = '44eea8c37156c2747b2303a19b1202108751085a900c0a9843793e76050f44af';
 const RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY_SHA256 = '0878da29213d86870ce2aed24fe01ae2ee6aaf9cb4675788ee399feb0da2629a';
@@ -149,6 +149,12 @@ export function readDrawingPolicy(root) {
   if (next) {
     if (!connection) throw Error('Next-wave phone drawing parent is missing');
     policy.metadataFiles = { ...policy.metadataFiles, ...next.metadataFiles };
+    // A named successor may update a registered builder's bytes while retaining its full dependency fence.
+    for (const [path, digest] of Object.entries(next.buildHashes ?? {})) {
+      if (!Object.hasOwn(policy.buildFiles, path) || !/^[a-f0-9]{64}$/.test(digest))
+        throw Error('A next-wave drawing builder needs an existing registration and an exact hash');
+      policy.buildFiles[path] = {...policy.buildFiles[path], sha256: digest};
+    }
   }
   return policy;
 }

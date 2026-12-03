@@ -2,7 +2,7 @@
 import {pregameProductionFixturePaths} from '../../../tests/tooling/support/pregame-production-fixture.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, describe, test } from 'node:test';
@@ -15,25 +15,23 @@ import { CANDIDATE_DRAWING_POLICY, PLANET_DRAWING_POLICY, CREW_DRAWING_POLICY, C
 // person would, and expects design/tools/board-motion-check.mjs to refuse it by name. Nothing
 // in the repository is touched. The browser measurements (board-motion-capture.mjs) and the
 // clicked flows (board-motion-flows.mjs) are not proven here; their results are recorded in
-// docs/design/board-motion-verification.md. The release's words are read from the built
-// @mothership/presentation: run `npm run build` first.
+// docs/design/board-motion-verification.md. The release wording comes from the board study's
+// hash-checked English source at its design base.
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const { RELEASE_TEXT } = await import(pathToFileURL(join(repoRoot, 'design/board-motion/js/copy.js')).href);
 const RELEASE_FILES = [...new Set(Object.values(RELEASE_TEXT).map(([path]) => path))];
-const BUILT_COPY = 'packages/presentation/dist/copy/en.js';
 const scratchRoots = [];
 after(() => { for (const path of scratchRoots) rmSync(path, { recursive: true, force: true }); });
 
 function scratchCopy() {
-  assert.ok(existsSync(join(repoRoot, BUILT_COPY)), `${BUILT_COPY} is missing: run npm run build first`);
   const root = mkdtempSync(join(tmpdir(), 'mothership-board-motion-check-'));
   scratchRoots.push(root);
   // The fence uses the already-pinned TypeScript parser; no dependency is installed in scratch copies.
   symlinkSync(join(repoRoot, 'node_modules'), join(root, 'node_modules'), 'dir');
   for (const path of ['design/tools', 'design/prototypes', 'design/exports', 'design/contract', 'design/source', 'design/releases', 'design/board-v2', 'design/crew-drawing/source', 'scripts/runtime-art-release.mjs', 'scripts/board-v2-art-candidate.mjs', 'scripts/board-v2-motion-art.mjs', 'scripts/setup-art-candidate.mjs', 'design/setup-art', 'docs/design', 'packages/design-tokens/src',
     'design/abilities/css', 'design/abilities/js', 'design/abilities/assets',
-    'packages/presentation/src/model/actions.ts', 'packages/presentation/src/markup/comic-shell.ts', 'packages/contracts/src/full-game.ts', 'apps/game/hosted', BUILT_COPY, ...RELEASE_FILES]) {
+    'packages/presentation/src/model/actions.ts', 'packages/presentation/src/markup/comic-shell.ts', 'packages/contracts/src/full-game.ts', 'apps/game/hosted', ...RELEASE_FILES]) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     cpSync(join(repoRoot, path), join(root, path), { recursive: true });
   }

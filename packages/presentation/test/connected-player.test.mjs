@@ -113,7 +113,7 @@ test('choosing lists the server’s own choices, each with a public description 
 
 test('confirming names the choice and what it does; the control is drawn as not yet active until its wait is over', () => {
   const move = card(playerView(), { step: 'confirming', choice: MOVE, armed: false });
-  assert.deepEqual([move.status, move.statusLabel, move.body.prompt, move.body.consequence], ['confirming', 'Not sent yet', 'Move to Room B?', 'You cannot change or withdraw it here once the server accepts it.']);
+  assert.deepEqual([move.status, move.statusLabel, move.body.prompt, move.body.consequence], ['confirming', 'Not sent yet', 'Move to Room B?', 'You cannot change or withdraw it here once the game confirms it.']);
   assert.deepEqual(move.body.confirm, { id: SHELL_IDS.actionConfirm, label: 'Move', intent: 'action/confirm', primary: true, disabled: true });
   assert.equal(card(playerView(), { step: 'confirming', choice: MOVE, armed: true }).body.confirm.disabled, false);
   const shot = card(playerView(armed), { step: 'confirming', choice: SHOT, armed: true });

@@ -29,6 +29,12 @@ function fixture(t){
 }
 const append=(target,path,value)=>writeFileSync(join(target,path),readFileSync(join(target,path),'utf8')+value);
 const rejects=async(target,pattern)=>assert.match((await productionDrawingProblems(target)).join('\n'),pattern);
+// A file shared with the exact phone source inventory can fail there before the drawing fence reads it.
+function rejectsPinnedFile(problems, path) {
+  assert.ok(problems.includes(path + ': required candidate drawing input differs') ||
+    problems.includes('Food consumer source: content differs: ' + path), problems.join('\n'));
+}
+
 
 test('phone adoption retains every drawing port, source pin and style while admitting exact native files only', async t=>{
   const target=fixture(t);restoreBeforeFoodFixture(root,target);const current=readDrawingPolicy(target);
@@ -57,7 +63,7 @@ test('Food release-selection tooling stays pinned and predecessor fixtures resto
   for(const path of ['scripts/hosted-art-releases.mjs','scripts/food-consumer-approval.mjs']){
     assert.equal(policy.requiredFiles[path],digest(path),path);
     append(target,path,'\n// unreviewed release selection change\n');
-    assert.ok((await productionDrawingProblems(target)).includes(`${path}: required candidate drawing input differs`),path);
+    rejectsPinnedFile(await productionDrawingProblems(target), path);
     cpSync(join(root,path),join(target,path));
   }
   const source=JSON.parse(readFileSync(join(root,'docs/integration/food-consumer-source-2026-11-13.json')));
@@ -220,7 +226,7 @@ test('registration manifest and verification code remain exact approved inputs',
     append(target,path,'\n');
     const problems=await productionDrawingProblems(target);
     if(production&&path==='design/releases/design-0.8.0.json')assert.match(problems.join('\n'),/^Pregame consumer candidate: art manifest binding differs$/);
-    else assert.ok(problems.some(problem=>problem===path+': required candidate drawing input differs'),path);
+    else rejectsPinnedFile(problems, path);
     cpSync(join(root,path),join(target,path));
   }
 });

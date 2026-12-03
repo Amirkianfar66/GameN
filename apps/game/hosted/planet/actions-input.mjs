@@ -23,7 +23,15 @@ const FLOWS=new Set(ACTIONS_FLOWS);
  * role has. The model gives the role only under the Card (A7), so a role's own tile is shown when the server
  * offers it; the three every role has are always shown, unavailable unless offered (T3: "Not available now").
  */
-export const ROLE_TILES=Object.freeze(['SCAN','SUBMIT_CODE','ACTIVATE_SHIP_HACK','RESCUE','PROTECT','REQUEST_BLACKOUT','SUPPLY','ENGINEER_SUPPRESS','ACTIVATE_CLONE','ACTIVATE_BLACKHOLE']);
+const TILES_BY_ROLE=Object.freeze({
+ Doctor:['RESCUE'], Insider:[], 'Blue Disabler':['REQUEST_BLACKOUT'], 'Red Disabler':['REQUEST_BLACKOUT'],
+ Supplier:['SUPPLY'], Undercover:['PROTECT'], Engineer:['ENGINEER_SUPPRESS'],
+ Hacker:['SCAN','SUBMIT_CODE','ACTIVATE_SHIP_HACK'], Alien:['ACTIVATE_CLONE','ACTIVATE_BLACKHOLE'],
+});
+export const ROLE_TILES=Object.freeze([...new Set(Object.values(TILES_BY_ROLE).flat())]);
+const TILE_NOTES=Object.freeze({MOVE:'Once a round', REQUEST_HACK:'Once a match', REQUEST_BLACKOUT:'Once a match',
+ SUPPLY:'Round 3 only', ENGINEER_SUPPRESS:'Once a match', PROTECT:'Your room', SCAN:'Your room',
+ SUBMIT_CODE:'One attempt', ACTIVATE_CLONE:'Once a match'});
 export const EVERY_ROLE_TILES=Object.freeze(['MOVE','REQUEST_HACK','REGISTER_SHOT']);
 /** Accepted, these say themselves with the shell's toast and their tile: no After Register until the projection says what follows (L7). */
 const TOAST_ONLY=new Set(['ACTIVATE_SHIP_HACK','ACTIVATE_BLACKHOLE']);
@@ -131,15 +139,24 @@ export function holdActionsPick(flow,model,{seat=null,slot=null}={}){
  */
 export function actionsTiles(model){
  const offered=new Set((model.privateArea?.offers??[]).map(offer=>offer.type)),action=model.action;
+ const context=model.privateArea?.actionContext;
  const state=type=>{
   if(action?.type===type){
    if(['targets','slots','confirm'].includes(action.step))return 'selected';
    if(action.step==='sending')return 'sending';
    if(action.step==='accepted')return 'registered';
   }
-  return offered.has(type)?'available':'unavailable';
+  if(offered.has(type))return 'available';
+  if(type==='MOVE'&&context?.movementSpent||type==='REQUEST_HACK'&&context?.standardHackSpent)return 'spent';
+  return 'unavailable';
  };
- return [...ROLE_TILES.filter(type=>offered.has(type)||action?.type===type),...EVERY_ROLE_TILES].map(type=>({type,state:state(type),note:null,reason:null,badge:null}));
+ const roleTiles=context ? TILES_BY_ROLE[context.role]??[] : ROLE_TILES.filter(type=>offered.has(type)||action?.type===type);
+ return [...roleTiles,...EVERY_ROLE_TILES].map(type=>{
+  const tileState=state(type),injections=type==='RESCUE'?context?.injectionsRemaining:null;
+  return {type,state:tileState,
+   note:context ? (injections==null ? TILE_NOTES[type]??null : `${injections} injection${injections===1?'':'s'}`) : null,
+   reason:tileState==='spent'?'Used':null,badge:injections??null};
+ });
 }
 
 // ── The shell's frames, bars, chips and toasts for Actions' steps ─────────
@@ -150,12 +167,13 @@ export function actionsTiles(model){
  * The type "Outcome unknown" can name: this phone's own send, when it is one of the component's commands; Pass and
  * the Disabler's position too (actions-0.2.3, A13), a position named only when this phone tapped it.
  */
-function unknownType(flow){
+function unknownType(flow,model){
+ if(model.recovery?.type)return model.recovery.type;
  if(!flow||!['unknown','retry'].includes(flow.stage)||!Object.hasOwn(ACTION_LOOKS,flow.type)||flow.type==='PANEL_CODE')return null;
  return POSITIONED.has(flow.type)&&!flow.slot?null:flow.type;
 }
 /** The tiles' frame: "Actions" and the viewer's room. The role is not in the model under Actions (A7). */
-const tilesFrame=model=>withKind(actionsSheet({role:null,room:ownLocation(model)}),'actions');
+const tilesFrame=model=>withKind(actionsSheet({role:model.privateArea?.actionContext?.role??null,room:ownLocation(model)}),'actions');
 
 /**
  * The docked sheet's frame for Actions' steps: the tiles; the list; the check (and while it sends); After
@@ -167,16 +185,17 @@ export function actionsFrame(model,{listOpen=false,flow=null}={}){
  if(model.recovery){
   // The buttons' allowance is the model's (actions-0.2.3, A14): the controller refuses the rest.
   const r=model.recovery;
-  return withKind(unknownSheet({type:unknownType(flow),busy:r.status==='checking'?'check':null,canRetry:!!r.canRetry,canCheck:!!r.canCheck}),'action-unknown');
+  return withKind(unknownSheet({type:unknownType(flow,model),busy:r.status==='checking'?'check':null,canRetry:!!r.canRetry,canCheck:!!r.canCheck}),'action-unknown');
  }
  const action=model.action;
  if(action){
+  if(action.step==='sending'&&action.retrying&&['SCAN','SUBMIT_CODE','PANEL_CODE'].includes(action.type))return withKind(unknownSheet({type:action.type,busy:'retry'}),'action-unknown');
   if(action.type==='PASS_TURN'){
    if(action.step==='accepted')return null;
    return withKind(passSheet({next:null,busy:action.step==='sending',canPass:!!action.canConfirm}),'pass');
   }
   // Retrying "the same" from "Outcome unknown": the sheet stays, its Retry busy.
-  if(action.step==='sending'&&flow?.stage==='retry'&&flow.type===action.type)return withKind(unknownSheet({type:unknownType(flow),busy:'retry'}),'action-unknown');
+  if(action.step==='sending'&&flow?.stage==='retry'&&flow.type===action.type)return withKind(unknownSheet({type:unknownType(flow,model),busy:'retry'}),'action-unknown');
   // The Disabler's position: the bar alone, while choosing and while it sends (sheet 30).
   if(action.type==='SELECT_BLACKOUT_SLOT')return ['slots','sending','accepted'].includes(action.step)?null:undefined;
   if(!FLOWS.has(action.type))return undefined;
@@ -300,11 +319,18 @@ const seatOrder=seat=>Number(String(seat).slice(5));
  * (en.action.acceptedTarget and acceptedDetail; en.action.compound.supplyAccepted and supplyDetail), and the
  * component's afterWords() for the rest and for every time line, from the round the server reports. The accepted
  * action names no one (A2), so who was picked is this phone's own pick: the display name, or "yourself"; without
- * it, Frontend's acceptedAfterReload and no time line (L6). The Actions panel's model carries no abilities (A15),
- * so the Clone's end, Protection's start and the Engineer's capture stay out, and so do the captured players.
+ * it, Frontend's acceptedAfterReload and no time line (L6). The Engineer's result uses the confirmed private
+ * capture only, and the neutral registration state while that result is pending.
  */
 function afterInput(model,flow){
  const type=model.action.type,self=model.ownSeatId??null,wanted=ACTION_LOOKS[type]?.people??0;
+ const registered='Registered. Waiting for the game to confirm.';
+ if(type==='ENGINEER_SUPPRESS'){
+  const capture=model.privateArea?.engineerCapture;
+  if(!capture)return {type,kind:'registered',title:registered,detail:null,people:null,steps:[]};
+  const words=afterWords({type,round:capture.round,viewer:self,capture:{count:capture.seatIds.length}});
+  return {type,...words,people:capture.seatIds.map(seat=>person(model,seat))};
+ }
  const picked=flow?.type===type?flow.seats.slice(0,wanted):[];
  const known=picked.length===wanted;
  const words=afterWords({type,round:known&&Number.isSafeInteger(model.round)?model.round:null,targets:known?picked.map(seat=>person(model,seat)):[],viewer:self});
@@ -317,7 +343,7 @@ function afterInput(model,flow){
   title=known?en.action.compound.supplyAccepted(who(first),who(second)):null;
   detail=en.action.compound.supplyDetail;
  }
- return {type,kind:words.kind,title:title??en.action.acceptedAfterReload,detail,people:null,steps:words.steps};
+ return {type,kind:words.kind,title:title??registered,detail,people:null,steps:words.steps};
 }
 
 /**
@@ -343,8 +369,9 @@ export function actionsPart(model,{frame=null,flow=null,reducedMotion=false}={})
   }
   case 'action-after':return action?{name:'after',key:`after:${action.type}`,input:{...common,...afterInput(model,flow)}}:null;
   case 'action-unknown':{
-   const type=unknownType(flow);
-   return {name:'unknown',key:'unknown',input:{...common,type,targets:type?flowTargets(model,flow,type):[],position:type?flowPosition(flow,type):null}};
+   const type=action?.retrying?action.type:unknownType(flow,model);
+   const target=model.recovery?.targetSeatId??(action?.type==='SCAN'&&action.retrying?action.selected[0]:null);
+   return {name:'unknown',key:'unknown',input:{...common,type,targets:target?[person(model,target)]:type?flowTargets(model,flow,type):[],position:type?flowPosition(flow,type):null}};
   }
   case 'pass':return {name:'pass',key:'pass',input:{...common,note:null}};
   default:return null;

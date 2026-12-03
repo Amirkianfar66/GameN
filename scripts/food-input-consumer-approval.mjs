@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {lstatSync, readFileSync} from 'node:fs';
 import {posix, resolve} from 'node:path';
+import {readMatchPhoneConnectionSource, acceptsMatchPhoneConnectionSource} from './match-phone-connection-source.mjs';
 
 export const FOOD_INPUT_CONSUMER_APPROVAL = 'docs/integration/food-input-consumer-approval-2026-11-15.json';
 // Designer accepted the exact four interaction states in PR 276, comment 6899774350.
@@ -50,7 +51,11 @@ export function readFoodInputConsumerApproval(root) {
     JSON.stringify(Object.keys(approval.files).sort()) === JSON.stringify(files), 'exact two-file scope required');
   for (const reference of approval.parents) pin(root, reference);
   for (const [path, entry] of Object.entries(approval.files)) {
-    pin(root, {path, ...entry});
+    const current = read(root, path);
+    const digest = sha(current);
+    const exact = current.length === entry.bytes && digest === entry.sha256;
+    check(exact || acceptsMatchPhoneConnectionSource(readMatchPhoneConnectionSource(root), path, entry.sha256, digest),
+      `content differs: ${path}`);
     check(entry.predecessors.length > 0, `predecessor missing: ${path}`);
     for (const predecessor of entry.predecessors) {
       check(['historical', 'candidate'].some(kind => predecessor.path ===
