@@ -3,7 +3,7 @@
   "status": "technical-source-registration",
   "baseline": "de85f7a01be08b5ff7d8dc35256dc9eceaf77760",
   "reviewPullRequest": "https://github.com/Amirkianfar66/GameN/pull/355",
-  "candidateSource": "095eb7960d944a966bf3bc87616a3119ba263efa",
+  "candidateSource": "bf157ef417da897c5b77a8471649ce5d205b9f9e",
   "sourceParent": "de85f7a01be08b5ff7d8dc35256dc9eceaf77760",
   "parentRegistration": {
     "path": "docs/integration/match-phone-screens-source-2026-12-01.json",
@@ -455,8 +455,8 @@
       "bytes": 38600
     },
     "design/menu-space-film/runtime/layer.css": {
-      "sha256": "6faff09211221036ccd3255b4c65ab80cfaec65e14d321a22743927ce2e59f4f",
-      "bytes": 1673
+      "sha256": "ba04edc402dba4a4a9d81974498d7b55ee72382cfa92ec09147c9df81acc3364",
+      "bytes": 1652
     },
     "design/menu-space-film/runtime/layer.mjs": {
       "sha256": "9c9ad5f23f72c5677f09b71c673e2d9c813baaa06ebc0d7be8942b5c6ce0ad40",
@@ -1449,6 +1449,7 @@
   "menuFullscreen": {
     "previousRelease": "de85f7a01be08b5ff7d8dc35256dc9eceaf77760",
     "sheet": "10",
+    "designerSource": "591fd5589f3c8b54971c72b15d0d7e50cccbcbfe",
     "ownerDecision": "docs/design/owner-decisions.md",
     "revisedInputs": {
       "design/menu-space-film/runtime/layer.css": {
@@ -1458,8 +1459,8 @@
           "bytes": 515
         },
         "current": {
-          "sha256": "6faff09211221036ccd3255b4c65ab80cfaec65e14d321a22743927ce2e59f4f",
-          "bytes": 1673
+          "sha256": "ba04edc402dba4a4a9d81974498d7b55ee72382cfa92ec09147c9df81acc3364",
+          "bytes": 1652
         }
       }
     }
