@@ -1,0 +1,22 @@
+{
+  "schema": "mothership.character-deadline-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "ff34e9183ec332ea5bdec69f15a83b31af017d9726cb407b208fbb3272fdef1d",
+  "requiredFiles": {
+    "docs/integration/staging-character-deadline-source-2026-12-04.json": "7eb7d9e8caaed8b4d6bceda34c2729149f184cf382f2cb8a0fd93317cccd6dfb",
+    "scripts/match-phone-connection-source.mjs": "4871ee0cf5e9b1fcb00021cc841c33445208b96f9a5bbed2294711a6401f7833"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "4871ee0cf5e9b1fcb00021cc841c33445208b96f9a5bbed2294711a6401f7833"
+    }
+  },
+  "metadataFiles": {
+    "apps/game/hosted/planet/pregame-input.mjs": {
+      "sha256": "c8fdf7ed9fd8bfe24de72bb70dcfc1104a554436afffad09b2d3fca33151a3e9",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/character-select/character-select.mjs"
+      ]
+    }
+  }
+}
