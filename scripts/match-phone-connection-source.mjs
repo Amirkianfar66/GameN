@@ -7,6 +7,8 @@ export const STEP1_MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/match-phone
 const STEP1_MATCH_PHONE_CONNECTION_SHA256 = '972e2152e98252b5209eb5b8e87aaeae0cbabd575d0fa72170560852bb9b38ac';
 export const MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/pregame-lobby-film-source-2026-12-03.json';
 const MATCH_PHONE_CONNECTION_SHA256 = 'd11cf3fc6db3e56e82980d3d950d3e16ab22d3bf5974e4d0b6310a18e3050043';
+export const FOOD_TRANSPORT_SOURCE = 'docs/integration/food-coordinator-client-source-2026-12-03.json';
+const FOOD_TRANSPORT_SHA256 = '974afcd5ba1e537702dcf4f10714fb0822580d23aed4931a0bbd8a5bd482812a';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -40,6 +42,31 @@ function exists(root, path) {
   catch (error) { if (error.code === 'ENOENT') return false; throw error; }
 }
 
+// Layer the six transport sources onto the existing connection. Historical
+// rendering, evidence and same-file predecessors stay independently verifiable.
+function applyFoodTransportSource(root, record) {
+  if (!exists(root, FOOD_TRANSPORT_SOURCE)) return;
+  const bytes = read(root, FOOD_TRANSPORT_SOURCE);
+  check(sha(bytes) === FOOD_TRANSPORT_SHA256, 'Food transport registration hash differs');
+  const transport = JSON.parse(bytes);
+  check(transport.schema === 'mothership.food-transport-source/1' &&
+    transport.parentSha256 === MATCH_PHONE_CONNECTION_SHA256, 'Food transport parent differs');
+  for (const [path, entry] of Object.entries(transport.files)) {
+    const prior = record.files[path];
+    if (prior) check(entry.previous.sha256 === prior.sha256, `Food transport predecessor differs: ${path}`);
+    record.files[path] = {...entry, earlier: [...entry.earlier, ...(prior ? [prior.previous, ...prior.earlier] : [])]};
+  }
+  for (const [path, {previous, ...current}] of Object.entries(transport.inputs)) {
+    const prior = record.inputs[path];
+    check(prior?.sha256 === previous.sha256 && prior.bytes === previous.bytes &&
+      previous.path === `docs/integration/match-phone-predecessors/${previous.sha256}`,
+      `Food transport input predecessor differs: ${path}`);
+    record.evidence[previous.path] = prior;
+    record.inputs[path] = current;
+  }
+  record.evidence[FOOD_TRANSPORT_SOURCE] = {bytes: bytes.length, sha256: FOOD_TRANSPORT_SHA256};
+}
+
 export function readMatchPhoneConnectionSource(root) {
   const successor = exists(root, MATCH_PHONE_CONNECTION_SOURCE);
   const registration = successor ? MATCH_PHONE_CONNECTION_SOURCE : STEP1_MATCH_PHONE_CONNECTION_SOURCE;
@@ -55,6 +82,7 @@ export function readMatchPhoneConnectionSource(root) {
     check(parent?.path === STEP1_MATCH_PHONE_CONNECTION_SOURCE && parent.sha256 === STEP1_MATCH_PHONE_CONNECTION_SHA256,
       'match phone registration parent differs');
     pin(root, parent.path, parent);
+    applyFoodTransportSource(root, record);
   }
   for (const [path, entry] of Object.entries(record.files)) {
     pin(root, path, entry);
