@@ -3,12 +3,12 @@ import {createHash} from 'node:crypto';
 import {dirname, join} from 'node:path';
 import {PREGAME_PRODUCTION_DRAWING_POLICY, PHONE_UI_PRODUCTION_DRAWING_POLICY, HOST_ABORT_DRAWING_POLICY, FOOD_SOURCE_DRAWING_POLICY,
   RELEASE_PRESERVATION_DRAWING_POLICY, RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY,
-  FOOD_INPUT_CONSUMER_DRAWING_POLICY, MATCH_PHONE_CONNECTION_DRAWING_POLICY, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY, FOOD_TRANSPORT_TOOLING} from '../../../design/tools/lib/drawing-port-fence.mjs';
+  FOOD_INPUT_CONSUMER_DRAWING_POLICY, MATCH_PHONE_CONNECTION_DRAWING_POLICY, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY, FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING} from '../../../design/tools/lib/drawing-port-fence.mjs';
 import {PREGAME_PRODUCTION_CONSUMER_APPROVAL, readPregameConsumerApproval} from '../../../scripts/pregame-consumer-approval.mjs';
 import {PHONE_UI_CONSUMER_APPROVAL, readPhoneUiConsumerApproval, HOST_ABORT_CONSUMER_APPROVAL,
   readHostAbortConsumerApproval} from '../../../scripts/phone-ui-consumer-approval.mjs';
 import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, MATCH_PHONE_CONNECTION_SOURCE, readMatchPhoneConnectionSource} from '../../../scripts/food-consumer-source.mjs';
-import {FOOD_TRANSPORT_SOURCE, STEP1_MATCH_PHONE_CONNECTION_SOURCE} from '../../../scripts/match-phone-connection-source.mjs';
+import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, STEP1_MATCH_PHONE_CONNECTION_SOURCE} from '../../../scripts/match-phone-connection-source.mjs';
 import {RELEASE_PRESERVATION_APPROVAL, readReleasePreservationApproval} from '../../../scripts/release-preservation-consumer.mjs';
 import {FOOD_INPUT_CONSUMER_APPROVAL, readFoodInputConsumerApproval} from '../../../scripts/food-input-consumer-approval.mjs';
 
@@ -82,10 +82,11 @@ export function pregameProductionFixturePaths(root) {
     if (connection.parentRegistration) {
       paths.add(MATCH_PHONE_CONNECTION_SOURCE);
       paths.add(MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY);
-      if (existsSync(join(root, FOOD_TRANSPORT_TOOLING))) {
-        paths.add(FOOD_TRANSPORT_TOOLING);
-        const transport = JSON.parse(readFileSync(join(root, FOOD_TRANSPORT_TOOLING)));
-        for (const path of Object.keys(transport.requiredFiles)) paths.add(path);
+      for (const registration of [FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING]) {
+        if (!existsSync(join(root, registration))) continue;
+        paths.add(registration);
+        const tooling = JSON.parse(readFileSync(join(root, registration)));
+        for (const path of Object.keys(tooling.requiredFiles)) paths.add(path);
       }
       const next = JSON.parse(readFileSync(join(root, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY)));
       for (const path of Object.keys(next.requiredFiles)) paths.add(path);
@@ -111,12 +112,13 @@ export function restoreBeforeMatchPhoneConnectionFixture(root, destination) {
   };
   const step1 = JSON.parse(readFileSync(join(root, STEP1_MATCH_PHONE_CONNECTION_SOURCE)));
   if (connection.parentRegistration) {
-    if (existsSync(join(root, FOOD_TRANSPORT_SOURCE))) {
-      const transport = JSON.parse(readFileSync(join(root, FOOD_TRANSPORT_SOURCE)));
+    for (const source of [HOST_SEAT_SOURCE, FOOD_TRANSPORT_SOURCE]) {
+      if (!existsSync(join(root, source))) continue;
+      const transport = JSON.parse(readFileSync(join(root, source)));
       for (const [path, entry] of Object.entries({...transport.files, ...transport.inputs})) {
         restore(path, entry.previous.path);
       }
-      rmSync(join(destination, FOOD_TRANSPORT_SOURCE), {force: true});
+      rmSync(join(destination, source), {force: true});
     }
     const lobby = JSON.parse(readFileSync(join(root, MATCH_PHONE_CONNECTION_SOURCE)));
     const next = JSON.parse(readFileSync(join(root, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY)));
@@ -129,7 +131,7 @@ export function restoreBeforeMatchPhoneConnectionFixture(root, destination) {
         rmSync(join(destination, path), {force: true});
       }
     }
-    for (const path of [MATCH_PHONE_CONNECTION_SOURCE, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY, FOOD_TRANSPORT_TOOLING]) {
+    for (const path of [MATCH_PHONE_CONNECTION_SOURCE, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY, FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING]) {
       rmSync(join(destination, path), {force: true});
     }
   }

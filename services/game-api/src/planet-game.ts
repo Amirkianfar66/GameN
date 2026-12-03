@@ -94,6 +94,9 @@ const key=(scope:string,value:unknown)=>scope+'/'+hash(value);
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const roles=(count:7|8|9):PlanetRole[]=>['Insider','Doctor','Blue Disabler','Supplier','Undercover','Hacker','Alien',...(count>=8?['Red Disabler' as const]:[]),...(count===9?['Engineer' as const]:[])];
 const seatId=(n:number)=>`seat-${n}` as SeatId;
+function humanMember(seatId:SeatId,uid:string,displayName:string):Member {
+  return {seatId,uid,displayName,bindingRevision:1,characterId:null,controller:'human',ready:false};
+}
 const characters=[...CrewCharacterIdSchema.options];
 function shuffle<T>(values:readonly T[],samples:number[]):T[] {
   const result=[...values];
@@ -296,7 +299,8 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         if(dependencies.enabled===false)reject('NOT_ALLOWED');
         const matchId=generatedId,roomCode=hash([generatedId,ctx.random]).slice(0,6).toUpperCase();
         if(await tx.get('room/'+roomCode))reject('UNAVAILABLE');
-        const s:Session<S>={matchId,roomCode,hostUid:uid,versions,playerCount:request.playerCount,journalSequence:0,status:'lobby',members:[],displays:[],admissions:[],setup:null,prepared:null,preparedState:null,state:null,
+        const members=request.hostPlayerName===undefined?[]:[humanMember(seatId(1),uid,request.hostPlayerName)];
+        const s:Session<S>={matchId,roomCode,hostUid:uid,versions,playerCount:request.playerCount,journalSequence:0,status:'lobby',members,displays:[],admissions:[],setup:null,prepared:null,preparedState:null,state:null,
           ...(dependencies.setupFlowVersion===2||dependencies.setupFlowVersion===3?{setupFlowVersion:dependencies.setupFlowVersion}:{}),
           ...(dependencies.foodAuthorityProfile===undefined?{}:{foodAuthorityProfile:dependencies.foodAuthorityProfile})};
         const response=success({matchId,roomCode});
@@ -311,6 +315,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         const s=await load(tx,lookup.matchId);
         if(s.status!=='lobby')reject('NOT_ALLOWED');
         const current=s.admissions.find(a=>a.uid===uid);
+        if(!current&&member(s,uid))reject('NOT_ALLOWED');
         if(current && (current.requestId!==request.requestId||current.kind!==request.kind||current.displayName!==request.displayName))reject('NOT_ALLOWED');
         const admission=current??{id:generatedId,requestId:request.requestId,uid,kind:request.kind,displayName:request.displayName,approved:false};
         if(!current){
@@ -383,7 +388,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
           else{
             if(s.status!=='lobby'||s.members.length>=s.playerCount||member(s,a.uid))reject('NOT_ALLOWED');
             const available=Array.from({length:s.playerCount},(_,i)=>seatId(i+1)).find(id=>!s.members.some(m=>m.seatId===id))!;
-            s.members.push({seatId:available,uid:a.uid,bindingRevision:1,displayName:a.displayName,characterId:null,controller:'human',ready:false});
+            s.members.push(humanMember(available,a.uid,a.displayName));
             s.members.sort((a,b)=>Number(a.seatId.slice(5))-Number(b.seatId.slice(5)));
           }a.approved=true;break;
         }

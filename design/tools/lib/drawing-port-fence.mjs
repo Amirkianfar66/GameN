@@ -24,6 +24,8 @@ export const FOOD_INPUT_CONSUMER_DRAWING_POLICY = 'design/releases/food-input-co
 export const MATCH_PHONE_CONNECTION_DRAWING_POLICY = 'docs/integration/match-phone-screens-drawing-2026-12-01.json';
 export const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY = 'docs/integration/pregame-lobby-film-drawing-2026-12-03.json';
 export const FOOD_TRANSPORT_TOOLING = 'docs/integration/food-coordinator-tooling-2026-12-03.json';
+export const HOST_SEAT_TOOLING = 'docs/integration/staging-host-seat-tooling-2026-12-03.json';
+const HOST_SEAT_TOOLING_SHA256 = 'a273879deaa66d6182534e314842ef3950d9b1e9039eed5c13504cf163e474f8';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
 const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256 = '77ebcb50a57dfa4a24dfdd34222a196e86b9b2c05b7973203e176a59f28a9fe5';
 const MATCH_PHONE_CONNECTION_DRAWING_POLICY_SHA256 = '35ac521fc32ed5d26274d7542e4e356039f20dd05ed0f73f4540125e7033b3d2';
@@ -161,6 +163,16 @@ export function readDrawingPolicy(root) {
   const transport = applyToolingSupplement(root, policy, FOOD_TRANSPORT_TOOLING,
     FOOD_TRANSPORT_TOOLING_SHA256, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256, 'mothership.food-transport-tooling/1');
   if (transport && !next) throw Error('Food transport tooling requires its registered match client');
+  const hostSeat = applyToolingSupplement(root, policy, HOST_SEAT_TOOLING, HOST_SEAT_TOOLING_SHA256,
+    FOOD_TRANSPORT_TOOLING_SHA256, 'mothership.host-seat-tooling/1');
+  if (hostSeat) {
+    if (!transport) throw Error('Host seat requires the staging Food tooling');
+    for (const [path, digest] of Object.entries(hostSeat.metadataHashes)) {
+      if (!Object.hasOwn(policy.metadataFiles, path) || !/^[a-f0-9]{64}$/.test(digest))
+        throw Error('Host seat requires a registered phone adapter and exact source hash');
+      policy.metadataFiles[path] = {...policy.metadataFiles[path], sha256: digest};
+    }
+  }
   return policy;
 }
 

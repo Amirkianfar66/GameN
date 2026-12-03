@@ -1,10 +1,54 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {PLANET_GAME_PINS} from '@mothership/contracts';
+import {PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_GAME_PINS} from '@mothership/contracts';
+import {PLANET_FOOD_OWNER_INBOX_PROFILE} from '../dist/index.js';
 import {decodePlanetGameState,encodePlanetGameState} from '@mothership/engine';
 import {planetServiceHarness,startPlanetHarness,memoryPlanetStore,ok,denied,digest} from './planet-service-helper.mjs';
 
 for(const count of [7,8,9]) {
+  test(`${count}: the playing host counts once, chooses a character, and takes their own turn`,async()=>{
+    const h=await planetServiceHarness({count,humans:2,hostPlayerName:'Player 1',setupFlowVersion:3,
+      engineProfile:PLANET_FOOD_TASK_ENGINE_PROFILE,assetManifestVersion:'design-0.10.0',foodAuthorityProfile:PLANET_FOOD_OWNER_INBOX_PROFILE});
+    assert.equal((await h.current()).foodAuthorityProfile,PLANET_FOOD_OWNER_INBOX_PROFILE);
+    const match={matchId:h.matchId};
+    const lobby=await h.read(h.host);
+    assert.equal(lobby.isHost,true);
+    assert.equal(lobby.selfSeatId,'seat-1');
+    assert.equal(lobby.members.length,count);
+    assert.deepEqual(lobby.members[0],{seatId:'seat-1',displayName:'Player 1',characterId:null,controller:'human',ready:false});
+    assert.equal((await h.read(h.players[1])).selfSeatId,'seat-2');
+    denied(await h.operation(h.host,'setBots',{...match,count:count-1}),'NOT_ALLOWED');
+    denied(await h.operation(h.host,'requestAdmission',{roomCode:h.roomCode,kind:'player',displayName:'Again'}),'NOT_ALLOWED');
+    ok(await h.approve(await h.admission(h.display,'display','Table')));
+    ok(await h.operation(h.host,'beginSetup',match));
+    ok(await h.operation(h.host,'chooseCharacter',{...match,characterId:'c1'}));
+    await h.deadline();
+    const reading=await h.read(h.host);
+    assert.equal(reading.members[0].characterId,'c1');
+    assert.equal(reading.privateRole.role,(await h.current()).preparedState.roles['seat-1']);
+    assert.equal((await h.read(h.display)).privateRole,null);
+    h.reload();
+    assert.deepEqual((await h.read(h.host)).privateRole,reading.privateRole);
+    await h.deadline();
+    for(const uid of h.players)ok(await h.operation(uid,'ready',match));
+    await h.deadline();
+    const playing=await h.read(h.host);
+    assert.equal(playing.isHost,true);
+    assert.equal(playing.playerView.self.seatId,'seat-1');
+    assert.equal(playing.foodPlayerView.seatId,'seat-1');
+    const display=await h.read(h.display);
+    assert.equal(display.playerView,null);
+    assert.equal(display.foodPlayerView,null);
+    for(const phase of ['FOOD_SUPPLY','PRE_TURN']){
+      const {playerView}=await h.read(h.host);
+      assert.equal(playerView.phase.kind,phase);
+      h.setTime(playerView.phase.endsAt);
+      ok(await h.invoke(h.host,'advance',match));
+    }
+    assert.equal((await h.read(h.host)).playerView.activeSeatId,'seat-1');
+    assert.equal(ok((await h.command(h.host,{type:'PASS_TURN'})).response).receipt.status,'accepted');
+  });
+
   test(`${count}: real-engine setup uses thirty-second choice and reading windows plus human Ready; bots and pinned state survive reload`,async()=>{
     const h=await planetServiceHarness({count});
     ok(await h.operation(h.host,'beginSetup',{matchId:h.matchId}));
@@ -142,6 +186,24 @@ test('creation disablement stops new matches while preserving a previous accepte
   const original=await h.service.handle(h.host,request);ok(original);h.reload({enabled:false});
   assert.deepEqual(await h.service.handle(h.host,request),original);
   denied(await h.service.handle(h.host,{...request,requestId:h.nextId()}),'NOT_ALLOWED');
+});
+
+test('a lost create acknowledgement and concurrent retries preserve one host seat and one room',async()=>{
+  const h=await planetServiceHarness();
+  const request={operation:'create',requestId:h.nextId(),playerCount:7,hostPlayerName:'Amir'};
+  h.store.loseNextAcknowledgement('room/');
+  denied(await h.service.handle(h.host,request),'UNAVAILABLE');
+  h.reload();
+  const [first,retry]=await Promise.all([h.service.handle(h.host,request),h.service.handle(h.host,request)]);
+  assert.deepEqual(first,retry);
+  const match=ok(first);
+  const lobby=ok(await h.invoke(h.host,'read',{matchId:match.matchId}));
+  assert.equal(lobby.selfSeatId,'seat-1');
+  assert.equal(lobby.members.length,1);
+  assert.equal(lobby.members[0].displayName,'Amir');
+  assert.equal((await h.store.listKeys('room',10)).length,2); // Original harness room plus this one.
+  denied(await h.service.handle(h.host,{...request,hostPlayerName:'Other'}),'REQUEST_ID_CONFLICT');
+  assert.equal((await h.read(h.host)).selfSeatId,null); // Pre-existing facilitator session.
 });
 
 test('a second admission ID cannot replace requester standing or expose setup after admission closes',async()=>{

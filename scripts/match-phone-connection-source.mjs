@@ -9,6 +9,8 @@ export const MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/pregame-lobby-fil
 const MATCH_PHONE_CONNECTION_SHA256 = 'd11cf3fc6db3e56e82980d3d950d3e16ab22d3bf5974e4d0b6310a18e3050043';
 export const FOOD_TRANSPORT_SOURCE = 'docs/integration/food-coordinator-client-source-2026-12-03.json';
 const FOOD_TRANSPORT_SHA256 = '974afcd5ba1e537702dcf4f10714fb0822580d23aed4931a0bbd8a5bd482812a';
+export const HOST_SEAT_SOURCE = 'docs/integration/staging-host-seat-source-2026-12-03.json';
+const HOST_SEAT_SHA256 = 'e6a3fe302de947831efa6f395d34abf34f2e02db9c5e1a5e8f56a9d92bc8080f';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -42,29 +44,29 @@ function exists(root, path) {
   catch (error) { if (error.code === 'ENOENT') return false; throw error; }
 }
 
-// Layer the six transport sources onto the existing connection. Historical
-// rendering, evidence and same-file predecessors stay independently verifiable.
-function applyFoodTransportSource(root, record) {
-  if (!exists(root, FOOD_TRANSPORT_SOURCE)) return;
-  const bytes = read(root, FOOD_TRANSPORT_SOURCE);
-  check(sha(bytes) === FOOD_TRANSPORT_SHA256, 'Food transport registration hash differs');
-  const transport = JSON.parse(bytes);
-  check(transport.schema === 'mothership.food-transport-source/1' &&
-    transport.parentSha256 === MATCH_PHONE_CONNECTION_SHA256, 'Food transport parent differs');
-  for (const [path, entry] of Object.entries(transport.files)) {
+// Apply each change to its exact predecessor before validating the final staging build.
+function applySourceSupplement(root, record, source, digest, schema, parentDigest) {
+  if (!exists(root, source)) return false;
+  const bytes = read(root, source);
+  check(sha(bytes) === digest, 'source supplement registration hash differs');
+  const supplement = JSON.parse(bytes);
+  check(supplement.schema === schema && supplement.parentSha256 === parentDigest, 'source supplement parent differs');
+  for (const [path, entry] of Object.entries(supplement.files)) {
     const prior = record.files[path];
     if (prior) check(entry.previous.sha256 === prior.sha256, `Food transport predecessor differs: ${path}`);
     record.files[path] = {...entry, earlier: [...entry.earlier, ...(prior ? [prior.previous, ...prior.earlier] : [])]};
   }
-  for (const [path, {previous, ...current}] of Object.entries(transport.inputs)) {
+  for (const [path, {previous, ...current}] of Object.entries(supplement.inputs)) {
     const prior = record.inputs[path];
-    check(prior?.sha256 === previous.sha256 && prior.bytes === previous.bytes &&
-      previous.path === `docs/integration/match-phone-predecessors/${previous.sha256}`,
+    if (prior) check(prior.sha256 === previous.sha256 && prior.bytes === previous.bytes, `source predecessor differs: ${path}`);
+    else check(supplement.addedInputs?.includes(path), `unregistered source input: ${path}`);
+    check(previous.path === `docs/integration/match-phone-predecessors/${previous.sha256}`,
       `Food transport input predecessor differs: ${path}`);
-    record.evidence[previous.path] = prior;
+    record.evidence[previous.path] = {sha256: previous.sha256, bytes: previous.bytes};
     record.inputs[path] = current;
   }
-  record.evidence[FOOD_TRANSPORT_SOURCE] = {bytes: bytes.length, sha256: FOOD_TRANSPORT_SHA256};
+  record.evidence[source] = {bytes: bytes.length, sha256: digest};
+  return true;
 }
 
 export function readMatchPhoneConnectionSource(root) {
@@ -82,7 +84,12 @@ export function readMatchPhoneConnectionSource(root) {
     check(parent?.path === STEP1_MATCH_PHONE_CONNECTION_SOURCE && parent.sha256 === STEP1_MATCH_PHONE_CONNECTION_SHA256,
       'match phone registration parent differs');
     pin(root, parent.path, parent);
-    applyFoodTransportSource(root, record);
+    const hasTransport = applySourceSupplement(root, record, FOOD_TRANSPORT_SOURCE, FOOD_TRANSPORT_SHA256,
+      'mothership.food-transport-source/1', MATCH_PHONE_CONNECTION_SHA256);
+    if (exists(root, HOST_SEAT_SOURCE)) {
+      check(hasTransport, 'host seat requires the staging Food transport registration');
+      applySourceSupplement(root, record, HOST_SEAT_SOURCE, HOST_SEAT_SHA256, 'mothership.host-seat-source/1', FOOD_TRANSPORT_SHA256);
+    }
   }
   for (const [path, entry] of Object.entries(record.files)) {
     pin(root, path, entry);

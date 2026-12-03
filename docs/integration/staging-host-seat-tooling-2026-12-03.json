@@ -1,0 +1,19 @@
+{
+  "schema": "mothership.host-seat-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696",
+  "requiredFiles": {
+    "docs/integration/staging-host-seat-source-2026-12-03.json": "e6a3fe302de947831efa6f395d34abf34f2e02db9c5e1a5e8f56a9d92bc8080f",
+    "docs/integration/planet-host-seat-source-2026-12-03.json": "3f44a7f9789169ab74491dd485941a96c58e578afbf6abbf304bad60181136f1",
+    "docs/integration/planet-host-seat-drawing-2026-12-03.json": "3b4b7ec2b87d79c498a19082c2adffc54d2296f6a5ceca6167554afbaae956dc",
+    "scripts/match-phone-connection-source.mjs": "4a002f4f871ead8942fcd2f994cdbd847795a9d3c03b272452bf034046812f51"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "4a002f4f871ead8942fcd2f994cdbd847795a9d3c03b272452bf034046812f51"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/pregame-screens.mjs": "1ee1daf5f0a68322838c9ebbad49aa1de443560e6a39308128498480667d16a9"
+  }
+}

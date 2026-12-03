@@ -1,0 +1,40 @@
+{
+  "schema": "mothership.host-seat-source/1",
+  "stagingBaseline": "e532adf9928666c288321ec8a8a17d4cd3cbc57a",
+  "reviewedPullRequest": 359,
+  "reviewedHead": "d077abd9b966ef68fbab39de98eaffb4488561f5",
+  "parentSha256": "974afcd5ba1e537702dcf4f10714fb0822580d23aed4931a0bbd8a5bd482812a",
+  "files": {},
+  "addedInputs": [
+    "packages/contracts/src/planet-service.ts"
+  ],
+  "inputs": {
+    "apps/game/hosted/planet/pregame-screens.mjs": {
+      "sha256": "1ee1daf5f0a68322838c9ebbad49aa1de443560e6a39308128498480667d16a9",
+      "bytes": 13802,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/aa1f515eed67be7a89b522dca9740b6ab746bc1e99bc6fa616587fa04b2ef6f5",
+        "sha256": "aa1f515eed67be7a89b522dca9740b6ab746bc1e99bc6fa616587fa04b2ef6f5",
+        "bytes": 13776
+      }
+    },
+    "packages/contracts/src/planet-service.ts": {
+      "sha256": "9b0e018573605eba78347046d4136feaa362e24292195ced64c333cbbc5bbf05",
+      "bytes": 10681,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/d1155943f7c1c4482d330bf4f4058e5df00a5dcf93cdcc7fd56e0c713b09f3cf",
+        "sha256": "d1155943f7c1c4482d330bf4f4058e5df00a5dcf93cdcc7fd56e0c713b09f3cf",
+        "bytes": 10489
+      }
+    },
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "5a0fd6ec5b9749097b9d69c200ccfec7a5b1620064cd58683e2194dccdffce7e",
+      "bytes": 45456,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/7bac08815497bd43bbfbe8ed203a6e3998535f4208d0cec5bbf9258dcfb0f00e",
+        "sha256": "7bac08815497bd43bbfbe8ed203a6e3998535f4208d0cec5bbf9258dcfb0f00e",
+        "bytes": 45188
+      }
+    }
+  }
+}
