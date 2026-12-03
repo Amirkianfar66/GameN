@@ -10,7 +10,9 @@ const name=CrewDisplayNameSchema;
 /** Explicit read capability. Older clients omit it and continue receiving the original view shape. */
 export const PLANET_MATCH_SCREEN_PROJECTION = 'match-screens-1' as const;
 export const PlanetServiceRequestSchema=z.discriminatedUnion('operation',[
-  z.strictObject({operation:z.literal('create'),...requestId,playerCount:z.union([z.literal(7),z.literal(8),z.literal(9)])}),
+  // The phone supplies its host's player name when opening a room. Older create
+  // requests (including saved retries) still describe a facilitator-only room.
+  z.strictObject({operation:z.literal('create'),...requestId,playerCount:z.union([z.literal(7),z.literal(8),z.literal(9)]),hostPlayerName:name.optional()}),
   z.strictObject({operation:z.literal('requestAdmission'),...requestId,roomCode:z.string().regex(/^[A-Z0-9]{6}$/),kind:z.enum(['player','display']),displayName:name}),
   z.strictObject({operation:z.literal('approveAdmission'),...match,...requestId,admissionId:IdentifierSchema}),
   z.strictObject({operation:z.literal('setBots'),...match,...requestId,count:z.number().int().min(0).max(9)}),
