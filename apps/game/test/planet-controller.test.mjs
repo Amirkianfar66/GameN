@@ -45,6 +45,37 @@ test('fresh view revisions, trusted deadline and identity changes suppress all a
  r.controller.begin('SUBMIT_CODE');await r.advance(60000);assert.equal(r.read().action,null);assert.equal(r.read().canPass,false);
  r.setUid('wrong-user');r.push(planetView());assert.equal(r.read().board,null);assert.equal(r.read().connection,'error');r.controller.dispose();
 });
+test('Settings stays usable through a turn deadline and a fresh phase change',async()=>{
+ const first=planetView(),r=rig(first,{now:first.phase.endsAt-250});
+ try{
+  await r.controller.start();
+  r.controller.openPanel('settings');
+  assert.equal(r.read().panel,'settings');
+  await r.advance(300);
+  assert.equal(r.read().phase.expired,true);
+  assert.equal(r.read().panel,'settings');
+  assert.equal(r.read().canPass,false);
+  assert.equal(r.read().privateArea,null);
+  r.controller.dismiss();
+  r.controller.openPanel('settings');
+  assert.equal(r.read().panel,'settings');
+
+  const next=planetView(),now=r.ports.clock.now();
+  next.viewRevision++;
+  next.phase={id:'next-crew-turn',kind:'ORDINARY_TURN',startedAt:now-50,endsAt:now+59_950};
+  next.activeSeatId='seat-2';
+  next.offers=next.offers.filter(offer=>offer.type!=='PASS_TURN');
+  r.push(next);
+  assert.equal(r.read().phase.id,next.phase.id);
+  assert.equal(r.read().panel,'settings');
+
+  r.push(next,false);
+  assert.equal(r.read().panel,'board');
+  r.controller.openPanel('settings');
+  assert.equal(r.read().panel,'board');
+  assert.deepEqual(r.sent,[]);
+ }finally{r.controller.dispose();}
+});
 test('window endpoint/station/round filters preserve drawing while Officer blocks movement',async()=>{
  const v=planetView();v.board.seats[5].slotId='B1';v.offices.blockedSeatId='seat-6';v.self.movementSpent=true;v.offers=v.offers.filter(o=>o.type!=='MOVE');
  const drawing={strokes:[{color:'#e9b64e',width:3,points:[[0,0],[1,1]]}]};

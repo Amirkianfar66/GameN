@@ -60,12 +60,13 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   Promise.resolve().then(run).then(finish,()=>finish(null));
  });
  const authValid=()=>binding!==null&&transport.currentUid()===binding.uid;
+ const currentView=()=>!disposed&&visible&&fresh&&authValid()?view:null;
  const reading=()=>transport.readClock?.()??clock.read();
  const usable=()=>{
-  const time=reading();
-  return !disposed&&visible&&fresh&&authValid()&&view!==null&&time.status==='synced'&&
-   time.serverNowMs-time.uncertaintyMs>=view.phase.startedAt&&
-   (view.phase.endsAt===null||time.serverNowMs+time.uncertaintyMs<view.phase.endsAt);
+  const time=reading(),current=currentView();
+  return current!==null&&time.status==='synced'&&
+   time.serverNowMs-time.uncertaintyMs>=current.phase.startedAt&&
+   (current.phase.endsAt===null||time.serverNowMs+time.uncertaintyMs<current.phase.endsAt);
  };
  const player=():PlanetPlayerView|null=>view&&planetIsPlayer(view)?view:null;
  const isDark=()=>{const time=reading();return view?.phase.kind==='BLACKOUT'&&(time.status!=='synced'||view.blackout===null||time.serverNowMs+time.uncertaintyMs>=view.blackout.previewEndsAt);};
@@ -76,7 +77,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   !(type==='CONFIRM_NAVIGATION'&&!['NAV_CAPTAIN_CONFIRM','NAV_OFFICER_CONFIRM'].includes(view?.phase.kind??''));
  const offer=(type:PlanetCommandType):PlanetOffer|null=>phaseAllows(type)&&!(type==='OFFER_PROMISE'&&player()?.promiseQuota.given)&&!(type==='ACCEPT_PROMISE'&&player()?.promiseQuota.received)?player()?.offers.find(o=>o.type===type)??null:null;
  const emit=()=>{if(disposed)return;const model=getModel();for(const listener of listeners)listener(model);};
- const clearPrivate=()=>{draft=null;feedback=null;refusal=undefined;panel='board';interactionOpen=false;};
+ const clearPrivate=(nextPanel:PlanetPanel='board')=>{draft=null;feedback=null;refusal=undefined;panel=nextPanel;interactionOpen=false;};
  const clearRefusal=()=>{if(refusal){refusal=undefined;message=null;}};
  const pruneDraft=()=>{
   if(draft&&!unsettled&&refusal?.type!==draft.type&&(!offer(draft.type)||draft.command&&!commandAllowed(draft.command)))draft=null;
@@ -90,9 +91,8 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   return text;
  }
  function getModel():PlanetScreenModel {
-  const time=reading(), valid=usable(), shown=visible&&fresh&&authValid()&&view!==null;
-  const p=shown&&valid?player():null;
-  const current=shown?view:null;
+  const time=reading(),valid=usable(),current=currentView(),shown=current!==null;
+  const p=valid?player():null;
   const ballotClosed=current!==null&&ballotOpen()&&closedByReceipt===current.phase.id;
   const remainingMs=time.status==='synced'&&current?.phase.endsAt!=null
    ? ballotClosed?0:Math.max(0,current.phase.endsAt-time.serverNowMs)
@@ -208,9 +208,9 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   if(disposed||!visible)return;
   if(!authValid()){invalidate('Your signed-in identity changed. Reconnect this seat.',true);unsubscribe?.();unsubscribe=null;return;}
   if(!usable()){
-   const keepBallot=fresh&&panel==='vote'&&ballotOpen();
-   clearPrivate();
-   if(keepBallot)panel='vote';
+   // Settings belongs to the authorized match. The local turn clock only closes game choices.
+   const keepPanel=fresh&&(panel==='settings'||panel==='vote'&&ballotOpen());
+   clearPrivate(keepPanel?panel:'board');
   }else pruneDraft();
   scheduleTick();emit();if(reading().status!=='synced'||ports.clock.now()-lastSync>15_000)void syncTime();
  }
@@ -236,7 +236,7 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
    if(JSON.stringify(next.versions)!==JSON.stringify(view.versions)||next.round<view.round)return invalidate('The match version changed unexpectedly.',true);
    if(planetIsPlayer(next)&&planetIsPlayer(view)&&(next.self.role!==view.self.role||next.self.faction!==view.self.faction))return invalidate('Your seat identity changed unexpectedly.',true);
   }
-  if(!fresh||view?.phase.id!==next.phase.id)clearPrivate();
+  if(!fresh||view?.phase.id!==next.phase.id)clearPrivate(fresh&&panel==='settings'&&next.result===null?'settings':'board');
   if(accepted&&(next.viewRevision>accepted.revision||next.phase.id!==accepted.phaseId))accepted=null;
   if(next.blackout&&frozen?.id!==next.blackout.windowId)frozen={id:next.blackout.windowId,board:next.board};
   if(!next.blackout)frozen=null;
@@ -443,7 +443,13 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
  async function retry(){if(!canRetry())return;const item=unsettled!;item.status='sending';item.retried=true;emit();await send(item);}
  return {
   start,getModel,subscribe(listener){listeners.add(listener);listener(getModel());return()=>listeners.delete(listener);},begin,choose,reviewCode,showDrawing,confirm,checkReceipt,retry,
-  openPanel(next){if(!usable()||!player()&&next!=='settings'||next==='captain'&&(isDark()||!player()?.abilities.captainCommands))return;clearRefusal();panel=next;draft=null;feedback=null;interactionOpen=false;emit();},
+  openPanel(next){
+   const own=player();
+   const offered=next==='settings'?currentView()?.result===null
+    :usable()&&own!==null&&(next!=='captain'||!isDark()&&!!own.abilities.captainCommands);
+   if(!offered)return;
+   clearRefusal();panel=next;draft=null;feedback=null;interactionOpen=false;emit();
+  },
   dismiss(){clearRefusal();clearPrivate();if(panelRejection){panelRejection=null;message=null;}emit();},
   setVisible(next){
    if(visible===next||disposed)return;visible=next;generation++;clearPrivate();clock.invalidate();fresh=false;frozen=null;if(panelRejection){panelRejection=null;message=null;}

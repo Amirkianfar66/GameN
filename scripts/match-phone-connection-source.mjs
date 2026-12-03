@@ -11,6 +11,8 @@ export const FOOD_TRANSPORT_SOURCE = 'docs/integration/food-coordinator-client-s
 const FOOD_TRANSPORT_SHA256 = '974afcd5ba1e537702dcf4f10714fb0822580d23aed4931a0bbd8a5bd482812a';
 export const HOST_SEAT_SOURCE = 'docs/integration/staging-host-seat-source-2026-12-03.json';
 const HOST_SEAT_SHA256 = 'e6a3fe302de947831efa6f395d34abf34f2e02db9c5e1a5e8f56a9d92bc8080f';
+export const HOST_MENU_SOURCE = 'docs/integration/staging-host-menu-source-2026-12-03.json';
+const HOST_MENU_SHA256 = '0e14ceebeeca161990401fa1598086917304783a97611e1f2440ec47f5f14d8a';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -89,6 +91,10 @@ export function readMatchPhoneConnectionSource(root) {
     if (exists(root, HOST_SEAT_SOURCE)) {
       check(hasTransport, 'host seat requires the staging Food transport registration');
       applySourceSupplement(root, record, HOST_SEAT_SOURCE, HOST_SEAT_SHA256, 'mothership.host-seat-source/1', FOOD_TRANSPORT_SHA256);
+    }
+    if (exists(root, HOST_MENU_SOURCE)) {
+      check(exists(root, HOST_SEAT_SOURCE), 'host menu requires the playing host registration');
+      applySourceSupplement(root, record, HOST_MENU_SOURCE, HOST_MENU_SHA256, 'mothership.host-menu-source/1', HOST_SEAT_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

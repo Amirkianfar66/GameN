@@ -1,0 +1,29 @@
+{
+  "schema": "mothership.host-menu-source/1",
+  "stagingPhoneCommit": "f1f66b11621ecbec02a0bda521050f801c219e14",
+  "stagingApiCommit": "13dbb6fcff3004d0daf29d1d59341eb680d14ede",
+  "parentSha256": "e6a3fe302de947831efa6f395d34abf34f2e02db9c5e1a5e8f56a9d92bc8080f",
+  "files": {
+    "apps/game/src/planet/controller.ts": {
+      "sha256": "605e53bef9ffc67b2d51ecd5259e210b5c3c71960e5a96e114dda924cce5e22c",
+      "bytes": 38914,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/af83fcfb9dfd218ebfd55618aa21bb17f9daa2a630914a9592b3c01f17ad2246",
+        "sha256": "af83fcfb9dfd218ebfd55618aa21bb17f9daa2a630914a9592b3c01f17ad2246",
+        "bytes": 38600
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/src/planet/controller.ts": {
+      "sha256": "605e53bef9ffc67b2d51ecd5259e210b5c3c71960e5a96e114dda924cce5e22c",
+      "bytes": 38914,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/af83fcfb9dfd218ebfd55618aa21bb17f9daa2a630914a9592b3c01f17ad2246",
+        "sha256": "af83fcfb9dfd218ebfd55618aa21bb17f9daa2a630914a9592b3c01f17ad2246",
+        "bytes": 38600
+      }
+    }
+  }
+}
