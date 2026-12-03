@@ -1,6 +1,6 @@
 import {
   PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS, PLANET_PHONE_OFFER_PINS,
-  PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS, PLANET_ROOM_DRAWING_ART_VERSION, PlanetVersionsSchema,
+  PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS, PLANET_ROOM_DRAWING_ART_VERSION, PLANET_CANONICAL_FOOD_ART_VERSION, PlanetVersionsSchema,
 } from './planet-game.js';
 import capabilityData from './planet-art-capabilities.json' with {type: 'json'};
 
@@ -12,6 +12,7 @@ export interface PlanetReleaseCapabilities {
   readonly boardingFilm: boolean;
   readonly food: boolean;
   readonly roomDrawing?: 'room-drawing-1.0.0';
+  readonly foodSurface?: 'food-0.1.0';
   readonly roleFilmSetupFlows: readonly (2 | 3 | null)[];
   readonly boardingSetupFlows: readonly (2 | 3)[];
 }
@@ -32,6 +33,7 @@ const pins: Record<keyof typeof capabilityData, readonly Pins[]> = {
   'design-0.8.0': privateFeedback,
   'design-0.9.0': food,
   [PLANET_ROOM_DRAWING_ART_VERSION]: food,
+  [PLANET_CANONICAL_FOOD_ART_VERSION]: food,
 };
 
 function flow(value: number | null): 2 | 3 | null {
@@ -46,13 +48,15 @@ function flow(value: number | null): 2 | 3 | null {
  */
 export const PLANET_ART_RELEASES: Readonly<Record<string, ArtRelease>> = Object.freeze(Object.fromEntries(
   Object.entries(capabilityData).map(([version, entry]) => {
-    const {roomDrawing, ...capabilities} = {roomDrawing: undefined, ...entry.capabilities};
+    const {roomDrawing, foodSurface, ...capabilities} = {roomDrawing: undefined, foodSurface: undefined, ...entry.capabilities};
     if (roomDrawing !== undefined && roomDrawing !== 'room-drawing-1.0.0') throw Error('Unregistered room drawing');
+    if (foodSurface !== undefined && foodSurface !== 'food-0.1.0') throw Error('Unregistered Food surface');
     return [version, Object.freeze({
       parent: entry.parent,
       pins: pins[version as keyof typeof capabilityData],
       capabilities: Object.freeze({...capabilities,
         ...(roomDrawing === undefined ? {} : {roomDrawing}),
+        ...(foodSurface === undefined ? {} : {foodSurface}),
         roleFilmSetupFlows: Object.freeze(capabilities.roleFilmSetupFlows.map(flow)),
         boardingSetupFlows: Object.freeze(capabilities.boardingSetupFlows.map(value => {
           const result = flow(value);

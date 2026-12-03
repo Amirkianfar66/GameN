@@ -140,7 +140,7 @@ try {
         assert.equal(typeof engine[name],'function',name);
       const {assertPlanetRuntimeEnvironment}=await import('./dist/planet-runtime.js');
       const store={transaction:async()=>{throw Error('Packaging must not access state');},listKeys:async()=>[]};
-      for(const assetManifestVersion of ['design-0.9.0',contracts.PLANET_ROOM_DRAWING_ART_VERSION]){
+      for(const assetManifestVersion of ['design-0.9.0',contracts.PLANET_ROOM_DRAWING_ART_VERSION,contracts.PLANET_CANONICAL_FOOD_ART_VERSION]){
         const config=assertPlanetRuntimeEnvironment({GCLOUD_PROJECT:'mothership-package-validation',
           MOTHERSHIP_PLANET_CREATION_ENABLED:'true',MOTHERSHIP_PLANET_ENGINE_PROFILE:contracts.PLANET_FOOD_TASK_ENGINE_PROFILE,
           MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION:assetManifestVersion,MOTHERSHIP_PLANET_SETUP_FLOW_VERSION:'3'});
@@ -152,6 +152,7 @@ try {
         const capabilities=contracts.resolvePlanetReleaseCapabilities({...contracts.PLANET_FOOD_TASK_PINS,assetManifestVersion});
         assert.equal(capabilities?.food,true);
         assert.equal(capabilities?.roomDrawing,assetManifestVersion==='design-0.9.0'?undefined:'room-drawing-1.0.0');
+        assert.equal(capabilities?.foodSurface,assetManifestVersion===contracts.PLANET_CANONICAL_FOOD_ART_VERSION?'food-0.1.0':undefined);
       }
       assert.equal(typeof engine.createPlanetGame,'function');assert.equal(typeof engine.assertPlanetGameState,'function');
       assert.equal(typeof api.createProductionPlanetService,'function');assert.equal(typeof api.createFirestorePlanetStore,'function');

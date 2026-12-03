@@ -6,7 +6,9 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
 import {readPregameConsumerApproval} from '../../scripts/pregame-consumer-approval.mjs';
-import {assertRuntimeArtOutput, RUNTIME_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
+import {assertRuntimeArtOutput, readRuntimeArtRelease, RUNTIME_ART_VERSION,
+  CANONICAL_FOOD_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
+import {roomDrawingAssetsPlugin, ROOM_ART_VERSION} from '../../scripts/room-drawing-release.mjs';
 import {comicAssetsPlugin} from '../../apps/game/hosted/comic-assets.mjs';
 import {planetLibraryAssetsPlugin} from '../../apps/game/hosted/build/planet-library-art.mjs';
 import {crewDrawingAssetsPlugin} from '../../scripts/crew-drawing-art.mjs';
@@ -79,9 +81,21 @@ test('the explicitly selected Food release retains admitted films and the comple
     const path = join(output, file.fileName); mkdirSync(dirname(path), {recursive:true}); writeFileSync(path, file.source);
   }};
   for (const plugin of [comicAssetsPlugin(root), planetLibraryAssetsPlugin(root), crewDrawingAssetsPlugin(root),
-    pregameAssetsPlugin(root), foodSupplyAssetsPlugin(root)]) plugin.buildStart.call(context);
+    pregameAssetsPlugin(root), foodSupplyAssetsPlugin(root), roomDrawingAssetsPlugin(root)]) plugin.buildStart.call(context);
   assert.deepEqual(releases.validationReleases.map(r => r.manifestVersion),
     ['design-0.5.0', 'design-0.6.0', 'design-0.7.0', 'design-0.8.0', 'design-0.9.0']);
   for (const release of releases.validationReleases) assert.ok(assertRuntimeArtOutput(release, output) > 0);
+  const rooms = readRuntimeArtRelease(root, ROOM_ART_VERSION);
+  const combined = readRuntimeArtRelease(root, CANONICAL_FOOD_ART_VERSION);
+  assert.deepEqual(combined.baseManifest, {
+    path: 'design/releases/' + ROOM_ART_VERSION + '.json', sha256: rooms.manifestSha256,
+  });
+  assert.deepEqual(combined.gameplayPins, releases.planetArt.gameplayPins);
+  assert.equal(combined.roomDrawing, 'room-drawing-1.0.0');
+  assert.equal(combined.foodSurface.id, 'food-0.1.0');
+  assert.equal(Object.keys(combined.foodSurface.sources).length, 17);
+  assert.deepEqual(combined.bundles, rooms.bundles);
+  assert.deepEqual(combined.staticAssets, rooms.staticAssets);
+  assert.equal(assertRuntimeArtOutput(combined, output), assertRuntimeArtOutput(rooms, output));
   // Emitted assets and admission are build evidence; the native playback check is separate.
 });
