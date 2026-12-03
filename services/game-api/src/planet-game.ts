@@ -346,7 +346,15 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         token.used=true;tx.set(recoveryKey,token);record(tx,s,{kind:'RECOVER',seatId:seat.seatId,bindingRevision:seat.bindingRevision});await publish(tx,s,ctx);
         const response=success(PlanetRecoveryResultSchema.parse({matchId:s.matchId,seatId:seat.seatId}));tx.set(rk,{fingerprint,response});return response;
       }
-      if(request.operation==='read')return success(snapshot(s,uid,undefined,request.projection!==undefined));
+      if(request.operation==='read'){
+        if(s.status==='choosing'&&isParticipant(s,uid)){
+          // Sample after loading the current session on each transaction attempt.
+          ctx.now=clock();
+          if(advanceSession(s,ctx,tx))await publish(tx,s,ctx);
+        }
+        // The worker retires the old job. This read only locks Session and its new deadline.
+        return success(snapshot(s,uid,undefined,request.projection!==undefined));
+      }
       if(!isParticipant(s,uid))reject('FORBIDDEN');
       if(request.operation==='receipt'){
         const actor=requireMember(s,uid);
