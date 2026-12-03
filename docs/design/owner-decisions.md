@@ -6,6 +6,12 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 3 December 2026 — Night Passage continues until character selection
+
+> The background should be there for all menu part of the game exactly before character selection pop up
+
+This extends the main-menu decision below. After the brand intro, the same full-screen Night Passage scene continues through Display Settings opened from the menu, Host setup, the host lobby, Join, admission and lobby waiting, and seat recovery. The public display also sees the scene while waiting in the lobby. The moving film and its Reduce Motion poster end as soon as character selection starts. A device recovering an existing match follows its current stage. [Owner direction relayed to Lead Designer](https://github.com/Amirkianfar66/GameN/issues/311#issuecomment-7376049732)
+
 ## 3 December 2026 — Night Passage fills the main menu
 
 The owner confirmed that the spaceship film plays on staging and requested the following change to main menu sheet 10.
