@@ -732,6 +732,18 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
     // scoped AWAY period only the two away seats can obtain Task input offers.
     return s.members.filter(member=>member.controller==='bot'&&(!away||away.includes(member.seatId)));
   }
+  function chooseSessionFoodBotInput(s:T,view:FoodTaskPlayerView):ReturnType<typeof chooseFoodBotInput>{
+    const decision=chooseFoodBotInput(view);
+    if(decision.command?.type!=='TASK_ASK')return decision;
+    const humans=s.members.filter(member=>member.controller==='human');
+    const offered=view.offers.find(offer=>offer.type==='TASK_ASK')!.partnerSeatIds;
+    const partner=humans.find(member=>offered.includes(member.seatId));
+    if(!partner)return decision;
+    // Keep the single invitation slot open for the phones. A bot can still
+    // answer a human's request, and bots can supply food when no human is eligible.
+    if(humans.length>1)return {command:null,nextWakeAt:null};
+    return {...decision,command:{...decision.command,partnerSeatId:partner.seatId}};
+  }
   async function updateBotWakes(s:T,at:number,tx:PlanetTransaction,scoped=false):Promise<void>{
     if(!s.state||s.status!=='running')return;
     const f=service(s),e=engine(),bots=botsInFoodOrder(s,at,scoped);
@@ -740,7 +752,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
     for(const m of bots){
       const intent=await tx.get<BotIntent>(key('foodBotIntent',[s.matchId,m.seatId]));
       if(intent?.retryAt!==null&&intent?.retryAt!==undefined&&intent.retryAt>at){f.botWakes[m.seatId]=intent.retryAt;continue;}
-      const v=e.projectPlanetFoodPlayer(s.state,m.seatId,at),decision=chooseFoodBotInput(v);
+      const v=e.projectPlanetFoodPlayer(s.state,m.seatId,at),decision=chooseSessionFoodBotInput(s,v);
       if(decision.command)f.botWakes[m.seatId]=at;
       else if(decision.nextWakeAt!==null&&decision.nextWakeAt>at)f.botWakes[m.seatId]=decision.nextWakeAt;
       else if(v.step===null&&d.chooseOrdinaryBot(e.projectPlanetPlayer(s.state,m.seatId)))f.botWakes[m.seatId]=at;
@@ -1250,7 +1262,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
             nextWakeAt=Math.min(nextWakeAt??Infinity,intent.retryAt);continue;
           }
           const view=engine().projectPlanetFoodPlayer(s.state,bot.seatId,at);
-          const decision=chooseFoodBotInput(view),planned=currentPlannedLock(bot.seatId,view),command=planned?.request.request.command??decision.command;
+          const decision=chooseSessionFoodBotInput(s,view),planned=currentPlannedLock(bot.seatId,view),command=planned?.request.request.command??decision.command;
           if(command||view.step===null&&d.chooseOrdinaryBot(engine().projectPlanetPlayer(s.state,bot.seatId))){
             const end=command?planned?.endsAt??foodBotPanelLockWindowEnd(view,command):null;
             // Stop at the first actionable bot. A later Lock never jumps an earlier UP or other input.
@@ -1339,17 +1351,8 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
           if(result.ok&&(result.result as {receipt?:{status:string}}).receipt?.status==='accepted')accepted++;progressed=true;continue;}
         const state=await inspect(matchId);if(!state?.state||state.status!=='running')break;
         const now=clock();if(intent?.retryAt!==null&&intent?.retryAt!==undefined&&now<intent.retryAt)continue;
-        const food=engine().projectPlanetFoodPlayer(state.state,bot.seatId,now),decision=chooseFoodBotInput(food),planned=currentPlannedLock(bot.seatId,food);
-        let foodCommand=planned?.request.request.command??decision.command;
-        if(foodCommand?.type==='TASK_ASK'){
-          // Practice preference only: invite an eligible human instead of occupying the
-          // sole Task with two bots before that human's phone has finished loading.
-          // Controller is existing public roster metadata; eligibility remains the own offer.
-          const offered=food.offers.find(o=>o.type==='TASK_ASK')?.partnerSeatIds??[];
-          const human=food.rosterSeatIds.find(id=>offered.includes(id)
-            &&state.members.some(member=>member.seatId===id&&member.controller==='human'));
-          if(human)foodCommand={type:'TASK_ASK',partnerSeatId:human};
-        }
+        const food=engine().projectPlanetFoodPlayer(state.state,bot.seatId,now),decision=chooseSessionFoodBotInput(state,food),planned=currentPlannedLock(bot.seatId,food);
+        const foodCommand=planned?.request.request.command??decision.command;
         const ordinary=food.step===null?d.chooseOrdinaryBot(engine().projectPlanetPlayer(state.state,bot.seatId)):null;
         if(!foodCommand&&!ordinary)continue;
         const request:Request=planned?.request??(foodCommand?{operation:'foodCommand',request:{schemaVersion:1,protocolVersion:3,
