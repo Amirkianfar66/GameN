@@ -1173,13 +1173,6 @@
       "commit": "7f3d57e409801fd7c051c2ce0e69aae7b8e8c193",
       "source": "docs/integration/pregame-next-wave-source-2026-12-01.json",
       "drawing": "docs/integration/pregame-next-wave-drawing-2026-12-01.json"
-    },
-    {
-      "pr": 350,
-      "commit": "46f0ef9d85fc96ccef85926631bc9b6a679ef463",
-      "applicationCommit": "657c079f55f8c10718e58f7d74fce021e22bd47b",
-      "source": "docs/integration/playable-menu-source-2026-12-03.json",
-      "drawing": "docs/integration/playable-menu-drawing-2026-12-03.json"
     }
   ],
   "priorRegistration": {
@@ -1383,5 +1376,20 @@
         "bytes": 45475
       }
     }
+  },
+  "menuAdoption": {
+    "priorIntegration": 350,
+    "reviewedCommit": "46f0ef9d85fc96ccef85926631bc9b6a679ef463",
+    "originalApproval": "https://github.com/Amirkianfar66/GameN/pull/334#issuecomment-7257091115",
+    "applicationCommit": "657c079f55f8c10718e58f7d74fce021e22bd47b",
+    "exactReusedFiles": [
+      "apps/game/hosted/planet/lobby-music.css",
+      "apps/game/hosted/planet/lobby-music.mjs",
+      "apps/game/hosted/planet/pregame-media.mjs",
+      "design/menu-space-film/runtime/layer.css",
+      "design/menu-space-film/runtime/layer.mjs",
+      "design/phone-ui/components/main-menu/entry-title.css",
+      "design/phone-ui/components/main-menu/entry-title.mjs"
+    ]
   }
 }
