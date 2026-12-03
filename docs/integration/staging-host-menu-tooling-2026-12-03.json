@@ -1,0 +1,14 @@
+{
+  "schema": "mothership.host-menu-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "a273879deaa66d6182534e314842ef3950d9b1e9039eed5c13504cf163e474f8",
+  "requiredFiles": {
+    "docs/integration/staging-host-menu-source-2026-12-03.json": "0e14ceebeeca161990401fa1598086917304783a97611e1f2440ec47f5f14d8a",
+    "scripts/match-phone-connection-source.mjs": "d9aa476a23e629e371580ffd2e69d0c5b8733018c14770e3c36aacd6606c8ca7"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "d9aa476a23e629e371580ffd2e69d0c5b8733018c14770e3c36aacd6606c8ca7"
+    }
+  }
+}
