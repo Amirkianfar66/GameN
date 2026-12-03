@@ -10,4 +10,10 @@ Frontend must match the standing to its retained original request ID, retain UID
 
 Recovery success is typed as `{matchId, seatId}` through `PlanetRecoveryResultSchema`; the match is the requested server-confirmed match. A requester retry must retain the original request ID.
 
+## Playing host
+
+The Planet phone's **Host → Open room** request includes `hostPlayerName` with the initial display name `Player 1`. Creation binds the authenticated host to the first human seat in the same transaction as the room and its receipt. A seven-player room opens with one occupied seat and six available. The host can admit players, choose a character, receive their own private role and play from the same phone. The shared display receives only public game data.
+
+The name uses the same validation as an ordinary player admission. A host created this way has `isHost: true`, `selfSeatId: "seat-1"` and `admission: null`. A pre-existing room or a retried creation keeps its original roster. Older clients omit the optional name and keep their facilitator-only creation flow. Release the compatible API before the updated phone.
+
 Validation: the four focused contract tests in `tests/bootstrap/planet-service-contract.test.mjs` passed, including denied roster/setup/seat leakage, forged UID/status, required standing and display/player separation. Service/Firebase implementation and independent consumer review are separate release gates.

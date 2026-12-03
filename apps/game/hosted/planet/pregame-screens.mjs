@@ -80,7 +80,7 @@ export function createPregameScreens(root,{session,preferences,draft,hooks}){
   display:{mount:(host,input)=>mountDisplayPage(host,input,{onReducedMotion:on=>preferences.setReducedMotion(on),onTextScale:scale=>preferences.setTextScale(scale),onBack:()=>go('menu')}),
    input:()=>displayInput(prefs())},
   'host-setup':{mount:(host,input)=>mountHostSetup(host,input,{onBack:()=>go('menu'),onCount:value=>{ui.hostCount=value;rerender();},
-    onOpen:count=>op('create',{operation:'create',playerCount:count})}),
+    onOpen:count=>op('create',{operation:'create',playerCount:count,hostPlayerName:'Player 1'})}),
    input:m=>hostSetupInput(m,ui,prefs())},
   'host-lobby':{mount:(host,input)=>mountHostLobby(host,input,{
     // G6: there is no command for a host to leave or close a lobby, so the input draws Leave unavailable and no

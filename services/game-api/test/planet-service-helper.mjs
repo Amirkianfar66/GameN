@@ -34,16 +34,17 @@ export function memoryPlanetStore(seed=[]) {
     export:()=>clone([...records]),retryNext:()=>{retry=true;},loseNextAcknowledgement:(prefix='')=>{loseAck=prefix;}};
 }
 
-export async function planetServiceHarness({count=7,humans=1,store=memoryPlanetStore(),assetManifestVersion='design-0.6.0',sample=.999999,setupFlowVersion,engineProfile}={}) {
+export async function planetServiceHarness({count=7,humans=1,hostPlayerName,store=memoryPlanetStore(),assetManifestVersion='design-0.6.0',sample=.999999,setupFlowVersion,engineProfile}={}) {
   const prefix='ps-'+randomUUID();let sequence=0,now=1_800_000_000_000,draws=0;
   const nextId=()=>prefix+'-'+(++sequence);
   const options={store,engine,clock:()=>now,newId:nextId,randomSamples:()=>{draws++;return Array(64).fill(sample);},
     newRecoveryCode:()=>nextId()+'-recovery',assetManifestVersion,...(setupFlowVersion===undefined?{}:{setupFlowVersion}),...(engineProfile===undefined?{}:{engineProfile})};
   let service=createPlanetService(options);
-  const host=prefix+'-host',players=Array.from({length:humans},(_,i)=>prefix+'-player-'+(i+1)),display=prefix+'-display';
+  const host=prefix+'-host',players=Array.from({length:humans},(_,i)=>i===0&&hostPlayerName!==undefined?host:prefix+'-player-'+(i+1)),display=prefix+'-display';
   const invoke=(uid,operation,fields={})=>service.handle(uid,{operation,...fields});
   const operation=(uid,op,fields={})=>invoke(uid,op,{requestId:nextId(),...fields});
-  const created=ok(await operation(host,'create',{playerCount:count}));
+  const createFields=hostPlayerName===undefined?{playerCount:count}:{playerCount:count,hostPlayerName};
+  const created=ok(await operation(host,'create',createFields));
   const h={...created,count,host,players,display,store,options,nextId,invoke,operation,now:()=>now,setTime:value=>{now=value;},
     draws:()=>draws,get service(){return service;},reload:extra=>{service=createPlanetService({...options,...extra});return service;},
     current:()=>store.transaction(tx=>tx.get('session/'+created.matchId)),
@@ -68,7 +69,10 @@ export async function planetServiceHarness({count=7,humans=1,store=memoryPlanetS
       return service.runDeadline(job);
     },
   };
-  for(const [i,uid] of players.entries()){const admission=await h.admission(uid,'player','Crew '+(i+1));ok(await h.approve(admission));}
+  for(const [i,uid] of players.entries()){
+    if(uid===host)continue;
+    const admission=await h.admission(uid,'player','Crew '+(i+1));ok(await h.approve(admission));
+  }
   if(count>humans)ok(await operation(host,'setBots',{matchId:created.matchId,count:count-humans}));
   return h;
 }
