@@ -40,3 +40,18 @@ export function assertStagingMenuMedia(projectId, files) {
     }
   }
 }
+
+/** Firebase Hosting serves byte ranges for cacheable media. Only the two reviewed streams need this exception. */
+export function menuMediaRangeHeaders(files) {
+  const rules = [];
+  for (const [path, bytes, sha256] of menuMediaExports) {
+    if (!/\.(mp4|mp3)$/u.test(path)) continue;
+    if (files.some(file => file.path === path && file.bytes === bytes && file.sha256 === sha256)) {
+      rules.push({
+        source: '/' + path,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, s-maxage=600, no-transform' }],
+      });
+    }
+  }
+  return rules;
+}

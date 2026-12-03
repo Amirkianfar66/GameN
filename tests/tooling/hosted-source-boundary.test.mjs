@@ -5,7 +5,7 @@ import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import hosted from '../../apps/game/hosted/vite.config.mjs';
-import {assertStagingMenuMedia, pregameMenuMediaPlugin} from '../../scripts/pregame-menu-media.mjs';
+import {assertStagingMenuMedia, menuMediaRangeHeaders, pregameMenuMediaPlugin} from '../../scripts/pregame-menu-media.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const boundary = hosted.plugins.find(plugin => plugin.name === 'hosted-preview-source-boundary');
@@ -65,6 +65,13 @@ test('integrated staging rejects an omitted film, poster, soundtrack or changed 
   ];
   assert.doesNotThrow(() => assertStagingMenuMedia(project, reviewed));
   assert.doesNotThrow(() => assertStagingMenuMedia('demo-mothership', []));
+  const rangeRules = menuMediaRangeHeaders([...reviewed, {...reviewed[0], path:'planet/private.mp4'}]);
+  assert.deepEqual(rangeRules.map(rule => rule.source), ['/' + reviewed[0].path, '/' + reviewed[2].path]);
+  for (const rule of rangeRules) assert.deepEqual(rule.headers, [
+    {key:'Cache-Control', value:'public, max-age=0, s-maxage=600, no-transform'},
+  ]);
+  assert.deepEqual(menuMediaRangeHeaders([]), []);
+  assert.deepEqual(menuMediaRangeHeaders([{...reviewed[0], sha256:'0'.repeat(64)}]), []);
   for (const file of reviewed) {
     const other = reviewed.filter(entry => entry !== file);
     for (const files of [other, [...other, {...file, bytes:1}], [...other, {...file, sha256:'0'.repeat(64)}]]) {
