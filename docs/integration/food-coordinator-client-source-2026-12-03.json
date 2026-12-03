@@ -1,0 +1,104 @@
+{
+  "schema": "mothership.food-transport-source/1",
+  "baseline": "993becb6a8355bfb8814896ef065620adbeac2b0",
+  "candidate": "6d962703e2d45d1db9cc5a269ac670853d0e38e9",
+  "profile": "food-owner-inbox-1",
+  "parentSha256": "d11cf3fc6db3e56e82980d3d950d3e16ab22d3bf5974e4d0b6310a18e3050043",
+  "files": {
+    "apps/game/src/browser/planet-request.ts": {
+      "sha256": "bf84f900d1d64a58cb036e924ffed9117ad0d1fa2f891ea8aad4d09eaaeffb76",
+      "bytes": 6942,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/654ab4acabd0e763821bf09db7c55a3e65c58852ad1f72c3f7ed982f8c8ea629",
+        "sha256": "654ab4acabd0e763821bf09db7c55a3e65c58852ad1f72c3f7ed982f8c8ea629",
+        "bytes": 3791
+      },
+      "earlier": []
+    },
+    "apps/game/src/browser/planet-transport.ts": {
+      "sha256": "e90355fd1c445605b0bc1c7791bc8fa56b990bfa08088ebc98a6b2d78f76be77",
+      "bytes": 2294,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/0634124b5765de9e9df1645fd5e6e487a07ad315f7cf33b679b9853af7664c1a",
+        "sha256": "0634124b5765de9e9df1645fd5e6e487a07ad315f7cf33b679b9853af7664c1a",
+        "bytes": 1912
+      },
+      "earlier": []
+    },
+    "apps/game/src/clock/server-clock.ts": {
+      "sha256": "725540e561199d0f3922cac555fe1cc58824770dc4c8f92703aaa9626237b447",
+      "bytes": 2850,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/5381c3a6adf2e26973c94b9c36820a619def034e853a7fe682b777aad31a481a",
+        "sha256": "5381c3a6adf2e26973c94b9c36820a619def034e853a7fe682b777aad31a481a",
+        "bytes": 2339
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/food.ts": {
+      "sha256": "ed8a4df2dee8df25b43457ce7dfed43523273b3c8aadc09c76c1e7d334d866bc",
+      "bytes": 22976,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/3cdd6f7e175729808a4dfcfc7349d7e4b88537f3512649c6fdfd1bcef1316a7e",
+        "sha256": "3cdd6f7e175729808a4dfcfc7349d7e4b88537f3512649c6fdfd1bcef1316a7e",
+        "bytes": 20427
+      },
+      "earlier": [
+        {
+          "path": "design/releases/candidate-blobs/b47e15cf1357a3f32e9a0208a34a7e30fb138b09c7160678e71bc85366834333",
+          "bytes": 19238,
+          "sha256": "b47e15cf1357a3f32e9a0208a34a7e30fb138b09c7160678e71bc85366834333"
+        }
+      ]
+    },
+    "apps/game/src/planet/request.ts": {
+      "sha256": "5657f26f0c9ac5147ada1e5f536473239921b46c52d4088ba18807c760ffb888",
+      "bytes": 588,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/9d18e654a669143d6ed30ca3f3ce3f09eb7d6f8eaab934a34efa165f8d260b21",
+        "sha256": "9d18e654a669143d6ed30ca3f3ce3f09eb7d6f8eaab934a34efa165f8d260b21",
+        "bytes": 384
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/session.ts": {
+      "sha256": "9c8295586227ea399871b9380e38577c5827506ae9451292f4cd1870281519e2",
+      "bytes": 42253,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/52e9c7e040a01b264e1210447e024130ef10dba7d45bd2febad17717c5d39c50",
+        "sha256": "52e9c7e040a01b264e1210447e024130ef10dba7d45bd2febad17717c5d39c50",
+        "bytes": 29003
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "infra/firebase/src/planet-runtime.ts": {
+      "sha256": "bb6711096685e564fc0956fa09c8b64dd4fabebda5124ac34b9ad49902b2bf3e",
+      "bytes": 3539,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/2f896b1a7b64322a0a1ff3ede1cff358a92c911f119fdbef55a1d6713e37796f",
+        "sha256": "2f896b1a7b64322a0a1ff3ede1cff358a92c911f119fdbef55a1d6713e37796f",
+        "bytes": 2929
+      }
+    },
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "7bac08815497bd43bbfbe8ed203a6e3998535f4208d0cec5bbf9258dcfb0f00e",
+      "bytes": 45188,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/9654aae017614163b45b7507bc308b76b4832a5cf992606cdd01116466d90d04",
+        "sha256": "9654aae017614163b45b7507bc308b76b4832a5cf992606cdd01116466d90d04",
+        "bytes": 41477
+      }
+    },
+    "scripts/package-backend.mjs": {
+      "sha256": "0324e7be483adb5e35527dae2a03ebcda0569b5099eae4f6e6a22857d2391df7",
+      "bytes": 17741,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/c6e84ae7cd883e845b3bf3b7281134da90619eb7fd65bba285226a64c6858529",
+        "sha256": "c6e84ae7cd883e845b3bf3b7281134da90619eb7fd65bba285226a64c6858529",
+        "bytes": 16872
+      }
+    }
+  }
+}

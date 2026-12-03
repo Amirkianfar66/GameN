@@ -9,6 +9,7 @@ import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, acceptsFoodConsumerSource,
 import {FOOD_STATIC_ART} from '../../scripts/food-supply-art.mjs';
 import {readRuntimeArtRelease} from '../../scripts/runtime-art-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
+import {FOOD_TRANSPORT_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
 import {prototypeReferences, readDrawingPolicy} from '../../design/tools/lib/drawing-port-fence.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -97,6 +98,7 @@ test('a changed component, adapter, predecessor, report or registration invalida
   }
   assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
   for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
+    'apps/game/src/planet/food.ts', 'infra/firebase/src/planet-runtime.ts', FOOD_TRANSPORT_SOURCE,
     connection.files['apps/game/hosted/planet/render.mjs'].previous.path,
     'design/phone-ui/review/room-connection/check.json', connection.parentRegistration.path, MATCH_PHONE_CONNECTION_SOURCE]) {
     const original = readFileSync(resolve(folder, path));

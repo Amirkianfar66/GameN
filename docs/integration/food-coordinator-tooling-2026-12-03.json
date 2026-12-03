@@ -1,0 +1,17 @@
+{
+  "schema": "mothership.food-transport-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "77ebcb50a57dfa4a24dfdd34222a196e86b9b2c05b7973203e176a59f28a9fe5",
+  "requiredFiles": {
+    "docs/integration/food-coordinator-client-source-2026-12-03.json": "974afcd5ba1e537702dcf4f10714fb0822580d23aed4931a0bbd8a5bd482812a",
+    "scripts/match-phone-connection-source.mjs": "7c667167bbb3e927476f68238078292a94798ff4b67d5956ab47fe6786a8fe1e",
+    "scripts/package-backend.mjs": "0324e7be483adb5e35527dae2a03ebcda0569b5099eae4f6e6a22857d2391df7",
+    "apps/game/src/planet/food.ts": "ed8a4df2dee8df25b43457ce7dfed43523273b3c8aadc09c76c1e7d334d866bc",
+    "apps/game/src/planet/session.ts": "9c8295586227ea399871b9380e38577c5827506ae9451292f4cd1870281519e2"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "7c667167bbb3e927476f68238078292a94798ff4b67d5956ab47fe6786a8fe1e"
+    }
+  }
+}

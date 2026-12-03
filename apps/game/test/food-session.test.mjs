@@ -19,7 +19,7 @@ function snapshot(){
  return PlanetSessionSnapshotSchema.parse({matchId:p.matchId,roomCode:'PLANET',versions,status:'running',playerCount:9,isHost:false,selfSeatId:'seat-1',admission:null,
   members:p.board.seats.map((s,i)=>({seatId:s.seatId,displayName:`Crew ${i+1}`,characterId:`c${i+1}`,controller:'human',ready:true})),pendingAdmissions:[],setup:null,privateRole:null,publicView:shared,playerView:p,foodPublicView:pub,foodPlayerView:own});
 }
-function rig(){
+function rig(projection){
  let now=6000,uid='food-session',serial=0,timerId=0,value=snapshot(),readGate=null,commandGate=null,readsInFlight=0,maxReads=0,denial=null;
  const timers=new Map(),requests=[],stores={resume:memory(),requests:memory()},ports={clock:{now:()=>now},ids:{next:()=>`input-${++serial}`},unresolved:memory(),
   scheduler:{setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,at:now+ms});return id;},clearTimeout:id=>timers.delete(id)}};
@@ -34,7 +34,7 @@ function rig(){
    return answer({receipt:{...context,status:'accepted',receivedAt:now,result:{kind:'INPUT',taskId:c.taskId,controlSessionId:c.controlSessionId,effect:c.input.edge==='UP'?'GESTURE_CLOSED':'APPLIED',gestureSequence:c.input.gestureSequence??null,crateId:c.input.crateId??null}}});}
   return answer(q.operation==='foodReceipt'?{receipt:null}:{});
  }};
- const session=createPlanetSession(connection,ports,stores);
+ const session=createPlanetSession(connection,ports,stores,projection);
  return {session,ports,requests,connection,stores,get value(){return value;},get maxReads(){return maxReads;},set value(v){value=v;},setUid:v=>{uid=v;},
   deny(operation,code){denial={operation,code};},gateRead(){return readGate=deferred();},gateCommand(){return commandGate=deferred();},
   async advance(ms){const end=now+ms;for(let n=0;n<500;n++){const due=[...timers].filter(([,t])=>t.at<=end).sort((a,b)=>a[1].at-b[1].at)[0];if(!due)break;now=due[1].at;timers.delete(due[0]);due[1].fn();await flush();}now=end;await flush();}};
@@ -156,4 +156,237 @@ test('explicit auth refusal on a Food read, input or original lookup conceals im
   assert.equal(food.getModel().view,null,operation+' '+code+' must not retain a displayable Task');assert.equal(r.session.getModel().connection,'error');
   stop();food.dispose();r.session.dispose();
  }
+});
+
+function streamingRig(projection){
+ const r=rig(projection),s=r.value,watch=[],clock=[];
+ s.versions.assetManifestVersion='design-0.10.0';
+ for(const view of [s.publicView,s.playerView,s.foodPublicView,s.foodPlayerView])view.versions=s.versions;
+ const offer={version:1,phaseId:s.foodPlayerView.phaseId,foodStepId:s.foodPlayerView.step.stepId};
+ s.foodStream=offer;
+ r.connection.foodDelivery={
+  watch(request,signal,receive,keepalive){const gate=deferred();watch.push({request,signal,receive,keepalive,...gate});return gate.promise;},
+  clock(request,signal){const gate=deferred();clock.push({request,signal,...gate});return gate.promise;},
+ };
+ const scope={matchId:s.matchId,...offer};
+ return {...r,scope,watch,clock,
+  reads:()=>r.requests.filter(q=>q.operation==='read'),
+  pair(index,time=r.ports.clock.now()){clock[index].resolve({ok:true,scope,receivedAt:time,serverTimeMs:time});},
+  frame(index,frameSequence,result={},source=s,stamp=r.ports.clock.now()){
+   const next=copy(source);for(const f of [next.foodPublicView,next.foodPlayerView])if(f)f.serverNowMs=stamp;
+   watch[index].receive({...scope,frameEpoch:'watch-'+index,frameSequence,serverTimeMs:stamp,kind:'snapshot',snapshot:next,fresh:true,...result});
+  },
+  close(index,frameSequence,reason,result={}){
+   watch[index].receive({...scope,frameEpoch:'watch-'+index,frameSequence,serverTimeMs:r.ports.clock.now(),kind:'closed',reason,...result});
+   watch[index].resolve();
+  },
+ };
+}
+test('a stream offer leaves the ordinary read path in charge for displays, other seats and ended tasks',async t=>{
+ for(const audience of ['display','other seat','ended task','saved match without an offer'])await t.test(audience,async()=>{
+  const r=streamingRig(),s=r.value;
+  if(audience==='display'){
+   s.selfSeatId=null;s.playerView=null;s.foodPlayerView=null;
+   s.admission={requestId:'display-admission',kind:'display',status:'admitted'};
+  }else if(audience==='other seat'){
+   s.selfSeatId='seat-3';s.playerView.self.seatId='seat-3';s.foodPlayerView.seatId='seat-3';
+   s.foodPlayerView.participantTask=null;s.foodPlayerView.offers=[];
+   s.foodPlayerView.partnerChoices=s.foodPlayerView.partnerChoices.map(choice=>choice.seatId==='seat-3'?{...choice,seatId:'seat-1'}:choice)
+    .sort((a,b)=>a.seatId.localeCompare(b.seatId));
+  }else if(audience==='ended task'){
+   s.foodPlayerView.participantTask.stage='ENDED';s.foodPlayerView.participantTask.outcome={kind:'LOST',reason:'NOT_OVER_PLATFORM',at:6000};
+   s.foodPlayerView.offers=[];
+  }else delete s.foodStream;
+  try{
+   PlanetSessionSnapshotSchema.parse(s);
+   await r.session.start(s.matchId);
+   assert.equal(r.session.getModel().connection,'live',r.session.getModel().message??'');
+   assert.equal(r.session.getModel().selfSeatId,s.selfSeatId);
+   await r.advance(500);
+   assert.equal(r.reads().length,2);
+   assert.deepEqual(r.watch,[]);assert.deepEqual(r.clock,[]);
+  }finally{r.session.dispose();}
+ });
+});
+test('same-seat resume requires a new scoped frame and clock and retains the negotiated projection',async()=>{
+ const projection='match-screens-1',r=streamingRig(projection);
+ await r.session.start(r.scope.matchId);
+ assert.equal(r.reads()[0].projection,projection);
+ assert.deepEqual(r.watch[0].request,{operation:'foodWatch',...r.scope,projection});
+ assert.deepEqual(r.clock[0].request,{operation:'foodClock',...r.scope});
+ r.frame(0,1);r.pair(0);await flush();assert.equal(r.session.getModel().selfSeatId,'seat-1');
+ r.session.dispose();assert.equal(r.watch[0].signal.aborted,true);
+ const resumed=createPlanetSession(r.connection,r.ports,r.stores,projection);
+ try{
+  await resumed.start();assert.equal(r.reads().length,2);
+  assert.equal(resumed.getModel().selfSeatId,null);
+  r.frame(0,2);r.pair(1);await flush();assert.equal(resumed.getModel().selfSeatId,null);
+  r.frame(1,1);assert.equal(resumed.getModel().selfSeatId,'seat-1');
+ }finally{resumed.dispose();}
+});
+test('Food stream selects only on the verified offer and needs one fresh frame plus paired time',async()=>{
+ const r=streamingRig(),session=r.session;await session.start(r.scope.matchId);
+ const t=session.gameTransport('player'),display=session.gameTransport('display'),playerPackets=[],publicPackets=[];
+ const stop=t.listen({matchId:r.scope.matchId,seatId:'seat-1'},{snapshot:s=>playerPackets.push(s),error(){}});
+ const stopDisplay=display.listen({matchId:r.scope.matchId,seatId:null},{snapshot:s=>publicPackets.push(s),error(){}});
+ try{
+  assert.deepEqual(r.watch[0].request,{operation:'foodWatch',...r.scope});assert.deepEqual(r.clock[0].request,{operation:'foodClock',...r.scope});
+  r.frame(0,1,{fresh:false},r.value,9000);r.pair(0);await flush();
+  assert.equal(t.readClock().serverNowMs,6000);assert.equal(session.getModel().connection,'stale');assert.equal(playerPackets.length,0);
+  r.frame(0,1);assert.equal(playerPackets.length,0,'duplicate freshness cannot reopen a seat');
+  r.frame(0,2,{},r.value,9100);assert.equal(session.getModel().connection,'live');
+  assert.equal(playerPackets[0].food.serverTimeMs,9100);assert.equal(await t.serverTime(),6000);
+  assert.ok(playerPackets[0].food.playerView.participantTask);assert.equal(Object.hasOwn(publicPackets[0].food,'playerView'),false);
+  r.frame(0,3,{fresh:false});assert.equal(session.getModel().connection,'stale');
+  await r.advance(2000);assert.equal(r.reads().length,1);assert.equal(r.requests.filter(q=>q.operation==='foodHeartbeat').length,2);
+  await session.refresh();assert.equal(r.watch.length,1);assert.equal(r.clock.length,1);
+ }finally{stop();stopDisplay();session.dispose();}
+});
+test('Food clock excludes handler time and bounds the offset on uneven links',async t=>{
+ const cases=[
+  {name:'short handler',outbound:45,inbound:45,handler:15,displayError:0},
+  {name:'slow handler',outbound:45,inbound:45,handler:360,displayError:0},
+  {name:'uneven link with a slow handler',outbound:20,inbound:70,handler:360,displayError:-25},
+ ];
+ for(const {name,outbound,inbound,handler,displayError} of cases)await t.test(name,async()=>{
+  const r=streamingRig(),session=r.session,serverOffset=500;
+  try{
+   await session.start(r.scope.matchId);
+   const sentAt=r.ports.clock.now(),serverReceivedAt=sentAt+serverOffset+outbound;
+   r.frame(0,1,{},r.value,sentAt+serverOffset);
+   await r.advance(outbound+handler+inbound);
+   const actualServerNow=r.ports.clock.now()+serverOffset;
+   r.clock[0].resolve({ok:true,scope:r.scope,receivedAt:serverReceivedAt,serverTimeMs:serverReceivedAt+handler});
+   await flush();
+   assert.equal(session.getModel().connection,'live');
+   const reading=session.getModel().setupClock;
+   assert.deepEqual(reading,{status:'synced',serverNowMs:actualServerNow+displayError,uncertaintyMs:46});
+   assert.ok(Math.abs(reading.serverNowMs-actualServerNow)<=reading.uncertaintyMs);
+  }finally{session.dispose();}
+ });
+});
+test('Food clock rejects handler time longer than the measured round trip',async()=>{
+ const r=streamingRig(),session=r.session;
+ try{
+  await session.start(r.scope.matchId);
+  r.frame(0,1);
+  await r.advance(90);
+  r.clock[0].resolve({ok:true,scope:r.scope,receivedAt:6545,serverTimeMs:6636});
+  await flush();
+  assert.deepEqual(session.gameTransport('player').readClock(),{status:'unsynced'});
+  assert.equal(session.getModel().connection,'stale');
+ }finally{session.dispose();}
+});
+test('EOF and hide fence old frames and clock samples, then a verified planned closure resumes ordinary reads',async()=>{
+ const r=streamingRig(),s=r.session;await s.start(r.scope.matchId);const t=s.gameTransport('player');
+ r.frame(0,1);assert.equal(s.getModel().connection,'stale');r.watch[0].resolve();await flush();await r.advance(500);
+ assert.equal(r.reads().length,1);assert.equal(r.watch[0].signal.aborted,true);assert.equal(r.watch.length,2);
+ r.pair(0,12000);r.frame(0,2);r.pair(1);await flush();
+ assert.equal(t.readClock().serverNowMs,6500);assert.equal(s.getModel().connection,'stale');
+ r.frame(1,1);assert.equal(s.getModel().connection,'live');
+ s.setVisible(false);await r.advance(2000);assert.equal(r.watch[1].signal.aborted,true);assert.equal(r.watch.length,2);
+ assert.equal(t.readClock().status,'unsynced');
+ s.setVisible(true);await flush();assert.equal(r.watch.length,3);r.frame(1,2);assert.equal(s.getModel().status,null);
+ const aborted={...r.value,status:'aborted',publicView:null,playerView:null,foodPublicView:null,foodPlayerView:null};delete aborted.foodStream;
+ // The clock request is allowed to lose the phase race. The planned snapshot
+ // itself carries the verified outcome and the next READ supplies paired time.
+ r.clock[2].resolve({ok:false,error:{code:'NOT_ALLOWED'},serverTimeMs:8500});await flush();
+ const ordinary=r.connection.request;
+ r.connection.request=q=>q.operation==='read'?(r.requests.push(q),Promise.resolve({ok:true,result:aborted,serverTimeMs:8500})):ordinary(q);
+ r.close(2,1,'phase-ended',{snapshot:aborted});await flush();assert.equal(s.getModel().status,'aborted');
+ assert.equal(r.reads().length,2);assert.equal(r.watch.length,3);assert.equal(t.readClock().serverNowMs,8500);
+ s.dispose();
+});
+test('a stream closure preserves the authorized Abort view and enables the lobby return',async()=>{
+ const r=streamingRig('match-screens-1'),s=r.session;
+ await s.start(r.scope.matchId);
+ r.frame(0,1);r.pair(0);await flush();
+ const aborted=copy(r.value),phase={id:'aborted-after-food',kind:'ABORTED',startedAt:6000,endsAt:null};
+ aborted.status='aborted';delete aborted.foodStream;
+ for(const view of [aborted.publicView,aborted.playerView]){
+  view.phase=phase;view.viewRevision++;
+ }
+ for(const view of [aborted.foodPublicView,aborted.foodPlayerView]){
+  view.phaseId=phase.id;view.viewRevision++;view.serverNowMs=6000;view.step=null;
+ }
+ aborted.foodPlayerView.participantTask=null;aborted.foodPlayerView.offers=[];
+ PlanetSessionSnapshotSchema.parse(aborted);
+ try{
+  r.close(0,2,'phase-ended',{snapshot:aborted});
+  assert.equal(s.getModel().matchViewKind,'ABORTED');
+  assert.equal(s.getModel().canReturnToLobby,true);
+  assert.equal(s.returnToLobby(),true);
+  assert.equal(s.getModel().matchId,null);
+ }finally{s.dispose();}
+});
+test('an old heartbeat refusal cannot conceal a reconnected Food seat; current revocation stops delivery',async()=>{
+ const r=streamingRig(),s=r.session,heartbeat=deferred(),ordinary=r.connection.request;
+ r.connection.request=q=>q.operation==='foodHeartbeat'?heartbeat.promise:ordinary(q);
+ await s.start(r.scope.matchId);r.pair(0);r.frame(0,1);await r.advance(1000);
+ r.close(0,2,'unavailable');await r.advance(500);r.frame(1,1);r.pair(1);await flush();
+ heartbeat.resolve({ok:false,error:{code:'FORBIDDEN'},serverTimeMs:7500});await flush();assert.equal(s.getModel().connection,'live');
+ r.close(1,2,'authorization');await r.advance(5000);
+ assert.equal(s.getModel().connection,'error');assert.equal(r.reads().length,1);assert.equal(r.watch.length,2);s.dispose();
+});
+test('the watch pulse keeps a stale stream open without making its seat usable',async()=>{
+ const r=streamingRig(),s=r.session;await s.start(r.scope.matchId);
+ const transport=s.gameTransport('player'),packets=[];
+ const stop=transport.listen({matchId:r.scope.matchId,seatId:'seat-1'},{snapshot:value=>packets.push(value),error(){}});
+ try{
+  r.frame(0,1,{fresh:false});r.pair(0);await flush();await r.advance(2500);r.watch[0].keepalive();
+  await r.advance(2500);assert.equal(r.watch[0].signal.aborted,false);assert.equal(s.getModel().connection,'stale');
+  assert.equal(packets.length,0);assert.equal(transport.readClock().serverNowMs,11000);
+  r.frame(0,2);assert.equal(s.getModel().connection,'live');assert.equal(packets.length,1);
+  r.frame(0,2);await r.advance(3000);assert.equal(s.getModel().connection,'stale');assert.equal(r.watch[0].signal.aborted,true);
+  assert.equal(transport.readClock().status,'unsynced');assert.equal(r.reads().length,1);
+  await r.advance(500);r.frame(1,1);r.pair(1);await flush();assert.equal(s.getModel().connection,'live');
+  await r.advance(2500);r.watch[0].keepalive();await r.advance(500);
+  assert.equal(s.getModel().connection,'stale');assert.equal(r.watch[1].signal.aborted,true);
+  assert.equal(r.reads().length,1);
+ }finally{stop();s.dispose();}
+});
+test('paired time cannot revive a pending frame after delivery silence',async()=>{
+ const r=streamingRig(),s=r.session;await s.start(r.scope.matchId);
+ r.frame(0,1);await r.advance(3000);r.pair(0,9000);r.watch[0].keepalive();await flush();
+ assert.equal(r.watch[0].signal.aborted,true);assert.equal(s.gameTransport('player').readClock().status,'unsynced');
+ assert.equal(s.getModel().selfSeatId,null);assert.equal(r.reads().length,1);
+ s.dispose();
+});
+test('an unknown scoped heartbeat retains its own cadence without arming the watch',async()=>{
+ const r=streamingRig(),s=r.session,ordinary=r.connection.request,beats=[];
+ r.connection.request=(q,signal)=>{
+  if(q.operation!=='foodHeartbeat')return ordinary(q);
+  const at=r.ports.clock.now();assert.ok(signal instanceof AbortSignal);beats.push(at);
+  return Promise.resolve(beats.length===1?{ok:false,error:{code:'UNAVAILABLE'},serverTimeMs:at}:{ok:true,result:{renewed:true},serverTimeMs:at});
+ };
+ await s.start(r.scope.matchId);r.frame(0,1);r.pair(0);await flush();await r.advance(3000);
+ assert.deepEqual(beats,[7000,8000,9000]);assert.equal(s.getModel().connection,'stale');assert.equal(r.watch[0].signal.aborted,true);
+ s.dispose();
+});
+test('a lost command response checks just the original ID without another semantic frame or gameplay POST',async()=>{
+ const r=streamingRig(),s=r.session,ordinary=r.connection.request;
+ let original,lookups=0;
+ r.connection.request=async(q,signal)=>{
+  if(q.operation==='foodCommand'){
+   original=await ordinary(q);return {ok:false,error:{code:'UNAVAILABLE'},serverTimeMs:r.ports.clock.now()};
+  }
+  if(q.operation==='foodReceipt'){
+   r.requests.push(q);assert.ok(signal instanceof AbortSignal);
+   return ++lookups===1?{ok:true,result:{receipt:null},serverTimeMs:r.ports.clock.now()}:original;
+  }
+  return ordinary(q);
+ };
+ await s.start(r.scope.matchId);r.pair(0);r.frame(0,1);await flush();
+ const t=s.gameTransport('player'),food=createFoodTaskController(s.foodTransport(),{...r.ports,recovery:memory()},
+  {binding:{uid:'food-session',matchId:r.scope.matchId,seatId:'seat-1'},readClock:t.readClock});
+ const stop=t.listen({matchId:r.scope.matchId,seatId:'seat-1'},{snapshot:snapshot=>{
+  const own=snapshot.food.playerView;food.observe(own,{matchId:own.matchId,versions:own.versions,phaseId:own.phaseId,round:own.round,serverNowMs:snapshot.food.serverTimeMs});
+ },error:kind=>food.disconnect(kind)});
+ try{
+  assert.equal(food.holdDown(),true);await flush();const id=food.getModel().feedback.commandId;
+  assert.equal(food.getModel().feedback.status,'unknown');await r.advance(500);assert.equal(food.getModel().feedback.status,'unknown');
+  await r.advance(500);assert.equal(food.getModel().feedback.status,'accepted');assert.equal(food.getModel().feedback.recovered,true);
+  assert.deepEqual(r.requests.filter(q=>q.operation==='foodReceipt'),[1,2].map(()=>({operation:'foodReceipt',matchId:r.scope.matchId,commandId:id})));
+  assert.equal(r.requests.filter(q=>q.operation==='foodCommand').length,1);assert.equal(r.reads().length,1);assert.equal(r.watch.length,1);
+ }finally{stop();food.dispose();s.dispose();}
 });
