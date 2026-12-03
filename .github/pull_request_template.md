@@ -43,7 +43,7 @@ Required by the owner's 11 November 2026 decision and `AGENTS.md`. A green CI ru
 - Phone interface changed: yes / no. If no, explain why this PR cannot change the playable phone interface:
 - Affected comparison part IDs (`node design/tools/phone-ui-native-compare.mjs --list`), sheet IDs and states:
 - Compared candidate commit, design commit and artwork release; link to `compare.json` and harness provenance:
-- Regular iPhone at Standard text (390 × 844 in the harness) — link the comparison for the changed states.
+- Link the changed states on one regular iPhone with default display size and Standard text (390 × 844 in the harness). This is the single profile until the game owner explicitly approves preparation for production deployment.
 - Capture origin: deployed candidate URL, or harness with exact production headers; source/art identities and actual header values/hash:
 - Approved-design coverage: included deliverables and evidence; any omitted/deferred deliverable with the owner's explicit decision:
 - Supplemental states missing from the comparison tool, capture errors, and motion/reduced-motion evidence where relevant:

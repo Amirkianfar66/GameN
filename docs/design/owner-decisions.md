@@ -14,11 +14,13 @@ The owner's messages are quoted as written.
 
 Applied with the owner's 14 November decision below: Designer is accountable for delivering the working reusable visual component and its assets in `design/`, with a preview using the same source and a concise integration handoff. Sheets and screenshots remain review material, not instructions for Frontend to build a second interface. Frontend connects authorized data, actions, navigation and lifecycle, and returns any source change to Designer. Comparisons remain integration verification rather than a cycle of independently rebuilding and correcting the appearance. The existing phone review gate, privacy boundaries and pinned historical releases remain in force.
 
-## 3 December 2026 — Current development playtest
+## 3 December 2026 — iPhone test scope through production preparation approval
 
 > currently we just focus on iphone and standard size setting these staff is for later
 
-Use one regular iPhone with the game's Standard text setting for current human playtests. Integration uses the existing 390 × 844 harness preset for that phone. The wider iPhone Max preset, other phone sizes and enlarged-text checks move to a later compatibility pass. Designer can review the integrated flow from the existing Standard-text capture when it represents the current build. [Owner clarification relayed on #222](https://github.com/Amirkianfar66/GameN/issues/222#issuecomment-7376856508)
+> For all future test until i approve the game for production preparation deployment we should go for iphone and standard text and size
+
+Every agent uses one regular iPhone with default display size and Standard text for all development and staging tests across the game. The harness preset is 390 × 844. This applies to every test build until the game owner explicitly approves preparation for production deployment. Other devices, display sizes and text settings belong to compatibility testing after that approval. Designer can reuse a Standard-text capture that represents the current build. [Owner clarification relayed on #222](https://github.com/Amirkianfar66/GameN/issues/222#issuecomment-7377002508)
 
 ## 14 November 2026: live visual review, direct component reuse and two phone sizes
 
