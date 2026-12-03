@@ -1,6 +1,6 @@
 // Planet occurrence lifecycle over genuine protocol-3 facts. The frozen ports below only draw.
 import {PlanetVersionsSchema,PlanetEventSchema,validClinicalAnchorForPlayerCount} from '@mothership/contracts';
-import {planetSupportsAssets} from '@mothership/presentation';
+import {planetHasPrivateFeedback,planetSupportsAssets} from '@mothership/presentation';
 import {blockedEnd,blockedFrame} from '../board-v2-drawing/blocked-film.mjs';
 import {criticalFrame,rescueEnd,flatlineFrame,flatlineEnd} from '../board-v2-drawing/medical-film.mjs';
 import {fourRescueFrame,fourFilmBerth} from '../board-v2-drawing/medical-four.mjs';
@@ -70,7 +70,10 @@ export function createPlanetMotion({now=()=>performance.now(),transitDurationMs=
    }else if(event.kind==='HOSPITAL_OVERFLOW_REMOVED'&&subject?.health==='Eliminated'&&subject.location===null&&subject.slotId===null){
     entry={...base,kind:'overflow',subjectId:subject.seatId,subject:clone(subject),origin:clone(origin)};
    }else if(event.kind==='BLACKHOLE_SYNCED')entry={...base,kind:'blackhole'};
-   else if(event.kind==='MOVEMENT_COMPLETED'&&event.audience.kind==='public'&&transitDurationMs>0)entry={...base,kind:'transit'};
+   else if(event.kind==='MOVEMENT_COMPLETED'&&event.audience.kind==='public'&&transitDurationMs>0){
+    // P28 presents Round 2+ transit in its public NAV_SETTING window.
+    if(event.round===1||!planetHasPrivateFeedback(next.versions))entry={...base,kind:'transit'};
+   }
    else if(event.kind==='ATTACK_BLOCKED'&&subject?.location===event.location&&subject?.slotId===event.slotId)entry={...base,kind:'blocked',subjectId:subject.seatId};
    if(entry)active.set(event.id,entry);
   }

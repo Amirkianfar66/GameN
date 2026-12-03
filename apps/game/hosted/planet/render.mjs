@@ -52,6 +52,9 @@ import '../../../../design/phone-ui/components/hospital-panel/hospital-panel.css
 import '../../../../design/phone-ui/components/private-talk/private-talk.css';
 import '../../../../design/phone-ui/components/end-scene/end-scene.css';
 import '../../../../design/phone-ui/components/end-roles/end-roles.css';
+import {mountShipTravel} from '../../../../design/phone-ui/components/ship-travel/ship-travel.mjs';
+import '../../../../design/phone-ui/components/ship-travel/ship-travel.css';
+import {shipTravelBar,shipTravelView} from './ship-travel-input.mjs';
 
 // BEGIN round stamp, the pre-game connection's part 9 (release 4 of the owner's plan of 16 November 2026): Designer's
 // round stamp (#288, "ROUND 1" over the room as Round 1 begins) on the shell's cover, with the shell connection's
@@ -128,6 +131,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // (windows-input.mjs windowsFlow). Dropped when hidden, put away or concealed, as the game's own local drawings were.
  let windows=null;
  let decision=null,privatePart=null,skippedBlock=null,voteCover=null,talkStage=null,terminal=null;
+ let travel=null,travelFilm=null,travelKey=null,travelLastClock=null;
  let cardView='card',cardHidden=false,hospitalFromPanels=false;
  // A refused command's words in the open sheet (R2 with A3): they go at the player's next intent, any tap in the sheet
  // or out of it (`calm`); `said` is the last words shown there, which the status line then doesn't repeat
@@ -424,6 +428,37 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   }
   if(!shellRunning){terminal.scene.suspend();terminal.roles.suspend();}
  }
+ function closeShipTravel(){
+  travelFilm?.dispose();travelFilm=null;travelKey=null;travelLastClock=null;
+ }
+ function syncShipTravel(status){
+  if(!travel){closeShipTravel();return;}
+  const measured=shell.layout();
+  if(!measured||measured.stage.width<=0||measured.stage.height<=0){
+   // A mounted film can conceal or freeze at its last size while the stage is collapsed.
+   if(travelFilm&&status!=='live'&&travelKey!==status){
+    travelKey=status;
+    travelFilm.update({status,clock:status==='stale'?travelLastClock:null});
+   }
+   return;
+  }
+  const clock=status==='live'?serverClock.current():null;
+  if(status==='live'){
+   // A stale viewer keeps the drawn frame using the last trusted clock sample.
+   const sampledAt=clock?.now();
+   travelLastClock=Number.isFinite(sampledAt)?{now:()=>sampledAt}:null;
+  }
+  const input={window:travel.window,clock:status==='stale'?travelLastClock:clock,size:measured.stage,
+   safe:{bottom:measured.safe.bottom},state:travel.state,status,reducedMotion:reduced()};
+  const key=JSON.stringify({...input,clock:input.clock!==null});
+  if(key===travelKey)return;
+  travelKey=key;
+  if(travelFilm)travelFilm.update(input);
+  else{
+   travelFilm=mountShipTravel(shell.stage,input);
+   if(!shellRunning)travelFilm.suspend();
+  }
+ }
  function closeVoteCover(){voteCover?.mount.dispose();voteCover=null;}
  function syncVoteCover(result){
   if(voteCover&&voteCover.key!==result?.key)closeVoteCover();
@@ -435,7 +470,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  /** The first tab: Board and Room switch the view on this phone only (today's Board button); it never sends a move. */
  function switchView(){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&!model.action&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;if(model.action)render(controller.getModel());else controller.dismiss();}
  /** The shell's own motion (a toast, a long press) runs only while the page shows and the window has the focus. */
- function syncShellActivity(){const run=shellRuns({visible:document.visibilityState==='visible',blurred});if(run!==shellRunning){shellRunning=run;if(run){shell.resume();part?.mount.resume?.();talkStage?.mount.resume();terminal?.scene.resume();terminal?.roles.resume();}else{shell.suspend();part?.mount.suspend?.();talkStage?.mount.suspend();terminal?.scene.suspend();terminal?.roles.suspend();}}}
+ function syncShellActivity(){const run=shellRuns({visible:document.visibilityState==='visible',blurred});if(run!==shellRunning){shellRunning=run;if(run){shell.resume();part?.mount.resume?.();talkStage?.mount.resume();terminal?.scene.resume();terminal?.roles.resume();travelFilm?.resume();}else{shell.suspend();part?.mount.suspend?.();talkStage?.mount.suspend();terminal?.scene.suspend();terminal?.roles.suspend();travelFilm?.suspend();}}}
  // The room view on a player's phone is the room scene's (design/phone-ui/components/room-scene; the
  // owner, 15 November 2026, for all five rooms). This renderer gives it the room's inputs, sends its taps
  // to the controller and owns its lifecycle; the board view, the capsule and the display stay on paintBoardV2.
@@ -652,11 +687,17 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   decision=matchDecision(model,decisionOpts);
   privatePart=privateMatchPart(model,{...decisionOpts,cardView,cardHidden,successorArt,hospitalBack:hospitalFromPanels});
   const isTerminal=decisionOpts.status==='live'&&!!model.result&&['FINISHED','ABORTED'].includes(model.phase?.kind);
+  travel=shipTravelView(travel,model,decisionOpts.status);
   const voteCoverInput=voteResult(model,decisionOpts);
   const input=shellInput(model,{view:sceneMode,room:currentRoom,food:foodSurface,reducedMotion:reduced(),lastRound,listOpen,closed,flow,promises,windows,decision:privatePart?.frame??decision?.frame,seen:ownSeen,seenVersions});
   const ballotBar=voteCoverInput?.bar??ballotTitle(model,decisionOpts);
   if(ballotBar)input.bar={...input.bar,...ballotBar};
   if(isTerminal){input.edge=true;input.bar=null;input.tabs=null;input.target=null;input.chip=null;}
+  if(travel){
+   input.edge=true;input.tabs=null;input.target=null;input.chip=null;
+   input.bar=shipTravelBar(travel,input.bar,decisionOpts.status);
+   if(!model.recovery&&input.sheet?.kind!=='settings')input.sheet=null;
+  }
   input.sheet=shellHostSheet(input.sheet,hostSheet?.frame()??null);
   // The host sheet's own toast (Copied, a receipt), once, when the game gives none.
   const nextToast=input.toast??hostSheet?.toast?.()??null;if(nextToast)toast=nextToast;
@@ -681,7 +722,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    if(shellSheetEntered(sheetWas,sheetNow)){sheetEntered=true;if(!(at?.isConnected&&shellOpenerKeeps(pressed,held)))focusTitle();}}
   syncShellActivity();syncSheetPart(input.status);syncVoteCover(voteCoverInput);mountSheetBody();
   syncTalkStage(decisionOpts.status);syncTerminal(isTerminal,decisionOpts.status);
-  stage.hidden=isTerminal||!!talkStage;
+  syncShipTravel(decisionOpts.status);
+  stage.hidden=isTerminal||!!talkStage||!!travel;
   // At Actions' After Register the unseen step and checkpoint say its headline, as drawn (A16, the Lead, 17 November).
   const heard=actionsHeard(model,{frame:shellFrame,flow});if(heard){checkpointText=heard;checkpoint.textContent=heard;instruction.textContent=heard;}
   syncRoundStamp(input.status);
@@ -695,12 +737,12 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   root.style.setProperty('--phone-top',`${top}px`);
   // Keep this coordinate-only cache through conceal/reconnect. Fresh phase data or
   // disposal retires it; no people, names, identities or private selections enter it.
-  allLayouts=model.playerCount&&!roomWaitingForLayout?blackoutGeometry.read(model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId:null,()=>phoneLayouts({width:shellBars.size.width,height:shellBars.size.height,top,nav:bottom},model.playerCount)):null;
+  allLayouts=!travel&&model.playerCount&&!roomWaitingForLayout?blackoutGeometry.read(model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId:null,()=>phoneLayouts({width:shellBars.size.width,height:shellBars.size.height,top,nav:bottom},model.playerCount)):null;
   if(allLayouts)root.style.setProperty('--phone-top',`${allLayouts.top}px`);
   layout=allLayouts?.[sceneMode]??null;
   // While the model withholds the room (hidden, or reconnecting) a mounted scene stays and takes only its
   // status: its frame, held through a Blackout window, survives, as the board's coordinate cache does.
-  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||(roomWaitingForLayout&&!!scene)}),nextScene=!['none','dispose'].includes(step);
+  const step=travel?'dispose':roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||(roomWaitingForLayout&&!!scene)}),nextScene=!['none','dispose'].includes(step);
   if(nextScene!==sceneOn){sceneOn=nextScene;retireBoardPaint();if(!sceneOn)closeScene();}
   if(step==='remount'){closeScene();retireBoardPaint();}
   if(step==='status'){const status=roomSceneStatus(model);if(sceneInput!==`viewless:${status}`){sceneInput=`viewless:${status}`;scene.update({status});}}
@@ -717,7 +759,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   }else {frame=null;holder.replaceChildren();}
   const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden]);
   if(key!==uiKey){uiKey=key;renderUI(shellFrame);}renderTargets();
-  rosterText.hidden=foodSurface.exclusive||isTerminal;facts.hidden=isTerminal;
+  rosterText.hidden=foodSurface.exclusive||isTerminal||!!travel;facts.hidden=isTerminal||!!travel;
   // The board scrolls between the shell's bars when it is taller than the stage; no room, figure or
   // fixed-slot coordinate moves for it.
   scrollSpace.style.height=`${layout?.contentHeight??0}px`;
@@ -763,7 +805,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   terminalChanged:paintCurrent,
   settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},
   dispose(){
-   if(disposed)return;disposed=true;stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();disposeRoundStamp();disconnect();
+   if(disposed)return;disposed=true;stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();closeShipTravel();disposeRoundStamp();disconnect();
    blackoutGeometry.clear();if(raf!==null)win.cancelAnimationFrame(raf);disposeCrewMounts(holder);motion.dispose();capsule.dispose();blackout.dispose();films.dispose();rescue.dispose();cinematic.dispose();windows=null;shell.dispose();delete root.dataset.crewArt;root.replaceChildren();
   }};
 }
