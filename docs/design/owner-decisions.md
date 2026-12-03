@@ -14,6 +14,12 @@ The owner's messages are quoted as written.
 
 Applied with the owner's 14 November decision below: Designer is accountable for delivering the working reusable visual component and its assets in `design/`, with a preview using the same source and a concise integration handoff. Sheets and screenshots remain review material, not instructions for Frontend to build a second interface. Frontend connects authorized data, actions, navigation and lifecycle, and returns any source change to Designer. Comparisons remain integration verification rather than a cycle of independently rebuilding and correcting the appearance. The existing phone review gate, privacy boundaries and pinned historical releases remain in force.
 
+## 3 December 2026 — Current development playtest
+
+> currently we just focus on iphone and standard size setting these staff is for later
+
+Use one regular iPhone with the game's Standard text setting for current human playtests. Integration uses the existing 390 × 844 harness preset for that phone. The wider iPhone Max preset, other phone sizes and enlarged-text checks move to a later compatibility pass. Designer can review the integrated flow from the existing Standard-text capture when it represents the current build. [Owner clarification relayed on #222](https://github.com/Amirkianfar66/GameN/issues/222#issuecomment-7376856508)
+
 ## 14 November 2026: live visual review, direct component reuse and two phone sizes
 
 **Recorded by Integration from the owner's later Integration message.** This supersedes conflicting workflow and capture requirements below, including the earlier generated-port allowance.
