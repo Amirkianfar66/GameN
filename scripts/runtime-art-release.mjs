@@ -19,6 +19,8 @@ export const PREGAME_ART_VERSION = 'design-0.8.0';
 export const PREGAME_ART_MANIFEST = 'design/releases/design-0.8.0.json';
 export const FOOD_ART_VERSION = 'design-0.9.0';
 export const FOOD_ART_MANIFEST = 'design/releases/design-0.9.0.json';
+export const CANONICAL_FOOD_ART_VERSION = 'design-0.11.0';
+const CANONICAL_FOOD_ART_MANIFEST_SHA256 = '1cc6a6800ba0b068fa10bc6162c0e19214c2e7eab41eb029d2f1b22991eb6bac';
 export const CREW_CONSUMER_APPROVAL = 'docs/integration/crew-consumer-approval-2026-11-07.json';
 const CREW_CONSUMER_APPROVAL_SHA256 = '8675a1d45cbf55aa69ccc65e18593d28c7ac54282ed52eb5c10e9b70e2c0511e';
 // The release selects this reviewed art set; historical manifests remain immutable.
@@ -108,8 +110,29 @@ for (const [version, release] of Object.entries(releases)) {
 
 /** Build-time only. Match pins name this immutable art set, not the Hosting digest. */
 export function readRuntimeArtRelease(root, version = RUNTIME_ART_VERSION) {
+  if (version === CANONICAL_FOOD_ART_VERSION) return readCanonicalFoodArt(root);
   if (version === ROOM_ART_VERSION) return extendFoodArtWithRooms(root, readRelease(root, FOOD_ART_VERSION, false));
   return readRelease(root, version, false);
+}
+
+function readCanonicalFoodArt(root) {
+  const version = CANONICAL_FOOD_ART_VERSION;
+  const bytes = readFileSync(resolve(root, 'design/releases', version + '.json'));
+  check(sha(bytes) === CANONICAL_FOOD_ART_MANIFEST_SHA256, 'Food surface manifest differs');
+  const child = JSON.parse(bytes);
+  const parent = readRuntimeArtRelease(root, ROOM_ART_VERSION);
+  const registered = PLANET_ART_RELEASES[version];
+  check(child.schema === 'mothership.food-surface-art-release/1' && child.registrationScope === 'source-ports' &&
+    child.manifestVersion === version && child.baseManifest.path === `design/releases/${parent.manifestVersion}.json` &&
+    child.baseManifest.sha256 === parent.manifestSha256 && registered.parent === parent.manifestVersion &&
+    child.component.id === registered.capabilities.foodSurface && parent.roomDrawing === registered.capabilities.roomDrawing &&
+    JSON.stringify(child.gameplayPins) === JSON.stringify(parent.gameplayPins), 'Food surface binding differs');
+  for (const [path, digest] of Object.entries(child.component.sources)) {
+    check(/^design\/phone-ui\/components\/food\/food(?:-[a-z]+)?\.(?:mjs|css)$/.test(path) &&
+      sha(readFileSync(resolve(root, path))) === digest, `Food surface source differs: ${path}`);
+  }
+  return Object.freeze({...parent, manifestVersion: version, manifestSha256: CANONICAL_FOOD_ART_MANIFEST_SHA256,
+    baseManifest: child.baseManifest, foodSurface: child.component});
 }
 
 /** Historical evidence only: never validates or substitutes a current runtime build. */
@@ -260,7 +283,7 @@ export function assertRuntimeArtOutput(manifest, output) {
     ...(manifest.staticAssets ?? []).map(entry => ({...entry, name:entry.url}))];
   for (const entry of entries) {
     check(/^\/art\/(?:planet-library\/)?[a-z0-9.-]+\.(?:css|mp4|webp)$/.test(entry.url) ||
-      [FOOD_ART_VERSION, ROOM_ART_VERSION].includes(manifest.manifestVersion) &&
+      [FOOD_ART_VERSION, ROOM_ART_VERSION, CANONICAL_FOOD_ART_VERSION].includes(manifest.manifestVersion) &&
       /^\/art\/food-supply\/(?:supply-room\.back|operators\/c[1-9]-(?:panel|winch)-(?:alive|out))\.svg$/.test(entry.url), 'invalid publication path');
     check(sha(readFileSync(resolve(output, entry.url.slice(1)))) === entry.sha256, `published output differs: ${entry.name}`);
   }

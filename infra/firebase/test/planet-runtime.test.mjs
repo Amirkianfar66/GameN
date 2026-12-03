@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertPlanetRuntimeEnvironment} from '../dist/planet-runtime.js';
-import {PLANET_PHONE_ENGINE_PROFILE,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_ROOM_DRAWING_ART_VERSION} from '@mothership/contracts';
+import {PLANET_PHONE_ENGINE_PROFILE,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_ROOM_DRAWING_ART_VERSION,PLANET_CANONICAL_FOOD_ART_VERSION} from '@mothership/contracts';
 const emulator={GCLOUD_PROJECT:'demo-mothership',FUNCTIONS_EMULATOR:'true',FIREBASE_AUTH_EMULATOR_HOST:'127.0.0.1:9199',FIRESTORE_EMULATOR_HOST:'127.0.0.1:8180',MOTHERSHIP_FUNCTIONS_EMULATOR_HOST:'127.0.0.1:5101'};
 test('Planet creation is explicitly off by default and independently configures reviewed artwork',()=>{
   assert.equal(assertPlanetRuntimeEnvironment(emulator).creationEnabled,false);
@@ -71,12 +71,14 @@ test('request timing is an independent strict opt-in and leaves match configurat
     MOTHERSHIP_PLANET_REQUEST_TIMING:value}),/Invalid Planet request timing switch/);
 });
 
-test('production selects room drawing artwork only for explicitly configured Food creation', () => {
+test('production selects either room drawing release only for explicitly configured Food creation', () => {
   const production={GCLOUD_PROJECT:'staging-project',MOTHERSHIP_PLANET_CREATION_ENABLED:'true',
     MOTHERSHIP_PLANET_ENGINE_PROFILE:PLANET_FOOD_TASK_ENGINE_PROFILE,MOTHERSHIP_PLANET_SETUP_FLOW_VERSION:'3'};
   const legacy=assertPlanetRuntimeEnvironment({...production,MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION:'design-0.9.0'});
-  const newest={...production,MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION:PLANET_ROOM_DRAWING_ART_VERSION};
-  assert.deepEqual(assertPlanetRuntimeEnvironment(newest),{...legacy,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION});
-  assert.throws(()=>assertPlanetRuntimeEnvironment({...newest,MOTHERSHIP_PLANET_ENGINE_PROFILE:undefined}),/exact Food gameplay tuple/);
-  assert.throws(()=>assertPlanetRuntimeEnvironment({...newest,MOTHERSHIP_PLANET_ENGINE_PROFILE:PLANET_PHONE_ENGINE_PROFILE}),/exact Food gameplay tuple/);
+  for (const assetManifestVersion of [PLANET_ROOM_DRAWING_ART_VERSION,PLANET_CANONICAL_FOOD_ART_VERSION]) {
+    const newest={...production,MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION:assetManifestVersion};
+    assert.deepEqual(assertPlanetRuntimeEnvironment(newest),{...legacy,assetManifestVersion});
+    assert.throws(()=>assertPlanetRuntimeEnvironment({...newest,MOTHERSHIP_PLANET_ENGINE_PROFILE:undefined}),/exact Food gameplay tuple/);
+    assert.throws(()=>assertPlanetRuntimeEnvironment({...newest,MOTHERSHIP_PLANET_ENGINE_PROFILE:PLANET_PHONE_ENGINE_PROFILE}),/exact Food gameplay tuple/);
+  }
 });

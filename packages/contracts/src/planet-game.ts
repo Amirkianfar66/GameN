@@ -38,6 +38,7 @@ export const PLANET_FOOD_TASK_PINS = Object.freeze({
 });
 export const PLANET_FOOD_TASK_ENGINE_PROFILE = 'food-task-1.4' as const;
 export const PLANET_ROOM_DRAWING_ART_VERSION = 'design-0.10.0' as const;
+export const PLANET_CANONICAL_FOOD_ART_VERSION = 'design-0.11.0' as const;
 export type PlanetEngineProfile = typeof PLANET_PHONE_ENGINE_PROFILE | typeof PLANET_BLACKOUT_ENGINE_PROFILE | typeof PLANET_FOOD_TASK_ENGINE_PROFILE;
 
 export function planetPinsForEngineProfile(profile?: PlanetEngineProfile) {
@@ -49,11 +50,12 @@ export function planetPinsForEngineProfile(profile?: PlanetEngineProfile) {
   }
 }
 const assetVersion = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/);
+const foodOnlyArtVersions: readonly string[] = [PLANET_ROOM_DRAWING_ART_VERSION, PLANET_CANONICAL_FOOD_ART_VERSION];
 const pinnedVersions = <E extends string,R extends string,H extends string>(pins:{engineVersion:E;rulesetVersion:R;rulesetHash:H}) => z.strictObject({
   protocolVersion:z.literal(3),engineVersion:z.literal(pins.engineVersion),rulesetVersion:z.literal(pins.rulesetVersion),rulesetHash:z.literal(pins.rulesetHash),assetManifestVersion:assetVersion,
 });
 export const PlanetVersionsSchema = z.union([pinnedVersions(PLANET_FOOD_TASK_PINS),pinnedVersions(PLANET_BLACKOUT_PINS),pinnedVersions(PLANET_PHONE_OFFER_PINS),pinnedVersions(PLANET_GAME_PINS),pinnedVersions(PLANET_SYNC_PINS),pinnedVersions(PLANET_ORIGINAL_PINS)])
-  .refine(v => v.assetManifestVersion !== PLANET_ROOM_DRAWING_ART_VERSION || v.engineVersion === PLANET_FOOD_TASK_PINS.engineVersion,
+  .refine(v => !foodOnlyArtVersions.includes(v.assetManifestVersion) || v.engineVersion === PLANET_FOOD_TASK_PINS.engineVersion,
     'Room drawing artwork requires the exact Food gameplay tuple');
 export type PlanetVersions = z.infer<typeof PlanetVersionsSchema>;
 export const PlanetRoundSchema = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER - 2);

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import {PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
+import {PLANET_CANONICAL_FOOD_ART_VERSION,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_FOOD_TASK_PINS,
+  PLANET_ROOM_DRAWING_ART_VERSION} from '@mothership/contracts';
 import {denied,ok,planetServiceHarness} from './planet-service-helper.mjs';
 import {enterTimedPlanetBoarding} from './planet-timed-reading-helper.mjs';
 
-export const frozenFoodArt='design-0.9.0';
-export const successorFoodArt='design-0.10.0';
+const frozenFoodArt='design-0.9.0';
 
 async function exerciseSavedMatch(store,createdArt,restartedArt){
   const h=await planetServiceHarness({humans:7,store,assetManifestVersion:createdArt,
@@ -60,9 +60,15 @@ async function exerciseSavedMatch(store,createdArt,restartedArt){
 }
 
 export async function verifyFoodArtPinPersistence(store){
-  const frozen=await exerciseSavedMatch(store,frozenFoodArt,successorFoodArt);
-  const successor=await exerciseSavedMatch(store,successorFoodArt,frozenFoodArt);
-  assert.notEqual(frozen.matchId,successor.matchId);
-  assert.deepEqual((await frozen.current()).versions,{...PLANET_FOOD_TASK_PINS,assetManifestVersion:frozenFoodArt});
-  assert.deepEqual((await successor.current()).versions,{...PLANET_FOOD_TASK_PINS,assetManifestVersion:successorFoodArt});
+  const variants=[
+    [frozenFoodArt,PLANET_CANONICAL_FOOD_ART_VERSION],
+    [PLANET_ROOM_DRAWING_ART_VERSION,PLANET_CANONICAL_FOOD_ART_VERSION],
+    [PLANET_CANONICAL_FOOD_ART_VERSION,PLANET_ROOM_DRAWING_ART_VERSION],
+  ];
+  const matches=[];
+  for(const [createdArt,restartedArt] of variants)
+    matches.push({createdArt,match:await exerciseSavedMatch(store,createdArt,restartedArt)});
+  assert.equal(new Set(matches.map(({match})=>match.matchId)).size,variants.length);
+  for(const {createdArt,match} of matches)
+    assert.deepEqual((await match.current()).versions,{...PLANET_FOOD_TASK_PINS,assetManifestVersion:createdArt});
 }
