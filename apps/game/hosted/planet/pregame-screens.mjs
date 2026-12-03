@@ -15,7 +15,7 @@ import {mountRoleStage} from '../../../../design/phone-ui/components/role-stage/
 import {mountBoardingStage} from '../../../../design/phone-ui/components/boarding-stage/boarding-stage.mjs';
 import {mountMenuSpaceFilm} from '../../../../design/menu-space-film/runtime/layer.mjs';
 import {brandSvg} from '../pregame-films/brand/brand.mjs';
-import {createPregameUi,pregameScreen,withheldStatus,menuInput,displayInput,hostSetupInput,hostLobbyInput,joinInput,joinRequest,waitInput,recoverInput,
+import {createPregameUi,pregameScreen,lobbyFilmAllowed,withheldStatus,menuInput,displayInput,hostSetupInput,hostLobbyInput,joinInput,joinRequest,waitInput,recoverInput,
  settleRecovery,charactersInput,roleInput,boardingInput,roomCodeDraft,codeValid} from './pregame-input.mjs';
 // Each component's styles, scoped under its own root (they start with the kit's, and the stages' with the shell's).
 import '../../../../design/phone-ui/components/main-menu/main-menu.css';
@@ -45,7 +45,7 @@ const COPIED_MS=2400;
 export function createPregameScreens(root,{session,preferences,draft,media,hooks}){
  const document=root.ownerDocument,win=document.defaultView,parser=new win.DOMParser();
  const ui=createPregameUi();
- let mounted=null,menuFilm=null,model=null,disposed=false,copyTimer=null,toastSeq=0,blurred=false;
+ let mounted=null,lobbyFilm=null,model=null,disposed=false,copyTimer=null,toastSeq=0,blurred=false;
  const visible=()=>document.visibilityState==='visible'&&!blurred;
  const prefs=()=>preferences.state();
  const rerender=()=>{if(!disposed)hooks.rerender();};
@@ -86,7 +86,6 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
     if(media){
      menu.element.dataset.menuSpaceFilm='';
      menu.element.setAttribute('aria-label','Game N');
-     menuFilm=mountMenuSpaceFilm(menu.hero,media);
     }else win.requestAnimationFrame(()=>{if(!disposed&&mounted?.view===menu)drawHero(menu);});
     return menu;
    },
@@ -131,20 +130,48 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
    input:m=>boardingInput(m,prefs(),{visible:visible(),playing:hooks.boardingPlaying()})},
  };
 
+ function setLobbyFilm(host){
+  if(host){
+   if(!lobbyFilm){lobbyFilm=mountMenuSpaceFilm(host,media);root.dataset.lobbyFilm='';}
+  }else if(lobbyFilm){
+   lobbyFilm.dispose();lobbyFilm=null;delete root.dataset.lobbyFilm;
+  }
+ }
+
+ function mountHost(screen,withFilm){
+  const host=document.createElement('div');host.className='planet-pregame-host';host.dataset.screen=screen;
+  if(!withFilm)setLobbyFilm(null);
+  if(lobbyFilm){
+   // Swap the content only. Reparenting the video can interrupt playback on entry or admission.
+   const previous=root.querySelector(':scope > .planet-pregame-host');
+   if(previous)previous.replaceWith(host);else root.append(host);
+  }else root.replaceChildren(host);
+  if(withFilm)setLobbyFilm(host);
+  return host;
+ }
+
  function unmount(){
   if(!mounted)return;const was=mounted;mounted=null;
-  menuFilm?.dispose();menuFilm=null;
   if(was.screen==='recover')ui.recover.codeLength=0;
-  try{was.view.dispose();}finally{was.host.remove();if(!root.querySelector('.planet-pregame-host'))root.classList.remove('planet-pregame');}
+  try{was.view.dispose();}finally{was.host.remove();}
+ }
+
+ function leave({keepFilm=false}={}){
+  if(!keepFilm&&(mounted||lobbyFilm)){
+   setLobbyFilm(null);
+   root.classList.remove('planet-pregame');
+  }
+  unmount();
  }
 
  function draw(screen,input){
-  const key=`${screen}|${model.matchId??''}|${model.selfSeatId??''}`,inputKey=JSON.stringify(input);
+  const key=`${screen}|${model.matchId??''}|${model.selfSeatId??''}`,inputKey=JSON.stringify(input),withFilm=!!media&&lobbyFilmAllowed(screen,model);
   if(mounted?.key!==key){
-   unmount();root.className='planet-pregame';root.removeAttribute('data-setup-status');root.replaceChildren();
-   const host=document.createElement('div');host.className='planet-pregame-host';host.dataset.screen=screen;root.append(host);
+   unmount();root.className='planet-pregame';root.removeAttribute('data-setup-status');
+   const host=mountHost(screen,withFilm);
    const view=SCREENS[screen].mount(host,input);mounted={key,screen,host,view,inputKey,matchId:model.matchId};return;
   }
+  setLobbyFilm(withFilm?mounted.host:null);
   if(mounted.inputKey!==inputKey){mounted.inputKey=inputKey;mounted.view.update(input);}
  }
 
@@ -170,14 +197,22 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
     const inputKey=JSON.stringify(status);if(mounted.inputKey!==inputKey){mounted.inputKey=inputKey;mounted.view.update(status);}
     return true;
    }
-   unmount();return false;
+   leave({keepFilm:!!media&&lobbyFilmAllowed('display-lobby',model)});return false;
   },
-  syncMenuFilm(allowPlayback){menuFilm?.update({visible:allowPlayback&&visible(),reduced:prefs().reduced});},
+  /** The admitted display uses the app's public lobby content inside the same film host. */
+  setupHost(){
+   if(media&&lobbyFilmAllowed('display-lobby',model)){
+    root.className='planet-setup planet-pregame';
+    return mountHost('display-lobby',true);
+   }
+   root.className='planet-setup';root.replaceChildren();return root;
+  },
+  syncLobbyFilm(allowPlayback){lobbyFilm?.update({visible:allowPlayback&&visible()&&lobbyFilmAllowed(mounted?.screen??'display-lobby',model),reduced:prefs().reduced});},
   get boardingFilm(){return mounted?.screen==='boarding'?mounted.view.film:null;},
   get screen(){return mounted?.screen??null;},
   dispose(){
    if(disposed)return;disposed=true;unsubscribe();win.removeEventListener('blur',onBlur);win.removeEventListener('focus',onFocus);document.removeEventListener('visibilitychange',rerender);
-   if(copyTimer!==null)win.clearTimeout(copyTimer);unmount();
+   if(copyTimer!==null)win.clearTimeout(copyTimer);leave();
   },
  };
 }

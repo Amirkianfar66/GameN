@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {NO_COMMAND_REASON,roundStampInput,createPregameUi,pregameScreen,withheldStatus,busyWith,refusal,menuInput,displayInput,hostSetupInput,lobbyCounts,hostLobbyInput,joinInput,joinRequest,waitInput,
+import {NO_COMMAND_REASON,roundStampInput,createPregameUi,pregameScreen,lobbyFilmAllowed,withheldStatus,busyWith,refusal,menuInput,displayInput,hostSetupInput,lobbyCounts,hostLobbyInput,joinInput,joinRequest,waitInput,
  recoverInput,settleRecovery,charactersInput,roleInput,boardingInput,stageClock,roomCodeDraft,CHARACTERS,MOTION_LOCK_REASON,REGISTERED} from '../hosted/planet/pregame-input.mjs';
 import {createPlanetPreferences} from '../hosted/planet/preferences.mjs';
 import {nextMainMenuInput,MAIN_MENU_DEFAULTS} from '../../../design/phone-ui/components/main-menu/main-menu.mjs';
@@ -70,6 +70,32 @@ test('withheld: hidden is concealed, reconnecting is stale; an authorization err
  assert.equal(withheldStatus(model({status:null}),shown),'stale','a read not yet back is reconnecting, as last seen');
  assert.equal(withheldStatus(model({status:null,connection:'error'}),shown),null);
  assert.equal(withheldStatus(entry(),shown),null);
+});
+
+test('Night Passage follows entry, waiting and the admitted public display lobby',()=>{
+ for(const screen of ['menu','display','host-setup','join','recover'])assert.equal(lobbyFilmAllowed(screen,entry()),true,screen);
+ const pending=entry({matchId:'match-1',pendingAdmission:{kind:'display',roomCode:'K7Q2XM',status:'pending'}});
+ assert.equal(lobbyFilmAllowed('join-wait',pending),true);
+ assert.equal(lobbyFilmAllowed('display-lobby',pending),false);
+ assert.equal(lobbyFilmAllowed('join-wait',model()),true);
+ assert.equal(lobbyFilmAllowed('host-lobby',model({isHost:true,selfSeatId:null})),true);
+ const display=model({selfSeatId:null});
+ assert.equal(lobbyFilmAllowed('display-lobby',display),true);
+ assert.equal(lobbyFilmAllowed('display-lobby',model()),false);
+ assert.equal(lobbyFilmAllowed('display-lobby',{...display,isHost:true}),false);
+ assert.equal(lobbyFilmAllowed('display-lobby',{...display,connection:'stale'}),false);
+});
+
+test('Night Passage ends at server-owned selection even on Recover or a seatless display',()=>{
+ assert.equal(lobbyFilmAllowed('recover',model()),true,'a verified recovery into a lobby keeps the film');
+ for(const status of ['choosing','reading','boarding','running','finished','aborted']){
+  assert.equal(lobbyFilmAllowed('recover',model({status})),false,status);
+  assert.equal(lobbyFilmAllowed('display-lobby',model({status,selfSeatId:null})),false,status);
+ }
+ for(const screen of ['characters','role','boarding',null])assert.equal(lobbyFilmAllowed(screen,model()),false,screen);
+ assert.equal(lobbyFilmAllowed('recover',model({status:null})),false,'the recovered match has no verified stage yet');
+ assert.equal(lobbyFilmAllowed('recover',entry({uncertain:true})),false);
+ assert.equal(lobbyFilmAllowed('join-wait',model({connection:'error'})),false);
 });
 
 test('the menu and Display settings: every choice while the session is free, no offline note (G14), the phone\'s own Reduce Motion as the lock (G9)',()=>{
