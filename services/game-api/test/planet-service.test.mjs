@@ -7,7 +7,10 @@ import {planetServiceHarness,startPlanetHarness,memoryPlanetStore,ok,denied,dige
 
 for(const count of [7,8,9]) {
   test(`${count}: the playing host counts once, chooses a character, and takes their own turn`,async()=>{
-    const h=await planetServiceHarness({count,humans:2,hostPlayerName:'Player 1',setupFlowVersion:3,
+    const store=memoryPlanetStore();
+    // This journey leaves Food unopened. The staging coordinator must be saved without draining any player input.
+    store.nextFoodInboxIntent=async()=>assert.fail('An unopened Food Task cannot have player input');
+    const h=await planetServiceHarness({count,humans:2,store,hostPlayerName:'Player 1',setupFlowVersion:3,
       engineProfile:PLANET_FOOD_TASK_ENGINE_PROFILE,assetManifestVersion:'design-0.10.0',foodAuthorityProfile:PLANET_FOOD_OWNER_INBOX_PROFILE});
     assert.equal((await h.current()).foodAuthorityProfile,PLANET_FOOD_OWNER_INBOX_PROFILE);
     const match={matchId:h.matchId};
