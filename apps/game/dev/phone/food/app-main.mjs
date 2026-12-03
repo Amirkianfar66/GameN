@@ -2,10 +2,25 @@
 globalThis[Symbol.for('mothership:dev-only')]=true;
 // Full native app on explicitly synthetic, typed candidate-engine packets.
 import {mountPlanetApp} from '../../../hosted/planet/app.mjs';
-import {FoodTaskCommandRequestSchema,PlanetCommandRequestSchema} from '@mothership/contracts';
+import {FoodTaskCommandRequestSchema,PlanetCommandRequestSchema,resolvePlanetReleaseCapabilities} from '@mothership/contracts';
 import fixtures from './native-fixtures.json';
 import chromeFixtures from './chrome-fixtures.json';
 const q=new URL(location.href).searchParams,entry=fixtures.cases.find(c=>c.id===q.get('case'))??fixtures.cases[0],copy=v=>structuredClone(v),chromeCase=chromeFixtures.cases.find(c=>c.state===q.get('chromeLifecycle')),config=chromeCase?{initial:chromeCase.initial}:entry.native;
+const foodRelease=q.get('foodRelease')??'design-0.9.0';
+const reviewVersions={...config.initial.value.versions,assetManifestVersion:foodRelease};
+if(!resolvePlanetReleaseCapabilities(reviewVersions)?.food)throw Error('Unknown Food review release');
+// Change only the persisted presentation pin in the synthetic session and its matching views.
+function fixtureRecord(packet){
+ const next=copy(packet),s=next.value;
+ for(const view of [s,s.publicView,s.playerView,s.foodPublicView,s.foodPlayerView]){
+  if(view?.versions?.assetManifestVersion==='design-0.9.0')view.versions.assetManifestVersion=foodRelease;
+ }
+ if(q.get('surface')==='display'){
+  s.admission={requestId:'review-display',kind:'display',status:'admitted'};
+  s.selfSeatId=null;s.playerView=null;s.foodPlayerView=null;
+ }
+ return next;
+}
 const closureMode=q.get('holdClosure')==='1',closureRecordKey='mothership:dev:food-closure-record',closureStoreKey='mothership:dev:food-closure-originals';
 // Opt-in timing gates for the synthetic browser review. No fixture payloads or IDs
 // enter its persisted timing report.
@@ -28,8 +43,8 @@ function openGate(operation){
  return performance.now();
 }
 if(causal==='recovered'){park('foodCommand');park('foodReceipt');}
-let record=copy(config.initial),uid='food-native-app',lost=false,holdCommands=false,readHold=false,finishRefusal=null,fixtureCommandId=null;
-if(closureMode&&sessionStorage.getItem(closureRecordKey))record=JSON.parse(sessionStorage.getItem(closureRecordKey));
+let record=fixtureRecord(config.initial),uid='food-native-app',lost=false,holdCommands=false,readHold=false,finishRefusal=null,fixtureCommandId=null;
+if(closureMode&&sessionStorage.getItem(closureRecordKey))record=fixtureRecord(JSON.parse(sessionStorage.getItem(closureRecordKey)));
 const sent=[],lookups=[],receipts=new Map(),clock={now:()=>record.now},ports={clock,scheduler:{setTimeout:(f,ms)=>setTimeout(f,ms),clearTimeout:h=>clearTimeout(h)},ids:{next:()=>{const id=fixtureCommandId;fixtureCommandId=null;return id??crypto.randomUUID();}},unresolved:memory()};
 function memory(){let value=null;return {load:()=>value,save:v=>{value=v;},clear:()=>{value=null;}};}
 const foodStore=closureMode?{load:()=>sessionStorage.getItem(closureStoreKey),save:v=>sessionStorage.setItem(closureStoreKey,v),clear:()=>sessionStorage.removeItem(closureStoreKey)}:memory();
@@ -57,7 +72,7 @@ const connection={mode:'synthetic',currentUid:()=>uid,signIn:async()=>uid,async 
  }
  if(chromeCase&&request.operation==='command'){
   if(JSON.stringify(PlanetCommandRequestSchema.parse(request.request))!==JSON.stringify(PlanetCommandRequestSchema.parse(chromeCase.pass.request)))throw Error('Physical Pass must send the exact candidate-engine original');
-  record=copy(chromeCase.pass.after);receipts.set(request.request.commandId,copy(chromeCase.pass.receipt));return {ok:true,serverTimeMs:record.now,result:{receipt:copy(chromeCase.pass.receipt)}};
+  record=fixtureRecord(chromeCase.pass.after);receipts.set(request.request.commandId,copy(chromeCase.pass.receipt));return {ok:true,serverTimeMs:record.now,result:{receipt:copy(chromeCase.pass.receipt)}};
  }
  if(request.operation==='foodCommand'){
   if(causal){
@@ -69,7 +84,7 @@ const connection={mode:'synthetic',currentUid:()=>uid,signIn:async()=>uid,async 
   }
   if(chromeCase){
    if(JSON.stringify(FoodTaskCommandRequestSchema.parse(request.request))!==JSON.stringify(FoodTaskCommandRequestSchema.parse(chromeCase.transition.request)))throw Error('Physical request action must send the exact candidate-engine original');
-   record=copy(chromeCase.current);receipts.set(request.request.commandId,copy(chromeCase.transition.receipt));return {ok:true,serverTimeMs:record.now,result:{receipt:copy(chromeCase.transition.receipt)}};
+   record=fixtureRecord(chromeCase.current);receipts.set(request.request.commandId,copy(chromeCase.transition.receipt));return {ok:true,serverTimeMs:record.now,result:{receipt:copy(chromeCase.transition.receipt)}};
   }
   // This explicit synthetic boundary drops originals before any receipt is
   // created. A later exact recovery receipt closes contacts, not their outcomes.
@@ -77,7 +92,7 @@ const connection={mode:'synthetic',currentUid:()=>uid,signIn:async()=>uid,async 
   if(config.pendingHold){
    const expected=request.request.command.input?.edge==='DOWN'?config.pendingHold.down:config.pendingHold.release;
    if(JSON.stringify(FoodTaskCommandRequestSchema.parse(request.request))!==JSON.stringify(FoodTaskCommandRequestSchema.parse(expected.request)))throw Error('Pending Hold must use the exact engine-processed original input');
-   record=copy(request.request.command.input.edge==='DOWN'?config.pendingHold.admitted:config.pendingHold.off);
+   record=fixtureRecord(request.request.command.input.edge==='DOWN'?config.pendingHold.admitted:config.pendingHold.off);
    receipts.set(request.request.commandId,copy(expected.receipt));return {ok:true,serverTimeMs:record.now,result:{receipt:copy(expected.receipt)}};
   }
   const receipt=reply(request.request,config.feedback==='refused'||config.replyClosure?'rejected':'accepted');receipts.set(request.request.commandId,receipt);
@@ -131,7 +146,7 @@ if(config.recovery){
 const applySafe=()=>{const [top,bottom]=(q.get('safe')??'47,34').split(',').map(Number);for(const n of document.querySelectorAll('.planet-food.ph')){n.style.setProperty('--safe-t',`${top}px`);n.style.setProperty('--safe-b',`${bottom}px`);}};
 applySafe();
 if(config.feedback==='refused'){void app.food.press('PANEL_LOCK');for(let i=0;i<10&&!finishRefusal;i++)await Promise.resolve();}
-if(config.next){record=copy(config.next);await app.session.refresh();finishRefusal?.();}
+if(config.next){record=fixtureRecord(config.next);await app.session.refresh();finishRefusal?.();}
 if(config.screen){const action=document.querySelector('.planet-food [data-go="food:tasks"]');if(action)action.click();else{document.querySelector('#planet-nav-actions')?.click();document.querySelector('[data-planet-action="food-tasks"]')?.click();}
  if(config.screen!=='tasks')document.querySelector(`.planet-food [data-go="${config.screen}"]`)?.click();}
 if(config.screen==='partners')document.querySelector('.planet-food [data-partner="seat-3"]')?.click();
@@ -150,7 +165,7 @@ window.foodAppHarness={app,entry,sent,lookups,recoveryTransitions,scope:fixtures
   async stage(id,refresh=true){
    const next=fixtures.cases.find(c=>c.id===id)?.native?.initial;
    if(!next||next.value.matchId!==record.value.matchId||next.value.selfSeatId!==record.value.selfSeatId)throw Error('Wrong causal fixture context');
-   record=copy(next);
+   record=fixtureRecord(next);
    if(closureMode)sessionStorage.setItem(closureRecordKey,JSON.stringify(record));
    if(refresh)await app.session.refresh();
    applySafe();
@@ -158,12 +173,12 @@ window.foodAppHarness={app,entry,sent,lookups,recoveryTransitions,scope:fixtures
  }}:{}),
  prepareChromeAction(){if(!chromeCase)throw Error('Not a closure lifecycle');fixtureCommandId=chromeCase.transition.request.commandId;},
  prepareChromePass(){if(!chromeCase)throw Error('Not a closure lifecycle');fixtureCommandId=chromeCase.pass.request.commandId;},
- async chromeStage(stage){if(!chromeCase||!['current','returned','ownTurn'].includes(stage))throw Error('Not a closure lifecycle stage');record=copy(chromeCase[stage]);await app.session.refresh();applySafe();},
+ async chromeStage(stage){if(!chromeCase||!['current','returned','ownTurn'].includes(stage))throw Error('Not a closure lifecycle stage');record=fixtureRecord(chromeCase[stage]);await app.session.refresh();applySafe();},
  async stageClosureLanded(){
   if(!closureMode)throw Error('Not a synthetic Hold-closure case');
   // Unchanged canonical landed packet, used as a presentation boundary; this
   // does not claim its engine history delivered the deliberately dropped taps.
-  record=copy(fixtures.cases.find(c=>c.id==='food-winch-12').native.initial);
+  record=fixtureRecord(fixtures.cases.find(c=>c.id==='food-winch-12').native.initial);
   sessionStorage.setItem(closureRecordKey,JSON.stringify(record));await app.session.refresh();applySafe();
  },
  async settleClosureReceipt(){

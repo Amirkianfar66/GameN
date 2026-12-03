@@ -613,7 +613,12 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   if(model.food&&!model.concealed&&model.connection==='live'){
    if(foodClock.parentElement!==clockSlot)clockSlot.append(foodClock);
    const doses=model.food.stock.doses;
-   if(doses!==gaugeDoses){foodClock.querySelector('.fs-food')?.remove();foodClock.append(foodGauge(foodUi,doses));gaugeDoses=doses;}
+   if(doses!==gaugeDoses){
+    foodClock.querySelector('.fs-food')?.remove();
+    const gauge=food?.gauge?food.gauge(document,doses):foodGauge(foodUi,doses);
+    if(gauge)foodClock.append(gauge);
+    gaugeDoses=doses;
+   }
   }else if(foodClock.isConnected){foodClock.remove();foodClock.querySelector('.fs-food')?.remove();gaugeDoses=null;}
   offices.textContent=model.dark?'':`Captain ${number(model.offices?.captainSeatId)} · Officer ${number(model.offices?.officerSeatId)}${model.offices?.blockedSeatId?` · Move blocked: ${number(model.offices.blockedSeatId)}`:''}`;
   checkpoint.textContent=model.dark?'Blackout':model.boardLabel??'';
