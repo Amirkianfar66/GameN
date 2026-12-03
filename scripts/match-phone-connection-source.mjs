@@ -6,7 +6,7 @@ import {posix, resolve} from 'node:path';
 export const STEP1_MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/match-phone-screens-source-2026-12-01.json';
 const STEP1_MATCH_PHONE_CONNECTION_SHA256 = '972e2152e98252b5209eb5b8e87aaeae0cbabd575d0fa72170560852bb9b38ac';
 export const MATCH_PHONE_CONNECTION_SOURCE = 'docs/integration/pregame-lobby-film-source-2026-12-03.json';
-const MATCH_PHONE_CONNECTION_SHA256 = 'dfe9c1e1af2508de118415293ca6e8644d94d7263f38331efb600ca563c3cf2b';
+const MATCH_PHONE_CONNECTION_SHA256 = 'd11cf3fc6db3e56e82980d3d950d3e16ab22d3bf5974e4d0b6310a18e3050043';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};

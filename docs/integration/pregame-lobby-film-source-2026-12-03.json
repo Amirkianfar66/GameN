@@ -3,7 +3,7 @@
   "status": "technical-source-registration",
   "baseline": "c1bd3fd06d7189fc3c5531d4a2ecca7ff4f3a682",
   "reviewPullRequest": "https://github.com/Amirkianfar66/GameN/pull/356",
-  "candidateSource": "cd843c8dc1cdfc115d05e7741c38a778f352ab99",
+  "candidateSource": "0268de146ca01aed5608efedf7031133bbd83663",
   "sourceParent": "c1bd3fd06d7189fc3c5531d4a2ecca7ff4f3a682",
   "parentRegistration": {
     "path": "docs/integration/match-phone-screens-source-2026-12-01.json",
@@ -460,8 +460,8 @@
       "bytes": 38600
     },
     "design/menu-space-film/runtime/layer.css": {
-      "sha256": "e682c9549899801c2ddc59a95fd098d83333e62f6a91cebf30e2e78db240031c",
-      "bytes": 3066
+      "sha256": "ea28d48f569e9eaea84732cecccb8f503f20a097b78afc2eb1d0baec2f25680f",
+      "bytes": 3356
     },
     "design/menu-space-film/runtime/layer.mjs": {
       "sha256": "9c9ad5f23f72c5677f09b71c673e2d9c813baaa06ebc0d7be8942b5c6ce0ad40",
@@ -1101,6 +1101,10 @@
       "sha256": "ddc01cb2d17880b90e9e09be12019065f40d9afba64937e491d133efeef279bf",
       "bytes": 28680
     },
+    "docs/integration/match-phone-predecessors/e682c9549899801c2ddc59a95fd098d83333e62f6a91cebf30e2e78db240031c": {
+      "sha256": "e682c9549899801c2ddc59a95fd098d83333e62f6a91cebf30e2e78db240031c",
+      "bytes": 3066
+    },
     "docs/integration/match-phone-predecessors/e9850f1162d81263aa71caddfa1af0fa0712d7910afab0928caf5a726fdc997a": {
       "sha256": "e9850f1162d81263aa71caddfa1af0fa0712d7910afab0928caf5a726fdc997a",
       "bytes": 10726
@@ -1496,7 +1500,7 @@
   },
   "lobbyFilm": {
     "previousRelease": "c1bd3fd06d7189fc3c5531d4a2ecca7ff4f3a682",
-    "designerSource": "a9d27304336f090507980119e3777134af526f05",
+    "designerSource": "07e17b6ca3cdfd81e4a3402bae1433244de1c707",
     "frontendSource": "d4b920725ff962de67be00078496024a7a11dfcb",
     "ownerDecision": "docs/design/owner-decisions.md",
     "revisedInputs": {
@@ -1540,6 +1544,12 @@
           "bytes": 1652
         },
         "current": {
+          "sha256": "ea28d48f569e9eaea84732cecccb8f503f20a097b78afc2eb1d0baec2f25680f",
+          "bytes": 3356
+        },
+        "stagingPredecessor": {
+          "commit": "49b8333ddc2dad9d13f84620ad21ec9c88170fc5",
+          "path": "docs/integration/match-phone-predecessors/e682c9549899801c2ddc59a95fd098d83333e62f6a91cebf30e2e78db240031c",
           "sha256": "e682c9549899801c2ddc59a95fd098d83333e62f6a91cebf30e2e78db240031c",
           "bytes": 3066
         }
