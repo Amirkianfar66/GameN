@@ -32,7 +32,7 @@ export interface PlanetSessionModel {
  readonly members:PlanetSessionSnapshot['members'];readonly pendingAdmissions:PlanetSessionSnapshot['pendingAdmissions'];
  /** Admitted setup metadata and the existing synchronized display clock; neither grants start authority. */
  readonly setup:PlanetSessionSnapshot['setup'];readonly setupFlowVersion:NonNullable<PlanetSessionSnapshot['setupFlowVersion']>|null;readonly setupClock:ClockReading;
- readonly remainingMs:number|null;readonly canChoose:boolean;readonly canReady:boolean;readonly canReturnToLobby:boolean;readonly busy:boolean;readonly uncertain:boolean;
+ readonly remainingMs:number|null;readonly choosingClosed:boolean;readonly canChoose:boolean;readonly canReady:boolean;readonly canReturnToLobby:boolean;readonly busy:boolean;readonly uncertain:boolean;
  readonly ownRole:PlanetSessionSnapshot['privateRole'];readonly recoveryCode:string|null;
  /** A registered request is context for waiting, never evidence of admission. */
  readonly pendingAdmission:Readonly<{kind:'player'|'display';roomCode:string;status:NonNullable<PlanetSessionSnapshot['admission']>['status']|null}>|null;
@@ -94,6 +94,8 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  let busy=false,uncertain=false,pending:PlanetServiceRequest|null=null,code:string|null=null,message:string|null=null,connectionState:PlanetSessionModel['connection']='connecting';
  let poll:unknown=null,ticker:unknown=null,refreshing:Promise<void>|null=null,generation=0,started=false;
  type ReadScope={uid:string|null;matchId:string;generation:number};
+ type ChoosingEnd=ReadScope&{seatId:string;setupId:string;endsAt:number;pending:boolean};
+ let choosingEnd:ChoosingEnd|null=null;
  let refreshQueued:ReadScope|null=null,snapshotServerTimeMs:number|null=null,lastFoodReadAt=-Infinity,heartbeat:unknown=null,heartbeating=false;
  let foodScope:PlanetFoodStreamScope|null=null,foodWatch:FoodWatch|null=null,foodReconnect:unknown=null;
  let foodStreamUsed=false,foodStreamDenied=false;
@@ -115,28 +117,47 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  });
  const auth=()=>uid!==null&&connection.currentUid()===uid;
  const matchesReadScope=(scope:ReadScope)=>scope.uid===uid&&scope.matchId===matchId&&scope.generation===generation;
- const needsFreshRead=()=>refreshQueued!==null&&matchesReadScope(refreshQueued)&&visible&&!disposed&&auth();
  const live=()=>visible&&fresh&&auth();
  const standingMatches=(s:PlanetSessionSnapshot)=>join===null||s.matchId===join.matchId&&s.roomCode===join.roomCode&&s.admission?.requestId===join.requestId&&s.admission.kind===join.kind;
  const knownAdmitted=()=>!!snapshot&&standingMatches(snapshot)&&(snapshot.admission===null?snapshot.isHost||snapshot.selfSeatId!==null:snapshot.admission.status==='admitted'&&(snapshot.admission.kind==='display'?snapshot.selfSeatId===null:snapshot.selfSeatId!==null));
  const admitted=()=>live()&&knownAdmitted();
+ const matchesChoosingEnd=(end:ChoosingEnd)=>matchesReadScope(end)&&snapshot?.status==='choosing'
+  &&snapshot.selfSeatId===end.seatId&&snapshot.setup?.id===end.setupId&&snapshot.setup.endsAt===end.endsAt;
+ const needsChoosingEndRead=()=>choosingEnd?.pending===true&&matchesChoosingEnd(choosingEnd)&&admitted();
+ const needsFreshRead=()=>visible&&!disposed&&auth()&&(refreshQueued!==null&&matchesReadScope(refreshQueued)||needsChoosingEndRead());
  function canReturnToLobby(){
   if(!admitted()||!snapshot||!['finished','aborted'].includes(snapshot.status)||busy||uncertain||pending!==null)return false;
   try{return stores.requests.load()===null&&ports.unresolved.load()===null;}catch{return false;}
  }
  function getModel():PlanetSessionModel{
   const s=admitted()?snapshot:null,t=clock.read(),remaining=s?.setup&&t.status==='synced'?s.setup.endsAt-t.serverNowMs:null;
+  const choosingClosed=s?.status==='choosing'&&s.setup!==null&&snapshotServerTimeMs!==null&&snapshotServerTimeMs>=s.setup.endsAt;
   const own=s?.members.find(m=>m.seatId===s.selfSeatId);
+  const startedAt=s?.setup?.startedAt;
+  // A verified reading snapshot stamped at or after the start also establishes that the card's interval is open.
+  const readingStarted=s?.setupFlowVersion!==3||t.status==='synced'&&startedAt!==undefined
+   &&(snapshotServerTimeMs!==null&&snapshotServerTimeMs>=startedAt||t.serverNowMs-t.uncertaintyMs>=startedAt);
   const publicPhase=s?.publicView?.phase,seatPhase=s?.playerView?.phase;
   const matchPhase=s?.selfSeatId?(publicPhase?.id===seatPhase?.id&&publicPhase?.kind===seatPhase?.kind?seatPhase:null):publicPhase;
   return {mode:connection.mode,connection:connectionState,message,matchId,matchViewKind:matchPhase?.kind??null,versions:s?.versions??null,roomCode:s?.roomCode??null,status:s?.status??null,isHost:s?.isHost??false,selfSeatId:s?.selfSeatId??null,playerCount:s?.playerCount??null,
-   members:s?.members??[],pendingAdmissions:s?.isHost?s.pendingAdmissions:[],setup:s?.setup??null,setupFlowVersion:s?.setupFlowVersion??null,setupClock:admitted()?t:{status:'unsynced'},remainingMs:remaining===null?null:Math.max(0,remaining),
-   canChoose:!!s&&s.status==='choosing'&&!!own&&t.status==='synced'&&remaining!==null&&remaining>t.uncertaintyMs&&!busy&&!uncertain,
+   members:s?.members??[],pendingAdmissions:s?.isHost?s.pendingAdmissions:[],setup:s?.setup??null,setupFlowVersion:s?.setupFlowVersion??null,setupClock:admitted()?t:{status:'unsynced'},remainingMs:choosingClosed?0:remaining===null?null:Math.max(0,remaining),choosingClosed,
+   canChoose:!!s&&s.status==='choosing'&&!choosingClosed&&!!own&&t.status==='synced'&&remaining!==null&&remaining>t.uncertaintyMs&&!busy&&!uncertain,
    canReady:!!s&&s.status==='reading'&&!!own&&!own.ready&&t.status==='synced'&&remaining!==null&&remaining<=-t.uncertaintyMs&&!busy&&!uncertain,
-   canReturnToLobby:canReturnToLobby(),busy,uncertain,ownRole:s?.status==='reading'&&revealed&&!own?.ready&&(s.setupFlowVersion!==3||t.status==='synced'&&s.setup?.startedAt!==undefined&&t.serverNowMs-t.uncertaintyMs>=s.setup.startedAt)?s.privateRole:null,recoveryCode:s?code:null,
+   canReturnToLobby:canReturnToLobby(),busy,uncertain,ownRole:s?.status==='reading'&&revealed&&!own?.ready&&readingStarted?s.privateRole:null,recoveryCode:s?code:null,
    pendingAdmission:visible&&auth()&&join&&!knownAdmitted()?{kind:join.kind,roomCode:join.roomCode,status:snapshot&&standingMatches(snapshot)?snapshot.admission?.status??null:null}:null};
  }
- function emit(){if(disposed)return;const model=getModel();for(const listener of listeners)listener(model);}
+ function emit(){
+  if(disposed)return;
+  const model=getModel();
+  let readAtDeadline=false;
+  if(model.status==='choosing'&&model.connection==='live'&&model.remainingMs===0&&model.matchId&&model.selfSeatId&&model.setup
+   &&(!choosingEnd||!matchesChoosingEnd(choosingEnd))){
+   choosingEnd={uid,matchId:model.matchId,generation,seatId:model.selfSeatId,setupId:model.setup.id,endsAt:model.setup.endsAt,pending:true};
+   readAtDeadline=true;
+  }
+  for(const listener of listeners)listener(model);
+  if(readAtDeadline&&!disposed&&needsChoosingEndRead())void refresh();
+ }
  function conceal(text:string,error=false){fresh=false;revealed=false;code=null;message=text;connectionState=error?'error':'stale';for(const feed of feeds)feed.error(error?'authorization':'network');emit();}
  function offeredFoodScope(next:PlanetSessionSnapshot):PlanetFoodStreamScope|null{
   const offer=next.foodStream,own=next.foodPlayerView,task=own?.participantTask,step=next.foodPublicView?.step;
@@ -176,7 +197,12 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
     const next={startedAt:ports.clock.now(),receivedAt:0,uid,matchId:input.matchId,generation,promise:Promise.resolve(null) as Promise<unknown>};
     next.promise=Promise.resolve().then(()=>{
      // Only a newly dispatched read in this scope satisfies the queued refresh.
-     if(matchesReadScope(next)&&needsFreshRead())refreshQueued=null;
+     if(matchesReadScope(next)&&visible&&!disposed&&auth()){
+      if(refreshQueued&&matchesReadScope(refreshQueued))refreshQueued=null;
+      // An older request can satisfy the transition by delivering reading. If it still delivers
+      // this choosing window, the refresh loop dispatches one follow-up and consumes the signal here.
+      if(choosingEnd&&needsChoosingEndRead())choosingEnd.pending=false;
+     }
      return connection.request(input);
     }).then(value=>{next.receivedAt=ports.clock.now();return value;}).finally(()=>{
      if(readFlight===next){readFlight=null;resumeQueuedRead();}
@@ -432,9 +458,16 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   if(foodScope){openFoodDelivery();return;}
   if(afterCurrent&&matchId!==null&&visible&&!disposed&&auth())refreshQueued={uid,matchId,generation};
   if(refreshing)return refreshing;
+  const choosingPoll=needsChoosingEndRead()?poll:null;
   refreshing=(async()=>{
    do{await read();}while(!readFlight&&needsFreshRead());
-  })().finally(()=>{refreshing=null;if(!resumeQueuedRead())schedule();});
+  })().finally(()=>{
+   refreshing=null;
+   if(resumeQueuedRead())return;
+   // An early read that still sees choosing must not push back an already scheduled poll.
+   if(choosingPoll!==null&&poll===choosingPoll&&choosingEnd&&matchesChoosingEnd(choosingEnd)&&admitted())return;
+   schedule();
+  });
   return refreshing;
  }
  const foodAway=()=>{const f=snapshot?.foodPublicView,t=clock.read();return planetHasFood(snapshot?.versions)&&f?.step?.kind==='AWAY'&&(t.status!=='synced'||t.serverNowMs<f.step.returnsAt);};

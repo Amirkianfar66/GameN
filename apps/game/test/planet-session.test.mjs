@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {setImmediate as settle} from 'node:timers/promises';
 import {createPlanetSession,readPlanetServiceAnswer} from '../dist/index.js';
 import {sessionScenario} from '../dev/planet/scenarios.mjs';
 import {rig} from './planet-support.mjs';
@@ -63,6 +64,132 @@ test('30-second character choice expires without a client-side role deal or auto
  const r=sessionRig('choosing');await r.session.start('planet-local');assert.equal(r.session.getModel().canChoose,true);await r.session.operate({operation:'chooseCharacter',matchId:'planet-local',characterId:'c6'});
  await r.advance(30001);await r.session.refresh();assert.equal(r.session.getModel().canChoose,false);assert.equal(r.session.getModel().status,'choosing');assert.equal(r.session.getModel().ownRole,null);assert.equal(r.requests.some(x=>x.operation==='ready'),false);r.session.dispose();
 });
+function selectionRig(endsAt=1250){
+ const r=sessionRig('choosing');
+ r.value.setupFlowVersion=3;r.value.setup.endsAt=endsAt;
+ return r;
+}
+function readingAt(startedAt){
+ const reading=sessionScenario('reading');
+ reading.setupFlowVersion=3;
+ reading.setup={id:'timed-reading',startedAt,roleFilmStartsAt:startedAt+20000,endsAt:startedAt+30000};
+ return reading;
+}
+function holdNextRead(r){
+ const request=r.connection.request;
+ let release;
+ const held=new Promise(resolve=>{release=resolve;});
+ r.connection.request=async input=>{
+  r.connection.request=request;
+  const response=await request(input);
+  return (await held)??response;
+ };
+ return release;
+}
+
+test('the first visible choosing zero reads immediately and renders the authorized timed role',async t=>{
+ const r=selectionRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');await r.advance(249);
+ assert.equal(r.session.getModel().remainingMs,1);
+ assert.equal(r.requests.length,1);
+ r.value=readingAt(1250);
+ const frames=[];
+ r.session.subscribe(({status,remainingMs,choosingClosed,ownRole})=>frames.push([status,remainingMs,choosingClosed,ownRole?.role??null]));
+ await r.advance(1);await settle();
+ assert.deepEqual(frames,[['choosing',1,false,null],['choosing',0,false,null],['reading',30000,false,'Hacker']]);
+ assert.deepEqual(r.requests.map(q=>q.operation),['read','read']);
+ assert.deepEqual(r.session.getModel().setup,r.value.setup);
+ assert.equal(r.session.getModel().canReady,false);
+});
+
+test('an older choosing reply queues one deadline read, then an expired server window returns to normal polling',async t=>{
+ const r=selectionRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');await r.advance(200);
+ const release=holdNextRead(r),olderRead=r.session.refresh();await settle();
+ await r.advance(50);await settle();
+ assert.equal(r.session.getModel().remainingMs,0);
+ assert.equal(r.session.getModel().ownRole,null);
+ assert.equal(r.session.getModel().choosingClosed,false);
+ assert.equal(r.requests.length,2,'no parallel read while the older reply is pending');
+ release();await olderRead;
+ assert.equal(r.requests.length,3,'one fresh read follows the older choosing reply');
+ assert.equal(r.session.getModel().status,'choosing');
+ assert.equal(r.session.getModel().ownRole,null);
+ assert.equal(r.session.getModel().canChoose,false);
+ assert.equal(r.session.getModel().choosingClosed,true);
+ await r.advance(1999);await settle();
+ assert.equal(r.requests.length,3,'expired display ticks do not enqueue more reads');
+ r.value=readingAt(3250);
+ await r.advance(1);await settle();
+ assert.deepEqual(r.requests.map(q=>q.operation),['read','read','read','read']);
+ assert.equal(r.session.getModel().ownRole.role,'Hacker');
+});
+
+test('the early deadline read preserves an already scheduled poll while the server is still choosing',async t=>{
+ const r=selectionRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ await r.advance(250);await settle();
+ assert.equal(r.requests.length,2);
+ assert.equal(r.session.getModel().choosingClosed,true);
+ await r.advance(1749);await settle();
+ assert.equal(r.requests.length,2);
+ r.value=readingAt(3000);
+ await r.advance(1);await settle();
+ assert.equal(r.requests.length,3);
+ assert.equal(r.session.getModel().ownRole.role,'Hacker');
+});
+
+test('an in-flight read that already delivers the role cancels the queued choosing refresh',async t=>{
+ const r=selectionRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');await r.advance(200);
+ const release=holdNextRead(r),olderRead=r.session.refresh();await settle();
+ await r.advance(50);
+ assert.equal(r.session.getModel().remainingMs,0);
+ r.value=readingAt(1250);
+ release({ok:true,serverTimeMs:1250,result:r.value});await olderRead;
+ assert.equal(r.session.getModel().ownRole.role,'Hacker');
+ assert.equal(r.requests.length,2);
+});
+
+test('a different choosing phase or signed-in identity cannot inherit a pending deadline refresh',async t=>{
+ for(const change of ['phase','identity']){
+  const r=selectionRig();t.after(()=>r.session.dispose());
+  await r.session.start('planet-local');await r.advance(200);
+  const release=holdNextRead(r),olderRead=r.session.refresh();await settle();
+  await r.advance(50);
+  assert.equal(r.session.getModel().remainingMs,0);
+  if(change==='phase'){
+   r.value.setup={id:'another-choosing',endsAt:31250};
+   release({ok:true,serverTimeMs:1250,result:r.value});
+  }else{
+   r.setUid('different-uid');
+   release({ok:true,serverTimeMs:1250,result:readingAt(1250)});
+  }
+  await olderRead;
+  assert.equal(r.requests.length,2,change);
+  assert.equal(r.session.getModel().ownRole,null);
+  assert.equal(r.session.getModel().setup?.id,change==='phase'?'another-choosing':undefined);
+ }
+});
+
+test('the reading response proves the card start even when the synchronized clock lower bound lags',async t=>{
+ const r=selectionRig(1280);t.after(()=>r.session.dispose());
+ const initial=holdNextRead(r),starting=r.session.start('planet-local');await settle();
+ await r.advance(30);
+ initial({ok:true,serverTimeMs:1015,result:r.value});await starting;
+ const release=holdNextRead(r);
+ await r.advance(250);await settle();
+ assert.equal(r.requests.length,2);
+ await r.advance(40);
+ r.value=readingAt(1320);
+ release({ok:true,serverTimeMs:1320,result:r.value});await settle();
+ const model=r.session.getModel();
+ assert.ok(model.setupClock.serverNowMs-model.setupClock.uncertaintyMs<model.setup.startedAt);
+ assert.equal(model.ownRole.role,'Hacker');
+ assert.equal(model.remainingMs,30000);
+ assert.deepEqual(model.setup,r.value.setup);
+});
+
 test('hide immediately removes role, identity and recovery secret; foreground requires a fresh read',async()=>{
  const r=sessionRig();await r.session.start('planet-local');r.session.revealRole(true);assert.ok(r.session.getModel().ownRole);r.session.setVisible(false);assert.equal(r.session.getModel().ownRole,null);assert.deepEqual(r.session.getModel().members,[]);
  r.session.setVisible(true);await r.session.refresh();assert.equal(r.session.getModel().ownRole,null);r.session.dispose();

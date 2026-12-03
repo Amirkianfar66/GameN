@@ -4,11 +4,12 @@
 // map the session's model, and this phone's own drafts, to each component's input. They decide no rule: every
 // availability is the session's (`busy`, `canChoose`, `canReady`, the connection) or today's own arithmetic
 // moved here unchanged (the bot range and Start's seats to fill, G2). Where the model gives nothing (a team mix,
-// a refusal code, a recovery code's length, a closed flag), the input says nothing (G1, G3–G5). Where the game has
+// a refusal code, a recovery code's length), the input says nothing (G1, G3–G5). Where the game has
 // no command (leaving a lobby, withdrawing a request), the control is drawn unavailable with NO_COMMAND's words (G6).
 import {CREW_NAME_MAX_LENGTH,CrewDisplayNameSchema} from '@mothership/contracts';
 import {planetRoleLook} from '@mothership/presentation';
 import {CREW} from '../crew-drawing/crew.mjs';
+import {CHOOSE_WORDS} from '../../../../design/phone-ui/components/character-select/character-select.mjs';
 
 /** The screens this connection draws; any other state keeps the app's own view. */
 export const PREGAME_SCREENS=Object.freeze(['menu','display','host-setup','host-lobby','join','join-wait','recover','characters','role','boarding']);
@@ -213,10 +214,12 @@ export function charactersInput(model,ui,prefs,{visible}){
  const self=own(model),holders={},status=stageStatus(model,{visible});
  for(const member of model.members)if(member.seatId!==model.selfSeatId&&member.characterId)holders[member.characterId]=seatNumber(member.seatId);
  const saving=busyWith(model,ui,'chooseCharacter')&&ui.choosing?{id:ui.choosing,state:'saving'}:null;
+ const deadline=status==='live'&&model.status==='choosing'&&model.remainingMs===0?model.setup:null;
  const declined=status==='live'?refusal(model,ui,'chooseCharacter'):null;
- const toast=declined?{id:`choose-character-${ui.operationAttempt}`,text:declined,icon:'info'}:null;
+ const toast=deadline?{id:`choose-ended-${deadline.id}-${deadline.endsAt}`,text:CHOOSE_WORDS.closed,icon:'info'}:
+  declined?{id:`choose-character-${ui.operationAttempt}`,text:declined,icon:'info'}:null;
  return {status,viewer:model.selfSeatId,versions:model.versions,characters:CHARACTERS,holders,toast,
-  timer:Number.isFinite(model.remainingMs)?{remainingMs:model.remainingMs}:null,closed:false,
+  timer:Number.isFinite(model.remainingMs)?{remainingMs:model.remainingMs}:null,closed:status==='live'&&model.choosingClosed===true,
   mine:saving??(self?.characterId?{id:self.characterId,state:'confirmed'}:null),choose:control(model.canChoose),reducedMotion:prefs.reduced};
 }
 
