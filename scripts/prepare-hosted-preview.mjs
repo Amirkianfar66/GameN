@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { build } from 'vite';
 import { createHostedPreviewHeaders } from './hosted-preview-policy.mjs';
+import { assertStagingMenuMedia, menuMediaRangeHeaders } from './pregame-menu-media.mjs';
 import { assertRuntimeArtOutput } from './runtime-art-release.mjs';
 import { readHostedArtReleases } from './hosted-art-releases.mjs';
 import { readHostedConfiguration } from '../apps/game/dist/browser/hosted-config.js';
@@ -41,6 +42,7 @@ async function scan(directory) {
   }
 }
 await scan(output);
+assertStagingMenuMedia(config.projectId, files);
 files.sort((a, b) => a.path.localeCompare(b.path));
 const digest = createHash('sha256').update(JSON.stringify(files)).digest('hex');
 const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
@@ -58,7 +60,7 @@ const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
     { source: '/development/design-studio{,/**}', destination: '/development/design-studio/index.html' },
   ],
   ignore: ['firebase.json', '**/.*', '**/node_modules/**'],
-  headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId) }],
+  headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId) }, ...menuMediaRangeHeaders(files)],
 } };
 await writeFile(join(root, 'dist/firebase-hosting.json'), JSON.stringify(hosting, null, 2) + '\n');
 console.log(JSON.stringify({ ...release, files: files.length, deployment: 'not performed', configFile: 'dist/firebase-hosting.json' }, null, 2));
