@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {test} from 'node:test';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {deleteApp,initializeApp} from 'firebase-admin/app';
@@ -70,7 +70,7 @@ test('normal Food JOIN starts the private inbox owner through the real trigger a
     assert.equal(route.closedAt,null);
     assert.equal((await saved('session/'+matchId)).foodAuthorityProfile,PLANET_FOOD_OWNER_INBOX_PROFILE);
     // Do not send READ or heartbeat traffic until the boot owner is observed.
-    // This proves JOIN's committed wake reached the real trigger and task path.
+    // The creation trigger and the queued copy may contend for the same owner.
     const scoped=foodInboxScopeKey(route.scope);
     const first=await until(()=>saved('foodInboxOwner/'+scoped),'private boot owner',8_000,75);
     assert.equal(first.epoch,1);
@@ -92,6 +92,11 @@ test('normal Food JOIN starts the private inbox owner through the real trigger a
     });
     assert.deepEqual(renewed,[{renewed:true},{renewed:true}]);
     assert.equal((await saved('foodInboxOwner/'+scoped)).epoch,1);
+    // Unlike the bootstrap, this generation's watchdog is handled only by the
+    // queued task. Its handled record proves the private fallback still runs.
+    const watchdogId=createHash('sha256').update(JSON.stringify([scoped,'owner-expiry:'+first.id,first.expiresAt])).digest('hex');
+    await until(async()=>(await saved('foodInboxWake/'+watchdogId))?.status==='handled',
+      'queued Food watchdog callback',25_000,250);
   }finally{
     if(matchId){try{await invoke(host,operation('abort',{matchId}));}catch{/* Preserve the original failure. */}}
     await db.terminate();

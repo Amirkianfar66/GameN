@@ -1392,7 +1392,10 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
   }
   return {tryHandle,tryRunDeadline,runBots,schedule,deliveryFence,watchOwner,
     runFoodInbox:(wake:PlanetFoodInboxWake)=>inboxPorts().worker.runFoodInbox(wake),
-    dispatchFoodInboxWake:(id:string,enqueue:EnqueuePlanetFoodInboxWake)=>inboxPorts().inbox.dispatch(id,enqueue),
+    dispatchFoodInboxWake:(id:string,enqueue:EnqueuePlanetFoodInboxWake)=>{
+      const {inbox,worker}=inboxPorts();
+      return inbox.dispatch(id,enqueue,worker.runFoodInbox);
+    },
     repairFoodInboxWakes:(enqueue:EnqueuePlanetFoodInboxWake)=>inboxPorts().worker.repairWakes(enqueue),
   };
 }

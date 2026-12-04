@@ -110,10 +110,9 @@ export function createPlanetFoodInbox(store:PlanetPersistence,clock:()=>number=D
     tx.create(progressKey(scopeKey,intent.id),result);
     tx.foodInboxIndex.delete(scopeKey,intent.id);
   }
-  async function dispatch(id:string,enqueue:EnqueuePlanetFoodInboxWake):Promise<boolean>{
-    const path=wakeKey(id),stored=await read(tx=>tx.get<StoredWake>(path));
-    if(!stored||stored.status!=='pending')return false;
-    if(stored.wake.id!==id)throw new Error('Food inbox wake identity mismatch');
+  async function enqueuePending(stored:StoredWake,enqueue:EnqueuePlanetFoodInboxWake):Promise<boolean>{
+    if(stored.status!=='pending')return false;
+    const path=wakeKey(stored.wake.id);
     // A missing or inconclusive external acknowledgement leaves a durable wake.
     await enqueue(stored.wake);
     await store.transaction(async tx=>{
@@ -123,6 +122,20 @@ export function createPlanetFoodInbox(store:PlanetPersistence,clock:()=>number=D
       tx.set(path,{...current,status:'dispatched',...(recoverAt===null?{}:{recoverAt})} satisfies StoredWake);
     });
     return true;
+  }
+  async function dispatch(id:string,enqueue:EnqueuePlanetFoodInboxWake,
+    startBootstrap?:(wake:PlanetFoodInboxWake)=>Promise<void>):Promise<boolean>{
+    const stored=await read(tx=>tx.get<StoredWake>(wakeKey(id)));
+    if(!stored||stored.status==='handled')return false;
+    if(stored.wake.id!==id)throw new Error('Food inbox wake identity mismatch');
+    const queued=enqueuePending(stored,enqueue);
+    if(stored.bootstrap!==true||!startBootstrap)return queued;
+    // The creation trigger and the queued callback compete for the same atomic
+    // bootstrap claim. Retain the queue for recovery even if its delivery is late.
+    const [delivery,owner]=await Promise.allSettled([queued,startBootstrap(stored.wake)]);
+    if(delivery.status==='rejected')throw delivery.reason;
+    if(owner.status==='rejected')throw owner.reason;
+    return delivery.value;
   }
   async function repair(enqueue:EnqueuePlanetFoodInboxWake,
     canRecover:(tx:PlanetReadTransaction,stored:StoredWake)=>Promise<boolean>):Promise<{dispatched:number;failed:number}>{
