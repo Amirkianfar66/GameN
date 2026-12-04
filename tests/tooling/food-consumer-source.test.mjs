@@ -9,7 +9,7 @@ import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, acceptsFoodConsumerSource,
 import {FOOD_STATIC_ART} from '../../scripts/food-supply-art.mjs';
 import {readRuntimeArtRelease} from '../../scripts/runtime-art-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
-import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, HOST_MENU_SOURCE, CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
+import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, HOST_MENU_SOURCE, CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
 import {prototypeReferences, readDrawingPolicy} from '../../design/tools/lib/drawing-port-fence.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -99,7 +99,7 @@ test('a changed component, adapter, predecessor, report or registration invalida
   assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
   for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
     'apps/game/src/planet/food.ts', 'infra/firebase/src/planet-runtime.ts', FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE,
-    CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, 'apps/game/hosted/planet/pregame-input.mjs', 'apps/game/src/planet/session.ts',
+    CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, 'apps/game/hosted/planet/pregame-input.mjs', 'apps/game/src/planet/session.ts',
     connection.files['apps/game/src/planet/session.ts'].previous.path,
     HOST_MENU_SOURCE, 'apps/game/src/planet/controller.ts', connection.files['apps/game/src/planet/controller.ts'].previous.path,
     'apps/game/hosted/planet/pregame-screens.mjs', 'packages/contracts/src/planet-service.ts', 'services/game-api/src/planet-game.ts',
