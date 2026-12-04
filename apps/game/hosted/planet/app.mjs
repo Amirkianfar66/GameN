@@ -7,6 +7,7 @@ import {roomArtFor} from './room-scene-input.mjs';
 import {createPlanetLibraryAssets} from './art.mjs';
 import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 import {mountPregamePresentation} from './pregame.mjs';
+import {mountRoleStory} from './role-story.mjs';
 import {createPlanetPreferences} from './preferences.mjs';
 import {PREGAME_MEDIA} from './pregame-media.mjs';
 import {mountLobbyMusic} from './lobby-music.mjs';
@@ -68,8 +69,13 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   rerender:()=>{sessionKey=null;if(model)render(session.getModel());},
   boardingPlaying:()=>pregame.sample()?.kind==='boarding',
   skipBoarding:()=>presentation.skipBoarding(),
+  roleStoryState:()=>roleStory.state(pregame.story()?.key),
+  skipRoleStory:()=>{pregame.skipStory();roleStory.sync();},
   // As today's recovery form did: no role film replays for a recovered seat.
-  beforeRecover:()=>{pregame.suppressRolePlayback();presentation.clear();}}});
+  beforeRecover:()=>{pregame.suppressRolePlayback();roleStory.clear();presentation.clear();}}});
+ const roleStory=mountRoleStory(document,{sample:pregame.story,slot:()=>screens.roleFilm,
+  reduced:()=>preferences.get().reduced,
+  onChange:()=>{if(!disposed&&screens.screen==='role')screens.sync(session.getModel());}});
  const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl,{autoplay:!recoveringEntry}):null;
  const presentation=mountPregamePresentation(root,pregame,{
   preferences:preferences.get,
@@ -188,6 +194,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
    screens.ui.recover.pending=null;screens.ui.recover.recovered=null;
   }
   const screenMounted=screens.sync(model);
+  roleStory.sync();
   presentation.sync();
   syncPregameMedia();
   if(screenMounted){if(key&&!inMatch){disposeGame();key=null;}lastStatus=model.status;sessionKey=null;return;}
@@ -223,7 +230,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  }
  const visibility=()=>{const visible=document.visibilityState==='visible';food?.setVisible(visible);session.setVisible(visible&&(document.hasFocus()||!!food));if(!visible)roleOpen=false;};
  const artReady=()=>{sessionKey=null;if(model)render(session.getModel());};
- const concealRole=()=>{roleOpen=false;recoveryShown=false;setupSettings=false;food?.setVisible(false);session.setVisible(false);presentation.clear();};
+ const concealRole=()=>{roleOpen=false;recoveryShown=false;setupSettings=false;food?.setVisible(false);session.setVisible(false);roleStory.clear();presentation.clear();};
  document.addEventListener('visibilitychange',visibility);document.addEventListener('mothership:art-ready',artReady);win.addEventListener('blur',concealRole);win.addEventListener('focus',visibility);unsubscribe=session.subscribe(render);session.setVisible(document.visibilityState==='visible');await session.start(matchId);
- return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopLobbyFilm);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
+ return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();roleStory.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopLobbyFilm);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
 }

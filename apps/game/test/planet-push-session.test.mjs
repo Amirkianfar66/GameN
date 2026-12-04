@@ -92,6 +92,71 @@ test('private Role reaches the phone only through the own-seat push and a paired
   assert.deepEqual(r.requests, []);
 });
 
+function storyFeed(){
+  const reading=sessionScenario('reading',{now:1000,count:9});
+  reading.setupFlowVersion=4;
+  reading.setup={id:'private-story-reading',startedAt:1000,roleFilmStartsAt:11000,endsAt:31000};
+  reading.versions={...PLANET_FOOD_TASK_PINS,assetManifestVersion:'design-0.10.0'};
+  reading.foodPublicView=null;
+  reading.foodPlayerView=null;
+  reading.privateRoleFilm={contacts:[{seatId:'seat-2',characterId:'c2'},{seatId:'seat-5',characterId:'c5'}]};
+  return reading;
+}
+
+test('a flow 4 cast follows the same clock, same-seat reveal and reconnect gates as the private card', async t => {
+  const r=setup(t,11000),reading=storyFeed();
+  await r.session.start(reading.matchId);
+  r.watches[0].status('connected');
+  r.show(reading);
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  await r.calibrate();
+  assert.deepEqual(r.session.getModel().ownRoleFilm,reading.privateRoleFilm);
+  assert.equal(r.session.getModel().canReady,false);
+  r.session.revealRole(false);
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  r.watches[0].status('disconnected');
+  r.watches[0].status('connected');
+  r.show(reading);
+  await r.calibrate();
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  r.session.revealRole(true);
+  assert.deepEqual(r.session.getModel().ownRoleFilm,reading.privateRoleFilm);
+  const ready=structuredClone(reading);
+  ready.members.find(member=>member.seatId===ready.selfSeatId).ready=true;
+  ready.privateRole=null;
+  delete ready.privateRoleFilm;
+  r.show(ready,2);
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  assert.deepEqual(r.requests,[]);
+});
+
+test('an injected cast on an admitted shared display is rejected across the push boundary',async t=>{
+  const r=setup(t,11000),reading=storyFeed(),cast=reading.privateRoleFilm;
+  reading.selfSeatId=null;
+  reading.privateRole=null;
+  reading.admission={requestId:'display-admission',kind:'display',status:'admitted'};
+  delete reading.privateRoleFilm;
+  await r.session.start(reading.matchId);
+  r.watches[0].status('connected');
+  await r.calibrate();
+  r.show(reading);
+  assert.equal(r.session.getModel().status,'reading');
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  r.show({...reading,privateRoleFilm:cast},2);
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  assert.equal(r.watches[0].signal.aborted,true);
+});
+
+test('a cast stamped before its reading window closes the pushed audience gate',async t=>{
+  const r=setup(t,10999),reading=storyFeed();
+  await r.session.start(reading.matchId);
+  r.watches[0].status('connected');
+  await r.calibrate();
+  r.show(reading);
+  assert.equal(r.session.getModel().ownRoleFilm,null);
+  assert.equal(r.watches[0].signal.aborted,true);
+});
+
 test('the receiving ordinary play controller and terminal display consume a pushed view without a read', async t => {
   const r = setup(t), before = sessionScenario('board', {now: 1000});
   const other = before.members.find(member => member.seatId !== before.selfSeatId).seatId;

@@ -141,3 +141,48 @@ test('Food flows before 3 keep reading and boarding without either film',()=>{
  legacy.update({...state(),setupFlowVersion:null});
  assert.equal(legacy.controller.sample()?.kind,'role');
 });
+
+function storyReading(now=1000){
+ return {...state(),ownRole:{role:'Doctor'},ownRoleFilm:{contacts:[]},setupFlowVersion:4,
+  versions:{...PLANET_FOOD_TASK_PINS,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION},
+  setup:{id:'story-reading',startedAt:1000,roleFilmStartsAt:11000,endsAt:31000},
+  setupClock:{status:'synced',serverNowMs:now,uncertaintyMs:0},remainingMs:Math.max(0,31000-now)};
+}
+
+test('flow 4 prepares the authorized film during the card and plays only from second 10 through second 30',()=>{
+ const r=rig(),s=storyReading();r.update(s);
+ assert.deepEqual({...r.controller.story(),key:null},{key:null,t:0,playing:false,skipped:false,
+  playerCount:9,role:'doctor',character:'c4',contacts:null,prepareDirect:true});
+ assert.equal(r.controller.sample(),null);
+ r.advance(9999);assert.equal(r.controller.story().playing,false);
+ r.advance(1);assert.equal(r.controller.story().playing,true);assert.equal(r.controller.story().t,0);
+ assert.deepEqual(r.controller.story().contacts,[]);
+ r.advance(19999);assert.equal(r.controller.story().t,19999);
+ r.advance(1);assert.equal(r.controller.story(),null);
+ assert.equal(s.members[3].ready,false);
+});
+
+test('the flow 4 film seeks on verified recovery and remembers Skip without recording the cast',()=>{
+ const r=rig({skipRoleOnEntry:true}),s=storyReading(18000);
+ r.update(s);assert.equal(r.controller.story().t,7000);
+ r.update(s,{...visibility,focused:false});assert.equal(r.controller.story(),null);
+ r.update(storyReading(20000));assert.equal(r.controller.story().t,9000);
+ r.controller.skipStory();assert.equal(r.controller.story().skipped,true);
+ const reloaded=rig({skipRoleOnEntry:true},r.store);
+ reloaded.update(storyReading(21000));assert.equal(reloaded.controller.story().skipped,true);
+ assert.doesNotMatch(r.store.value,/doctor|c4|contacts/u);
+ reloaded.update({...storyReading(21000),setup:{...s.setup,id:'next-reading'}});
+ assert.equal(reloaded.controller.story().skipped,false);
+});
+
+test('flow 4 keeps a card in the absence of an authorized cast and rejects unknown timing, art or audiences',()=>{
+ const base=storyReading(18000),r=rig();
+ r.update({...base,ownRoleFilm:null});assert.equal(r.controller.story().contacts,null);
+ for(const change of [{ownRole:null},{selfSeatId:null},{connection:'stale'},{uncertain:true},
+  {versions:{...base.versions,assetManifestVersion:'unregistered'}},
+  {setup:{...base.setup,roleFilmStartsAt:21000}},
+  {setupClock:{status:'synced',serverNowMs:30999,uncertaintyMs:2}},
+  {members:base.members.map(member=>member.seatId===base.selfSeatId?{...member,ready:true}:member)}]){
+  r.update({...base,...change});assert.equal(r.controller.story(),null);
+ }
+});

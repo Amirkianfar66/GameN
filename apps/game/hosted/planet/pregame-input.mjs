@@ -235,7 +235,7 @@ export function stageClock(model){
  * film's time, then the view after it. The card has no knowledge lines and no facts until there is accepted copy
  * (G7, G16); it is face down while this phone is hidden or the role is concealed (the session's reveal flag).
  */
-export function roleInput(model,ui,prefs,{visible,successorArt=false}){
+export function roleInput(model,ui,prefs,{visible,successorArt=false,storyFilm='pending'}){
  const self=own(model),clock=stageClock(model);
  const readyPending=!!self&&busyWith(model,ui,'ready');
  const role=readyPending?null:model.ownRole;
@@ -245,7 +245,11 @@ export function roleInput(model,ui,prefs,{visible,successorArt=false}){
  // card's back with Show role (concealed); once ready, the stamp and the count, with the card face down.
  // A visible player can see their pending request while the server withholds the card.
  const status=!visible?'concealed':model.connection!=='live'?'stale':role||self?.ready||readyPending?'live':'concealed';
- return {status,interactive:!readyPending,viewer:model.selfSeatId,clock:timed,view:timed&&timed.elapsedMs>=timed.filmAtMs?'after':'card',film:'pending',
+ const story=model.setupFlowVersion===4;
+ const after=timed&&timed.elapsedMs>=(story?timed.endsAtMs:timed.filmAtMs);
+ const duringStory=story&&timed&&timed.elapsedMs>=timed.filmAtMs&&!after&&status==='live'&&!!role;
+ const film=duringStory?storyFilm:'pending';
+ return {status,interactive:!readyPending,viewer:model.selfSeatId,clock:timed,view:after?'after':film==='playing'?'film':'card',film,
   card:role?{role:role.role,team:role.faction,facts:null,character:self?.characterId??null,device:look?.device??(role.role==='Engineer'&&successorArt?'engineer':null),art:'ok'}:null,
   ready:{mode:self?.ready?'done':'ready',enabled:model.canReady,busy:readyPending,reason:null},
   roster:model.playerCount?{ready:model.members.filter(member=>member.ready).length,total:model.playerCount}:null,reducedMotion:prefs.reduced};
