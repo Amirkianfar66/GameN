@@ -51,6 +51,7 @@ const release = { kind: 'hosted-playtest-preview', sourceCommit, sourceDirty, pr
   assetManifestVersion: art.manifestVersion, artManifestSha256: art.manifestSha256,
   gameplayPins: art.gameplayPins,
   planetRelease: artReleases.planetRelease,
+  ...(config.planetAuthority ? {planetAuthority: config.planetAuthority} : {}),
   bundleSha256: digest, files };
 await writeFile(join(output, 'preview-release.json'), JSON.stringify(release, null, 2) + '\n');
 const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
@@ -60,7 +61,7 @@ const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
     { source: '/development/design-studio{,/**}', destination: '/development/design-studio/index.html' },
   ],
   ignore: ['firebase.json', '**/.*', '**/node_modules/**'],
-  headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId) }, ...menuMediaRangeHeaders(files)],
+  headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId, config.planetAuthority) }, ...menuMediaRangeHeaders(files)],
 } };
 await writeFile(join(root, 'dist/firebase-hosting.json'), JSON.stringify(hosting, null, 2) + '\n');
 console.log(JSON.stringify({ ...release, files: files.length, deployment: 'not performed', configFile: 'dist/firebase-hosting.json' }, null, 2));

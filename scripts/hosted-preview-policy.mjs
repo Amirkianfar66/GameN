@@ -1,19 +1,28 @@
-export function createHostedPreviewCsp(projectId) {
+function matchConnections(projectId, authority) {
+  if (authority === undefined) return '';
+  if (projectId !== 'gamen-mothership-staging' || authority?.version !== 'cloudflare-1' ||
+      typeof authority.origin !== 'string' || !/^https:\/\/gamen-match-staging\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.workers\.dev$/.test(authority.origin)) {
+    throw new Error('Invalid staging match Worker origin');
+  }
+  return ' ' + authority.origin + ' ' + authority.origin.replace('https://','wss://');
+}
+
+export function createHostedPreviewCsp(projectId, authority) {
   const functionsOrigin = `https://us-central1-${projectId}.cloudfunctions.net`;
   return [
     "default-src 'none'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'none'",
     "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
     "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'", "media-src 'self'",
-    `connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com ${functionsOrigin}`,
+    `connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com ${functionsOrigin}${matchConnections(projectId,authority)}`,
     'frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/',
   ].join('; ');
 }
 
 /** The exact header block used by Hosting and production-equivalent visual previews. */
-export function createHostedPreviewHeaders(projectId) {
+export function createHostedPreviewHeaders(projectId, authority) {
   return Object.freeze([
     {key: 'Cache-Control', value: 'no-store'},
-    {key: 'Content-Security-Policy', value: createHostedPreviewCsp(projectId)},
+    {key: 'Content-Security-Policy', value: createHostedPreviewCsp(projectId,authority)},
     {key: 'X-Content-Type-Options', value: 'nosniff'},
     {key: 'X-Frame-Options', value: 'DENY'},
     {key: 'Referrer-Policy', value: 'no-referrer'},
