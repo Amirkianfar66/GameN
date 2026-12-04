@@ -23,6 +23,8 @@ export const LIVE_PHONE_SYNC_SOURCE = 'docs/integration/staging-live-phone-sync-
 const LIVE_PHONE_SYNC_SHA256 = '166743d98aef9447a15599a0ed7da263aa879897410a28f542d4f5e634c1bf89';
 export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-match-source-2026-12-04.json';
 const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
+export const ROLE_STORY_SOURCE = 'docs/integration/staging-private-role-stories-source-2026-12-04.json';
+const ROLE_STORY_SHA256 = '2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -130,6 +132,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, LIVE_PHONE_SYNC_SOURCE), 'Cloudflare matches require the live phone source registration');
       applySourceSupplement(root, record, CLOUDFLARE_MATCH_SOURCE, CLOUDFLARE_MATCH_SHA256,
         'mothership.cloudflare-match-source/1', LIVE_PHONE_SYNC_SHA256);
+    }
+    if (exists(root, ROLE_STORY_SOURCE)) {
+      check(exists(root, CLOUDFLARE_MATCH_SOURCE), 'Private role stories require the Cloudflare match registration');
+      applySourceSupplement(root, record, ROLE_STORY_SOURCE, ROLE_STORY_SHA256,
+        'mothership.private-role-stories-source/1', CLOUDFLARE_MATCH_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

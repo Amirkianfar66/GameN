@@ -50,8 +50,17 @@ export function readReleasePreservationApproval(root) {
     JSON.stringify(approval.dependencies.map(entry => entry.path).sort()) === JSON.stringify(dependencies),
     'complete exact consumer scope required');
   for (const parent of approval.parents) pin(root, parent);
+  let connection;
+  function verifyCurrent(reference) {
+    const bytes = read(root, reference.path);
+    const digest = sha(bytes);
+    if (digest === reference.sha256 && bytes.length === reference.bytes) return;
+    connection ??= readMatchPhoneConnectionSource(root);
+    check(acceptsMatchPhoneConnectionSource(connection, reference.path, reference.sha256, digest),
+      `content differs: ${reference.path}`);
+  }
   for (const [path, entry] of Object.entries(approval.files)) {
-    pin(root, {path, ...entry});
+    verifyCurrent({path, ...entry});
     check(entry.predecessors.length > 0, `predecessor missing: ${path}`);
     for (const predecessor of entry.predecessors) {
       check(['historical', 'candidate'].some(kind => predecessor.path ===
@@ -59,15 +68,7 @@ export function readReleasePreservationApproval(root) {
       pin(root, predecessor);
     }
   }
-  let connection;
-  for (const reference of approval.dependencies) {
-    const bytes = read(root, reference.path);
-    const digest = sha(bytes);
-    if (digest === reference.sha256 && bytes.length === reference.bytes) continue;
-    connection ??= readMatchPhoneConnectionSource(root);
-    check(acceptsMatchPhoneConnectionSource(connection, reference.path, reference.sha256, digest),
-      `content differs: ${reference.path}`);
-  }
+  for (const reference of approval.dependencies) verifyCurrent(reference);
   const acceptance = JSON.parse(pin(root, approval.designerAcceptance));
   check(acceptance.verdict === 'accepted' && acceptance.reviewedCommit === approval.reviewedCommit &&
     acceptance.url === 'https://github.com/Amirkianfar66/GameN/pull/266#issuecomment-6896469964' &&
