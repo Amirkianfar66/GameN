@@ -1,0 +1,8 @@
+/* mothership:dev-only */
+html, body { margin: 0; background: #0b0e14; }
+#phone {
+  position: relative;
+  width: min(100%, 430px);
+  height: 100dvh;
+  margin-inline: auto;
+}
