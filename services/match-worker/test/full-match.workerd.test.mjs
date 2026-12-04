@@ -97,7 +97,8 @@ test('workerd serves a full match, including Food delivery, an ordinary ballot a
   for(const view of roleViews){
     assert.equal(view.status,'reading');
     assert.equal(view.setup.startedAt,choosing.setup.endsAt);
-    assert.equal(view.setup.roleFilmStartsAt-view.setup.startedAt,20_000);
+    assert.equal(view.setupFlowVersion,4);
+    assert.equal(view.setup.roleFilmStartsAt-view.setup.startedAt,10_000);
     assert.equal(view.setup.endsAt-view.setup.startedAt,30_000);
     assert.equal(view.members.length,7);
     assert.equal(new Set(view.members.map(member=>member.characterId)).size,7);

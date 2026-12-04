@@ -1,6 +1,6 @@
 import {
   IdentifierSchema, PLANET_FOOD_TASK_ENGINE_PROFILE, PLANET_MATCH_SCREEN_PROJECTION,
-  PLANET_ROOM_DRAWING_ART_VERSION, PLANET_TIMED_READING_SETUP_FLOW_VERSION,
+  PLANET_ROOM_DRAWING_ART_VERSION, PLANET_TIMED_READING_SETUP_FLOW_VERSION, PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,
   PlanetServiceRequestSchema, foodTaskRevisionBody,
 } from '@mothership/contracts';
 import type { PlanetServiceRequest, PlanetServiceResponse, PlanetSessionSnapshot } from '@mothership/contracts';
@@ -46,6 +46,7 @@ export interface MatchActorOptions {
   /** Server-side dependencies. Integration leaves these unset. */
   clock?: () => number;
   randomSamples?: () => number[];
+  creationSetupFlowVersion?: typeof PLANET_TIMED_READING_SETUP_FLOW_VERSION | typeof PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION;
 }
 
 export interface MatchActor {
@@ -85,7 +86,7 @@ interface SessionStatus {
 }
 
 export async function openMatchActor({
-  storage, onCommit, clock = Date.now, randomSamples,
+  storage, onCommit, clock = Date.now, randomSamples, creationSetupFlowVersion = PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,
 }: MatchActorOptions): Promise<MatchActor> {
   const authority = openMatchAuthority(storage);
   let tail = Promise.resolve<void>(undefined);
@@ -108,7 +109,7 @@ export async function openMatchActor({
       store, engine, clock: () => at, creationIdentity, randomSamples,
       engineProfile: PLANET_FOOD_TASK_ENGINE_PROFILE,
       assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION,
-      setupFlowVersion: PLANET_TIMED_READING_SETUP_FLOW_VERSION,
+      setupFlowVersion: creationSetupFlowVersion,
     });
   }
 

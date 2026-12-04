@@ -132,6 +132,23 @@ function blackoutTargeting(state: PlanetGameState, world: PlanetWorld, id: SeatI
 }
 
 /** Copy each permitted field explicitly; an assigned reality is an authority boundary, never a wire label. */
+const insiderKnownSeats = (state: PlanetGameState, viewer: SeatId): SeatId[] =>
+  orderedIds(state).filter(seatId => state.code.includes(seatId) && seatId !== viewer);
+
+/** Film-only contact permission for the owner's saved role deal. */
+export function projectPlanetRoleFilmContactSeats(state: PlanetGameState, viewer: SeatId): SeatId[] {
+  const role = state.roles[viewer];
+  if (role === 'Insider') return insiderKnownSeats(state, viewer);
+  const isContactRole = (candidate: PlanetGameState['roles'][SeatId]) =>
+    candidate === 'Undercover' || candidate === 'Hacker' || candidate === 'Red Disabler';
+  if (!isContactRole(role)) return [];
+  return orderedIds(state).filter(seatId => seatId !== viewer && (
+    role === 'Undercover' || state.playerCount === 9
+      ? isContactRole(state.roles[seatId])
+      : state.roles[seatId] === 'Undercover'
+  ));
+}
+
 export function projectPlanetPlayer(state: PlanetGameState, id: SeatId, matchScreenDetails = false): PlanetPlayerView {
   if (!Object.hasOwn(state.roles, id)) throw Error('Unknown planet player');
   const world = planetFoodPublicationWorld(state, id), self = planetSeat(world, id), role = state.roles[id]!;
@@ -180,7 +197,7 @@ export function projectPlanetPlayer(state: PlanetGameState, id: SeatId, matchScr
         return p?.donorSeatId === id ? [{ targetSeatId, activeFromRound: p.activeFromRound, consumed: p.consumed }] : [];
       }) : [] },
     knowledge: {
-      insiderSeatIds: role === 'Insider' ? orderedIds(state).filter(seatId => state.code.includes(seatId) && seatId !== id) : [],
+      insiderSeatIds: role === 'Insider' ? insiderKnownSeats(state, id) : [],
       knownUndercoverSeatId: ['Hacker', 'Red Disabler'].includes(role)
         ? orderedIds(state).find(seatId => state.roles[seatId] === 'Undercover') ?? null : null,
       scanResults: hacker ? copyPlanet(state.global.scanResults) : [],

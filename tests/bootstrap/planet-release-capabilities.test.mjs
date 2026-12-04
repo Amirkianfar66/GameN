@@ -55,15 +55,24 @@ test('registered successors retain predecessor capabilities and callers cannot m
   }
 });
 
-test('room drawing is opt-in and inherits exactly the original Food presentation', () => {
+test('room drawing inherits Food presentation and only its exact tuple admits the private-film setup', () => {
   const versions = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION};
   const previous = {...versions, assetManifestVersion: 'design-0.9.0'};
   assert.equal(PLANET_ART_RELEASES[versions.assetManifestVersion].parent, previous.assetManifestVersion);
-  assert.deepEqual(resolve(versions), {...resolve(previous), roomDrawing:'room-drawing-1.0.0'});
+  assert.deepEqual(resolve(versions), {...resolve(previous), roomDrawing:'room-drawing-1.0.0',
+    roleFilmSetupFlows:[3,4], boardingSetupFlows:[3,4]});
   for (const [art, release] of Object.entries(PLANET_ART_RELEASES)) {
     assert.equal(Object.hasOwn(release.capabilities, 'roomDrawing'), art === versions.assetManifestVersion);
   }
-  for (const kind of ['role', 'boarding']) for (const flow of [undefined, 1, 2, 3]) {
-    assert.equal(planetCanPlayFilm(versions, flow, kind), flow === 3);
+  for (const kind of ['role', 'boarding']) {
+    for (const flow of [undefined, null, 1, 2, 3, 4, '4', 5]) {
+      assert.equal(planetCanPlayFilm(versions, flow, kind), flow === 3 || flow === 4);
+    }
+    for (const [art, release] of Object.entries(PLANET_ART_RELEASES))
+      for (const pins of release.pins)
+        assert.equal(planetCanPlayFilm({...pins,assetManifestVersion:art}, 4, kind),
+          art === PLANET_ROOM_DRAWING_ART_VERSION);
+    for (const key of Object.keys(versions))
+      assert.equal(planetCanPlayFilm({...versions,[key]:key==='protocolVersion'?2:'unknown'}, 4, kind), false);
   }
 });
