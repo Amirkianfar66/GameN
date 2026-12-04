@@ -8,8 +8,8 @@ import { onRequest } from 'firebase-functions/v2/https';
 import { onTaskDispatched } from 'firebase-functions/v2/tasks';
 import { onDocumentCreated, onDocumentWritten } from 'firebase-functions/v2/firestore';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
-import { IdentifierSchema, PlanetServiceRequestSchema, PlanetFoodTransportRequestSchema } from '@mothership/contracts';
-import type { PlanetServiceRequest, PlanetServiceResponse } from '@mothership/contracts';
+import { IdentifierSchema, PlanetServiceRequestSchema, PlanetFoodTransportRequestSchema, PlanetPhaseWaitRequestSchema, PlanetPhaseWaitResponseSchema } from '@mothership/contracts';
+import type { PlanetPhaseWaitRequest, PlanetServiceRequest, PlanetServiceResponse } from '@mothership/contracts';
 import { withPlanetRequestTiming } from '@mothership/game-api';
 import type { PlanetDeadlineJob, PlanetRequestTimingSummary } from '@mothership/game-api';
 import type { PlanetRuntimeConfiguration } from './planet-runtime.js';
@@ -20,7 +20,10 @@ import type {EnqueuePlanetFoodInboxWake,PlanetFoodInboxWake} from '@mothership/g
 
 export interface PlanetDeadlinePayload { matchId: string; phaseId: string; deadlineToken: string; kind: 'setup' | 'game' }
 export type PlanetEnqueue = (job: PlanetDeadlineJob) => Promise<void>;
-export interface PlanetHttpService extends Partial<PlanetFoodStreamService> { handle(uid: string, request: unknown): Promise<PlanetServiceResponse> }
+export interface PlanetHttpService extends Partial<PlanetFoodStreamService> {
+  handle(uid: string, request: unknown): Promise<PlanetServiceResponse>;
+  waitForTurn?(uid: string, request: PlanetPhaseWaitRequest, signal: AbortSignal): Promise<PlanetServiceResponse>;
+}
 export interface PlanetService extends PlanetHttpService {
   runDeadline(job: PlanetDeadlinePayload): Promise<{status: 'advanced' | 'unchanged' | 'too-early'; retryAfterMs?: number}>;
   dispatchDeadline(taskId: string, enqueue: PlanetEnqueue): Promise<void>;
@@ -99,6 +102,25 @@ export function createPlanetHttpHandler(dependencies: PlanetHttpDependencies) {
       try { await dependencies.verifyAppCheckToken(appToken); } catch { fail(403, 'FORBIDDEN'); return; }
     }
     const appCheckMs = dependencies.configuration.emulator ? 0 : elapsed(appCheckStarted);
+    if(request.body!==null&&typeof request.body==='object'&&'operation' in request.body&&request.body.operation==='phaseWait'){
+      const parsed=PlanetPhaseWaitRequestSchema.safeParse(request.body);
+      if(!parsed.success){fail(400,'INVALID_REQUEST');return;}
+      if(!dependencies.service.waitForTurn){fail(503,'UNAVAILABLE');return;}
+      if(response.destroyed||response.writableEnded)return;
+      const lifetime=new AbortController();
+      const closed=()=>lifetime.abort();
+      response.on?.('close',closed);
+      try {
+        const result=await dependencies.service.waitForTurn(uid,parsed.data,lifetime.signal);
+        if(lifetime.signal.aborted)return;
+        if(!result.ok){fail(statusFor(result.error.code),result.error.code);return;}
+        const hint=PlanetPhaseWaitResponseSchema.safeParse(result);
+        if(!hint.success){fail(503,'UNAVAILABLE');return;}
+        response.status(200).json(hint.data);
+      }catch{if(!lifetime.signal.aborted)fail(503,'UNAVAILABLE');}
+      finally{response.off?.('close',closed);}
+      return;
+    }
     if(request.body!==null&&typeof request.body==='object'&&'operation' in request.body
       &&(request.body.operation==='foodWatch'||request.body.operation==='foodClock')){
       const transport=PlanetFoodTransportRequestSchema.safeParse(request.body);

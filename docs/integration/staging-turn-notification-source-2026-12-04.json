@@ -1,0 +1,27 @@
+{
+  "schema": "mothership.turn-notification-source/1",
+  "stagingBase": "3407b28c1dee6c01cc959a4dcc0ad1b360dbcc3e",
+  "runtimeSource": "b016dfec8607829962e8187ca1715a321ba3c446",
+  "parentSha256": "aef9e974cf989f3e410358557fe99c7768dd2d773fea4f6cb3c732c3a2a5456e",
+  "files": {},
+  "inputs": {
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "9e4d269d2902c4f595635124269974c132cb90615bec12f6f1426a7aaf7e7282",
+      "bytes": 48369,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/00759d1a01ded7d8ff4b26019743988b2b16f787f14eb913ad6456d13c31b5a9",
+        "sha256": "00759d1a01ded7d8ff4b26019743988b2b16f787f14eb913ad6456d13c31b5a9",
+        "bytes": 46760
+      }
+    },
+    "scripts/package-backend.mjs": {
+      "sha256": "7366c37b0af71be4e7aa330772717207811b16a3273b6b06c40c6b48b0e61a02",
+      "bytes": 17773,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/0324e7be483adb5e35527dae2a03ebcda0569b5099eae4f6e6a22857d2391df7",
+        "sha256": "0324e7be483adb5e35527dae2a03ebcda0569b5099eae4f6e6a22857d2391df7",
+        "bytes": 17741
+      }
+    }
+  }
+}

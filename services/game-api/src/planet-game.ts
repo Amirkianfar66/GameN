@@ -1,4 +1,6 @@
 import {createHash,randomBytes,randomInt,randomUUID} from 'node:crypto';
+import {waitForPublishedPhase} from './planet-phase-wait.js';
+import type {PlanetPhaseWaitRequest} from '@mothership/contracts';
 import {
   PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_SETUP_FLOW_VERSION,PLANET_BOARDING_DURATION_MS,
   PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE, planetPinsForEngineProfile,
@@ -586,6 +588,31 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
       const accepted=await driveBots(s,ctx,tx);if(accepted)await publish(tx,s,ctx);return {accepted};});}
     catch(error){if(error instanceof FoodHandoff)return food.runBots(matchId);throw error;}
   }
+  // Reserve request capacity for actual gameplay and scoped Food delivery (80 requests per instance on staging).
+  const waitingSubjects = new Set<string>();
+  async function waitForTurn(uid:string, request:PlanetPhaseWaitRequest, signal:AbortSignal):Promise<PlanetServiceResponse> {
+    if(!safeUid(uid))return failure('UNAUTHENTICATED');
+    const {matchId,phaseId}=request;
+    if(!IdentifierSchema.safeParse(matchId).success||!IdentifierSchema.safeParse(phaseId).success)return failure('INVALID_REQUEST');
+    const readOnly=store.readOnly?.bind(store),watch=store.watchPrivateKey?.bind(store);
+    if(!readOnly||!watch)return failure('UNAVAILABLE');
+    if(waitingSubjects.has(uid)||waitingSubjects.size>=32)return failure('RATE_LIMITED');
+    waitingSubjects.add(uid);
+    try {
+      const changed=await waitForPublishedPhase({signal,
+        changed:()=>readOnly(async tx=>{
+          const session=await load(tx,matchId);
+          if(!isParticipant(session,uid))reject('FORBIDDEN');
+          if(session.status!=='running'||!session.state)return true;
+          const phase=engine.projectPlanetPublic(session.state).phase;
+          return phase.kind!=='ORDINARY_TURN'||phase.id!==phaseId;
+        }),
+        subscribe:(notify,failed)=>watch(matchKey(matchId),notify,failed),
+      });
+      return success({changed});
+    } catch (error) {return failure(error instanceof Rejected?error.code:'UNAVAILABLE');}
+    finally {waitingSubjects.delete(uid);}
+  }
   async function foodProjection<T>(uid:string,matchId:string,projection:(tx:PlanetReadTransaction,s:Session<S>)=>Promise<T>):Promise<T|null>{
     if(!safeUid(uid)||!IdentifierSchema.safeParse(matchId).success)return null;
     const project=async(tx:PlanetReadTransaction)=>{
@@ -619,7 +646,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   const food=createPlanetFoodCoordinator<S,Session<S>>({store,engine,clock,newId,newContext:foodContext,newRecoveryCode,
     load,publish,record,snapshot,chooseOrdinaryBot:choosePlanetBotCommand,reject,limit,
     ...(dependencies.waitForBotWake?{waitForBotWake:dependencies.waitForBotWake}:{})});
-  return {handle,runDeadline,repairDeadlines,dispatchDeadline,runBots,
+  return {handle,waitForTurn,runDeadline,repairDeadlines,dispatchDeadline,runBots,
     projectFoodInboxSnapshot,projectFoodInboxDelivery,subscribeFoodInboxMatch,runFoodInbox:food.runFoodInbox,dispatchFoodInboxWake:food.dispatchFoodInboxWake,repairFoodInboxWakes:food.repairFoodInboxWakes};
 }
 

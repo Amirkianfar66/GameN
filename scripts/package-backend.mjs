@@ -87,7 +87,7 @@ try {
       : location === 'packages/engine' ? file => planetOnly
         ? file.startsWith('planet-game/') || /^full-game\/votes\.(?:js|d\.ts)$/.test(file)
         : file.startsWith('full-game/')
-      : file => planetOnly ? /^(?:planet-game|planet-store|planet-engine|planet-food-service|planet-food-inbox|planet-food-inbox-types|planet-food-inbox-worker|planet-persistence-errors|planet-request-timing|food-bot-policy)\.(?:js|d\.ts)$/.test(file)
+      : file => planetOnly ? /^(?:planet-game|planet-store|planet-engine|planet-phase-wait|planet-food-service|planet-food-inbox|planet-food-inbox-types|planet-food-inbox-worker|planet-persistence-errors|planet-request-timing|food-bot-policy)\.(?:js|d\.ts)$/.test(file)
         : /^(?:full-game|practice-bot-policy|joint-starting-rooms|prepared-art)\.(?:js|d\.ts)$/.test(file);
     copyDist(join(root, location, 'dist'), join(stage, 'dist'), include);
     if (indexes[location] !== undefined) {
@@ -152,7 +152,7 @@ try {
           assert.equal(config.foodAuthorityProfile,foodAuthorityProfile);
           const food=api.createProductionPlanetService({store,enabled:config.creationEnabled,assetManifestVersion:config.assetManifestVersion,
             engineProfile:config.engineProfile,setupFlowVersion:config.setupFlowVersion,foodAuthorityProfile:config.foodAuthorityProfile});
-          for(const name of ['handle','runFoodInbox','dispatchFoodInboxWake','repairFoodInboxWakes','projectFoodInboxDelivery','subscribeFoodInboxMatch'])
+          for(const name of ['handle','waitForTurn','runFoodInbox','dispatchFoodInboxWake','repairFoodInboxWakes','projectFoodInboxDelivery','subscribeFoodInboxMatch'])
             assert.equal(typeof food[name],'function',name);
           const capabilities=contracts.resolvePlanetReleaseCapabilities({...contracts.PLANET_FOOD_TASK_PINS,assetManifestVersion});
           assert.equal(capabilities?.food,true);

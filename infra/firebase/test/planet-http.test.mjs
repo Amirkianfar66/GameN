@@ -122,3 +122,25 @@ test('emitted JSON timing excludes incoming trace headers and caller-provided me
   assert.deepEqual(Object.keys(record).sort(),['appCheckMs','authMs','message','operation','service','serviceMs','serviceOk','severity','totalMs']);
   assert.doesNotMatch(lines[0],/private-user|caller-controlled|0123456789abcdef|verified-token|match-a|logging.googleapis/);
 });
+
+test('phaseWait uses the ordinary verified subject and App Check, accepts only the public cursor, and never dispatches gameplay',async()=>{
+  const calls=[];
+  const {dependencies}=setup({configuration:{emulator:false,allowedOrigins:['https://game.test']},verifyAppCheckToken:async token=>assert.equal(token,'valid-check'),
+    service:{handle:()=>assert.fail('read-only hint entered gameplay'),waitForTurn:async(uid,request,signal)=>{
+      assert.equal(signal.aborted,false);calls.push([uid,request]);return {ok:true,serverTimeMs:123,result:{changed:true}};
+    }}});
+  const body={operation:'phaseWait',matchId:'match-a',phaseId:'phase-a'};
+  const headers={'content-type':'application/json',authorization:'Bearer verified-token','x-firebase-appcheck':'valid-check',origin:'https://game.test'};
+  assert.equal((await invoke(dependencies,{body})).status,403);
+  assert.equal((await invoke(dependencies,{body,headers:{...headers,origin:'https://other.example'}})).status,403);
+  assert.equal((await invoke(dependencies,{body:{...body,seatId:'seat-1'},headers})).status,400);
+  assert.equal(calls.length,0);
+  const result=await invoke(dependencies,{body,headers});
+  assert.deepEqual(result.body,{ok:true,serverTimeMs:123,result:{changed:true}});
+  assert.deepEqual(calls,[['verified-uid',body]]);
+  dependencies.service.waitForTurn = async () => ({ok:true, serverTimeMs:123, result:{changed:true, seat:'private'}});
+  const unexpected = await invoke(dependencies,{body,headers});
+  assert.equal(unexpected.status,503);
+  assert.deepEqual(unexpected.body.error,{code:'UNAVAILABLE'});
+  assert.equal('result' in unexpected.body,false);
+});

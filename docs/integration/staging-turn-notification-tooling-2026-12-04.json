@@ -1,0 +1,15 @@
+{
+  "schema": "mothership.turn-notification-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "e8e57d83ebe7b8391f243ae565ec46dc22d5ca60472c21c9034b6e77cd10e727",
+  "requiredFiles": {
+    "docs/integration/staging-turn-notification-source-2026-12-04.json": "4ac308a6002f76acecac5aa8f5a34e3ad95d7d9706945292684ece706efa7d07",
+    "scripts/match-phone-connection-source.mjs": "4a8f26c9a9369cd2c41ca10aff6a83734e19c530918eb23e290abd944b4aedef",
+    "scripts/package-backend.mjs": "7366c37b0af71be4e7aa330772717207811b16a3273b6b06c40c6b48b0e61a02"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "4a8f26c9a9369cd2c41ca10aff6a83734e19c530918eb23e290abd944b4aedef"
+    }
+  }
+}
