@@ -6,6 +6,10 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 4 December 2026 — End Game on the playing host’s phone
+
+The owner asked for direct access to End Game during an active match. On sheet 27.6, the playing host’s ⋮ opens **Settings** and **End Game**, in that order. On other devices it still opens Settings directly. Selecting End Game asks **End game for everyone?** and explains **This match will end without a winner.** **Keep Playing** dismisses the question. The final **End Game** uses the existing authorized abort and its receipt. Sheets 32, 15 and 44 provide the existing Settings, Host controls and server-confirmed result. The Screen Designer agreed to the host-only change on 4 December. The Lead Designer reviews the integrated phone candidate. [Owner request](https://github.com/Amirkianfar66/GameN/issues/371) · [Screen Designer agreement](https://github.com/Amirkianfar66/GameN/issues/371#issuecomment-7416732095)
+
 ## 3 December 2026 — Night Passage continues until character selection
 
 > The background should be there for all menu part of the game exactly before character selection pop up
