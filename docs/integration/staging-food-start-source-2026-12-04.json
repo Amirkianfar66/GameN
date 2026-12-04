@@ -1,0 +1,18 @@
+{
+  "schema": "mothership.food-start-source/1",
+  "stagingBase": "d98e8bfce547bbfe4c0ba3ce216f38d707a42ff5",
+  "runtimeSource": "c803f3cc11eec09de4954f6c43214922f42e4a47",
+  "parentSha256": "a99510324a86fe90782c5c853c830a7a751184adc5fb6dff83b25fd5a4fbc5e5",
+  "files": {},
+  "inputs": {
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "00759d1a01ded7d8ff4b26019743988b2b16f787f14eb913ad6456d13c31b5a9",
+      "bytes": 46760,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/7bb3a0e31c5c50051d56638e7dcbef0e389a992bf51e47a804a0cfcba9a06ea2",
+        "sha256": "7bb3a0e31c5c50051d56638e7dcbef0e389a992bf51e47a804a0cfcba9a06ea2",
+        "bytes": 46839
+      }
+    }
+  }
+}

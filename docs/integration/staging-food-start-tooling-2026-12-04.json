@@ -1,0 +1,14 @@
+{
+  "schema": "mothership.food-start-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4",
+  "requiredFiles": {
+    "docs/integration/staging-food-start-source-2026-12-04.json": "aef9e974cf989f3e410358557fe99c7768dd2d773fea4f6cb3c732c3a2a5456e",
+    "scripts/match-phone-connection-source.mjs": "120e3fe286ae057dd4c6e4c0f5193c5cc3c489ae4a0e23247f3bd714ad7847ce"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "120e3fe286ae057dd4c6e4c0f5193c5cc3c489ae4a0e23247f3bd714ad7847ce"
+    }
+  }
+}

@@ -138,5 +138,11 @@ test('retrying a blocked human JOIN reuses its ingress wake and commits the orig
   assert.deepEqual(await h.service.runDeadline(wake),{status:'unchanged'});
   assert.equal(records('journal/').filter(([,row])=>row.kind==='FOOD_COMMAND'&&row.request.commandId===request.commandId).length,1);
   assert.equal(records('foodInboxWake/').filter(([,row])=>row.bootstrap===true).length,1);
+  const delivery=await h.service.projectFoodInboxDelivery(player,h.matchId);
+  assert.equal(delivery.fresh,false);
+  assert.equal(typeof delivery.startPendingTask,'function','the first operator stream can start the recovered JOIN');
+  assert.equal(Object.hasOwn(delivery.snapshot,'startPendingTask'),false);
+  assert.equal(await h.service.projectFoodInboxDelivery('unadmitted',h.matchId),null);
+  assert.equal(records('foodInboxOwner/').length,0,'a projection by itself does not start the worker');
   assert.equal((await memory.transaction(tx=>tx.get(wakeKey))).status,'complete');
 });

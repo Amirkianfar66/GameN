@@ -28,6 +28,8 @@ export const HOST_SEAT_TOOLING = 'docs/integration/staging-host-seat-tooling-202
 const HOST_SEAT_TOOLING_SHA256 = 'a273879deaa66d6182534e314842ef3950d9b1e9039eed5c13504cf163e474f8';
 export const HOST_MENU_TOOLING = 'docs/integration/staging-host-menu-tooling-2026-12-03.json';
 const HOST_MENU_TOOLING_SHA256 = 'ff34e9183ec332ea5bdec69f15a83b31af017d9726cb407b208fbb3272fdef1d';
+export const FOOD_START_TOOLING = 'docs/integration/staging-food-start-tooling-2026-12-04.json';
+const FOOD_START_TOOLING_SHA256 = 'e8e57d83ebe7b8391f243ae565ec46dc22d5ca60472c21c9034b6e77cd10e727';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -186,6 +188,9 @@ export function readDrawingPolicy(root) {
     if (!hostMenu) throw Error('Character deadline requires the playing host menu tooling');
     policy.metadataFiles = {...policy.metadataFiles, ...characterDeadline.metadataFiles};
   }
+  const foodStart = applyToolingSupplement(root, policy, FOOD_START_TOOLING, FOOD_START_TOOLING_SHA256,
+    CHARACTER_DEADLINE_TOOLING_SHA256, 'mothership.food-start-tooling/1');
+  if (foodStart && !characterDeadline) throw Error('Food startup requires the character deadline tooling');
   return policy;
 }
 
