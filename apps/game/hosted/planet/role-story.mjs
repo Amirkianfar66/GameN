@@ -4,6 +4,7 @@ const BASE='/role-films/a97490cb';
 const players=new WeakMap();
 const sign=id=>Object.hasOwn(CREW,id)?CREW[id].sign.toLowerCase():null;
 const contactsFor=story=>story.contacts??(story.prepareDirect?[]:null);
+const noCast=story=>story.playing&&story.castWindowConfirmed&&story.contacts===null;
 
 /** Match identifiers and roles of other players never enter the casting library. */
 export function roleStoryCast({playerCount,role,character,contacts}){
@@ -51,7 +52,7 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
  const current=binding=>{
   if(disposed||active!==binding||!binding.host.isConnected||!visible()||reduced()||slot()!==binding.host)return false;
   const next=sample();
-  return next?.key===binding.key&&!next.skipped&&JSON.stringify(contactsFor(next))===binding.castKey;
+  return next?.key===binding.key&&!next.skipped&&!noCast(next)&&JSON.stringify(contactsFor(next))===binding.castKey;
  };
 
  function setFilm(next,key=null){
@@ -116,7 +117,7 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
   if(disposed)return;
   const story=visible()?sample():null,host=story&&slot();
   if(!story||!host?.isConnected){clear();return;}
-  if(story.skipped||reduced()){
+  if(story.skipped||reduced()||noCast(story)){
    drop();
    if(story.playing)setFilm(story.skipped?'skipped':'missing',story.key);
    else {setFilm('pending');nextFrame();}
@@ -131,8 +132,8 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
   }
   const binding=active,video=binding.video;
   if(story.playing){
-   if(binding.failed||story.contacts===null)setFilm('missing',story.key);
-   else if(video?.readyState>=1){
+   if(binding.failed)setFilm('missing',story.key);
+   else if(story.contacts!==null&&video?.readyState>=1){
     const time=Math.min(story.t/1000,Math.max(0,video.duration-.04));
     const now=win.performance.now();
     // Let the first seek decode before trying to correct drift. Repeated seeks
