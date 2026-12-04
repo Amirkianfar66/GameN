@@ -15,7 +15,8 @@ test('client-only changes retain both current and historical frontend emulator g
 test('authority, runtime design, approval, build and unknown changes keep full verification', () => {
   for (const path of ['docs/design/owner-decisions.md', 'docs/decisions.md', 'docs/integration/approval.json',
     'docs/integration/approval.md', 'design/phone-ui/components/room-scene/index.mjs', 'packages/contracts/src/index.ts',
-    'services/game-api/src/planet-game.ts', 'infra/firebase/src/planet-runtime.ts', 'rules/overlays/current.json',
+    'services/game-api/src/planet-game.ts', 'services/match-worker/src/worker.mjs',
+    'infra/firebase/src/planet-runtime.ts', 'rules/overlays/current.json',
     'package-lock.json', 'scripts/ci-check-plan.mjs', '.github/workflows/bootstrap.yml',
     'apps/game/hosted/vite.config.mjs', 'apps/game/hosted/preview-config.json',
     'apps/game/hosted/package.json', 'apps/game/hosted/build/planet-library-art.mjs', 'unknown-file']) {
@@ -33,6 +34,7 @@ test('main, manual release validation, labelled candidates and missing diffs alw
 });
 test('the stable gate accepts only the exact planned results and never hides failed or missing work', () => {
   const names = planChecks([]).required;
+  assert.ok(names.includes('cloudflare-match'));
   for (const scope of ['docs', 'frontend', 'full']) {
     const plan = scope === 'full' ? planChecks([]) : planChecks([scope === 'docs' ? 'docs/development.md' : 'apps/game/src/main.ts']);
     const results = Object.fromEntries(names.map(name => [name, plan.required.includes(name) ? 'success' : 'skipped']));
