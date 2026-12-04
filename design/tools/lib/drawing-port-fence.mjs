@@ -36,6 +36,8 @@ export const LIVE_PHONE_SYNC_TOOLING = 'docs/integration/staging-live-phone-sync
 const LIVE_PHONE_SYNC_TOOLING_SHA256 = '32d01d4d864d3ad99b2ceb680fde8ec94518b1840d486f2af5117396be9b1730';
 export const CLOUDFLARE_MATCH_TOOLING = 'docs/integration/staging-cloudflare-match-tooling-2026-12-04.json';
 const CLOUDFLARE_MATCH_TOOLING_SHA256 = '294f781c13c48b0958e50ce4d83df0eac86d0b090f725493ef2711635d9559e9';
+export const HOST_SHORTCUT_TOOLING = 'docs/integration/staging-host-shortcut-tooling-2026-12-04.json';
+const HOST_SHORTCUT_TOOLING_SHA256 = '9a67a41c3bc600719a9cb7dee8b785e98f8ac910817b7c849b0ee2c974dac394';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -212,6 +214,17 @@ export function readDrawingPolicy(root) {
   const cloudflare = applyToolingSupplement(root, policy, CLOUDFLARE_MATCH_TOOLING, CLOUDFLARE_MATCH_TOOLING_SHA256,
     LIVE_PHONE_SYNC_TOOLING_SHA256, 'mothership.cloudflare-match-tooling/1');
   if (cloudflare && !livePhone) throw Error('Cloudflare matches require the live phone tooling');
+  const shortcut = applyToolingSupplement(root, policy, HOST_SHORTCUT_TOOLING, HOST_SHORTCUT_TOOLING_SHA256,
+    CLOUDFLARE_MATCH_TOOLING_SHA256, 'mothership.host-shortcut-tooling/1');
+  if (shortcut) {
+    if (!cloudflare) throw Error('The playing host shortcut requires the Cloudflare match tooling');
+    policy.metadataFiles = {...policy.metadataFiles, ...shortcut.metadataFiles};
+    for (const [path, {previousSha256, sha256, sourceCommit, sourceRegistration}] of Object.entries(shortcut.foodMenuPorts)) {
+      if (policy.ports[path]?.sha256 !== previousSha256 || shortcut.requiredFiles[path] !== sha256)
+        throw Error('The Food menu requires an exact predecessor and registered accessible-label adapter');
+      policy.ports[path] = {...policy.ports[path], sha256, sourceCommit, sourceRegistration};
+    }
+  }
   return policy;
 }
 

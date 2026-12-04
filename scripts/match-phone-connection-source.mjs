@@ -23,6 +23,8 @@ export const LIVE_PHONE_SYNC_SOURCE = 'docs/integration/staging-live-phone-sync-
 const LIVE_PHONE_SYNC_SHA256 = '166743d98aef9447a15599a0ed7da263aa879897410a28f542d4f5e634c1bf89';
 export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-match-source-2026-12-04.json';
 const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
+export const HOST_SHORTCUT_SOURCE = 'docs/integration/staging-host-shortcut-source-2026-12-04.json';
+const HOST_SHORTCUT_SHA256 = 'd8ff57d76c73cb598e29373de6956bfa624823ad39d5d8c8feb06cf6a8e54ca0';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -130,6 +132,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, LIVE_PHONE_SYNC_SOURCE), 'Cloudflare matches require the live phone source registration');
       applySourceSupplement(root, record, CLOUDFLARE_MATCH_SOURCE, CLOUDFLARE_MATCH_SHA256,
         'mothership.cloudflare-match-source/1', LIVE_PHONE_SYNC_SHA256);
+    }
+    if (exists(root, HOST_SHORTCUT_SOURCE)) {
+      check(exists(root, CLOUDFLARE_MATCH_SOURCE), 'The host shortcut requires the Cloudflare match registration');
+      applySourceSupplement(root, record, HOST_SHORTCUT_SOURCE, HOST_SHORTCUT_SHA256,
+        'mothership.host-shortcut-source/1', CLOUDFLARE_MATCH_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

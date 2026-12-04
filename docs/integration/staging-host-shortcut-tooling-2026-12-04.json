@@ -1,0 +1,86 @@
+{
+  "schema": "mothership.host-shortcut-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "294f781c13c48b0958e50ce4d83df0eac86d0b090f725493ef2711635d9559e9",
+  "requiredFiles": {
+    "design/phone-ui/components/host-menu/host-menu.mjs": "fb728ecd086a75dac3e0cf0573a8797685abb14a8a4c2589dbc268e22948aac4",
+    "apps/game/hosted/planet/match-settings.mjs": "b666ea770e08cbd9809288a8e57510a6a4e40f701eae77189335fd1d1dc1d66f",
+    "apps/game/hosted/planet/render.mjs": "1f857bd040717af2e0683b96d8e6a467695f3ec540f50e737bc9f0697b66e172",
+    "apps/game/hosted/planet/shell-input.mjs": "34216dca5fd2f978e16068978f048da4f2a84f519246a7a5e9a293a0d80b2e31",
+    "apps/game/hosted/planet/food-app.mjs": "67a10b7399596df084e9a5aad2baded0155c8831cdacd25598c3d4b7ea59a715",
+    "apps/game/hosted/planet/food-render.mjs": "a3d5973ff7473b5a408f6149be05757353d806d70bda36b441a7bfcac57638c7",
+    "docs/integration/staging-host-shortcut-source-2026-12-04.json": "d8ff57d76c73cb598e29373de6956bfa624823ad39d5d8c8feb06cf6a8e54ca0",
+    "scripts/match-phone-connection-source.mjs": "7357bfa56f114d4603a74cd1fd082323fac4325cf9fd4a66a94d8d2d106da031"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "7357bfa56f114d4603a74cd1fd082323fac4325cf9fd4a66a94d8d2d106da031"
+    }
+  },
+  "metadataFiles": {
+    "apps/game/hosted/planet/match-settings.mjs": {
+      "sha256": "b666ea770e08cbd9809288a8e57510a6a4e40f701eae77189335fd1d1dc1d66f",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/display-settings/display-settings.mjs",
+        "../../../../design/phone-ui/components/host-controls/host-controls.css",
+        "../../../../design/phone-ui/components/host-controls/host-controls.mjs",
+        "../../../../design/phone-ui/components/host-menu/host-menu.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "sha256": "1f857bd040717af2e0683b96d8e6a467695f3ec540f50e737bc9f0697b66e172",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs",
+        "../../../../design/phone-ui/components/captain-console/captain-console.css",
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.css",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/end-roles/end-roles.css",
+        "../../../../design/phone-ui/components/end-roles/end-roles.mjs",
+        "../../../../design/phone-ui/components/end-scene/end-scene.css",
+        "../../../../design/phone-ui/components/end-scene/end-scene.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.css",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.css",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.css",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/panels/panels.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phone-shell.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.css",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs",
+        "../../../../design/phone-ui/components/promises/promises.mjs",
+        "../../../../design/phone-ui/components/role-stage/role-card.css",
+        "../../../../design/phone-ui/components/room-scene/room-scene.mjs",
+        "../../../../design/phone-ui/components/round-stamp/round-stamp.css",
+        "../../../../design/phone-ui/components/round-stamp/round-stamp.mjs",
+        "../../../../design/phone-ui/components/vote/vote.css",
+        "../../../../design/phone-ui/components/vote/vote.mjs",
+        "../../../../design/phone-ui/components/windows/windows.mjs",
+        "board-v2"
+      ]
+    },
+    "apps/game/hosted/planet/shell-input.mjs": {
+      "sha256": "34216dca5fd2f978e16068978f048da4f2a84f519246a7a5e9a293a0d80b2e31",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phase-bars.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    }
+  },
+  "foodMenuPorts": {
+    "apps/game/hosted/planet/food-app.mjs": {
+      "previousSha256": "b169d22ca1680f82f9a71b39d554b9f8cd038b4bb20bc64a02601f00d9c6380f",
+      "sha256": "67a10b7399596df084e9a5aad2baded0155c8831cdacd25598c3d4b7ea59a715",
+      "sourceCommit": "7305a3956b14798819a777ab06021f9bf71271cb",
+      "sourceRegistration": "docs/integration/staging-host-shortcut-source-2026-12-04.json"
+    },
+    "apps/game/hosted/planet/food-render.mjs": {
+      "previousSha256": "950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be",
+      "sha256": "a3d5973ff7473b5a408f6149be05757353d806d70bda36b441a7bfcac57638c7",
+      "sourceCommit": "7305a3956b14798819a777ab06021f9bf71271cb",
+      "sourceRegistration": "docs/integration/staging-host-shortcut-source-2026-12-04.json"
+    }
+  }
+}
