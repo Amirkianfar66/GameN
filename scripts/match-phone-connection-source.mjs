@@ -14,7 +14,7 @@ const HOST_SEAT_SHA256 = 'e6a3fe302de947831efa6f395d34abf34f2e02db9c5e1a5e8f56a9
 export const HOST_MENU_SOURCE = 'docs/integration/staging-host-menu-source-2026-12-03.json';
 const HOST_MENU_SHA256 = '0e14ceebeeca161990401fa1598086917304783a97611e1f2440ec47f5f14d8a';
 export const CHARACTER_DEADLINE_SOURCE = 'docs/integration/staging-character-deadline-source-2026-12-04.json';
-const CHARACTER_DEADLINE_SHA256 = '7eb7d9e8caaed8b4d6bceda34c2729149f184cf382f2cb8a0fd93317cccd6dfb';
+const CHARACTER_DEADLINE_SHA256 = 'a99510324a86fe90782c5c853c830a7a751184adc5fb6dff83b25fd5a4fbc5e5';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
