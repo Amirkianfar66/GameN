@@ -7,6 +7,8 @@ import {planetSupportsAssets,planetHasFood} from '@mothership/presentation';
 import {readPlanetFood,readPlanetView} from './transport.js';
 import type {PlanetTransport,PlanetSnapshot} from './transport.js';
 import type {FoodTaskTransport} from './food.js';
+import {createPlanetMatchObserver} from './match-delivery.js';
+import type {PlanetMatchDelivery} from './match-delivery.js';
 
 export type PlanetPhaseWaitOutcome='changed'|'unchanged'|'unsupported'|'denied'|null;
 
@@ -16,6 +18,8 @@ export interface PlanetServiceConnection {
  signIn():Promise<string>;
  /** Integration supplies the authenticated planetApi request; no UID is accepted in its body. */
  request(request:PlanetServiceRequest,signal?:AbortSignal):Promise<unknown>;
+ /** Whole-match authority routing and push. Historical Firebase matches keep their existing readers. */
+ matchDelivery?:PlanetMatchDelivery;
  /** Independent hint lane. Only a subsequent ordinary read can replace a view. */
  phaseWait?(request:PlanetPhaseWaitRequest,signal:AbortSignal):Promise<PlanetPhaseWaitOutcome>;
  /** Optional read-only delivery. The verified snapshot delegates when it can be used. */
@@ -133,6 +137,19 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  const standingMatches=(s:PlanetSessionSnapshot)=>join===null||s.matchId===join.matchId&&s.roomCode===join.roomCode&&s.admission?.requestId===join.requestId&&s.admission.kind===join.kind;
  const knownAdmitted=()=>!!snapshot&&standingMatches(snapshot)&&(snapshot.admission===null?snapshot.isHost||snapshot.selfSeatId!==null:snapshot.admission.status==='admitted'&&(snapshot.admission.kind==='display'?snapshot.selfSeatId===null:snapshot.selfSeatId!==null));
  const admitted=()=>live()&&knownAdmitted();
+ const matchObserver=connection.matchDelivery?createPlanetMatchObserver(connection.matchDelivery,{
+  binding:()=>visible&&!disposed&&auth()&&uid&&matchId?{uid,matchId}:null,
+  projection,clock,presenceClock,scheduler:ports.scheduler,accept:publishPushedSnapshot,
+  unavailable(reason){
+   foodPresenceAbort?.abort();
+   const text=reason==='authorization'?'This identity can no longer read this session.':reason==='invalid'?
+    'The session response could not be verified.':'Reconnecting to the authorized session.';
+   conceal(text,reason!=='network');
+  },
+  useFirebase(){void refresh();},
+ }):null;
+ const usesFirebase=()=>!matchObserver||matchObserver.firebase();
+ const usesPush=()=>matchObserver?.pushed()===true;
  const matchesChoosingEnd=(end:ChoosingEnd)=>matchesReadScope(end)&&snapshot?.status==='choosing'
   &&snapshot.selfSeatId===end.seatId&&snapshot.setup?.id===end.setupId&&snapshot.setup.endsAt===end.endsAt;
  const needsChoosingEndRead=()=>choosingEnd?.pending===true&&matchesChoosingEnd(choosingEnd)&&admitted();
@@ -229,19 +246,19 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   if(disposed)return;
   const model=getModel();
   let readAtDeadline=false;
-  if(model.status==='choosing'&&model.connection==='live'&&model.remainingMs===0&&model.matchId&&model.selfSeatId&&model.setup
+  if(usesFirebase()&&model.status==='choosing'&&model.connection==='live'&&model.remainingMs===0&&model.matchId&&model.selfSeatId&&model.setup
    &&(!choosingEnd||!matchesChoosingEnd(choosingEnd))){
    choosingEnd={uid,matchId:model.matchId,generation,seatId:model.selfSeatId,setupId:model.setup.id,endsAt:model.setup.endsAt,pending:true};
    readAtDeadline=true;
   }
   for(const listener of listeners)listener(model);
   if(readAtDeadline&&!disposed&&needsChoosingEndRead())void refresh();
-  syncOrdinaryTurn();
+  if(usesFirebase())syncOrdinaryTurn();
  }
  function conceal(text:string,error=false){fresh=false;revealed=false;code=null;message=text;connectionState=error?'error':'stale';for(const feed of feeds)feed.error(error?'authorization':'network');emit();}
  function offeredFoodScope(next:PlanetSessionSnapshot):PlanetFoodStreamScope|null{
   const offer=next.foodStream,own=next.foodPlayerView,task=own?.participantTask,step=next.foodPublicView?.step;
-  if(!connection.foodDelivery||!offer||next.status!=='running'||!planetHasFood(next.versions)||
+  if((!connection.foodDelivery&&!usesPush())||!offer||next.status!=='running'||!planetHasFood(next.versions)||
    !next.selfSeatId||own?.seatId!==next.selfSeatId||next.admission&&next.admission.status!=='admitted'||
    !task||task.stage==='ENDED'||!task.people.some(person=>person.seatId===next.selfSeatId&&person.alive)||
    step?.kind!=='AWAY'||own.phaseId!==offer.phaseId||task.foodStepId!==offer.foodStepId||step.stepId!==offer.foodStepId)return null;
@@ -269,7 +286,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  }
  async function request(input:PlanetServiceRequest,legacyClockRead=false):Promise<Answer|null>{
   const requestedAt=ports.clock.now();
-  const scoped=foodStreamUsed;
+  const pushed=usesPush(),scoped=foodStreamUsed||pushed;
   const dispatchedIn={generation,matchId,taskId:snapshot?.foodPlayerView?.participantTask?.taskId};
   let flight:NonNullable<typeof readFlight>|null=null;
   if(input.operation==='read'&&!legacyClockRead){
@@ -291,8 +308,15 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    }
    flight=readFlight;
   }
+  // The host releases a physical contact before it conceals the surface. Send the
+  // exact UP on the still-open socket before concealment tears down its scope.
+  let release:Promise<unknown>|null=null;
+  if(pushed&&input.operation==='foodCommand'&&input.request.command.type==='TASK_PRESS'&&
+   input.request.command.input.kind==='HOLD'&&input.request.command.input.edge==='UP'){
+   try{release=connection.request(input);}catch{return null;}
+  }
   const raw=scoped&&input.operation==='foodHeartbeat'?await foodPresenceRequest(input):
-   await bounded(()=>flight?flight.promise:scoped&&input.operation==='foodReceipt'?foodReceiptRequest(input):connection.request(input));
+   await bounded(()=>release??(flight?flight.promise:scoped&&input.operation==='foodReceipt'?foodReceiptRequest(input):connection.request(input)));
   if(disposed||!auth())return null;
   if(flight&&!matchesReadScope(flight))return null;
   const result=readPlanetServiceAnswer(raw);
@@ -373,6 +397,38 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   if(snapshot&&snapshot.setupFlowVersion!==next.setupFlowVersion)return 'The saved setup flow changed unexpectedly.';
   if(next.setupFlowVersion===3&&next.status==='reading'&&snapshot?.status==='reading'&&snapshot.setup?.id===next.setup?.id&&JSON.stringify(snapshot.setup)!==JSON.stringify(next.setup))return 'The timed role interval changed unexpectedly.';
   return null;
+ }
+ function publishPushedSnapshot(next:PlanetSessionSnapshot,serverTimeMs:number){
+  if(snapshotProblem(next,serverTimeMs)||!validPushedProjection(next,serverTimeMs)){
+   matchObserver?.reject();return;
+  }
+  publishSnapshot(next,serverTimeMs);
+ }
+ function validPushedProjection(next:PlanetSessionSnapshot,serverTimeMs:number):boolean{
+  const previous=snapshot,steps=['lobby','choosing','reading','boarding','running','finished','aborted'];
+  if(previous&&(previous.roomCode!==next.roomCode||previous.isHost!==next.isHost||previous.playerCount!==next.playerCount||
+   steps.indexOf(next.status)<steps.indexOf(previous.status)||
+   ['finished','aborted'].includes(previous.status)&&previous.status!==next.status||
+   snapshotServerTimeMs!==null&&serverTimeMs<snapshotServerTimeMs))return false;
+  const publicView=next.publicView,ownView=next.playerView;
+  const admittedView=next.admission===null||next.admission.status==='admitted';
+  if(!admittedView||!['running','finished','aborted'].includes(next.status))return !publicView&&!ownView;
+  if(!publicView)return next.status==='aborted'&&!ownView&&!previous?.publicView;
+  if(next.status==='finished'&&publicView.phase.kind!=='FINISHED'||next.status==='aborted'&&publicView.phase.kind!=='ABORTED')return false;
+  const shared=readPlanetView(publicView,next.matchId,null);
+  if(!shared)return false;
+  const food=next.foodPublicView?{publicView:next.foodPublicView,serverTimeMs}:undefined;
+  if(readPlanetFood({value:shared,fresh:true,...(food?{food}:{})},shared,null)===null)return false;
+  if(next.selfSeatId){
+   const own=readPlanetView(ownView,next.matchId,next.selfSeatId);
+   if(!own||own.round!==shared.round||own.phase.id!==shared.phase.id||own.phase.kind!==shared.phase.kind||
+    own.phase.startedAt!==shared.phase.startedAt||own.phase.endsAt!==shared.phase.endsAt)return false;
+   const ownFood=food&&next.foodPlayerView?{...food,playerView:next.foodPlayerView}:undefined;
+   if(readPlanetFood({value:own,fresh:true,...(ownFood?{food:ownFood}:{})},own,next.selfSeatId)===null)return false;
+  }
+  return compatibleRevision(previous?.publicView,publicView)&&compatibleRevision(previous?.playerView,ownView)&&
+   compatibleRevision(previous?.foodPublicView,next.foodPublicView,foodTaskRevisionBody)&&
+   compatibleRevision(previous?.foodPlayerView,next.foodPlayerView,foodTaskRevisionBody);
  }
  function rememberSnapshot(next:PlanetSessionSnapshot,serverTimeMs:number){
   // Keep the original caller/request binding across approval and reload. A recovered
@@ -537,6 +593,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  }
  async function refresh(afterCurrent=false,regularPoll=false){
   if(!started){await start(matchId??undefined);return;}
+  if(matchObserver){matchObserver.follow();if(!usesFirebase())return;}
   if(foodScope){openFoodDelivery();return;}
   if(afterCurrent&&matchId!==null&&visible&&!disposed&&auth())refreshQueued={uid,matchId,generation};
   if(refreshing)return refreshing;
@@ -560,15 +617,15 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  const foodAway=()=>{const f=snapshot?.foodPublicView,t=clock.read();return planetHasFood(snapshot?.versions)&&f?.step?.kind==='AWAY'&&(t.status!=='synced'||t.serverNowMs<f.step.returnsAt);};
  function schedule(){
   if(poll!==null)ports.scheduler.clearTimeout(poll);poll=null;
-  if(disposed||!visible||foodScope)return;
+  if(disposed||!visible||foodScope||!usesFirebase())return;
   poll=ports.scheduler.setTimeout(()=>{poll=null;void refresh(false,true);},foodAway()?FOOD_TASK_TRANSPORT.snapshotMs:2000);
  }
  async function presence(){
   heartbeat=null;if(disposed||!visible)return;
-  const task=snapshot?.foodPlayerView?.participantTask,r=(foodScope?presenceClock:clock).read();
+  const task=snapshot?.foodPlayerView?.participantTask,r=(foodScope||usesPush()?presenceClock:clock).read();
   // Reads renew the same lease. A slow/lost read does not block this bounded
   // fallback, or the separate causal UP lane. No partner presence is inferred.
-  if(!heartbeating&&connectionState!=='error'&&auth()&&knownAdmitted()&&planetHasFood(snapshot?.versions)&&task&&task.stage!=='ENDED'
+  if(!heartbeating&&connectionState!=='error'&&(usesFirebase()||usesPush())&&auth()&&knownAdmitted()&&planetHasFood(snapshot?.versions)&&task&&task.stage!=='ENDED'
    &&task.people.some(p=>p.seatId===snapshot?.selfSeatId&&p.alive)&&r.status==='synced'&&r.serverNowMs<task.deadlineAt
    &&ports.clock.now()-lastFoodReadAt>=FOOD_TASK_TRANSPORT.heartbeatMs){
    heartbeating=true;void request({operation:'foodHeartbeat',matchId:snapshot!.matchId,taskId:task.taskId}).finally(()=>{heartbeating=false;});
@@ -576,7 +633,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   heartbeat=ports.scheduler.setTimeout(()=>void presence(),FOOD_TASK_TRANSPORT.heartbeatMs);
  }
  function tick(){
-  if(disposed||!visible)return;if(!auth()){stopFoodDelivery();foodPresenceAbort?.abort();conceal('Your signed-in identity changed. Reconnect the original session.',true);return;}emit();ticker=ports.scheduler.setTimeout(tick,250);
+  if(disposed||!visible)return;if(!auth()){matchObserver?.stop();stopFoodDelivery();foodPresenceAbort?.abort();conceal('Your signed-in identity changed. Reconnect the original session.',true);return;}emit();ticker=ports.scheduler.setTimeout(tick,250);
  }
  async function start(initialMatchId?:string){
   if(started||disposed)return;started=true;
@@ -611,7 +668,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   const result=response.result as Record<string,unknown>|null;
   if(item.operation==='create'||item.operation==='requestAdmission'){
    const parsed=IdentifierSchema.safeParse(result?.matchId);if(!parsed.success){uncertain=true;message='The session result could not be verified. Retry the original request.';emit();return;}
-   if(matchId!==parsed.data){clearFoodDelivery();snapshot=null;knownRole=null;for(const feed of feeds)feed.error();}
+   if(matchId!==parsed.data){generation++;matchObserver?.stop();clearFoodDelivery();snapshot=null;snapshotServerTimeMs=null;knownRole=null;for(const feed of feeds)feed.error();}
    matchId=parsed.data;join=item.operation==='requestAdmission'?{matchId,kind:item.kind,roomCode:item.roomCode,requestId:item.requestId}:null;saveResume();
   }
   if(item.operation==='issueRecovery'){
@@ -622,7 +679,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   if(item.operation==='redeemRecovery'){
    const recovery=PlanetRecoveryResultSchema.safeParse(result);
    if(!recovery.success||recovery.data.matchId!==item.matchId){uncertain=true;message='The recovery result could not be verified. Retry the original request.';emit();return;}
-   clearFoodDelivery();for(const feed of feeds)feed.error();snapshot=null;knownRole=null;matchId=item.matchId;recoveredSeat=recovery.data.seatId;join=null;saveResume();
+   generation++;matchObserver?.stop();clearFoodDelivery();for(const feed of feeds)feed.error();snapshot=null;snapshotServerTimeMs=null;knownRole=null;matchId=item.matchId;recoveredSeat=recovery.data.seatId;join=null;saveResume();
   }
   pending=null;uncertain=false;try{stores.requests.clear();}catch{/* The settled request can be safely retried after reload. */}message='Request registered.';await refresh();emit();
  }
@@ -644,7 +701,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   returnToLobby(){
    if(!canReturnToLobby())return false;
    try{stores.requests.clear();ports.unresolved.clear();stores.resume.clear();}catch{message='The saved session could not be cleared. Try again.';emit();return false;}
-   generation++;clearFoodDelivery();snapshot=null;snapshotServerTimeMs=null;lastFoodReadAt=-Infinity;matchId=null;join=null;knownRole=null;recoveredSeat=null;revealed=false;code=null;fresh=false;clock.invalidate();message=null;connectionState='live';
+   generation++;matchObserver?.stop();clearFoodDelivery();snapshot=null;snapshotServerTimeMs=null;lastFoodReadAt=-Infinity;matchId=null;join=null;knownRole=null;recoveredSeat=null;revealed=false;code=null;fresh=false;clock.invalidate();message=null;connectionState='live';
    for(const feed of feeds)feed.error();emit();return true;
   },
   subscribe(listener){listeners.add(listener);listener(getModel());return()=>listeners.delete(listener);},
@@ -658,7 +715,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    emit();
   },
   setVisible(next){
-   if(next===visible||disposed)return;visible=next;generation++;revealed=false;code=null;fresh=false;clock.invalidate();presenceClock.invalidate();stopFoodDelivery();
+   if(next===visible||disposed)return;visible=next;generation++;matchObserver?.stop();revealed=false;code=null;fresh=false;clock.invalidate();presenceClock.invalidate();stopFoodDelivery();
    if(!next)foodPresenceAbort?.abort();
    if(poll!==null)ports.scheduler.clearTimeout(poll);if(ticker!==null)ports.scheduler.clearTimeout(ticker);if(heartbeat!==null)ports.scheduler.clearTimeout(heartbeat);heartbeat=null;emit();for(const feed of feeds)feed.error('authorization');
    if(next){void refresh(true).finally(()=>{schedule();tick();void presence();});}
@@ -668,6 +725,9 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
     async authenticate(){if(!started)await start();if(!matchId||!snapshot||!admitted())throw new Error('session unavailable');const seatId=surface==='player'?snapshot.selfSeatId:null;if(surface==='player'&&seatId===null)throw new Error('not a player');return {uid:uid!,matchId,seatId};},
     async serverTime(){
      if(!matchId)throw new Error('session unavailable');
+     if(!usesFirebase()){
+      const paired=clock.read();if(!admitted()||paired.status!=='synced')throw new Error('server time unavailable');return paired.serverNowMs;
+     }
      if(planetHasFood(snapshot?.versions)){
       await refresh();if(!admitted()||snapshotServerTimeMs===null)throw new Error('server time unavailable');
       if(foodStreamUsed){const paired=clock.read();if(paired.status!=='synced')throw new Error('server time unavailable');return paired.serverNowMs;}
@@ -675,7 +735,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
      }
      const answer=await request(readRequest(matchId),true);if(!answer?.ok)throw new Error('server time unavailable');return answer.serverTimeMs;
     },
-    ...(planetHasFood(snapshot?.versions)?{readClock:()=>visible&&auth()?clock.read():{status:'unsynced' as const}}:{}),
+    ...(usesPush()||planetHasFood(snapshot?.versions)?{readClock:()=>visible&&auth()?clock.read():{status:'unsynced' as const}}:{}),
     listen(audience,listener){const feed={surface,seatId:audience.seatId,...listener};if(audience.matchId!==matchId){listener.error();return()=>{};}feeds.add(feed);projectFeeds();return()=>feeds.delete(feed);},
     async command(command){const answer=await request({operation:'command',request:command});if(!answer?.ok)return null;void refresh(planetHasFood(snapshot?.versions));return {receipt:(answer.result as {receipt:unknown})?.receipt,serverTimeMs:answer.serverTimeMs};},
     async receipt(context){const answer=await request({operation:'receipt',matchId:context.matchId,commandId:context.commandId});if(!answer?.ok)return null;return {receipt:(answer.result as {receipt:unknown})?.receipt??null,serverTimeMs:answer.serverTimeMs};},
@@ -683,11 +743,12 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    };
   },
   foodTransport(){return {currentUid:()=>connection.currentUid(),
-   hasScopedFoodDelivery:()=>foodScope!==null&&foodWatch?.calibrated===true&&admitted(),
-   shouldCheckUnknownReceipt:()=>foodStreamUsed&&visible&&auth()&&knownAdmitted()&&connectionState!=='error',
+   hasScopedFoodDelivery:()=>admitted()&&(usesPush()?!!snapshot&&!!offeredFoodScope(snapshot)&&clock.read().status==='synced':
+    foodScope!==null&&foodWatch?.calibrated===true),
+   shouldCheckUnknownReceipt:()=>(foodStreamUsed||usesPush())&&visible&&auth()&&knownAdmitted()&&connectionState!=='error',
    async command(input){if(!planetHasFood(snapshot?.versions)||input.matchId!==matchId||!auth())return null;const answer=await request({operation:'foodCommand',request:input});if(!answer?.ok)return null;return {receipt:(answer.result as {receipt:unknown})?.receipt,serverTimeMs:answer.serverTimeMs};},
    async receipt(context){if(!planetHasFood(snapshot?.versions)||context.matchId!==matchId||!auth())return null;const answer=await request({operation:'foodReceipt',matchId:context.matchId,commandId:context.commandId});if(!answer?.ok)return null;return {receipt:(answer.result as {receipt:unknown})?.receipt??null,serverTimeMs:answer.serverTimeMs};},
    refresh(){void refresh(true);}};},
-  dispose(){disposed=true;generation++;stopPhaseWait();clearFoodDelivery();if(poll!==null)ports.scheduler.clearTimeout(poll);if(ticker!==null)ports.scheduler.clearTimeout(ticker);if(heartbeat!==null)ports.scheduler.clearTimeout(heartbeat);for(const timer of timeouts)ports.scheduler.clearTimeout(timer);timeouts.clear();listeners.clear();feeds.clear();snapshot=null;pending=null;code=null;},
+  dispose(){disposed=true;generation++;matchObserver?.stop();stopPhaseWait();clearFoodDelivery();if(poll!==null)ports.scheduler.clearTimeout(poll);if(ticker!==null)ports.scheduler.clearTimeout(ticker);if(heartbeat!==null)ports.scheduler.clearTimeout(heartbeat);for(const timer of timeouts)ports.scheduler.clearTimeout(timer);timeouts.clear();listeners.clear();feeds.clear();snapshot=null;pending=null;code=null;},
  };
 }

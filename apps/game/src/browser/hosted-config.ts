@@ -7,6 +7,7 @@ export interface HostedConfiguration {
   readonly authDomain: string;
   readonly pageOrigin: string;
   readonly recaptchaEnterpriseSiteKey: string;
+  readonly planetAuthority?: {readonly version: 'cloudflare-1'; readonly origin: string};
 }
 
 const fields = ['projectId', 'apiKey', 'appId', 'messagingSenderId', 'authDomain', 'pageOrigin', 'recaptchaEnterpriseSiteKey'] as const;
@@ -16,7 +17,8 @@ export function readHostedConfiguration(input: unknown): HostedConfiguration {
   const invalid = (): never => { throw new TypeError('Invalid hosted preview configuration'); };
   if (input === null || typeof input !== 'object' || Array.isArray(input)) return invalid();
   const descriptors = Object.getOwnPropertyDescriptors(input);
-  if (Reflect.ownKeys(descriptors).length !== fields.length) return invalid();
+  const authority = Object.getOwnPropertyDescriptor(input, 'planetAuthority');
+  if (Reflect.ownKeys(descriptors).length !== fields.length + (authority ? 1 : 0)) return invalid();
   for (const field of fields) {
     const descriptor = descriptors[field];
     if (descriptor === undefined || !('value' in descriptor) || typeof descriptor.value !== 'string') return invalid();
@@ -29,7 +31,16 @@ export function readHostedConfiguration(input: unknown): HostedConfiguration {
     || !/^[A-Za-z0-9_-]{20,128}$/.test(config.recaptchaEnterpriseSiteKey)) return invalid();
   if (config.authDomain !== `${config.projectId}.firebaseapp.com`
     || config.pageOrigin !== `https://${config.projectId}.web.app`) return invalid();
-  return Object.freeze(config);
+  if (!authority) return Object.freeze(config);
+  const value: unknown = 'value' in authority ? authority.value : null;
+  if (value === null || typeof value !== 'object' || Array.isArray(value) || Reflect.ownKeys(value).length !== 2) return invalid();
+  const version = Object.getOwnPropertyDescriptor(value, 'version');
+  const origin = Object.getOwnPropertyDescriptor(value, 'origin');
+  if (version?.value !== 'cloudflare-1' || typeof origin?.value !== 'string') return invalid();
+  let url: URL;
+  try { url = new URL(origin.value); } catch { return invalid(); }
+  if (url.protocol !== 'https:' || url.origin !== origin.value) return invalid();
+  return Object.freeze({...config, planetAuthority: Object.freeze({version: 'cloudflare-1', origin: url.origin})});
 }
 
 export function hostedFunctionsOrigin(config: HostedConfiguration): string {
