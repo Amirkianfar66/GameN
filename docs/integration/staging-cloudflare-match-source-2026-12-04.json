@@ -52,6 +52,18 @@
         "sha256": "9e4d269d2902c4f595635124269974c132cb90615bec12f6f1426a7aaf7e7282",
         "bytes": 48369
       }
+    },
+    "scripts/hosted-preview-policy.mjs": {
+      "sha256": "7dd4e5f390f579d205dbf021f280ee5c0be322ae367825c080e56669e7955b88",
+      "bytes": 3224,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/21b6b9ecf3196a73ee2571824f441515815a25a52d7beb8b6020a8d841595f7c",
+        "sha256": "21b6b9ecf3196a73ee2571824f441515815a25a52d7beb8b6020a8d841595f7c",
+        "bytes": 2656
+      }
     }
-  }
+  },
+  "addedInputs": [
+    "scripts/hosted-preview-policy.mjs"
+  ]
 }

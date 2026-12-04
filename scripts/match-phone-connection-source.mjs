@@ -22,7 +22,7 @@ const TURN_NOTIFICATION_SHA256 = '4ac308a6002f76acecac5aa8f5a34e3ad95d7d97069452
 export const LIVE_PHONE_SYNC_SOURCE = 'docs/integration/staging-live-phone-sync-source-2026-12-04.json';
 const LIVE_PHONE_SYNC_SHA256 = '166743d98aef9447a15599a0ed7da263aa879897410a28f542d4f5e634c1bf89';
 export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-match-source-2026-12-04.json';
-const CLOUDFLARE_MATCH_SHA256 = 'be9c0116daa7223a20bb0654107e6f96682901ce6cbd452c4146d34be03b2ed7';
+const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
