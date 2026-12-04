@@ -9,7 +9,8 @@ export function mountFoodApp(root,{session,game,transport,binding,ports,recovery
  let identities=transport.identities?.()??[],view=null,disposed=false;
  const foodRoot=root.ownerDocument.createElement('div');root.append(foodRoot);
  view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,
-  navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
+  navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),menuLabel:()=>renderer.menuLabel?.()??'Settings',
+  surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
  const stop=transport.listen({matchId:binding.matchId,seatId:binding.seatId},{snapshot:s=>{
   const ordinary=readPlanetView(s.value,binding.matchId,binding.seatId),food=ordinary&&readPlanetFood(s,ordinary,binding.seatId);
   if(!ordinary||!food?.playerView){controller.disconnect('authorization');return;}

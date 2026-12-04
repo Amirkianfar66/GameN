@@ -15,7 +15,7 @@ import './food-host.css';
 
 /** The native Food surface. It consumes one own-seat controller, public identity
  * and the same-response ordinary board. No review navigation or Task simulator. */
-export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
+export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},menuLabel=()=>'Settings',exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const ui=createFoodUi(document,{portrait:(character,{size=36,alt=''})=>{
   const node=document.createElement('span');node.className='pt food-portrait';node.style.width=`${size}px`;node.style.height=`${size}px`;
@@ -53,8 +53,10 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   node.querySelector('[data-tb="menu"]').id='food-settings';return withFoodGauge(ui,node,model.view.stock.doses);
  }
  function updateHeader(v,now){
-  const stamp=JSON.stringify([v?.role,v?.partner,v?.phase,v?.secondsLeft,model.view?.step?.kind,model.view?.round,model.view?.stock.doses,now===null?null:Math.ceil(now/1000),identities()]);
+  const menuName=menuLabel();
+  const stamp=JSON.stringify([v?.role,v?.partner,v?.phase,v?.secondsLeft,model.view?.step?.kind,model.view?.round,model.view?.stock.doses,now===null?null:Math.ceil(now/1000),identities(),menuName]);
   if(stamp===lastHeader)return;lastHeader=stamp;const old=frame.querySelector(':scope > .tb'),node=sourceHeader(v,now),focus=document.activeElement?.id;
+  node.querySelector('[data-tb="menu"]').setAttribute('aria-label',menuName);
   if(old)old.replaceWith(node);else frame.prepend(node);if(focus==='food-settings')node.querySelector('#food-settings')?.focus({preventScroll:true});
  }
  function taskSkeleton(task){
