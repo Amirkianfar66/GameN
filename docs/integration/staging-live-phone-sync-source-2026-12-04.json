@@ -1,0 +1,69 @@
+{
+  "schema": "mothership.live-phone-sync-source/1",
+  "stagingBase": "8664469d1fd926cb531071a1945a65b7012e4d16",
+  "runtimeSource": "91db9cc3a60dea50a645674b0da9a71027c29d07",
+  "parentSha256": "4ac308a6002f76acecac5aa8f5a34e3ad95d7d9706945292684ece706efa7d07",
+  "files": {
+    "apps/game/src/planet/session.ts": {
+      "sha256": "8d7e57d11f8d0eb8d99310692431e5645eb07cb69300c576cba57a8ea44a2b07",
+      "bytes": 49040,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/ebdcd39767b65fdbe28d7e49168966d6772147a1ce9caf27b392ddd9861c2a6a",
+        "sha256": "ebdcd39767b65fdbe28d7e49168966d6772147a1ce9caf27b392ddd9861c2a6a",
+        "bytes": 44263
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/food.ts": {
+      "sha256": "3bb4810f4f60d3545f1a6c5f87eaeafcb3be247e1c746c080e646ec109223f17",
+      "bytes": 25048,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/ed8a4df2dee8df25b43457ce7dfed43523273b3c8aadc09c76c1e7d334d866bc",
+        "sha256": "ed8a4df2dee8df25b43457ce7dfed43523273b3c8aadc09c76c1e7d334d866bc",
+        "bytes": 22976
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/request.ts": {
+      "sha256": "282ec5cfe110a1b1280bbd4bf43bda7aa3d783d9d2370bb6fff42122211393ea",
+      "bytes": 1014,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/5657f26f0c9ac5147ada1e5f536473239921b46c52d4088ba18807c760ffb888",
+        "sha256": "5657f26f0c9ac5147ada1e5f536473239921b46c52d4088ba18807c760ffb888",
+        "bytes": 588
+      },
+      "earlier": []
+    },
+    "apps/game/src/browser/planet-request.ts": {
+      "sha256": "9ffffecfcace3678207d2cb0a9cda7e9a6cd56a52bc831d100824503b63cf3c3",
+      "bytes": 8045,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/bf84f900d1d64a58cb036e924ffed9117ad0d1fa2f891ea8aad4d09eaaeffb76",
+        "sha256": "bf84f900d1d64a58cb036e924ffed9117ad0d1fa2f891ea8aad4d09eaaeffb76",
+        "bytes": 6942
+      },
+      "earlier": []
+    },
+    "apps/game/src/browser/planet-transport.ts": {
+      "sha256": "f6b382ff2162a885fc8ad6e3c332f1b5293cb8163a357890987ac7298be5fd4a",
+      "bytes": 2406,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/e90355fd1c445605b0bc1c7791bc8fa56b990bfa08088ebc98a6b2d78f76be77",
+        "sha256": "e90355fd1c445605b0bc1c7791bc8fa56b990bfa08088ebc98a6b2d78f76be77",
+        "bytes": 2294
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/food-render.mjs": {
+      "sha256": "950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be",
+      "bytes": 35898,
+      "previous": {
+        "path": "design/releases/candidate-blobs/0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
+        "sha256": "0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
+        "bytes": 35737
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {}
+}

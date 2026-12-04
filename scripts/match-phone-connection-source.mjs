@@ -19,6 +19,8 @@ export const FOOD_START_SOURCE = 'docs/integration/staging-food-start-source-202
 const FOOD_START_SHA256 = 'aef9e974cf989f3e410358557fe99c7768dd2d773fea4f6cb3c732c3a2a5456e';
 export const TURN_NOTIFICATION_SOURCE = 'docs/integration/staging-turn-notification-source-2026-12-04.json';
 const TURN_NOTIFICATION_SHA256 = '4ac308a6002f76acecac5aa8f5a34e3ad95d7d9706945292684ece706efa7d07';
+export const LIVE_PHONE_SYNC_SOURCE = 'docs/integration/staging-live-phone-sync-source-2026-12-04.json';
+const LIVE_PHONE_SYNC_SHA256 = '166743d98aef9447a15599a0ed7da263aa879897410a28f542d4f5e634c1bf89';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -116,6 +118,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, FOOD_START_SOURCE), 'Turn notification requires the Food startup registration');
       applySourceSupplement(root, record, TURN_NOTIFICATION_SOURCE, TURN_NOTIFICATION_SHA256,
         'mothership.turn-notification-source/1', FOOD_START_SHA256);
+    }
+    if (exists(root, LIVE_PHONE_SYNC_SOURCE)) {
+      check(exists(root, TURN_NOTIFICATION_SOURCE), 'Live phone sync requires the turn notification registration');
+      applySourceSupplement(root, record, LIVE_PHONE_SYNC_SOURCE, LIVE_PHONE_SYNC_SHA256,
+        'mothership.live-phone-sync-source/1', TURN_NOTIFICATION_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {
