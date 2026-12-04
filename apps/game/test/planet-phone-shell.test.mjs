@@ -451,11 +451,11 @@ test('a host sheet (the pre-game connection\'s Host controls) takes the Settings
  // While it is open, the sheet's intents are the host sheet's; Close also closes Settings. Otherwise, as before.
  const calls=[];let open=true;
  const handlers=shellHandlers({openPanel:p=>calls.push(['openPanel',p]),confirm:()=>calls.push(['confirm']),dismiss:()=>calls.push(['dismiss']),closeList:()=>calls.push(['closeList']),
-  host:{open:()=>open,action:id=>calls.push(['host.action',id]),back:()=>calls.push(['host.back']),close:()=>calls.push(['host.close'])}});
- handlers.onSheetAction('abort','host-controls');handlers.onSheetAction('confirm','host-controls');handlers.onSheetBack('host-controls');handlers.onSheetClose('host-controls');
+  host:{open:()=>open,action:(id,sheetId)=>calls.push(['host.action',id,sheetId]),back:()=>calls.push(['host.back']),close:()=>calls.push(['host.close'])}});
+ handlers.onSheetAction('abort','host-end-game');handlers.onSheetAction('confirm','host-controls');handlers.onSheetBack('host-controls');handlers.onSheetClose('host-controls');
  open=false;
  handlers.onSheetAction('confirm','pass');handlers.onSheetBack('windows');handlers.onSheetClose('settings');
- assert.deepEqual(calls,[['host.action','abort'],['host.action','confirm'],['host.back'],['host.close'],['dismiss'],['confirm'],['openPanel','panels'],['dismiss']]);
+ assert.deepEqual(calls,[['host.action','abort','host-end-game'],['host.action','confirm','host-controls'],['host.back'],['host.close'],['dismiss'],['confirm'],['openPanel','panels'],['dismiss']]);
 });
 
 test('the focus handed back: Cancel while choosing, else the control that opened it, else the first tab',()=>{

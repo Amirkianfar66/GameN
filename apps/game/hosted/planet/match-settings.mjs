@@ -11,6 +11,7 @@
 // copy of the session's data: the issued code stays the session's, and reaches the page only while revealed.
 import {mountSettingsSheet} from '../../../../design/phone-ui/components/display-settings/display-settings.mjs';
 import {HOST_WORDS,hostControlsSheet,mountHostControls} from '../../../../design/phone-ui/components/host-controls/host-controls.mjs';
+import {END_GAME_SHEET_ID,hostMenuSheet,mountHostMenu} from '../../../../design/phone-ui/components/host-menu/host-menu.mjs';
 import '../../../../design/phone-ui/components/host-controls/host-controls.css';
 import {COPY_REFUSED,createHostUi,hostControlsInput,hostControlsOffered,hostRetrySent,hostSettle,settingsSheetInput} from './pregame-input.mjs';
 
@@ -21,17 +22,24 @@ import {COPY_REFUSED,createHostUi,hostControlsInput,hostControlsOffered,hostRetr
 export function createMatchSettings({session,preferences,game,win,rerender}){
  const doc=win.document,ui=createHostUi();
  // sent: null, 'asked' (this sheet sent a command) or 'taken' (the session took it up: busy); it settles once free.
- let sheet=null,host=null,disposed=false,toast=null,toastSeq=0,sent=null,frameKey=null;
+ let sheet=null,host=null,menu=null,shortcut=null,disposed=false,toast=null,toastSeq=0,sent=null,frameKey=null;
  const prefs=()=>preferences.state();
  const offered=()=>hostControlsOffered(session.getModel(),game.getModel());
+ const shortcutOffered=()=>{
+  const s=session.getModel(),g=game.getModel();
+  return s.isHost&&s.status==='running'&&s.connection==='live'&&g.connection==='live'&&!g.concealed
+   &&g.surface==='player'&&s.matchId===g.matchId&&!!s.selfSeatId&&s.selfSeatId===g.ownSeatId;
+ };
  const settingsInput=()=>settingsSheetInput(prefs(),{host:offered()});
  const hostInput=()=>hostControlsInput(session.getModel(),game.getModel(),ui,{reducedMotion:prefs().reduced});
+ const shortcutInput=()=>({view:shortcut,abort:hostInput().abort});
+ const currentFrame=()=>shortcut?hostMenuSheet(shortcutInput()):hostControlsSheet(hostInput());
  const again=()=>{if(!disposed)rerender();};
- const paint=()=>{if(disposed)return;sheet?.update(settingsInput());host?.update(hostInput());};
+ const paint=()=>{if(disposed)return;sheet?.update(settingsInput());host?.update(hostInput());menu?.update(shortcutInput());};
  const reset=()=>{
-  ui.open=false;ui.view='list';ui.revealed=false;toast=null;frameKey=null;
-  host?.dispose();
-  host=null;
+  ui.open=false;ui.view='list';ui.revealed=false;toast=null;frameKey=null;shortcut=null;
+  host?.dispose();menu?.dispose();
+  host=menu=null;
  };
  const unsubscribe=preferences.subscribe(paint);
 
@@ -64,6 +72,10 @@ export function createMatchSettings({session,preferences,game,win,rerender}){
   onTextScale:scale=>preferences.setTextScale(scale),
   onHostControls:()=>{if(!offered())return;ui.open=true;ui.view='list';ui.revealed=false;again();},
  };
+ const menuHandlers={
+  onSettings:()=>{if(!shortcut)return;reset();again();},
+  onEndGameAsk:()=>{if(shortcut!=='menu'||!shortcutOffered())return;shortcut='confirm';again();},
+ };
 
  async function copy(){
   const value=session.getModel().recoveryCode;if(!value)return;
@@ -73,19 +85,36 @@ export function createMatchSettings({session,preferences,game,win,rerender}){
  }
 
  const hostSheet={
+  openMenu(){
+   if(disposed||!shortcutOffered())return;
+   reset();shortcut='menu';
+  },
   /** Host controls' sheet while open, or null: the Settings sheet then shows. It closes when the host leaves Settings. */
   frame(){
-   if(disposed||!ui.open)return null;
-   if(game.getModel().panel!=='settings'||!offered()){reset();return null;}
-   const frame=hostControlsSheet(hostInput());frameKey=JSON.stringify(frame);return frame;
+   if(disposed||!ui.open&&!shortcut)return null;
+   if(game.getModel().panel!=='settings'||!(shortcut?shortcutOffered():offered())){reset();return null;}
+   const frame=currentFrame();frameKey=JSON.stringify(frame);return frame;
   },
   mount(body){
    if(disposed)return;
+   if(shortcut){
+    const input=shortcutInput();
+    if(!menu){menu=mountHostMenu(body,input,menuHandlers);keepFocus(menu);}
+    else {body.append(menu.element);menu.update(input);restoreFocus(menu);}
+    return;
+   }
    const input=hostInput();
    if(!host){host=mountHostControls(body,input,hostHandlers);keepFocus(host);}
    else {body.append(host.element);host.update(input);restoreFocus(host);}
   },
-  action(id){
+  action(id,sheetId){
+   if(shortcut||sheetId===END_GAME_SHEET_ID){
+    if(shortcut!=='confirm'||sheetId!==END_GAME_SHEET_ID||!shortcutOffered())return;
+    if(id==='keep'){reset();return 'close';}
+    if(id==='abort'&&shortcutInput().abort.enabled)send('abort',{operation:'abort'});
+    paint();return;
+   }
+   if(!ui.open||sheetId!==currentFrame().id)return;
    if(id==='reveal')ui.revealed=true;
    else if(id==='hide')ui.revealed=false;
    else if(id==='copy')void copy();
@@ -96,7 +125,7 @@ export function createMatchSettings({session,preferences,game,win,rerender}){
    else if(id==='retry'){sent=hostRetrySent(ui);void session.retry();}
    paint();
   },
-  back(){if(ui.view==='list')reset();else {ui.view='list';ui.revealed=false;}},
+  back(){if(shortcut||ui.view==='list')reset();else {ui.view='list';ui.revealed=false;}},
   close(){reset();},
   /** A local toast once: "Copied", or a receipt in the session's own words. */
   toast(){const next=toast;toast=null;return next;},
@@ -115,19 +144,19 @@ export function createMatchSettings({session,preferences,game,win,rerender}){
   sync(){
    if(disposed)return;
    const s=session.getModel();
-   if(ui.open&&!offered()){reset();again();return;}
+   if(shortcut&&!shortcutOffered()||ui.open&&!offered()){reset();again();return;}
    // A command the session never took up (it sends nothing while busy or uncertain) has no receipt.
    const settled=hostSettle(s,ui,sent);sent=settled.sent;Object.assign(ui,settled.ui);
-   if(settled.receipt&&ui.open)toast={id:`host-${++toastSeq}`,...settled.receipt};
+   if(settled.receipt&&(ui.open||shortcut))toast={id:`host-${++toastSeq}`,...settled.receipt};
    // The code leaves with the session's (hidden, a new request, the viewer away): back to the list.
    if(ui.view==='code'&&!s.recoveryCode&&!s.busy){ui.view='list';ui.revealed=false;}
    paint();
-   if(!ui.open)return;
-   const next=JSON.stringify(hostControlsSheet(hostInput()));
+   if(!ui.open&&!shortcut)return;
+   const next=JSON.stringify(currentFrame());
    if(next!==frameKey||toast)again();
   },
   dispose(){
-   if(disposed)return;disposed=true;unsubscribe();sheet?.dispose();host?.dispose();sheet=host=null;
+   if(disposed)return;disposed=true;unsubscribe();sheet?.dispose();reset();sheet=null;
   },
  };
 }

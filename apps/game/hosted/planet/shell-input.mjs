@@ -395,7 +395,7 @@ export function shellHostSheet(sheet,hostFrame){
  * promises-input.mjs promisesHandlers); its Close closes it, as every sheet's. The Windows sheet's footer, Show and
  * Done, is its own (`windows`, release 3: windows-input.mjs windowsHandlers); its Back returns to Panels.
  */
-export function shellHandlers({openPanel,begin,confirm,dismiss,toggleView,showBoard,openList,closeList,retry=null,checkReceipt=null,cancelTarget=null,cancelCheck=null,reconnect=null,layout=null,focusReturn=null,opened=null,live=()=>true,host=null,promises=null,windows=null,decisions=null}){
+export function shellHandlers({openPanel,openMenu=()=>openPanel('settings'),begin,confirm,dismiss,toggleView,showBoard,openList,closeList,retry=null,checkReceipt=null,cancelTarget=null,cancelCheck=null,reconnect=null,layout=null,focusReturn=null,opened=null,live=()=>true,host=null,promises=null,windows=null,decisions=null}){
  const when=run=>(...args)=>{if(live())run(...args);};
  const from=(intent,value=null)=>opened?.({intent,value});
  return {
@@ -403,13 +403,13 @@ export function shellHandlers({openPanel,begin,confirm,dismiss,toggleView,showBo
   // Vote and Voted both open the ballot. The controller supplies whether it can be edited.
   onHero:when(mode=>{from('hero',mode);if(mode==='pass')begin('PASS_TURN');else if(mode==='vote'||mode==='voted')openPanel('vote');}),
   onPromises:when(()=>{from('promises');openPanel('promises');}),
-  onMenu:when(()=>{from('menu');openPanel('settings');}),
+  onMenu:when(()=>{from('menu');openMenu();}),
   onCancelTarget:when(()=>(cancelTarget??dismiss)()),
   onChip:when(id=>{from('chip',id);if(id==='list')openList();else if(['board','other-rooms','move-board'].includes(id))showBoard();}),
   onRetry:when(()=>reconnect?.()),
   // While the host sheet is open (`host.open()`), its footer, Back and Close are its own; Close also closes Settings.
   onSheetAction:when((id,sheetId)=>{
-   if(host?.open())host.action(id);
+   if(host?.open())host.action(id,sheetId);
    else if(decisions?.action(id,sheetId))return;
    else if(sheetId===PROMISES_SHEET_ID&&promises)promises.action(id);
    else if(sheetId===WINDOWS_SHEET_ID&&windows)windows.action(id);
