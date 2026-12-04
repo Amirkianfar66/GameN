@@ -1,11 +1,10 @@
-import {createHash} from 'node:crypto';
+import {hashPlanetJson as hash} from './planet-platform.js';
 import type {PlanetPersistence,PlanetReadTransaction,PlanetTransaction} from './planet-game.js';
 import type {
   EnqueuePlanetFoodInboxWake,PlanetFoodInboxBinding,PlanetFoodInboxIntent,PlanetFoodInboxProgress,PlanetFoodInboxRequest,
   PlanetFoodInboxScope,PlanetFoodInboxWake,PlanetFoodIntakeReceipt,
 } from './planet-food-inbox-types.js';
 
-const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export const foodInboxScopeKey=({version,matchId,phaseId,taskId}:PlanetFoodInboxScope)=>
   hash([version,matchId,phaseId,taskId]);
 const intentKey=(scopeKey:string,id:string)=>`foodInboxIntent/${scopeKey}/${id}`;

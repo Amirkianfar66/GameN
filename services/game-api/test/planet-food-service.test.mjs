@@ -5,7 +5,8 @@ import test from 'node:test';
 import {PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,FOOD_TASK_VERTICAL as Y,
   PlanetSessionSnapshotSchema,FoodTaskPlayerViewSchema,FoodTaskPublicViewSchema} from '@mothership/contracts';
 import {createPlanetGame,projectPlanetPublic,projectPlanetPlayer} from '@mothership/engine';
-import {createPlanetService,withPlanetRequestTiming} from '../dist/planet-game.js';
+import {createPlanetService} from '../dist/planet-game.js';
+import {withPlanetRequestTiming} from '../dist/planet-request-timing-node.js';
 import {FOOD_BOT_WORKER_LEASE_MS,FOOD_PREFIX_WORKER_LEASE_MS} from '../dist/planet-food-service.js';
 import {chooseFoodBotInput} from '../dist/food-bot-policy.js';
 const clone=v=>structuredClone(v),hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');

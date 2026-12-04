@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {createFirestorePlanetStore} from '../dist/planet-store.js';
-import {withPlanetRequestTiming} from '../dist/planet-request-timing.js';
+import {withPlanetRequestTiming} from '../dist/planet-request-timing-node.js';
 
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const closed=()=>Object.assign(new Error('3 INVALID_ARGUMENT: Transaction is invalid or closed.'),

@@ -21,6 +21,8 @@ export const TURN_NOTIFICATION_SOURCE = 'docs/integration/staging-turn-notificat
 const TURN_NOTIFICATION_SHA256 = '4ac308a6002f76acecac5aa8f5a34e3ad95d7d9706945292684ece706efa7d07';
 export const LIVE_PHONE_SYNC_SOURCE = 'docs/integration/staging-live-phone-sync-source-2026-12-04.json';
 const LIVE_PHONE_SYNC_SHA256 = '166743d98aef9447a15599a0ed7da263aa879897410a28f542d4f5e634c1bf89';
+export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-match-source-2026-12-04.json';
+const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -123,6 +125,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, TURN_NOTIFICATION_SOURCE), 'Live phone sync requires the turn notification registration');
       applySourceSupplement(root, record, LIVE_PHONE_SYNC_SOURCE, LIVE_PHONE_SYNC_SHA256,
         'mothership.live-phone-sync-source/1', TURN_NOTIFICATION_SHA256);
+    }
+    if (exists(root, CLOUDFLARE_MATCH_SOURCE)) {
+      check(exists(root, LIVE_PHONE_SYNC_SOURCE), 'Cloudflare matches require the live phone source registration');
+      applySourceSupplement(root, record, CLOUDFLARE_MATCH_SOURCE, CLOUDFLARE_MATCH_SHA256,
+        'mothership.cloudflare-match-source/1', LIVE_PHONE_SYNC_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

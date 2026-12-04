@@ -1,6 +1,3 @@
-import {AsyncLocalStorage} from 'node:async_hooks';
-import {performance} from 'node:perf_hooks';
-
 const stages = [
   'classification', 'readFenceRefresh', 'admission', 'sessionWriterWait', 'readWhileWriterWait', 'drain', 'drainLeaseWait', 'drainProbe',
   'authority', 'cleanup', 'finalReceipt', 'inboxResultWait', 'inboxResultTimeout',
@@ -25,36 +22,47 @@ interface RequestTiming {
   stages: Partial<Record<PlanetTimingStage, StageTiming>>;
 }
 
-const activeTiming = new AsyncLocalStorage<RequestTiming>();
+interface RequestTimingContext {
+  getStore(): RequestTiming | undefined;
+  run<T>(timing: RequestTiming, operation: () => Promise<T>): Promise<T>;
+}
+
+// The Node entry point installs its request-local context. Without a provider,
+// the same service runs without timing diagnostics on the Worker.
+let activeTiming: RequestTimingContext | undefined;
 const allowedStages = new Set<string>(stages);
 const roundMs = (value: number) => Math.round(value * 1000) / 1000;
 
-/** Opt-in server diagnostics. The callback receives only completed spans and monotonic durations. */
-export function withPlanetRequestTiming<T>(
-  run: () => Promise<T>,
-  onSummary: (summary: PlanetRequestTimingSummary) => void,
-): Promise<T> {
-  const timing: RequestTiming = {open: true, stages: {}};
-  const started = performance.now();
-  return activeTiming.run(timing, async () => {
-    try {
-      return await run();
-    } finally {
-      timing.open = false;
-      const elapsedMs = roundMs(performance.now() - started);
-      const summary = Object.fromEntries(Object.entries(timing.stages).map(([stage, value]) => [
-        stage, {count: value.count, totalMs: roundMs(value.totalMs), maxMs: roundMs(value.maxMs)},
-      ]));
+export function bindPlanetRequestTiming(context: RequestTimingContext) {
+  activeTiming = context;
+
+  /** The callback receives only completed spans and monotonic durations. */
+  return function withPlanetRequestTiming<T>(
+    run: () => Promise<T>,
+    onSummary: (summary: PlanetRequestTimingSummary) => void,
+  ): Promise<T> {
+    const timing: RequestTiming = {open: true, stages: {}};
+    const started = performance.now();
+    return context.run(timing, async () => {
       try {
-        // A failed logger must never replace a successful response or the original error.
-        void Promise.resolve(onSummary({elapsedMs, stages: summary})).catch(() => {});
-      } catch { /* Diagnostics are best effort. */ }
-    }
-  });
+        return await run();
+      } finally {
+        timing.open = false;
+        const elapsedMs = roundMs(performance.now() - started);
+        const summary = Object.fromEntries(Object.entries(timing.stages).map(([stage, value]) => [
+          stage, {count: value.count, totalMs: roundMs(value.totalMs), maxMs: roundMs(value.maxMs)},
+        ]));
+        try {
+          // A failed logger must never replace a successful response or the original error.
+          void Promise.resolve(onSummary({elapsedMs, stages: summary})).catch(() => {});
+        } catch { /* Diagnostics are best effort. */ }
+      }
+    });
+  };
 }
 
 export function beginPlanetTiming(stage: PlanetTimingStage): (() => void) | undefined {
-  const timing = activeTiming.getStore();
+  const timing = activeTiming?.getStore();
   if (!timing?.open || !allowedStages.has(stage)) return undefined;
   const started = performance.now();
   let ended = false;

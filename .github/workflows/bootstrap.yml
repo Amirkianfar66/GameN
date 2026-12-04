@@ -70,6 +70,29 @@ jobs:
       - if: needs.changes.outputs.scope == 'full'
         run: npm run package:backend -- --planet --verify-install
 
+  cloudflare-match:
+    needs: changes
+    if: needs.changes.outputs.scope == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            services/match-worker/package-lock.json
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - run: npm run build
+      - run: npm ci --prefix services/match-worker
+      - name: Complete match and recovery in a local Cloudflare Worker
+        run: npm test --prefix services/match-worker
+
   backend-emulator:
     needs: changes
     if: needs.changes.outputs.scope == 'full'
@@ -298,7 +321,7 @@ jobs:
 
   # Keep the required name. Only suites explicitly excluded by a successful plan may skip.
   bootstrap:
-    needs: [changes, verify, backend-emulator, backend-food-cold-emulator, backend-declared-hack-emulator, backend-board-v2-emulator, frontend-emulator, frontend-board-v2-emulator]
+    needs: [changes, verify, cloudflare-match, backend-emulator, backend-food-cold-emulator, backend-declared-hack-emulator, backend-board-v2-emulator, frontend-emulator, frontend-board-v2-emulator]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -315,6 +338,7 @@ jobs:
           CHECK_PLAN_RESULT: ${{ needs.changes.result }}
           CHECK_RESULTS: >-
             {"verify":"${{ needs.verify.result }}",
+            "cloudflare-match":"${{ needs['cloudflare-match'].result }}",
             "backend-emulator":"${{ needs['backend-emulator'].result }}",
             "backend-food-cold-emulator":"${{ needs['backend-food-cold-emulator'].result }}",
             "backend-declared-hack-emulator":"${{ needs['backend-declared-hack-emulator'].result }}",

@@ -1,5 +1,9 @@
+import { stagingEntryDestination } from './staging-entry.mjs';
+
 try {
-  await import('./main.js');
+  const destination = stagingEntryDestination(new URL(location.href), key => sessionStorage.getItem(key));
+  if (destination) location.replace(destination);
+  else await import('./main.js');
 } catch {
   // Do not expose SDK diagnostics, tokens or request bodies in the page or console.
   const message = document.createElement('p');

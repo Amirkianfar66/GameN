@@ -1,5 +1,4 @@
-import {createHash} from 'node:crypto';
-import {performance} from 'node:perf_hooks';
+import {hashPlanetJson as wakeId} from './planet-platform.js';
 import {foodInboxScopeKey,hasFoodWakeRecovery} from './planet-food-inbox.js';
 import type {createPlanetFoodInbox,FoodInboxWakeRole} from './planet-food-inbox.js';
 import type {EnqueuePlanetFoodInboxWake,PlanetFoodInboxOwner,PlanetFoodInboxScope,PlanetFoodInboxWake} from './planet-food-inbox-types.js';
@@ -24,7 +23,6 @@ const ownerKey=(scope:PlanetFoodInboxScope)=>'foodInboxOwner/'+foodInboxScopeKey
 const LEASE_MS=8_000;
 // A normal 32.5 s Task fits one private invocation below the 60 s handler cap.
 const MAX_WALL_MS=45_000,MAX_PASSES=1_024;
-const wakeId=(parts:unknown)=>createHash('sha256').update(JSON.stringify(parts)).digest('hex');
 
 export function createPlanetFoodInboxWorker(d:{
   store:PlanetPersistence;inbox:ReturnType<typeof createPlanetFoodInbox>;clock:()=>number;newId:()=>string;
