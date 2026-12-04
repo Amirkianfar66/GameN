@@ -125,7 +125,7 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
   const contacts=contactsFor(story),castKey=JSON.stringify(contacts);
   if(active?.key!==story.key||active.host!==host||active.castKey!==castKey){
    clear();
-   const binding={key:story.key,castKey,host,video:null,selection:null,failed:false,playStarted:false};
+   const binding={key:story.key,castKey,host,video:null,selection:null,failed:false,positioned:false,playStarted:false,lastSeek:-Infinity};
    active=binding;
    void prepare(binding,roleStoryCast({...story,contacts}));
   }
@@ -134,17 +134,26 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
    if(binding.failed||story.contacts===null)setFilm('missing',story.key);
    else if(video?.readyState>=1){
     const time=Math.min(story.t/1000,Math.max(0,video.duration-.04));
-    if(!video.seeking&&Math.abs(video.currentTime-time)>(binding.playStarted ? .18 : .05))video.currentTime=time;
+    const now=win.performance.now();
+    // Let the first seek decode before trying to correct drift. Repeated seeks
+    // against a moving deadline can otherwise keep a late phone at HAVE_METADATA.
+    if(!binding.positioned&&Number.isFinite(time)){
+     binding.positioned=true;
+     if(time>.05){video.currentTime=time;binding.lastSeek=now;}
+    }
     if(!video.seeking&&video.readyState>=2){
      if(!binding.playStarted){
       binding.playStarted=true;
       void video.play().catch(()=>failed(binding));
+     }else if(!video.ended&&now-binding.lastSeek>=750&&Math.abs(video.currentTime-time)>.35){
+      video.currentTime=time;binding.lastSeek=now;
      }
      if(!video.paused)setFilm('playing',story.key);
     }
    }
   }else if(video&&!video.paused){
    video.pause();
+   binding.positioned=false;
    binding.playStarted=false;
    setFilm('pending');
   }
