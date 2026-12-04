@@ -1,8 +1,10 @@
+import {planetCanPlayFilm} from './planet-release-capabilities.js';
 import {FoodTaskCommandRequestSchema,FoodTaskPublicViewSchema,FoodTaskPlayerViewSchema} from './planet-food-task.js';
 import {z} from 'zod';
 import {IdentifierSchema,SeatIdSchema,TimestampSchema} from './protocol.js';
 import {CrewCharacterIdSchema,CrewDisplayNameSchema} from './lobby-identity.js';
 import {PlanetCommandRequestSchema,PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRoleSchema,PlanetFactionSchema,PLANET_FOOD_TASK_PINS} from './planet-game.js';
+import type {PlanetRole} from './planet-game.js';
 
 const requestId={requestId:IdentifierSchema};
 const match={matchId:IdentifierSchema};
@@ -49,7 +51,52 @@ export const PLANET_TIMED_READING_SETUP_FLOW_VERSION=3 as const;
 export const PLANET_ROLE_CARD_DURATION_MS=20_000;
 export const PLANET_ROLE_FILM_DURATION_MS=10_000;
 export const PLANET_READING_DURATION_MS=30_000;
-export const PlanetSetupFlowVersionSchema=z.union([z.literal(PLANET_SETUP_FLOW_VERSION),z.literal(PLANET_TIMED_READING_SETUP_FLOW_VERSION)]);
+export const PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION=4 as const;
+export const PLANET_PRIVATE_FILM_ROLE_CARD_DURATION_MS=10_000;
+export const PLANET_PRIVATE_FILM_ROLE_FILM_DURATION_MS=20_000;
+export const PlanetSetupFlowVersionSchema=z.union([
+  z.literal(PLANET_SETUP_FLOW_VERSION),
+  z.literal(PLANET_TIMED_READING_SETUP_FLOW_VERSION),
+  z.literal(PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION),
+]);
+
+export function planetTimedReadingDurations(flowVersion:unknown):{cardMs:number;filmMs:number}|null {
+  switch(flowVersion){
+    case PLANET_TIMED_READING_SETUP_FLOW_VERSION:
+      return {cardMs:PLANET_ROLE_CARD_DURATION_MS,filmMs:PLANET_ROLE_FILM_DURATION_MS};
+    case PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION:
+      return {cardMs:PLANET_PRIVATE_FILM_ROLE_CARD_DURATION_MS,filmMs:PLANET_PRIVATE_FILM_ROLE_FILM_DURATION_MS};
+    default:return null;
+  }
+}
+
+export const PlanetPrivateRoleFilmContactSchema=z.strictObject({
+  seatId:SeatIdSchema,
+  characterId:CrewCharacterIdSchema,
+});
+export const PlanetPrivateRoleFilmSchema=z.strictObject({
+  contacts:z.array(PlanetPrivateRoleFilmContactSchema).max(3),
+});
+export type PlanetPrivateRoleFilmContact=z.infer<typeof PlanetPrivateRoleFilmContactSchema>;
+export type PlanetPrivateRoleFilm=z.infer<typeof PlanetPrivateRoleFilmSchema>;
+
+export function planetPrivateRoleFilmContactCount(role:PlanetRole,playerCount:7|8|9):number {
+  switch(role){
+    case 'Insider':return 3;
+    case 'Hacker':return playerCount===9?2:1;
+    case 'Undercover':return playerCount===7?1:2;
+    case 'Red Disabler':return playerCount-7;
+    default:return 0;
+  }
+}
+
+export function comparePlanetPrivateRoleFilmContacts(
+  role:PlanetRole,left:PlanetPrivateRoleFilmContact,right:PlanetPrivateRoleFilmContact,
+):number {
+  const a=role==='Insider'?left.characterId:left.seatId;
+  const b=role==='Insider'?right.characterId:right.seatId;
+  return a<b?-1:a>b?1:0;
+}
 /** Offered only by the saved Food owner profile. Uses public step identity, never a private task id. */
 export const PlanetFoodStreamOfferSchema=z.strictObject({
   version:z.literal(1),phaseId:IdentifierSchema,foodStepId:IdentifierSchema,
@@ -68,11 +115,16 @@ export const PlanetSessionSnapshotSchema=z.strictObject({
     role:PlanetRoleSchema,faction:PlanetFactionSchema,
     knowledge:PlanetPlayerViewSchema.shape.knowledge,
   }).nullable(),
+  privateRoleFilm:PlanetPrivateRoleFilmSchema.optional(),
   publicView:PlanetPublicViewSchema.nullable(),playerView:PlanetPlayerViewSchema.nullable(),
   foodPublicView:FoodTaskPublicViewSchema.nullable().optional(),foodPlayerView:FoodTaskPlayerViewSchema.nullable().optional(),
   foodStream:PlanetFoodStreamOfferSchema.optional(),
 }).superRefine((value,ctx)=>{
   const denied=value.admission!==null&&value.admission.status!=='admitted';
+  const privateFilmFlow=value.setupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION;
+  if(privateFilmFlow&&!planetCanPlayFilm(value.versions,value.setupFlowVersion,'role'))
+    ctx.addIssue({code:'custom',path:['setupFlowVersion'],message:'Private film setup requires its exact Planet release tuple'});
+  const timedReading=planetTimedReadingDurations(value.setupFlowVersion);
   const food=value.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion;
   if(value.foodStream&&(!food||denied||value.status!=='running'||value.publicView?.phase.kind!=='FOOD_SUPPLY'
     ||value.foodPublicView?.step?.kind!=='AWAY'||value.foodStream.phaseId!==value.publicView.phase.id
@@ -93,7 +145,7 @@ export const PlanetSessionSnapshotSchema=z.strictObject({
       ctx.addIssue({code:'custom',message:'Food own seat and single response clock agree'});
   }
   if(value.status==='boarding'){
-    if(value.setupFlowVersion!==PLANET_SETUP_FLOW_VERSION&&value.setupFlowVersion!==PLANET_TIMED_READING_SETUP_FLOW_VERSION)
+    if(value.setupFlowVersion===undefined)
       ctx.addIssue({code:'custom',message:'Boarding requires its saved setup flow version'});
     if(value.privateRole!==null||value.publicView!==null||value.playerView!==null)
       ctx.addIssue({code:'custom',message:'Boarding exposes no private role or game views'});
@@ -101,17 +153,45 @@ export const PlanetSessionSnapshotSchema=z.strictObject({
       ||value.setup.endsAt-value.setup.startedAt!==PLANET_BOARDING_DURATION_MS
       ||value.members.length!==value.playerCount||value.members.some(member=>member.characterId===null||!member.ready)))
       ctx.addIssue({code:'custom',message:'Admitted boarding requires an exact interval and the complete ready public roster'});
-  }else if(value.status==='reading'&&value.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION){
+  }else if(value.status==='reading'&&timedReading){
     if(!denied&&(!value.setup||value.setup.startedAt===undefined||value.setup.roleFilmStartsAt===undefined
-      ||value.setup.roleFilmStartsAt-value.setup.startedAt!==PLANET_ROLE_CARD_DURATION_MS
-      ||value.setup.endsAt-value.setup.roleFilmStartsAt!==PLANET_ROLE_FILM_DURATION_MS
+      ||value.setup.roleFilmStartsAt-value.setup.startedAt!==timedReading.cardMs
+      ||value.setup.endsAt-value.setup.roleFilmStartsAt!==timedReading.filmMs
       ||value.setup.endsAt-value.setup.startedAt!==PLANET_READING_DURATION_MS
       ||value.members.length!==value.playerCount||value.members.some(member=>member.characterId===null)))
       ctx.addIssue({code:'custom',message:'Timed reading requires its exact saved card and film interval and full roster'});
   }else if(value.setup?.startedAt!==undefined)
     ctx.addIssue({code:'custom',message:'Only boarding or versioned timed reading carries a setup start timestamp'});
-  if(value.setup?.roleFilmStartsAt!==undefined&&(value.status!=='reading'||value.setupFlowVersion!==PLANET_TIMED_READING_SETUP_FLOW_VERSION))
+  if(value.setup?.roleFilmStartsAt!==undefined&&(value.status!=='reading'||!timedReading))
     ctx.addIssue({code:'custom',message:'Only versioned timed reading carries a role film boundary'});
+  if(value.privateRoleFilm){
+    const film=value.privateRoleFilm,role=value.privateRole?.role,knowledge=value.privateRole?.knowledge;
+    const ownMembers=value.members.filter(member=>member.seatId===value.selfSeatId);
+    const ownMember=ownMembers[0];
+    if(!privateFilmFlow||value.status!=='reading'||denied||value.admission?.kind==='display'||!role
+      ||ownMembers.length!==1||ownMember?.controller!=='human'||ownMember.characterId===null||ownMember.ready)
+      ctx.addIssue({code:'custom',path:['privateRoleFilm'],message:'Role film requires its own admitted, unready human reading view'});
+    if(role==='Red Disabler'&&value.playerCount===7||role==='Engineer'&&value.playerCount!==9
+      ||role&&film.contacts.length!==planetPrivateRoleFilmContactCount(role,value.playerCount))
+      ctx.addIssue({code:'custom',path:['privateRoleFilm','contacts'],message:'Role film contact count must match the own role and player count'});
+    const seats=new Set<PlanetPrivateRoleFilmContact['seatId']>();
+    const characters=new Set<PlanetPrivateRoleFilmContact['characterId']>();
+    for(const [index,contact] of film.contacts.entries()){
+      const attendee=value.members.filter(member=>member.seatId===contact.seatId);
+      const previous=film.contacts[index-1];
+      if(contact.seatId===value.selfSeatId||contact.characterId===ownMember?.characterId
+        ||attendee.length!==1||attendee[0]?.characterId!==contact.characterId
+        ||seats.has(contact.seatId)||characters.has(contact.characterId)
+        ||role&&previous&&comparePlanetPrivateRoleFilmContacts(role,previous,contact)>=0)
+        ctx.addIssue({code:'custom',path:['privateRoleFilm','contacts',index],message:'Role film contacts must be distinct public attendees in canonical order'});
+      seats.add(contact.seatId);
+      characters.add(contact.characterId);
+    }
+    const knownUndercover=knowledge?.knownUndercoverSeatId;
+    if(role==='Insider'&&(knowledge?.insiderSeatIds.length!==3||knowledge.insiderSeatIds.some(seatId=>!seats.has(seatId)))
+      ||(role==='Hacker'||role==='Red Disabler')&&(!knownUndercover||!seats.has(knownUndercover)))
+      ctx.addIssue({code:'custom',path:['privateRoleFilm','contacts'],message:'Role film contacts must agree with the viewer’s existing knowledge'});
+  }
   if(denied&&(value.isHost||value.selfSeatId!==null||value.members.length!==0||value.pendingAdmissions.length!==0
     ||value.setup!==null||value.privateRole!==null||value.publicView!==null||value.playerView!==null))
     ctx.addIssue({code:'custom',message:'Unapproved admission carries no admitted audience data'});
