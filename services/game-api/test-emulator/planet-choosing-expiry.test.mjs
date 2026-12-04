@@ -69,9 +69,11 @@ for(const delayed of [true,false])test(`Firestore choosing expiry settles once w
       assert.deepEqual(await work,{status:'unchanged'});
     }else{
       const worker=createPlanetService(h.options);
-      let delivery;
-      [views,delivery]=await Promise.all([readBoth(),worker.runDeadline(job)]);
+      let delivery,late;
+      [views,delivery,late]=await Promise.all([readBoth(),worker.runDeadline(job),
+        h.operation(hostPlayer,'chooseCharacter',{matchId:h.matchId,characterId:CrewCharacterIdSchema.options[1]})]);
       assert.ok(['advanced','unchanged'].includes(delivery.status));
+      denied(late,'NOT_ALLOWED');
     }
     assert.deepEqual(views.map(view=>view.status),['reading','reading']);
 
