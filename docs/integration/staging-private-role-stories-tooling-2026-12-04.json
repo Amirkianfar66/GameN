@@ -1,0 +1,37 @@
+{
+  "schema": "mothership.private-role-stories-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "294f781c13c48b0958e50ce4d83df0eac86d0b090f725493ef2711635d9559e9",
+  "requiredFiles": {
+    "apps/game/hosted/planet/app.mjs": "1825364485db4e3de828395d5b32364f99d43bd9bdad35a8bd27830ba9a94644",
+    "apps/game/hosted/planet/pregame-input.mjs": "0ca2e95a4566a340ed1adba6f7fd5f2d64bdbda3eae4fcdab5b28389612b8046",
+    "apps/game/hosted/planet/pregame-screens.mjs": "d35ae0a741e71cdf84329dcecae2909a41cda2a99d329bc6a201070c0014a601",
+    "apps/game/hosted/planet/pregame.css": "e96b1c30448dc85d14d32c094376f2ea3726658c49d593d744d119cc761946f7",
+    "apps/game/src/planet/pregame.ts": "905646a0070d5d940768cf968b974192d8df2a6c8d18b20260117de7aee36c14",
+    "apps/game/src/planet/session.ts": "a7c1cc1474e5a60cbd91df1f9f403aefc40afdfe6f9d4d8acfb491a926d808b3",
+    "packages/contracts/src/planet-art-capabilities.json": "3710f5e8cc83e7ed633e899da5c5e0bae1c32ca71036b627d609ed6a2060a43a",
+    "packages/contracts/src/planet-release-capabilities.ts": "18abb9602081b68fe14d2dc58be4460770fa77c1c4d679946961fc037c18ab97",
+    "scripts/prepare-hosted-preview.mjs": "c1a9f829c13375505fc18a385c2e791bb1916cf305bfa7fec130744165d65458",
+    "scripts/hosted-preview-policy.mjs": "098c7e6e948f141d4ab224b2d33e7e1cd036935bc25084c98a6d3ec31a64f4d2",
+    "scripts/release-preservation-consumer.mjs": "23db21d19c762edc919575069ff38cbc7f661cb216cb116c5c6bef41a22b814d",
+    "apps/game/hosted/planet/role-story.mjs": "ae43422cf3f7e336993f086c169758bf003705a4616dde0a2c22ae0a70f06ae3",
+    "scripts/role-story-media.mjs": "9d4eca322e5dda545c77805f4973df341cde8bf9605fde7f008a4c049c7e6a15",
+    "docs/integration/private-role-stories-a97490cb.json": "27f11e21efcfe07a36e1613525f8f31c5b883ed879d9fc6c8ea7c819b3b1907f",
+    "docs/integration/staging-private-role-stories-source-2026-12-04.json": "2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125",
+    "scripts/match-phone-connection-source.mjs": "ca539c9692e8b332d610e583787d417d984b714ace31b64e92f102afa1ebd056"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/comic-assets.mjs": {
+      "packages/contracts/src/planet-art-capabilities.json": "3710f5e8cc83e7ed633e899da5c5e0bae1c32ca71036b627d609ed6a2060a43a",
+      "scripts/release-preservation-consumer.mjs": "23db21d19c762edc919575069ff38cbc7f661cb216cb116c5c6bef41a22b814d"
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "ca539c9692e8b332d610e583787d417d984b714ace31b64e92f102afa1ebd056"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/app.mjs": "1825364485db4e3de828395d5b32364f99d43bd9bdad35a8bd27830ba9a94644",
+    "apps/game/hosted/planet/pregame-input.mjs": "0ca2e95a4566a340ed1adba6f7fd5f2d64bdbda3eae4fcdab5b28389612b8046",
+    "apps/game/hosted/planet/pregame-screens.mjs": "d35ae0a741e71cdf84329dcecae2909a41cda2a99d329bc6a201070c0014a601"
+  }
+}

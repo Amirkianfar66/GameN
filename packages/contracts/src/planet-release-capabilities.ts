@@ -12,8 +12,8 @@ export interface PlanetReleaseCapabilities {
   readonly boardingFilm: boolean;
   readonly food: boolean;
   readonly roomDrawing?: 'room-drawing-1.0.0';
-  readonly roleFilmSetupFlows: readonly (2 | 3 | null)[];
-  readonly boardingSetupFlows: readonly (2 | 3)[];
+  readonly roleFilmSetupFlows: readonly (2 | 3 | 4 | null)[];
+  readonly boardingSetupFlows: readonly (2 | 3 | 4)[];
 }
 
 type Pins = Readonly<{protocolVersion: number; engineVersion: string; rulesetVersion: string; rulesetHash: string}>;
@@ -34,8 +34,8 @@ const pins: Record<keyof typeof capabilityData, readonly Pins[]> = {
   [PLANET_ROOM_DRAWING_ART_VERSION]: food,
 };
 
-function flow(value: number | null): 2 | 3 | null {
-  if (value !== null && value !== 2 && value !== 3) throw Error('Unregistered presentation setup flow');
+function flow(value: number | null): 2 | 3 | 4 | null {
+  if (value !== null && value !== 2 && value !== 3 && value !== 4) throw Error('Unregistered presentation setup flow');
   return value;
 }
 

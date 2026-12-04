@@ -3,6 +3,7 @@ import test from 'node:test';
 import {NO_COMMAND_REASON,roundStampInput,createPregameUi,pregameScreen,lobbyFilmAllowed,withheldStatus,busyWith,refusal,menuInput,displayInput,hostSetupInput,lobbyCounts,hostLobbyInput,joinInput,joinRequest,waitInput,
  recoverInput,settleRecovery,charactersInput,roleInput,boardingInput,stageClock,roomCodeDraft,CHARACTERS,MOTION_LOCK_REASON,REGISTERED} from '../hosted/planet/pregame-input.mjs';
 import {createPlanetPreferences} from '../hosted/planet/preferences.mjs';
+import {roleStoryCast} from '../hosted/planet/role-story.mjs';
 import {nextMainMenuInput,MAIN_MENU_DEFAULTS} from '../../../design/phone-ui/components/main-menu/main-menu.mjs';
 import {nextDisplaySettingsInput,DISPLAY_SETTINGS_DEFAULTS} from '../../../design/phone-ui/components/display-settings/display-settings.mjs';
 import {nextHostLobbyInput,HOST_LOBBY_DEFAULTS} from '../../../design/phone-ui/components/host-room/host-lobby.mjs';
@@ -34,6 +35,31 @@ const prefs={reduced:false,reducedMotion:false,deviceReduced:false,textScale:1};
 const draft=(over={})=>({roomCode:'',displayName:'',kind:'player',...over});
 const shown={visible:true};
 const ui=(over={})=>Object.assign(createPregameUi(),over);
+
+test('the casting library receives actual crew signs and only its documented role-view inputs',()=>{
+ const signs=['vega','rigel','lyra','atlas','orion','nova','juno','mira','echo'];
+ signs.forEach((self,index)=>assert.deepEqual(roleStoryCast({playerCount:9,role:'doctor',character:'c'+(index+1),contacts:[]}),
+  {players:9,role:'doctor',self,contacts:[]}));
+ assert.deepEqual(roleStoryCast({playerCount:8,role:'undercover',character:'c8',contacts:[
+  {seatId:'seat-2',characterId:'c6',role:'not a casting input'},{seatId:'seat-6',characterId:'c7'}]}),
+ {players:8,role:'undercover',self:'mira',contacts:[{seat:2,character:'nova'},{seat:6,character:'juno'}]});
+ assert.equal(roleStoryCast({playerCount:7,role:'insider',character:'c8',contacts:null}),null);
+});
+
+test('the flow 4 canonical stage leaves Ready with the server and keeps the card during a missing or skipped film',()=>{
+ const role=model({status:'reading',setupFlowVersion:4,ownRole:{role:'Doctor',faction:'Blue'},
+  setup:{id:'reading',startedAt:1000,roleFilmStartsAt:11000,endsAt:31000},
+  setupClock:{status:'synced',serverNowMs:10999,uncertaintyMs:0}});
+ const input=(ms,storyFilm,canReady=false)=>roleInput({...role,canReady,setupClock:{...role.setupClock,serverNowMs:ms}},ui(),prefs,{visible:true,storyFilm});
+ assert.equal(input(10999,'playing').view,'card');
+ assert.equal(input(11000,'playing').view,'film');
+ for(const reason of ['missing','skipped']){
+  const mapped=input(20000,reason);
+  assert.deepEqual([mapped.view,mapped.film,mapped.ready.enabled],['card',reason,false]);
+ }
+ assert.deepEqual([input(31000,'playing').view,input(31000,'playing').ready.enabled],['after',false]);
+ assert.equal(input(31000,'playing',true).ready.enabled,true);
+});
 
 test('which screen: the menu and its four screens before a match; the app\'s own view when the session is not live or uncertain',()=>{
  assert.equal(pregameScreen(entry(),ui()),'menu');

@@ -124,8 +124,8 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
     onRetry:()=>void session.refresh()}),
    input:m=>charactersInput(m,ui,prefs(),{visible:visible()})},
   role:{mount:(host,input)=>mountRoleStage(host,input,{onShowRole:()=>session.revealRole(true),onReady:()=>op('ready',{operation:'ready',matchId:model.matchId}),
-    onRetry:()=>void session.refresh()}),
-   input:m=>roleInput(m,ui,prefs(),{visible:visible(),successorArt:(document.documentElement.dataset.art??'').split(' ').includes('successor')})},
+    onSkipFilm:hooks.skipRoleStory,onRetry:()=>void session.refresh()}),
+   input:m=>roleInput(m,ui,prefs(),{visible:visible(),storyFilm:hooks.roleStoryState?.(),successorArt:(document.documentElement.dataset.art??'').split(' ').includes('successor')})},
   boarding:{mount:(host,input)=>mountBoardingStage(host,input,{onSkip:hooks.skipBoarding,onRetry:()=>void session.refresh()}),
    input:m=>boardingInput(m,prefs(),{visible:visible(),playing:hooks.boardingPlaying()})},
  };
@@ -209,6 +209,7 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
   },
   syncLobbyFilm(allowPlayback){lobbyFilm?.update({visible:allowPlayback&&visible()&&lobbyFilmAllowed(mounted?.screen??'display-lobby',model),reduced:prefs().reduced});},
   get boardingFilm(){return mounted?.screen==='boarding'?mounted.view.film:null;},
+  get roleFilm(){return mounted?.screen==='role'?mounted.view.film:null;},
   get screen(){return mounted?.screen??null;},
   dispose(){
    if(disposed)return;disposed=true;unsubscribe();win.removeEventListener('blur',onBlur);win.removeEventListener('focus',onFocus);document.removeEventListener('visibilitychange',rerender);

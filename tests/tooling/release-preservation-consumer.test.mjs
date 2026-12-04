@@ -21,11 +21,11 @@ function fixture(t) {
   for (const path of paths) {
     mkdirSync(dirname(resolve(folder, path)), {recursive:true});
     const live = readFileSync(resolve(root, path));
-    const dependency = record.dependencies.find(entry => entry.path === path);
-    const bytes = dependency && sha(live) !== dependency.sha256
-      ? readFileSync(resolve(root, 'docs/integration/match-phone-predecessors', dependency.sha256))
+    const historical = record.files[path] ?? record.dependencies.find(entry => entry.path === path);
+    const bytes = historical && sha(live) !== historical.sha256
+      ? readFileSync(resolve(root, 'docs/integration/match-phone-predecessors', historical.sha256))
       : live;
-    if (dependency) assert.equal(sha(bytes), dependency.sha256);
+    if (historical) assert.equal(sha(bytes), historical.sha256);
     writeFileSync(resolve(folder, path), bytes);
   }
   assert.ok(readReleasePreservationApproval(folder));
@@ -36,7 +36,11 @@ test('exact reviewed follow-up works through the existing Food and historical co
   const approval = readReleasePreservationApproval(root), food = readFoodConsumerSource(root);
   assert.ok(Object.isFrozen(approval) && Object.isFrozen(approval.files));
   for (const [path, entry] of Object.entries(approval.files)) {
-    assert.equal(sha(readFileSync(resolve(root, path))), entry.sha256);
+    const current = sha(readFileSync(resolve(root, path)));
+    if (current !== entry.sha256) {
+      assert.equal(acceptsFoodConsumerSource(food, path, entry.sha256, current), true, path);
+      assert.equal(sha(readFileSync(resolve(root, 'docs/integration/match-phone-predecessors', entry.sha256))), entry.sha256);
+    }
     for (const previous of entry.predecessors) {
       assert.equal(acceptsReleasePreservationFile(approval, path, previous.sha256, entry.sha256), true);
       assert.equal(acceptsFoodConsumerSource(food, path, previous.sha256, entry.sha256), true);

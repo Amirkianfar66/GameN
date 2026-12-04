@@ -1,4 +1,4 @@
-import {CrewDisplayNameSchema,IdentifierSchema,PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetRecoveryResultSchema,TimestampSchema,FOOD_TASK_TRANSPORT,PlanetFoodStreamFrameSchema,PlanetFoodClockResponseSchema,foodTaskRevisionBody} from '@mothership/contracts';
+import {CrewDisplayNameSchema,IdentifierSchema,PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetRecoveryResultSchema,TimestampSchema,FOOD_TASK_TRANSPORT,PlanetFoodStreamFrameSchema,PlanetFoodClockResponseSchema,foodTaskRevisionBody,planetTimedReadingDurations,PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION} from '@mothership/contracts';
 import type {PlanetServiceRequest,PlanetSessionSnapshot,PlanetFoodStreamScope,PlanetFoodStreamFrame,PlanetFoodTransportRequest,PlanetPhaseWaitRequest} from '@mothership/contracts';
 import type {PlayerPorts,UnresolvedCommandStore} from '../ports.js';
 import {createServerClock} from '../clock/server-clock.js';
@@ -30,6 +30,7 @@ export interface PlanetServiceConnection {
  dispose?():Promise<void>;
 }
 type SessionAction=Exclude<PlanetServiceRequest,{operation:'read'|'command'|'receipt'|'foodCommand'|'foodReceipt'|'foodHeartbeat'}>;
+const timedReading=(flow:PlanetSessionSnapshot['setupFlowVersion'])=>planetTimedReadingDurations(flow)!==null;
 export type PlanetSessionAction=SessionAction extends infer R ? R extends {requestId:string} ? Omit<R,'requestId'> : R : never;
 export interface PlanetSessionModel {
  readonly mode:PlanetServiceConnection['mode'];readonly connection:'connecting'|'live'|'stale'|'error';readonly message:string|null;
@@ -42,6 +43,7 @@ export interface PlanetSessionModel {
  readonly setup:PlanetSessionSnapshot['setup'];readonly setupFlowVersion:NonNullable<PlanetSessionSnapshot['setupFlowVersion']>|null;readonly setupClock:ClockReading;
  readonly remainingMs:number|null;readonly choosingClosed:boolean;readonly canChoose:boolean;readonly canReady:boolean;readonly canReturnToLobby:boolean;readonly busy:boolean;readonly uncertain:boolean;
  readonly ownRole:PlanetSessionSnapshot['privateRole'];readonly recoveryCode:string|null;
+ readonly ownRoleFilm:NonNullable<PlanetSessionSnapshot['privateRoleFilm']>|null;readonly roleFilmWindowConfirmed:boolean;
  /** A registered request is context for waiting, never evidence of admission. */
  readonly pendingAdmission:Readonly<{kind:'player'|'display';roomCode:string;status:NonNullable<PlanetSessionSnapshot['admission']>['status']|null}>|null;
 }
@@ -231,15 +233,22 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   const own=s?.members.find(m=>m.seatId===s.selfSeatId);
   const startedAt=s?.setup?.startedAt;
   // A verified reading snapshot stamped at or after the start also establishes that the card's interval is open.
-  const readingStarted=s?.setupFlowVersion!==3||t.status==='synced'&&startedAt!==undefined
+  const readingStarted=!timedReading(s?.setupFlowVersion)||t.status==='synced'&&startedAt!==undefined
    &&(snapshotServerTimeMs!==null&&snapshotServerTimeMs>=startedAt||t.serverNowMs-t.uncertaintyMs>=startedAt);
+  const ownRole=s?.status==='reading'&&revealed&&!own?.ready&&readingStarted?s.privateRole:null;
+  const filmWindow=ownRole&&s?.setupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION?s.setup:null;
+  const roleFilmWindowConfirmed=filmWindow?.roleFilmStartsAt!==undefined&&snapshotServerTimeMs!==null
+   &&snapshotServerTimeMs>=filmWindow.roleFilmStartsAt&&snapshotServerTimeMs<filmWindow.endsAt;
+  const ownRoleFilm=roleFilmWindowConfirmed&&t.status==='synced'&&!busy&&!uncertain&&t.serverNowMs+t.uncertaintyMs<filmWindow.endsAt
+   ?s?.privateRoleFilm??null:null;
   const publicPhase=s?.publicView?.phase,seatPhase=s?.playerView?.phase;
   const matchPhase=s?.selfSeatId?(publicPhase?.id===seatPhase?.id&&publicPhase?.kind===seatPhase?.kind?seatPhase:null):publicPhase;
   return {mode:connection.mode,connection:connectionState,message,matchId,matchViewKind:matchPhase?.kind??null,versions:s?.versions??null,roomCode:s?.roomCode??null,status:s?.status??null,isHost:s?.isHost??false,selfSeatId:s?.selfSeatId??null,playerCount:s?.playerCount??null,
    members:s?.members??[],pendingAdmissions:s?.isHost?s.pendingAdmissions:[],setup:s?.setup??null,setupFlowVersion:s?.setupFlowVersion??null,setupClock:admitted()?t:{status:'unsynced'},remainingMs:choosingClosed?0:remaining===null?null:Math.max(0,remaining),choosingClosed,
    canChoose:!!s&&s.status==='choosing'&&!choosingClosed&&!!own&&t.status==='synced'&&remaining!==null&&remaining>t.uncertaintyMs&&!busy&&!uncertain,
    canReady:!!s&&s.status==='reading'&&!!own&&!own.ready&&t.status==='synced'&&remaining!==null&&remaining<=-t.uncertaintyMs&&!busy&&!uncertain,
-   canReturnToLobby:canReturnToLobby(),busy,uncertain,ownRole:s?.status==='reading'&&revealed&&!own?.ready&&readingStarted?s.privateRole:null,recoveryCode:s?code:null,
+   canReturnToLobby:canReturnToLobby(),busy,uncertain,ownRole,
+   ownRoleFilm,roleFilmWindowConfirmed,recoveryCode:s?code:null,
    pendingAdmission:visible&&auth()&&join&&!knownAdmitted()?{kind:join.kind,roomCode:join.roomCode,status:snapshot&&standingMatches(snapshot)?snapshot.admission?.status??null:null}:null};
  }
  function emit(){
@@ -374,7 +383,12 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   if(planetHasFood(next.versions)&&[next.foodPublicView,next.foodPlayerView].some(v=>v&&v.serverNowMs!==serverTimeMs)){
    return 'The Food snapshot clock could not be verified.';
   }
-  if(next.setupFlowVersion!==undefined&&next.setupFlowVersion!==2&&next.setupFlowVersion!==3)return 'This setup flow requires an updated app.';
+  if(next.setupFlowVersion!==undefined&&next.setupFlowVersion!==2&&!timedReading(next.setupFlowVersion))return 'This setup flow requires an updated app.';
+  if(next.privateRoleFilm){
+   const setup=next.setup;
+   if(setup?.roleFilmStartsAt===undefined||serverTimeMs<setup.roleFilmStartsAt||serverTimeMs>=setup.endsAt)
+    return 'The private film interval could not be verified.';
+  }
   if(recoveredSeat!==null&&next.selfSeatId!==recoveredSeat)return 'The recovered seat could not be verified.';
   if([next.publicView,next.playerView].some(v=>v&&(v.matchId!==next.matchId||JSON.stringify(v.versions)!==JSON.stringify(next.versions))))return 'The session view versions could not be verified.';
   if(!standingMatches(next))return 'The admission request could not be verified.';
@@ -395,7 +409,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   }
   if(snapshot&&JSON.stringify(snapshot.versions)!==JSON.stringify(next.versions))return 'The session version changed unexpectedly.';
   if(snapshot&&snapshot.setupFlowVersion!==next.setupFlowVersion)return 'The saved setup flow changed unexpectedly.';
-  if(next.setupFlowVersion===3&&next.status==='reading'&&snapshot?.status==='reading'&&snapshot.setup?.id===next.setup?.id&&JSON.stringify(snapshot.setup)!==JSON.stringify(next.setup))return 'The timed role interval changed unexpectedly.';
+  if(timedReading(next.setupFlowVersion)&&next.status==='reading'&&snapshot?.status==='reading'&&snapshot.setup?.id===next.setup?.id&&JSON.stringify(snapshot.setup)!==JSON.stringify(next.setup))return 'The timed role interval changed unexpectedly.';
   return null;
  }
  function publishPushedSnapshot(next:PlanetSessionSnapshot,serverTimeMs:number){
@@ -441,8 +455,8 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  function publishSnapshot(next:PlanetSessionSnapshot,serverTimeMs:number){
   const entering=snapshot?.setup?.id!==next.setup?.id||snapshot?.status!==next.status||!fresh;
   const nextReading=readingContext(next);
-  if(nextReading&&nextReading!==roleReadingContext){roleReadingContext=nextReading;explicitRoleConceal=next.setupFlowVersion===3&&readRolePrivacy(nextReading);}
-  if(entering)revealed=next.status==='reading'&&next.setupFlowVersion===3&&!explicitRoleConceal;
+  if(nextReading&&nextReading!==roleReadingContext){roleReadingContext=nextReading;explicitRoleConceal=timedReading(next.setupFlowVersion)&&readRolePrivacy(nextReading);}
+  if(entering)revealed=next.status==='reading'&&timedReading(next.setupFlowVersion)&&!explicitRoleConceal;
   rememberSnapshot(next,serverTimeMs);
   fresh=true;connectionState='live';if(!uncertain)message=null;saveResume();projectFeeds();emit();
  }
@@ -708,7 +722,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   revealRole(open){
    if(!open)revealed=false;
    else if(live()&&snapshot?.status==='reading')revealed=true;
-   if(snapshot?.status==='reading'&&snapshot.setupFlowVersion===3&&roleReadingContext&&(!open||revealed)){
+   if(snapshot?.status==='reading'&&timedReading(snapshot.setupFlowVersion)&&roleReadingContext&&(!open||revealed)){
     explicitRoleConceal=!open;
     try{if(open)stores.rolePrivacy?.clear();else stores.rolePrivacy?.save(roleReadingContext);}catch{if(!open)message='Your role is concealed in this tab. That privacy choice could not be saved.';}
    }

@@ -39,5 +39,6 @@ test('new creation configuration never relabels an existing flow-2 reading inter
 test('unknown direct service opt-ins fail construction instead of silently selecting a profile',async()=>{
   const h=await planetServiceHarness();
   for(const engineProfile of ['','planet-game-1.2.0','unknown',null])assert.throws(()=>createPlanetService({...h.options,engineProfile}),/Unsupported Planet engine profile/);
-  for(const setupFlowVersion of [0,4,'3',null])assert.throws(()=>createPlanetService({...h.options,setupFlowVersion}),/Unsupported Planet setup flow version/);
+  for(const setupFlowVersion of [0,99,'3',null])assert.throws(()=>createPlanetService({...h.options,setupFlowVersion}),/Unsupported Planet setup flow version/);
+  assert.throws(()=>createPlanetService({...h.options,setupFlowVersion:4}),/Private role film requires its exact Planet release tuple/);
 });
