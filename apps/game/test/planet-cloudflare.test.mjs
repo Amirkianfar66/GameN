@@ -79,13 +79,18 @@ test('hosted config preserves the existing Firebase fields and strictly bounds t
   const legacy = {projectId: 'gamen-preview', apiKey: 'abcdefghijklmnopqrst', appId: '1:123456:web:abcd', messagingSenderId: '123456',
     authDomain: 'gamen-preview.firebaseapp.com', pageOrigin: 'https://gamen-preview.web.app', recaptchaEnterpriseSiteKey: 'abcdefghijklmnopqrst'};
   assert.deepEqual(readHostedConfiguration(legacy), legacy);
-  const config = readHostedConfiguration({...legacy, planetAuthority: {version: 'cloudflare-1', origin}});
-  assert.equal(config.planetAuthority.origin, origin);
+  const projectId = 'gamen-mothership-staging';
+  const staging = {...legacy, projectId, authDomain: `${projectId}.firebaseapp.com`, pageOrigin: `https://${projectId}.web.app`};
+  const worker = 'https://gamen-match-staging.local-test.workers.dev';
+  const config = readHostedConfiguration({...staging, planetAuthority: {version: 'cloudflare-1', origin: worker}});
+  assert.equal(config.planetAuthority.origin, worker);
   assert.equal(Object.isFrozen(config.planetAuthority), true);
-  for (const bad of [origin + '/', origin + '?ticket=x', 'http://worker.invalid', 'https://user@worker.invalid']) {
-    assert.throws(() => readHostedConfiguration({...legacy, planetAuthority: {version: 'cloudflare-1', origin: bad}}));
+  for (const bad of [origin, worker + '/', worker + '?ticket=x', worker + ':443', worker + '.invalid',
+    'https://unrelated.local-test.workers.dev', 'http://worker.invalid', 'https://user@worker.invalid']) {
+    assert.throws(() => readHostedConfiguration({...staging, planetAuthority: {version: 'cloudflare-1', origin: bad}}));
   }
-  assert.throws(() => readHostedConfiguration({...legacy, planetAuthority: {version: 'cloudflare-1', origin, secret: 'unexpected'}}));
+  assert.throws(() => readHostedConfiguration({...staging, planetAuthority: {version: 'cloudflare-1', origin: worker, secret: 'unexpected'}}));
+  assert.throws(() => readHostedConfiguration({...legacy, planetAuthority: {version: 'cloudflare-1', origin: worker}}));
 });
 
 test('every configured create uses the Worker and only the historical namespaces use Firebase', async t => {

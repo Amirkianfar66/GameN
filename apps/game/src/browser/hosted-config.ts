@@ -11,6 +11,8 @@ export interface HostedConfiguration {
 }
 
 const fields = ['projectId', 'apiKey', 'appId', 'messagingSenderId', 'authDomain', 'pageOrigin', 'recaptchaEnterpriseSiteKey'] as const;
+// Match the staging Hosting connect-src admission for the only released Worker.
+const STAGING_MATCH_ORIGIN = /^https:\/\/gamen-match-staging\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.workers\.dev$/;
 
 /** Reject a mixed project or a config containing credentials before any SDK is initialized. */
 export function readHostedConfiguration(input: unknown): HostedConfiguration {
@@ -36,11 +38,10 @@ export function readHostedConfiguration(input: unknown): HostedConfiguration {
   if (value === null || typeof value !== 'object' || Array.isArray(value) || Reflect.ownKeys(value).length !== 2) return invalid();
   const version = Object.getOwnPropertyDescriptor(value, 'version');
   const origin = Object.getOwnPropertyDescriptor(value, 'origin');
-  if (version?.value !== 'cloudflare-1' || typeof origin?.value !== 'string') return invalid();
-  let url: URL;
-  try { url = new URL(origin.value); } catch { return invalid(); }
-  if (url.protocol !== 'https:' || url.origin !== origin.value) return invalid();
-  return Object.freeze({...config, planetAuthority: Object.freeze({version: 'cloudflare-1', origin: url.origin})});
+  if (config.projectId !== 'gamen-mothership-staging' || version?.value !== 'cloudflare-1' ||
+    typeof origin?.value !== 'string' || !STAGING_MATCH_ORIGIN.test(origin.value)) return invalid();
+  if (new URL(origin.value).origin !== origin.value) return invalid();
+  return Object.freeze({...config, planetAuthority: Object.freeze({version: 'cloudflare-1', origin: origin.value})});
 }
 
 export function hostedFunctionsOrigin(config: HostedConfiguration): string {
