@@ -157,6 +157,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   hospitalFromPanels=panel==='hospital'&&fromPanels;
   more=false;calm();controller.openPanel(panel);
  };
+ const menuLabel=()=>hostSheet?.menuLabel?.()??'Settings';
+ const openMenu=()=>{hostSheet?.openMenu?.();openPanel('settings');};
  const begin=type=>{more=false;calm();controller.begin(type,{manualCode:type==='SUBMIT_CODE'});};
  const dismiss=()=>{more=false;listOpen=false;calm();controller.dismiss();};
  // Every tap that chooses goes through Actions' handlers: they keep this phone's pick (the model has none at the
@@ -232,7 +234,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  const cancel=where=>{if(model.action?.type==='SCAN'){openPanel('actions');return;}const next=actionsCancel(controller.getModel(),{where,flow});if(next==='tiles'){flow=null;openPanel('actions');}else if(next==='restart')actions.onTile('MOVE');else dismiss();};
  const shell=mountPhoneShell(shellHost,{},shellHandlers({
   live:()=>!disposed&&!!model,
-  openPanel,begin,
+  openPanel,openMenu,begin,
   confirm:()=>void controller.confirm(),
   dismiss,
   retry:()=>void controller.retry(),
@@ -249,7 +251,10 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   opened:detail=>{opener=detail;pressed=detail;queueMicrotask(()=>{if(pressed===detail)pressed=null;});},
   focusReturn:ended=>focusBack(ended),
   // The host sheet (hostSheet: { frame(), mount(body), action(id), back(), close(), toast() }), while it is the open sheet.
-  host:hostSheet&&{open:()=>shellFrame?.kind==='host',action:id=>{hostSheet.action(id);if(model)render(controller.getModel());},
+  host:hostSheet&&{open:()=>shellFrame?.kind==='host',action:(id,sheetId)=>{
+    if(hostSheet.action(id,sheetId)==='close')dismiss();
+    else if(model)render(controller.getModel());
+   },
    back:()=>{hostSheet.back();uiKey=null;if(model)render(controller.getModel());},close:()=>hostSheet.close()},
   // The Promises sheet's footer (Next, Back, Offer, Accept, Decline) and the Back in its head (release 3).
   promises:{action:id=>promiseTaps.action(id),back:()=>promiseTaps.back()},
@@ -640,12 +645,14 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   }targetKey=nextTargetKey;
   // The board's List belongs to one choosing step: it ends with it.
   const nextListKey=model.action&&model.phase?`${model.phase.id}:${model.action.type}:${model.action.step}`:null;if(nextListKey!==listKey){listOpen=false;listKey=nextListKey;}
-  root.dataset.foodChrome=String(foodSurface.active);
+  // The explicitly opened Settings sheet owns the shell until dismissed, including during a Food task.
+  const chromeFood=model.panel==='settings'?null:foodSurface;
+  root.dataset.foodChrome=String(!!chromeFood?.active);
   // The shell: this phone's input (shell-input.mjs). While the Food surface owns the chrome (active, or its
   // Task over the whole screen) the shell is concealed under it: its bars keep their shape as empty material,
   // with no name, time or control, as today's header and nav were hidden and inert.
   flow=actionsFlow(flow,model);promises=promisesFlow(promises,model);windows=windowsFlow(windows,model);
-  const decisionOpts={status:blurred?'concealed':shellStatus(model,{food:foodSurface}),reducedMotion:reduced(),skippedBlock};
+  const decisionOpts={status:blurred?'concealed':shellStatus(model,{food:chromeFood}),reducedMotion:reduced(),skippedBlock};
   if(skippedBlock&&model.phase&&model.phase.id!==skippedBlock)skippedBlock=null;
   if(model.concealed||blurred){cardView='card';cardHidden=false;}
   const successorArt=(document.documentElement.dataset.art??'').split(' ').includes('successor');
@@ -653,7 +660,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   privatePart=privateMatchPart(model,{...decisionOpts,cardView,cardHidden,successorArt,hospitalBack:hospitalFromPanels});
   const isTerminal=decisionOpts.status==='live'&&!!model.result&&['FINISHED','ABORTED'].includes(model.phase?.kind);
   const voteCoverInput=voteResult(model,decisionOpts);
-  const input=shellInput(model,{view:sceneMode,room:currentRoom,food:foodSurface,reducedMotion:reduced(),lastRound,listOpen,closed,flow,promises,windows,decision:privatePart?.frame??decision?.frame,seen:ownSeen,seenVersions});
+  const input=shellInput(model,{view:sceneMode,room:currentRoom,food:chromeFood,reducedMotion:reduced(),lastRound,listOpen,closed,flow,promises,windows,decision:privatePart?.frame??decision?.frame,seen:ownSeen,seenVersions});
   const ballotBar=voteCoverInput?.bar??ballotTitle(model,decisionOpts);
   if(ballotBar)input.bar={...input.bar,...ballotBar};
   if(isTerminal){input.edge=true;input.bar=null;input.tabs=null;input.target=null;input.chip=null;}
@@ -679,6 +686,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    // Another sheet opened, or took the place of the one before: the focus goes to its title. The tab, round button,
    // Promises or menu that was pressed for it keeps the focus when it has it.
    if(shellSheetEntered(sheetWas,sheetNow)){sheetEntered=true;if(!(at?.isConnected&&shellOpenerKeeps(pressed,held)))focusTitle();}}
+  const menuButton=shell.element.querySelector('.ms-ps-menu'),menuName=menuLabel();
+  if(menuButton&&menuButton.getAttribute('aria-label')!==menuName)menuButton.setAttribute('aria-label',menuName);
   syncShellActivity();syncSheetPart(input.status);syncVoteCover(voteCoverInput);mountSheetBody();
   syncTalkStage(decisionOpts.status);syncTerminal(isTerminal,decisionOpts.status);
   stage.hidden=isTerminal||!!talkStage;
@@ -757,9 +766,9 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // The shell reports its bars' and stage's sizes (onLayout), which replaced the old bars' ResizeObserver.
  const disconnect=connectShellLifecycle({doc:document,win,media,root},{click:onClick,keydown:onKey,visibility:onVisibility,art:onArt,preferences:onResize,motion:onMotion,resize:onResize,blur:onBlur,focus:onFocus});
  const stop=controller.subscribe(render);
- return {get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
+ return {menuLabel,get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
   foodSurface(next){if(JSON.stringify(next)===JSON.stringify(foodSurface))return;foodSurface=next;uiKey=null;if(model)render(controller.getModel());},
-  navigate(next){calm();if(next==='switch'){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;controller.dismiss();}else controller.openPanel(next);},
+  navigate(next){calm();if(next==='switch'){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;controller.dismiss();}else if(next==='settings')openMenu();else controller.openPanel(next);},
   terminalChanged:paintCurrent,
   settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},
   dispose(){
