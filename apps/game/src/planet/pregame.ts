@@ -1,4 +1,5 @@
-import {planetCanPlayFilm,type PlanetRole} from '@mothership/contracts';
+import {planetCanPlayFilm,planetPrivateRoleFilmContactCount,PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,
+ PLANET_PRIVATE_FILM_ROLE_CARD_DURATION_MS,PLANET_PRIVATE_FILM_ROLE_FILM_DURATION_MS,type PlanetRole} from '@mothership/contracts';
 import type {MonotonicClock,UnresolvedCommandStore} from '../ports.js';
 import type {PlanetSessionModel} from './session.js';
 
@@ -11,11 +12,18 @@ export type PregameFilm=
  | FilmBase&{readonly kind:'brand'}
  | FilmBase&{readonly kind:'role';readonly role:string;readonly character:string;readonly seat:number}
  | FilmBase&{readonly kind:'boarding';readonly roster:readonly PublicFilmMember[]};
+export interface PrivateRoleStory {
+ readonly key:string;readonly t:number;readonly playing:boolean;readonly skipped:boolean;
+ readonly playerCount:7|8|9;readonly role:string;readonly character:string;readonly prepareDirect:boolean;
+ readonly contacts:NonNullable<PlanetSessionModel['ownRoleFilm']>['contacts']|null;
+}
 export interface PregameVisibility {readonly visible:boolean;readonly focused:boolean;readonly uid:string|null}
 export interface PregameController {
  update(model:PlanetSessionModel,visibility:PregameVisibility):void;
  sample():PregameFilm|null;
+ story():PrivateRoleStory|null;
  skip():void;
+ skipStory():void;
  suppressRolePlayback():void;
  dispose():void;
 }
@@ -42,7 +50,9 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
  let active:{film:PregameFilm;started:number;binding:string}|null=null,entryConsumed=skipEntry,suppressRole=skipRoleOnEntry,storageUsable=true;
  let boardingKey:string|null=null,maxBoardingElapsed=0;
  let timedRoleKey:string|null=null,maxTimedRoleElapsed=0;
+ let storyBinding:string|null=null,storyElapsed=0;
  const seen=new Set<string>(),dismissedBoarding=new Set<string>();
+ const skippedStories=new Set<string>();
  try{const raw=seenStore.load();if(raw!==null){const list:unknown=JSON.parse(raw);if(!Array.isArray(list)||list.length>128||list.some(s=>typeof s!=='string'||s.length>1024))throw new Error();for(const value of list)seen.add(value as string);}}catch{storageUsable=false;}
  const remember=(key:string)=>{if(seen.has(key))return true;if(!storageUsable)return false;try{seen.add(key);while(seen.size>128)seen.delete(seen.values().next().value!);seenStore.save(JSON.stringify([...seen]));return true;}catch{storageUsable=false;seen.delete(key);return false;}};
  const safe=()=>!!model&&!disposed&&visibility.visible&&visibility.focused&&visibility.uid!==null&&model.connection==='live'&&!model.uncertain;
@@ -54,6 +64,28 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
   if(typeof role!=='string'||!Object.hasOwn(PREGAME_ROLE_IDS,role)||!own||own.ready||typeof own.characterId!=='string'||!/^c[1-9]$/.test(own.characterId)||!/^seat-[1-9]$/.test(model.selfSeatId))return null;
   const seat=Number(model.selfSeatId.slice(5));if(model.playerCount===null||seat>model.playerCount)return null;
   return {role:PREGAME_ROLE_IDS[role],character:own.characterId,seat,binding:JSON.stringify([readingKey(),role,own.characterId])};
+ }
+ function storyScope(){
+  if(model?.setupFlowVersion!==PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION||!model.setup||!model.ownRole||model.playerCount===null)return null;
+  const own=ownFilm(),binding=readingKey(),time=model.setupClock,setup=model.setup;
+  const start=setup.roleFilmStartsAt;
+  if(!own||!binding||time.status!=='synced'||start===undefined||setup.startedAt===undefined
+   ||start-setup.startedAt!==PLANET_PRIVATE_FILM_ROLE_CARD_DURATION_MS
+   ||setup.endsAt-start!==PLANET_PRIVATE_FILM_ROLE_FILM_DURATION_MS)return null;
+  const now=time.serverNowMs+Math.max(0,clock.now()-receivedAt);
+  if(now+time.uncertaintyMs>=setup.endsAt)return null;
+  const skipKey=JSON.stringify(['role-story',binding]);
+  if(!storageUsable&&!skippedStories.has(skipKey))return null;
+  const playing=now-time.uncertaintyMs>=start;
+  const contacts=playing?model.ownRoleFilm?.contacts??null:null;
+  const key=own.binding;
+  if(key!==storyBinding){storyBinding=key;storyElapsed=0;}
+  storyElapsed=Math.max(storyElapsed,now-start);
+  const story:PrivateRoleStory={key,t:storyElapsed,playing,
+   skipped:seen.has(skipKey)||skippedStories.has(skipKey),playerCount:model.playerCount,
+   role:own.role,character:own.character,contacts,
+   prepareDirect:planetPrivateRoleFilmContactCount(model.ownRole.role,model.playerCount)===0};
+  return {skipKey,story};
  }
  function sample():PregameFilm|null{
   if(!safe()||!model){active=null;return null;}
@@ -103,16 +135,17 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
    }
    if(model.status!=='reading'){
     if(active?.film.kind==='role')active=null;
-   }else if(model.setupFlowVersion!==3&&!active){
+   }else if(model.setupFlowVersion!==3&&model.setupFlowVersion!==PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION&&!active){
     const own=ownFilm(),key=readingKey(),time=model.setupClock;
     if(own&&key&&!seen.has(key)&&!suppressRole&&time.status==='synced'&&model.remainingMs!==null&&model.remainingMs-time.uncertaintyMs>=10000&&remember(key)){
      active={film:{kind:'role',key,t:0,durationMs:10000,role:own.role,character:own.character,seat:own.seat},started:clock.now(),binding:own.binding};
     }
    }
    sample();
-  },sample,
+  },sample,story:()=>storyScope()?.story??null,
   skip(){const film=sample();if(film?.kind==='boarding'||film?.kind==='role'&&model?.setupFlowVersion===3){dismissedBoarding.add(film.key);remember(film.key);}active=null;},
+  skipStory(){const scope=storyScope();if(scope?.story.playing){skippedStories.add(scope.skipKey);remember(scope.skipKey);}},
   suppressRolePlayback(){suppressRole=true;active=null;},
-  dispose(){disposed=true;model=null;active=null;seen.clear();dismissedBoarding.clear();boardingKey=null;},
+  dispose(){disposed=true;model=null;active=null;seen.clear();dismissedBoarding.clear();skippedStories.clear();boardingKey=null;storyBinding=null;},
  };
 }
