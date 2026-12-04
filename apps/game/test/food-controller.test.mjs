@@ -125,6 +125,32 @@ test('a verified newer scoped Panel offer works across an older pending toggle a
  assert.equal(r.controller.getModel().canPanelRelease,true);
 });
 
+test('scoped Panel offers still fence unresolved Key, other commands and mismatched toggle scopes',async t=>{
+ const seed=rig({scoped:true,send:async()=>null});t.after(()=>seed.controller.dispose());
+ const initial=panelView();
+ assert.equal(seed.observe(initial),true);
+ await seed.controller.press('PANEL_RELEASE');
+ const original=JSON.parse(seed.saved());
+ const newer=nextPanelOffer(initial,'PANEL_LOCK');
+ for(const [name,alter] of [
+  ['Key',q=>{q.command.input={kind:'KEY'};}],
+  ['Ask',q=>{q.command={type:'TASK_ASK'};}],
+  ['phase',q=>{q.phaseId='earlier-phase';}],
+  ['Food step',q=>{q.foodStepId='earlier-step';}],
+  ['round',q=>{q.round++;}],
+  ['task',q=>{q.command.taskId='earlier-task';}],
+  ['control session',q=>{q.command.controlSessionId='earlier-control';}],
+ ]){
+  const recovery=copy(original);alter(recovery.entries[0]);
+  const r=rig({scoped:true,saved:JSON.stringify(recovery)});t.after(()=>r.controller.dispose());
+  assert.equal(r.observe(newer),true,name);
+  assert.equal(r.controller.getModel().recoveryBlocked,false,name);
+  assert.equal(r.controller.getModel().canPanelLock,false,name);
+  await r.controller.press('PANEL_LOCK');
+  assert.equal(r.sent.length,0,name);
+ }
+});
+
 test('Panel fallback retains its pending-input gate and a regressed control revision is refused',async t=>{
  const wait=deferred(),r=rig({send:()=>wait.promise});
  t.after(()=>r.controller.dispose());

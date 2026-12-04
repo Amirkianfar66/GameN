@@ -74,25 +74,30 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
    &&r.status==='synced'&&r.serverNowMs+r.uncertaintyMs<t.deadlineAt;
  };
  const pending=()=>entries.some(e=>e.original.phaseId===view?.phaseId);
- const inputReady=()=>live()&&!storageBlocked&&entries.length<FOOD_RECOVERY_LIMIT-2;
- const base=()=>inputReady()&&!pending()&&!(accepted&&accepted.phaseId===view?.phaseId&&view.viewRevision<=accepted.revision);
+ const inputReady=()=>live()&&!storageBlocked&&entries.length<FOOD_RECOVERY_LIMIT-2&&
+  !(accepted&&accepted.phaseId===view?.phaseId&&view.viewRevision<=accepted.revision);
+ const base=()=>inputReady()&&!pending();
  const pressOffer=()=>view?.offers.find(o=>o.type==='TASK_PRESS');
  function panelReady(t:FoodTaskParticipant){
   if(!inputReady()||acceptedPanel?.taskId===t.taskId&&acceptedPanel.controlSessionId===t.controlSessionId&&
    acceptedPanel.controlRevision>=t.controlRevision)return false;
-  // A Panel toggle at an earlier control revision can no longer execute against this offer.
-  // Its original receipt still needs settlement. Same-revision originals retain their fence.
-  return !entries.some(({original:q})=>{
+  // Only a strictly older toggle in this exact Task can no longer execute against this offer.
+  // A Key, a different context, or a same-revision original retains the recovery fence.
+  return entries.every(({original:q})=>{
    const c=q.command;
-   return q.phaseId===view?.phaseId&&c.type==='TASK_PRESS'&&c.taskId===t.taskId&&
-    c.controlSessionId===t.controlSessionId&&c.expectedControlRevision>=t.controlRevision;
+   return q.phaseId===view?.phaseId&&q.foodStepId===t.foodStepId&&q.round===t.round&&
+    c.type==='TASK_PRESS'&&isPanelToggle(c.input.kind)&&c.taskId===t.taskId&&
+    c.controlSessionId===t.controlSessionId&&c.expectedControlRevision<t.controlRevision;
   });
  }
  function offered(kind:'HOLD'|'PANEL_RELEASE'|'PANEL_LOCK'|'KEY'){
   const t=task(),r=time();
-  return !!t&&taskOpen()&&!!pressOffer()?.inputs.includes(kind)&&
-   (isPanelToggle(kind)&&transport.hasScopedFoodDelivery?.()===true?panelReady(t):base())&&
-   (kind==='HOLD'||r.status==='synced'&&r.serverNowMs-r.uncertaintyMs>=t.runningAt);
+  if(!t||!taskOpen()||!pressOffer()?.inputs.includes(kind))return false;
+  if(kind==='HOLD')return base();
+  if(r.status!=='synced'||r.serverNowMs-r.uncertaintyMs<t.runningAt)return false;
+  if(!isPanelToggle(kind))return base();
+  return transport.hasScopedFoodDelivery?.()===true?panelReady(t):
+   base()&&entries.length===0&&feedback?.status!=='unknown';
  }
  const orphan=()=>!!task()?.ownGesture&&(task()!.ownGesture!.currentHolder!==null||task()!.ownGesture!.pendingIntent!==null)&&down===null;
  function stopReceiptTimer(){
