@@ -38,6 +38,8 @@ export const CLOUDFLARE_MATCH_TOOLING = 'docs/integration/staging-cloudflare-mat
 const CLOUDFLARE_MATCH_TOOLING_SHA256 = '294f781c13c48b0958e50ce4d83df0eac86d0b090f725493ef2711635d9559e9';
 export const ROLE_STORY_TOOLING = 'docs/integration/staging-private-role-stories-tooling-2026-12-04.json';
 const ROLE_STORY_TOOLING_SHA256 = 'fa9bdab8b9df006ca1cc8b55ba6356ac97de67e36310f91d810c5a792d7c97f5';
+export const ROLE_STORY_MOBILE_TOOLING = 'docs/integration/private-role-stories-mobile-playback-tooling.json';
+const ROLE_STORY_MOBILE_TOOLING_SHA256 = 'b8a5d6691edc97ef5b797d99d40467a2bfa67c197105e10add7c64e0e21e9e07';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -224,6 +226,9 @@ export function readDrawingPolicy(root) {
       policy.metadataFiles[path] = {...policy.metadataFiles[path], sha256};
     }
   }
+  const mobilePlayback = applyToolingSupplement(root, policy, ROLE_STORY_MOBILE_TOOLING, ROLE_STORY_MOBILE_TOOLING_SHA256,
+    ROLE_STORY_TOOLING_SHA256, 'mothership.private-role-stories-mobile-playback/1');
+  if (mobilePlayback && !stories) throw Error('Mobile role playback requires the private role stories registration');
   return policy;
 }
 

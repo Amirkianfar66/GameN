@@ -27,6 +27,26 @@ function mediaRig(privateFilm){
  };
 }
 
+test('a browser that defers loading receives one playback request once the private cast is authorized',async()=>{
+ const r=mediaRig(async()=>({url:'/role-films/a97490cb/doctor/mira.mp4',release(){}}));
+ r.project({t:0,contacts:null,playing:false,castWindowConfirmed:false});
+ await flush();
+ r.video.readyState=0;
+ r.advance(1);
+ r.project({playing:true});
+ r.advance(1);
+ assert.equal(r.playCalls,0);
+ r.project({contacts:[],castWindowConfirmed:true});
+ r.advance(1);
+ assert.equal(r.playCalls,1);
+ assert.equal(r.player.state('same-seat'),'pending');
+ r.video.readyState=4;
+ r.advance(1);
+ assert.equal(r.playCalls,1);
+ assert.equal(r.player.state('same-seat'),'playing');
+ r.player.dispose();
+});
+
 test('a late private film decodes one initial seek before clock correction resumes',async()=>{
  const r=mediaRig(async()=>({url:'/role-films/a97490cb/doctor/mira.mp4',release(){}}));
  r.player.sync();

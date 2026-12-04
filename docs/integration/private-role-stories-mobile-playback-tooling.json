@@ -1,0 +1,8 @@
+{
+  "schema": "mothership.private-role-stories-mobile-playback/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "fa9bdab8b9df006ca1cc8b55ba6356ac97de67e36310f91d810c5a792d7c97f5",
+  "requiredFiles": {
+    "apps/game/hosted/planet/role-story.mjs": "cfd07fcbbff6a946729d9f4bad7fb690b025d2a3d4d80d4472f2ffa8874ca0b1"
+  }
+}

@@ -133,20 +133,23 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
   const binding=active,video=binding.video;
   if(story.playing){
    if(binding.failed)setFilm('missing',story.key);
-   else if(story.contacts!==null&&video?.readyState>=1){
+   else if(story.contacts!==null&&video){
+    // A mobile browser may defer even metadata until play() asks it to load.
+    // The private cast and the server's film window authorize that request.
+    if(!binding.playStarted){
+     binding.playStarted=true;
+     void video.play().catch(()=>failed(binding));
+    }
     const time=Math.min(story.t/1000,Math.max(0,video.duration-.04));
     const now=win.performance.now();
     // Let the first seek decode before trying to correct drift. Repeated seeks
     // against a moving deadline can otherwise keep a late phone at HAVE_METADATA.
-    if(!binding.positioned&&Number.isFinite(time)){
+    if(video.readyState>=1&&!binding.positioned&&Number.isFinite(time)){
      binding.positioned=true;
      if(time>.05){video.currentTime=time;binding.lastSeek=now;}
     }
-    if(!video.seeking&&video.readyState>=2){
-     if(!binding.playStarted){
-      binding.playStarted=true;
-      void video.play().catch(()=>failed(binding));
-     }else if(!video.ended&&now-binding.lastSeek>=750&&Math.abs(video.currentTime-time)>.35){
+    if(binding.positioned&&!video.seeking&&video.readyState>=2){
+     if(!video.ended&&now-binding.lastSeek>=750&&Math.abs(video.currentTime-time)>.35){
       video.currentTime=time;binding.lastSeek=now;
      }
      if(!video.paused)setFilm('playing',story.key);
