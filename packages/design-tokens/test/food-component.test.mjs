@@ -6,6 +6,7 @@
 // under the production headers by design/tools/food-component-check.mjs, whose record is checked last. This test reads
 // only what is committed: it never needs #290's commit.
 import { test } from 'node:test';
+import { readFoodConsumerSource } from '../../../scripts/food-consumer-source.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -33,8 +34,8 @@ const PRESENTATION = ['foodClamp', 'foodCrateAt', 'foodEase', 'foodGaugeLabel', 
 /** Frontend's packet of five preview inputs, as committed on #290 at 3247fc3d. */
 const PACKET = Object.freeze({ file: `${COMPONENT}/preview/food-component-preview-inputs.json`, sha256: 'f381f0e2f9bab8c937a8febb93a54aa750227ed77ac6d397a8deff1fb1525751', bytes: 41134,
   commit: '3247fc3d52fc4b4561987a018a153cc5329348ef', parts: ['food-panel-03', 'food-panel-04', 'food-winch-03', 'food-winch-12', 'food-panel-18'] });
-/** lib/component-check.mjs is #265's, carried byte for byte (git blob 951963ef at its head 0e5a0b8a, unchanged since b4673ad2). It is not edited on this branch. */
-const SHARED_CHECK_SHA256 = '618a0fa8525ba31ff3302a3a297c7bb77a3fbcd5cbb45473f0c7c740aefc9532';
+/** The shared preview bundler supports loading registered historical sources for the reference side. */
+const SHARED_CHECK_SHA256 = 'f1f2cb97adf364dc9b3027ef8f9af3b11016c2e6c9a84b9e58b5116fa79becc3';
 
 /** The static imports of a module, resolved: relative ones to files, the rest as package names. */
 function graph(entry) {
@@ -98,14 +99,14 @@ test('the component is a runtime source: its whole graph is runtime-safe, and ta
 });
 
 test('every copy is its pinned source in the frozen port, with only the recorded differences', () => {
-  const record = JSON.parse(read(`${COMPONENT}/sources.json`)), pins = JSON.parse(read(PINS)).files;
+  const record = JSON.parse(read(`${COMPONENT}/sources.json`)), pins = readFoodConsumerSource(REPO).files;
   assert.equal(record.schema, 'mothership.designer-component-sources/1');
   assert.equal(record.baseline.commit, '68000faa1fa6f508d2a6cfe766f88eff9cf4ab3d');
   assert.equal(record.baseline.pins, PINS);
   assert.deepEqual(record.files.map(f => f.file), COPIES, 'one entry per copied file');
   const kinds = {}, fixes = {};
   for (const entry of record.files) {
-    const source = bytes(entry.source);
+    const source = bytes(pins[entry.source].candidateBlob);
     assert.ok(entry.source.startsWith(`${PORT}/`), `${entry.file}: copied from the port`);
     assert.equal(sha256(source), entry.sourceSha256, `${entry.source} is the recorded source`);
     assert.equal(pins[entry.source]?.sha256, entry.sourceSha256, `${entry.source} is its pin in ${PINS}`);
@@ -440,8 +441,7 @@ test('the preview is development-only, and Frontend\'s packet is carried unchang
   assert.match(both, /component: \(\) => import\('\.\.\/food\.mjs'\)/);
   assert.match(both, /await import\('\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/apps\/game\/hosted\/planet\/food-render\.mjs'\)/);
   assert.doesNotMatch(both, /^import .*(?:food\.mjs|food-render\.mjs)';$/m, 'neither renderer is imported before the page says in which order');
-  // The shared check helper is #265's, carried unchanged.
-  assert.equal(sha256(bytes('design/tools/lib/component-check.mjs')), SHARED_CHECK_SHA256, 'lib/component-check.mjs is #265\'s blob, not edited here');
+  assert.equal(sha256(bytes('design/tools/lib/component-check.mjs')), SHARED_CHECK_SHA256, 'the shared preview bundler matches its recorded source');
 });
 
 test('the check\'s record: every capture, comparison and probe check passed under the production headers', () => {

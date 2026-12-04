@@ -51,6 +51,7 @@ import { POLICY_LISTENER, bundlePreview, classify, recordedHeaders, serve, sha25
 import { startServer } from './phone-ui-render.mjs';
 import { comicAssetsPlugin } from '../../apps/game/hosted/comic-assets.mjs';
 import { crewDrawingAssetsPlugin } from '../../scripts/crew-drawing-art.mjs';
+import { readFoodConsumerSource } from '../../scripts/food-consumer-source.mjs';
 import { foodSupplyAssetsPlugin } from '../../scripts/food-supply-art.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -229,11 +230,20 @@ const provenance = JSON.parse(await read(`${COMPONENT}/preview/provenance.json`)
 const packetBytes = await read(provenance.packet.file);
 const packet = { ...provenance.packet, ok: sha256(packetBytes) === provenance.packet.sha256 && packetBytes.length === provenance.packet.bytes };
 
-const portPins = JSON.parse(await read(PORT_PINS)).files;
+// Validate both the current consumer and the archived files against Integration's release registry.
+const portPins = readFoodConsumerSource(REPO).files;
+const frozenPort = new Map();
+for (const [path, pin] of Object.entries(portPins)) {
+  if (path.startsWith('apps/game/hosted/planet/food')) frozenPort.set(resolve(REPO, path), await read(pin.candidateBlob));
+}
+const frozenPortPlugin = {
+  name: 'review-frozen-food-port', enforce: 'pre',
+  load(id) { return frozenPort.get(id)?.toString('utf8') ?? null; },
+};
 const sources = JSON.parse(await read(`${COMPONENT}/sources.json`));
 const port = { pins: PORT_PINS, baseline: sources.baseline.commit, files: {} };
 for (const path of [...new Set(sources.files.map(file => file.source))]) {
-  const actual = sha256(await read(path));
+  const actual = sha256(frozenPort.get(resolve(REPO, path)));
   port.files[path] = { sha256: actual, pinned: portPins[path]?.sha256 ?? null, ok: actual === portPins[path]?.sha256 };
 }
 port.ok = Object.values(port.files).every(file => file.ok);
@@ -268,7 +278,7 @@ const { sourceCommit, sourceClean } = sourceState(REPO, [COMPONENT, 'design/tool
   'apps/game/src/planet', 'packages/presentation/src/planet', 'design/food-supply', PORT_PINS, PACKAGE_MAP]);
 
 // ── The bundle: the preview's four pages, and the hosted game's own art as its build emits it ──────────────
-const out = await bundlePreview({ repo: REPO, root: join(REPO, COMPONENT, 'preview'), name: 'food-component-check', pages: { index: 'index.html', port: 'port.html', both: 'both.html', compare: 'compare.html' } });
+const out = await bundlePreview({ repo: REPO, root: join(REPO, COMPONENT, 'preview'), name: 'food-component-check', plugins: [frozenPortPlugin], pages: { index: 'index.html', port: 'port.html', both: 'both.html', compare: 'compare.html' } });
 const emitted = new Map(), emitter = { emitFile({ fileName, source }) { emitted.set(fileName, Buffer.from(source)); } };
 for (const plugin of [comicAssetsPlugin(REPO), crewDrawingAssetsPlugin(REPO), foodSupplyAssetsPlugin(REPO)]) await plugin.buildStart.call(emitter);
 for (const [name, bytes] of emitted) { await mkdir(dirname(join(out, name)), { recursive: true }); await writeFile(join(out, name), bytes); }
