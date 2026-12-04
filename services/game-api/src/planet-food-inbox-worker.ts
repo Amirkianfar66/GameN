@@ -38,9 +38,15 @@ export function createPlanetFoodInboxWorker(d:{
     tx.set(foodInboxRouteKey(current.scope.matchId),current);
     tx.set(scopedRouteKey(current.scope),current);
   }
+  function wakeFor(scope:PlanetFoodInboxScope,identity:string,wakeAt:number):PlanetFoodInboxWake{
+    return {kind:'food-inbox',id:wakeId([foodInboxScopeKey(scope),identity,wakeAt]),scope,wakeAt};
+  }
   function stage(tx:PlanetTransaction,scope:PlanetFoodInboxScope,identity:string,wakeAt:number,
     role?:FoodInboxWakeRole):void{
-    inbox.stageWake(tx,{kind:'food-inbox',id:wakeId([foodInboxScopeKey(scope),identity,wakeAt]),scope,wakeAt},role);
+    inbox.stageWake(tx,wakeFor(scope,identity,wakeAt),role);
+  }
+  function runPendingJoin(scope:PlanetFoodInboxScope,startedAt:number,signal:AbortSignal):Promise<void>{
+    return runFoodInbox(wakeFor(scope,'join',startedAt),signal);
   }
   async function liveListener(tx:PlanetReadTransaction,scope:PlanetFoodInboxScope):Promise<PlanetFoodInboxOwner|null>{
     if(!store.watchFoodInbox)return null;
@@ -134,7 +140,8 @@ export function createPlanetFoodInboxWorker(d:{
       if(continues)stage(tx,authority.scope,'continued:'+authority.owner.id,clock(),{continuationFor:authority.owner.id});
     });
   }
-  async function runFoodInbox(wake:PlanetFoodInboxWake):Promise<void>{
+  async function runFoodInbox(wake:PlanetFoodInboxWake,signal?:AbortSignal):Promise<void>{
+    if(signal?.aborted)return;
     const started=performance.now();
     let authority=await claim(wake,d.newId());
     if(!authority)return;
@@ -142,8 +149,10 @@ export function createPlanetFoodInboxWorker(d:{
     const stop=store.watchFoodInbox?.(foodInboxScopeKey(wake.scope),()=>{
       changed=true;wakeWaiter?.();
     },cause=>{failure=new Error('Food inbox listener failed',{cause});wakeWaiter?.();});
+    const wakeOnDisconnect=()=>wakeWaiter?.();
+    signal?.addEventListener('abort',wakeOnDisconnect,{once:true});
     async function wait(delay:number):Promise<void>{
-      if(!changed&&failure===null&&delay>0){
+      if(!signal?.aborted&&!changed&&failure===null&&delay>0){
         let timer:ReturnType<typeof setTimeout>|undefined;
         try{
           await new Promise<void>(resolve=>{
@@ -162,7 +171,7 @@ export function createPlanetFoodInboxWorker(d:{
     try{
       // Ordered append, apply and renewal are all awaited on this one lane.
       // Neither a task acknowledgement nor request cleanup leaves a running loop.
-      while(passes++<MAX_PASSES&&performance.now()-started<MAX_WALL_MS){
+      while(!signal?.aborted&&passes++<MAX_PASSES&&performance.now()-started<MAX_WALL_MS){
         if(failure)throw failure;
         if(authority.owner.expiresAt-clock()<=LEASE_MS/2)authority=await renew(authority);
         next=await d.step(authority);
@@ -175,8 +184,9 @@ export function createPlanetFoodInboxWorker(d:{
       }
       await release(authority,next==='again'||!!stop&&!next.closed);
     }finally{
+      signal?.removeEventListener('abort',wakeOnDisconnect);
       stop?.();
     }
   }
-  return {route,setRoute,stage,requireOwner,liveListener,needsIntakeWake,readOwner:owner,ownerWatchKey:ownerKey,runFoodInbox,repairWakes};
+  return {route,setRoute,stage,runPendingJoin,requireOwner,liveListener,needsIntakeWake,readOwner:owner,ownerWatchKey:ownerKey,runFoodInbox,repairWakes};
 }

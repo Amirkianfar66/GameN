@@ -15,6 +15,8 @@ export const HOST_MENU_SOURCE = 'docs/integration/staging-host-menu-source-2026-
 const HOST_MENU_SHA256 = '0e14ceebeeca161990401fa1598086917304783a97611e1f2440ec47f5f14d8a';
 export const CHARACTER_DEADLINE_SOURCE = 'docs/integration/staging-character-deadline-source-2026-12-04.json';
 const CHARACTER_DEADLINE_SHA256 = 'a99510324a86fe90782c5c853c830a7a751184adc5fb6dff83b25fd5a4fbc5e5';
+export const FOOD_START_SOURCE = 'docs/integration/staging-food-start-source-2026-12-04.json';
+const FOOD_START_SHA256 = 'aef9e974cf989f3e410358557fe99c7768dd2d773fea4f6cb3c732c3a2a5456e';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -102,6 +104,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, HOST_MENU_SOURCE), 'Character deadline requires the playing host menu registration');
       applySourceSupplement(root, record, CHARACTER_DEADLINE_SOURCE, CHARACTER_DEADLINE_SHA256,
         'mothership.character-deadline-source/1', HOST_MENU_SHA256);
+    }
+    if (exists(root, FOOD_START_SOURCE)) {
+      check(exists(root, CHARACTER_DEADLINE_SOURCE), 'Food startup requires the character deadline registration');
+      applySourceSupplement(root, record, FOOD_START_SOURCE, FOOD_START_SHA256,
+        'mothership.food-start-source/1', CHARACTER_DEADLINE_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

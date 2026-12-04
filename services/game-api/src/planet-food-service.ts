@@ -1368,7 +1368,7 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
     finally{if(!inboxAuthority)await releaseWorker(matchId,owner);}
     return {accepted};
   }
-  async function deliveryFence(tx:PlanetReadTransaction,s:T,view:PlanetSessionSnapshot,at:number):Promise<{fresh:boolean;recheckAt?:number}>{
+  async function deliveryFence(tx:PlanetReadTransaction,s:T,view:PlanetSessionSnapshot,at:number):Promise<{fresh:boolean;recheckAt?:number;startPendingTask?:(signal:AbortSignal)=>Promise<void>}>{
     const task=view.foodPlayerView?.participantTask;
     if(!view.foodStream||!task)return {fresh:true};
     const {worker}=inboxPorts(),route=await activeInboxRoute(tx,s);
@@ -1382,7 +1382,11 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
     // projection. The owner still applies it before evaluating a new command.
     const fresh=!!owner&&owner.expiresAt>at&&expirations.every(expiry=>expiry>at)
       &&(task.stage==='ENDED'||!!own&&!own.offline&&own.taskId===task.taskId&&own.expiresAt>at);
-    return {fresh,...(future.length?{recheckAt:Math.min(...future)}:{})};
+    // A verified operator stream can wake the already committed JOIN if neither
+    // private delivery has claimed it yet. The ordinary owner fence still applies.
+    const startPendingTask=!owner&&task.stage!=='ENDED'
+      ?(signal:AbortSignal)=>worker.runPendingJoin(route.scope,task.startedAt,signal):undefined;
+    return {fresh,...(future.length?{recheckAt:Math.min(...future)}:{}),...(startPendingTask?{startPendingTask}:{})};
   }
   async function watchOwner(s:T,view:PlanetSessionSnapshot,changed:()=>void,failed:(error:unknown)=>void):Promise<(()=>void)|undefined>{
     if(!store.watchPrivateKey||!view.foodStream||!view.foodPlayerView?.participantTask)return undefined;
@@ -1392,7 +1396,10 @@ export function createPlanetFoodCoordinator<S extends PlanetStateEnvelope,T exte
   }
   return {tryHandle,tryRunDeadline,runBots,schedule,deliveryFence,watchOwner,
     runFoodInbox:(wake:PlanetFoodInboxWake)=>inboxPorts().worker.runFoodInbox(wake),
-    dispatchFoodInboxWake:(id:string,enqueue:EnqueuePlanetFoodInboxWake)=>inboxPorts().inbox.dispatch(id,enqueue),
+    dispatchFoodInboxWake:(id:string,enqueue:EnqueuePlanetFoodInboxWake)=>{
+      const {inbox,worker}=inboxPorts();
+      return inbox.dispatch(id,enqueue,worker.runFoodInbox);
+    },
     repairFoodInboxWakes:(enqueue:EnqueuePlanetFoodInboxWake)=>inboxPorts().worker.repairWakes(enqueue),
   };
 }

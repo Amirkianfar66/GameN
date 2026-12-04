@@ -54,7 +54,7 @@ test('two authenticated Food seats use a cold private Tasks owner and return onc
       [t.signal,stopWatches.signal,AbortSignal.timeout(50_000)]);
     assert.equal(response.status,200);
     assert.match(response.headers.get('content-type'),/^text\/event-stream/);
-    let remaining='',first=false;
+    let remaining='',first=false,firstFreshActiveMs=null;
     for await(const text of response.body.pipeThrough(new TextDecoderStream())){
       remaining+=text;
       const events=remaining.split('\n\n');
@@ -67,11 +67,15 @@ test('two authenticated Food seats use a cold private Tasks owner and return onc
         assert.equal(frame.foodStepId,scope.foodStepId);
         if(frame.kind==='closed'){
           assert.ok(first,'SSE delivered the authorized live Task before closing');
+          assert.notEqual(firstFreshActiveMs,null,'each phone received a fresh playable station before return');
+          t.diagnostic(JSON.stringify({station:own.participantTask.selfControl,joinToFreshActiveMs:firstFreshActiveMs}));
           assert.equal(frame.reason,'phase-ended');
           return frame.snapshot;
         }
         assert.equal(frame.snapshot.foodPlayerView.seatId,own.seatId);
         assert.equal(frame.snapshot.foodPlayerView.participantTask.taskId,own.participantTask.taskId);
+        if(firstFreshActiveMs===null&&frame.fresh&&frame.snapshot.foodPlayerView.participantTask.stage==='ACTIVE')
+          firstFreshActiveMs=Date.now()-own.participantTask.startedAt;
         assert.deepEqual(frame.snapshot.versions,versions);
         first=true;
       }
