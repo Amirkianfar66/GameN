@@ -16,12 +16,12 @@ function receipt(q,{status='accepted',effect='APPLIED',code='NOT_ALLOWED',closur
    requestRevision:c.type==='TASK_ASK'?0:c.requestRevision+1,state:c.type==='TASK_ASK'?'PENDING':c.type==='TASK_ASK_WITHDRAW'?'WITHDRAWN':c.answer==='JOIN'?'JOINED':'DECLINED'};
  return {...context,status,receivedAt:6000,result};
 }
-function rig({saved=null,send=null,lookup=null,storeFailure=false,idStart=0}={}){
+function rig({saved=null,send=null,lookup=null,storeFailure=false,idStart=0,scoped=false}={}){
  let uid='food-owner',now=6000,synced=true,sequence=idStart,stored=saved,failStore=storeFailure;
  const sent=[],lookups=[],timers=new Map();let timerId=0;
  const ports={clock:{now:()=>now},ids:{next:()=>`native-command-${++sequence}`},scheduler:{setTimeout:(fn,ms)=>{const id=++timerId;timers.set(id,{fn,at:now+ms});return id;},clearTimeout:id=>timers.delete(id)},
   recovery:{load:()=>stored,save:value=>{if(failStore)throw Error('store unavailable');stored=value;},clear:()=>{if(failStore)throw Error('store unavailable');stored=null;}}};
- const controller=createFoodTaskController({currentUid:()=>uid,refresh(){},
+ const controller=createFoodTaskController({currentUid:()=>uid,refresh(){},hasScopedFoodDelivery:()=>scoped,
   command:q=>{sent.push(copy(q));return send?send(q):Promise.resolve({receipt:receipt(q),serverTimeMs:now});},
   receipt:context=>{lookups.push(copy(context));return lookup?lookup(context):Promise.resolve({receipt:null,serverTimeMs:now});}},ports,
   {binding:{uid,matchId:'food-fixture-7',seatId:'seat-1'},readClock:()=>synced?{status:'synced',serverNowMs:now,uncertaintyMs:0}:{status:'unsynced'}});
@@ -81,6 +81,101 @@ test('recovered Hold never replays DOWN; explicit finger-off closes actual older
  r.controller.holdUp();await flush();assert.equal(r.sent.length,1);assert.deepEqual(r.sent[0].command.input,{kind:'HOLD_RECOVER_OFF',recoveryRevision:6,throughSequence:2});
  assert.equal(r.sent.some(q=>q.command.input.kind==='HOLD'),false);r.controller.dispose();
 });
+function panelView(){
+ const v=playerView(7),t=v.participantTask;
+ Object.assign(t,{winchSeatId:'seat-2',panelSeatId:'seat-1',selfControl:'PANEL',ownGesture:null});
+ Object.assign(t.crate,{state:'HELD',holder:'WINCH',height:1,motion:null});
+ v.offers[0].inputs=['PANEL_RELEASE'];
+ return v;
+}
+function nextPanelOffer(v,kind){
+ const next=copy(v),t=next.participantTask;
+ next.viewRevision++;t.revision++;t.controlRevision++;
+ t.panel.locked=kind==='PANEL_RELEASE';
+ next.offers[0].controlRevision=t.controlRevision;
+ next.offers[0].inputs=[kind];
+ return next;
+}
+
+test('a verified newer scoped Panel offer works across an older pending toggle and fences duplicates',async t=>{
+ const replies=[],r=rig({scoped:true,send:()=>{const wait=deferred();replies.push(wait);return wait.promise;}});
+ t.after(()=>r.controller.dispose());
+ const initial=panelView();
+ assert.equal(r.observe(initial),true);
+ assert.equal(r.controller.getModel().canPanelRelease,true);
+ const releasing=r.controller.press('PANEL_RELEASE');
+ assert.equal(r.controller.getModel().canPanelRelease,false);
+ await r.controller.press('PANEL_RELEASE');
+ assert.equal(r.sent.length,1);
+ const next=nextPanelOffer(initial,'PANEL_LOCK');
+ assert.equal(r.observe(next),true);
+ assert.equal(r.controller.getModel().pendingCount,1,'original receipt remains outstanding');
+ assert.equal(r.controller.getModel().canPanelLock,true);
+ const locking=r.controller.press('PANEL_LOCK');
+ assert.equal(r.sent.length,2);
+ assert.equal(r.sent[1].command.expectedControlRevision,next.participantTask.controlRevision);
+ assert.equal(r.controller.getModel().canPanelLock,false);
+ replies[1].resolve({receipt:receipt(r.sent[1]),serverTimeMs:6000});await locking;
+ const sameOffer=copy(next);sameOffer.viewRevision++;
+ assert.equal(r.observe(sameOffer),true);
+ assert.equal(r.controller.getModel().canPanelLock,false,'view activity cannot reopen the same accepted offer');
+ replies[0].resolve({receipt:receipt(r.sent[0]),serverTimeMs:6000});await releasing;
+ assert.equal(r.controller.getModel().canPanelLock,false,'late original does not replace the fence');
+ assert.equal(r.observe(nextPanelOffer(sameOffer,'PANEL_RELEASE')),true);
+ assert.equal(r.controller.getModel().canPanelRelease,true);
+});
+
+test('scoped Panel offers still fence unresolved Key, other commands and mismatched toggle scopes',async t=>{
+ const seed=rig({scoped:true,send:async()=>null});t.after(()=>seed.controller.dispose());
+ const initial=panelView();
+ assert.equal(seed.observe(initial),true);
+ await seed.controller.press('PANEL_RELEASE');
+ const original=JSON.parse(seed.saved());
+ const newer=nextPanelOffer(initial,'PANEL_LOCK');
+ for(const [name,alter] of [
+  ['Key',q=>{q.command.input={kind:'KEY'};}],
+  ['Ask',q=>{q.command={type:'TASK_ASK'};}],
+  ['phase',q=>{q.phaseId='earlier-phase';}],
+  ['Food step',q=>{q.foodStepId='earlier-step';}],
+  ['round',q=>{q.round++;}],
+  ['task',q=>{q.command.taskId='earlier-task';}],
+  ['control session',q=>{q.command.controlSessionId='earlier-control';}],
+ ]){
+  const recovery=copy(original);alter(recovery.entries[0]);
+  const r=rig({scoped:true,saved:JSON.stringify(recovery)});t.after(()=>r.controller.dispose());
+  assert.equal(r.observe(newer),true,name);
+  assert.equal(r.controller.getModel().recoveryBlocked,false,name);
+  assert.equal(r.controller.getModel().canPanelLock,false,name);
+  await r.controller.press('PANEL_LOCK');
+  assert.equal(r.sent.length,0,name);
+ }
+});
+
+test('Panel fallback retains its pending-input gate and a regressed control revision is refused',async t=>{
+ const wait=deferred(),r=rig({send:()=>wait.promise});
+ t.after(()=>r.controller.dispose());
+ const initial=panelView();
+ assert.equal(r.observe(initial),true);
+ const releasing=r.controller.press('PANEL_RELEASE');
+ const next=nextPanelOffer(initial,'PANEL_LOCK');
+ assert.equal(r.observe(next),true);
+ assert.equal(r.controller.getModel().canPanelLock,false);
+ wait.resolve({receipt:receipt(r.sent[0]),serverTimeMs:6000});await releasing;
+ assert.equal(r.controller.getModel().canPanelLock,true);
+ const bad=copy(initial);bad.viewRevision=next.viewRevision+1;
+ assert.equal(r.observe(bad),false);
+ assert.equal(r.controller.getModel().canPanelRelease,false);
+});
+
+test('a failed Hold recovery write cannot leave a local physical contact pressed',async t=>{
+ const r=rig({storeFailure:true});t.after(()=>r.controller.dispose());
+ r.observe();
+ assert.equal(r.controller.holdDown(),false);
+ assert.equal(r.sent.length,0);
+ assert.equal(r.controller.getModel().physicalHolding,false);
+ assert.equal(r.controller.getModel().recoveryBlocked,true);
+});
+
 async function storedHoldContact({release=true}={}){
  const seed=rig({send:async()=>null});seed.observe();seed.controller.holdDown();
  if(release)seed.controller.holdUp();

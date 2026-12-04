@@ -1,5 +1,5 @@
 import {CrewDisplayNameSchema,IdentifierSchema,PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetRecoveryResultSchema,TimestampSchema,FOOD_TASK_TRANSPORT,PlanetFoodStreamFrameSchema,PlanetFoodClockResponseSchema,foodTaskRevisionBody} from '@mothership/contracts';
-import type {PlanetServiceRequest,PlanetSessionSnapshot,PlanetFoodStreamScope,PlanetFoodStreamFrame,PlanetFoodTransportRequest} from '@mothership/contracts';
+import type {PlanetServiceRequest,PlanetSessionSnapshot,PlanetFoodStreamScope,PlanetFoodStreamFrame,PlanetFoodTransportRequest,PlanetPhaseWaitRequest} from '@mothership/contracts';
 import type {PlayerPorts,UnresolvedCommandStore} from '../ports.js';
 import {createServerClock} from '../clock/server-clock.js';
 import type {ClockReading} from '../clock/server-clock.js';
@@ -8,12 +8,16 @@ import {readPlanetFood,readPlanetView} from './transport.js';
 import type {PlanetTransport,PlanetSnapshot} from './transport.js';
 import type {FoodTaskTransport} from './food.js';
 
+export type PlanetPhaseWaitOutcome='changed'|'unchanged'|'unsupported'|'denied'|null;
+
 export interface PlanetServiceConnection {
  readonly mode:'authenticated'|'synthetic';
  currentUid():string|null;
  signIn():Promise<string>;
  /** Integration supplies the authenticated planetApi request; no UID is accepted in its body. */
  request(request:PlanetServiceRequest,signal?:AbortSignal):Promise<unknown>;
+ /** Independent hint lane. Only a subsequent ordinary read can replace a view. */
+ phaseWait?(request:PlanetPhaseWaitRequest,signal:AbortSignal):Promise<PlanetPhaseWaitOutcome>;
  /** Optional read-only delivery. The verified snapshot delegates when it can be used. */
  foodDelivery?:{
   watch(request:Extract<PlanetFoodTransportRequest,{operation:'foodWatch'}>,signal:AbortSignal,receive:(frame:unknown)=>void,keepalive:()=>void):Promise<unknown>;
@@ -64,6 +68,9 @@ export function readPlanetServiceAnswer(value:unknown):Answer|null {
 }
 
 const FRESHNESS_WAIT_MS=8_000;
+const PHASE_WAIT_SERVER_MS=20_000;
+const PHASE_WAIT_LIFETIME_MS=26_000;
+const PHASE_WAIT_BACKOFF_MAX_MS=8_000;
 const FOOD_WATCH_LIFETIME_MS=45_000+FRESHNESS_WAIT_MS;
 const FOOD_WATCH_SILENCE_MS=3_000;
 const isAuthorizationFailure=(answer:Answer|null)=>answer?.code==='FORBIDDEN'||answer?.code==='UNAUTHENTICATED';
@@ -94,6 +101,11 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  let busy=false,uncertain=false,pending:PlanetServiceRequest|null=null,code:string|null=null,message:string|null=null,connectionState:PlanetSessionModel['connection']='connecting';
  let poll:unknown=null,ticker:unknown=null,refreshing:Promise<void>|null=null,generation=0,started=false;
  type ReadScope={uid:string|null;matchId:string;generation:number};
+ type TurnScope=ReadScope&{seatId:PlanetSessionSnapshot['selfSeatId'];phaseId:string};
+ type PhaseWaitState={scope:TurnScope;nextAt:number;failures:number;awaitingPoll:boolean};
+ type PhaseWaitFlight={state:PhaseWaitState;controller:AbortController;timer:unknown;startedAt:number};
+ let phaseWaitFlight:PhaseWaitFlight|null=null,phaseWaitState:PhaseWaitState|null=null,phaseWaitUnsupported=false;
+ let deadlineTurn:TurnScope|null=null,turnReadQueued:TurnScope|null=null;
  type ChoosingEnd=ReadScope&{seatId:string;setupId:string;endsAt:number;pending:boolean};
  let choosingEnd:ChoosingEnd|null=null;
  let refreshQueued:ReadScope|null=null,snapshotServerTimeMs:number|null=null,lastFoodReadAt=-Infinity,heartbeat:unknown=null,heartbeating=false;
@@ -124,7 +136,74 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  const matchesChoosingEnd=(end:ChoosingEnd)=>matchesReadScope(end)&&snapshot?.status==='choosing'
   &&snapshot.selfSeatId===end.seatId&&snapshot.setup?.id===end.setupId&&snapshot.setup.endsAt===end.endsAt;
  const needsChoosingEndRead=()=>choosingEnd?.pending===true&&matchesChoosingEnd(choosingEnd)&&admitted();
- const needsFreshRead=()=>visible&&!disposed&&auth()&&(refreshQueued!==null&&matchesReadScope(refreshQueued)||needsChoosingEndRead());
+ function ordinaryTurn(){
+  if(snapshot?.status!=='running'||foodScope)return null;
+  const phase=snapshot.publicView?.phase,own=snapshot.playerView?.phase;
+  if(phase?.kind!=='ORDINARY_TURN'||snapshot.selfSeatId!==null&&(own?.id!==phase.id||own.kind!==phase.kind||
+   own.startedAt!==phase.startedAt||own.endsAt!==phase.endsAt))return null;
+  return phase;
+ }
+ const matchesTurn=(scope:TurnScope)=>matchesReadScope(scope)&&scope.seatId===snapshot?.selfSeatId&&scope.phaseId===ordinaryTurn()?.id;
+ const needsTurnRead=()=>turnReadQueued!==null&&matchesTurn(turnReadQueued)&&knownAdmitted()&&connectionState!=='error';
+ const needsFreshRead=()=>visible&&!disposed&&auth()&&(refreshQueued!==null&&matchesReadScope(refreshQueued)||needsChoosingEndRead()||needsTurnRead());
+ function stopPhaseWait(){
+  if(!phaseWaitFlight)return;
+  const {controller,timer}=phaseWaitFlight;
+  phaseWaitFlight=null;ports.scheduler.clearTimeout(timer);controller.abort();
+ }
+ function queueTurnRead(scope:TurnScope){
+  turnReadQueued=scope;
+  void refresh();
+ }
+ function backOffPhaseWait(state:PhaseWaitState){
+  const delay=Math.min(PHASE_WAIT_BACKOFF_MAX_MS,1_000*2**Math.min(state.failures++,3));
+  state.nextAt=ports.clock.now()+delay;
+ }
+ async function waitForTurn(flight:PhaseWaitFlight){
+  const {state,controller}=flight,{scope}=state;
+  const current=()=>phaseWaitFlight===flight&&!controller.signal.aborted&&!disposed&&admitted()&&matchesTurn(scope);
+  try{
+   if(!current())return;
+   const result=await connection.phaseWait!({operation:'phaseWait',matchId:scope.matchId,phaseId:scope.phaseId},controller.signal);
+   if(!current())return;
+   if(result==='unsupported')phaseWaitUnsupported=true;
+   else if(result==='changed'){
+    state.failures=0;state.awaitingPoll=true;queueTurnRead(scope);
+   }else if(result==='unchanged'){
+    state.failures=0;
+    state.nextAt=Math.max(flight.startedAt+PHASE_WAIT_SERVER_MS,ports.clock.now()+250);
+   }else{
+    if(result==='denied')state.awaitingPoll=true;
+    backOffPhaseWait(state);
+   }
+  }catch{if(current())backOffPhaseWait(state);}
+  finally{
+   if(phaseWaitFlight===flight){phaseWaitFlight=null;ports.scheduler.clearTimeout(flight.timer);}
+  }
+ }
+ function syncOrdinaryTurn(){
+  const phase=ordinaryTurn();
+  if(disposed||!admitted()||!snapshot||!phase){stopPhaseWait();return;}
+  if(phaseWaitFlight&&!matchesTurn(phaseWaitFlight.state.scope))stopPhaseWait();
+  const t=clock.read();
+  if(t.status!=='synced'||phase.endsAt===null)return;
+  const scope={uid,matchId:snapshot.matchId,generation,seatId:snapshot.selfSeatId,phaseId:phase.id};
+  if(t.serverNowMs>=phase.endsAt){
+   if(!deadlineTurn||!matchesTurn(deadlineTurn)){deadlineTurn=scope;queueTurnRead(scope);}
+   return;
+  }
+  if(!connection.phaseWait||phaseWaitUnsupported||phaseWaitFlight)return;
+  if(!phaseWaitState||!matchesTurn(phaseWaitState.scope))phaseWaitState={scope,nextAt:0,failures:0,awaitingPoll:false};
+  const state=phaseWaitState,startedAt=ports.clock.now();
+  if(state.awaitingPoll||startedAt<state.nextAt)return;
+  const controller=new AbortController();
+  const timer=ports.scheduler.setTimeout(()=>{
+   if(phaseWaitFlight?.controller!==controller)return;
+   backOffPhaseWait(state);stopPhaseWait();
+  },PHASE_WAIT_LIFETIME_MS);
+  phaseWaitFlight={state,controller,timer,startedAt};
+  void waitForTurn(phaseWaitFlight);
+ }
  function canReturnToLobby(){
   if(!admitted()||!snapshot||!['finished','aborted'].includes(snapshot.status)||busy||uncertain||pending!==null)return false;
   try{return stores.requests.load()===null&&ports.unresolved.load()===null;}catch{return false;}
@@ -157,6 +236,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   }
   for(const listener of listeners)listener(model);
   if(readAtDeadline&&!disposed&&needsChoosingEndRead())void refresh();
+  syncOrdinaryTurn();
  }
  function conceal(text:string,error=false){fresh=false;revealed=false;code=null;message=text;connectionState=error?'error':'stale';for(const feed of feeds)feed.error(error?'authorization':'network');emit();}
  function offeredFoodScope(next:PlanetSessionSnapshot):PlanetFoodStreamScope|null{
@@ -202,6 +282,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
       // An older request can satisfy the transition by delivering reading. If it still delivers
       // this choosing window, the refresh loop dispatches one follow-up and consumes the signal here.
       if(choosingEnd&&needsChoosingEndRead())choosingEnd.pending=false;
+      if(needsTurnRead())turnReadQueued=null;
      }
      return connection.request(input);
     }).then(value=>{next.receivedAt=ports.clock.now();return value;}).finally(()=>{
@@ -242,7 +323,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  function readRequest(id:string):Extract<PlanetServiceRequest,{operation:'read'}>{
   return {operation:'read',matchId:id,...(projection?{projection}:{})};
  }
- async function read(){
+ async function read(confirmation:PhaseWaitState|null=null){
   if(!matchId||!visible||disposed)return;
   const token=generation,response=await request(readRequest(matchId));if(token!==generation||disposed)return;
   if(!response?.ok){
@@ -261,6 +342,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    beginFoodDelivery(scope,next,response.serverTimeMs);
    return;
   }
+  if(confirmation&&confirmation===phaseWaitState&&matchesTurn(confirmation.scope))confirmation.awaitingPoll=false;
   publishSnapshot(next,response.serverTimeMs);
  }
  function snapshotProblem(next:PlanetSessionSnapshot,serverTimeMs:number):string|null{
@@ -453,19 +535,24 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   if(refreshing||readFlight||!needsFreshRead())return false;
   void refresh();return true;
  }
- async function refresh(afterCurrent=false){
+ async function refresh(afterCurrent=false,regularPoll=false){
   if(!started){await start(matchId??undefined);return;}
   if(foodScope){openFoodDelivery();return;}
   if(afterCurrent&&matchId!==null&&visible&&!disposed&&auth())refreshQueued={uid,matchId,generation};
   if(refreshing)return refreshing;
-  const choosingPoll=needsChoosingEndRead()?poll:null;
+  const choosingAt=needsChoosingEndRead()?choosingEnd:null;
+  const turnAt=needsTurnRead()?turnReadQueued:null;
+  const earlyPoll=choosingAt||turnAt?poll:null;
+  // A poll started after the hint's distinct read can safely reopen the same turn's wait.
+  const confirmation=regularPoll&&!readFlight&&!turnAt&&phaseWaitState?.awaitingPoll?phaseWaitState:null;
   refreshing=(async()=>{
-   do{await read();}while(!readFlight&&needsFreshRead());
+   await read(confirmation);
+   while(!readFlight&&needsFreshRead())await read();
   })().finally(()=>{
    refreshing=null;
    if(resumeQueuedRead())return;
-   // An early read that still sees choosing must not push back an already scheduled poll.
-   if(choosingPoll!==null&&poll===choosingPoll&&choosingEnd&&matchesChoosingEnd(choosingEnd)&&admitted())return;
+   // An extra read that still sees the same phase must not push back its scheduled poll.
+   if(earlyPoll!==null&&poll===earlyPoll&&admitted()&&(choosingAt&&matchesChoosingEnd(choosingAt)||turnAt&&matchesTurn(turnAt)))return;
    schedule();
   });
   return refreshing;
@@ -474,7 +561,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
  function schedule(){
   if(poll!==null)ports.scheduler.clearTimeout(poll);poll=null;
   if(disposed||!visible||foodScope)return;
-  poll=ports.scheduler.setTimeout(()=>{poll=null;void refresh();},foodAway()?FOOD_TASK_TRANSPORT.snapshotMs:2000);
+  poll=ports.scheduler.setTimeout(()=>{poll=null;void refresh(false,true);},foodAway()?FOOD_TASK_TRANSPORT.snapshotMs:2000);
  }
  async function presence(){
   heartbeat=null;if(disposed||!visible)return;
@@ -596,10 +683,11 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    };
   },
   foodTransport(){return {currentUid:()=>connection.currentUid(),
+   hasScopedFoodDelivery:()=>foodScope!==null&&foodWatch?.calibrated===true&&admitted(),
    shouldCheckUnknownReceipt:()=>foodStreamUsed&&visible&&auth()&&knownAdmitted()&&connectionState!=='error',
    async command(input){if(!planetHasFood(snapshot?.versions)||input.matchId!==matchId||!auth())return null;const answer=await request({operation:'foodCommand',request:input});if(!answer?.ok)return null;return {receipt:(answer.result as {receipt:unknown})?.receipt,serverTimeMs:answer.serverTimeMs};},
    async receipt(context){if(!planetHasFood(snapshot?.versions)||context.matchId!==matchId||!auth())return null;const answer=await request({operation:'foodReceipt',matchId:context.matchId,commandId:context.commandId});if(!answer?.ok)return null;return {receipt:(answer.result as {receipt:unknown})?.receipt??null,serverTimeMs:answer.serverTimeMs};},
    refresh(){void refresh(true);}};},
-  dispose(){disposed=true;generation++;clearFoodDelivery();if(poll!==null)ports.scheduler.clearTimeout(poll);if(ticker!==null)ports.scheduler.clearTimeout(ticker);if(heartbeat!==null)ports.scheduler.clearTimeout(heartbeat);for(const timer of timeouts)ports.scheduler.clearTimeout(timer);timeouts.clear();listeners.clear();feeds.clear();snapshot=null;pending=null;code=null;},
+  dispose(){disposed=true;generation++;stopPhaseWait();clearFoodDelivery();if(poll!==null)ports.scheduler.clearTimeout(poll);if(ticker!==null)ports.scheduler.clearTimeout(ticker);if(heartbeat!==null)ports.scheduler.clearTimeout(heartbeat);for(const timer of timeouts)ports.scheduler.clearTimeout(timer);timeouts.clear();listeners.clear();feeds.clear();snapshot=null;pending=null;code=null;},
  };
 }

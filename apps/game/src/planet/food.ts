@@ -13,6 +13,8 @@ export interface FoodTaskTransport {
  refresh():void;
  /** Streamed views may remain semantically unchanged while an exact receipt becomes readable. */
  shouldCheckUnknownReceipt?():boolean;
+ /** A verified scoped watch can authorize a newer Panel control revision before an older receipt. */
+ hasScopedFoodDelivery?():boolean;
 }
 export interface FoodTaskPorts extends ClientPorts {readonly ids:IdSource;readonly recovery:UnresolvedCommandStore}
 export interface FoodSnapshotContext {readonly matchId:string;readonly versions:FoodTaskVersions;readonly phaseId:string;readonly round:number;readonly serverNowMs:number}
@@ -37,6 +39,7 @@ export interface FoodTaskController {
 }
 interface Entry {original:FoodStoredRequest;request:FoodTaskCommandRequest|null;status:'sending'|'unknown'|'checking';order:number;observedRevision:number}
 const isHold=(q:FoodStoredRequest)=>q.command.type==='TASK_PRESS'&&q.command.input.kind==='HOLD';
+const isPanelToggle=(kind:string)=>kind==='PANEL_RELEASE'||kind==='PANEL_LOCK';
 const isContactRecovery=(q:FoodStoredRequest)=>q.command.type==='TASK_PRESS'&&q.command.input.kind==='HOLD_RECOVER_OFF';
 function pressName(q:FoodStoredRequest):FoodPressName {
  const c=q.command;
@@ -57,6 +60,7 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
  let feedbackOrder=-1,recoveryFeedbackOrder=-1,order=0,checking:Promise<void>|null=null,recovering=false;
  let receiptTimer:unknown=null;
  let accepted:{phaseId:string;revision:number}|null=null;
+ let acceptedPanel:Pick<FoodTaskParticipant,'taskId'|'controlSessionId'|'controlRevision'>|null=null;
  const finishes=new Set<()=>void>();
  const auth=()=>!disposed&&transport.currentUid()===binding.uid;
  const time=()=>options.readClock();
@@ -70,10 +74,31 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
    &&r.status==='synced'&&r.serverNowMs+r.uncertaintyMs<t.deadlineAt;
  };
  const pending=()=>entries.some(e=>e.original.phaseId===view?.phaseId);
- const base=()=>live()&&!storageBlocked&&!pending()&&!(accepted&&accepted.phaseId===view?.phaseId&&view.viewRevision<=accepted.revision)&&entries.length<FOOD_RECOVERY_LIMIT-2;
+ const inputReady=()=>live()&&!storageBlocked&&entries.length<FOOD_RECOVERY_LIMIT-2&&
+  !(accepted&&accepted.phaseId===view?.phaseId&&view.viewRevision<=accepted.revision);
+ const base=()=>inputReady()&&!pending();
  const pressOffer=()=>view?.offers.find(o=>o.type==='TASK_PRESS');
- const offered=(kind:'HOLD'|'PANEL_RELEASE'|'PANEL_LOCK'|'KEY')=>{const r=time();return base()&&taskOpen()&&!!pressOffer()?.inputs.includes(kind)
-  &&(kind==='HOLD'||r.status==='synced'&&r.serverNowMs-r.uncertaintyMs>=task()!.runningAt);};
+ function panelReady(t:FoodTaskParticipant){
+  if(!inputReady()||acceptedPanel?.taskId===t.taskId&&acceptedPanel.controlSessionId===t.controlSessionId&&
+   acceptedPanel.controlRevision>=t.controlRevision)return false;
+  // Only a strictly older toggle in this exact Task can no longer execute against this offer.
+  // A Key, a different context, or a same-revision original retains the recovery fence.
+  return entries.every(({original:q})=>{
+   const c=q.command;
+   return q.phaseId===view?.phaseId&&q.foodStepId===t.foodStepId&&q.round===t.round&&
+    c.type==='TASK_PRESS'&&isPanelToggle(c.input.kind)&&c.taskId===t.taskId&&
+    c.controlSessionId===t.controlSessionId&&c.expectedControlRevision<t.controlRevision;
+  });
+ }
+ function offered(kind:'HOLD'|'PANEL_RELEASE'|'PANEL_LOCK'|'KEY'){
+  const t=task(),r=time();
+  if(!t||!taskOpen()||!pressOffer()?.inputs.includes(kind))return false;
+  if(kind==='HOLD')return base();
+  if(r.status!=='synced'||r.serverNowMs-r.uncertaintyMs<t.runningAt)return false;
+  if(!isPanelToggle(kind))return base();
+  return transport.hasScopedFoodDelivery?.()===true?panelReady(t):
+   base()&&entries.length===0&&feedback?.status!=='unknown';
+ }
  const orphan=()=>!!task()?.ownGesture&&(task()!.ownGesture!.currentHolder!==null||task()!.ownGesture!.pendingIntent!==null)&&down===null;
  function stopReceiptTimer(){
   if(receiptTimer!==null)ports.scheduler.clearTimeout(receiptTimer);
@@ -174,7 +199,11 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
     &&(receipt.result.kind==='REQUEST'||receipt.result.effect==='APPLIED')&&view?.phaseId===e.original.phaseId){
     const c=e.original.command,stillOffered=view.offers.some(o=>o.type===c.type&&(o.type!=='TASK_PRESS'||c.type==='TASK_PRESS'&&o.controlRevision===c.expectedControlRevision)
      &&(o.type!=='TASK_ANSWER'&&o.type!=='TASK_ASK_WITHDRAW'||'requestId' in c&&o.requestId===c.requestId&&o.requestRevision===c.requestRevision));
-    if(e.observedRevision>=0||stillOffered)accepted={phaseId:e.original.phaseId,revision:e.observedRevision>=0?e.observedRevision:view.viewRevision};
+    const revision=e.observedRevision>=0?e.observedRevision:stillOffered?view.viewRevision:-1;
+    if(revision>=0&&(accepted?.phaseId!==e.original.phaseId||revision>accepted.revision))accepted={phaseId:e.original.phaseId,revision};
+    const t=task();
+    if(c.type==='TASK_PRESS'&&isPanelToggle(c.input.kind)&&t?.taskId===c.taskId&&t.controlSessionId===c.controlSessionId&&
+     t.controlRevision===c.expectedControlRevision)acceptedPanel={taskId:t.taskId,controlSessionId:t.controlSessionId,controlRevision:t.controlRevision};
    }
    entries.splice(entries.indexOf(e),1);announce(e,receipt.status==='accepted'?'accepted':'rejected',receipt,recovered);save();
    transport.refresh();emit();
@@ -188,11 +217,11 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
   if(!answer||!Number.isFinite(answer.serverTimeMs)){e.status='unknown';announce(e,'unknown');save();emit();return;}
   settle(e,answer.receipt,answer.serverTimeMs);
  }
- function enqueue(q:FoodTaskCommandRequest,release=false):Promise<void> {
-  if(!auth()||entries.length>=FOOD_RECOVERY_LIMIT&&!release)return Promise.resolve();
+ function enqueue(q:FoodTaskCommandRequest,release=false):Promise<void>|null {
+  if(!auth()||entries.length>=FOOD_RECOVERY_LIMIT&&!release)return null;
   const e:Entry={original:foodStoredRequest(q),request:q,status:'sending',order:++order,observedRevision:view?.viewRevision??-1};entries.push(e);
   // A storage failure closes new inputs. An already-held finger still releases.
-  if(!save()&&!release){entries.splice(entries.indexOf(e),1);emit();return Promise.resolve();}
+  if(!save()&&!release){entries.splice(entries.indexOf(e),1);if(down===q)down=null;emit();return null;}
   return send(e);
  }
  async function checkReceipts(){
@@ -251,8 +280,11 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
   if(highest>=Number.MAX_SAFE_INTEGER)return false;
   const q=request({type:'TASK_PRESS',taskId:t.taskId,controlSessionId:t.controlSessionId,expectedControlRevision:t.controlRevision,
    input:{kind:'HOLD',edge:'DOWN',gestureSequence:highest+1,crateId:pressOffer()!.crateId}});
+  const previousContact=contact;
   contact={phaseId:q.phaseId,foodStepId:q.foodStepId,round:q.round,taskId:t.taskId,controlSessionId:t.controlSessionId,highestSequence:highest+1,offObserved:false};
-  down=q;void enqueue(q);return true;
+  down=q;
+  if(enqueue(q))return true;
+  down=null;contact=previousContact;return false;
  }
  function holdUp(){
   const q=down;down=null;
@@ -275,7 +307,8 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
     if(view&&(next.viewRevision<view.viewRevision||next.round<view.round||JSON.stringify(next.versions)!==JSON.stringify(view.versions)
      ||next.viewRevision===view.viewRevision&&JSON.stringify(foodTaskRevisionBody(next))!==JSON.stringify(foodTaskRevisionBody(view))))throw TypeError('Conflicting Food revision');
     const old=task();
-    if(old&&next.participantTask?.taskId===old.taskId&&(next.participantTask.controlSessionId!==old.controlSessionId
+    if(old&&next.participantTask?.taskId===old.taskId&&(next.participantTask.controlRevision<old.controlRevision||
+     next.participantTask.controlSessionId!==old.controlSessionId
      ||next.participantTask.selfControl!==old.selfControl||JSON.stringify(next.participantTask.participantSeatIds)!==JSON.stringify(old.participantSeatIds)
      ||next.participantTask.startedAt!==old.startedAt||next.participantTask.runningAt!==old.runningAt||next.participantTask.deadlineAt!==old.deadlineAt
      ||next.participantTask.returnsAt!==old.returnsAt))throw TypeError('Changed Task assignment or interval');
@@ -283,6 +316,8 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
      ||old.people.some(p=>p.death&&JSON.stringify(next.participantTask!.people.find(n=>n.seatId===p.seatId)?.death)!==JSON.stringify(p.death))))throw TypeError('Changed terminal Task fact');
     view=next;context=nextContext;fresh=true;displayable=true;message=storageBlocked?message:null;
     if(accepted&&(accepted.phaseId!==next.phaseId||next.viewRevision>accepted.revision))accepted=null;
+    if(acceptedPanel&&(next.participantTask?.taskId!==acceptedPanel.taskId||next.participantTask.controlSessionId!==acceptedPanel.controlSessionId||
+     next.participantTask.controlRevision>acceptedPanel.controlRevision))acceptedPanel=null;
     if(contact&&next.participantTask&&!sameContact(next.participantTask)&&down===null)contact=null;
     emit();if(contact?.offObserved)void recoverOff();return true;
    }catch{fresh=false;displayable=false;message='This Food view could not be verified.';emit();return false;}

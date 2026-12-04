@@ -2,7 +2,7 @@ import {deleteApp,initializeApp} from 'firebase/app';
 import {getToken,initializeAppCheck,ReCaptchaEnterpriseProvider} from 'firebase/app-check';
 import {browserSessionPersistence,initializeAuth,signInAnonymously} from 'firebase/auth';
 import {readHostedConfiguration} from './hosted-config.js';
-import {postHostedPlanetFoodDelivery,postHostedPlanetRequest} from './planet-request.js';
+import {postHostedPlanetFoodDelivery,postHostedPlanetPhaseWait,postHostedPlanetRequest} from './planet-request.js';
 import type {HostedRequestPorts} from './hosted-request.js';
 import type {PlanetServiceConnection} from '../planet/session.js';
 let instances=0;
@@ -22,6 +22,7 @@ export function createHostedPlanetConnection(input:unknown):PlanetServiceConnect
  return {mode:'authenticated',currentUid:()=>auth.currentUser?.uid??null,
   async signIn(){await auth.authStateReady();await getToken(appCheck);return auth.currentUser?.uid??(await signInAnonymously(auth)).user.uid;},
   request:(request,signal)=>postHostedPlanetRequest(config,ports,request,undefined,signal),
+  phaseWait:(request,signal)=>postHostedPlanetPhaseWait(config,ports,request,signal),
   foodDelivery:{
    watch:(request,signal,receive,keepalive)=>postHostedPlanetFoodDelivery(config,ports,request,signal,receive,keepalive),
    clock:(request,signal)=>postHostedPlanetFoodDelivery(config,ports,request,signal),

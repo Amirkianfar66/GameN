@@ -1,10 +1,12 @@
-import {readPlanetFoodTransportRequest,readPlanetRequest} from '../planet/request.js';
-import type {PlanetServiceRequest} from '../planet/request.js';
+import {readPlanetFoodTransportRequest,readPlanetPhaseWaitHint,readPlanetPhaseWaitRequest,readPlanetRequest} from '../planet/request.js';
+import type {PlanetPhaseWaitRequest,PlanetServiceRequest} from '../planet/request.js';
 import type {PlanetFoodTransportRequest} from '@mothership/contracts';
 import {hostedFunctionsOrigin,readHostedConfiguration} from './hosted-config.js';
 import type {HostedConfiguration} from './hosted-config.js';
 import type {HostedRequestPorts} from './hosted-request.js';
 import type {ClientPorts} from '../ports.js';
+import {readPlanetServiceAnswer} from '../planet/session.js';
+import type {PlanetPhaseWaitOutcome} from '../planet/session.js';
 
 // The session still conceals after its existing eight-second freshness wait. Allow one
 // further wait window for a finite late read, then cancel the actual transport.
@@ -20,7 +22,7 @@ function credentialsUntilAbort(tokens:Promise<[string,string]>,signal:AbortSigna
  });
 }
 
-function dispatchPlanet(config:HostedConfiguration,ports:HostedRequestPorts,body:PlanetServiceRequest|PlanetFoodTransportRequest,
+function dispatchPlanet(config:HostedConfiguration,ports:HostedRequestPorts,body:PlanetServiceRequest|PlanetFoodTransportRequest|PlanetPhaseWaitRequest,
  tokens:[string,string],signal?:AbortSignal):Promise<Response>{
  const [idToken,appCheckToken]=tokens;
  if(!idToken||!appCheckToken)throw new Error('Identity verification unavailable');
@@ -31,7 +33,7 @@ function dispatchPlanet(config:HostedConfiguration,ports:HostedRequestPorts,body
  });
 }
 
-async function dispatchUntilAbort(config:HostedConfiguration,ports:HostedRequestPorts,body:PlanetServiceRequest|PlanetFoodTransportRequest,signal:AbortSignal){
+async function dispatchUntilAbort(config:HostedConfiguration,ports:HostedRequestPorts,body:PlanetServiceRequest|PlanetFoodTransportRequest|PlanetPhaseWaitRequest,signal:AbortSignal){
  signal.throwIfAborted();
  const tokens=await credentialsUntilAbort(Promise.all([ports.getIdToken(),ports.getAppCheckToken()]),signal);
  signal.throwIfAborted();
@@ -72,6 +74,21 @@ export async function postHostedPlanetRequest(config:HostedConfiguration,ports:H
   expireIfDue();
   const text=await response.text();check();return JSON.parse(text) as unknown;
  }finally{scheduler.clearTimeout(handle);}
+}
+
+/** Ordinary turn hints have their own cancellation and never supply a clock sample or view. */
+export async function postHostedPlanetPhaseWait(config:HostedConfiguration,ports:HostedRequestPorts,
+ request:PlanetPhaseWaitRequest,signal:AbortSignal):Promise<PlanetPhaseWaitOutcome>{
+ const pinned=readHostedConfiguration(config),body=readPlanetPhaseWaitRequest(request);
+ const response=await dispatchUntilAbort(pinned,ports,body,signal);
+ const text=await response.text();
+ signal.throwIfAborted();
+ if(response.status===401||response.status===403)return 'denied';
+ const payload:unknown=JSON.parse(text);
+ if(response.status===400&&readPlanetServiceAnswer(payload)?.code==='INVALID_REQUEST')return 'unsupported';
+ if(!response.ok)return null;
+ const changed=readPlanetPhaseWaitHint(payload);
+ return changed===null?null:changed?'changed':'unchanged';
 }
 
 /** The authenticated Food watch uses POST headers and one JSON value per SSE event. */

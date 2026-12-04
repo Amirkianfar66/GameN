@@ -60,11 +60,11 @@ export async function classify(out, violation) {
  * own place at run time (design/crew-drawing/assets/portraits/), which no bundle carries; they are copied to where
  * it looks from the bundle, as the pack's own pages serve them.
  */
-export async function bundlePreview({ repo, root, name, pages = null }) {
+export async function bundlePreview({ repo, root, name, pages = null, plugins = [] }) {
   const out = await mkdtemp(join(tmpdir(), `${name}-`));
   await build({
     root, base: './', logLevel: 'warn', configFile: false, publicDir: false,
-    plugins: [{ name: `${name}-no-import-map`, transformIndexHtml: html => html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '') }],
+    plugins: [...plugins, { name: `${name}-no-import-map`, transformIndexHtml: html => html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '') }],
     build: { outDir: out, emptyOutDir: true, target: 'es2022', assetsInlineLimit: 0, sourcemap: false, cssMinify: false,
       ...(pages ? { rollupOptions: { input: Object.fromEntries(Object.entries(pages).map(([key, file]) => [key, join(root, file)])) } } : {}) },
   });

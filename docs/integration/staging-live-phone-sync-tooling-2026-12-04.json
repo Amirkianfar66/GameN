@@ -1,0 +1,23 @@
+{
+  "schema": "mothership.live-phone-sync-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "f79c7bab4e863688557837612af01b007725f59fbfe949836525f7753a2966f1",
+  "requiredFiles": {
+    "docs/integration/staging-live-phone-sync-source-2026-12-04.json": "166743d98aef9447a15599a0ed7da263aa879897410a28f542d4f5e634c1bf89",
+    "scripts/match-phone-connection-source.mjs": "6b7f7fa9e9d64128a2c5bc7df644a165336ad4d05148c398f295659def812ac3",
+    "apps/game/src/planet/session.ts": "8d7e57d11f8d0eb8d99310692431e5645eb07cb69300c576cba57a8ea44a2b07",
+    "apps/game/src/planet/food.ts": "3bb4810f4f60d3545f1a6c5f87eaeafcb3be247e1c746c080e646ec109223f17",
+    "apps/game/hosted/planet/food-render.mjs": "950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "6b7f7fa9e9d64128a2c5bc7df644a165336ad4d05148c398f295659def812ac3"
+    }
+  },
+  "foodControlPort": {
+    "previousSha256": "0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
+    "sha256": "950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be",
+    "sourceCommit": "91db9cc3a60dea50a645674b0da9a71027c29d07",
+    "sourceRegistration": "docs/integration/staging-live-phone-sync-source-2026-12-04.json"
+  }
+}

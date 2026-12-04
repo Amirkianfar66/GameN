@@ -182,6 +182,28 @@ function streamingRig(projection){
   },
  };
 }
+test('a verified Food stream takeover aborts the ordinary wait and fences a late turn hint',async t=>{
+ const r=streamingRig(),away=copy(r.value),turn=copy(away),hints=[];
+ t.after(()=>r.session.dispose());
+ delete turn.foodStream;
+ const phase={id:'ordinary-before-food',kind:'ORDINARY_TURN',startedAt:1000,endsAt:61000};
+ for(const view of [turn.publicView,turn.playerView])Object.assign(view,{phase,activeSeatId:'seat-1'});
+ for(const view of [turn.foodPublicView,turn.foodPlayerView])Object.assign(view,{phaseId:phase.id,step:null});
+ Object.assign(turn.foodPlayerView,{participantTask:null,offers:[]});
+ Object.assign(r.value,turn);delete r.value.foodStream;
+ r.connection.phaseWait=(input,signal)=>{const wait=deferred();hints.push({input,signal,...wait});return wait.promise;};
+ await r.session.start(turn.matchId);
+ assert.equal(hints.length,1);
+ assert.equal(r.session.foodTransport().hasScopedFoodDelivery(),false);
+ Object.assign(r.value,away);await r.session.refresh();await flush();
+ assert.equal(r.watch.length,1);
+ assert.equal(hints[0].signal.aborted,true);
+ hints[0].resolve('changed');await flush();
+ assert.equal(r.reads().length,2);
+ r.pair(0);r.frame(0,1);await flush();
+ assert.equal(r.session.foodTransport().hasScopedFoodDelivery(),true);
+});
+
 test('a stream offer leaves the ordinary read path in charge for displays, other seats and ended tasks',async t=>{
  for(const audience of ['display','other seat','ended task','saved match without an offer'])await t.test(audience,async()=>{
   const r=streamingRig(),s=r.value;

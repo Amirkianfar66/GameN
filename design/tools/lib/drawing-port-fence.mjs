@@ -32,6 +32,8 @@ export const FOOD_START_TOOLING = 'docs/integration/staging-food-start-tooling-2
 const FOOD_START_TOOLING_SHA256 = 'e8e57d83ebe7b8391f243ae565ec46dc22d5ca60472c21c9034b6e77cd10e727';
 export const TURN_NOTIFICATION_TOOLING = 'docs/integration/staging-turn-notification-tooling-2026-12-04.json';
 const TURN_NOTIFICATION_TOOLING_SHA256 = 'f79c7bab4e863688557837612af01b007725f59fbfe949836525f7753a2966f1';
+export const LIVE_PHONE_SYNC_TOOLING = 'docs/integration/staging-live-phone-sync-tooling-2026-12-04.json';
+const LIVE_PHONE_SYNC_TOOLING_SHA256 = '32d01d4d864d3ad99b2ceb680fde8ec94518b1840d486f2af5117396be9b1730';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -196,6 +198,15 @@ export function readDrawingPolicy(root) {
   const turnNotification = applyToolingSupplement(root, policy, TURN_NOTIFICATION_TOOLING, TURN_NOTIFICATION_TOOLING_SHA256,
     FOOD_START_TOOLING_SHA256, 'mothership.turn-notification-tooling/1');
   if (turnNotification && !foodStart) throw Error('Turn notification requires the Food startup tooling');
+  const livePhone = applyToolingSupplement(root, policy, LIVE_PHONE_SYNC_TOOLING, LIVE_PHONE_SYNC_TOOLING_SHA256,
+    TURN_NOTIFICATION_TOOLING_SHA256, 'mothership.live-phone-sync-tooling/1');
+  if (livePhone) {
+    const path = 'apps/game/hosted/planet/food-render.mjs';
+    const {previousSha256, sha256, sourceCommit, sourceRegistration} = livePhone.foodControlPort;
+    if (!turnNotification || policy.ports[path]?.sha256 !== previousSha256 || livePhone.requiredFiles[path] !== sha256)
+      throw Error('Food control feedback requires the registered predecessor and the exact successor');
+    policy.ports[path] = {...policy.ports[path], sha256, sourceCommit, sourceRegistration};
+  }
   return policy;
 }
 

@@ -190,6 +190,165 @@ test('the reading response proves the card start even when the synchronized cloc
  assert.deepEqual(model.setup,r.value.setup);
 });
 
+function waitRig(name='board'){
+ const r=sessionRig(name),waits=[];
+ r.connection.phaseWait=(input,signal)=>new Promise((resolve,reject)=>waits.push({input,signal,resolve,reject}));
+ return {...r,waits};
+}
+function turnId(r,id){
+ r.value.publicView.phase.id=id;
+ if(r.value.playerView)r.value.playerView.phase.id=id;
+}
+
+test('a true phase-wait hint coalesces one read behind an older read and polls before reopening the same turn',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ assert.deepEqual(r.waits.map(w=>w.input),[{operation:'phaseWait',matchId:'planet-local',phaseId:r.value.publicView.phase.id}]);
+ const release=holdNextRead(r),oldRead=r.session.refresh();await settle();
+ r.waits[0].resolve('changed');await settle();
+ assert.equal(r.requests.length,2,'the pending read is retained');
+ assert.equal(r.session.getModel().matchViewKind,'ORDINARY_TURN');
+ release();await oldRead;
+ assert.equal(r.requests.length,3,'the hint causes one fresh read, never a command');
+ assert.ok(r.requests.every(q=>q.operation==='read'));
+ assert.equal(r.waits.length,1,'an early read that still sees the turn cannot rearm');
+ await r.advance(1999);await settle();
+ assert.equal(r.waits.length,1);
+ await r.advance(1);await settle();
+ assert.equal(r.requests.length,4);
+ assert.equal(r.waits.length,2,'the later regular authorized poll reopened the same turn');
+});
+
+test('a phase hint waits for the real lifetime of a locally timed-out ordinary read',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ const release=holdNextRead(r),oldRead=r.session.refresh();await settle();
+ r.waits[0].resolve('changed');await settle();
+ await r.advance(8000);await oldRead;
+ assert.equal(r.session.getModel().connection,'stale');
+ assert.equal(r.requests.length,2,'a UI timeout does not free the ordinary read lane');
+ release();await settle();
+ assert.equal(r.requests.length,3,'the hint dispatches when the old transport actually settled');
+ assert.equal(r.session.getModel().connection,'live');
+});
+
+test('a phase-wait hint is satisfied when the older read already installs another authorized turn',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ const release=holdNextRead(r),oldRead=r.session.refresh();await settle();
+ r.waits[0].resolve('changed');await settle();
+ turnId(r,'next-turn');
+ release({ok:true,serverTimeMs:1000,result:r.value});await oldRead;
+ assert.equal(r.requests.length,2,'the old hint did not follow the phase change');
+ assert.equal(r.waits.length,2);
+ assert.equal(r.waits[1].input.phaseId,'next-turn');
+});
+
+test('a phase wait re-arms after its server timeout while the ordinary snapshot poll continues alongside',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');await r.advance(20_000);await settle();
+ assert.equal(r.requests.length,2);
+ assert.equal(r.waits.length,1);
+ assert.equal(r.waits[0].signal.aborted,false);
+ r.waits[0].resolve('unchanged');await settle();
+ assert.equal(r.waits.length,1);
+ await r.advance(250);await settle();
+ assert.equal(r.waits.length,2);
+});
+
+test('phase waits are bounded independently and failure backoff cannot spin',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');await r.advance(26_000);await settle();
+ assert.equal(r.waits[0].signal.aborted,true);
+ assert.equal(r.waits.length,1);
+ for(let i=0;i<4;i++){await r.advance(250);await settle();}
+ assert.equal(r.waits.length,2);
+ r.waits[1].resolve(null);await settle();
+ for(let i=0;i<7;i++){await r.advance(250);await settle();}
+ assert.equal(r.waits.length,2);
+ await r.advance(250);await settle();
+ assert.equal(r.waits.length,3);
+});
+
+test('an unsupported route disables the optional wait for the connection and retains ordinary polling',async t=>{
+ const r=waitRig('display');t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ assert.equal(r.waits.length,1,'an admitted shared display can wait on public turn identity');
+ r.waits[0].resolve('unsupported');await settle();
+ turnId(r,'later-turn');
+ await r.advance(2000);await settle();
+ assert.equal(r.requests.length,2);
+ assert.equal(r.waits.length,1);
+});
+
+test('a denied wait neither acknowledges the turn nor replaces its normal authorized view',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ r.waits[0].resolve('denied');await settle();
+ assert.equal(r.requests.length,1,'a denial is not a changed hint');
+ await r.advance(1500);await settle();
+ assert.equal(r.waits.length,1);
+ r.setReadDenied(true);await r.advance(500);await settle();
+ assert.equal(r.session.getModel().connection,'error');
+ assert.equal(r.session.getModel().status,null);
+ assert.equal(r.waits.length,1);
+});
+
+test('conceal, phase/identity change and disposal cancel in-flight waits and fence late hints',async t=>{
+ const r=waitRig();t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ turnId(r,'another-turn');await r.session.refresh();
+ assert.equal(r.waits[0].signal.aborted,true);
+ const reads=r.requests.length;
+ r.waits[0].resolve('changed');await settle();
+ assert.equal(r.requests.length,reads);
+ r.session.setVisible(false);
+ assert.equal(r.waits[1].signal.aborted,true);
+ r.session.setVisible(true);await r.session.refresh();await settle();
+ assert.equal(r.waits.length,3);
+ r.setUid('different-uid');await r.advance(250);await settle();
+ assert.equal(r.waits[2].signal.aborted,true);
+ assert.equal(r.session.getModel().status,null);
+ const other=waitRig();await other.session.start('planet-local');other.session.dispose();
+ assert.equal(other.waits[0].signal.aborted,true);
+});
+
+test('only an agreed authorized ordinary turn starts a phase wait',async t=>{
+ for(const name of ['reading','host','finished','board']){
+  const r=waitRig(name);t.after(()=>r.session.dispose());
+  if(name==='board')r.value.playerView.phase.id='different-private-phase';
+  await r.session.start('planet-local');
+  assert.equal(r.waits.length,0,name);
+ }
+});
+
+test('ordinary zero requests one bounded fresh read and keeps the original later poll',async t=>{
+ const r=sessionRig('board');t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');
+ await r.advance(r.value.publicView.phase.endsAt-r.ports.clock.now()-250);await settle();
+ assert.equal(r.ports.clock.now(),r.value.publicView.phase.endsAt-250);
+ const reads=r.requests.length;
+ await r.advance(249);await settle();
+ assert.equal(r.requests.length,reads);
+ await r.advance(1);await settle();
+ assert.equal(r.requests.length,reads+1);
+ await r.advance(1749);await settle();
+ assert.equal(r.requests.length,reads+1,'zero is consumed once');
+ await r.advance(1);await settle();
+ assert.equal(r.requests.length,reads+2,'ordinary scheduled poll stayed where it was');
+});
+
+test('ordinary zero coalesces behind an in-flight turn read',async t=>{
+ const r=sessionRig('board');t.after(()=>r.session.dispose());
+ await r.session.start('planet-local');await r.advance(r.value.publicView.phase.endsAt-r.ports.clock.now()-250);await settle();
+ const release=holdNextRead(r),oldRead=r.session.refresh();await settle();
+ const reads=r.requests.length;
+ await r.advance(250);await settle();
+ assert.equal(r.requests.length,reads);
+ release();await oldRead;
+ assert.equal(r.requests.length,reads+1);
+});
+
 test('hide immediately removes role, identity and recovery secret; foreground requires a fresh read',async()=>{
  const r=sessionRig();await r.session.start('planet-local');r.session.revealRole(true);assert.ok(r.session.getModel().ownRole);r.session.setVisible(false);assert.equal(r.session.getModel().ownRole,null);assert.deepEqual(r.session.getModel().members,[]);
  r.session.setVisible(true);await r.session.refresh();assert.equal(r.session.getModel().ownRole,null);r.session.dispose();
