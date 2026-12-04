@@ -116,3 +116,146 @@ test('timed reading markers are rejected in boarding and historical reading save
     denied(await h.invoke(h.host,'read',{matchId:h.matchId}),'UNAVAILABLE');assert.deepEqual(await h.current(),session);
   }
 });
+
+test('only an authorized participant read can catch up expired choosing and start a full reading window',async()=>{
+  const h=await planetServiceHarness({humans:2,setupFlowVersion:3});
+  const pending=h.nextId(),outsider=h.nextId(),[first]=h.players;
+  await h.admission(pending,'display','Pending');
+  ok(await h.approve(await h.admission(h.display,'display','Table')));
+  ok(await h.operation(h.host,'beginSetup',{matchId:h.matchId}));
+  ok(await h.operation(first,'chooseCharacter',{matchId:h.matchId,characterId:'c1'}));
+  const choosing=await h.current(),choosingJob=await h.currentJob();
+  h.setTime(choosing.setup.endsAt-1);
+  assert.equal((await h.read(first)).status,'choosing');
+  assert.deepEqual(await h.current(),choosing);
+
+  const observedAt=choosing.setup.endsAt+13_891;
+  h.setTime(observedAt);
+  denied(await h.invoke(outsider,'read',{matchId:h.matchId}),'FORBIDDEN');
+  const pendingView=await h.read(pending);
+  assert.equal(pendingView.setup,null);
+  assert.equal(pendingView.privateRole,null);
+  assert.deepEqual(pendingView.members,[]);
+  assert.deepEqual(await h.current(),choosing);
+
+  const view=await h.read(first),reading=await h.current();
+  assert.equal(view.status,'reading');
+  assert.deepEqual(view.setup,{id:reading.setup.id,startedAt:observedAt,roleFilmStartsAt:observedAt+20_000,endsAt:observedAt+30_000});
+  assert.equal(view.privateRole.role,reading.preparedState.roles[view.selfSeatId]);
+  assert.equal(view.members[0].characterId,'c1');
+  assert.equal(view.playerView,null);
+  assert.equal(view.publicView,null);
+  for(const uid of [h.display,h.host]){
+    const observer=await h.read(uid);
+    assert.deepEqual(observer.setup,view.setup);
+    assert.equal(observer.privateRole,null);
+  }
+  assert.equal((await h.service.runDeadline(choosingJob)).status,'unchanged');
+  assert.deepEqual(await h.current(),reading);
+  assert.equal((await currentPlanetJournal(h)).filter(record=>record.kind==='PREPARE').length,1);
+});
+
+test('a choosing catch-up survives a lost commit reply and returns the original private role on restart',async()=>{
+  const h=await planetServiceHarness({setupFlowVersion:3});
+  ok(await h.operation(h.host,'beginSetup',{matchId:h.matchId}));
+  const job=await h.currentJob(),choosing=await h.current();
+  h.setTime(choosing.setup.endsAt);
+  h.store.loseNextAcknowledgement('session/');
+  denied(await h.invoke(h.players[0],'read',{matchId:h.matchId}),'UNAVAILABLE');
+  const saved=await h.current();
+  assert.equal(saved.status,'reading');
+  const [prepare]=(await currentPlanetJournal(h)).filter(record=>record.kind==='PREPARE');
+  assert.equal(prepare.context.now,choosing.setup.endsAt);
+
+  h.setTime(h.now()+1_000);
+  h.reload({setupFlowVersion:1});
+  assert.equal((await h.service.runDeadline(job)).status,'unchanged');
+  const view=await h.read(h.players[0]);
+  assert.equal(view.setup.startedAt,saved.setup.startedAt);
+  assert.equal(view.privateRole.role,saved.preparedState.roles[view.selfSeatId]);
+  assert.deepEqual(await h.current(),saved);
+  assert.deepEqual((await currentPlanetJournal(h)).filter(record=>record.kind==='PREPARE'),[prepare]);
+});
+
+test('the first late pick settles choosing and refuses the pick, preserving the original choice and receipt',async()=>{
+  const h=await planetServiceHarness({setupFlowVersion:3,hostPlayerName:'Crew'});
+  ok(await h.operation(h.host,'beginSetup',{matchId:h.matchId}));
+  const request={operation:'chooseCharacter',matchId:h.matchId,requestId:h.nextId(),characterId:'c1'};
+  const accepted=await h.service.handle(h.host,request);
+  ok(accepted);
+  const choosing=await h.current(),oldJob=await h.currentJob(),admittedAt=choosing.setup.endsAt+1_217;
+  h.setTime(admittedAt);
+  const late={...request,requestId:h.nextId(),characterId:'c2'};
+  denied(await h.service.handle(h.host,late),'NOT_ALLOWED');
+  const settled=await h.current();
+  assert.equal(settled.status,'reading');
+  assert.equal(settled.setup.startedAt,admittedAt);
+  assert.equal(settled.setup.endsAt,admittedAt+30_000);
+  assert.equal(settled.members[0].characterId,request.characterId);
+  h.reload();
+  denied(await h.service.handle(h.host,late),'NOT_ALLOWED');
+  assert.deepEqual(await h.service.handle(h.host,request),accepted);
+  assert.deepEqual(await h.service.runDeadline(oldJob),{status:'unchanged'});
+  assert.deepEqual(await h.current(),settled);
+  const journal=await currentPlanetJournal(h);
+  assert.equal(journal.filter(row=>row.kind==='PREPARE').length,1);
+  assert.equal(journal.some(row=>row.requestId===late.requestId),false);
+});
+
+for (const operation of ['pickReplay','receipt','ready','advance','runBots','approveAdmission','issueRecovery','redeemRecovery']) {
+  test(`an authorized ${operation} can lead the choosing catch-up while retaining its normal response`,async()=>{
+    // Use the historical ready flow to prove that a premature Ready cannot become valid by causing the deal.
+    const h=await planetServiceHarness({setupFlowVersion:operation==='ready'?1:3}),[player]=h.players;
+    const match={matchId:h.matchId};
+    const approved=operation==='approveAdmission'?await h.admission(h.display,'display','Table'):null;
+    if(approved)ok(await h.approve(approved));
+    ok(await h.operation(h.host,'beginSetup',match));
+    const pick={operation:'chooseCharacter',...match,requestId:h.nextId(),characterId:'c1'};
+    const accepted=await h.service.handle(player,pick);
+    ok(accepted);
+    const recovery=operation==='redeemRecovery'?ok(await h.operation(h.host,'issueRecovery',{...match,seatId:'seat-1'})):null;
+    const choosing=await h.current();
+    h.setTime(choosing.setup.endsAt);
+    if(operation==='pickReplay')assert.deepEqual(await h.service.handle(player,pick),accepted);
+    else if(operation==='receipt')assert.deepEqual(ok(await h.invoke(player,operation,{...match,commandId:h.nextId()})),{receipt:null});
+    else if(operation==='ready')denied(await h.operation(player,operation,match),'NOT_ALLOWED');
+    else if(operation==='advance')assert.deepEqual(ok(await h.invoke(h.host,operation,match)),{advanced:true});
+    else if(operation==='runBots')assert.deepEqual(ok(await h.invoke(h.host,operation,match)),{accepted:0});
+    else if(operation==='approveAdmission')assert.deepEqual(ok(await h.approve(approved)),match);
+    else if(operation==='issueRecovery')assert.ok(ok(await h.operation(h.host,operation,{...match,seatId:'seat-1'})).recoveryCode);
+    else assert.deepEqual(ok(await h.operation(h.nextId(),operation,{...match,recoveryCode:recovery.recoveryCode})),{...match,seatId:'seat-1'});
+    const saved=await h.current();
+    assert.equal(saved.status,'reading');
+    assert.equal(saved.setup.endsAt,choosing.setup.endsAt+30_000);
+    assert.equal(saved.members[0].characterId,'c1');
+    assert.equal(saved.members[0].ready,false);
+    assert.equal((await currentPlanetJournal(h)).filter(row=>row.kind==='PREPARE').length,1);
+  });
+}
+
+test('invalid requests and stale tokens leave choosing untouched, and host Abort wins without a deal',async()=>{
+  const h=await planetServiceHarness({setupFlowVersion:3}),[player]=h.players,match={matchId:h.matchId};
+  const pending=h.nextId(),outsider=h.nextId();
+  await h.admission(pending,'display','Pending');
+  ok(await h.approve(await h.admission(h.display,'display','Table')));
+  const expired=ok(await h.operation(h.host,'issueRecovery',{...match,seatId:'seat-1'}));
+  h.setTime(expired.expiresAt);
+  ok(await h.operation(h.host,'beginSetup',match));
+  const pick={operation:'chooseCharacter',...match,requestId:h.nextId(),characterId:'c1'};
+  ok(await h.service.handle(player,pick));
+  const choosing=await h.current(),oldJob=await h.currentJob();
+  h.setTime(choosing.setup.endsAt);
+  denied(await h.service.handle('',pick),'UNAUTHENTICATED');
+  denied(await h.service.handle(player,{...pick,characterId:'c2'}),'REQUEST_ID_CONFLICT');
+  for(const uid of [pending,outsider,h.display,h.host])
+    denied(await h.operation(uid,'chooseCharacter',{...match,characterId:'c2'}),'FORBIDDEN');
+  denied(await h.operation(outsider,'redeemRecovery',{...match,recoveryCode:expired.recoveryCode}),'FORBIDDEN');
+  denied(await h.invoke(player,'advance',match),'FORBIDDEN');
+  denied(await h.operation(player,'abort',match),'FORBIDDEN');
+  denied(await h.operation(h.host,'beginSetup',match),'NOT_ALLOWED');
+  assert.deepEqual(await h.current(),choosing);
+  ok(await h.operation(h.host,'abort',match));
+  assert.equal((await h.current()).status,'aborted');
+  assert.deepEqual(await h.service.runDeadline(oldJob),{status:'unchanged'});
+  assert.equal((await currentPlanetJournal(h)).some(row=>row.kind==='PREPARE'),false);
+});

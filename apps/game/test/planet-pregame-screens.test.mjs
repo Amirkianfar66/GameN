@@ -14,7 +14,7 @@ import {nextHostControlsInput,hostControlsSheet,HOST_CONTROLS_DEFAULTS,CODE_MASK
 import {nextJoinFormInput,JOIN_FORM_DEFAULTS} from '../../../design/phone-ui/components/join-room/join-form.mjs';
 import {nextJoinWaitInput,JOIN_WAIT_DEFAULTS} from '../../../design/phone-ui/components/join-room/join-wait.mjs';
 import {nextRecoverInput,RECOVER_DEFAULTS} from '../../../design/phone-ui/components/recover/recover.mjs';
-import {nextCharacterSelectInput,CHARACTER_SELECT_DEFAULTS} from '../../../design/phone-ui/components/character-select/character-select.mjs';
+import {chooseFoot,nextCharacterSelectInput,CHARACTER_SELECT_DEFAULTS} from '../../../design/phone-ui/components/character-select/character-select.mjs';
 import {nextRoleStageInput,ROLE_STAGE_DEFAULTS} from '../../../design/phone-ui/components/role-stage/role-stage.mjs';
 import {nextBoardingStageInput,BOARDING_STAGE_DEFAULTS} from '../../../design/phone-ui/components/boarding-stage/boarding-stage.mjs';
 
@@ -220,7 +220,7 @@ test('an exact Recover retry waits for the verified seat and still opens Continu
  });
 });
 
-test('character selection: the public grid and clock; this phone\'s choice, saving while sent; never closed or assigned (G5)',()=>{
+test('character selection: the public grid and clock; this phone\'s choice, saving while sent (G5)',()=>{
  const choosing=model({status:'choosing',selfSeatId:'seat-6',members:members.map(m=>m.seatId==='seat-6'?{...m,characterId:null}:m),canChoose:true,remainingMs:21000});
  const input=charactersInput(choosing,ui(),prefs,shown);
  assert.equal(input.characters,CHARACTERS);assert.deepEqual(CHARACTERS.map(c=>c.name).slice(0,3),['Vega','Rigel','Lyra']);
@@ -231,6 +231,25 @@ test('character selection: the public grid and clock; this phone\'s choice, savi
  assert.deepEqual(charactersInput(model({status:'choosing',selfSeatId:'seat-6'}),ui(),prefs,shown).mine,{id:'c6',state:'confirmed'});
  assert.equal(charactersInput(choosing,ui(),prefs,{visible:false}).status,'concealed');
  assert.equal(charactersInput({...choosing,connection:'stale'},ui(),prefs,shown).status,'stale');
+});
+
+test('choosing at zero uses one canonical status toast and closes the grid only on server confirmation',()=>{
+ const setup={id:'choosing-1',endsAt:31000};
+ const choosing=model({status:'choosing',setup,remainingMs:0,choosingClosed:false,selfSeatId:'seat-6'});
+ const state=ui();
+ const input=nextCharacterSelectInput(CHARACTER_SELECT_DEFAULTS,charactersInput(choosing,state,prefs,shown));
+ assert.deepEqual(input.timer,{remainingMs:0});
+ assert.deepEqual(input.toast,{id:'choose-ended-choosing-1-31000',text:'Time is up',icon:'info'});
+ assert.equal(input.closed,false);
+ assert.equal(input.choose.enabled,false);
+ const confirmed=nextCharacterSelectInput(input,charactersInput({...choosing,choosingClosed:true},state,prefs,shown));
+ assert.equal(confirmed.closed,true);
+ assert.equal(confirmed.toast.id,input.toast.id);
+ assert.equal(chooseFoot(confirmed).line,'Time is up');
+ assert.deepEqual(confirmed.mine,{id:'c6',state:'confirmed'});
+ assert.equal(charactersInput({...choosing,connection:'stale'},state,prefs,shown).toast,null);
+ assert.equal(charactersInput(choosing,state,prefs,{visible:false}).toast,null);
+ assert.equal(charactersInput({...choosing,remainingMs:null},state,prefs,shown).toast,null);
 });
 
 test('a refused character choice uses the existing toast with the session message (G3)',()=>{

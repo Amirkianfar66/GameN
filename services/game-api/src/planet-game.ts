@@ -333,9 +333,14 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         &&!(request.operation==='read'&&!isParticipant(s,uid)))throw new FoodHandoff();
       if(request.operation==='redeemRecovery'){
         const rk=key('operation',[uid,request.requestId]),previous=await tx.get<StoredReceipt>(rk);
-        if(previous){if(previous.fingerprint!==fingerprint)reject('REQUEST_ID_CONFLICT');return previous.response;}
+        if(previous){
+          if(previous.fingerprint!==fingerprint)reject('REQUEST_ID_CONFLICT');
+          if(isParticipant(s,uid))await catchUpChoosing(s,ctx,tx);
+          return previous.response;
+        }
         const recoveryKey=key('recovery',[matchId,request.recoveryCode]);
         const token=await tx.get<{seatId:SeatId;bindingRevision:number;expiresAt:number;used:boolean}>(recoveryKey);
+        if(s.status==='choosing')ctx.now=clock();
         if(!token||token.used||ctx.now>=token.expiresAt||member(s,uid))reject('FORBIDDEN');
         const seat=s.members.find(m=>m.seatId===token.seatId);
         if(!seat||seat.controller!=='human'||seat.bindingRevision!==token.bindingRevision)reject('FORBIDDEN');
@@ -343,14 +348,20 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         s.admissions=s.admissions.filter(a=>a.uid!==oldUid&&a.uid!==uid);
         s.displays=s.displays.filter(id=>id!==oldUid&&id!==uid);
         if(s.hostUid===oldUid)s.hostUid=uid;
-        token.used=true;tx.set(recoveryKey,token);record(tx,s,{kind:'RECOVER',seatId:seat.seatId,bindingRevision:seat.bindingRevision});await publish(tx,s,ctx);
+        token.used=true;tx.set(recoveryKey,token);record(tx,s,{kind:'RECOVER',seatId:seat.seatId,bindingRevision:seat.bindingRevision});
+        if(s.status==='choosing')advanceSession(s,ctx,tx);
+        await publish(tx,s,ctx);
         const response=success(PlanetRecoveryResultSchema.parse({matchId:s.matchId,seatId:seat.seatId}));tx.set(rk,{fingerprint,response});return response;
       }
-      if(request.operation==='read')return success(snapshot(s,uid,undefined,request.projection!==undefined));
+      if(request.operation==='read'){
+        if(isParticipant(s,uid))await catchUpChoosing(s,ctx,tx);
+        return success(snapshot(s,uid,undefined,request.projection!==undefined));
+      }
       if(!isParticipant(s,uid))reject('FORBIDDEN');
       if(request.operation==='receipt'){
         const actor=requireMember(s,uid);
         const receipt=await tx.get<StoredReceipt>(key('command',[matchId,actor.seatId,request.commandId]));
+        await catchUpChoosing(s,ctx,tx);
         return success({receipt:receipt?.response.ok?(receipt.response.result as {receipt:PlanetReceipt}).receipt:null});
       }
       if(request.operation==='command'){
@@ -367,22 +378,30 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         return response;
       }
       if(request.operation==='advance'){
-        requireHost(s,uid);const advanced=advanceSession(s,ctx,tx);
+        requireHost(s,uid);
+        if(s.status==='choosing')return success({advanced:await catchUpChoosing(s,ctx,tx)});
+        const advanced=advanceSession(s,ctx,tx);
         if(advanced)await publish(tx,s,ctx);
         return success({advanced});
       }
       if(request.operation==='runBots'){
-        requireHost(s,uid);const count=await driveBots(s,ctx,tx);
+        requireHost(s,uid);
+        if(await catchUpChoosing(s,ctx,tx))return success({accepted:0});
+        const count=await driveBots(s,ctx,tx);
         if(count)await publish(tx,s,ctx);
         return success({accepted:count});
       }
       const rk=key('operation',[uid,request.requestId]),previous=await tx.get<StoredReceipt>(rk);
-      if(previous){if(previous.fingerprint!==fingerprint)reject('REQUEST_ID_CONFLICT');return previous.response;}
+      if(previous){
+        if(previous.fingerprint!==fingerprint)reject('REQUEST_ID_CONFLICT');
+        await catchUpChoosing(s,ctx,tx);
+        return previous.response;
+      }
       let result:unknown={matchId};
       switch(request.operation){
         case 'approveAdmission':{
           requireHost(s,uid);const a=s.admissions.find(p=>p.id===request.admissionId)??reject('NOT_FOUND');
-          if(a.approved)break;
+          if(a.approved){advanceChoosing(s,ctx,tx);break;}
           if(s.status!=='lobby')reject('NOT_ALLOWED');
           if(a.kind==='display'){if(!s.displays.includes(a.uid))s.displays.push(a.uid);}
           else{
@@ -408,11 +427,15 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
           s.status='choosing';s.setup={id:generatedId,endsAt:ctx.now+30_000,token:ctx.nextDeadlineToken};break;
         case 'chooseCharacter':{
           const own=requireMember(s,uid);
+          // Return the refusal from the transaction so the due deal can commit.
+          if(await catchUpChoosing(s,ctx,tx))return failure('NOT_ALLOWED');
           if(s.status!=='choosing'||!s.setup||ctx.now>=s.setup.endsAt||s.members.some(m=>m.seatId!==own.seatId&&m.characterId===request.characterId))reject('NOT_ALLOWED');
           own.characterId=request.characterId;break;
         }
         case 'ready':{
-          const own=requireMember(s,uid);if(s.status!=='reading'
+          const own=requireMember(s,uid);
+          if(await catchUpChoosing(s,ctx,tx))return failure('NOT_ALLOWED');
+          if(s.status!=='reading'
             ||s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION&&(!s.setup||ctx.now<s.setup.endsAt))reject('NOT_ALLOWED');
           own.ready=true;startIfReady(s,ctx,tx);break;
         }
@@ -420,6 +443,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
           requireHost(s,uid);if(s.status==='finished')reject('NOT_ALLOWED');if(s.state)s.state=engine.abortPlanetGame(s.state,ctx);s.status='aborted';s.setup=null;break;
         case 'issueRecovery':{
           requireHost(s,uid);const own=s.members.find(m=>m.seatId===request.seatId&&m.controller==='human')??reject('NOT_ALLOWED');
+          advanceChoosing(s,ctx,tx);
           tx.set(key('recovery',[matchId,recoveryCode]),{seatId:own.seatId,bindingRevision:own.bindingRevision,expiresAt:ctx.now+15*60_000,used:false});
           result={recoveryCode,expiresAt:ctx.now+15*60_000};break;
         }
@@ -434,6 +458,17 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
       }
       return failure(error instanceof Rejected?error.code:'UNAVAILABLE');
     }
+  }
+  function advanceChoosing(s:Session<S>,ctx:PlanetContext,tx:PlanetTransaction):boolean{
+    if(s.status!=='choosing')return false;
+    ctx.now=clock();
+    return advanceSession(s,ctx,tx);
+  }
+  async function catchUpChoosing(s:Session<S>,ctx:PlanetContext,tx:PlanetTransaction):Promise<boolean>{
+    if(!advanceChoosing(s,ctx,tx))return false;
+    // The worker retires the old job, keeping its lock out of the session transaction.
+    await publish(tx,s,ctx);
+    return true;
   }
   function advanceSession(s:Session<S>,ctx:PlanetContext,tx:PlanetTransaction):boolean{
     if(s.status==='choosing'&&s.setup&&ctx.now>=s.setup.endsAt){prepare(s,ctx,tx);return true;}

@@ -28,6 +28,8 @@ export const HOST_SEAT_TOOLING = 'docs/integration/staging-host-seat-tooling-202
 const HOST_SEAT_TOOLING_SHA256 = 'a273879deaa66d6182534e314842ef3950d9b1e9039eed5c13504cf163e474f8';
 export const HOST_MENU_TOOLING = 'docs/integration/staging-host-menu-tooling-2026-12-03.json';
 const HOST_MENU_TOOLING_SHA256 = 'ff34e9183ec332ea5bdec69f15a83b31af017d9726cb407b208fbb3272fdef1d';
+export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
+const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
 const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256 = '77ebcb50a57dfa4a24dfdd34222a196e86b9b2c05b7973203e176a59f28a9fe5';
 const MATCH_PHONE_CONNECTION_DRAWING_POLICY_SHA256 = '35ac521fc32ed5d26274d7542e4e356039f20dd05ed0f73f4540125e7033b3d2';
@@ -178,6 +180,12 @@ export function readDrawingPolicy(root) {
   const hostMenu = applyToolingSupplement(root, policy, HOST_MENU_TOOLING, HOST_MENU_TOOLING_SHA256,
     HOST_SEAT_TOOLING_SHA256, 'mothership.host-menu-tooling/1');
   if (hostMenu && !hostSeat) throw Error('Host menu requires the playing host tooling');
+  const characterDeadline = applyToolingSupplement(root, policy, CHARACTER_DEADLINE_TOOLING, CHARACTER_DEADLINE_TOOLING_SHA256,
+    HOST_MENU_TOOLING_SHA256, 'mothership.character-deadline-tooling/1');
+  if (characterDeadline) {
+    if (!hostMenu) throw Error('Character deadline requires the playing host menu tooling');
+    policy.metadataFiles = {...policy.metadataFiles, ...characterDeadline.metadataFiles};
+  }
   return policy;
 }
 
