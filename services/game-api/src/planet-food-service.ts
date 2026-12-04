@@ -1,5 +1,4 @@
-import {createHash} from 'node:crypto';
-import {performance} from 'node:perf_hooks';
+import {hashPlanetJson as hash} from './planet-platform.js';
 import {parseFoodTaskReceipt,PlanetReceiptSchema,PLANET_FOOD_TASK_PINS,FOOD_TASK_TRANSPORT} from '@mothership/contracts';
 import type {FoodTaskCommandRequest,FoodTaskReceipt,FoodTaskPublicView,FoodTaskPlayerView,
   PlanetCommandRequest,PlanetReceipt,PlanetServiceRequest,PlanetServiceResponse,PlanetSessionSnapshot,PlanetVersions,SeatId} from '@mothership/contracts';
@@ -65,7 +64,6 @@ interface BotWorkerLease {owner:string;expiresAt:number}
 interface PrefixWorkerLease {owner:string;expiresAt:number;throughSequence:number;wakeTaskId:string}
 class LostBotWorkerLease extends Error {}
 class LostPrefixWorkerLease extends Error {}
-const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const key=(scope:string,value:unknown)=>scope+'/'+hash(value);
 const controlKey=(matchId:string)=>'foodIngressControl/'+matchId;
 const workerKey=(matchId:string)=>'foodBotWorker/'+matchId;

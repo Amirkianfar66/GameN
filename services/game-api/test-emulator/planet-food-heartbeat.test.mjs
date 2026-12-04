@@ -4,7 +4,7 @@ import {before,after,test} from 'node:test';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getFirestore} from 'firebase-admin/firestore';
 import {createFirestorePlanetStore} from '../dist/planet-store.js';
-import {withPlanetRequestTiming} from '../dist/planet-game.js';
+import {withPlanetRequestTiming} from '../dist/planet-request-timing-node.js';
 import {planetServiceHarness,digest,ok,denied} from '../test/planet-service-helper.mjs';
 import {enterTimedPlanetBoarding} from '../test/planet-timed-reading-helper.mjs';
 import {assertLocalEmulators} from '../../../infra/firebase/test/helpers.mjs';

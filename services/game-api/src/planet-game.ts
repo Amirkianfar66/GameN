@@ -1,9 +1,9 @@
-import {createHash,randomBytes,randomInt,randomUUID} from 'node:crypto';
+import {hashPlanetJson as hash,randomPlanetId,randomPlanetRecoveryCode,randomPlanetSamples} from './planet-platform.js';
 import {waitForPublishedPhase} from './planet-phase-wait.js';
 import type {PlanetPhaseWaitRequest} from '@mothership/contracts';
 import {
   PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_SETUP_FLOW_VERSION,PLANET_BOARDING_DURATION_MS,
-  PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE, planetPinsForEngineProfile,
+  PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_MATCH_SCREEN_PROJECTION,planetPinsForEngineProfile,
   PLANET_TIMED_READING_SETUP_FLOW_VERSION,PLANET_ROLE_CARD_DURATION_MS,PLANET_ROLE_FILM_DURATION_MS,PLANET_READING_DURATION_MS,IdentifierSchema,
   PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetReceiptSchema,
   PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRecoveryResultSchema,CrewCharacterIdSchema,
@@ -17,7 +17,6 @@ import {createPlanetFoodCoordinator} from './planet-food-service.js';
 import type {FoodServiceState} from './planet-food-service.js';
 import {PLANET_FOOD_OWNER_INBOX_PROFILE} from './planet-food-inbox-types.js';
 
-export {withPlanetRequestTiming} from './planet-request-timing.js';
 export type {PlanetRequestTimingSummary} from './planet-request-timing.js';
 
 export interface PlanetStateEnvelope {matchId:string;versions:PlanetVersions;round:number;phase:{id:string;kind:string;startedAt:number;endsAt:number|null};deadlineToken:string|null}
@@ -91,7 +90,6 @@ class Rejected extends Error {constructor(readonly code:FailureCode){super(code)
 class FoodHandoff extends Error {}
 function reject(code:FailureCode):never{throw new Rejected(code);}
 const safeUid=(uid:unknown):uid is string=>typeof uid==='string' && /^[A-Za-z0-9_-]{1,128}$/.test(uid);
-const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const key=(scope:string,value:unknown)=>scope+'/'+hash(value);
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const roles=(count:7|8|9):PlanetRole[]=>['Insider','Doctor','Blue Disabler','Supplier','Undercover','Hacker','Alien',...(count>=8?['Red Disabler' as const]:[]),...(count===9?['Engineer' as const]:[])];
@@ -109,6 +107,8 @@ function shuffle<T>(values:readonly T[],samples:number[]):T[] {
 /** No Firebase globals: the same transactional orchestration is exercised by emulator and unit tests. */
 export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:{
   store:PlanetPersistence;engine:PlanetEnginePort<S>;clock?:()=>number;newId?:()=>string;
+  /** Reserved by the authenticated caller's route, never supplied in a Planet request. */
+  creationIdentity?:{readonly matchId:string;readonly roomCode:string};
   waitForBotWake?:(delayMs:number)=>Promise<void>;
   randomSamples?:()=>number[];newRecoveryCode?:()=>string;assetManifestVersion?:string;enabled?:boolean;setupFlowVersion?:1|2|3;
   foodAuthorityProfile?:typeof PLANET_FOOD_OWNER_INBOX_PROFILE;
@@ -125,9 +125,9 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   if(dependencies.engineProfile===PLANET_FOOD_TASK_ENGINE_PROFILE)
     for(const name of ['applyPlanetFoodCommand','setPlanetFoodPresence','projectPlanetFoodPublic','projectPlanetFoodPlayer'] as const)
       if(typeof engine[name]!=='function')throw new Error('Food runtime ports required for Food profile');
-  const {store}=dependencies,clock=dependencies.clock??Date.now,newId=dependencies.newId??randomUUID;
-  const randomSamples=dependencies.randomSamples??(()=>Array.from({length:64},()=>randomInt(0x1_0000_0000)/0x1_0000_0000));
-  const newRecoveryCode=dependencies.newRecoveryCode??(()=>randomBytes(24).toString('base64url'));
+  const {store}=dependencies,clock=dependencies.clock??Date.now,newId=dependencies.newId??randomPlanetId;
+  const randomSamples=dependencies.randomSamples??randomPlanetSamples;
+  const newRecoveryCode=dependencies.newRecoveryCode??randomPlanetRecoveryCode;
   const pins=planetPinsForEngineProfile(dependencies.engineProfile);
   const versions=PlanetVersionsSchema.parse({...pins,assetManifestVersion:dependencies.assetManifestVersion??'design-0.5.0'});
   const context=():PlanetContext=>({now:clock(),nextPhaseId:newId(),nextDeadlineToken:newId(),random:randomSamples()});
@@ -299,8 +299,11 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         const receiptKey=key('operation',[uid,request.requestId]),previous=await tx.get<StoredReceipt>(receiptKey);
         if(previous){if(previous.fingerprint!==fingerprint)reject('REQUEST_ID_CONFLICT');return previous.response;}
         if(dependencies.enabled===false)reject('NOT_ALLOWED');
-        const matchId=generatedId,roomCode=hash([generatedId,ctx.random]).slice(0,6).toUpperCase();
-        if(await tx.get('room/'+roomCode))reject('UNAVAILABLE');
+        const identity=dependencies.creationIdentity;
+        if(identity!==undefined&&(!identity||!IdentifierSchema.safeParse(identity.matchId).success
+          ||!PlanetSessionSnapshotSchema.shape.roomCode.safeParse(identity.roomCode).success))reject('UNAVAILABLE');
+        const matchId=identity?.matchId??generatedId,roomCode=identity?.roomCode??hash([generatedId,ctx.random]).slice(0,6).toUpperCase();
+        if((identity&&await tx.get(matchKey(matchId)))||await tx.get('room/'+roomCode))reject('UNAVAILABLE');
         const members=request.hostPlayerName===undefined?[]:[humanMember(seatId(1),uid,request.hostPlayerName)];
         const s:Session<S>={matchId,roomCode,hostUid:uid,versions,playerCount:request.playerCount,journalSequence:0,status:'lobby',members,displays:[],admissions:[],setup:null,prepared:null,preparedState:null,state:null,
           ...(dependencies.setupFlowVersion===2||dependencies.setupFlowVersion===3?{setupFlowVersion:dependencies.setupFlowVersion}:{}),
@@ -613,6 +616,14 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
     } catch (error) {return failure(error instanceof Rejected?error.code:'UNAVAILABLE');}
     finally {waitingSubjects.delete(uid);}
   }
+  /** Project only the saved audience. Delivery does not admit a READ or advance the clock. */
+  async function readCommittedSnapshot(uid:string,matchId:string,projection?:typeof PLANET_MATCH_SCREEN_PROJECTION):Promise<PlanetSessionSnapshot|null>{
+    if(!safeUid(uid)||!IdentifierSchema.safeParse(matchId).success
+      ||projection!==undefined&&projection!==PLANET_MATCH_SCREEN_PROJECTION)return null;
+    const project=async(tx:PlanetReadTransaction)=>snapshot(await load(tx,matchId),uid,undefined,projection!==undefined);
+    try{return await (store.readOnly?store.readOnly(project):store.transaction(project));}
+    catch(error){if(error instanceof Rejected)return null;throw error;}
+  }
   async function foodProjection<T>(uid:string,matchId:string,projection:(tx:PlanetReadTransaction,s:Session<S>)=>Promise<T>):Promise<T|null>{
     if(!safeUid(uid)||!IdentifierSchema.safeParse(matchId).success)return null;
     const project=async(tx:PlanetReadTransaction)=>{
@@ -646,7 +657,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   const food=createPlanetFoodCoordinator<S,Session<S>>({store,engine,clock,newId,newContext:foodContext,newRecoveryCode,
     load,publish,record,snapshot,chooseOrdinaryBot:choosePlanetBotCommand,reject,limit,
     ...(dependencies.waitForBotWake?{waitForBotWake:dependencies.waitForBotWake}:{})});
-  return {handle,waitForTurn,runDeadline,repairDeadlines,dispatchDeadline,runBots,
+  return {handle,readCommittedSnapshot,waitForTurn,runDeadline,repairDeadlines,dispatchDeadline,runBots,
     projectFoodInboxSnapshot,projectFoodInboxDelivery,subscribeFoodInboxMatch,runFoodInbox:food.runFoodInbox,dispatchFoodInboxWake:food.dispatchFoodInboxWake,repairFoodInboxWakes:food.repairFoodInboxWakes};
 }
 
