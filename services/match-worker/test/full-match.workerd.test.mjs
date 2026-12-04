@@ -41,12 +41,32 @@ test('workerd serves a full match, including Food delivery, an ordinary ballot a
   const advanceTo=async at=>{
     assert.ok(Number.isSafeInteger(at)&&at>=now,'fixture clock must advance monotonically');
     now=at;
-    await actor.advance(now);
+    return actor.advance(now);
   };
-  const phaseEnd=async view=>{
-    const deadline=view.publicView.phase.endsAt;
-    assert.notEqual(deadline,null);
-    await advanceTo(Math.max(now,deadline));
+  const phaseEnd = async view => {
+    const phase = view.publicView.phase;
+    assert.notEqual(phase.endsAt, null);
+    let at = Math.max(now, phase.endsAt);
+    for (let wake = 0; wake < 64; wake++) {
+      const result = await advanceTo(at);
+      const latest = await snapshot(host);
+      if (latest.publicView.phase.id !== phase.id || latest.publicView.phase.endsAt !== phase.endsAt) return latest;
+      const next = await actor.nextDueAt();
+      const detail = `round ${latest.publicView.round} ${phase.kind} cutoff=${phase.endsAt} clock=${now} next=${next} attempted=${result.attempted}`;
+      assert.notEqual(next, null, detail);
+      if (next <= now) {
+        // A single alarm deliberately limits the amount of overdue work it drains.
+        assert.ok(result.attempted > 0, detail);
+        continue;
+      }
+      // A timely invitation can outlive the public asking cutoff.
+      assert.equal(phase.kind, 'FOOD_SUPPLY', detail);
+      assert.equal(latest.foodPublicView?.step?.kind, 'ASKING', detail);
+      assert.equal(latest.foodPublicView.step.someoneAsking, true, detail);
+      assert.ok(next <= phase.endsAt + FOOD_TASK_PARAMETERS.answerMs, detail);
+      at = next;
+    }
+    assert.fail(`due phase did not progress within the wake budget: ${phase.kind}`);
   };
 
   const lobby=await snapshot(host);
@@ -132,13 +152,29 @@ test('workerd serves a full match, including Food delivery, an ordinary ballot a
     return receipt;
   };
   const foodView=async uid=>(await snapshot(uid)).foodPlayerView;
-  const available=initial.foodPlayerView.offers.find(offer=>offer.type==='TASK_ASK');
+  const askingEndsAt = initial.foodPublicView.step.askingEndsAt;
+  const lateAskAt = askingEndsAt - 1_000;
+  await actor.setClock(now = lateAskAt);
+  const aboutToAsk = await foodView(host);
+  const available = aboutToAsk.offers.find(offer => offer.type === 'TASK_ASK');
   assert.ok(available?.partnerSeatIds.includes('seat-2'));
-  await foodCommand(host,initial.foodPlayerView,foodRequest(initial.foodPlayerView,{type:'TASK_ASK',partnerSeatId:'seat-2'}));
+  await foodCommand(host, aboutToAsk, foodRequest(aboutToAsk, { type: 'TASK_ASK', partnerSeatId: 'seat-2' }));
   const contentAfterAsk = await actor.snapshotContent(host, matchId);
   assert.ok(contentAfterAsk.revision > contentAfterClock.revision);
   assert.notEqual(contentAfterAsk.key, contentAfterClock.key);
-  const invited=await foodView(guest),answer=invited.offers.find(offer=>offer.type==='TASK_ANSWER');
+  await advanceTo(askingEndsAt);
+  const stillAsking = await snapshot(host);
+  assert.deepEqual(stillAsking.publicView.phase, initial.publicView.phase);
+  assert.equal(stillAsking.foodPublicView.step.someoneAsking, true);
+  assert.ok((await actor.snapshotContent(host, matchId)).revision > contentAfterAsk.revision);
+  const answerEndsAt = lateAskAt + FOOD_TASK_PARAMETERS.answerMs;
+  assert.equal((await foodView(guest)).invitation.answerEndsAt, answerEndsAt);
+  const nextAfterCutoff = await actor.nextDueAt();
+  assert.ok(nextAfterCutoff > askingEndsAt && nextAfterCutoff <= answerEndsAt);
+  await advanceTo(answerEndsAt - 1);
+  assert.equal(await actor.nextDueAt(), answerEndsAt);
+  const invited = await foodView(guest);
+  const answer = invited.offers.find(offer => offer.type === 'TASK_ANSWER');
   assert.ok(answer);
   assert.equal((await snapshot(display)).foodPlayerView,null);
   const joined=await foodCommand(guest,invited,foodRequest(invited,{
@@ -239,10 +275,7 @@ test('workerd serves a full match, including Food delivery, an ordinary ballot a
         voted=true;
       }
     }
-    await phaseEnd(final);
-    final=await snapshot(host);
-    assert.ok(final.publicView.phase.id!==phase.id||final.publicView.phase.endsAt!==phase.endsAt,
-      'due authoritative phase must progress');
+    final = await phaseEnd(final);
   }
   assert.equal(final.status,'finished');
   assert.equal(voted,true,'a seated human can submit a ballot in an authorized voting phase');

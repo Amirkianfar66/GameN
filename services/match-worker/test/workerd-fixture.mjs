@@ -86,6 +86,9 @@ export async function makeMatchFixture(t, createRoute = initialCreateRoute) {
     advance(at) {
       return read({ action: 'advance', at });
     },
+    nextDueAt() {
+      return read({ action: 'next-due' });
+    },
     deliverPlatformAlarm(at, delayMs) {
       return read({ action: 'platform-alarm', at, delayMs });
     },

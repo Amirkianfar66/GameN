@@ -99,6 +99,8 @@ export class MatchFixture extends DurableObject {
       case 'advance':
         await this.#setClock(input.at);
         return Response.json(await actor.alarm());
+      case 'next-due':
+        return Response.json(await actor.nextDueAt());
       case 'platform-alarm':
         await this.#setClock(input.at);
         await this.ctx.storage.setAlarm(Date.now() + input.delayMs);
