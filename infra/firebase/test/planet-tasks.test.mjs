@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {createPlanetEnqueuer,createPlanetDeadlineHandler,createPlanetRepairHandler} from '../dist/planet.js';
+import {createPlanetEnqueuer,createPlanetDeadlineHandler,createPlanetRepairHandler,createPlanetEntrypoints} from '../dist/planet.js';
 const payload={matchId:'match-a',phaseId:'phase-a',deadlineToken:'token-a',kind:'game'};
 const job={...payload,taskId:createHash('sha256').update(JSON.stringify([payload.matchId,payload.phaseId,payload.deadlineToken])).digest('hex'),endsAt:1_800_000_000_000,status:'pending',nextAttemptAt:0};
 test('Planet task enqueues the exact private envelope at the absolute deadline using a stable ID',async()=>{
@@ -46,4 +46,55 @@ test('Planet SDK discovery declares private task invocation, bounded retries and
     assert.equal(endpoints.planetDispatchDeadline.__endpoint.eventTrigger.eventFilterPathPatterns.document,'planetDocuments/{documentId}');
     assert.equal(endpoints.planetRunBots.__endpoint.eventTrigger.eventFilterPathPatterns.document,'planetDocuments/{documentId}');
   `],{stdio:'pipe'});
+});
+
+test('private task callback logs the entry clock only for a valid setup with request timing enabled',async t=>{
+  const entry=1_800_000_000_345,lines=[],calls=[];
+  let now=entry,enabled;
+  const write=process.stdout.write.bind(process.stdout);
+  t.mock.method(Date,'now',()=>now);
+  t.mock.method(process.stdout,'write',(line,...args)=>{
+    if(typeof line!=='string'||!line.includes('"message":"planet_setup_deadline_callback_entry"'))return write(line,...args);
+    lines.push(JSON.parse(line));
+    return true;
+  });
+  const worker=createPlanetEntrypoints(()=>{
+    now+=25;
+    return {configuration:{requestTimingEnabled:enabled},service:{
+      runDeadline:async data=>{calls.push(data.kind);return {status:'unchanged'};},
+      runFoodInbox:async()=>{calls.push('food');},
+    }};
+  }).deadlineTask;
+  const setup={...payload,kind:'setup'};
+  for(const flag of [undefined,false,true]){
+    enabled=flag;now=entry;
+    await worker.run({data:setup,id:job.taskId});
+    assert.equal(lines.length,flag===true?1:0);
+  }
+  assert.deepEqual(lines,[{severity:'INFO',message:'planet_setup_deadline_callback_entry',taskId:job.taskId,enteredAtMs:entry}]);
+  await worker.run({data:setup,id:'unmatched'});
+  await worker.run({data:setup});
+  await worker.run({data:payload,id:job.taskId});
+  await worker.run({data:{kind:'food-inbox',id:'food-wake',wakeAt:entry,
+    scope:{version:'food-inbox-1',matchId:payload.matchId,phaseId:payload.phaseId,taskId:'food-task'}}});
+  await assert.rejects(worker.run({data:{...setup,uid:'private'}}),/Invalid Planet deadline payload/);
+  assert.deepEqual(calls,['setup','setup','setup','setup','setup','game','food']);
+  assert.equal(lines.length,1);
+});
+
+test('a failed private setup diagnostic preserves deadline success and retry behavior',async t=>{
+  const write=process.stdout.write.bind(process.stdout);
+  let attempts=0,status='advanced';
+  t.mock.method(process.stdout,'write',(line,...args)=>{
+    if(typeof line!=='string'||!line.includes('"message":"planet_setup_deadline_callback_entry"'))return write(line,...args);
+    throw new Error('test logging failure');
+  });
+  const worker=createPlanetEntrypoints(()=>({configuration:{requestTimingEnabled:true},service:{
+    runDeadline:async()=>{attempts++;return status==='too-early'?{status,retryAfterMs:200}:{status};},
+  }})).deadlineTask;
+  const data={...payload,kind:'setup'};
+  await worker.run({data,id:job.taskId});
+  status='too-early';
+  await assert.rejects(worker.run({data,id:job.taskId}),/has not elapsed/);
+  assert.equal(attempts,2);
 });

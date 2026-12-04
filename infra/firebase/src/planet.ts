@@ -197,9 +197,22 @@ export function createPlanetEntrypoints(resolveContext: () => PlanetRuntimeConte
   };
   const deadlineTask = onTaskDispatched({region: 'us-central1', invoker: 'private', timeoutSeconds: 60, maxInstances: 12, minInstances: 0,
     retryConfig: {maxAttempts: 10, minBackoffSeconds: 1, maxBackoffSeconds: 60}, rateLimits: {maxConcurrentDispatches: 10}},
-    request => isPlanetFoodInboxWake(request.data)
-      ?createPlanetFoodInboxHandler(resolveContext().service)(request.data)
-      :createPlanetDeadlineHandler(resolveContext().service)(request.data));
+    request => {
+      const enteredAtMs = Date.now();
+      const {data} = request;
+      const {service, configuration} = resolveContext();
+      if (isPlanetFoodInboxWake(data)) return createPlanetFoodInboxHandler(service)(data);
+      if (configuration.requestTimingEnabled === true) {
+        try {
+          if (validDeadline(data) && data.kind === 'setup') {
+            const id = taskId(data);
+            if (request.id === id) process.stdout.write(JSON.stringify({severity:'INFO',message:'planet_setup_deadline_callback_entry',
+              taskId:id,enteredAtMs}) + '\n');
+          }
+        } catch { /* Timing is best effort. */ }
+      }
+      return createPlanetDeadlineHandler(service)(data);
+    });
   const dispatchDeadline = onDocumentCreated({document: 'planetDocuments/{documentId}', region: 'us-central1', retry: true, timeoutSeconds: 60, maxInstances: 12, minInstances: 0}, async event => {
     const value = event.data;
     if (value === undefined) return;
