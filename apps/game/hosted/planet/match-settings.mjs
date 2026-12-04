@@ -85,6 +85,7 @@ export function createMatchSettings({session,preferences,game,win,rerender}){
  }
 
  const hostSheet={
+  menuLabel:()=>shortcutOffered()?hostMenuSheet().title:'Settings',
   openMenu(){
    if(disposed||!shortcutOffered())return;
    reset();shortcut='menu';

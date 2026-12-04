@@ -157,7 +157,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   hospitalFromPanels=panel==='hospital'&&fromPanels;
   more=false;calm();controller.openPanel(panel);
  };
- const openMenu=()=>{hostSheet?.openMenu();openPanel('settings');};
+ const menuLabel=()=>hostSheet?.menuLabel?.()??'Settings';
+ const openMenu=()=>{hostSheet?.openMenu?.();openPanel('settings');};
  const begin=type=>{more=false;calm();controller.begin(type,{manualCode:type==='SUBMIT_CODE'});};
  const dismiss=()=>{more=false;listOpen=false;calm();controller.dismiss();};
  // Every tap that chooses goes through Actions' handlers: they keep this phone's pick (the model has none at the
@@ -685,6 +686,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    // Another sheet opened, or took the place of the one before: the focus goes to its title. The tab, round button,
    // Promises or menu that was pressed for it keeps the focus when it has it.
    if(shellSheetEntered(sheetWas,sheetNow)){sheetEntered=true;if(!(at?.isConnected&&shellOpenerKeeps(pressed,held)))focusTitle();}}
+  const menuButton=shell.element.querySelector('.ms-ps-menu'),menuName=menuLabel();
+  if(menuButton&&menuButton.getAttribute('aria-label')!==menuName)menuButton.setAttribute('aria-label',menuName);
   syncShellActivity();syncSheetPart(input.status);syncVoteCover(voteCoverInput);mountSheetBody();
   syncTalkStage(decisionOpts.status);syncTerminal(isTerminal,decisionOpts.status);
   stage.hidden=isTerminal||!!talkStage;
@@ -763,7 +766,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // The shell reports its bars' and stage's sizes (onLayout), which replaced the old bars' ResizeObserver.
  const disconnect=connectShellLifecycle({doc:document,win,media,root},{click:onClick,keydown:onKey,visibility:onVisibility,art:onArt,preferences:onResize,motion:onMotion,resize:onResize,blur:onBlur,focus:onFocus});
  const stop=controller.subscribe(render);
- return {get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
+ return {menuLabel,get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
   foodSurface(next){if(JSON.stringify(next)===JSON.stringify(foodSurface))return;foodSurface=next;uiKey=null;if(model)render(controller.getModel());},
   navigate(next){calm();if(next==='switch'){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;controller.dismiss();}else if(next==='settings')openMenu();else controller.openPanel(next);},
   terminalChanged:paintCurrent,
