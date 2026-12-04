@@ -63,6 +63,12 @@ jobs:
       - name: Complete release verification
         if: needs.changes.outputs.scope == 'full'
         run: npm run verify
+      - name: Complete match and recovery in a local Cloudflare Worker
+        if: needs.changes.outputs.scope == 'full'
+        run: |
+          npm run build
+          npm ci --prefix services/match-worker
+          npm test --prefix services/match-worker
       - if: needs.changes.outputs.scope != 'docs'
         run: npm run check:browser-dependencies
       - if: needs.changes.outputs.scope == 'full'

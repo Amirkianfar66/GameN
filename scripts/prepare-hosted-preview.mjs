@@ -15,6 +15,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const configPath = process.argv[2];
 if (!configPath || process.argv.length !== 3) throw new Error('Usage: node scripts/prepare-hosted-preview.mjs PUBLIC_CONFIG_JSON');
 const config = readHostedConfiguration(JSON.parse(await readFile(resolve(configPath), 'utf8')));
+if (config.projectId === 'gamen-mothership-staging' && !config.planetAuthority) {
+  throw new Error('Integrated staging requires the registered Cloudflare match authority.');
+}
 const artReleases = readHostedArtReleases(root, {
   engineProfile: process.env.MOTHERSHIP_PLANET_ENGINE_PROFILE,
   assetManifestVersion: process.env.MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION,
