@@ -126,3 +126,26 @@ test('fixed delivery pulses require recent reauthorization and do not publish or
   now=10_000;t.mock.timers.tick(6_000);await tick();
   assert.equal(out.comments.length,3);assert.equal(out.frames.length,1);
 });
+
+test('only the authorized operator watch can assist a committed JOIN, without blocking delivery or exposing the private callback',async()=>{
+  const {h,snapshot,scope}=await fixture();
+  const publicView=await h.read(h.host);publicView.foodStream=snapshot.foodStream;
+  for(const mode of ['clock','wrong-step','public','operator']){
+    const out=response(),released=Promise.withResolvers();let starts=0,subscribed=false,signal;
+    const delivery={snapshot:mode==='public'?publicView:snapshot,fresh:false,
+      startPendingTask:async lifetime=>{starts++;signal=lifetime;await released.promise;}};
+    const service={projectFoodInboxDelivery:async()=>delivery,
+      subscribeFoodInboxMatch:async()=>{subscribed=true;return ()=>{};}};
+    const request={...scope,operation:mode==='clock'?'foodClock':'foodWatch',...(mode==='wrong-step'?{foodStepId:'old-step'}:{})};
+    const run=handlePlanetFoodTransport({service,uid:'verified',request,response:out.res,receivedAt:0,clock:()=>1000,maxStreamMs:2000});
+    if(mode==='public'||mode==='operator'){
+      await until(()=>subscribed);
+      assert.equal(out.frames[0].kind,'snapshot');
+      assert.equal(Object.hasOwn(out.frames[0],'startPendingTask'),false);
+      out.events.emit('close');
+    }
+    assert.equal(starts,mode==='operator'?1:0);
+    if(signal)assert.equal(signal.aborted,true);
+    released.resolve();await run;
+  }
+});

@@ -7,6 +7,8 @@ export interface PlanetFoodDelivery {
   fresh:boolean;
   /** Server-private boundary at which freshness must be checked again. */
   recheckAt?:number;
+  /** In-process only. The original, durable JOIN authorizes this work. */
+  startPendingTask?:(signal:AbortSignal)=>Promise<void>;
 }
 export interface PlanetFoodStreamService {
   projectFoodInboxDelivery(uid:string,matchId:string,matchScreenDetails?:boolean):Promise<PlanetFoodDelivery|null>;
@@ -60,6 +62,7 @@ export async function handlePlanetFoodTransport(d:{
   }
   if(!response.write||!response.end||!response.on||!response.off){fail(503,'UNAVAILABLE');return;}
   if(response.destroyed||response.writableEnded)return;
+  const streamLifetime=new AbortController();
   const frameEpoch=randomUUID(),originalAudience=audience(checked.data);
   let sequence=0,done=false,busy=false,dirty=false,blocked=false,unsubscribe:(()=>void)|null=null;
   let boundary:ReturnType<typeof setTimeout>|undefined,timeout:ReturnType<typeof setTimeout>|undefined;
@@ -68,7 +71,7 @@ export async function handlePlanetFoodTransport(d:{
   let finish!:()=>void;
   const completed=new Promise<void>(resolve=>{finish=resolve;});
   const cleanup=()=>{
-    if(done)return;done=true;
+    if(done)return;done=true;streamLifetime.abort();
     clearTimeout(boundary);clearTimeout(timeout);clearTimeout(stalled);clearTimeout(pulseTimer);
     try{unsubscribe?.();}catch{/* Closing a failed listener cannot retain the response. */}
     unsubscribe=null;response.off!('close',cleanup);response.off!('drain',drained);finish();
@@ -145,6 +148,10 @@ export async function handlePlanetFoodTransport(d:{
   response.set('X-Accel-Buffering','no');response.on('close',cleanup);response.on('drain',drained);response.flushHeaders?.();
   timeout=setTimeout(()=>close('unavailable'),Math.min(45_000,Math.max(1,d.maxStreamMs??45_000)));
   publish(initial,initialReadAt);
+  // Only an open operator stream for this exact task can assist startup. Clock
+  // sampling and delivery stay independent of processing gameplay or receipts.
+  const worker=!done&&checked.data.foodPlayerView?.participantTask
+    ?initial.startPendingTask?.(streamLifetime.signal).catch(()=>{if(!done)void refresh();}):undefined;
   if(!done)pulseTimer=setTimeout(pulse,1_000);
   if(!done){
     try{
@@ -156,4 +163,6 @@ export async function handlePlanetFoodTransport(d:{
     }catch{if(!done)close('unavailable');}
   }
   await completed;
+  // A disconnect yields ownership with a durable continuation before returning.
+  await worker;
 }

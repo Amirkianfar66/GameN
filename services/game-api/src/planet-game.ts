@@ -599,7 +599,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   async function projectFoodInboxSnapshot(uid:string,matchId:string):Promise<PlanetSessionSnapshot|null>{
     return foodProjection(uid,matchId,async(_tx,s)=>snapshot(s,uid,clock()));
   }
-  async function projectFoodInboxDelivery(uid:string,matchId:string,matchScreenDetails=false):Promise<{snapshot:PlanetSessionSnapshot;fresh:boolean;recheckAt?:number}|null>{
+  async function projectFoodInboxDelivery(uid:string,matchId:string,matchScreenDetails=false){
     return foodProjection(uid,matchId,async(tx,s)=>{
       const at=clock(),view=snapshot(s,uid,at,matchScreenDetails);
       return {snapshot:view,...await food.deliveryFence(tx,s,view,at)};

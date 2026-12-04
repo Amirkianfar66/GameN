@@ -124,15 +124,15 @@ export function createPlanetFoodInbox(store:PlanetPersistence,clock:()=>number=D
     return true;
   }
   async function dispatch(id:string,enqueue:EnqueuePlanetFoodInboxWake,
-    startBootstrap?:(wake:PlanetFoodInboxWake)=>Promise<void>):Promise<boolean>{
+    startOwner?:(wake:PlanetFoodInboxWake)=>Promise<void>):Promise<boolean>{
     const stored=await read(tx=>tx.get<StoredWake>(wakeKey(id)));
     if(!stored||stored.status==='handled')return false;
     if(stored.wake.id!==id)throw new Error('Food inbox wake identity mismatch');
     const queued=enqueuePending(stored,enqueue);
-    if(stored.bootstrap!==true||!startBootstrap)return queued;
+    if(!startOwner||stored.bootstrap!==true&&stored.continuationFor===undefined)return queued;
     // The creation trigger and the queued callback compete for the same atomic
-    // bootstrap claim. Retain the queue for recovery even if its delivery is late.
-    const [delivery,owner]=await Promise.allSettled([queued,startBootstrap(stored.wake)]);
+    // claim for a JOIN or a yielded owner. Future watchdogs stay on the queue.
+    const [delivery,owner]=await Promise.allSettled([queued,startOwner(stored.wake)]);
     if(delivery.status==='rejected')throw delivery.reason;
     if(owner.status==='rejected')throw owner.reason;
     return delivery.value;

@@ -46,7 +46,7 @@ test('JOIN starts its one owner while the queue is parked; trigger redelivery an
   assert.equal((await f.saved(ownerKey)).epoch,1);
 });
 
-test('a trigger retry can start an acknowledged bootstrap, while non-bootstrap and handled wakes never start inline',async()=>{
+test('a trigger retry can start an acknowledged bootstrap, while ordinary intake and handled wakes never start inline',async()=>{
   let applying=0;
   const f=await fixture(async()=>{applying++;return {closed:true,nextAt:null};});
   assert.equal(await f.inbox.dispatch(f.wake.id,async()=>{}),true);
@@ -68,4 +68,27 @@ test('a failed attempt to start retains the ordinary queued callback',async()=>{
   assert.equal((await f.saved('foodInboxWake/'+f.wake.id)).status,'dispatched');
   await f.worker.runFoodInbox(queued);
   assert.equal(applying,1);
+});
+
+test('a stream can only claim the saved JOIN, and its disconnect transfers work to one durable continuation',async()=>{
+  const stepped=Promise.withResolvers(),unblock=Promise.withResolvers();
+  let passes=0;
+  const f=await fixture(async()=>{
+    if(++passes===1){stepped.resolve();await unblock.promise;return 'again';}
+    return {closed:true,nextAt:null};
+  });
+  const lifetime=new AbortController();
+  await f.worker.runPendingJoin(scope,f.wake.wakeAt+1,lifetime.signal);
+  assert.equal(passes,0,'a different start time does not create a wake');
+  const owner=f.worker.runPendingJoin(scope,f.wake.wakeAt,lifetime.signal);
+  await stepped.promise;
+  await f.inbox.dispatch(f.wake.id,async()=>{},f.worker.runFoodInbox);
+  lifetime.abort();unblock.resolve();await owner;
+  const previous=await f.saved('foodInboxOwner/'+foodInboxScopeKey(scope));
+  assert.equal(previous.epoch,1);assert.equal(previous.expiresAt,0);
+  const resumed=f.store.export().find(([,v])=>v?.continuationFor===previous.id)?.[1];
+  assert.ok(resumed,'disconnect saved a continuation for the same task');
+  await f.inbox.dispatch(resumed.wake.id,async()=>{},f.worker.runFoodInbox);
+  assert.equal(passes,2);
+  assert.equal((await f.saved('foodInboxOwner/'+foodInboxScopeKey(scope))).epoch,2);
 });
