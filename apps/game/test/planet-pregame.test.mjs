@@ -143,7 +143,7 @@ test('Food flows before 3 keep reading and boarding without either film',()=>{
 });
 
 function storyReading(now=1000){
- return {...state(),ownRole:{role:'Doctor'},ownRoleFilm:{contacts:[]},setupFlowVersion:4,
+ return {...state(),ownRole:{role:'Doctor'},ownRoleFilm:{contacts:[]},roleFilmWindowConfirmed:true,setupFlowVersion:4,
   versions:{...PLANET_FOOD_TASK_PINS,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION},
   setup:{id:'story-reading',startedAt:1000,roleFilmStartsAt:11000,endsAt:31000},
   setupClock:{status:'synced',serverNowMs:now,uncertaintyMs:0},remainingMs:Math.max(0,31000-now)};
@@ -152,7 +152,7 @@ function storyReading(now=1000){
 test('flow 4 prepares the authorized film during the card and plays only from second 10 through second 30',()=>{
  const r=rig(),s=storyReading();r.update(s);
  assert.deepEqual({...r.controller.story(),key:null},{key:null,t:0,playing:false,skipped:false,
-  playerCount:9,role:'doctor',character:'c4',contacts:null,prepareDirect:true});
+  playerCount:9,role:'doctor',character:'c4',contacts:null,prepareDirect:true,castWindowConfirmed:true});
  assert.equal(r.controller.sample(),null);
  r.advance(9999);assert.equal(r.controller.story().playing,false);
  r.advance(1);assert.equal(r.controller.story().playing,true);assert.equal(r.controller.story().t,0);

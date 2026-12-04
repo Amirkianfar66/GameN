@@ -43,7 +43,7 @@ export interface PlanetSessionModel {
  readonly setup:PlanetSessionSnapshot['setup'];readonly setupFlowVersion:NonNullable<PlanetSessionSnapshot['setupFlowVersion']>|null;readonly setupClock:ClockReading;
  readonly remainingMs:number|null;readonly choosingClosed:boolean;readonly canChoose:boolean;readonly canReady:boolean;readonly canReturnToLobby:boolean;readonly busy:boolean;readonly uncertain:boolean;
  readonly ownRole:PlanetSessionSnapshot['privateRole'];readonly recoveryCode:string|null;
- readonly ownRoleFilm:NonNullable<PlanetSessionSnapshot['privateRoleFilm']>|null;
+ readonly ownRoleFilm:NonNullable<PlanetSessionSnapshot['privateRoleFilm']>|null;readonly roleFilmWindowConfirmed:boolean;
  /** A registered request is context for waiting, never evidence of admission. */
  readonly pendingAdmission:Readonly<{kind:'player'|'display';roomCode:string;status:NonNullable<PlanetSessionSnapshot['admission']>['status']|null}>|null;
 }
@@ -237,8 +237,9 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    &&(snapshotServerTimeMs!==null&&snapshotServerTimeMs>=startedAt||t.serverNowMs-t.uncertaintyMs>=startedAt);
   const ownRole=s?.status==='reading'&&revealed&&!own?.ready&&readingStarted?s.privateRole:null;
   const filmWindow=ownRole&&s?.setupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION?s.setup:null;
-  const ownRoleFilm=filmWindow?.roleFilmStartsAt!==undefined&&t.status==='synced'&&!busy&&!uncertain
-   &&snapshotServerTimeMs!==null&&snapshotServerTimeMs>=filmWindow.roleFilmStartsAt&&t.serverNowMs+t.uncertaintyMs<filmWindow.endsAt
+  const roleFilmWindowConfirmed=filmWindow?.roleFilmStartsAt!==undefined&&snapshotServerTimeMs!==null
+   &&snapshotServerTimeMs>=filmWindow.roleFilmStartsAt&&snapshotServerTimeMs<filmWindow.endsAt;
+  const ownRoleFilm=roleFilmWindowConfirmed&&t.status==='synced'&&!busy&&!uncertain&&t.serverNowMs+t.uncertaintyMs<filmWindow.endsAt
    ?s?.privateRoleFilm??null:null;
   const publicPhase=s?.publicView?.phase,seatPhase=s?.playerView?.phase;
   const matchPhase=s?.selfSeatId?(publicPhase?.id===seatPhase?.id&&publicPhase?.kind===seatPhase?.kind?seatPhase:null):publicPhase;
@@ -247,7 +248,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    canChoose:!!s&&s.status==='choosing'&&!choosingClosed&&!!own&&t.status==='synced'&&remaining!==null&&remaining>t.uncertaintyMs&&!busy&&!uncertain,
    canReady:!!s&&s.status==='reading'&&!!own&&!own.ready&&t.status==='synced'&&remaining!==null&&remaining<=-t.uncertaintyMs&&!busy&&!uncertain,
    canReturnToLobby:canReturnToLobby(),busy,uncertain,ownRole,
-   ownRoleFilm,recoveryCode:s?code:null,
+   ownRoleFilm,roleFilmWindowConfirmed,recoveryCode:s?code:null,
    pendingAdmission:visible&&auth()&&join&&!knownAdmitted()?{kind:join.kind,roomCode:join.roomCode,status:snapshot&&standingMatches(snapshot)?snapshot.admission?.status??null:null}:null};
  }
  function emit(){

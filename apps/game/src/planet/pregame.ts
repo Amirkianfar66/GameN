@@ -15,7 +15,7 @@ export type PregameFilm=
 export interface PrivateRoleStory {
  readonly key:string;readonly t:number;readonly playing:boolean;readonly skipped:boolean;
  readonly playerCount:7|8|9;readonly role:string;readonly character:string;readonly prepareDirect:boolean;
- readonly contacts:NonNullable<PlanetSessionModel['ownRoleFilm']>['contacts']|null;
+ readonly contacts:NonNullable<PlanetSessionModel['ownRoleFilm']>['contacts']|null;readonly castWindowConfirmed:boolean;
 }
 export interface PregameVisibility {readonly visible:boolean;readonly focused:boolean;readonly uid:string|null}
 export interface PregameController {
@@ -83,7 +83,7 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
   storyElapsed=Math.max(storyElapsed,now-start);
   const story:PrivateRoleStory={key,t:storyElapsed,playing,
    skipped:seen.has(skipKey)||skippedStories.has(skipKey),playerCount:model.playerCount,
-   role:own.role,character:own.character,contacts,
+   role:own.role,character:own.character,contacts,castWindowConfirmed:model.roleFilmWindowConfirmed,
    prepareDirect:planetPrivateRoleFilmContactCount(model.ownRole.role,model.playerCount)===0};
   return {skipKey,story};
  }

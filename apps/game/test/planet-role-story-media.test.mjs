@@ -22,6 +22,7 @@ function mediaRig(privateFilm){
  const player=mountRoleStory(doc,{sample:()=>story,slot:()=>host,reduced:()=>false,onChange:()=>changes.push(player.state(story?.key)),
   load:async()=>({privateFilm})});
  return {player,doc,seeks,changes,get video(){return video;},get playCalls(){return playCalls;},
+  project(value){story={...story,...value};player.sync();},
   advance(ms){now+=ms;story={...story,t:story.t+ms};const next=frame;frame=null;next();},
  };
 }
@@ -40,6 +41,21 @@ test('a late private film decodes one initial seek before clock correction resum
  r.advance(1);
  assert.equal(r.playCalls,1);
  assert.equal(r.player.state('same-seat'),'playing');
+ r.player.dispose();
+});
+
+test('a preloaded direct film is released when the first film-window snapshot omits the cast',async()=>{
+ let releases=0;
+ const r=mediaRig(async()=>({url:'/role-films/a97490cb/doctor/mira.mp4',release(){releases++;}}));
+ r.project({contacts:null,playing:false,castWindowConfirmed:false});
+ await flush();
+ assert.ok(r.video);
+ assert.equal(r.playCalls,0);
+ r.project({playing:true,castWindowConfirmed:true});
+ assert.equal(r.video,null);
+ assert.equal(r.player.state('same-seat'),'missing');
+ assert.equal(r.playCalls,0);
+ assert.equal(releases,1);
  r.player.dispose();
 });
 
