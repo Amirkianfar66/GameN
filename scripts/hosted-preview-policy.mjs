@@ -7,22 +7,26 @@ function matchConnections(projectId, authority) {
   return ' ' + authority.origin + ' ' + authority.origin.replace('https://','wss://');
 }
 
-export function createHostedPreviewCsp(projectId, authority) {
+export function createHostedPreviewCsp(projectId, authority, {privateRoleFilms = false} = {}) {
+  if (privateRoleFilms && projectId !== 'gamen-mothership-staging') {
+    throw new Error('Private role films are registered for GameN staging only');
+  }
   const functionsOrigin = `https://us-central1-${projectId}.cloudfunctions.net`;
   return [
     "default-src 'none'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'none'",
     "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
-    "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'", "media-src 'self'",
+    "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
+    privateRoleFilms ? "media-src 'self' blob:" : "media-src 'self'",
     `connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com ${functionsOrigin}${matchConnections(projectId,authority)}`,
     'frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/',
   ].join('; ');
 }
 
 /** The exact header block used by Hosting and production-equivalent visual previews. */
-export function createHostedPreviewHeaders(projectId, authority) {
+export function createHostedPreviewHeaders(projectId, authority, options) {
   return Object.freeze([
     {key: 'Cache-Control', value: 'no-store'},
-    {key: 'Content-Security-Policy', value: createHostedPreviewCsp(projectId,authority)},
+    {key: 'Content-Security-Policy', value: createHostedPreviewCsp(projectId,authority,options)},
     {key: 'X-Content-Type-Options', value: 'nosniff'},
     {key: 'X-Frame-Options', value: 'DENY'},
     {key: 'Referrer-Policy', value: 'no-referrer'},

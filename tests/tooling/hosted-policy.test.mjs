@@ -40,6 +40,20 @@ test('Food object URLs are permitted only as images, without adding remote image
   assert.deepEqual(directives.get('frame-ancestors'), ["'none'"]);
 });
 
+test('the private role-film release adds object URLs only to staging media playback', () => {
+  const project = 'gamen-mothership-staging';
+  const authority = {version: 'cloudflare-1', origin: 'https://gamen-match-staging.test.workers.dev'};
+  const baseline = createHostedPreviewHeaders(project, authority);
+  const released = createHostedPreviewHeaders(project, authority, {privateRoleFilms: true});
+  for (const [i, header] of baseline.entries()) {
+    if (header.key === 'Content-Security-Policy') {
+      assert.equal(released[i].value, header.value.replace("media-src 'self';", "media-src 'self' blob:;"));
+      assert.match(released[i].value, /media-src 'self' blob:;/);
+    } else assert.deepEqual(released[i], header);
+  }
+  assert.throws(() => createHostedPreviewHeaders('other-project', undefined, {privateRoleFilms: true}));
+});
+
 test('preview HTTP responses carry every production header, including image policy', async t => {
   const server = createServer((_request, response) => {
     applyHostedPreviewHeaders(response, 'gamen-mothership-staging'); response.end('preview');

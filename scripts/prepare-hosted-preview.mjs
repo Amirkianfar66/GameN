@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { build } from 'vite';
 import { createHostedPreviewHeaders } from './hosted-preview-policy.mjs';
 import { assertStagingMenuMedia, menuMediaRangeHeaders } from './pregame-menu-media.mjs';
+import { assertRoleStoryExports, installRoleStoryMedia, roleStoryRangeHeaders, roleStoryRelease } from './role-story-media.mjs';
 import { assertRuntimeArtOutput } from './runtime-art-release.mjs';
 import { readHostedArtReleases } from './hosted-art-releases.mjs';
 import { readHostedConfiguration } from '../apps/game/dist/browser/hosted-config.js';
@@ -15,6 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const configPath = process.argv[2];
 if (!configPath || process.argv.length !== 3) throw new Error('Usage: node scripts/prepare-hosted-preview.mjs PUBLIC_CONFIG_JSON');
 const config = readHostedConfiguration(JSON.parse(await readFile(resolve(configPath), 'utf8')));
+const privateRoleFilms = config.projectId === 'gamen-mothership-staging';
 if (config.projectId === 'gamen-mothership-staging' && !config.planetAuthority) {
   throw new Error('Integrated staging requires the registered Cloudflare match authority.');
 }
@@ -33,6 +35,7 @@ if (exclusion.problems.length) throw new Error(exclusion.problems.join('\n'));
 const studio = join(root, 'tools/design-studio');
 execFileSync(process.execPath, [join(studio, 'node_modules/vite/bin/vite.js'), 'build'], { cwd: studio, stdio: 'inherit' });
 await cp(join(studio, 'dist/client'), join(output, 'development/design-studio'), { recursive: true });
+if (privateRoleFilms) await installRoleStoryMedia(process.env.MOTHERSHIP_ROLE_FILM_GIT_DIR, output, process.env.MOTHERSHIP_ROLE_FILM_DIR);
 const files = [];
 async function scan(directory) {
   for (const item of await readdir(directory, { withFileTypes: true })) {
@@ -46,6 +49,7 @@ async function scan(directory) {
 }
 await scan(output);
 assertStagingMenuMedia(config.projectId, files);
+if (privateRoleFilms) assertRoleStoryExports(files);
 files.sort((a, b) => a.path.localeCompare(b.path));
 const digest = createHash('sha256').update(JSON.stringify(files)).digest('hex');
 const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
@@ -54,6 +58,7 @@ const release = { kind: 'hosted-playtest-preview', sourceCommit, sourceDirty, pr
   assetManifestVersion: art.manifestVersion, artManifestSha256: art.manifestSha256,
   gameplayPins: art.gameplayPins,
   planetRelease: artReleases.planetRelease,
+  ...(privateRoleFilms ? {privateRoleFilmRelease: roleStoryRelease} : {}),
   ...(config.planetAuthority ? {planetAuthority: config.planetAuthority} : {}),
   bundleSha256: digest, files };
 await writeFile(join(output, 'preview-release.json'), JSON.stringify(release, null, 2) + '\n');
@@ -64,7 +69,8 @@ const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
     { source: '/development/design-studio{,/**}', destination: '/development/design-studio/index.html' },
   ],
   ignore: ['firebase.json', '**/.*', '**/node_modules/**'],
-  headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId, config.planetAuthority) }, ...menuMediaRangeHeaders(files)],
+  headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId, config.planetAuthority, {privateRoleFilms}) },
+    ...menuMediaRangeHeaders(files), ...(privateRoleFilms ? roleStoryRangeHeaders() : [])],
 } };
 await writeFile(join(root, 'dist/firebase-hosting.json'), JSON.stringify(hosting, null, 2) + '\n');
 console.log(JSON.stringify({ ...release, files: files.length, deployment: 'not performed', configFile: 'dist/firebase-hosting.json' }, null, 2));
