@@ -119,6 +119,7 @@ export function restoreBeforeMatchPhoneConnectionFixture(root, destination) {
       for (const [path, entry] of Object.entries({...transport.files, ...transport.inputs})) {
         restore(path, entry.previous.path);
       }
+      for (const path of Object.keys(transport.newVisualInputs ?? {})) rmSync(join(destination, path), {force: true});
       rmSync(join(destination, source), {force: true});
     }
     const lobby = JSON.parse(readFileSync(join(root, MATCH_PHONE_CONNECTION_SOURCE)));

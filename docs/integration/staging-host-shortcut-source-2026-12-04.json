@@ -73,5 +73,11 @@
         "bytes": 37401
       }
     }
+  },
+  "newVisualInputs": {
+    "design/phone-ui/components/host-menu/host-menu.mjs": {
+      "sha256": "fb728ecd086a75dac3e0cf0573a8797685abb14a8a4c2589dbc268e22948aac4",
+      "bytes": 2625
+    }
   }
 }

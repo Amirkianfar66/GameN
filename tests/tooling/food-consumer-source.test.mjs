@@ -76,7 +76,7 @@ test('one hosted build retains both reviewed phone component sets and their exac
       for (const entry of [original, original.previous, ...original.earlier]) assert.ok(history.has(entry.sha256), path);
     }
   }
-  for (const drawing of ['end-scene/arrival-art.mjs', 'ship-travel/ship-art.mjs', 'role-stage/role-card.mjs', 'role-stage/role-card.css']) {
+  for (const drawing of ['end-scene/arrival-art.mjs', 'ship-travel/ship-art.mjs', 'role-stage/role-card.mjs', 'role-stage/role-card.css', 'host-menu/host-menu.mjs']) {
     const path = 'design/phone-ui/components/' + drawing;
     assert.equal(policy.requiredFiles[path], connection.inputs[path].sha256, path);
   }
@@ -97,7 +97,7 @@ test('a changed component, adapter, predecessor, report or registration invalida
     writeFileSync(resolve(folder, path), readFileSync(resolve(root, path)));
   }
   assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
-  for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
+  for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'design/phone-ui/components/host-menu/host-menu.mjs', 'apps/game/hosted/planet/app.mjs',
     'apps/game/src/planet/food.ts', 'infra/firebase/src/planet-runtime.ts', FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE,
     CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE, 'apps/game/hosted/planet/food-render.mjs',
     'apps/game/hosted/planet/pregame-input.mjs', 'apps/game/src/planet/session.ts',

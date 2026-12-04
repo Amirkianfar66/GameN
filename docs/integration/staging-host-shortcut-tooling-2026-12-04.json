@@ -9,12 +9,12 @@
     "apps/game/hosted/planet/shell-input.mjs": "34216dca5fd2f978e16068978f048da4f2a84f519246a7a5e9a293a0d80b2e31",
     "apps/game/hosted/planet/food-app.mjs": "67a10b7399596df084e9a5aad2baded0155c8831cdacd25598c3d4b7ea59a715",
     "apps/game/hosted/planet/food-render.mjs": "a3d5973ff7473b5a408f6149be05757353d806d70bda36b441a7bfcac57638c7",
-    "docs/integration/staging-host-shortcut-source-2026-12-04.json": "d8ff57d76c73cb598e29373de6956bfa624823ad39d5d8c8feb06cf6a8e54ca0",
-    "scripts/match-phone-connection-source.mjs": "7357bfa56f114d4603a74cd1fd082323fac4325cf9fd4a66a94d8d2d106da031"
+    "docs/integration/staging-host-shortcut-source-2026-12-04.json": "10e8ea3cc55048e14c94af87a595f8cda1bd3650a275eee5279de308debe757c",
+    "scripts/match-phone-connection-source.mjs": "2b87c0cebc51023cb490a0b52a7a2c58c675dd871e97656a2e1a823e8c473ce2"
   },
   "buildAssetHashes": {
     "apps/game/hosted/vite.config.mjs": {
-      "scripts/match-phone-connection-source.mjs": "7357bfa56f114d4603a74cd1fd082323fac4325cf9fd4a66a94d8d2d106da031"
+      "scripts/match-phone-connection-source.mjs": "2b87c0cebc51023cb490a0b52a7a2c58c675dd871e97656a2e1a823e8c473ce2"
     }
   },
   "metadataFiles": {

@@ -24,7 +24,7 @@ const LIVE_PHONE_SYNC_SHA256 = '166743d98aef9447a15599a0ed7da263aa879897410a28f5
 export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-match-source-2026-12-04.json';
 const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
 export const HOST_SHORTCUT_SOURCE = 'docs/integration/staging-host-shortcut-source-2026-12-04.json';
-const HOST_SHORTCUT_SHA256 = 'd8ff57d76c73cb598e29373de6956bfa624823ad39d5d8c8feb06cf6a8e54ca0';
+const HOST_SHORTCUT_SHA256 = '10e8ea3cc55048e14c94af87a595f8cda1bd3650a275eee5279de308debe757c';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -78,6 +78,11 @@ function applySourceSupplement(root, record, source, digest, schema, parentDiges
       `Food transport input predecessor differs: ${path}`);
     record.evidence[previous.path] = {sha256: previous.sha256, bytes: previous.bytes};
     record.inputs[path] = current;
+  }
+  for (const [path, entry] of Object.entries(supplement.newVisualInputs ?? {})) {
+    check(path.startsWith('design/phone-ui/components/') && !Object.hasOwn(record.inputs, path),
+      `a new visual input must be a previously unregistered canonical component: ${path}`);
+    record.inputs[path] = entry;
   }
   record.evidence[source] = {bytes: bytes.length, sha256: digest};
   return true;
