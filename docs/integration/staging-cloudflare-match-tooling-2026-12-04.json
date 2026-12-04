@@ -3,8 +3,8 @@
   "status": "technical-source-registration",
   "parentApprovalSha256": "32d01d4d864d3ad99b2ceb680fde8ec94518b1840d486f2af5117396be9b1730",
   "requiredFiles": {
-    "docs/integration/staging-cloudflare-match-source-2026-12-04.json": "be9c0116daa7223a20bb0654107e6f96682901ce6cbd452c4146d34be03b2ed7",
-    "scripts/match-phone-connection-source.mjs": "0b6287f52c286cb50ecd038e43d88fdaf644682b660c82a535ee3ee7b7393b33",
+    "docs/integration/staging-cloudflare-match-source-2026-12-04.json": "9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8",
+    "scripts/match-phone-connection-source.mjs": "53e62a63dd13d62f0f989f97a758949ea12301af2dc835ba64dbd7e50bf70a47",
     "apps/game/src/planet/session.ts": "688faa51dc625752b3fb6317df20b67ae2fabf16ba8b4d3b39cb5867106753f1",
     "apps/game/src/planet/match-delivery.ts": "fc29b0234866ce4feab7e0460d5f41962e0de9423d94c86a47839427ea177656",
     "apps/game/src/browser/hosted-config.ts": "25b12c3a3988f0d5fa287c89115d195a7e4a7d17bd4c3335dbc627298628031e",
@@ -18,7 +18,7 @@
   },
   "buildAssetHashes": {
     "apps/game/hosted/vite.config.mjs": {
-      "scripts/match-phone-connection-source.mjs": "0b6287f52c286cb50ecd038e43d88fdaf644682b660c82a535ee3ee7b7393b33"
+      "scripts/match-phone-connection-source.mjs": "53e62a63dd13d62f0f989f97a758949ea12301af2dc835ba64dbd7e50bf70a47"
     }
   }
 }
