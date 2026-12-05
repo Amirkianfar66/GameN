@@ -1,0 +1,33 @@
+{
+  "schema": "mothership.staging-pregame-release-source/1",
+  "parentSha256": "3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd",
+  "files": {},
+  "inputs": {
+    "design/phone-ui/components/host-room/host-lobby.mjs": {
+      "sha256": "dde8c9d244ceb1d5e45dbbbf12d1a12c1589ad1958549ae7d66cb2063fa5d77b",
+      "bytes": 16527,
+      "previous": {
+        "sha256": "bbe33b0d117551bf84d62f1361643ddde5470063faf10364aabb029a21bbeb32",
+        "bytes": 16527,
+        "path": "docs/integration/match-phone-predecessors/bbe33b0d117551bf84d62f1361643ddde5470063faf10364aabb029a21bbeb32"
+      }
+    },
+    "scripts/prepare-hosted-preview.mjs": {
+      "sha256": "a6268567543004ce81f559c97627ca68477e5387a5cafd106b71ed50b81d5129",
+      "bytes": 6050,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/6f82259fcead00ca081c83a44b627b87adeffd6b1c4140131ecd3d5cbbee3b68",
+        "sha256": "6f82259fcead00ca081c83a44b627b87adeffd6b1c4140131ecd3d5cbbee3b68",
+        "bytes": 5932
+      }
+    }
+  },
+  "reviewedVisualInputs": {
+    "design/phone-ui/components/host-room/host-lobby.mjs": {
+      "release": "host-lobby-0.1.4",
+      "pullRequest": 380,
+      "commit": "62ca8cb5a695dbc433a17734191b93522f02ee4c",
+      "scope": "owner-authorized-staging"
+    }
+  }
+}

@@ -7,7 +7,8 @@ import { build } from 'vite';
 import { createHostedPreviewHeaders } from './hosted-preview-policy.mjs';
 import { assertStagingMenuMedia, menuMediaRangeHeaders } from './pregame-menu-media.mjs';
 import { assertRoleStoryExports, installRoleStoryMedia, roleStoryRangeHeaders, roleStoryRelease } from './role-story-media.mjs';
-import { assertRuntimeArtOutput } from './runtime-art-release.mjs';
+import { installBoardingAtDuskMedia, assertBoardingAtDuskExports } from './boarding-dusk-media.mjs';
+import { assertRuntimeArtOutput, readRuntimeArtRelease, BOARDING_DUSK_ART_VERSION } from './runtime-art-release.mjs';
 import { readHostedArtReleases } from './hosted-art-releases.mjs';
 import { readHostedConfiguration } from '../apps/game/dist/browser/hosted-config.js';
 import { checkProductionExclusion, workspaceOptions } from '../apps/game/scripts/check-production-exclusion.mjs';
@@ -36,6 +37,11 @@ const studio = join(root, 'tools/design-studio');
 execFileSync(process.execPath, [join(studio, 'node_modules/vite/bin/vite.js'), 'build'], { cwd: studio, stdio: 'inherit' });
 await cp(join(studio, 'dist/client'), join(output, 'development/design-studio'), { recursive: true });
 if (privateRoleFilms) await installRoleStoryMedia(process.env.MOTHERSHIP_ROLE_FILM_GIT_DIR, output, process.env.MOTHERSHIP_ROLE_FILM_DIR);
+// Previously created rooms can resume even when the Worker creates rooms on an older art release.
+const boarding = artReleases.planetArt.boardingMedia ??
+  (privateRoleFilms ? readRuntimeArtRelease(root, BOARDING_DUSK_ART_VERSION).boardingMedia : undefined);
+if (boarding) await installBoardingAtDuskMedia(boarding, output,
+  process.env.MOTHERSHIP_BOARDING_GIT_DIR ?? root, process.env.MOTHERSHIP_BOARDING_MEDIA_DIR);
 const files = [];
 async function scan(directory) {
   for (const item of await readdir(directory, { withFileTypes: true })) {
@@ -50,6 +56,7 @@ async function scan(directory) {
 await scan(output);
 assertStagingMenuMedia(config.projectId, files);
 if (privateRoleFilms) assertRoleStoryExports(files);
+if (boarding) assertBoardingAtDuskExports(boarding, files);
 files.sort((a, b) => a.path.localeCompare(b.path));
 const digest = createHash('sha256').update(JSON.stringify(files)).digest('hex');
 const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
@@ -59,10 +66,13 @@ const release = { kind: 'hosted-playtest-preview', sourceCommit, sourceDirty, pr
   gameplayPins: art.gameplayPins,
   planetRelease: artReleases.planetRelease,
   ...(privateRoleFilms ? {privateRoleFilmRelease: roleStoryRelease} : {}),
+  ...(boarding ? {boardingFilmRelease: {film: boarding.film, source: boarding.sourceCommit, directory: boarding.directory,
+    files: boarding.files.length, bytes: boarding.totalBytes, sha256: boarding.sha256}} : {}),
   ...(config.planetAuthority ? {planetAuthority: config.planetAuthority} : {}),
   bundleSha256: digest, files };
 await writeFile(join(output, 'preview-release.json'), JSON.stringify(release, null, 2) + '\n');
 const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
+  ...(privateRoleFilms ? {predeploy: ['node "$RESOURCE_DIR/../../scripts/check-staging-pregame-release.mjs"']} : {}),
   rewrites: [
     { source: '/planet{,/**}', destination: '/planet/index.html' },
     { source: '/development/design-studio/api/**', function: { functionId: 'designStudioApi', region: 'us-central1' } },

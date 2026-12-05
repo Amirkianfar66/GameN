@@ -1,5 +1,7 @@
 # Host setup and lobby: Designer's runtime components
 
+Lobby `host-lobby-0.1.4` puts Bots above Seats in screen and reading order per the [5 December owner decision](../owner-decisions.md#5-december-2026--bots-above-seats-in-the-host-lobby).
+
 **Version:** `host-setup-0.1.2` and `host-lobby-0.1.3` (17 November: each calls the kit's `followTextSize`, below), with `entry-parts-0.3.0`. **Status (17 November 2026):** the interface is approved by the Lead Designer (#287 at `43e71d29`), with the decisions below, and posted on #4 for Frontend. It is built on the kit 0.4.0, now merged to the kit 0.8.0 and shell 0.2.8 (#265 at `0e5a0b8a`), with its preview, probe, agreement with the pack, check and test, as the owner's 16 November decision has each part built without waiting for Frontend (`docs/design/owner-decisions.md`, #280). It is not in the game yet: Integration first admits its files with the kit's graph. It is not a release.
 
 **What it is:** the host's two screens before a match, as sheet 11 draws them. They are #222 items 21 (host setup) and 22 (host lobby), P3. The game imports them as they are, and the preview mounts the same files ([ownership](../../architecture/visual-component-ownership.md)).
@@ -9,8 +11,8 @@
 | State | Drawn |
 | --- | --- |
 | Setup | "Menu" back and "Host"; "New room"; Players: 7, 8, 9, with the team mix under them ("5 Blue · 3 Red · 1 Alien"); "After the room opens": "Players ask to join · You admit each one" and "Bots fill empty seats · Set them in the lobby"; **Open room** at the foot ("Opening…" while it opens) |
-| Lobby | "Leave" back and "Lobby"; the room code card: "Room code", the code, **Copy**, "5 of 9 seats" with its bar; the seats, one row each (the host's "Host", a bot's "Bot" with the bot tile); Bots with − and + ("Up to 4"); **Start character selection** at the foot, with "4 more seats to fill" under it while it is unavailable |
-| Lobby · requests | The same, with "Asking to join · 2" above the seats: a row each, the phone or display tile, the name, "Player phone" or "Shared display", and **Admit** |
+| Lobby | “Leave” and “Lobby”, then the room code card with **Copy**, the seat count and its bar. **Bots** has the − and + controls and “Up to 4”. **Seats** lists each occupant below Bots. **Start character selection** sits at the foot with the reason when unavailable. |
+| Lobby · requests | “Asking to join · 2” appears between the room code card and Bots. Each row gives the device, name and **Admit**. |
 | Copied | Copy turns to "✓ Copied", and the "✓ Copied" toast shows 10 px under the nav bar |
 | Full | Every seat filled (people and bots), Start available; + refused at the most bots, keeping its look as the sheet draws it (decision 5) |
 | Around the sheet | Setup with 7; Opening…; a failed opening (decision 2); the lobby offline (decision 4); setup and the lobby with the Largest text |

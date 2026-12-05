@@ -1,0 +1,17 @@
+{
+  "schema": "mothership.staging-pregame-release-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "7bd8af7a2b3253948cdb26e2f9013ee9df0a656ec420adc4b6300f98b97d1df3",
+  "requiredFiles": {
+    "docs/integration/staging-pregame-release-source-2026-12-05.json": "001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258",
+    "scripts/match-phone-connection-source.mjs": "19851435c69faffbdc2f7dcccc4088b4612c627f09b9e6c13a6deb83fa505cf0",
+    "design/phone-ui/components/host-room/host-lobby.mjs": "dde8c9d244ceb1d5e45dbbbf12d1a12c1589ad1958549ae7d66cb2063fa5d77b",
+    "scripts/prepare-hosted-preview.mjs": "a6268567543004ce81f559c97627ca68477e5387a5cafd106b71ed50b81d5129",
+    "scripts/check-staging-pregame-release.mjs": "4bc54e5e8622eab0c958d197827844b41427eb741a3ad26e13d5fcdef74067b2"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "19851435c69faffbdc2f7dcccc4088b4612c627f09b9e6c13a6deb83fa505cf0"
+    }
+  }
+}

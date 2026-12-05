@@ -1,6 +1,6 @@
 # Cloudflare match authority
 
-The staging gateway resolves a verified Firebase UID and the Durable Object before calling this module. Bind one SQLite-backed object per room code. New rooms in the private role-film release use the canonical Planet Food engine, design-0.10.0, and setup flow 4. The saved setup flow determines the schedule when reopening a room.
+The staging gateway resolves a verified Firebase UID and the Durable Object before calling this module. Bind one SQLite-backed object per room code. New rooms use the canonical Planet Food engine and setup flow 4. `NEW_MATCH_ART_VERSION` selects the art recorded when the room is created. The `design-0.10.1` release adds Boarding at Dusk. To restore the previous boarding for new rooms, select `design-0.10.0` on this compatible Worker and keep both films in Hosting. Reopening a room uses its saved release and schedule.
 
 Build the shared workspace before bundling this module. The direct Planet service entry point in `services/game-api/dist/planet-game.js` and the engine and contract imports are portable JavaScript. The Firebase package barrel has separate Firebase and Node dependencies.
 

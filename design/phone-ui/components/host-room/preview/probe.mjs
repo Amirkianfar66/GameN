@@ -115,12 +115,15 @@ export async function runHostRoomProbe({ sizes, lobbyOf, REQUESTS, COUNTS }) {
       return { ok: busy.label === SETUP_WORDS.opening && busy.busy === 'true' && busy.taps === 0 && error.words === 'The room did not open. Try again.' && error.role === 'alert' && error.first && error.gone, seen };
     });
 
-    await check('lobby: the code card, the seats, the bots and Start with Frontend’s reason under it; each tap reports', async () => {
+    await check('lobby: join requests precede Bots, Bots precedes Seats and Start follows the seats', async () => {
       const m = mountLobby({ ...lobbyOf({ requests: REQUESTS }) });
+      const [requests, bots, seats] = m.qa('.ms-k-list');
       const seen = { code: words(m.q('.ms-ep-code')), codeName: m.q('.ms-ep-code').getAttribute('aria-label'), copy: words(m.q('.ms-ep-copy')),
         seats: words(m.q('.ms-ep-code-seats')), bar: m.q('.ms-ep-progress i').style.width, asking: m.qa('.ms-k-group-label')[0].textContent,
-        requests: m.qa('.ms-k-list')[0].children.length, members: m.qa('.ms-k-list')[1].children.length, host: words(m.qa('.ms-k-list')[1].firstElementChild),
-        bots: words(m.q('.ms-k-list:last-of-type .ms-k-row-main')), startRefused: refused(m.q('.ms-hl-start')), startNote: words(m.q('.ms-ep-foot .ms-k-group-note')), startWhy: describedBy(m.q('.ms-hl-start')) };
+        groups: m.qa('.ms-k-group-label').map(n => n.textContent),
+        botsAboveSeats: bots.getBoundingClientRect().bottom <= seats.getBoundingClientRect().top,
+        requests: requests.children.length, members: seats.children.length, host: words(seats.firstElementChild),
+        bots: words(bots.querySelector('.ms-k-row-main')), startRefused: refused(m.q('.ms-hl-start')), startNote: words(m.q('.ms-ep-foot .ms-k-group-note')), startWhy: describedBy(m.q('.ms-hl-start')) };
       tap(m.q('.ms-ep-back')); tap(m.q('.ms-ep-copy')); tap(m.q('[data-intent="admit"][data-value="adm-table"]')); tap(stepperButtons(m)[1]); tap(m.q('.ms-hl-start'));
       m.s.update(lobbyOf({ humans: 6, bots: 3 }));
       tap(m.q('.ms-hl-start')); tap(stepperButtons(m)[0]);
@@ -128,6 +131,7 @@ export async function runHostRoomProbe({ sizes, lobbyOf, REQUESTS, COUNTS }) {
       seen.startNoteAfter = m.q('.ms-ep-foot .ms-k-group-note').hidden;
       m.s.dispose();
       return { ok: seen.code === 'K7Q2XM' && seen.codeName === 'Room code K 7 Q 2 X M' && seen.copy === 'Copy' && seen.seats === '5 of 9 seats' && seen.bar.startsWith('55.5')
+        && JSON.stringify(seen.groups) === '["Asking to join · 2","Bots","Seats"]' && seen.botsAboveSeats
         && seen.asking === 'Asking to join · 2' && seen.requests === 2 && seen.members === 5 && seen.host === '1 Ava Host' && seen.bots === 'Bots Up to 4'
         && seen.startRefused && seen.startNote === '4 more seats to fill' && seen.startWhy === '4 more seats to fill' && seen.startNoteAfter
         && JSON.stringify(seen.taps) === '[["onLeave"],["onCopy"],["onAdmit","adm-table"],["onBots",1],["onStart"],["onBots",2]]', seen };

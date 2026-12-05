@@ -25,6 +25,12 @@ export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-matc
 const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
 export const ROLE_STORY_SOURCE = 'docs/integration/staging-private-role-stories-source-2026-12-04.json';
 const ROLE_STORY_SHA256 = '2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125';
+export const BOARDING_DUSK_SOURCE = 'docs/integration/boarding-at-dusk-consumer.json';
+const BOARDING_DUSK_SHA256 = '5d70d2a93968871a6ecfe4401d2d8083e22a6fe1904ba1be289e7396f89a77e3';
+export const SELECTION_TIMING_SOURCE = 'docs/integration/boarding-dusk-character-selection-20s-source-2026-12-05.json';
+const SELECTION_TIMING_SHA256 = '3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd';
+export const STAGING_PREGAME_SOURCE = 'docs/integration/staging-pregame-release-source-2026-12-05.json';
+const STAGING_PREGAME_SHA256 = '001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -78,6 +84,11 @@ function applySourceSupplement(root, record, source, digest, schema, parentDiges
       `Food transport input predecessor differs: ${path}`);
     record.evidence[previous.path] = {sha256: previous.sha256, bytes: previous.bytes};
     record.inputs[path] = current;
+    const review = supplement.reviewedVisualInputs?.[path];
+    if (review) {
+      check(prior && path.startsWith('design/phone-ui/components/'), 'visual successor must have a canonical predecessor');
+      record.reviewedVisualInputs[path] = {...review, previous: record.reviewedVisualInputs[path]?.previous ?? prior, current};
+    }
   }
   record.evidence[source] = {bytes: bytes.length, sha256: digest};
   return true;
@@ -137,6 +148,21 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, CLOUDFLARE_MATCH_SOURCE), 'Private role stories require the Cloudflare match registration');
       applySourceSupplement(root, record, ROLE_STORY_SOURCE, ROLE_STORY_SHA256,
         'mothership.private-role-stories-source/1', CLOUDFLARE_MATCH_SHA256);
+    }
+    if (exists(root, BOARDING_DUSK_SOURCE)) {
+      check(exists(root, ROLE_STORY_SOURCE), 'Boarding at Dusk requires the private role stories registration');
+      applySourceSupplement(root, record, BOARDING_DUSK_SOURCE, BOARDING_DUSK_SHA256,
+        'mothership.boarding-at-dusk-source/1', ROLE_STORY_SHA256);
+    }
+    if (exists(root, SELECTION_TIMING_SOURCE)) {
+      check(exists(root, BOARDING_DUSK_SOURCE), 'Character selection timing requires its parent registration');
+      applySourceSupplement(root, record, SELECTION_TIMING_SOURCE, SELECTION_TIMING_SHA256,
+        'mothership.boarding-dusk-character-selection-20s-source/1', BOARDING_DUSK_SHA256);
+    }
+    if (exists(root, STAGING_PREGAME_SOURCE)) {
+      check(exists(root, SELECTION_TIMING_SOURCE), 'The host lobby requires its parent release');
+      applySourceSupplement(root, record, STAGING_PREGAME_SOURCE, STAGING_PREGAME_SHA256,
+        'mothership.staging-pregame-release-source/1', SELECTION_TIMING_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

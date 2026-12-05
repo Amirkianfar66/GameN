@@ -1,0 +1,14 @@
+{
+  "schema": "mothership.boarding-dusk-character-selection-20s-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "1ed0d8829b8e83b9b1894ea500b1826ea2e7e7137587a3963bb3639b7686521f",
+  "requiredFiles": {
+    "docs/integration/boarding-dusk-character-selection-20s-source-2026-12-05.json": "3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd",
+    "scripts/match-phone-connection-source.mjs": "6e90c60509f85ca7636bcd01bbd40a534d19fc56d6863ab5b2c97020558e4054"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "6e90c60509f85ca7636bcd01bbd40a534d19fc56d6863ab5b2c97020558e4054"
+    }
+  }
+}

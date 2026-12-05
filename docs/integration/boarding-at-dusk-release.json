@@ -1,0 +1,23 @@
+{
+  "schema": "mothership.boarding-art-extension/1",
+  "manifestVersion": "design-0.10.1",
+  "film": "boarding-at-dusk-1.0.0",
+  "parent": {
+    "version": "design-0.10.0",
+    "sha256": "67de0840002e980262d15d6e5df38fff36ab5004b07ebfff178d62cc8a3bdd49"
+  },
+  "sourceArt": "033521416e81dcaa8fbcd0cee37928907cc30ed4",
+  "sourceCommit": "79d8e3a0cc02b67e23a900e8350d4ec05f6f7aa1",
+  "player": {
+    "design/boarding-night-passage/runtime/assets.mjs": "85e58a17a9d18adddc146cba49bf23adadc00be91754c82fb22a5a9db4ce0578",
+    "design/boarding-night-passage/runtime/media-spec.mjs": "bcf5a571a41c4468e3e307f4af131eee6e11ae0b97ca968072c25b0550a1965b",
+    "design/boarding-night-passage/runtime/player.css": "26553e1c15754d8d7ccbae7a5dcca3e9fc42eec3f7cdd9a6e061889f5fc1f3f5",
+    "design/boarding-night-passage/runtime/player.mjs": "0737c6b6cbefd553d9abb4943a2c2f7b0758a78a9f169211a9b5d33598e2abc0",
+    "design/boarding-night-passage/source/lighting.mjs": "1273fa0b684640bf9bb35607663dd80107f1eb7c518aee112985b808e989956b",
+    "design/boarding-night-passage/source/scene.mjs": "c684dbf3a9d53320e92458002a5624e5e75799ad5e8e79ff01ad7eb0d8c34a54"
+  },
+  "inventory": {
+    "path": "design/boarding-night-passage/runtime/release.json",
+    "sha256": "0e573100324ab7f99f9a56e45ec6e2cdb4302217c1ec14b6d3c971585a3f1aff"
+  }
+}
