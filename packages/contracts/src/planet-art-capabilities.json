@@ -22,5 +22,9 @@
   "design-0.10.0": {
     "parent": "design-0.9.0",
     "capabilities": {"libraryArt": true, "crewDrawing": true, "roleFilms": true, "boardingFilm": true, "food": true, "roleFilmSetupFlows": [3, 4], "boardingSetupFlows": [3, 4], "roomDrawing": "room-drawing-1.0.0"}
+  },
+  "design-0.10.1": {
+    "parent": "design-0.10.0",
+    "capabilities": {"libraryArt": true, "crewDrawing": true, "roleFilms": true, "boardingFilm": true, "food": true, "roleFilmSetupFlows": [4], "boardingSetupFlows": [4], "roomDrawing": "room-drawing-1.0.0", "boardingFilmRelease": "boarding-at-dusk-1.0.0"}
   }
 }

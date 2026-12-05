@@ -3,7 +3,7 @@ import {FoodTaskCommandRequestSchema,FoodTaskPublicViewSchema,FoodTaskPlayerView
 import {z} from 'zod';
 import {IdentifierSchema,SeatIdSchema,TimestampSchema} from './protocol.js';
 import {CrewCharacterIdSchema,CrewDisplayNameSchema} from './lobby-identity.js';
-import {PlanetCommandRequestSchema,PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRoleSchema,PlanetFactionSchema,PLANET_FOOD_TASK_PINS} from './planet-game.js';
+import {PlanetCommandRequestSchema,PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRoleSchema,PlanetFactionSchema,PLANET_FOOD_TASK_PINS,PLANET_BOARDING_DUSK_ART_VERSION} from './planet-game.js';
 import type {PlanetRole} from './planet-game.js';
 
 const requestId={requestId:IdentifierSchema};
@@ -122,6 +122,8 @@ export const PlanetSessionSnapshotSchema=z.strictObject({
 }).superRefine((value,ctx)=>{
   const denied=value.admission!==null&&value.admission.status!=='admitted';
   const privateFilmFlow=value.setupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION;
+  if(value.versions.assetManifestVersion===PLANET_BOARDING_DUSK_ART_VERSION&&!privateFilmFlow)
+    ctx.addIssue({code:'custom',path:['setupFlowVersion'],message:'Boarding at Dusk requires the private film setup'});
   if(privateFilmFlow&&!planetCanPlayFilm(value.versions,value.setupFlowVersion,'role'))
     ctx.addIssue({code:'custom',path:['setupFlowVersion'],message:'Private film setup requires its exact Planet release tuple'});
   const timedReading=planetTimedReadingDurations(value.setupFlowVersion);
