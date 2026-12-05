@@ -258,9 +258,9 @@ export function readDrawingPolicy(root) {
   const timing = applyToolingSupplement(root, policy, SELECTION_TIMING_TOOLING, SELECTION_TIMING_TOOLING_SHA256,
     BOARDING_DUSK_TOOLING_SHA256, 'mothership.boarding-dusk-character-selection-20s-tooling/1');
   if (timing && !dusk) throw Error('Character selection timing requires its parent tooling');
-  const pregame = applyToolingSupplement(root, policy, STAGING_PREGAME_TOOLING, STAGING_PREGAME_TOOLING_SHA256,
+  const stagedPregame = applyToolingSupplement(root, policy, STAGING_PREGAME_TOOLING, STAGING_PREGAME_TOOLING_SHA256,
     SELECTION_TIMING_TOOLING_SHA256, 'mothership.staging-pregame-release-tooling/1');
-  if (pregame && (!timing || !titleFit)) throw Error('The staging lobby requires the combined timing, boarding and role title release');
+  if (stagedPregame && (!timing || !titleFit)) throw Error('The staging lobby requires the combined timing, boarding and role title release');
   return policy;
 }
 
