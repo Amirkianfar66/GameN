@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PlanetSessionSnapshotSchema, planetBoardingFilmRelease, PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION } from '@mothership/contracts';
+import {
+  PlanetSessionSnapshotSchema, planetBoardingFilmRelease, PLANET_ROOM_DRAWING_ART_VERSION,
+  PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION,
+} from '@mothership/contracts';
 import { makeRoleReadingFixture } from './role-reading-fixture.mjs';
 
 const hasFilm = snapshot => Object.hasOwn(snapshot, 'privateRoleFilm');
@@ -57,8 +60,10 @@ async function setupRoom(fixture, count, { seatedHost = true } = {}) {
   const display = await admit('display-' + count, 'Table', { display: true });
   const pending = await admit('pending-' + count, 'Pending', { approve: false });
 
-  success(await host.call({ operation: 'beginSetup', requestId: 'choose' }));
+  const started = await host.call({ operation: 'beginSetup', requestId: 'choose' });
+  success(started);
   const choosing = await host.view(view => view.status === 'choosing');
+  assert.equal(choosing.setup.endsAt - started.serverTimeMs, choosing.setupFlowVersion === 3 ? 30_000 : 20_000);
   assert.equal(choosing.privateRole, null);
   assert.equal(hasFilm(choosing), false);
   for (const { peer, seatId, characterId } of players) {
@@ -185,7 +190,8 @@ test('real Worker 7/8/9-player sockets expose only the own authorized film durin
     for (const person of players.slice(1)) success(await ready(person.peer, 'ready-at-cutoff'));
     const boarding = await host.view(view => view.status === 'boarding');
     deniedFilm(boarding);
-    assert.equal(planetBoardingFilmRelease(boarding.versions, boarding.setupFlowVersion), 'boarding-at-dusk-1.0.0');
+    assert.equal(boarding.versions.assetManifestVersion, PLANET_BOARDING_LAST_LIGHT_ART_VERSION);
+    assert.equal(planetBoardingFilmRelease(boarding.versions, boarding.setupFlowVersion), 'boarding-at-last-light-1.0.0');
     assert.equal(boarding.setup.endsAt - boarding.setup.startedAt, 10_000);
     const cast = view => view.members.map(({seatId, characterId}) => ({seatId, characterId}));
     assert.equal(cast(boarding)[0].characterId, 'c9');
@@ -235,22 +241,29 @@ test('a saved flow-3 reading remains flow 3 through real socket recovery with fl
   assert.equal((await current(fresh)).setupFlowVersion, 4);
 });
 
-test('a saved private-story room retains its old boarding after a Worker restart and a fresh room selects Dusk',
-  { timeout: 30_000 }, async t => {
-  const fixture = await makeRoleReadingFixture(t, 'oldBoarding');
-  const {room, reading, players, host} = await setupRoom(fixture, 7);
-  await fixture.advance(room, reading.setup.endsAt);
-  for (const person of players) success(await ready(person.peer, 'ready-original'));
-  const before = await host.view(view => view.status === 'boarding');
-  assert.equal(before.versions.assetManifestVersion, PLANET_ROOM_DRAWING_ART_VERSION);
-  assert.equal(planetBoardingFilmRelease(before.versions, before.setupFlowVersion), null);
-  await fixture.restart();
-  const after = await current(await fixture.connect('role-host-7', room));
-  assert.deepEqual(after, before);
-  const created = await fixture.post('role-host-7', '/v1/request', {
-    operation: 'create', requestId: 'fresh-boarding', playerCount: 7, hostPlayerName: 'Host',
+for (const [profile, savedArt, savedFilm] of [
+  ['oldBoarding', PLANET_ROOM_DRAWING_ART_VERSION, null],
+  ['dusk', PLANET_BOARDING_DUSK_ART_VERSION, 'boarding-at-dusk-1.0.0'],
+  ['current', PLANET_BOARDING_LAST_LIGHT_ART_VERSION, 'boarding-at-last-light-1.0.0'],
+]) {
+  test(`reopening a ${savedArt} room preserves boarding and fresh staging rooms select Last Light`,
+    { timeout: 30_000 }, async t => {
+    const fixture = await makeRoleReadingFixture(t, profile);
+    const {room, reading, players, host} = await setupRoom(fixture, 7);
+    await fixture.advance(room, reading.setup.endsAt);
+    for (const person of players) success(await ready(person.peer, 'ready-original'));
+    const before = await host.view(view => view.status === 'boarding');
+    assert.equal(before.versions.assetManifestVersion, savedArt);
+    assert.equal(planetBoardingFilmRelease(before.versions, before.setupFlowVersion), savedFilm);
+    await fixture.restart();
+    const after = await current(await fixture.connect('role-host-7', room));
+    assert.deepEqual(after, before);
+    const created = await fixture.post('role-host-7', '/v1/request', {
+      operation: 'create', requestId: 'fresh-boarding', playerCount: 7, hostPlayerName: 'Host',
+    });
+    const next = await current(await fixture.connect('role-host-7', success(created.body)));
+    assert.equal(next.versions.assetManifestVersion, PLANET_BOARDING_LAST_LIGHT_ART_VERSION);
+    assert.equal(planetBoardingFilmRelease(next.versions, next.setupFlowVersion), 'boarding-at-last-light-1.0.0');
+    assert.equal(PlanetSessionSnapshotSchema.safeParse({...next, setupFlowVersion:3}).success, false);
   });
-  const next = await current(await fixture.connect('role-host-7', success(created.body)));
-  assert.equal(next.versions.assetManifestVersion, PLANET_BOARDING_DUSK_ART_VERSION);
-  assert.equal(planetBoardingFilmRelease(next.versions, next.setupFlowVersion), 'boarding-at-dusk-1.0.0');
-});
+}

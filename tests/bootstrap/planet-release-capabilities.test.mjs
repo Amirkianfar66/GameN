@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {PLANET_ART_RELEASES, PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS,
   PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS,
-  PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PlanetVersionsSchema,
+  PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION, PlanetVersionsSchema,
   resolvePlanetReleaseCapabilities as resolve, planetCanPlayFilm, planetBoardingFilmRelease} from '../../packages/contracts/dist/index.js';
 
 const profiles = [PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS,
   PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS];
+const roomArt = [PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION];
 test('Planet presentation admits only exact gameplay and art pairs', () => {
   let accepted = 0;
   for (const [i, pins] of profiles.entries()) for (let art = 5; art <= 10; art++) {
@@ -63,7 +64,7 @@ test('room drawing inherits Food presentation and only its exact tuple admits th
     roleFilmSetupFlows:[3,4], boardingSetupFlows:[3,4]});
   for (const [art, release] of Object.entries(PLANET_ART_RELEASES)) {
     assert.equal(Object.hasOwn(release.capabilities, 'roomDrawing'),
-      [PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION].includes(art));
+      roomArt.includes(art));
   }
   for (const kind of ['role', 'boarding']) {
     for (const flow of [undefined, null, 1, 2, 3, 4, '4', 5]) {
@@ -72,25 +73,32 @@ test('room drawing inherits Food presentation and only its exact tuple admits th
     for (const [art, release] of Object.entries(PLANET_ART_RELEASES))
       for (const pins of release.pins)
         assert.equal(planetCanPlayFilm({...pins,assetManifestVersion:art}, 4, kind),
-          [PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION].includes(art));
+          roomArt.includes(art));
     for (const key of Object.keys(versions))
       assert.equal(planetCanPlayFilm({...versions,[key]:key==='protocolVersion'?2:'unknown'}, 4, kind), false);
   }
 });
 
-test('Boarding at Dusk selects only the new saved release and preserves private stories and the public room art', () => {
-  const previous = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION};
-  const next = {...previous, assetManifestVersion: PLANET_BOARDING_DUSK_ART_VERSION};
-  assert.equal(PLANET_ART_RELEASES[next.assetManifestVersion].parent, previous.assetManifestVersion);
-  assert.deepEqual(resolve(next), {...resolve(previous), roleFilmSetupFlows:[4], boardingSetupFlows:[4], boardingFilmRelease:'boarding-at-dusk-1.0.0'});
-  assert.equal(planetBoardingFilmRelease(next, 4), 'boarding-at-dusk-1.0.0');
-  assert.equal(planetCanPlayFilm(next, 4, 'role'), true);
-  for (const flow of [undefined, null, 2, 3, 5, '4']) assert.equal(planetBoardingFilmRelease(next, flow), null);
-  for (const art of Object.keys(PLANET_ART_RELEASES).filter(v => v !== next.assetManifestVersion))
-    assert.equal(planetBoardingFilmRelease({...previous, assetManifestVersion: art}, 4), null);
-  for (const pins of profiles.filter(p => p !== PLANET_FOOD_TASK_PINS)) {
-    const invalid = {...pins, assetManifestVersion: next.assetManifestVersion};
-    assert.equal(PlanetVersionsSchema.safeParse(invalid).success, false);
-    assert.equal(planetBoardingFilmRelease(invalid, 4), null);
+test('boarding selects the film of the saved release and preserves its inherited capabilities', () => {
+  const films = new Map([
+    [PLANET_BOARDING_DUSK_ART_VERSION, 'boarding-at-dusk-1.0.0'],
+    [PLANET_BOARDING_LAST_LIGHT_ART_VERSION, 'boarding-at-last-light-1.0.0'],
+  ]);
+  let previous = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION};
+  for (const [art, film] of films) {
+    const next = {...previous, assetManifestVersion: art};
+    assert.equal(PLANET_ART_RELEASES[art].parent, previous.assetManifestVersion);
+    assert.deepEqual(resolve(next), {...resolve(previous), roleFilmSetupFlows:[4], boardingSetupFlows:[4], boardingFilmRelease:film});
+    assert.equal(planetCanPlayFilm(next, 4, 'role'), true);
+    for (const flow of [undefined, null, 1, 2, 3, 5, '4']) assert.equal(planetBoardingFilmRelease(next, flow), null);
+    for (const pins of profiles.filter(p => p !== PLANET_FOOD_TASK_PINS)) {
+      const invalid = {...pins, assetManifestVersion: art};
+      assert.equal(PlanetVersionsSchema.safeParse(invalid).success, false);
+      assert.equal(planetBoardingFilmRelease(invalid, 4), null);
+    }
+    previous = next;
+  }
+  for (const art of [...Object.keys(PLANET_ART_RELEASES), 'design-0.10.3']) {
+    assert.equal(planetBoardingFilmRelease({...PLANET_FOOD_TASK_PINS, assetManifestVersion: art}, 4), films.get(art) ?? null);
   }
 });

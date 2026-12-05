@@ -30,8 +30,32 @@ export function mountLobbyMusic(root, session, soundtrack) {
   let suspended = false;
   let disposed = false;
   let unlocked = false;
+  let preparedMix = null;
   const videos = new Map();
   const now = () => win.performance.now();
+
+  function releasePreparedMix() {
+    if (!preparedMix) return;
+    preparedMix.controller.abort();
+    if (preparedMix.url) win.URL.revokeObjectURL(preparedMix.url);
+    preparedMix = null;
+  }
+
+  // Only the authorized, public cast warmup selects this track. Fetching bytes during
+  // the reading interval opens no player. The existing unlocked element owns playback.
+  function prepareBoarding(source) {
+    const model = session.getModel();
+    if (preparedMix && preparedMix.source === source && preparedMix.match === model.matchId) return;
+    releasePreparedMix();
+    if (!source || !enabled || disposed || suspended || model.connection !== 'live'
+      || model.status !== 'reading' || model.uncertain || !win.fetch || !win.URL?.createObjectURL) return;
+    const pending = {source, match: model.matchId, controller: new AbortController(), url: null};
+    preparedMix = pending;
+    void win.fetch(source, {signal: pending.controller.signal, credentials: 'same-origin', priority: 'high'})
+      .then(response => response.ok ? response.blob() : null)
+      .then(blob => { if (blob?.size && preparedMix === pending) pending.url = win.URL.createObjectURL(blob); })
+      .catch(() => { /* The original same-origin URL is still playable. */ });
+  }
 
   function canPlay() {
     if (!cue || disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible' || !doc.hasFocus()) return false;
@@ -42,7 +66,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
     if (model.connection !== 'live' || model.uncertain || cue.match !== model.matchId) return false;
     if (cue.name === 'menu') return model.status === 'lobby' || model.status === null;
     if (cue.name === 'role' || cue.name === 'legacy-role') return model.status === 'reading' && !!model.selfSeatId;
-    if (cue.name === 'boarding') return model.status === 'boarding';
+    if (cue.name === 'boarding' || cue.name === 'last-light') return model.status === 'boarding';
     return model.status === 'running' || model.status === 'finished';
   }
 
@@ -60,8 +84,10 @@ export function mountLobbyMusic(root, session, soundtrack) {
   function align(force = false) {
     if (!cue || audio.readyState < 1 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
     const at = now();
-    const target = ((cue.elapsed + Math.max(0, at - cue.at)) / 1000) % audio.duration;
-    if ((force || at - lastSeek >= 500) && Math.abs(audio.currentTime - target) > (force ? .08 : .35)) {
+    const seconds = (cue.elapsed + Math.max(0, at - cue.at)) / 1000;
+    const target = audio.loop ? seconds % audio.duration : Math.min(seconds, audio.duration);
+    const tolerance = audio.loop ? (force ? .08 : .35) : (force ? .035 : .09);
+    if ((force || at - lastSeek >= 500) && Math.abs(audio.currentTime - target) > tolerance) {
       try { audio.currentTime = target; lastSeek = at; } catch { /* Retry after metadata or the next frame. */ }
     }
   }
@@ -74,7 +100,16 @@ export function mountLobbyMusic(root, session, soundtrack) {
     const request = ++attempt;
     playback = 'starting';
     audio.muted = false;
-    if (!audio.hasAttribute('src')) audio.src = soundtrack;
+    if (!audio.hasAttribute('src')) {
+      audio.dataset.lobbyMusic = cue.name === 'last-light' ? 'boarding-at-last-light' : 'cold-wake';
+      audio.loop = cue.name !== 'last-light';
+      audio.src = cue.name === 'last-light' && preparedMix?.source === cue.source && preparedMix.match === cue.match
+        ? preparedMix.url ?? cue.source : cue.source;
+      // Seek before the first sound as well as after metadata on browsers that defer it.
+      if (!audio.loop && cue.elapsed > 0) {
+        try { audio.currentTime = cue.elapsed / 1000; } catch { /* Metadata will restore it. */ }
+      }
+    }
     if (!audio.parentNode) doc.body.append(audio);
     align(true);
     let started;
@@ -86,19 +121,20 @@ export function mountLobbyMusic(root, session, soundtrack) {
 
   // Each painter reports its own elapsed time. A competing or late teardown can only
   // stop its own cue. Quiet screens have no cue and never request an audio source.
-  function frame(name, elapsed) {
+  function frame(name, elapsed, filmMix) {
     if (disposed) return;
-    if (!Number.isFinite(elapsed) || elapsed < 0) {
+    const source = name === 'last-light' ? filmMix : soundtrack;
+    if (!Number.isFinite(elapsed) || elapsed < 0 || !source) {
       if (cue?.name === name) { cue = null; stop(); }
       return;
     }
     // One foreground film can cover a board vignette. Let the visible film finish before
     // resuming a still-visible vignette at its own current point.
     if (name === 'board-vignette' && cue?.name === 'public-movie') return;
-    if (cue?.name !== name) {
+    if (cue?.name !== name || cue.source !== source) {
       stop(); lastSeek = -Infinity;
       authority = session.getModel();
-      cue = {name, elapsed, at: now(), match: authority.matchId};
+      cue = {name, source, elapsed, at: now(), match: authority.matchId};
     } else { cue.elapsed = elapsed; cue.at = now(); }
     if (!canPlay()) { cue = null; stop(); return; }
     play();
@@ -141,7 +177,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
   function setEnabled(next) {
     enabled = next;
     button.setAttribute('aria-pressed', String(enabled));
-    if (!enabled) stop();
+    if (!enabled) { stop(); releasePreparedMix(); }
   }
 
   button.addEventListener('click', () => {
@@ -179,11 +215,16 @@ export function mountLobbyMusic(root, session, soundtrack) {
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
     gesture();
   }
-  const suspend = () => { suspended = true; cue = null; stop(); };
+  const suspend = () => { suspended = true; cue = null; stop(); releasePreparedMix(); };
   const resume = () => { suspended = false; play(); };
   const onVisibility = () => { if (doc.visibilityState === 'visible') resume(); else suspend(); };
   const restorePosition = () => align(true);
-  const onError = () => { if (audio.error && audio.hasAttribute('src')) stop('blocked'); };
+  const onError = () => {
+    if (!audio.error || !audio.hasAttribute('src')) return;
+    if (preparedMix?.url && audio.getAttribute('src') === preparedMix.url) {
+      stop(); releasePreparedMix(); play();
+    } else stop('blocked');
+  };
   const onPause = () => { if (audio.paused && playback === 'playing') stop('blocked'); };
   doc.addEventListener('touchend', resumeOnGesture, { capture: true, passive: true });
   doc.addEventListener('click', resumeOnGesture, true);
@@ -199,11 +240,13 @@ export function mountLobbyMusic(root, session, soundtrack) {
   audio.addEventListener('pause', onPause);
 
   return {
-    frame, video,
+    frame, video, prepareBoarding,
     sync() {
       authority = session.getModel();
       if (!canPlay()) { cue = null; if (audio.hasAttribute('src') && playback !== 'priming') stop(); }
       else play();
+      if (preparedMix && (preparedMix.match !== authority.matchId || authority.connection !== 'live' || authority.uncertain
+        || !['reading', 'boarding'].includes(authority.status))) releasePreparedMix();
 
       const page = root.querySelector('.planet-pregame-host');
       const slot = page?.querySelector(page.dataset.screen === 'menu' ? '.ms-mm-settings' : '.ms-ep-nav-spacer');
@@ -223,6 +266,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
       disposed = true;
       cue = null;
       stop();
+      releasePreparedMix();
       button.remove();
       doc.removeEventListener('touchend', resumeOnGesture, true);
       doc.removeEventListener('click', resumeOnGesture, true);

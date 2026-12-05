@@ -1,6 +1,7 @@
 import {
   PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS, PLANET_PHONE_OFFER_PINS,
-  PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS, PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PlanetVersionsSchema,
+  PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS, PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION,
+  PLANET_BOARDING_LAST_LIGHT_ART_VERSION, PlanetVersionsSchema,
 } from './planet-game.js';
 import capabilityData from './planet-art-capabilities.json' with {type: 'json'};
 
@@ -10,7 +11,7 @@ export interface PlanetReleaseCapabilities {
   readonly crewDrawing: boolean;
   readonly roleFilms: boolean;
   readonly boardingFilm: boolean;
-  readonly boardingFilmRelease?: 'boarding-at-dusk-1.0.0';
+  readonly boardingFilmRelease?: 'boarding-at-dusk-1.0.0' | 'boarding-at-last-light-1.0.0';
   readonly food: boolean;
   readonly roomDrawing?: 'room-drawing-1.0.0';
   readonly roleFilmSetupFlows: readonly (2 | 3 | 4 | null)[];
@@ -34,6 +35,7 @@ const pins: Record<keyof typeof capabilityData, readonly Pins[]> = {
   'design-0.9.0': food,
   [PLANET_ROOM_DRAWING_ART_VERSION]: food,
   [PLANET_BOARDING_DUSK_ART_VERSION]: food,
+  [PLANET_BOARDING_LAST_LIGHT_ART_VERSION]: food,
 };
 
 function flow(value: number | null): 2 | 3 | 4 | null {
@@ -50,7 +52,8 @@ export const PLANET_ART_RELEASES: Readonly<Record<string, ArtRelease>> = Object.
   Object.entries(capabilityData).map(([version, entry]) => {
     const {roomDrawing, boardingFilmRelease, ...capabilities} = {roomDrawing: undefined, boardingFilmRelease: undefined, ...entry.capabilities};
     if (roomDrawing !== undefined && roomDrawing !== 'room-drawing-1.0.0') throw Error('Unregistered room drawing');
-    if (boardingFilmRelease !== undefined && boardingFilmRelease !== 'boarding-at-dusk-1.0.0') throw Error('Unregistered boarding film');
+    if (boardingFilmRelease !== undefined && boardingFilmRelease !== 'boarding-at-dusk-1.0.0'
+      && boardingFilmRelease !== 'boarding-at-last-light-1.0.0') throw Error('Unregistered boarding film');
     return [version, Object.freeze({
       parent: entry.parent,
       pins: pins[version as keyof typeof capabilityData],

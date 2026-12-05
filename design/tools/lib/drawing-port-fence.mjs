@@ -52,6 +52,8 @@ export const ANIMATION_MUSIC_TOOLING = 'docs/integration/staging-animation-music
 const ANIMATION_MUSIC_TOOLING_SHA256 = 'df3baca5171c26bfe9fa69f6c3b3c0a1d9913fb7e094f953837308afbadb8a06';
 export const CINEMATIC_MUSIC_TOOLING = 'docs/integration/staging-cinematic-music-tooling-2026-12-05.json';
 const CINEMATIC_MUSIC_TOOLING_SHA256 = '3615ad333b50e16f4bf08a90e19ee46c2e3cbe0569bfea1568b7f618699b4063';
+export const BOARDING_LAST_LIGHT_TOOLING = 'docs/integration/boarding-at-last-light-tooling.json';
+const BOARDING_LAST_LIGHT_TOOLING_SHA256 = '455a98b7adb136e0224410cc76b7aee5f168686877a8f7167c948351575841b8';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -248,11 +250,7 @@ export function readDrawingPolicy(root) {
     ROLE_STORY_MOBILE_TOOLING_SHA256, 'mothership.boarding-at-dusk-tooling/1');
   if (dusk) {
     if (!mobilePlayback) throw Error('Boarding at Dusk requires the mobile role playback registration');
-    const builder = 'apps/game/hosted/vite.config.mjs';
-    const sha256 = dusk.requiredFiles[builder];
-    if (!Object.hasOwn(policy.buildFiles, builder) || !/^[a-f0-9]{64}$/.test(sha256))
-      throw Error('Boarding at Dusk requires the registered hosted builder and its exact hash');
-    policy.buildFiles[builder] = {...policy.buildFiles[builder], sha256};
+    applyBoardingBuilder(policy, dusk);
     for (const [path, sha256] of Object.entries(dusk.metadataHashes)) {
       if (!Object.hasOwn(policy.metadataFiles, path) || dusk.requiredFiles[path] !== sha256)
         throw Error('Boarding at Dusk requires an existing phone adapter and its registered hash');
@@ -269,7 +267,7 @@ export function readDrawingPolicy(root) {
     STAGING_PREGAME_TOOLING_SHA256, 'mothership.staging-animation-music-tooling/1');
   if (music) {
     if (!stagedPregame) throw Error('Animation music requires the cumulative staging release');
-    applyMusicMetadata(policy, music);
+    applyAdapterMetadata(policy, music);
     for (const [path, {previousSha256, sha256, sourceCommit, sourceRegistration}] of Object.entries(music.foodPorts)) {
       if (policy.ports[path]?.sha256 !== previousSha256 || music.requiredFiles[path] !== sha256)
         throw Error('Food music controls require their exact registered predecessor and successor');
@@ -280,15 +278,30 @@ export function readDrawingPolicy(root) {
     ANIMATION_MUSIC_TOOLING_SHA256, 'mothership.staging-cinematic-music-tooling/1');
   if (cues) {
     if (!music) throw Error('Cinematic music requires its staging audio predecessor');
-    applyMusicMetadata(policy, cues);
+    applyAdapterMetadata(policy, cues);
+  }
+  const lastLight = applyToolingSupplement(root, policy, BOARDING_LAST_LIGHT_TOOLING, BOARDING_LAST_LIGHT_TOOLING_SHA256,
+    CINEMATIC_MUSIC_TOOLING_SHA256, 'mothership.boarding-at-last-light-tooling/1');
+  if (lastLight) {
+    if (!cues) throw Error('Boarding at Last Light requires the cinematic music registration');
+    applyBoardingBuilder(policy, lastLight);
+    applyAdapterMetadata(policy, lastLight);
   }
   return policy;
 }
 
-function applyMusicMetadata(policy, music) {
-  for (const [path, sha256] of Object.entries(music.metadataHashes)) {
-    if (!Object.hasOwn(policy.metadataFiles, path) || music.requiredFiles[path] !== sha256)
-      throw Error('Music playback requires the registered adapter and its approved hash');
+function applyBoardingBuilder(policy, record) {
+  const builder = 'apps/game/hosted/vite.config.mjs';
+  const sha256 = record.requiredFiles[builder];
+  if (!Object.hasOwn(policy.buildFiles, builder) || !/^[a-f0-9]{64}$/.test(sha256))
+    throw Error('Boarding requires the registered hosted builder and its exact hash');
+  policy.buildFiles[builder] = {...policy.buildFiles[builder], sha256};
+}
+
+function applyAdapterMetadata(policy, record) {
+  for (const [path, sha256] of Object.entries(record.metadataHashes)) {
+    if (!Object.hasOwn(policy.metadataFiles, path) || record.requiredFiles[path] !== sha256)
+      throw Error('Playback requires the registered adapter and its approved hash');
     policy.metadataFiles[path] = {...policy.metadataFiles[path], sha256};
   }
 }

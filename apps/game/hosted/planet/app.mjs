@@ -81,7 +81,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   onVideo:(movie,visible)=>music?.video('role',movie,visible),
   onChange:()=>{if(!disposed&&screens.screen==='role')screens.sync(session.getModel());}});
  const presentation=mountPregamePresentation(root,pregame,{
-  preferences:preferences.get,onFilmFrame:music?.frame,
+  preferences:preferences.get,onFilmFrame:music?.frame,onBoardingWarmup:music?.prepareBoarding,
   onEntryEnd:syncPregameMedia,
   boardingFilm:()=>screens.boardingFilm,
   boardingWindow:()=>{

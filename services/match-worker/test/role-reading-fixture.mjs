@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,12 +8,7 @@ import { build } from 'esbuild';
 import { Miniflare } from 'miniflare';
 import { SignJWT, exportJWK, generateKeyPair } from 'jose';
 
-const config = {
-  FIREBASE_PROJECT_ID: 'gamen-mothership-staging',
-  FIREBASE_PROJECT_NUMBER: '742846764120',
-  FIREBASE_APP_ID: '1:742846764120:web:318965fbc3aa7adcb4e62d',
-  APP_ORIGIN: 'https://gamen-mothership-staging.web.app',
-};
+const { vars: config } = JSON.parse(await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
 const worker = fileURLToPath(new URL('../src/worker.mjs', import.meta.url));
 const actor = fileURLToPath(new URL('../src/actor/index.ts', import.meta.url));
 const initialTime = 1_800_000_000_000;
@@ -26,7 +21,8 @@ function bundle(creationProfile) {
     const creationOptions = {
       current: {},
       oldBoarding: { creationArtVersion: 'design-0.10.0' },
-      flow3: { creationSetupFlowVersion: 3, creationArtVersion: 'design-0.10.0' },
+      dusk: { creationArtVersion: 'design-0.10.1' },
+      flow3: { creationSetupFlowVersion: 3, creationArtVersion: 'design-0.10.0', creationCharacterSelectionMs: 30_000 },
     }[creationProfile];
     assert.ok(creationOptions, 'known test creation profile');
     const source = `

@@ -4,7 +4,7 @@ import type {PlanetPhaseWaitRequest} from '@mothership/contracts';
 import {
   PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_BOARDING_DURATION_MS,
   PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_MATCH_SCREEN_PROJECTION,planetPinsForEngineProfile,
-  PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,PLANET_BOARDING_DUSK_ART_VERSION,PLANET_READING_DURATION_MS,IdentifierSchema,
+  PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,planetRequiresPrivateFilmSetup,PLANET_READING_DURATION_MS,IdentifierSchema,
   planetTimedReadingDurations,comparePlanetPrivateRoleFilmContacts,PlanetSetupFlowVersionSchema,planetCanPlayFilm,
   PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetReceiptSchema,
   PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRecoveryResultSchema,CrewCharacterIdSchema,
@@ -145,8 +145,8 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   const pins=planetPinsForEngineProfile(dependencies.engineProfile);
   const versions=PlanetVersionsSchema.parse({...pins,assetManifestVersion:dependencies.assetManifestVersion??'design-0.5.0'});
   const checkBoardingSetup=(v:PlanetVersions,flow:unknown)=>{
-    if(v.assetManifestVersion===PLANET_BOARDING_DUSK_ART_VERSION&&flow!==PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION)
-      throw new Error('Boarding at Dusk requires the private film setup');
+    if(planetRequiresPrivateFilmSetup(v.assetManifestVersion)&&flow!==PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION)
+      throw new Error('This boarding film requires the private film setup');
   };
   checkBoardingSetup(versions,creationSetupFlowVersion);
   if(creationSetupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION&&!planetCanPlayFilm(versions,creationSetupFlowVersion,'role'))

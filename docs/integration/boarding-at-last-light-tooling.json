@@ -1,0 +1,53 @@
+{
+  "schema": "mothership.boarding-at-last-light-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "3615ad333b50e16f4bf08a90e19ee46c2e3cbe0569bfea1568b7f618699b4063",
+  "requiredFiles": {
+    "apps/game/hosted/planet/app.mjs": "133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+    "apps/game/hosted/planet/lobby-music.mjs": "c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+    "apps/game/hosted/planet/pregame.mjs": "81db9eb026acd0009f6f16642b774eff6eef1133ed73e3065affc7630ebd4514",
+    "apps/game/hosted/vite.config.mjs": "8379783f47e4b7df6ff70ab7428b78682719c0245605a0e0729e078b44b64037",
+    "apps/game/src/planet/pregame.ts": "dfde7037dfe3d74b20a1377eae569ff32e3faca205da96adf599c07bafce252c",
+    "design/boarding-night-passage/cinematic/runtime/assets.mjs": "9ea3956a39d9f57bdc7b26d04b0779931d04d97b7ba07e15bf5ed0a0f4e66419",
+    "design/boarding-night-passage/cinematic/runtime/dressing.mjs": "efa7675834cfd17f4bf829e06a0e2d4d49c94505f29939b4f66f46d0a634768c",
+    "design/boarding-night-passage/cinematic/runtime/media-spec.mjs": "21d6bdfff9daaddfbc4f47c6209cc18d28a4560af6ebaafae52295916ebe2e15",
+    "design/boarding-night-passage/cinematic/runtime/player.css": "e29f3e451de9d8632910797a1029df0cec60985f5f9ee30824f728ec206d6c93",
+    "design/boarding-night-passage/cinematic/runtime/player.mjs": "6088582465973b3442bfdda820c9a035dfca6447cfdbc63cf06e546b7cf68aba",
+    "design/boarding-night-passage/cinematic/runtime/release.json": "7e2fecdc47390126c9f775e6e015aebe42b1318556bbcd8069e9d3d943a39f03",
+    "design/boarding-night-passage/cinematic/runtime/timeline.mjs": "9e506f42ffd2945456b4c35824127718dd732770d1f4a02d8dc4c4d18478857c",
+    "design/boarding-night-passage/runtime/assets.mjs": "85e58a17a9d18adddc146cba49bf23adadc00be91754c82fb22a5a9db4ce0578",
+    "design/boarding-night-passage/runtime/media-spec.mjs": "bcf5a571a41c4468e3e307f4af131eee6e11ae0b97ca968072c25b0550a1965b",
+    "design/boarding-night-passage/source/lighting.mjs": "1273fa0b684640bf9bb35607663dd80107f1eb7c518aee112985b808e989956b",
+    "design/boarding-night-passage/source/scene.mjs": "c684dbf3a9d53320e92458002a5624e5e75799ad5e8e79ff01ad7eb0d8c34a54",
+    "docs/integration/boarding-at-last-light-consumer.json": "ed384c17f96f96f597cf2362ea0864eeef3f41ef103427d04f77a673a08ed6c7",
+    "docs/integration/boarding-at-last-light-release.json": "68d4392941a27f8755dc013e2fefd86c260a00e4984be77075c5634aba92cc07",
+    "packages/contracts/src/planet-art-capabilities.json": "dd349f37b6a9a49b71bc42c1c19a2b720f4090427e831a7864858fee443d9f1d",
+    "packages/contracts/src/planet-game.ts": "d61972186f57c2f58c309bea9632923ee4b7a9c0627f21fbe76cc5f96670152d",
+    "packages/contracts/src/planet-release-capabilities.ts": "d83bf08b7965c65e7172ee99b100da848894095368f4d16c5f23def860687fb5",
+    "packages/contracts/src/planet-service.ts": "d8deb60185960baddfbb3c304c0ee470af9baf2561d2141d6092a6508c5a2de8",
+    "scripts/boarding-dusk-media.mjs": "78d09484b38018829ebbd7d3d5cc62c4cafcc9f0e06125e3475b4508f6d92cfc",
+    "scripts/check-staging-pregame-release.mjs": "4158954c5dced53a998ee21c3d1901c57d3e7a96c553fbda057ed052b59efa71",
+    "scripts/hosted-art-releases.mjs": "405d50fd1504ca73f3206d4af1c6b9fe0eec169f3228255f64e82d7334dcc74e",
+    "scripts/match-phone-connection-source.mjs": "3a330dcbfa82ad61664bcd5dacb71d57772361dfbf2ee4061e9ad88ca2411d1a",
+    "scripts/prepare-hosted-preview.mjs": "e29c5f163858e0eccd141139d72bfc841a47d7b976998fd977e3ebfa7ed779d4",
+    "scripts/runtime-art-release.mjs": "8b97833766150fa3059e4e2aa954f2408d3f1d6d4db6429605f82ef7109e85c2",
+    "services/game-api/src/planet-game.ts": "62e62d1d7845f4a954fbc78f19966442ed34b6b7f44eb61d316a29a04fe90f73",
+    "services/match-worker/src/actor/README.md": "8c34c59285bb87d1fd91bc54e9577d2a32d490d5cd897d85484c860953eee9cc",
+    "services/match-worker/src/actor/index.ts": "179fbdd4d1c58beb584af4e9d9dddc2d214590b01837eff1f2b006c1d62b1310",
+    "services/match-worker/wrangler.jsonc": "c5ea04343c7669ed568e01d870a5dfe556c54ee8755ca1771e3a98f1da271b26"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/comic-assets.mjs": {
+      "scripts/runtime-art-release.mjs": "8b97833766150fa3059e4e2aa954f2408d3f1d6d4db6429605f82ef7109e85c2",
+      "packages/contracts/src/planet-art-capabilities.json": "dd349f37b6a9a49b71bc42c1c19a2b720f4090427e831a7864858fee443d9f1d"
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "3a330dcbfa82ad61664bcd5dacb71d57772361dfbf2ee4061e9ad88ca2411d1a"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/app.mjs": "133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+    "apps/game/hosted/planet/lobby-music.mjs": "c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+    "apps/game/hosted/planet/pregame.mjs": "81db9eb026acd0009f6f16642b774eff6eef1133ed73e3065affc7630ebd4514"
+  }
+}

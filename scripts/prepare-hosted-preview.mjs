@@ -7,8 +7,8 @@ import { build } from 'vite';
 import { createHostedPreviewHeaders } from './hosted-preview-policy.mjs';
 import { assertStagingMenuMedia, menuMediaRangeHeaders } from './pregame-menu-media.mjs';
 import { assertRoleStoryExports, installRoleStoryMedia, roleStoryRangeHeaders, roleStoryRelease } from './role-story-media.mjs';
-import { installBoardingAtDuskMedia, assertBoardingAtDuskExports } from './boarding-dusk-media.mjs';
-import { assertRuntimeArtOutput, readRuntimeArtRelease, BOARDING_DUSK_ART_VERSION } from './runtime-art-release.mjs';
+import { installBoardingMedia, assertBoardingExports, boardingSoundHeaders } from './boarding-dusk-media.mjs';
+import { assertRuntimeArtOutput, readRuntimeArtRelease, BOARDING_ART_VERSIONS } from './runtime-art-release.mjs';
 import { readHostedArtReleases } from './hosted-art-releases.mjs';
 import { readHostedConfiguration } from '../apps/game/dist/browser/hosted-config.js';
 import { checkProductionExclusion, workspaceOptions } from '../apps/game/scripts/check-production-exclusion.mjs';
@@ -38,10 +38,13 @@ execFileSync(process.execPath, [join(studio, 'node_modules/vite/bin/vite.js'), '
 await cp(join(studio, 'dist/client'), join(output, 'development/design-studio'), { recursive: true });
 if (privateRoleFilms) await installRoleStoryMedia(process.env.MOTHERSHIP_ROLE_FILM_GIT_DIR, output, process.env.MOTHERSHIP_ROLE_FILM_DIR);
 // Previously created rooms can resume even when the Worker creates rooms on an older art release.
-const boarding = artReleases.planetArt.boardingMedia ??
-  (privateRoleFilms ? readRuntimeArtRelease(root, BOARDING_DUSK_ART_VERSION).boardingMedia : undefined);
-if (boarding) await installBoardingAtDuskMedia(boarding, output,
-  process.env.MOTHERSHIP_BOARDING_GIT_DIR ?? root, process.env.MOTHERSHIP_BOARDING_MEDIA_DIR);
+const boarding = artReleases.planetArt.boardingMedia;
+const boardingCatalogs = privateRoleFilms ? BOARDING_ART_VERSIONS
+  .map(version => readRuntimeArtRelease(root, version).boardingMedia) : boarding ? [boarding] : [];
+for (const catalog of boardingCatalogs) {
+  const directory = catalog.film === 'boarding-at-dusk-1.0.0' ? process.env.MOTHERSHIP_BOARDING_MEDIA_DIR : process.env.MOTHERSHIP_LAST_LIGHT_MEDIA_DIR;
+  await installBoardingMedia(catalog, output, process.env.MOTHERSHIP_BOARDING_GIT_DIR ?? root, directory);
+}
 const files = [];
 async function scan(directory) {
   for (const item of await readdir(directory, { withFileTypes: true })) {
@@ -56,7 +59,7 @@ async function scan(directory) {
 await scan(output);
 assertStagingMenuMedia(config.projectId, files);
 if (privateRoleFilms) assertRoleStoryExports(files);
-if (boarding) assertBoardingAtDuskExports(boarding, files);
+assertBoardingExports(boardingCatalogs, files);
 files.sort((a, b) => a.path.localeCompare(b.path));
 const digest = createHash('sha256').update(JSON.stringify(files)).digest('hex');
 const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
@@ -80,7 +83,7 @@ const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
   ],
   ignore: ['firebase.json', '**/.*', '**/node_modules/**'],
   headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId, config.planetAuthority, {privateRoleFilms}) },
-    ...menuMediaRangeHeaders(files), ...(privateRoleFilms ? roleStoryRangeHeaders() : [])],
+    ...menuMediaRangeHeaders(files), ...boardingSoundHeaders(boardingCatalogs), ...(privateRoleFilms ? roleStoryRangeHeaders() : [])],
 } };
 await writeFile(join(root, 'dist/firebase-hosting.json'), JSON.stringify(hosting, null, 2) + '\n');
 console.log(JSON.stringify({ ...release, files: files.length, deployment: 'not performed', configFile: 'dist/firebase-hosting.json' }, null, 2));

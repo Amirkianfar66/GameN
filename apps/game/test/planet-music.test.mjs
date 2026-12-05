@@ -113,3 +113,69 @@ test('an overlapping public film takes precedence over a vignette and the vignet
   music.frame('public-movie',null);music.frame('board-vignette',4200);await flush();assert.deepEqual(body.children,[audio]);assert.equal(audio.currentTime,4.2);
   music.dispose();
 });
+
+test('Last Light uses one original non-looping mix and seeks to the visible frame after a local mute or reconnect', async () => {
+  const {music,model,audio,body,button,win}=fixture();
+  const original='/boarding-films/test/original.m4a';
+  Object.assign(model,{matchId:'room',status:'boarding'});audio.duration=10;
+  music.frame('last-light',3400,original);await flush();
+  assert.deepEqual(body.children,[audio]);assert.equal(audio.getAttribute('src'),original);
+  assert.equal(audio.loop,false);assert.equal(audio.currentTime,3.4);assert.equal(audio.playCount,1);
+  music.frame('last-light',3450,original);music.frame('boarding',null);await flush();
+  assert.equal(audio.playCount,1);
+  button.send('click');await flush();assert.deepEqual(body.children,[]);
+  music.frame('last-light',4620,original);button.send('click');await flush();
+  assert.deepEqual(body.children,[audio]);assert.equal(audio.currentTime,4.62);
+  win.send('blur');assert.deepEqual(body.children,[]);
+  win.send('focus');music.sync();await flush();assert.deepEqual(body.children,[]);
+  music.frame('last-light',6570,original);await flush();assert.equal(audio.currentTime,6.57);
+  music.frame('last-light',null);await flush();assert.deepEqual(body.children,[]);
+  model.status='running';music.frame('last-light',8000,original);await flush();assert.deepEqual(body.children,[]);
+  music.dispose();
+});
+
+test('missing Last Light music cannot select another track, and a previous Dusk match keeps Cold Wake', async () => {
+  const {music,model,audio,body}=fixture();
+  Object.assign(model,{matchId:'one',status:'boarding'});
+  music.frame('last-light',875);await flush();assert.deepEqual(body.children,[]);
+  music.frame('last-light',1480,'/boarding-films/test/original.m4a');await flush();
+  music.frame('last-light',null);assert.deepEqual(body.children,[]);
+  Object.assign(model,{matchId:'old',status:'boarding'});music.sync();music.frame('boarding',5230);await flush();
+  assert.equal(audio.getAttribute('src'),song);assert.equal(audio.loop,true);assert.equal(audio.currentTime,5.23);
+  music.dispose();
+});
+
+test('preparing the Last Light score while reading stays silent, uses one source and releases that source on Skip', async () => {
+  const {win,model,music,audio,body}=fixture();
+  const original='/boarding-films/test/boarding.m4a', revoked=[], requests=[];
+  win.URL={createObjectURL:()=> 'blob:prepared',revokeObjectURL:url=>revoked.push(url)};
+  win.fetch=async (url,{signal})=>{requests.push({url,signal});return {ok:true,blob:async()=>new Blob(['score'])};};
+  Object.assign(model,{matchId:'room',status:'reading',selfSeatId:'seat-1'});
+  music.prepareBoarding(original);music.prepareBoarding(original);await flush();
+  assert.deepEqual(requests.map(r=>r.url),[original]);assert.equal(audio.playCount,0);assert.deepEqual(body.children,[]);
+  music.frame('role',2400);await flush();assert.equal(audio.getAttribute('src'),song);
+  music.frame('role',null);await flush();assert.deepEqual(body.children,[]);
+  model.status='boarding';music.frame('last-light',750,original);await flush();
+  assert.deepEqual(body.children,[audio]);assert.equal(audio.getAttribute('src'),'blob:prepared');assert.equal(audio.currentTime,.75);
+  music.frame('last-light',null);music.prepareBoarding(null);
+  assert.equal(requests[0].signal.aborted,true);assert.deepEqual(revoked,['blob:prepared']);assert.deepEqual(body.children,[]);
+  music.dispose();
+});
+
+test('muted, obsolete and failed soundtrack warmups leave no retained media or audible fallback on a quiet screen', async () => {
+  const {win,model,music,button,audio,body}=fixture('off');
+  Object.assign(model,{matchId:'one',status:'reading'});
+  const original='/boarding-films/test/boarding.m4a', signals=[], revoked=[];
+  let resolveFetch,created=0;
+  win.fetch=(_url,{signal})=>{signals.push(signal);return new Promise(resolve=>{resolveFetch=resolve;});};
+  win.URL={createObjectURL:()=> 'blob:mix-'+(++created),revokeObjectURL:url=>revoked.push(url)};
+  music.prepareBoarding(original);assert.equal(signals.length,0);
+  button.send('click');await flush();music.prepareBoarding(original);win.send('blur');
+  resolveFetch({ok:true,blob:async()=>new Blob(['old'])});await flush();
+  assert.equal(signals[0].aborted,true);assert.equal(created,0);assert.deepEqual(body.children,[]);
+  win.send('focus');music.prepareBoarding(original);resolveFetch({ok:true,blob:async()=>new Blob(['score'])});await flush();
+  model.status='boarding';music.frame('last-light',1100,original);await flush();assert.equal(audio.getAttribute('src'),'blob:mix-1');
+  audio.error={code:4};audio.send('error');await flush();
+  assert.equal(audio.getAttribute('src'),original);assert.equal(audio.currentTime,1.1);assert.deepEqual(revoked,['blob:mix-1']);
+  button.send('click');assert.deepEqual(body.children,[]);music.dispose();
+});
