@@ -1,0 +1,27 @@
+{
+  "schema": "mothership.boarding-art-extension/1",
+  "manifestVersion": "design-0.10.2",
+  "film": "boarding-at-last-light-1.0.0",
+  "parent": {
+    "version": "design-0.10.1",
+    "sha256": "8ea3356b32e6deb47fe75bb7f8dd2026a15018cb58668a0ff02713ee6138f54f"
+  },
+  "sourceArt": "e7c9ae8209c92b1be96309a5d35c520bd1637519",
+  "sourceCommit": "a9cbd4aa33446e1af9383c206f8028ee356f31be",
+  "player": {
+    "design/boarding-night-passage/cinematic/runtime/assets.mjs": "9ea3956a39d9f57bdc7b26d04b0779931d04d97b7ba07e15bf5ed0a0f4e66419",
+    "design/boarding-night-passage/cinematic/runtime/dressing.mjs": "efa7675834cfd17f4bf829e06a0e2d4d49c94505f29939b4f66f46d0a634768c",
+    "design/boarding-night-passage/cinematic/runtime/media-spec.mjs": "21d6bdfff9daaddfbc4f47c6209cc18d28a4560af6ebaafae52295916ebe2e15",
+    "design/boarding-night-passage/cinematic/runtime/player.css": "e29f3e451de9d8632910797a1029df0cec60985f5f9ee30824f728ec206d6c93",
+    "design/boarding-night-passage/cinematic/runtime/player.mjs": "6088582465973b3442bfdda820c9a035dfca6447cfdbc63cf06e546b7cf68aba",
+    "design/boarding-night-passage/cinematic/runtime/timeline.mjs": "9e506f42ffd2945456b4c35824127718dd732770d1f4a02d8dc4c4d18478857c",
+    "design/boarding-night-passage/runtime/assets.mjs": "85e58a17a9d18adddc146cba49bf23adadc00be91754c82fb22a5a9db4ce0578",
+    "design/boarding-night-passage/runtime/media-spec.mjs": "bcf5a571a41c4468e3e307f4af131eee6e11ae0b97ca968072c25b0550a1965b",
+    "design/boarding-night-passage/source/lighting.mjs": "1273fa0b684640bf9bb35607663dd80107f1eb7c518aee112985b808e989956b",
+    "design/boarding-night-passage/source/scene.mjs": "c684dbf3a9d53320e92458002a5624e5e75799ad5e8e79ff01ad7eb0d8c34a54"
+  },
+  "inventory": {
+    "path": "design/boarding-night-passage/cinematic/runtime/release.json",
+    "sha256": "7e2fecdc47390126c9f775e6e015aebe42b1318556bbcd8069e9d3d943a39f03"
+  }
+}

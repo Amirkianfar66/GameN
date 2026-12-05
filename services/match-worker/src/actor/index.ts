@@ -1,9 +1,9 @@
 import {
   IdentifierSchema, PLANET_FOOD_TASK_ENGINE_PROFILE, PLANET_MATCH_SCREEN_PROJECTION,
   PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_TIMED_READING_SETUP_FLOW_VERSION, PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,
-  PlanetServiceRequestSchema, foodTaskRevisionBody,
+  PlanetServiceRequestSchema, foodTaskRevisionBody, planetRequiresPrivateFilmSetup,
 } from '@mothership/contracts';
-import type { PlanetServiceRequest, PlanetServiceResponse, PlanetSessionSnapshot } from '@mothership/contracts';
+import type { PlanetPrivateSetupArtVersion, PlanetServiceRequest, PlanetServiceResponse, PlanetSessionSnapshot } from '@mothership/contracts';
 import * as engine from '@mothership/engine';
 import { createPlanetService } from '../../../game-api/dist/planet-game.js';
 import type { PlanetCharacterSelectionMs, PlanetDeadlineJob, PlanetPersistence } from '../../../game-api/dist/planet-game.js';
@@ -47,7 +47,7 @@ export interface MatchActorOptions {
   clock?: () => number;
   randomSamples?: () => number[];
   creationSetupFlowVersion?: typeof PLANET_TIMED_READING_SETUP_FLOW_VERSION | typeof PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION;
-  creationArtVersion?: typeof PLANET_ROOM_DRAWING_ART_VERSION | typeof PLANET_BOARDING_DUSK_ART_VERSION;
+  creationArtVersion?: typeof PLANET_ROOM_DRAWING_ART_VERSION | PlanetPrivateSetupArtVersion;
   creationCharacterSelectionMs?: PlanetCharacterSelectionMs;
 }
 
@@ -92,7 +92,7 @@ export async function openMatchActor({
   creationCharacterSelectionMs = 30_000,
   creationArtVersion = creationSetupFlowVersion === PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION ? PLANET_BOARDING_DUSK_ART_VERSION : PLANET_ROOM_DRAWING_ART_VERSION,
 }: MatchActorOptions): Promise<MatchActor> {
-  if (creationArtVersion !== PLANET_ROOM_DRAWING_ART_VERSION && creationArtVersion !== PLANET_BOARDING_DUSK_ART_VERSION)
+  if (creationArtVersion !== PLANET_ROOM_DRAWING_ART_VERSION && !planetRequiresPrivateFilmSetup(creationArtVersion))
     throw new Error('Unsupported Worker creation art release');
   const authority = openMatchAuthority(storage);
   let tail = Promise.resolve<void>(undefined);

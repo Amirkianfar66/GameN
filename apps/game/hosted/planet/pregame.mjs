@@ -2,11 +2,18 @@ import {roleCaptions,rolePageText} from '../pregame-films/roles/film.mjs';
 import {createPregameScene} from './pregame-scene.mjs';
 import {createBoardingAtDuskScene,prepareBoardingAtDusk} from '../../../../design/boarding-night-passage/runtime/player.mjs';
 import '../../../../design/boarding-night-passage/runtime/player.css';
+import {createBoardingAtLastLightScene,prepareBoardingAtLastLight} from '../../../../design/boarding-night-passage/cinematic/runtime/player.mjs';
+import {BOARDING_SOUND_URL} from '../../../../design/boarding-night-passage/cinematic/runtime/media-spec.mjs';
+import '../../../../design/boarding-night-passage/cinematic/runtime/player.css';
 import {ENTRY_TITLE_MARKUP} from '../../../../design/phone-ui/components/main-menu/entry-title.mjs';
 import '../../../../design/phone-ui/components/main-menu/entry-title.css';
 import './pregame.css';
 
-const duskKey=film=>film?.kind==='boarding'&&film.duskCastKey?JSON.stringify([film.key,film.duskCastKey]):null;
+const boardingCuts={
+ 'boarding-at-dusk-1.0.0':{prepare:prepareBoardingAtDusk,create:createBoardingAtDuskScene},
+ 'boarding-at-last-light-1.0.0':{prepare:prepareBoardingAtLastLight,create:createBoardingAtLastLightScene},
+};
+const castBinding=film=>film?.kind==='boarding'&&film.cast?JSON.stringify([film.key,film.cast.key]):null;
 
 /** One presentation surface; every exit destroys the private scene, captions and retained bindings. */
 export function mountPregamePresentation(root,controller,{
@@ -14,21 +21,21 @@ export function mountPregamePresentation(root,controller,{
 }={}){
  const document=root.ownerDocument,win=document.defaultView,media=win.matchMedia('(prefers-reduced-motion: reduce)');
  let overlay=null,picture=null,captions=null,words=null,skip=null,scene=null,key=null,raf=null,disposed=false,lastPaint=-Infinity,previousFocus=null,previousInert=false,slotSize=null;
- let boardingFade=null,entryTimer=null,duskBinding=null,duskPainted=false,failedDusk=null,warm=null;
+ let boardingFade=null,entryTimer=null,boardingBinding=null,boardingPainted=false,failedBoarding=null,warm=null;
  const el=(tag,className)=>{const n=document.createElement(tag);n.className=className;return n;};
  function clearWarm(){warm?.handle?.dispose();warm=null;}
- function warmDusk({key,roster}){
+ function warmCast({key,release,roster}){
   if(warm?.key===key)return;
   clearWarm();warm={key,handle:null};
   // Warming public artwork is optional. A fresh boarding stage can still try to load it.
-  try{warm.handle=prepareBoardingAtDusk(document,{roster});}catch{}
+  try{warm.handle=boardingCuts[release].prepare(document,{roster});}catch{}
  }
  function clear({keepWarm=false}={}){
-  onFilmFrame?.('title',null);onFilmFrame?.('boarding',null);onFilmFrame?.('legacy-role',null);
+  onFilmFrame?.('title',null);onFilmFrame?.('boarding',null);onFilmFrame?.('last-light',null);onFilmFrame?.('legacy-role',null);
   const endedBoarding=overlay||boardingFade?null:picture;
   const endedEntry=overlay?.dataset.pregame==='brand';
   boardingFade=null;
-  duskBinding=null;duskPainted=false;
+  boardingBinding=null;boardingPainted=false;
   if(!keepWarm)clearWarm();
   if(entryTimer!==null){win.clearTimeout(entryTimer);entryTimer=null;}
   if(raf!==null)win.cancelAnimationFrame(raf);raf=null;scene?.dispose();scene=null;key=null;
@@ -38,13 +45,13 @@ export function mountPregamePresentation(root,controller,{
   if(endedEntry)onEntryEnd?.();
  }
  function mount(film,slot,castKey){
-  const prepared=castKey&&warm?.key===film.duskCastKey?warm.handle:null;
+  const prepared=castKey&&warm?.key===film.cast.key?warm.handle:null;
   clear({keepWarm:!!prepared});key=film.key;lastPaint=-Infinity;
   const options=film.kind==='role'?{role:film.role,character:film.character,seat:film.seat}:film.kind==='boarding'?{roster:film.roster}:{};
   if(slot){
    picture=slot;
    picture.setAttribute('aria-hidden','true');
-   mountScene(film.kind,options,castKey,prepared);
+   mountScene(film,options,castKey,prepared);
    return;
   }
   previousFocus=document.activeElement;previousInert=root.inert;
@@ -71,12 +78,12 @@ export function mountPregamePresentation(root,controller,{
   overlay.append(picture,captions,words);
   if(film.kind==='role'){skip=el('button','pregame-skip');skip.type='button';skip.textContent='Skip film';skip.addEventListener('click',()=>{controller.skip();sync(true)});overlay.append(skip);}
   overlay.addEventListener('keydown',event=>{if(!skip)return;if(event.key==='Escape'){event.preventDefault();controller.skip();sync(true);}else if(event.key==='Tab'){event.preventDefault();skip.focus();}});
-  mountScene(film.kind,options,castKey,prepared);root.parentNode.insertBefore(overlay,root.nextSibling);skip?.focus({preventScroll:true});
+  mountScene(film,options,castKey,prepared);root.parentNode.insertBefore(overlay,root.nextSibling);skip?.focus({preventScroll:true});
  }
- function mountScene(kind,options,castKey,prepared){
-  if(!castKey){scene=createPregameScene(picture,{kind,options});return;}
-  duskBinding=castKey;
-  try{scene=createBoardingAtDuskScene(picture,{...options,prepared});}finally{clearWarm();}
+ function mountScene(film,options,castKey,prepared){
+  if(!castKey){scene=createPregameScene(picture,{kind:film.kind,options});return;}
+  boardingBinding=castKey;
+  try{scene=boardingCuts[film.cast.release].create(picture,{...options,prepared});}finally{clearWarm();}
  }
  const foreground=()=>document.visibilityState==='visible'&&document.hasFocus();
  const visibleBoardingSlot=slot=>slot?.isConnected&&slot===boardingFilm()&&foreground();
@@ -84,13 +91,13 @@ export function mountPregamePresentation(root,controller,{
  function boardingPlaying(){
   const film=controller.sample();
   if(film?.kind!=='boarding')return false;
-  const castKey=duskKey(film);
-  return castKey===null||castKey===duskBinding&&duskPainted;
+  const castKey=castBinding(film);
+  return castKey===null||castKey===boardingBinding&&boardingPainted;
  }
  function skipBoarding(){
   const film=controller.sample(),slot=picture;
   const binding=film?.kind==='boarding'&&film.key===key?visibleBoardingWindow(slot):null;
-  controller.skip();onFilmFrame?.('boarding',null);
+  controller.skip();onFilmFrame?.('boarding',null);onFilmFrame?.('last-light',null);
   if(binding){
    // The stage hides Skip now. Keep the last public picture in its own fading layer.
    onBoardingEnd?.(slot);
@@ -112,17 +119,17 @@ export function mountPregamePresentation(root,controller,{
    }
    const warmup=controller.boardingWarmup();
    clear({keepWarm:!!warmup});
-   if(warmup)warmDusk(warmup);
+   if(warmup)warmCast(warmup);
    return;
   }
   const slot=film.kind==='boarding'?boardingFilm():null;
-  const castKey=duskKey(film);
+  const castKey=castBinding(film);
   if(film.kind==='boarding'){
    if(!slot&&!legacyBoarding()){clear();return;}
-   if(castKey&&(castKey===failedDusk||!foreground()||slot&&!slot.isConnected)){clear();return;}
+   if(castKey&&(castKey===failedBoarding||!foreground()||slot&&!slot.isConnected)){clear();return;}
   }
   try{
-   if(key!==film.key||(slot?picture!==slot:!overlay)||duskBinding!==castKey)mount(film,slot,castKey);
+   if(key!==film.key||(slot?picture!==slot:!overlay)||boardingBinding!==castKey)mount(film,slot,castKey);
    if(film.kind==='brand'){
     // A preference change can finish the reveal. Keep the original entry deadline.
     if(overlay.dataset.entryMotion==='full'&&(preferences().reduced||media.matches)){overlay.dataset.entryMotion='reduced';onFilmFrame?.('title',null);}
@@ -144,14 +151,18 @@ export function mountPregamePresentation(root,controller,{
     scene.paint(film.t,{width,height,variant});
     // Let the countdown cover a cold load. Once a full shot is visible, the
     // released player owns its own still when a later shot is missing media.
-    if(castKey&&!duskPainted&&scene.stats.artworkReady){
-     duskPainted=true;
+    if(castKey&&!boardingPainted&&scene.stats.artworkReady){
+     boardingPainted=true;
      if(overlay){overlay.hidden=false;root.inert=true;}
      else onBoardingStart?.(slot);
     }
-    const visibleShot=variant==='full'&&foreground()&&picture?.isConnected
+    const lastLight=film.cast?.release==='boarding-at-last-light-1.0.0';
+    // Last Light's four reduced compositions are timed to its original stereo mix.
+    // The Dusk held image and either film's fallback remain silent.
+    const visibleShot=(lastLight||variant==='full')&&foreground()&&picture?.isConnected
      &&(!castKey||scene.stats.artworkReady)&&(overlay?!overlay.hidden:slot?.parentElement?.dataset.shown==='');
-    onFilmFrame?.(film.kind==='role'?'legacy-role':'boarding',visibleShot?film.t:null);
+    if(lastLight)onFilmFrame?.('last-light',visibleShot?film.t:null,BOARDING_SOUND_URL);
+    else onFilmFrame?.(film.kind==='role'?'legacy-role':'boarding',visibleShot?film.t:null);
     if(overlay){
      const boxes=film.kind==='role'?roleCaptions(film.t,{width,height,role:film.role,variant}):[];
      while(captions.children.length>boxes.length)captions.lastChild.remove();
@@ -162,7 +173,7 @@ export function mountPregamePresentation(root,controller,{
    }
   }catch{
     // A failed drawing is a local dismissal, with no service command or changed deadline.
-   if(castKey)failedDusk=castKey;
+   if(castKey)failedBoarding=castKey;
    else controller.skip();
    clear();return;
   }

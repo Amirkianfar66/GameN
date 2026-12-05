@@ -7,12 +7,13 @@ import type {PlanetSessionModel} from './session.js';
 export const PREGAME_ASSET_VERSION='design-0.8.0';
 export const PREGAME_ROLE_IDS:Readonly<Record<PlanetRole,string>>=Object.freeze({Doctor:'doctor',Insider:'insider','Blue Disabler':'blue-disabler','Red Disabler':'red-disabler',Supplier:'supplier',Engineer:'engineer',Undercover:'undercover',Hacker:'hacker',Alien:'alien'});
 export interface PublicFilmMember {readonly seat:number;readonly character:string}
-interface BoardingWarmup {readonly key:string;readonly roster:readonly PublicFilmMember[]}
+type BoardingRelease=NonNullable<ReturnType<typeof planetBoardingFilmRelease>>;
+interface BoardingWarmup {readonly key:string;readonly release:BoardingRelease;readonly roster:readonly PublicFilmMember[]}
 interface FilmBase {readonly t:number;readonly durationMs:number;readonly key:string}
 export type PregameFilm=
  | FilmBase&{readonly kind:'brand'}
  | FilmBase&{readonly kind:'role';readonly role:string;readonly character:string;readonly seat:number}
- | FilmBase&{readonly kind:'boarding';readonly roster:readonly PublicFilmMember[];readonly duskCastKey:string|null};
+ | FilmBase&{readonly kind:'boarding';readonly roster:readonly PublicFilmMember[];readonly cast:BoardingWarmup|null};
 export interface PrivateRoleStory {
  readonly key:string;readonly t:number;readonly playing:boolean;readonly skipped:boolean;
  readonly playerCount:7|8|9;readonly role:string;readonly character:string;readonly prepareDirect:boolean;
@@ -59,13 +60,16 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
  const remember=(key:string)=>{if(seen.has(key))return true;if(!storageUsable)return false;try{seen.add(key);while(seen.size>128)seen.delete(seen.values().next().value!);seenStore.save(JSON.stringify([...seen]));return true;}catch{storageUsable=false;seen.delete(key);return false;}};
  const safe=()=>!!model&&!disposed&&visibility.visible&&visibility.focused&&visibility.uid!==null&&model.connection==='live'&&!model.uncertain;
  const canPlay=(kind:'role'|'boarding')=>planetCanPlayFilm(model?.versions,model?.setupFlowVersion,kind);
- const duskCastKey=(roster:readonly PublicFilmMember[])=>planetBoardingFilmRelease(model?.versions,model?.setupFlowVersion)==='boarding-at-dusk-1.0.0'
-  ?JSON.stringify([visibility.uid,model?.matchId,model?.selfSeatId,...roster.map(member=>member.character)]):null;
+ function boardingCast(roster:readonly PublicFilmMember[]):BoardingWarmup|null{
+  const release=planetBoardingFilmRelease(model?.versions,model?.setupFlowVersion);
+  if(!release)return null;
+  const key=JSON.stringify([release,visibility.uid,model?.matchId,model?.selfSeatId,...roster.map(member=>member.character)]);
+  return {key,release,roster};
+ }
  function boardingWarmup():BoardingWarmup|null{
   if(!safe()||!model?.matchId||model.status!=='reading')return null;
   const roster=publicFilmRoster(model);
-  const key=roster&&duskCastKey(roster);
-  return key&&roster?{key,roster}:null;
+  return roster&&boardingCast(roster);
  }
  const readingKey=()=>model?.matchId&&model.setup&&model.selfSeatId&&visibility.uid?JSON.stringify(['role',visibility.uid,model.matchId,model.setup.id,model.selfSeatId]):null;
  function ownFilm():{role:string;character:string;seat:number;binding:string}|null{
@@ -131,7 +135,7 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
   if(boardingKey!==key){boardingKey=key;maxBoardingElapsed=0;}
   if(seen.has(key)||dismissedBoarding.has(key))return null;
   maxBoardingElapsed=Math.max(maxBoardingElapsed,serverNow-startedAt);
-  return {kind:'boarding',key,t:maxBoardingElapsed,durationMs:10000,roster,duskCastKey:duskCastKey(roster)};
+  return {kind:'boarding',key,t:maxBoardingElapsed,durationMs:10000,roster,cast:boardingCast(roster)};
  }
  return {
   update(next,nextVisibility){

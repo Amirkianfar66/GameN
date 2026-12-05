@@ -6,6 +6,12 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 5 December 2026 — Boarding at Last Light
+
+> Lets use it
+
+Amir selected the ten-second cut with the menu Mothership departing into orbit and the original stereo mix. New rooms play it after Ready using their public crew in seat order. The reduced-motion cut has four timed compositions. The device's music preference applies to the mix. Saved rooms continue to use their selected boarding film. [Boarding delivery](https://github.com/Amirkianfar66/GameN/issues/375#issuecomment-7444567123)
+
 ## 5 December 2026 — Silence during ordinary play
 
 > Inside game there should not be a music, is it like this? Music should be just sync and work with animations?

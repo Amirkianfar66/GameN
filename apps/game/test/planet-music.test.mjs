@@ -113,3 +113,34 @@ test('an overlapping public film takes precedence over a vignette and the vignet
   music.frame('public-movie',null);music.frame('board-vignette',4200);await flush();assert.deepEqual(body.children,[audio]);assert.equal(audio.currentTime,4.2);
   music.dispose();
 });
+
+test('Last Light uses one original non-looping mix and seeks to the visible frame after a local mute or reconnect', async () => {
+  const {music,model,audio,body,button,win}=fixture();
+  const original='/boarding-films/test/original.m4a';
+  Object.assign(model,{matchId:'room',status:'boarding'});audio.duration=10;
+  music.frame('last-light',3400,original);await flush();
+  assert.deepEqual(body.children,[audio]);assert.equal(audio.getAttribute('src'),original);
+  assert.equal(audio.loop,false);assert.equal(audio.currentTime,3.4);assert.equal(audio.playCount,1);
+  music.frame('last-light',3450,original);music.frame('boarding',null);await flush();
+  assert.equal(audio.playCount,1);
+  button.send('click');await flush();assert.deepEqual(body.children,[]);
+  music.frame('last-light',4620,original);button.send('click');await flush();
+  assert.deepEqual(body.children,[audio]);assert.equal(audio.currentTime,4.62);
+  win.send('blur');assert.deepEqual(body.children,[]);
+  win.send('focus');music.sync();await flush();assert.deepEqual(body.children,[]);
+  music.frame('last-light',6570,original);await flush();assert.equal(audio.currentTime,6.57);
+  music.frame('last-light',null);await flush();assert.deepEqual(body.children,[]);
+  model.status='running';music.frame('last-light',8000,original);await flush();assert.deepEqual(body.children,[]);
+  music.dispose();
+});
+
+test('missing Last Light music cannot select another track, and a previous Dusk match keeps Cold Wake', async () => {
+  const {music,model,audio,body}=fixture();
+  Object.assign(model,{matchId:'one',status:'boarding'});
+  music.frame('last-light',875);await flush();assert.deepEqual(body.children,[]);
+  music.frame('last-light',1480,'/boarding-films/test/original.m4a');await flush();
+  music.frame('last-light',null);assert.deepEqual(body.children,[]);
+  Object.assign(model,{matchId:'old',status:'boarding'});music.sync();music.frame('boarding',5230);await flush();
+  assert.equal(audio.getAttribute('src'),song);assert.equal(audio.loop,true);assert.equal(audio.currentTime,5.23);
+  music.dispose();
+});

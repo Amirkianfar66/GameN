@@ -1,0 +1,9 @@
+.boarding-at-last-light-film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #0c1115;
+  pointer-events: none;
+}

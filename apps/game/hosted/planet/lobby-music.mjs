@@ -42,7 +42,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
     if (model.connection !== 'live' || model.uncertain || cue.match !== model.matchId) return false;
     if (cue.name === 'menu') return model.status === 'lobby' || model.status === null;
     if (cue.name === 'role' || cue.name === 'legacy-role') return model.status === 'reading' && !!model.selfSeatId;
-    if (cue.name === 'boarding') return model.status === 'boarding';
+    if (cue.name === 'boarding' || cue.name === 'last-light') return model.status === 'boarding';
     return model.status === 'running' || model.status === 'finished';
   }
 
@@ -60,8 +60,10 @@ export function mountLobbyMusic(root, session, soundtrack) {
   function align(force = false) {
     if (!cue || audio.readyState < 1 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
     const at = now();
-    const target = ((cue.elapsed + Math.max(0, at - cue.at)) / 1000) % audio.duration;
-    if ((force || at - lastSeek >= 500) && Math.abs(audio.currentTime - target) > (force ? .08 : .35)) {
+    const seconds = (cue.elapsed + Math.max(0, at - cue.at)) / 1000;
+    const target = audio.loop ? seconds % audio.duration : Math.min(seconds, audio.duration);
+    const tolerance = audio.loop ? (force ? .08 : .35) : (force ? .035 : .09);
+    if ((force || at - lastSeek >= 500) && Math.abs(audio.currentTime - target) > tolerance) {
       try { audio.currentTime = target; lastSeek = at; } catch { /* Retry after metadata or the next frame. */ }
     }
   }
@@ -74,7 +76,15 @@ export function mountLobbyMusic(root, session, soundtrack) {
     const request = ++attempt;
     playback = 'starting';
     audio.muted = false;
-    if (!audio.hasAttribute('src')) audio.src = soundtrack;
+    if (!audio.hasAttribute('src')) {
+      audio.dataset.lobbyMusic = cue.name === 'last-light' ? 'boarding-at-last-light' : 'cold-wake';
+      audio.loop = cue.name !== 'last-light';
+      audio.src = cue.source;
+      // Seek before the first sound as well as after metadata on browsers that defer it.
+      if (!audio.loop && cue.elapsed > 0) {
+        try { audio.currentTime = cue.elapsed / 1000; } catch { /* Metadata will restore it. */ }
+      }
+    }
     if (!audio.parentNode) doc.body.append(audio);
     align(true);
     let started;
@@ -86,19 +96,20 @@ export function mountLobbyMusic(root, session, soundtrack) {
 
   // Each painter reports its own elapsed time. A competing or late teardown can only
   // stop its own cue. Quiet screens have no cue and never request an audio source.
-  function frame(name, elapsed) {
+  function frame(name, elapsed, filmMix) {
     if (disposed) return;
-    if (!Number.isFinite(elapsed) || elapsed < 0) {
+    const source = name === 'last-light' ? filmMix : soundtrack;
+    if (!Number.isFinite(elapsed) || elapsed < 0 || !source) {
       if (cue?.name === name) { cue = null; stop(); }
       return;
     }
     // One foreground film can cover a board vignette. Let the visible film finish before
     // resuming a still-visible vignette at its own current point.
     if (name === 'board-vignette' && cue?.name === 'public-movie') return;
-    if (cue?.name !== name) {
+    if (cue?.name !== name || cue.source !== source) {
       stop(); lastSeek = -Infinity;
       authority = session.getModel();
-      cue = {name, elapsed, at: now(), match: authority.matchId};
+      cue = {name, source, elapsed, at: now(), match: authority.matchId};
     } else { cue.elapsed = elapsed; cue.at = now(); }
     if (!canPlay()) { cue = null; stop(); return; }
     play();

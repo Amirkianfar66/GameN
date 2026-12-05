@@ -4,10 +4,10 @@ import {readFile, readdir} from 'node:fs/promises';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {planetBoardingFilmRelease} from '../packages/contracts/dist/index.js';
-import {assertBoardingAtDuskExports} from './boarding-dusk-media.mjs';
+import {assertBoardingExports} from './boarding-dusk-media.mjs';
 import {assertRoleStoryExports, roleStoryRelease} from './role-story-media.mjs';
 import {assertStagingMenuMedia} from './pregame-menu-media.mjs';
-import {readRuntimeArtRelease} from './runtime-art-release.mjs';
+import {readRuntimeArtRelease, BOARDING_ART_VERSIONS} from './runtime-art-release.mjs';
 
 const staging = 'gamen-mothership-staging';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +15,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 
 /** Verify the film actually selected for a new room as well as the media retained for existing rooms. */
-export function assertStagingPregameRelease(release, workerVars, boarding) {
+export function assertStagingPregameRelease(release, workerVars, boarding, catalogs = [boarding]) {
   if (release.projectId !== staging || workerVars.FIREBASE_PROJECT_ID !== staging || release.sourceDirty !== false)
     throw Error('A clean GameN staging release is required.');
   const planet = release.planetRelease;
@@ -31,7 +31,9 @@ export function assertStagingPregameRelease(release, workerVars, boarding) {
     throw Error('The active private role film library differs from the reviewed release.');
   assertStagingMenuMedia(staging, release.files);
   assertRoleStoryExports(release.files);
-  assertBoardingAtDuskExports(boarding, release.files);
+  if (!catalogs.some(catalog => catalog?.film === film) || !catalogs.some(catalog => catalog?.film === 'boarding-at-dusk-1.0.0'))
+    throw Error('The saved-room boarding catalog must be included.');
+  assertBoardingExports(catalogs, release.files);
 }
 
 async function checkArtifact(directory, release) {
@@ -66,7 +68,8 @@ async function checkBeforePublishing() {
   const release = await readJson(join(directory, 'preview-release.json'));
   const worker = await readJson(join(root, 'services/match-worker/wrangler.jsonc'));
   const art = readRuntimeArtRelease(root, worker.vars.NEW_MATCH_ART_VERSION);
-  assertStagingPregameRelease(release, worker.vars, art.boardingMedia);
+  const catalogs = BOARDING_ART_VERSIONS.map(version => readRuntimeArtRelease(root, version).boardingMedia);
+  assertStagingPregameRelease(release, worker.vars, art.boardingMedia, catalogs);
   const git = (...args) => execFileSync('git', args, {cwd:root, encoding:'utf8'}).trim();
   if (git('rev-parse', 'HEAD') !== release.sourceCommit || git('status', '--porcelain'))
     throw Error('Rebuild staging from this clean checkout before publishing.');

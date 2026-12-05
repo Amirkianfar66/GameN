@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
-import {assertBoardingAtDuskExports} from '../../scripts/boarding-dusk-media.mjs';
+import {assertBoardingAtDuskExports, assertBoardingExports, boardingSoundHeaders} from '../../scripts/boarding-dusk-media.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -42,4 +42,23 @@ test('regular staging refuses a split boarding/role release or a branch missing 
   const live = {projectId, sourceCommit:'a'.repeat(40)}, candidate = {sourceCommit:'b'.repeat(40)};
   assert.throws(() => checkStagingAncestry(live, candidate, () => false), /include the release/);
   assert.doesNotThrow(() => checkStagingAncestry(live, candidate, (a,b) => a === live.sourceCommit && b === candidate.sourceCommit));
+});
+
+test('Last Light carries its own mix and preserves the exact Dusk files for saved rooms', () => {
+  const profile = {engineProfile: 'food-task-1.4'};
+  const dusk = readHostedArtReleases(root, {...profile, assetManifestVersion: 'design-0.10.1'}).planetArt;
+  const next = readHostedArtReleases(root, {...profile, assetManifestVersion: 'design-0.10.2'}).planetArt;
+  assert.equal(next.baseManifest.sha256, dusk.manifestSha256);
+  for (const key of ['gameplayPins', 'bundles', 'staticAssets', 'media', 'roomDrawing']) assert.deepEqual(next[key], dusk[key]);
+  for (const path of dusk.boardingPlayerSources) assert.ok(next.boardingPlayerSources.includes(path));
+  assert.equal(next.boardingMedia.film, 'boarding-at-last-light-1.0.0');
+  const catalogs = [dusk.boardingMedia, next.boardingMedia];
+  const rows = catalogs.flatMap(catalog => catalog.files.map(file => ({...file, path: catalog.directory + '/' + file.path})));
+  const mix = next.boardingMedia.directory + '/boarding.m4a';
+  assert.deepEqual(boardingSoundHeaders(catalogs).map(rule => rule.source), ['/' + mix]);
+  assert.doesNotThrow(() => assertBoardingExports(catalogs, rows));
+  for (const exclude of [file => file.path === mix, file => file.path.startsWith(dusk.boardingMedia.directory + '/')]) {
+    assert.throws(() => assertBoardingExports(catalogs, rows.filter(file => !exclude(file))), /inventory/);
+  }
+  assert.throws(() => assertBoardingExports(catalogs, [...rows, {path: 'boarding-films/review/boarding-9.mp4'}]), /inventory/);
 });

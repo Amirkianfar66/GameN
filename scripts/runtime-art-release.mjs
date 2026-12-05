@@ -19,6 +19,7 @@ export const PREGAME_ART_VERSION = 'design-0.8.0';
 export const PREGAME_ART_MANIFEST = 'design/releases/design-0.8.0.json';
 export const FOOD_ART_VERSION = 'design-0.9.0';
 export const BOARDING_DUSK_ART_VERSION = 'design-0.10.1';
+export const BOARDING_LAST_LIGHT_ART_VERSION = 'design-0.10.2';
 export const FOOD_ART_MANIFEST = 'design/releases/design-0.9.0.json';
 export const CREW_CONSUMER_APPROVAL = 'docs/integration/crew-consumer-approval-2026-11-07.json';
 const CREW_CONSUMER_APPROVAL_SHA256 = '8675a1d45cbf55aa69ccc65e18593d28c7ac54282ed52eb5c10e9b70e2c0511e';
@@ -107,13 +108,32 @@ for (const [version, release] of Object.entries(releases)) {
   release.food = capabilities?.food === true;
 }
 
+const boardingExtensions = {
+  [BOARDING_DUSK_ART_VERSION]: {
+    parent: ROOM_ART_VERSION,
+    record: 'docs/integration/boarding-at-dusk-release.json',
+    sha256: '8ea3356b32e6deb47fe75bb7f8dd2026a15018cb58668a0ff02713ee6138f54f',
+    directoryPrefix: 'boarding-films/dusk-',
+    mediaSource: 'design/boarding-night-passage/runtime/media',
+  },
+  [BOARDING_LAST_LIGHT_ART_VERSION]: {
+    parent: BOARDING_DUSK_ART_VERSION,
+    record: 'docs/integration/boarding-at-last-light-release.json',
+    sha256: '68d4392941a27f8755dc013e2fefd86c260a00e4984be77075c5634aba92cc07',
+    directoryPrefix: 'boarding-films/last-light-',
+    mediaSource: 'design/boarding-night-passage/cinematic/runtime/media',
+  },
+};
+export const BOARDING_ART_VERSIONS = Object.freeze(Object.keys(boardingExtensions));
+
 /** Build-time only. Match pins name this immutable art set, not the Hosting digest. */
 export function readRuntimeArtRelease(root, version = RUNTIME_ART_VERSION) {
-  if (version === BOARDING_DUSK_ART_VERSION) {
-    const parent = readRuntimeArtRelease(root, ROOM_ART_VERSION);
-    const bytes = readFileSync(resolve(root, 'docs/integration/boarding-at-dusk-release.json'));
+  if (Object.hasOwn(boardingExtensions, version)) {
+    const extension = boardingExtensions[version];
+    const parent = readRuntimeArtRelease(root, extension.parent);
+    const bytes = readFileSync(resolve(root, extension.record));
     const digest = sha(bytes);
-    check(digest === '8ea3356b32e6deb47fe75bb7f8dd2026a15018cb58668a0ff02713ee6138f54f', 'boarding release record differs');
+    check(digest === extension.sha256, 'boarding release record differs');
     const record = JSON.parse(bytes);
     check(record.parent.version === parent.manifestVersion && record.parent.sha256 === parent.manifestSha256 &&
       record.manifestVersion === version && record.film === PLANET_ART_RELEASES[version].capabilities.boardingFilmRelease,
@@ -125,12 +145,12 @@ export function readRuntimeArtRelease(root, version = RUNTIME_ART_VERSION) {
     check(sha(inventory) === record.inventory.sha256, 'boarding inventory differs');
     const catalog = JSON.parse(inventory);
     check(catalog.sourceArt === record.sourceArt && sha(JSON.stringify(catalog.files)) === catalog.sha256 &&
-      catalog.directory === 'boarding-films/dusk-' + catalog.sha256.slice(0, 12) &&
+      catalog.directory === extension.directoryPrefix + catalog.sha256.slice(0, 12) &&
       catalog.files.reduce((sum, file) => sum + file.bytes, 0) === catalog.totalBytes, 'invalid boarding inventory');
     return Object.freeze({...parent, manifestVersion: version, manifestSha256: digest,
-      baseManifest: {path: 'design/releases/' + parent.manifestVersion + '.json', sha256: parent.manifestSha256},
-      boardingPlayerSources: Object.freeze(Object.keys(record.player)),
-      boardingMedia: {...catalog, film: record.film, sourceCommit: record.sourceCommit}});
+      baseManifest: {path: boardingExtensions[extension.parent]?.record ?? 'design/releases/' + parent.manifestVersion + '.json', sha256: parent.manifestSha256},
+      boardingPlayerSources: Object.freeze([...new Set([...(parent.boardingPlayerSources ?? []), ...Object.keys(record.player)])]),
+      boardingMedia: {...catalog, film: record.film, sourceCommit: record.sourceCommit, mediaSource: extension.mediaSource}});
   }
   if (version === ROOM_ART_VERSION) return extendFoodArtWithRooms(root, readRelease(root, FOOD_ART_VERSION, false));
   return readRelease(root, version, false);
@@ -284,7 +304,7 @@ export function assertRuntimeArtOutput(manifest, output) {
     ...(manifest.staticAssets ?? []).map(entry => ({...entry, name:entry.url}))];
   for (const entry of entries) {
     check(/^\/art\/(?:planet-library\/)?[a-z0-9.-]+\.(?:css|mp4|webp)$/.test(entry.url) ||
-      [FOOD_ART_VERSION, ROOM_ART_VERSION, BOARDING_DUSK_ART_VERSION].includes(manifest.manifestVersion) &&
+      (manifest.manifestVersion === FOOD_ART_VERSION || manifest.manifestVersion === ROOM_ART_VERSION || Object.hasOwn(boardingExtensions, manifest.manifestVersion)) &&
       /^\/art\/food-supply\/(?:supply-room\.back|operators\/c[1-9]-(?:panel|winch)-(?:alive|out))\.svg$/.test(entry.url), 'invalid publication path');
     check(sha(readFileSync(resolve(output, entry.url.slice(1)))) === entry.sha256, `published output differs: ${entry.name}`);
   }

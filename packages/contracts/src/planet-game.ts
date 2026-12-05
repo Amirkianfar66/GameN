@@ -39,6 +39,11 @@ export const PLANET_FOOD_TASK_PINS = Object.freeze({
 export const PLANET_FOOD_TASK_ENGINE_PROFILE = 'food-task-1.4' as const;
 export const PLANET_ROOM_DRAWING_ART_VERSION = 'design-0.10.0' as const;
 export const PLANET_BOARDING_DUSK_ART_VERSION = 'design-0.10.1' as const;
+export const PLANET_BOARDING_LAST_LIGHT_ART_VERSION = 'design-0.10.2' as const;
+export type PlanetPrivateSetupArtVersion = typeof PLANET_BOARDING_DUSK_ART_VERSION | typeof PLANET_BOARDING_LAST_LIGHT_ART_VERSION;
+export function planetRequiresPrivateFilmSetup(artVersion: string): artVersion is PlanetPrivateSetupArtVersion {
+  return artVersion === PLANET_BOARDING_DUSK_ART_VERSION || artVersion === PLANET_BOARDING_LAST_LIGHT_ART_VERSION;
+}
 export type PlanetEngineProfile = typeof PLANET_PHONE_ENGINE_PROFILE | typeof PLANET_BLACKOUT_ENGINE_PROFILE | typeof PLANET_FOOD_TASK_ENGINE_PROFILE;
 
 export function planetPinsForEngineProfile(profile?: PlanetEngineProfile) {
@@ -54,7 +59,7 @@ const pinnedVersions = <E extends string,R extends string,H extends string>(pins
   protocolVersion:z.literal(3),engineVersion:z.literal(pins.engineVersion),rulesetVersion:z.literal(pins.rulesetVersion),rulesetHash:z.literal(pins.rulesetHash),assetManifestVersion:assetVersion,
 });
 export const PlanetVersionsSchema = z.union([pinnedVersions(PLANET_FOOD_TASK_PINS),pinnedVersions(PLANET_BLACKOUT_PINS),pinnedVersions(PLANET_PHONE_OFFER_PINS),pinnedVersions(PLANET_GAME_PINS),pinnedVersions(PLANET_SYNC_PINS),pinnedVersions(PLANET_ORIGINAL_PINS)])
-  .refine(v => (v.assetManifestVersion !== PLANET_ROOM_DRAWING_ART_VERSION && v.assetManifestVersion !== PLANET_BOARDING_DUSK_ART_VERSION)
+  .refine(v => (v.assetManifestVersion !== PLANET_ROOM_DRAWING_ART_VERSION && !planetRequiresPrivateFilmSetup(v.assetManifestVersion))
     || v.engineVersion === PLANET_FOOD_TASK_PINS.engineVersion,
     'Room drawing artwork requires the exact Food gameplay tuple');
 export type PlanetVersions = z.infer<typeof PlanetVersionsSchema>;

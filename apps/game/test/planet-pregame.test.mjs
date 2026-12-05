@@ -68,7 +68,7 @@ test('Boarding at Dusk uses the exact saved release, sorted public cast and same
    const r=rig();
    r.update({...stage,...viewer,members:[...cast].reverse()});
    const sample=r.controller.sample();
-   assert.ok(sample.duskCastKey);
+   assert.equal(sample.cast.release,'boarding-at-dusk-1.0.0');
    assert.equal(sample.t,6500);
    assert.deepEqual(sample.roster,cast.map((member,index)=>({seat:index+1,character:member.characterId})));
    r.advance(3490);
@@ -77,7 +77,7 @@ test('Boarding at Dusk uses the exact saved release, sorted public cast and same
   const legacy=rig();
   legacy.update({...stage,versions:{...dusk,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION}});
   assert.equal(legacy.controller.sample().kind,'boarding');
-  assert.equal(legacy.controller.sample().duskCastKey,null);
+  assert.equal(legacy.controller.sample().cast,null);
   for(const invalid of [{setupFlowVersion:3},{versions:{...dusk,rulesetHash:historical.rulesetHash}}]){
    const r=rig();r.update({...stage,...invalid});assert.equal(r.controller.sample(),null);
   }
@@ -97,10 +97,35 @@ test('Boarding at Dusk warms only a live public cast and carries that binding in
  r.update({...reading,members:[...reading.members.slice(1),reading.members[1]]});
  assert.equal(r.controller.boardingWarmup(),null);
  r.update(stage);
- assert.equal(r.controller.sample().duskCastKey,prepared.key);
+ assert.equal(r.controller.sample().cast.key,prepared.key);
  assert.equal(r.controller.boardingWarmup(),null);
  r.update({...stage,members:stage.members.map((member,index)=>({...member,characterId:`c${7-index}`}))});
- assert.notEqual(r.controller.sample().duskCastKey,prepared.key);
+ assert.notEqual(r.controller.sample().cast.key,prepared.key);
+});
+test('Last Light uses the same server window and public cast on the phone, table and seatless host',()=>{
+ const versions={...food,assetManifestVersion:'design-0.10.2'};
+ for(const count of [7,8,9]){
+  const stage={...boarding(count),versions,setupFlowVersion:4,
+   setupClock:{status:'synced',serverNowMs:7500,uncertaintyMs:10}};
+  const members=stage.members.map((member,index)=>({...member,characterId:`c${9-index}`}));
+  for(const viewer of [{selfSeatId:'seat-2',isHost:false},{selfSeatId:null,isHost:false},{selfSeatId:null,isHost:true}]){
+   const r=rig(),view={...stage,...viewer,members:[...members].reverse()};
+   r.update({...view,status:'reading'});
+   const warm=r.controller.boardingWarmup();
+   assert.equal(warm.release,'boarding-at-last-light-1.0.0');
+   assert.deepEqual(warm.roster,members.map((member,index)=>({seat:index+1,character:member.characterId})));
+   r.update(view);
+   assert.deepEqual(r.controller.sample().cast,warm);
+   assert.equal(r.controller.sample().t,6500);
+   r.update({...view,uncertain:true});assert.equal(r.controller.sample(),null);
+   r.update(view);assert.equal(r.controller.sample().t,6500);
+   r.advance(3490);assert.equal(r.controller.sample(),null);
+  }
+  const r=rig();r.update({...stage,setupFlowVersion:3});assert.equal(r.controller.sample(),null);
+  r.update({...stage,versions:{...versions,assetManifestVersion:'design-0.10.3'}});assert.equal(r.controller.sample(),null);
+  r.update(stage);const key=r.controller.sample().cast.key;
+  r.update({...stage,versions:dusk});assert.notEqual(r.controller.sample().cast.key,key);
+ }
 });
 test('boarding Skip is local even when persistence fails, and terminal/running state drops old visuals',()=>{
  const store={load:()=>null,save(){throw new Error()},clear(){}},r=rig({},store),s=boarding();r.update(s);assert.equal(r.controller.sample().kind,'boarding');r.controller.skip();assert.equal(r.controller.sample(),null);r.update(s);assert.equal(r.controller.sample(),null);assert.equal(s.status,'boarding');

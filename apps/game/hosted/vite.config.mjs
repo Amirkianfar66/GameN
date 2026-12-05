@@ -7,7 +7,7 @@ import { pregameAssetsPlugin } from '../../../scripts/pregame-art-release.mjs';
 import { roomDrawingAssetsPlugin } from '../../../scripts/room-drawing-release.mjs';
 import { foodSupplyAssetsPlugin } from '../../../scripts/food-supply-art.mjs';
 import { pregameMenuMediaPlugin } from '../../../scripts/pregame-menu-media.mjs';
-import { BOARDING_DUSK_ART_VERSION, readRuntimeArtRelease } from '../../../scripts/runtime-art-release.mjs';
+import { BOARDING_LAST_LIGHT_ART_VERSION, readRuntimeArtRelease } from '../../../scripts/runtime-art-release.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const matchSource = readMatchPhoneConnectionSource(repositoryRoot);
@@ -15,7 +15,7 @@ if (!matchSource) throw new Error('The hosted match requires its reviewed phone 
 const menuFilmFiles = new Set(['design/menu-space-film/runtime/layer.mjs', 'design/menu-space-film/runtime/layer.css']);
 const componentFiles = new Set(Object.keys(matchSource.inputs).filter(path =>
   path.startsWith('design/phone-ui/components/') || menuFilmFiles.has(path)));
-const boardingRelease = readRuntimeArtRelease(repositoryRoot, BOARDING_DUSK_ART_VERSION);
+const boardingRelease = readRuntimeArtRelease(repositoryRoot, BOARDING_LAST_LIGHT_ART_VERSION);
 for (const path of boardingRelease.boardingPlayerSources) componentFiles.add(path);
 const allowedSources = ['apps/game/hosted/', 'apps/game/dist/', 'packages/contracts/dist/', 'packages/presentation/dist/', 'packages/design-tokens/dist/'];
 
