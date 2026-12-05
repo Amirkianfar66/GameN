@@ -4,7 +4,9 @@ import {dirname, join} from 'node:path';
 import {PREGAME_PRODUCTION_DRAWING_POLICY, PHONE_UI_PRODUCTION_DRAWING_POLICY, HOST_ABORT_DRAWING_POLICY, FOOD_SOURCE_DRAWING_POLICY,
   RELEASE_PRESERVATION_DRAWING_POLICY, RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY,
   FOOD_INPUT_CONSUMER_DRAWING_POLICY, MATCH_PHONE_CONNECTION_DRAWING_POLICY, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY,
-  FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING, HOST_MENU_TOOLING, CHARACTER_DEADLINE_TOOLING, FOOD_START_TOOLING, TURN_NOTIFICATION_TOOLING, LIVE_PHONE_SYNC_TOOLING, CLOUDFLARE_MATCH_TOOLING, ROLE_STORY_TOOLING, ROLE_STORY_MOBILE_TOOLING} from '../../../design/tools/lib/drawing-port-fence.mjs';
+  FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING, HOST_MENU_TOOLING, CHARACTER_DEADLINE_TOOLING, FOOD_START_TOOLING,
+  TURN_NOTIFICATION_TOOLING, LIVE_PHONE_SYNC_TOOLING, CLOUDFLARE_MATCH_TOOLING, ROLE_STORY_TOOLING,
+  ROLE_STORY_MOBILE_TOOLING, ROLE_TITLE_FIT_TOOLING} from '../../../design/tools/lib/drawing-port-fence.mjs';
 import {PREGAME_PRODUCTION_CONSUMER_APPROVAL, readPregameConsumerApproval} from '../../../scripts/pregame-consumer-approval.mjs';
 import {PHONE_UI_CONSUMER_APPROVAL, readPhoneUiConsumerApproval, HOST_ABORT_CONSUMER_APPROVAL,
   readHostAbortConsumerApproval} from '../../../scripts/phone-ui-consumer-approval.mjs';
@@ -12,6 +14,12 @@ import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, MATCH_PHONE_CONNECTION_SOU
 import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, HOST_MENU_SOURCE, CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE, CLOUDFLARE_MATCH_SOURCE, ROLE_STORY_SOURCE, STEP1_MATCH_PHONE_CONNECTION_SOURCE} from '../../../scripts/match-phone-connection-source.mjs';
 import {RELEASE_PRESERVATION_APPROVAL, readReleasePreservationApproval} from '../../../scripts/release-preservation-consumer.mjs';
 import {FOOD_INPUT_CONSUMER_APPROVAL, readFoodInputConsumerApproval} from '../../../scripts/food-input-consumer-approval.mjs';
+
+const matchPhoneToolingRegistrations = [
+  FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING, HOST_MENU_TOOLING, CHARACTER_DEADLINE_TOOLING,
+  FOOD_START_TOOLING, TURN_NOTIFICATION_TOOLING, LIVE_PHONE_SYNC_TOOLING, CLOUDFLARE_MATCH_TOOLING,
+  ROLE_STORY_TOOLING, ROLE_STORY_MOBILE_TOOLING, ROLE_TITLE_FIT_TOOLING,
+];
 
 /** Copy only actual verified adoption evidence. An absent record creates no acceptance. */
 export function pregameProductionFixturePaths(root) {
@@ -83,7 +91,7 @@ export function pregameProductionFixturePaths(root) {
     if (connection.parentRegistration) {
       paths.add(MATCH_PHONE_CONNECTION_SOURCE);
       paths.add(MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY);
-      for (const registration of [FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING, HOST_MENU_TOOLING, CHARACTER_DEADLINE_TOOLING, FOOD_START_TOOLING, TURN_NOTIFICATION_TOOLING, LIVE_PHONE_SYNC_TOOLING, CLOUDFLARE_MATCH_TOOLING, ROLE_STORY_TOOLING, ROLE_STORY_MOBILE_TOOLING]) {
+      for (const registration of matchPhoneToolingRegistrations) {
         if (!existsSync(join(root, registration))) continue;
         paths.add(registration);
         const tooling = JSON.parse(readFileSync(join(root, registration)));
@@ -132,7 +140,7 @@ export function restoreBeforeMatchPhoneConnectionFixture(root, destination) {
         rmSync(join(destination, path), {force: true});
       }
     }
-    for (const path of [MATCH_PHONE_CONNECTION_SOURCE, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY, FOOD_TRANSPORT_TOOLING, HOST_SEAT_TOOLING, HOST_MENU_TOOLING, CHARACTER_DEADLINE_TOOLING, FOOD_START_TOOLING, TURN_NOTIFICATION_TOOLING, LIVE_PHONE_SYNC_TOOLING, CLOUDFLARE_MATCH_TOOLING, ROLE_STORY_TOOLING, ROLE_STORY_MOBILE_TOOLING]) {
+    for (const path of [MATCH_PHONE_CONNECTION_SOURCE, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY, ...matchPhoneToolingRegistrations]) {
       rmSync(join(destination, path), {force: true});
     }
   }
