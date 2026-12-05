@@ -120,6 +120,13 @@ export async function runHostRoomAgreement({ sizes, states }) {
     pack.style.setProperty('--safe-t', `${size.insets.top}px`);
     pack.style.setProperty('--safe-b', `${size.insets.bottom}px`);
     ENTRY_SCREENS[c.pack[0]](pack, c.pack[1]);
+    // Apply the 5 December amendment to the comparison instance of sheet 11.
+    // The historical sheet stays available in its original form.
+    if (c.pack[0] === 'host-lobby') {
+      const bots = pack.querySelector('.stepper').closest('.list');
+      const seats = pack.querySelector('.num').closest('.list');
+      seats.previousElementSibling.before(bots.previousElementSibling, bots);
+    }
     const host = document.createElement('div');
     Object.assign(host.style, { position: 'absolute', left: `${size.width + 20}px`, top: '0', width: `${size.width}px`, height: `${size.height}px` });
     document.body.append(pack, host);

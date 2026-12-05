@@ -5,8 +5,8 @@
 // taps to today's operations.
 //
 // What it draws: "Leave" back and "Lobby"; the room code card (the code, Copy, "n of N seats" and its bar);
-// offline, the kit's inline error under the card; "Asking to join · n" with Admit; the seats; Bots with − and
-// + ("Up to n"); Start character selection at the foot, with Frontend's reason under it while unavailable;
+// offline, the kit's inline error under the card; "Asking to join · n" with Admit; Bots with − and + ("Up to n");
+// the seats; Start character selection at the foot, with Frontend's reason under it while unavailable;
 // the entry screens' toast ("Copied", or Frontend's words when the clipboard is refused), 10 px under the
 // nav bar.
 //
@@ -22,7 +22,7 @@ import { createControlPolicy, createKit, followTextSize } from '../kit/kit.mjs';
 import { createEntryParts } from '../entry-parts/entry-parts.mjs';
 import { checkInsets } from './host-setup.mjs';
 
-export const HOST_LOBBY_VERSION = 'host-lobby-0.1.3';
+export const HOST_LOBBY_VERSION = 'host-lobby-0.1.4';
 const KINDS = Object.freeze(['host', 'person', 'bot']);
 const DEVICES = Object.freeze(['phone', 'display']);
 
@@ -115,7 +115,7 @@ export function mountHostLobby(host, input = {}, handlers = {}) {
   const start = kit.button({ label: LOBBY_WORDS.start, kind: 'primary', block: true, icon: 'pass', intent: 'start', extra: ['ms-hl-start'] });
   const startNote = kit.groupNote('');
   foot.append(start, startNote);
-  screen.append(nav, card, askLabel, askList, seatsLabel, seatList, kit.groupLabel(LOBBY_WORDS.bots), botsList, foot);
+  screen.append(nav, card, askLabel, askList, kit.groupLabel(LOBBY_WORDS.bots), botsList, seatsLabel, seatList, foot);
   root.append(screen);
   host.append(root);
   // A phone root outside the shell: a part opened after the text size changes takes the new size's rules (kit 0.8.1).

@@ -96,7 +96,7 @@ try {
           code: q('.ms-ep-code')?.textContent ?? null, codeName: q('.ms-ep-code')?.getAttribute('aria-label') ?? null, copy: q('.ms-ep-copy .ms-k-btn-label')?.textContent ?? null,
           seats: q('.ms-ep-code-seats')?.textContent ?? null, asking: lists.length === 3 && !lists[0].hidden ? q('.ms-k-group-label')?.textContent : null,
           requests: lobby ? lists[0].children.length : 0, admits: qa('[data-intent="admit"]').length, admitsRefused: qa('[data-intent="admit"][aria-disabled="true"]').length,
-          members: lobby ? lists[1].children.length : 0, startRefused: q('.ms-hl-start')?.getAttribute('aria-disabled') === 'true', startNote: words(q('.ms-ep-foot .ms-k-group-note')),
+          members: lobby ? qa('.ms-k-num').length : 0, startRefused: q('.ms-hl-start')?.getAttribute('aria-disabled') === 'true', startNote: words(q('.ms-ep-foot .ms-k-group-note')),
           moreRefused: q('.ms-k-stepper-btn:last-of-type')?.getAttribute('aria-disabled') === 'true', moreLook: q('.ms-k-stepper-btn:last-of-type') ? getComputedStyle(q('.ms-k-stepper-btn:last-of-type')).opacity : null, note: q('.ms-hl-note .ms-k-error-text')?.textContent ?? null,
           toast: toast?.textContent ?? null, toastTop: toast ? toast.getBoundingClientRect().top - root.getBoundingClientRect().top : null,
           scrolls: screen.scrollHeight > screen.clientHeight, copyInside: (() => { const card = q('.ms-ep-code-card'), copy = q('.ms-ep-copy'); if (!card) return null;

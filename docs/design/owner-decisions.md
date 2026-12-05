@@ -6,6 +6,12 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 5 December 2026 — Bots above Seats in the Host lobby
+
+> Also in Lobby the Bots adding should be above the seats not under it!
+
+On sheet 11, show the Bots count and its two controls above the Seats list. When there are join requests, the host sees them between the room code card and Bots. Start character selection stays at the foot. The preview and playable lobby use this order in the canonical Host lobby component.
+
 ## 3 December 2026 — Night Passage continues until character selection
 
 > The background should be there for all menu part of the game exactly before character selection pop up
