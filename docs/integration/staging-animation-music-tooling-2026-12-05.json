@@ -1,0 +1,20 @@
+{
+  "schema": "mothership.staging-animation-music-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "902236a606ab0d2bb4fb166eabd73a42707103f9f9ebd0a55a334ffaa52917b2",
+  "requiredFiles": {
+    "apps/game/hosted/planet/app.mjs": "fff499112fccf3246f167f8937f0692c6a65b1c1f5941bf731c814921ab6e0c3",
+    "apps/game/hosted/planet/lobby-music.mjs": "c6aaea61774a8eeaf974d21f112853a65e3c3f31342476ff1e86cf0cfc4b36aa",
+    "docs/integration/staging-animation-music-source-2026-12-05.json": "512e478c6969b81a88cc232e8960386900d73a10706ce7eb9360c677dc45602b",
+    "scripts/match-phone-connection-source.mjs": "1e1c6326f399ea48da66d2519ccdf42dfe76d8a9b1a25f7e53c3408c656c25d9"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "1e1c6326f399ea48da66d2519ccdf42dfe76d8a9b1a25f7e53c3408c656c25d9"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/app.mjs": "fff499112fccf3246f167f8937f0692c6a65b1c1f5941bf731c814921ab6e0c3",
+    "apps/game/hosted/planet/lobby-music.mjs": "c6aaea61774a8eeaf974d21f112853a65e3c3f31342476ff1e86cf0cfc4b36aa"
+  }
+}

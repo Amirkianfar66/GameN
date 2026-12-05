@@ -48,6 +48,8 @@ export const SELECTION_TIMING_TOOLING = 'docs/integration/boarding-dusk-characte
 const SELECTION_TIMING_TOOLING_SHA256 = '7bd8af7a2b3253948cdb26e2f9013ee9df0a656ec420adc4b6300f98b97d1df3';
 export const STAGING_PREGAME_TOOLING = 'docs/integration/staging-pregame-release-tooling-2026-12-05.json';
 const STAGING_PREGAME_TOOLING_SHA256 = '902236a606ab0d2bb4fb166eabd73a42707103f9f9ebd0a55a334ffaa52917b2';
+export const ANIMATION_MUSIC_TOOLING = 'docs/integration/staging-animation-music-tooling-2026-12-05.json';
+const ANIMATION_MUSIC_TOOLING_SHA256 = '1d1b5d38460d24ae11c48aa24752ca7b0221999fee258d413629c85d37cb3885';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -261,6 +263,16 @@ export function readDrawingPolicy(root) {
   const stagedPregame = applyToolingSupplement(root, policy, STAGING_PREGAME_TOOLING, STAGING_PREGAME_TOOLING_SHA256,
     SELECTION_TIMING_TOOLING_SHA256, 'mothership.staging-pregame-release-tooling/1');
   if (stagedPregame && (!timing || !titleFit)) throw Error('The staging lobby requires the combined timing, boarding and role title release');
+  const music = applyToolingSupplement(root, policy, ANIMATION_MUSIC_TOOLING, ANIMATION_MUSIC_TOOLING_SHA256,
+    STAGING_PREGAME_TOOLING_SHA256, 'mothership.staging-animation-music-tooling/1');
+  if (music) {
+    if (!stagedPregame) throw Error('Animation music requires the cumulative staging release');
+    for (const [path, sha256] of Object.entries(music.metadataHashes)) {
+      if (!Object.hasOwn(policy.metadataFiles, path) || music.requiredFiles[path] !== sha256)
+        throw Error('Music playback requires the registered adapter and its approved hash');
+      policy.metadataFiles[path] = {...policy.metadataFiles[path], sha256};
+    }
+  }
   return policy;
 }
 
