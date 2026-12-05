@@ -243,7 +243,11 @@ export function createBoardV2Films(root,holder){
   if(!strip){strip=document.createElement('div');strip.className='bv2-captain-states';strip.dataset.private='true';strip.setAttribute('aria-hidden','true');panel.prepend(strip);}
   strip.replaceChildren();for(const kind of closed){const plate=document.createElement('div');plate.dataset.captainPlate=states[kind];const word=document.createElement('span');word.className='bv2-captain-word';word.textContent=`${kind.toUpperCase()} · ${states[kind]}`;plate.append(word);plate.style.setProperty('--captain-plate',`var(--board-v2-film-captain-plate-${kind}-${plateFor(states[kind])})`);strip.append(plate);}
  }
- return {beforePaint,paint({sample,frame,board,seats,geometry,layout,enabled,dark=false,privateOpen=false,captain:captainState=null,card=null,time=0,versions=null}){
+ return {beforePaint,
+  hasVisibleEvent(id,visible){
+   for(const [key,node] of nodes)if(key.startsWith(`${id}-`)&&visible(node))return true;
+   return false;
+  },paint({sample,frame,board,seats,geometry,layout,enabled,dark=false,privateOpen=false,captain:captainState=null,card=null,time=0,versions=null}){
   drawingVersions=versions;
   setCrewMountMotion(holder,sample.reduced);
   used=new Set();

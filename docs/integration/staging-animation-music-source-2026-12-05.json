@@ -1,0 +1,56 @@
+{
+  "schema": "mothership.staging-animation-music-source/1",
+  "parentSha256": "001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258",
+  "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "00d31cf1d39d02fe57ba6f9b329a777ff19be158c3d86d5cc20678b482a70226",
+      "bytes": 22849,
+      "previous": {
+        "sha256": "104baea0d60804dfbcdc4c17db62c34656b56af7ca8071bc00d0523b43e3976f",
+        "bytes": 22785,
+        "path": "docs/integration/match-phone-predecessors/104baea0d60804dfbcdc4c17db62c34656b56af7ca8071bc00d0523b43e3976f"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/food-app.mjs": {
+      "sha256": "c321aa061a743b73b22a66952b06a7a5ba1270fd1249fadf34633411b14c1464",
+      "bytes": 3296,
+      "previous": {
+        "sha256": "b169d22ca1680f82f9a71b39d554b9f8cd038b4bb20bc64a02601f00d9c6380f",
+        "bytes": 3270,
+        "path": "design/releases/candidate-blobs/b169d22ca1680f82f9a71b39d554b9f8cd038b4bb20bc64a02601f00d9c6380f"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/food-render.mjs": {
+      "sha256": "0ac0645b05186135e701ce73c2566e708c5375732c5f133ad10855b5f46e94c9",
+      "bytes": 36244,
+      "previous": {
+        "sha256": "950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be",
+        "bytes": 35898,
+        "path": "docs/integration/match-phone-predecessors/950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be"
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "00d31cf1d39d02fe57ba6f9b329a777ff19be158c3d86d5cc20678b482a70226",
+      "bytes": 22849,
+      "previous": {
+        "sha256": "104baea0d60804dfbcdc4c17db62c34656b56af7ca8071bc00d0523b43e3976f",
+        "bytes": 22785,
+        "path": "docs/integration/match-phone-predecessors/104baea0d60804dfbcdc4c17db62c34656b56af7ca8071bc00d0523b43e3976f"
+      }
+    },
+    "apps/game/hosted/planet/lobby-music.mjs": {
+      "sha256": "7e4687b03c170c8084d3e15978c7e0534d037d1dfb211d48efd219b3da913a67",
+      "bytes": 6983,
+      "previous": {
+        "sha256": "b89fedc5f3563aac6981ed2c33ec91ace13f109c97b8c515c86c77120fc25aae",
+        "bytes": 5574,
+        "path": "docs/integration/match-phone-predecessors/b89fedc5f3563aac6981ed2c33ec91ace13f109c97b8c515c86c77120fc25aae"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "mothership.staging-animation-music-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "902236a606ab0d2bb4fb166eabd73a42707103f9f9ebd0a55a334ffaa52917b2",
+  "requiredFiles": {
+    "apps/game/hosted/planet/app.mjs": "00d31cf1d39d02fe57ba6f9b329a777ff19be158c3d86d5cc20678b482a70226",
+    "apps/game/hosted/planet/food-app.mjs": "c321aa061a743b73b22a66952b06a7a5ba1270fd1249fadf34633411b14c1464",
+    "apps/game/hosted/planet/food-render.mjs": "0ac0645b05186135e701ce73c2566e708c5375732c5f133ad10855b5f46e94c9",
+    "apps/game/hosted/planet/lobby-music.mjs": "7e4687b03c170c8084d3e15978c7e0534d037d1dfb211d48efd219b3da913a67",
+    "docs/integration/staging-animation-music-source-2026-12-05.json": "d3dd89b9de53dbd80e8791b7f80ff265b236dc6830ee66d95a6b92c2641d0893",
+    "scripts/match-phone-connection-source.mjs": "a32adade5f5da7752a1e48fe05a33e315ca502fa118f3a963d9fe6aa7fea5820"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "a32adade5f5da7752a1e48fe05a33e315ca502fa118f3a963d9fe6aa7fea5820"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/app.mjs": "00d31cf1d39d02fe57ba6f9b329a777ff19be158c3d86d5cc20678b482a70226",
+    "apps/game/hosted/planet/lobby-music.mjs": "7e4687b03c170c8084d3e15978c7e0534d037d1dfb211d48efd219b3da913a67"
+  },
+  "foodPorts": {
+    "apps/game/hosted/planet/food-app.mjs": {
+      "previousSha256": "b169d22ca1680f82f9a71b39d554b9f8cd038b4bb20bc64a02601f00d9c6380f",
+      "sha256": "c321aa061a743b73b22a66952b06a7a5ba1270fd1249fadf34633411b14c1464",
+      "sourceCommit": "8cfc43c3421baa3d2b011a32adc3df29c0827dca",
+      "sourceRegistration": "docs/integration/staging-animation-music-source-2026-12-05.json"
+    },
+    "apps/game/hosted/planet/food-render.mjs": {
+      "previousSha256": "950ab65fa4094356e6d6791676857522ff1a62defd006983bae50871e77600be",
+      "sha256": "0ac0645b05186135e701ce73c2566e708c5375732c5f133ad10855b5f46e94c9",
+      "sourceCommit": "8cfc43c3421baa3d2b011a32adc3df29c0827dca",
+      "sourceRegistration": "docs/integration/staging-animation-music-source-2026-12-05.json"
+    }
+  }
+}

@@ -10,7 +10,7 @@ const duskKey=film=>film?.kind==='boarding'&&film.duskCastKey?JSON.stringify([fi
 
 /** One presentation surface; every exit destroys the private scene, captions and retained bindings. */
 export function mountPregamePresentation(root,controller,{
- preferences=()=>({reduced:false}),boardingFilm=()=>null,boardingWindow=()=>null,onBoardingStart,onBoardingEnd,onEntryEnd,legacyBoarding=()=>false,
+ preferences=()=>({reduced:false}),boardingFilm=()=>null,boardingWindow=()=>null,onBoardingStart,onBoardingEnd,onEntryEnd,onFilmFrame,legacyBoarding=()=>false,
 }={}){
  const document=root.ownerDocument,win=document.defaultView,media=win.matchMedia('(prefers-reduced-motion: reduce)');
  let overlay=null,picture=null,captions=null,words=null,skip=null,scene=null,key=null,raf=null,disposed=false,lastPaint=-Infinity,previousFocus=null,previousInert=false,slotSize=null;
@@ -24,6 +24,7 @@ export function mountPregamePresentation(root,controller,{
   try{warm.handle=prepareBoardingAtDusk(document,{roster});}catch{}
  }
  function clear({keepWarm=false}={}){
+  onFilmFrame?.('title',null);onFilmFrame?.('boarding',null);onFilmFrame?.('legacy-role',null);
   const endedBoarding=overlay||boardingFade?null:picture;
   const endedEntry=overlay?.dataset.pregame==='brand';
   boardingFade=null;
@@ -55,6 +56,13 @@ export function mountPregamePresentation(root,controller,{
    overlay.setAttribute('role','status');
    overlay.dataset.entryMotion=preferences().reduced||media.matches?'reduced':'full';
    overlay.innerHTML=ENTRY_TITLE_MARKUP;
+   const titleCue=event=>{
+    const showing=controller.sample();
+    if(event.animationName==='ms-entry-type'&&showing?.kind==='brand'&&overlay?.dataset.entryMotion==='full'){
+     onFilmFrame?.('title',event.type==='animationstart'?showing.t:null);
+    }
+   };
+   for(const event of ['animationstart','animationend','animationcancel'])overlay.addEventListener(event,titleCue);
    root.after(overlay);
    return;
   }
@@ -82,7 +90,7 @@ export function mountPregamePresentation(root,controller,{
  function skipBoarding(){
   const film=controller.sample(),slot=picture;
   const binding=film?.kind==='boarding'&&film.key===key?visibleBoardingWindow(slot):null;
-  controller.skip();
+  controller.skip();onFilmFrame?.('boarding',null);
   if(binding){
    // The stage hides Skip now. Keep the last public picture in its own fading layer.
    onBoardingEnd?.(slot);
@@ -117,7 +125,7 @@ export function mountPregamePresentation(root,controller,{
    if(key!==film.key||(slot?picture!==slot:!overlay)||duskBinding!==castKey)mount(film,slot,castKey);
    if(film.kind==='brand'){
     // A preference change can finish the reveal. Keep the original entry deadline.
-    if(overlay.dataset.entryMotion==='full'&&(preferences().reduced||media.matches))overlay.dataset.entryMotion='reduced';
+    if(overlay.dataset.entryMotion==='full'&&(preferences().reduced||media.matches)){overlay.dataset.entryMotion='reduced';onFilmFrame?.('title',null);}
     if(entryTimer===null)entryTimer=win.setTimeout(()=>{
      entryTimer=null;
      sync();
@@ -141,6 +149,9 @@ export function mountPregamePresentation(root,controller,{
      if(overlay){overlay.hidden=false;root.inert=true;}
      else onBoardingStart?.(slot);
     }
+    const visibleShot=variant==='full'&&foreground()&&picture?.isConnected
+     &&(!castKey||scene.stats.artworkReady)&&(overlay?!overlay.hidden:slot?.parentElement?.dataset.shown==='');
+    onFilmFrame?.(film.kind==='role'?'legacy-role':'boarding',visibleShot?film.t:null);
     if(overlay){
      const boxes=film.kind==='role'?roleCaptions(film.t,{width,height,role:film.role,variant}):[];
      while(captions.children.length>boxes.length)captions.lastChild.remove();

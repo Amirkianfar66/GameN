@@ -6,6 +6,18 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 5 December 2026 — Silence during ordinary play
+
+> Inside game there should not be a music, is it like this? Music should be just sync and work with animations?
+
+Music follows the film playing on that device. Ordinary turns, discussion, voting and Food controls are quiet. The animated menu retains its soundtrack. Private role stories keep a common cue, and the shared display follows its own public picture. Ending or skipping a film stops its cue. [Delivery record](https://github.com/Amirkianfar66/GameN/issues/381)
+
+## 5 December 2026 — Music for the staging animations
+
+> All animations in staging need the music
+
+This updates the earlier instruction to keep the staging films silent. It applies to the playable phone and shared display from the pre-game through the match. The existing music preference and the game’s private-information boundaries continue to apply. [Delivery record](https://github.com/Amirkianfar66/GameN/issues/381)
+
 ## 5 December 2026 — Bots above Seats in the Host lobby
 
 > Also in Lobby the Bots adding should be above the seats not under it!

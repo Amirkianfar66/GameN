@@ -1,11 +1,8 @@
 import { createKit } from '../../../../design/phone-ui/components/kit/kit.mjs';
-import './lobby-music.css';
 
 // Keep the preference from the owner's version 6 playtest.
 const preferenceKey = 'mothership:playtest:lobby-music';
-const screens = new Set(['menu', 'display', 'host-setup', 'host-lobby', 'join', 'join-wait', 'recover']);
-
-export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
+export function mountLobbyMusic(root, session, soundtrack) {
   const doc = root.ownerDocument;
   const win = doc.defaultView;
   const audio = doc.createElement('audio');
@@ -14,7 +11,8 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   audio.hidden = true;
   audio.dataset.lobbyMusic = 'cold-wake';
 
-  const button = createKit(doc).iconButton({ label: 'Lobby music' });
+  const button = createKit(doc).iconButton({ label: 'Music' });
+  button.id = 'planet-music-control';
   button.dataset.lobbyMusicControl = '';
   button.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" focusable="false" class="ms-k-ic" viewBox="0 0 24 24" fill="currentColor">
     <path d="M9 5.8 20 3.4v12.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1V7.1l-7.4 1.6v9.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1z"/>
@@ -24,45 +22,120 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   try { enabled = win.localStorage.getItem(preferenceKey) !== 'off'; } catch { /* Tab-local preference. */ }
   button.setAttribute('aria-pressed', String(enabled));
 
-  let playback = autoplay ? 'initial' : 'waiting';
+  let playback = 'idle';
   let attempt = 0;
-  let boundMatch = null;
+  let cue = null;
+  let authority = session.getModel();
+  let lastSeek = -Infinity;
+  let suspended = false;
   let disposed = false;
+  let unlocked = false;
+  const videos = new Map();
+  const now = () => win.performance.now();
 
-  function lobby() {
-    const model = session.getModel();
-    const atEntry = model.status === null && (model.matchId === null || model.pendingAdmission);
-    if (disposed || model.connection !== 'live' || model.uncertain || !root.isConnected
-        || doc.visibilityState !== 'visible' || !doc.hasFocus() || root.closest('[hidden],[inert]')) return null;
-    return atEntry || model.status === 'lobby' ? model : null;
+  function canPlay() {
+    if (!cue || disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible' || !doc.hasFocus()) return false;
+    if (root.closest('[hidden]') || root.parentElement?.closest('[inert]')) return false;
+    if (root.inert && !root.nextElementSibling?.matches('.pregame-overlay[data-pregame]:not([hidden])')) return false;
+    const model = authority;
+    if (cue.name === 'title') return !model.matchId && !model.status;
+    if (model.connection !== 'live' || model.uncertain || cue.match !== model.matchId) return false;
+    if (cue.name === 'menu') return model.status === 'lobby' || model.status === null;
+    if (cue.name === 'role' || cue.name === 'legacy-role') return model.status === 'reading' && !!model.selfSeatId;
+    if (cue.name === 'boarding') return model.status === 'boarding';
+    return model.status === 'running' || model.status === 'finished';
   }
 
-  function stop() {
+  function stop(next = 'idle') {
     ++attempt;
-    playback = 'waiting';
-    boundMatch = null;
+    playback = next;
     if (!audio.hasAttribute('src')) return;
     audio.pause();
+    audio.muted = false;
     audio.removeAttribute('src');
     audio.load();
     audio.remove();
   }
 
+  function align(force = false) {
+    if (!cue || audio.readyState < 1 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const at = now();
+    const target = ((cue.elapsed + Math.max(0, at - cue.at)) / 1000) % audio.duration;
+    if ((force || at - lastSeek >= 500) && Math.abs(audio.currentTime - target) > (force ? .08 : .35)) {
+      try { audio.currentTime = target; lastSeek = at; } catch { /* Retry after metadata or the next frame. */ }
+    }
+  }
+
   function play(fromGesture = false) {
-    const model = lobby();
-    if (!enabled || !button.isConnected || !model) return;
-    if (playback === 'playing' || (!fromGesture && playback !== 'initial')) return;
-    if (playback === 'starting' && !audio.paused) return;
+    if (!enabled || !canPlay()) return;
+    if (playback === 'playing') { align(); return; }
+    if (playback === 'blocked' && !fromGesture) return;
+    if (playback === 'starting' && (!fromGesture || !audio.paused)) return;
     const request = ++attempt;
     playback = 'starting';
-    boundMatch = model.matchId;
-    if (!audio.hasAttribute('src')) {
-      audio.src = soundtrack;
-      doc.body.append(audio);
+    audio.muted = false;
+    if (!audio.hasAttribute('src')) audio.src = soundtrack;
+    if (!audio.parentNode) doc.body.append(audio);
+    align(true);
+    let started;
+    try { started = audio.play(); } catch { stop('blocked'); return; }
+    Promise.resolve(started).then(() => {
+      if (request === attempt) { unlocked = true; playback = 'playing'; align(true); }
+    }).catch(() => { if (request === attempt) stop('blocked'); });
+  }
+
+  // Each painter reports its own elapsed time. A competing or late teardown can only
+  // stop its own cue. Quiet screens have no cue and never request an audio source.
+  function frame(name, elapsed) {
+    if (disposed) return;
+    if (!Number.isFinite(elapsed) || elapsed < 0) {
+      if (cue?.name === name) { cue = null; stop(); }
+      return;
     }
-    audio.play().then(() => {
-      if (request === attempt) playback = 'playing';
-    }).catch(() => { if (request === attempt) stop(); });
+    // One foreground film can cover a board vignette. Let the visible film finish before
+    // resuming a still-visible vignette at its own current point.
+    if (name === 'board-vignette' && cue?.name === 'public-movie') return;
+    if (cue?.name !== name) {
+      stop(); lastSeek = -Infinity;
+      authority = session.getModel();
+      cue = {name, elapsed, at: now(), match: authority.matchId};
+    } else { cue.elapsed = elapsed; cue.at = now(); }
+    if (!canPlay()) { cue = null; stop(); return; }
+    play();
+  }
+
+  // Watch only the known movie attached by the visual component. A pending play(),
+  // loaded poster or stalled movie supplies no music. Frame times also handle a late seek.
+  function video(name, element, visible) {
+    const previous = videos.get(name);
+    if (previous?.element === element) return;
+    previous?.dispose(); videos.delete(name);
+    if (!element || disposed) return;
+    let callback = null, lastTime = null, loops = 0;
+    const quiet = () => frame(name, null);
+    function sample(seconds) {
+      if (element.paused || element.ended || element.seeking || element.readyState < 2 || !visible()) { quiet(); return; }
+      if (lastTime !== null && element.loop && lastTime > element.duration - .5 && seconds < .5) loops += element.duration;
+      if (seconds !== lastTime) frame(name, 1000 * (loops + seconds));
+      lastTime = seconds;
+    }
+    function presented(_time, meta) {
+      if (videos.get(name)?.element !== element) return;
+      sample(meta.mediaTime);
+      callback = element.requestVideoFrameCallback(presented);
+    }
+    const timeupdate = () => { if (element.currentTime > 0) sample(element.currentTime); };
+    const pausedEvents = ['pause','waiting','seeking','emptied','ended','error'];
+    for (const event of pausedEvents) element.addEventListener(event, quiet);
+    const binding = {element, dispose() {
+      if (callback !== null) element.cancelVideoFrameCallback(callback);
+      for (const event of pausedEvents) element.removeEventListener(event, quiet);
+      element.removeEventListener('timeupdate',timeupdate);
+      quiet();
+    }};
+    videos.set(name, binding);
+    if (element.requestVideoFrameCallback) callback = element.requestVideoFrameCallback(presented);
+    else element.addEventListener('timeupdate',timeupdate);
   }
 
   function setEnabled(next) {
@@ -74,10 +147,29 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   button.addEventListener('click', () => {
     setEnabled(!enabled);
     try { win.localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch { /* Tab-local preference. */ }
-    if (enabled) play(true);
+    if (enabled) gesture();
   });
   function onStorage(event) {
-    if (event.key === preferenceKey) setEnabled(event.newValue !== 'off');
+    if (event.key === preferenceKey) {
+      setEnabled(event.newValue !== 'off');
+      if (enabled) play();
+    }
+  }
+
+  function gesture() {
+    if (cue) { play(true); return; }
+    if (!enabled || unlocked || disposed || suspended || playback === 'priming' || !doc.hasFocus() || doc.visibilityState !== 'visible') return;
+    // Safari grants playback to the individual element. A touch on a quiet screen may prepare
+    // this same element silently; it is detached and never becomes audible without a painted cue.
+    const request = ++attempt;
+    playback = 'priming';
+    audio.muted = true;
+    audio.src = soundtrack;
+    let result;
+    try { result = audio.play(); } catch { stop(); return; }
+    Promise.resolve(result).then(() => {
+      if (request === attempt) { unlocked = true; stop(); }
+    }).catch(() => { if (request === attempt) stop(); });
   }
 
   // Capture the gesture and let Host, Join and Settings receive it as usual.
@@ -85,49 +177,63 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   function resumeOnGesture(event) {
     if (!event.isTrusted || button.contains(event.target)) return;
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
-    play(true);
+    gesture();
   }
-  const onVisibility = () => { if (doc.visibilityState !== 'visible') stop(); };
-  const onError = () => { if (audio.error && audio.hasAttribute('src')) stop(); };
-  const onPause = () => { if (audio.paused && playback === 'playing') stop(); };
+  const suspend = () => { suspended = true; cue = null; stop(); };
+  const resume = () => { suspended = false; play(); };
+  const onVisibility = () => { if (doc.visibilityState === 'visible') resume(); else suspend(); };
+  const restorePosition = () => align(true);
+  const onError = () => { if (audio.error && audio.hasAttribute('src')) stop('blocked'); };
+  const onPause = () => { if (audio.paused && playback === 'playing') stop('blocked'); };
   doc.addEventListener('touchend', resumeOnGesture, { capture: true, passive: true });
   doc.addEventListener('click', resumeOnGesture, true);
   doc.addEventListener('keydown', resumeOnGesture, true);
   doc.addEventListener('visibilitychange', onVisibility);
-  win.addEventListener('blur', stop);
-  win.addEventListener('pagehide', stop);
+  win.addEventListener('blur', suspend);
+  win.addEventListener('focus', resume);
+  win.addEventListener('pagehide', suspend);
+  win.addEventListener('pageshow', resume);
   win.addEventListener('storage', onStorage);
+  audio.addEventListener('loadedmetadata', restorePosition);
   audio.addEventListener('error', onError);
   audio.addEventListener('pause', onPause);
 
   return {
+    frame, video,
     sync() {
-      const model = lobby();
-      if (audio.hasAttribute('src')) {
-        if (!model || (boundMatch && model.matchId !== boundMatch)) stop();
-        else if (model.matchId) boundMatch = model.matchId;
-      }
+      authority = session.getModel();
+      if (!canPlay()) { cue = null; if (audio.hasAttribute('src') && playback !== 'priming') stop(); }
+      else play();
+
       const page = root.querySelector('.planet-pregame-host');
-      const screen = page?.dataset.screen;
-      const slot = model && screens.has(screen) && page.querySelector(screen === 'menu' ? '.ms-mm-settings' : '.ms-ep-nav-spacer');
-      if (!slot) {
-        button.remove();
-        return;
+      const slot = page?.querySelector(page.dataset.screen === 'menu' ? '.ms-mm-settings' : '.ms-ep-nav-spacer');
+      if (slot) {
+        if (button.parentNode !== slot) slot.prepend(button);
+      } else {
+        const top = root.querySelector('.planet-setup-top');
+        if (top && button.parentNode !== top) top.append(button);
       }
-      if (button.parentNode !== slot) slot.prepend(button);
-      if (playback === 'initial') play();
+    },
+    mountControl(parent) {
+      if (!disposed && button.parentNode !== parent) parent.append(button);
     },
     dispose() {
+      for (const binding of videos.values()) binding.dispose();
+      videos.clear();
       disposed = true;
+      cue = null;
       stop();
       button.remove();
       doc.removeEventListener('touchend', resumeOnGesture, true);
       doc.removeEventListener('click', resumeOnGesture, true);
       doc.removeEventListener('keydown', resumeOnGesture, true);
       doc.removeEventListener('visibilitychange', onVisibility);
-      win.removeEventListener('blur', stop);
-      win.removeEventListener('pagehide', stop);
+      win.removeEventListener('blur', suspend);
+      win.removeEventListener('focus', resume);
+      win.removeEventListener('pagehide', suspend);
+      win.removeEventListener('pageshow', resume);
       win.removeEventListener('storage', onStorage);
+      audio.removeEventListener('loadedmetadata', restorePosition);
       audio.removeEventListener('error', onError);
       audio.removeEventListener('pause', onPause);
     },
