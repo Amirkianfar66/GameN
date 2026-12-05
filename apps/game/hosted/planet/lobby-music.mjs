@@ -1,8 +1,7 @@
 import { createKit } from '../../../../design/phone-ui/components/kit/kit.mjs';
+import { PLANET_MUSIC_PREFERENCE, readPlanetMusicPreference, savePlanetMusicPreference } from './music-preference.mjs';
 
-// Keep the preference from the owner's version 6 playtest.
-const preferenceKey = 'mothership:playtest:lobby-music';
-export function mountLobbyMusic(root, session, soundtrack) {
+export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}) {
   const doc = root.ownerDocument;
   const win = doc.defaultView;
   const audio = doc.createElement('audio');
@@ -18,8 +17,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
     <path d="M9 5.8 20 3.4v12.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1V7.1l-7.4 1.6v9.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1z"/>
     <path class="lobby-music-slash" d="m3 3 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
   </svg>`);
-  let enabled = true;
-  try { enabled = win.localStorage.getItem(preferenceKey) !== 'off'; } catch { /* Tab-local preference. */ }
+  let enabled = initialEnabled ?? readPlanetMusicPreference(win);
   button.setAttribute('aria-pressed', String(enabled));
 
   let playback = 'idle';
@@ -182,11 +180,11 @@ export function mountLobbyMusic(root, session, soundtrack) {
 
   button.addEventListener('click', () => {
     setEnabled(!enabled);
-    try { win.localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch { /* Tab-local preference. */ }
+    savePlanetMusicPreference(win, enabled);
     if (enabled) gesture();
   });
   function onStorage(event) {
-    if (event.key === preferenceKey) {
+    if (event.key === PLANET_MUSIC_PREFERENCE) {
       setEnabled(event.newValue !== 'off');
       if (enabled) play();
     }

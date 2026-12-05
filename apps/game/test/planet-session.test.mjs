@@ -17,6 +17,41 @@ function sessionRig(name='reading'){
 }
 function memory(){let value=null;return {load:()=>value,save:next=>{value=next;},clear:()=>{value=null;}};}
 
+test('entry reconnect retries authentication, then the original saved room read',async t=>{
+ const r=sessionRig('board');t.after(()=>r.session.dispose());
+ const resume={protocolVersion:3,matchId:'planet-local',ownerUid:'session-uid',join:null};
+ r.stores.resume.save(JSON.stringify(resume));
+ let signIns=0;
+ r.connection.signIn=async()=>{if(++signIns===1)throw Error('temporarily unavailable');return 'session-uid';};
+ await r.session.start();
+ assert.equal(r.session.getModel().connection,'error');
+ assert.deepEqual(JSON.parse(r.stores.resume.load()),resume);
+ r.setReadDenied(true);
+ const again=r.session.reconnectEntry();
+ assert.equal(r.session.getModel().connection,'connecting');
+ await again;
+ assert.equal(r.session.getModel().connection,'error');
+ r.setReadDenied(false);
+ await r.session.reconnectEntry();
+ assert.equal(r.session.getModel().status,'running');
+ assert.equal(r.session.getModel().selfSeatId,r.value.selfSeatId);
+ assert.equal(signIns,2);
+ assert.deepEqual(r.requests.map(({operation,matchId})=>[operation,matchId]),[['read','planet-local'],['read','planet-local']]);
+});
+
+test('entry reconnect does not consume an unresolved original request',async t=>{
+ const r=sessionRig('board');t.after(()=>r.session.dispose());
+ const original={operation:'create',requestId:'old-request-id',playerCount:7,hostPlayerName:'Crew'};
+ r.stores.requests.save(JSON.stringify({ownerUid:'session-uid',request:original}));
+ await r.session.start();
+ assert.equal(r.session.getModel().uncertain,true);
+ await r.session.reconnectEntry();
+ assert.deepEqual(r.requests,[]);
+ assert.equal(JSON.parse(r.stores.requests.load()).request.requestId,original.requestId);
+ await r.session.retry();
+ assert.deepEqual(r.requests[0],original);
+});
+
 test('R17 projects admitted setup and display time only; expiry never starts the client game',async()=>{
  const r=sessionRig(),s=r.value;s.setupFlowVersion=2;s.status='boarding';s.setup={id:'synthetic-boarding',startedAt:1000,endsAt:11000};s.privateRole=null;s.publicView=null;s.playerView=null;for(const member of s.members)member.ready=true;
  await r.session.start('planet-local');const model=r.session.getModel();assert.equal(model.status,'boarding');assert.equal(model.setupFlowVersion,2);assert.deepEqual(model.setup,s.setup);assert.equal(model.setupClock.status,'synced');assert.equal(model.ownRole,null);assert.equal(model.canReady,false);

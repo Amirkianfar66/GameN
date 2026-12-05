@@ -60,6 +60,29 @@ function foodSnapshot() {
     foodStream: {version: 1, phaseId: own.phaseId, foodStepId: own.step.stepId}};
 }
 
+test('entry reconnect reopens the same saved push observation after a failure',async t=>{
+ const r=setup(t),view=sessionScenario('board',{now:1000});
+ r.stores.resume.save(JSON.stringify({protocolVersion:3,matchId:view.matchId,ownerUid:'authorized-player',join:null}));
+ await r.session.start();
+ assert.equal(r.session.getModel().status,null);
+ const before=r.watches[0];
+ before.status('denied');
+ assert.equal(r.session.getModel().connection,'error');
+ await r.session.reconnectEntry();
+ assert.equal(r.session.getModel().connection,'connecting');
+ assert.equal(before.signal.aborted,true);
+ assert.equal(r.watches.length,2);
+ assert.equal(r.watches[1].matchId,view.matchId);
+ before.view({snapshot:view,revision:20,serverTimeMs:1000});
+ assert.equal(r.session.getModel().status,null);
+ r.watches[1].status('connected');r.show(view);
+ assert.equal(r.session.getModel().status,null,'wait for a paired clock and the authorized snapshot');
+ await r.calibrate();
+ assert.equal(r.session.getModel().status,'running');
+ assert.equal(r.session.getModel().selfSeatId,view.selfSeatId);
+ assert.deepEqual(r.requests,[]);
+});
+
 test('private Role reaches the phone only through the own-seat push and a paired clock', async t => {
   const r = setup(t), choosing = sessionScenario('choosing', {now: 1000});
   choosing.setupFlowVersion = 3;
