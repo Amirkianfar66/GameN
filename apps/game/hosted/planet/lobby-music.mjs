@@ -12,6 +12,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
   audio.dataset.lobbyMusic = 'cold-wake';
 
   const button = createKit(doc).iconButton({ label: 'Music' });
+  button.id = 'planet-music-control';
   button.dataset.lobbyMusicControl = '';
   button.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" focusable="false" class="ms-k-ic" viewBox="0 0 24 24" fill="currentColor">
     <path d="M9 5.8 20 3.4v12.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1V7.1l-7.4 1.6v9.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1z"/>
@@ -135,7 +136,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
         if (top && button.parentNode !== top) top.append(button);
       }
     },
-    settings(parent) {
+    mountControl(parent) {
       if (!disposed && button.parentNode !== parent) parent.append(button);
     },
     dispose() {

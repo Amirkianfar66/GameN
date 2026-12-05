@@ -32,7 +32,7 @@ const SELECTION_TIMING_SHA256 = '3707eb6fb930e676c782cf99cb011dca025707944bd12b1
 export const STAGING_PREGAME_SOURCE = 'docs/integration/staging-pregame-release-source-2026-12-05.json';
 const STAGING_PREGAME_SHA256 = '001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258';
 export const ANIMATION_MUSIC_SOURCE = 'docs/integration/staging-animation-music-source-2026-12-05.json';
-const ANIMATION_MUSIC_SHA256 = '512e478c6969b81a88cc232e8960386900d73a10706ce7eb9360c677dc45602b';
+const ANIMATION_MUSIC_SHA256 = 'd3dd89b9de53dbd80e8791b7f80ff265b236dc6830ee66d95a6b92c2641d0893';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};

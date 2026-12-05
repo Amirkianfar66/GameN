@@ -65,7 +65,7 @@ test('a saved mute survives screen changes and can be changed through Settings',
   model.status = 'running'; model.matchId = 'fresh';
   music.sync(); doc.send('click',{isTrusted:true});
   assert.equal(audio.playCount,0);
-  music.settings(doc.body); button.send('click'); await flush();
+  music.mountControl(doc.body); button.send('click'); await flush();
   assert.equal(audio.playCount,1); assert.equal(storage.get(preference),'on');
   assert.equal(button.getAttribute('aria-label'),'Music'); assert.equal(button.getAttribute('aria-pressed'),'true');
   win.send('storage',{key:preference,newValue:'off'}); music.sync();
@@ -83,6 +83,19 @@ test('a browser autoplay refusal waits for a trusted gesture and never blocks th
   delete audio.start; doc.send('touchend',{isTrusted:true}); await flush();
   assert.equal(audio.paused,false); assert.equal(audio.playCount,2);
   music.dispose(); doc.send('click',{isTrusted:true}); assert.equal(audio.playCount,2);
+});
+
+test('moving the one accessible toggle between Food and match Settings keeps the same playback and preference', async () => {
+  const {music, audio, body, doc, button, storage} = fixture();
+  const food = doc.createElement('span'), settings = doc.createElement('div');
+  music.sync(); await flush();
+  music.mountControl(food); music.mountControl(food);
+  assert.deepEqual(food.children,[button]); assert.equal(button.id,'planet-music-control');
+  button.send('click'); assert.deepEqual(body.children,[]);
+  music.mountControl(settings);
+  assert.deepEqual(food.children,[]); assert.deepEqual(settings.children,[button]);
+  assert.equal(button.getAttribute('aria-pressed'),'false'); assert.equal(storage.get(preference),'off');
+  button.send('click'); await flush(); assert.deepEqual(body.children,[audio]); music.dispose();
 });
 
 test('leave and reconnect release media and resume at the previous position only after authorization', async () => {
