@@ -26,7 +26,7 @@ const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d1443736
 export const ROLE_STORY_SOURCE = 'docs/integration/staging-private-role-stories-source-2026-12-04.json';
 const ROLE_STORY_SHA256 = '2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125';
 export const BOARDING_DUSK_SOURCE = 'docs/integration/boarding-at-dusk-consumer.json';
-const BOARDING_DUSK_SHA256 = '47b2242b1d2eb07f3e7ad689ba8410be5e2cecee93a91bc6b4c86af237208120';
+const BOARDING_DUSK_SHA256 = '5d70d2a93968871a6ecfe4401d2d8083e22a6fe1904ba1be289e7396f89a77e3';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};

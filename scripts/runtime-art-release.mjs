@@ -129,6 +129,7 @@ export function readRuntimeArtRelease(root, version = RUNTIME_ART_VERSION) {
       catalog.files.reduce((sum, file) => sum + file.bytes, 0) === catalog.totalBytes, 'invalid boarding inventory');
     return Object.freeze({...parent, manifestVersion: version, manifestSha256: digest,
       baseManifest: {path: 'design/releases/' + parent.manifestVersion + '.json', sha256: parent.manifestSha256},
+      boardingPlayerSources: Object.freeze(Object.keys(record.player)),
       boardingMedia: {...catalog, film: record.film, sourceCommit: record.sourceCommit}});
   }
   if (version === ROOM_ART_VERSION) return extendFoodArtWithRooms(root, readRelease(root, FOOD_ART_VERSION, false));

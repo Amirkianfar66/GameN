@@ -65,6 +65,15 @@
         "bytes": 22694
       }
     },
+    "apps/game/hosted/vite.config.mjs": {
+      "sha256": "1ad3bd919a784cc869b9f3e811c7e863c040644df260ba3536a736fe5c782b49",
+      "bytes": 3910,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/3c6cc096e75c1c55c5c01c2f1fadac62e9d377de1c4f5e6df6c6ba8cc582c48c",
+        "sha256": "3c6cc096e75c1c55c5c01c2f1fadac62e9d377de1c4f5e6df6c6ba8cc582c48c",
+        "bytes": 3627
+      }
+    },
     "packages/contracts/src/planet-art-capabilities.json": {
       "sha256": "2ec3e942a3ac99d49620939ee681297d5f2362e66764a619f91d022ec1feddc6",
       "bytes": 1726,
@@ -120,8 +129,8 @@
       }
     },
     "scripts/runtime-art-release.mjs": {
-      "sha256": "7195315d85b5304a7b0e8ffe0f84ba14e0390f4735e9097fb109f2cf29bea187",
-      "bytes": 20190,
+      "sha256": "c9756838e69987d47f48c2965e3e810cb4e7cf1e9dedd699a23182a704e7fe75",
+      "bytes": 20262,
       "previous": {
         "path": "docs/integration/match-phone-predecessors/da0259bad16ec7387c960975fc2ff532deece194a60f541f853afddba063fa68",
         "sha256": "da0259bad16ec7387c960975fc2ff532deece194a60f541f853afddba063fa68",
