@@ -1,0 +1,16 @@
+{
+  "schema": "mothership.staging-pregame-release-source/1",
+  "parentSha256": "3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd",
+  "files": {},
+  "inputs": {
+    "design/phone-ui/components/host-room/host-lobby.mjs": {
+      "sha256": "dde8c9d244ceb1d5e45dbbbf12d1a12c1589ad1958549ae7d66cb2063fa5d77b",
+      "bytes": 16527,
+      "previous": {
+        "sha256": "bbe33b0d117551bf84d62f1361643ddde5470063faf10364aabb029a21bbeb32",
+        "bytes": 16527,
+        "path": "docs/integration/match-phone-predecessors/bbe33b0d117551bf84d62f1361643ddde5470063faf10364aabb029a21bbeb32"
+      }
+    }
+  }
+}

@@ -72,6 +72,7 @@ const release = { kind: 'hosted-playtest-preview', sourceCommit, sourceDirty, pr
   bundleSha256: digest, files };
 await writeFile(join(output, 'preview-release.json'), JSON.stringify(release, null, 2) + '\n');
 const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
+  ...(privateRoleFilms ? {predeploy: ['node "$RESOURCE_DIR/../../scripts/check-staging-pregame-release.mjs"']} : {}),
   rewrites: [
     { source: '/planet{,/**}', destination: '/planet/index.html' },
     { source: '/development/design-studio/api/**', function: { functionId: 'designStudioApi', region: 'us-central1' } },

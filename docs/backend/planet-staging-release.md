@@ -35,6 +35,8 @@ The `design-0.10.1` presentation uses the existing Food rules and setup flow 4. 
 
 Publish the compatible Hosting build before activating `NEW_MATCH_ART_VERSION=design-0.10.1` on the staging Worker. Compare a newly created room and a saved older room through Ready and boarding. Check the actual first seat's close-up on both phone and display, then the transition to Round 1 at the server deadline. To revert creation, keep the compatible client and Worker and select `design-0.10.0` for new rooms. The agreed scope, integrated review and deployment receipt belong to [#375](https://github.com/Amirkianfar66/GameN/issues/375).
 
+The regular staging Hosting predeploy checks the candidate against the currently served source, the Worker’s configured new-room art and both film inventories. Build from the current staging commit and include each approved successor. Use the same candidate for the host lobby, the private film, the boarding film on phone and display, and Round 1. Check Bots above Seats with working controls and the private film with its readable closing title. Record both deployed revisions and the fresh-room result in the existing delivery items. [Host lobby](https://github.com/Amirkianfar66/GameN/issues/379) · [Role titles](https://github.com/Amirkianfar66/GameN/pull/378)
+
 ## Isolated Backend deployment
 
 `node scripts/package-backend.mjs --planet --verify-install` creates `dist/backend-planet`, Firebase codebase `mothership-planet`. Its five exports are `planetApi`, `planetDeadlineTask`, `planetDispatchDeadline`, `planetRunBots` and `planetRepairDeadlines`. Its isolated entrypoint excludes legacy endpoints and Designer fixtures.

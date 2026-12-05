@@ -25,3 +25,21 @@ test('boarding release inherits the complete five-room game and admits only the 
   assert.throws(() => assertBoardingAtDuskExports(release, [...published, {path:'boarding-films/review/example.mp4'}]), /inventory/);
   assert.throws(() => assertBoardingAtDuskExports(release, [{...published[0], sha256:'corrupt'}, ...published.slice(1)]), /differs/);
 });
+
+test('regular staging refuses a split boarding/role release or a branch missing the live source', async () => {
+  const {assertStagingPregameRelease, checkStagingAncestry} = await import('../../scripts/check-staging-pregame-release.mjs');
+  const {roleStoryRelease} = await import('../../scripts/role-story-media.mjs');
+  const projectId = 'gamen-mothership-staging';
+  const next = readHostedArtReleases(root, {engineProfile:'food-task-1.4', assetManifestVersion:'design-0.10.1'});
+  const boarding = next.planetArt.boardingMedia;
+  const worker = {FIREBASE_PROJECT_ID:projectId, NEW_MATCH_ART_VERSION:next.planetRelease.assetManifestVersion};
+  const release = {projectId, sourceDirty:false, planetRelease:next.planetRelease, privateRoleFilmRelease:roleStoryRelease,
+    boardingFilmRelease:{film:boarding.film, directory:boarding.directory, source:boarding.sourceCommit}, files:[]};
+  const previous = {...worker, NEW_MATCH_ART_VERSION:'design-0.10.0'};
+  assert.throws(() => assertStagingPregameRelease(release, previous, boarding), /different artwork/);
+  assert.throws(() => assertStagingPregameRelease({...release, boardingFilmRelease:null}, worker, boarding), /packaged boarding/);
+  assert.throws(() => assertStagingPregameRelease({...release, privateRoleFilmRelease:{source:'a97490cb'}}, worker, boarding), /private role film/);
+  const live = {projectId, sourceCommit:'a'.repeat(40)}, candidate = {sourceCommit:'b'.repeat(40)};
+  assert.throws(() => checkStagingAncestry(live, candidate, () => false), /include the release/);
+  assert.doesNotThrow(() => checkStagingAncestry(live, candidate, (a,b) => a === live.sourceCommit && b === candidate.sourceCommit));
+});
