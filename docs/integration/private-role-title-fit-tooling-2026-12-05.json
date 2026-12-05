@@ -1,0 +1,10 @@
+{
+  "schema": "mothership.private-role-title-fit/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "b8a5d6691edc97ef5b797d99d40467a2bfa67c197105e10add7c64e0e21e9e07",
+  "requiredFiles": {
+    "apps/game/hosted/planet/role-story.mjs": "975cc1bc3316c361e113147849dae869cad4cb5ac44cf690110f11aa3d11c53f",
+    "scripts/role-story-media.mjs": "09cc620f504b01cac78803082bea41fdcb5f29d0f9ae3240049db5edfffe5ead",
+    "docs/integration/private-role-title-046e71dc.json": "0c84cac3faf02ba4316306da7d1f7b23b0182f0442beab6e1e91128ece852574"
+  }
+}
