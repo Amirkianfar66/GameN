@@ -21,8 +21,14 @@ const scripts = new Map();
 
 // The production gateway, authentication and socket handlers run unchanged.
 // Only this test bundle can control the authority clock through a local DO stub.
-function bundle(legacyCreation) {
-  if (!scripts.has(legacyCreation)) {
+function bundle(creationProfile) {
+  if (!scripts.has(creationProfile)) {
+    const creationOptions = {
+      current: {},
+      oldBoarding: { creationArtVersion: 'design-0.10.0' },
+      flow3: { creationSetupFlowVersion: 3, creationArtVersion: 'design-0.10.0' },
+    }[creationProfile];
+    assert.ok(creationOptions, 'known test creation profile');
     const source = `
       import gateway, { MatchSession as ProductionMatchSession } from './worker.mjs';
       import { setFixtureTime } from 'match-test:reading-clock';
@@ -35,7 +41,7 @@ function bundle(legacyCreation) {
       }
       export default gateway;
     `;
-    scripts.set(legacyCreation, build({
+    scripts.set(creationProfile, build({
       stdin: { contents: source, resolveDir: dirname(worker) },
       format: 'esm', target: 'es2022', platform: 'browser', bundle: true, write: false,
       external: ['node:*', 'cloudflare:workers'],
@@ -58,7 +64,7 @@ function bundle(legacyCreation) {
                   ...options,
                   clock: () => clocks.get(options.storage) ?? ${initialTime},
                   randomSamples: () => Array(64).fill(0.999999),
-                  ${legacyCreation ? 'creationSetupFlowVersion: 3,' : ''}
+                  ...${JSON.stringify(creationOptions)},
                 });
               }
             `,
@@ -68,10 +74,10 @@ function bundle(legacyCreation) {
       }],
     }).then(result => result.outputFiles[0].text));
   }
-  return scripts.get(legacyCreation);
+  return scripts.get(creationProfile);
 }
 
-export async function makeRoleReadingFixture(t, useFlow3 = false) {
+export async function makeRoleReadingFixture(t, creationProfile = 'current') {
   const { publicKey, privateKey } = await generateKeyPair('RS256');
   const keyId = 'local-reading-key';
   const jwks = { keys: [{ ...await exportJWK(publicKey), kid: keyId, alg: 'RS256' }] };
@@ -100,10 +106,10 @@ export async function makeRoleReadingFixture(t, useFlow3 = false) {
     try { await stop(); } finally { await rm(dir, { recursive: true, force: true }); }
   });
 
-  async function start(legacyCreation = false) {
+  async function start(profile = 'current') {
     await stop();
     instance = new Miniflare({
-      modules: true, script: await bundle(legacyCreation), compatibilityDate: '2026-04-15',
+      modules: true, script: await bundle(profile), compatibilityDate: '2026-04-15',
       compatibilityFlags: ['nodejs_compat'], bindings: config,
       durableObjects: { MATCHES: { className: 'MatchSession', useSQLite: true } },
       durableObjectsPersist: dir,
@@ -194,7 +200,7 @@ export async function makeRoleReadingFixture(t, useFlow3 = false) {
     };
   }
 
-  await start(useFlow3);
+  await start(creationProfile);
   return {
     access, connect, post, restart: start,
     async advance(room, at) {

@@ -1,0 +1,298 @@
+{
+  "sourceArt": "033521416e81dcaa8fbcd0cee37928907cc30ed4",
+  "directory": "boarding-films/dusk-0b069a7720cc",
+  "sha256": "0b069a7720cc5212cbb0fe0654bf69e7eb16678e686af211cca9eea039f9f93f",
+  "totalBytes": 25473258,
+  "files": [
+    {
+      "path": "berth.webp",
+      "bytes": 506914,
+      "sha256": "5a858211160e1215e8efd589cbfc64fac8348432f45effb03b2b597ce72a66bc"
+    },
+    {
+      "path": "boot.webp",
+      "bytes": 307284,
+      "sha256": "4c7ea4986d50fe4f6e5f7b13a097018f4dcb18910477409a81bcc31190cd3075"
+    },
+    {
+      "path": "cabin.webp",
+      "bytes": 395248,
+      "sha256": "c779ec7bcb8ebcef839f95e68069dfdc3e45eef86dfb4cba8a63a944ebec85d1"
+    },
+    {
+      "path": "crew/atlas/aboard.webp",
+      "bytes": 78962,
+      "sha256": "8535d697808fafdfc16d26182cba21a82538e0f4b57ad9c5e64d67e93d442a15"
+    },
+    {
+      "path": "crew/atlas/eyelids.webp",
+      "bytes": 13160,
+      "sha256": "2c2206a1f63f54da1e15679aaf420ec78a0d35f8d46cc7b6730db0fd5e689ae6"
+    },
+    {
+      "path": "crew/atlas/portrait.webp",
+      "bytes": 307238,
+      "sha256": "d9e1b35285f047dfdeae8bbf3109a77cdffdec94f893a9d4e58f38bff52ece4f"
+    },
+    {
+      "path": "crew/atlas/walk-far.webp",
+      "bytes": 280742,
+      "sha256": "b8d90b8273b345823cc99a9067b5f0e8d5db2e7ce85161496a5ac03c2f2bd077"
+    },
+    {
+      "path": "crew/atlas/walk-middle.webp",
+      "bytes": 650004,
+      "sha256": "37f6553ba4cb0cf53bc65ef51ba39c7a2430a4fbde73e1ebacd17333fbae733c"
+    },
+    {
+      "path": "crew/atlas/walk-near.webp",
+      "bytes": 1132660,
+      "sha256": "07889147f937079260377e873044928ac6f537a8648120f7505fd98d0a7af2d4"
+    },
+    {
+      "path": "crew/echo/aboard.webp",
+      "bytes": 81838,
+      "sha256": "b6fa9e4bab08c20ede0ea7017cb91305bc19211b19f32fc98429ee05cf304563"
+    },
+    {
+      "path": "crew/echo/portrait.webp",
+      "bytes": 318880,
+      "sha256": "df56ec968ecc45f6773f088097749fc2a089a959b1df7958d50b071cf9100c20"
+    },
+    {
+      "path": "crew/echo/walk-far.webp",
+      "bytes": 293788,
+      "sha256": "976ae570e3950eb70d4bb5dcddf5117e09d615c105187f8908d3bcd117cc9dcf"
+    },
+    {
+      "path": "crew/echo/walk-middle.webp",
+      "bytes": 680096,
+      "sha256": "feac1dee0bd55898c2b70b1506b2de4709974ed0453d551e365cdd02589bebc0"
+    },
+    {
+      "path": "crew/echo/walk-near.webp",
+      "bytes": 1198664,
+      "sha256": "d179bd74376665b7e25c6b738909b451ecb31e474916823c7b9cfd933a11d824"
+    },
+    {
+      "path": "crew/juno/aboard.webp",
+      "bytes": 122998,
+      "sha256": "8b8fcb680dd0de2a9eeeaa7337f9e06bd2c803b50f02f24433a4e7b1db034124"
+    },
+    {
+      "path": "crew/juno/eyelids.webp",
+      "bytes": 16412,
+      "sha256": "508fb015a921ae9d16935429f39443036053fe52e134380b7c0924ff0c1fc3d7"
+    },
+    {
+      "path": "crew/juno/portrait.webp",
+      "bytes": 412698,
+      "sha256": "cbac6ed75a85747835bc37e5d8d6872c2cdb167fd849d3d55bf19a7255b2a84c"
+    },
+    {
+      "path": "crew/juno/walk-far.webp",
+      "bytes": 287886,
+      "sha256": "79b324626cda8e8c94c61ce6e9749aeb0bfd034751afc5a76019b8409146888a"
+    },
+    {
+      "path": "crew/juno/walk-middle.webp",
+      "bytes": 674550,
+      "sha256": "d6dbdc451a81ac25198f4a59a3c715929e031ba6c3edc391e20ba032d91415f9"
+    },
+    {
+      "path": "crew/juno/walk-near.webp",
+      "bytes": 1186484,
+      "sha256": "add13edaf30a9b8a2c23399c558908f8e848357074ed796f34257227ef203d32"
+    },
+    {
+      "path": "crew/lyra/aboard.webp",
+      "bytes": 75384,
+      "sha256": "94c107fc43594cbb729145e1980fba961a946831bdd09736556122a8f207c7a8"
+    },
+    {
+      "path": "crew/lyra/eyelids.webp",
+      "bytes": 16112,
+      "sha256": "06935ddbba19afeb4bd899bd2fef4e8e0f09ecdef7f1441fd1aa8c791d6625ca"
+    },
+    {
+      "path": "crew/lyra/portrait.webp",
+      "bytes": 423374,
+      "sha256": "e4534955809c60ea655d89916b56b346f6f60f812e13e0e0e91492346b8387d7"
+    },
+    {
+      "path": "crew/lyra/walk-far.webp",
+      "bytes": 294366,
+      "sha256": "23a3c2d991d9b2e52d1784de89abb8b483470d8d9b063270ec47bbe78e9188f7"
+    },
+    {
+      "path": "crew/lyra/walk-middle.webp",
+      "bytes": 693724,
+      "sha256": "18eb6050a98f31d1cfd83fa79882a10ae98e4970c0af4f3d95671100c5b51870"
+    },
+    {
+      "path": "crew/lyra/walk-near.webp",
+      "bytes": 1233340,
+      "sha256": "aa563aa53d48d1ff1c385ac571fbbeb7c3d0b07826749cbebaa647d1199b0556"
+    },
+    {
+      "path": "crew/mira/aboard.webp",
+      "bytes": 86670,
+      "sha256": "73ab1e6a85aae968f6df6743175eda2cb3631e80379bdc5ce004c16775ffb7da"
+    },
+    {
+      "path": "crew/mira/eyelids.webp",
+      "bytes": 12172,
+      "sha256": "36fdc9b41e6b7221e2a5e8691f6a5d3b9b2289dbab382ab6bfc57cb5d6d58024"
+    },
+    {
+      "path": "crew/mira/portrait.webp",
+      "bytes": 340124,
+      "sha256": "d0a4c2139af9dab0ae9160ef01c392af8b3badfc86981bd47f895be28aff27ad"
+    },
+    {
+      "path": "crew/mira/walk-far.webp",
+      "bytes": 289426,
+      "sha256": "649d7d68ecfbfbfe612fef6082cbbc1079d4f502b798aab2b6544977f8ff32af"
+    },
+    {
+      "path": "crew/mira/walk-middle.webp",
+      "bytes": 649186,
+      "sha256": "6b50ada46b05097e8b01b77f95c6dda91764432ea2ec35adaacceaa996e487f1"
+    },
+    {
+      "path": "crew/mira/walk-near.webp",
+      "bytes": 1141300,
+      "sha256": "7bc2de6263e7369dfd3b7e00a030a8cd4ae28510602b3ac837d1dc1cd134115b"
+    },
+    {
+      "path": "crew/nova/aboard.webp",
+      "bytes": 90826,
+      "sha256": "abd00bf04d2466d87f04f330d3dc4c7cc88813f1d8da05d45f473678a35d42af"
+    },
+    {
+      "path": "crew/nova/eyelids.webp",
+      "bytes": 15244,
+      "sha256": "802c8beadb5877212e4d4aaf938f2c3da11bee6c685ca12c9b99cf9a2f39e396"
+    },
+    {
+      "path": "crew/nova/portrait.webp",
+      "bytes": 387936,
+      "sha256": "0821b13936bf98421b35fec10a2c43813358448b4179c2a911249fb609d80eca"
+    },
+    {
+      "path": "crew/nova/walk-far.webp",
+      "bytes": 293438,
+      "sha256": "6a996f5f7cdabf3ccf1a217d3c9640e6069b170faa1ddf976735f360227a44d7"
+    },
+    {
+      "path": "crew/nova/walk-middle.webp",
+      "bytes": 656434,
+      "sha256": "8b2c3b8ffdff1b1af7514da1987d84adf7785433e05e1b21f89596abe5a1e7c1"
+    },
+    {
+      "path": "crew/nova/walk-near.webp",
+      "bytes": 1159266,
+      "sha256": "35bb1b75520bf6c4501ab898ce5552d50761c8988b5321357989ef72f9d11f3d"
+    },
+    {
+      "path": "crew/orion/aboard.webp",
+      "bytes": 112996,
+      "sha256": "7e00929defc06a0a00cff1ea5fcff3b5e2f651b91c4dd63af6a11de49e48a185"
+    },
+    {
+      "path": "crew/orion/eyelids.webp",
+      "bytes": 14006,
+      "sha256": "9b5d9c3147c485c72002f796e5822663be329080a8428e41e4fbeb7fc802cab9"
+    },
+    {
+      "path": "crew/orion/portrait.webp",
+      "bytes": 302736,
+      "sha256": "a298158d86dc2322251110f8e9b82e183815538d7db4d8710577b7e9fc1031d3"
+    },
+    {
+      "path": "crew/orion/walk-far.webp",
+      "bytes": 286336,
+      "sha256": "ae2b8805c44470c64f18876e3c22414b8ab91cb160184d46be3d185999e3a794"
+    },
+    {
+      "path": "crew/orion/walk-middle.webp",
+      "bytes": 669824,
+      "sha256": "ad68efef3ab67e0f9d4534eb6bd01d0fbc0d6c9b2f8c1656e806874c83962baa"
+    },
+    {
+      "path": "crew/orion/walk-near.webp",
+      "bytes": 1179628,
+      "sha256": "8206dcba4dc90899d2500dfdb805f1cd049d24a8c9e9f86e1587714d2292ca08"
+    },
+    {
+      "path": "crew/rigel/aboard.webp",
+      "bytes": 114364,
+      "sha256": "18a29adb7b161dbddaba75499ae07a7dca2b94eb6bafefa5b17a1db173672775"
+    },
+    {
+      "path": "crew/rigel/eyelids.webp",
+      "bytes": 15738,
+      "sha256": "5b3cb4b168cda4cb21445a49662e785d5d5e927f70030fca7363705f5065d65e"
+    },
+    {
+      "path": "crew/rigel/portrait.webp",
+      "bytes": 363330,
+      "sha256": "9fb589e617f197c0ea4beb07e95e9616f15e6fdbdf3c2ff02065552f2943c6cd"
+    },
+    {
+      "path": "crew/rigel/walk-far.webp",
+      "bytes": 282924,
+      "sha256": "25ef71c6637fb2b8e0b54faa1ba4ffb0a85840ae9017ac3d0f5d29c94f59902a"
+    },
+    {
+      "path": "crew/rigel/walk-middle.webp",
+      "bytes": 654372,
+      "sha256": "fffd53111f7c8726ccc6fbf66437d4e76186f2157e32e013e64bb035c0baff88"
+    },
+    {
+      "path": "crew/rigel/walk-near.webp",
+      "bytes": 1153282,
+      "sha256": "4f35a920cd896108677c22c0f232b00695a0dec33f6261e2b387b46b75e83e42"
+    },
+    {
+      "path": "crew/vega/aboard.webp",
+      "bytes": 82652,
+      "sha256": "bba2fff414f4acc2c40209673c0daa12e3647fd6429f810ebb23a605d56bfee2"
+    },
+    {
+      "path": "crew/vega/eyelids.webp",
+      "bytes": 15934,
+      "sha256": "f65028e04bde0a9f87754224fa08330f7b5679d6c5a6fd4f3b4bd8f59cd2bcfc"
+    },
+    {
+      "path": "crew/vega/portrait.webp",
+      "bytes": 380980,
+      "sha256": "c85fa6d801eaf660bbca048fe7784f93c44a19720aba2fc626f4de79effa2b3c"
+    },
+    {
+      "path": "crew/vega/walk-far.webp",
+      "bytes": 304686,
+      "sha256": "81b5faf88b4506f1ba2e7b6e0ce4707c1d1a14412e52bbccf02aed7257ee5ed1"
+    },
+    {
+      "path": "crew/vega/walk-middle.webp",
+      "bytes": 677810,
+      "sha256": "279868ff7f3ebbc0d70476ccb53e11673b269af175b0b905db9563412f3aa6cb"
+    },
+    {
+      "path": "crew/vega/walk-near.webp",
+      "bytes": 1180186,
+      "sha256": "128caeef81c102d1b1f45011189096613e4ffd664bb05564a5109f7054eab92b"
+    },
+    {
+      "path": "sill.webp",
+      "bytes": 366158,
+      "sha256": "d0946074f375a93fd05aa23651494bc95cbc963f282de10f8ef9fe0bc7670758"
+    },
+    {
+      "path": "threshold.webp",
+      "bytes": 510488,
+      "sha256": "2ddce05f9915db7e6920f44b4b0678be64951d4d79e245ba1f79871c38f2b4e3"
+    }
+  ]
+}

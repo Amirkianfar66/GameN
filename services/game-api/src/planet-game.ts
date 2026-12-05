@@ -4,7 +4,7 @@ import type {PlanetPhaseWaitRequest} from '@mothership/contracts';
 import {
   PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_BOARDING_DURATION_MS,
   PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_MATCH_SCREEN_PROJECTION,planetPinsForEngineProfile,
-  PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,PLANET_READING_DURATION_MS,IdentifierSchema,
+  PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,PLANET_BOARDING_DUSK_ART_VERSION,PLANET_READING_DURATION_MS,IdentifierSchema,
   planetTimedReadingDurations,comparePlanetPrivateRoleFilmContacts,PlanetSetupFlowVersionSchema,planetCanPlayFilm,
   PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetReceiptSchema,
   PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRecoveryResultSchema,CrewCharacterIdSchema,
@@ -70,9 +70,17 @@ interface Member {
   controller:'human'|'bot';ready:boolean;
 }
 interface Admission {id:string;requestId:string;uid:string;kind:'player'|'display';displayName:string;approved:boolean}
+export type PlanetCharacterSelectionMs = 20_000 | 30_000;
+
+function characterSelectionDurationMs(value: unknown = 30_000): PlanetCharacterSelectionMs {
+  if (value === 20_000 || value === 30_000) return value;
+  throw new Error('Unsupported Planet character selection duration');
+}
+
 interface Session<S> {
   matchId:string;roomCode:string;hostUid:string;versions:PlanetVersions;playerCount:7|8|9;journalSequence:number;
   setupFlowVersion?:PlanetSessionSnapshot['setupFlowVersion'];
+  characterSelectionMs?:PlanetCharacterSelectionMs;
   foodService?:FoodServiceState;
   foodAuthorityProfile?:typeof PLANET_FOOD_OWNER_INBOX_PROFILE;
   status:PlanetSessionSnapshot['status'];members:Member[];displays:string[];admissions:Admission[];
@@ -111,6 +119,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   store:PlanetPersistence;engine:PlanetEnginePort<S>;clock?:()=>number;newId?:()=>string;
   /** Reserved by the authenticated caller's route, never supplied in a Planet request. */
   creationIdentity?:{readonly matchId:string;readonly roomCode:string};
+  creationCharacterSelectionMs?:PlanetCharacterSelectionMs;
   waitForBotWake?:(delayMs:number)=>Promise<void>;
   randomSamples?:()=>number[];newRecoveryCode?:()=>string;assetManifestVersion?:string;enabled?:boolean;setupFlowVersion?:1|NonNullable<PlanetSessionSnapshot['setupFlowVersion']>;
   foodAuthorityProfile?:typeof PLANET_FOOD_OWNER_INBOX_PROFILE;
@@ -135,6 +144,11 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   const newRecoveryCode=dependencies.newRecoveryCode??randomPlanetRecoveryCode;
   const pins=planetPinsForEngineProfile(dependencies.engineProfile);
   const versions=PlanetVersionsSchema.parse({...pins,assetManifestVersion:dependencies.assetManifestVersion??'design-0.5.0'});
+  const checkBoardingSetup=(v:PlanetVersions,flow:unknown)=>{
+    if(v.assetManifestVersion===PLANET_BOARDING_DUSK_ART_VERSION&&flow!==PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION)
+      throw new Error('Boarding at Dusk requires the private film setup');
+  };
+  checkBoardingSetup(versions,creationSetupFlowVersion);
   if(creationSetupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION&&!planetCanPlayFilm(versions,creationSetupFlowVersion,'role'))
     throw new Error('Private role film requires its exact Planet release tuple');
   const context=():PlanetContext=>({now:clock(),nextPhaseId:newId(),nextDeadlineToken:newId(),random:randomSamples()});
@@ -158,6 +172,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
     // saved lobby, deal or running match using its current creation configuration.
     if(Object.hasOwn(s,'setupFlowVersion')&&!PlanetSetupFlowVersionSchema.safeParse(s.setupFlowVersion).success)
       throw new Error('Unsupported saved Planet setup flow version');
+    checkBoardingSetup(s.versions,s.setupFlowVersion);
     if(s.setupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION&&!planetCanPlayFilm(s.versions,s.setupFlowVersion,'role'))
       throw new Error('Saved private role film requires its exact Planet release tuple');
     const reading=planetTimedReadingDurations(s.setupFlowVersion);
@@ -340,6 +355,9 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         const s:Session<S>={matchId,roomCode,hostUid:uid,versions,playerCount:request.playerCount,journalSequence:0,status:'lobby',members,displays:[],admissions:[],setup:null,prepared:null,preparedState:null,state:null,
           ...(creationSetupFlowVersion===undefined||creationSetupFlowVersion===1?{}:{setupFlowVersion:creationSetupFlowVersion}),
           ...(dependencies.foodAuthorityProfile===undefined?{}:{foodAuthorityProfile:dependencies.foodAuthorityProfile})};
+        if (dependencies.creationCharacterSelectionMs !== undefined) {
+          s.characterSelectionMs = characterSelectionDurationMs(dependencies.creationCharacterSelectionMs);
+        }
         const response=success({matchId,roomCode});
         tx.set('room/'+roomCode,{matchId});record(tx,s,{kind:'CREATE',context:ctx});await publish(tx,s,ctx);tx.set(receiptKey,{fingerprint,response});
         return response;
@@ -459,9 +477,13 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
             s.members.push(old??{seatId:id,uid:null,bindingRevision:1,displayName:'Bot '+id.slice(5),characterId:null,controller:'bot',ready:true});
           }s.members.sort((a,b)=>Number(a.seatId.slice(5))-Number(b.seatId.slice(5)));break;
         }
-        case 'beginSetup':
+        case 'beginSetup':{
           requireHost(s,uid);if(s.status!=='lobby'||s.members.length!==s.playerCount)reject('NOT_ALLOWED');
-          s.status='choosing';s.setup={id:generatedId,endsAt:ctx.now+30_000,token:ctx.nextDeadlineToken};break;
+          const durationMs = characterSelectionDurationMs(s.characterSelectionMs);
+          s.status = 'choosing';
+          s.setup = {id:generatedId, endsAt:ctx.now + durationMs, token:ctx.nextDeadlineToken};
+          break;
+        }
         case 'chooseCharacter':{
           const own=requireMember(s,uid);
           // Return the refusal from the transaction so the due deal can commit.

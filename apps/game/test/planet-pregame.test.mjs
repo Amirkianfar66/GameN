@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS,PLANET_ROOM_DRAWING_ART_VERSION} from '@mothership/contracts';
+import {PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS,PLANET_ROOM_DRAWING_ART_VERSION,PLANET_BOARDING_DUSK_ART_VERSION} from '@mothership/contracts';
 import {createPlanetPregame,publicFilmRoster,PREGAME_ROLE_IDS} from '../dist/index.js';
 
 function memory(initial=null){let value=initial;return {load:()=>value,save:next=>{value=next},clear:()=>{value=null},get value(){return value}};}
 const visibility={visible:true,focused:true,uid:'synthetic-owner'};
 const historical={...PLANET_GAME_PINS,assetManifestVersion:'design-0.8.0'};
 const food={...PLANET_FOOD_TASK_PINS,assetManifestVersion:'design-0.9.0'};
+const dusk={...food,assetManifestVersion:PLANET_BOARDING_DUSK_ART_VERSION};
 function state(count=9){return {mode:'synthetic',connection:'live',message:null,matchId:'pregame-synthetic',roomCode:'ABCDEF',status:'reading',versions:historical,isHost:false,selfSeatId:'seat-4',playerCount:count,members:Array.from({length:count},(_,i)=>({seatId:`seat-${i+1}`,characterId:`c${i+1}`,displayName:`Player ${i+1}`,controller:'human',ready:false})),pendingAdmissions:[],setup:{id:'reading-synthetic',endsAt:31000},setupFlowVersion:2,setupClock:{status:'synced',serverNowMs:1000,uncertaintyMs:0},remainingMs:30000,canChoose:false,canReady:false,canReturnToLobby:false,busy:false,uncertain:false,ownRole:{role:'Hacker'},recoveryCode:null,pendingAdmission:null};}
 function rig(options={},store=memory()){let now=1000;const controller=createPlanetPregame({now:()=>now},store,options);return {controller,store,setNow:t=>{now=t},advance:ms=>{now+=ms},update:(s,v=visibility)=>controller.update(s,v)};}
 function boarding(count=9){return {...state(count),status:'boarding',ownRole:null,setup:{id:'boarding-synthetic',startedAt:1000,endsAt:11000},remainingMs:10000};}
@@ -58,6 +59,48 @@ test('boarding requires explicit flow2, trusted clock, valid interval, supported
 });
 test('boarding clock correction does not rewind or restart a stable stage',()=>{
  const r=rig(),s=boarding();r.update({...s,setupClock:{status:'synced',serverNowMs:6000,uncertaintyMs:0}});assert.equal(r.controller.sample().t,5000);r.update({...s,setupClock:{status:'synced',serverNowMs:5500,uncertaintyMs:0}});assert.equal(r.controller.sample().t,5000);r.update({...s,setupClock:{status:'synced',serverNowMs:7000,uncertaintyMs:0}});assert.equal(r.controller.sample().t,6000);
+});
+test('Boarding at Dusk uses the exact saved release, sorted public cast and same interval on both surfaces',()=>{
+ for(const count of [7,8,9]){
+  const stage={...boarding(count),versions:dusk,setupFlowVersion:4,setupClock:{status:'synced',serverNowMs:7500,uncertaintyMs:10}};
+  const cast=stage.members.map((member,index)=>({...member,characterId:`c${count-index}`}));
+  for(const viewer of [{selfSeatId:stage.selfSeatId,isHost:false},{selfSeatId:null,isHost:false},{selfSeatId:null,isHost:true}]){
+   const r=rig();
+   r.update({...stage,...viewer,members:[...cast].reverse()});
+   const sample=r.controller.sample();
+   assert.ok(sample.duskCastKey);
+   assert.equal(sample.t,6500);
+   assert.deepEqual(sample.roster,cast.map((member,index)=>({seat:index+1,character:member.characterId})));
+   r.advance(3490);
+   assert.equal(r.controller.sample(),null);
+  }
+  const legacy=rig();
+  legacy.update({...stage,versions:{...dusk,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION}});
+  assert.equal(legacy.controller.sample().kind,'boarding');
+  assert.equal(legacy.controller.sample().duskCastKey,null);
+  for(const invalid of [{setupFlowVersion:3},{versions:{...dusk,rulesetHash:historical.rulesetHash}}]){
+   const r=rig();r.update({...stage,...invalid});assert.equal(r.controller.sample(),null);
+  }
+ }
+});
+test('Boarding at Dusk warms only a live public cast and carries that binding into boarding',()=>{
+ const stage={...boarding(7),versions:dusk,setupFlowVersion:4},r=rig({skipRoleOnEntry:true});
+ const reading={...stage,status:'reading'};
+ r.update(reading);
+ const prepared=r.controller.boardingWarmup();
+ assert.deepEqual(prepared.roster,publicFilmRoster(stage));
+ assert.equal(r.controller.sample(),null);
+ r.update(reading,{...visibility,focused:false});
+ assert.equal(r.controller.boardingWarmup(),null);
+ r.update({...reading,versions:{...dusk,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION}});
+ assert.equal(r.controller.boardingWarmup(),null);
+ r.update({...reading,members:[...reading.members.slice(1),reading.members[1]]});
+ assert.equal(r.controller.boardingWarmup(),null);
+ r.update(stage);
+ assert.equal(r.controller.sample().duskCastKey,prepared.key);
+ assert.equal(r.controller.boardingWarmup(),null);
+ r.update({...stage,members:stage.members.map((member,index)=>({...member,characterId:`c${7-index}`}))});
+ assert.notEqual(r.controller.sample().duskCastKey,prepared.key);
 });
 test('boarding Skip is local even when persistence fails, and terminal/running state drops old visuals',()=>{
  const store={load:()=>null,save(){throw new Error()},clear(){}},r=rig({},store),s=boarding();r.update(s);assert.equal(r.controller.sample().kind,'boarding');r.controller.skip();assert.equal(r.controller.sample(),null);r.update(s);assert.equal(r.controller.sample(),null);assert.equal(s.status,'boarding');

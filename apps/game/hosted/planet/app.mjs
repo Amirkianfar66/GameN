@@ -67,7 +67,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  // BEGIN pre-game connection: the menu, Display settings, host, join, recover, characters, the role stage and boarding.
  const screens=createPregameScreens(root,{session,preferences,draft:entryDraft,media:PREGAME_MEDIA,hooks:{
   rerender:()=>{sessionKey=null;if(model)render(session.getModel());},
-  boardingPlaying:()=>pregame.sample()?.kind==='boarding',
+  boardingPlaying:()=>presentation.boardingPlaying(),
   skipBoarding:()=>presentation.skipBoarding(),
   roleStoryState:()=>roleStory.state(pregame.story()?.key),
   skipRoleStory:()=>{pregame.skipStory();roleStory.sync();},
@@ -87,6 +87,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
    if(setupClock.serverNowMs+setupClock.uncertaintyMs>=setup.endsAt)return null;
    return JSON.stringify([matchId,selfSeatId,setup.id,setup.startedAt,setup.endsAt]);
   },
+  onBoardingStart:holder=>{if(holder===screens.boardingFilm)screens.sync(session.getModel());},
   onBoardingEnd:holder=>{if(holder===screens.boardingFilm)screens.sync(session.getModel(),{boardingEnded:true});},
   // The seatless host keeps the existing setup screen (G15).
   legacyBoarding:()=>model?.isHost===true&&model.selfSeatId===null,

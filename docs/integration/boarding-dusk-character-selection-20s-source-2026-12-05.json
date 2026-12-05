@@ -1,0 +1,17 @@
+{
+  "schema": "mothership.boarding-dusk-character-selection-20s-source/1",
+  "parentSha256": "5d70d2a93968871a6ecfe4401d2d8083e22a6fe1904ba1be289e7396f89a77e3",
+  "stagingCommit": "ac0c5bd7cabb1fd3fa940a1a3b74e007472bfcef",
+  "files": {},
+  "inputs": {
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "e4d680efeac00b1284c4703b8d45ea91c0214210f5ab5db17c9df71e636c6c49",
+      "bytes": 53447,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/24ad0a6cc0bbba65ce76b945379fdb38dd69062710d1eba03fe1ca4acbb902fe",
+        "sha256": "24ad0a6cc0bbba65ce76b945379fdb38dd69062710d1eba03fe1ca4acbb902fe",
+        "bytes": 52735
+      }
+    }
+  }
+}
