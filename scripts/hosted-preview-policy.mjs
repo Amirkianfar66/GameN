@@ -1,3 +1,6 @@
+// Only this exact handler can paint the retry state if the external entry module fails to load.
+export const planetEntryGuardHash = 'JFIat26/74oqJW+2BafsDecIKx9dII5Oe4xKc2XoO0E=';
+
 function matchConnections(projectId, authority) {
   if (authority === undefined) return '';
   if (projectId !== 'gamen-mothership-staging' || authority?.version !== 'cloudflare-1' ||
@@ -7,14 +10,14 @@ function matchConnections(projectId, authority) {
   return ' ' + authority.origin + ' ' + authority.origin.replace('https://','wss://');
 }
 
-export function createHostedPreviewCsp(projectId, authority, {privateRoleFilms = false} = {}) {
+export function createHostedPreviewCsp(projectId, authority, {privateRoleFilms = false, planetEntry = false} = {}) {
   if (privateRoleFilms && projectId !== 'gamen-mothership-staging') {
     throw new Error('Private role films are registered for GameN staging only');
   }
   const functionsOrigin = `https://us-central1-${projectId}.cloudfunctions.net`;
   return [
     "default-src 'none'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'none'",
-    "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
+    `script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/${planetEntry ? ` 'sha256-${planetEntryGuardHash}'` : ''}`,
     "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
     privateRoleFilms ? "media-src 'self' blob:" : "media-src 'self'",
     `connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptchaenterprise.googleapis.com https://www.google.com ${functionsOrigin}${matchConnections(projectId,authority)}`,

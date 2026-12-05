@@ -42,7 +42,7 @@ import '../../../../design/phone-ui/components/promises/promises.css';
 import '../../../../design/phone-ui/components/windows/windows.css';
 
 /** Both production and the explicit development harness mount this same consumer. */
-export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=false,ports:injectedPorts=null,stores:injectedStores=null}={}){
+export async function mountPlanetApp(root,{connection,matchId,entry=null,allowSynthetic=false,ports:injectedPorts=null,stores:injectedStores=null,preferences:injectedPreferences=null}={}){
  if(!connection||connection.mode==='synthetic'&&!allowSynthetic)throw new TypeError('An authenticated Planet connection is required');
  const document=root.ownerDocument,win=document.defaultView;
  const store=key=>({load:()=>win.sessionStorage.getItem(key),save:value=>win.sessionStorage.setItem(key,value),clear:()=>win.sessionStorage.removeItem(key)});
@@ -53,7 +53,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const session=createPlanetSession(connection,ports,stores,projection);
  let recoveringEntry=true;
  try{recoveringEntry=!!matchId||stores.resume.load()!==null||stores.requests.load()!==null||ports.unresolved.load()!==null;}catch{}
- const preferences=createPlanetPreferences(document),pregame=createPlanetPregame(ports.clock,store('mothership:planet:films-seen'),{skipEntry:recoveringEntry,skipRoleOnEntry:recoveringEntry});
+ const preferences=injectedPreferences??createPlanetPreferences(document),pregame=createPlanetPregame(ports.clock,store('mothership:planet:films-seen'),{skipEntry:recoveringEntry,skipRoleOnEntry:recoveringEntry});
  const libraryAssets=createPlanetLibraryAssets(document);
  // Uniform art loading never holds admission, recovery, Ready eligibility or the server clock.
  const commonArt=loadArt('player',document).catch(()=>{});
@@ -66,7 +66,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  // END pre-game connection
  const entryDraft={roomCode:'',displayName:'',kind:'player'};
  // BEGIN pre-game connection: the menu, Display settings, host, join, recover, characters, the role stage and boarding.
- const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl):null;
+ let music=PREGAME_MEDIA&&!entry?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl):null;
  const screens=createPregameScreens(root,{session,preferences,draft:entryDraft,media:PREGAME_MEDIA,hooks:{
   lobbyVideo:(movie,visible)=>music?.video('menu',movie,visible),
   rerender:()=>{sessionKey=null;if(model)render(session.getModel());},
@@ -81,7 +81,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   onVideo:(movie,visible)=>music?.video('role',movie,visible),
   onChange:()=>{if(!disposed&&screens.screen==='role')screens.sync(session.getModel());}});
  const presentation=mountPregamePresentation(root,pregame,{
-  preferences:preferences.get,onFilmFrame:music?.frame,onBoardingWarmup:music?.prepareBoarding,
+  preferences:preferences.get,onFilmFrame:(...frame)=>music?.frame(...frame),onBoardingWarmup:source=>music?.prepareBoarding(source),
   onEntryEnd:syncPregameMedia,
   boardingFilm:()=>screens.boardingFilm,
   boardingWindow:()=>{
@@ -182,7 +182,10 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   else if(data.roomArt!==drawing)data.roomArt=drawing;
  }
  function render(next){
-  if(disposed)return;model=next;if(planetHasFood(model.versions)&&!foodAssets){foodAssets=createFoodAssets(document);void foodAssets.load();}
+  if(disposed)return;model=next;
+  if(entry?.sync(model,()=>session.reconnectEntry(matchId)))return;
+  if(PREGAME_MEDIA&&!music)music=mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl,{initialEnabled:entry?.musicEnabled()});
+  if(planetHasFood(model.versions)&&!foodAssets){foodAssets=createFoodAssets(document);void foodAssets.load();}
   // Both surfaces share the approved CSS properties. Keep those pictures across a transient read of
   // the same match, and clear the selector after an admission error or a change of match.
   if(model.connection==='error')setRoomArt(null);
@@ -236,5 +239,5 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const artReady=()=>{sessionKey=null;if(model)render(session.getModel());};
  const concealRole=()=>{roleOpen=false;recoveryShown=false;setupSettings=false;food?.setVisible(false);session.setVisible(false);roleStory.clear();presentation.clear();};
  document.addEventListener('visibilitychange',visibility);document.addEventListener('mothership:art-ready',artReady);win.addEventListener('blur',concealRole);win.addEventListener('focus',visibility);unsubscribe=session.subscribe(render);session.setVisible(document.visibilityState==='visible');await session.start(matchId);
- return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();roleStory.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopLobbyFilm);presentation.dispose();pregame.dispose();preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
+ return {session,artReady:Promise.all([commonArt,libraryAssets.ready,foodAssets?.load()]),get game(){return game;},get food(){return food?.controller??null;},get presentationStats(){return presentation.stats},dispose(){disposed=true;unsubscribe?.();music?.dispose();roleStory.dispose();screens.dispose();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('mothership:art-ready',artReady);win.removeEventListener('blur',concealRole);win.removeEventListener('focus',visibility);win.removeEventListener('pagehide',stopLobbyFilm);presentation.dispose();pregame.dispose();if(!injectedPreferences)preferences.dispose();disposeGame();session.dispose();libraryAssets.dispose();foodAssets?.dispose();void connection.dispose?.();setRoomArt(null);delete root.dataset.crewArt;root.replaceChildren();}};
 }

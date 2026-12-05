@@ -53,6 +53,7 @@ export interface PlanetSessionController {
  getModel():PlanetSessionModel;
  operate(action:PlanetSessionAction):Promise<void>;
  retry():Promise<void>;
+ reconnectEntry(matchId?:string):Promise<void>;
  refresh():Promise<void>;
  returnToLobby():boolean;
  revealRole(open:boolean):void;
@@ -669,6 +670,20 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    connectionState='live';await refresh();schedule();tick();void presence();emit();
   }catch{started=false;conceal('Authentication or saved session recovery could not be verified.',true);}
  }
+ async function reconnectEntry(initialMatchId?:string){
+  if(disposed||!visible||busy||uncertain||connectionState!=='error'&&connectionState!=='stale')return;
+  connectionState='connecting';message=null;emit();
+  // Retry the same authorized room before its first screen. A denied or
+  // disconnected pushed session needs a fresh observation, not just another tick.
+  matchObserver?.stop();
+  if(foodScope)clearFoodDelivery();
+  if(!started||!auth()){
+   started=false;
+   await start(initialMatchId??matchId??undefined);
+   return;
+  }
+  try{await refresh();}catch{conceal('The session response could not be verified.',true);}
+ }
  async function sendPending(){
   if(!pending||busy||!auth()||!visible)return;busy=true;code=null;emit();const item=pending,response=await request(item);if(disposed||pending!==item)return;busy=false;
   if(!response){uncertain=true;message='Session request outcome unknown. Retry the original request.';emit();return;}
@@ -711,7 +726,7 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
   await sendPending();
  }
  return {
-  start,getModel,operate,refresh,retry:sendPending,
+  start,getModel,operate,refresh,reconnectEntry,retry:sendPending,
   returnToLobby(){
    if(!canReturnToLobby())return false;
    try{stores.requests.clear();ports.unresolved.clear();stores.resume.clear();}catch{message='The saved session could not be cleared. Try again.';emit();return false;}

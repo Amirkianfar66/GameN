@@ -37,6 +37,8 @@ export const CINEMATIC_MUSIC_SOURCE = 'docs/integration/staging-cinematic-music-
 const CINEMATIC_MUSIC_SHA256 = 'c6317fe23955b05f31417d51855b340c8fc3dee69708e9d620260793b3707c62';
 export const BOARDING_LAST_LIGHT_SOURCE = 'docs/integration/boarding-at-last-light-consumer.json';
 const BOARDING_LAST_LIGHT_SHA256 = 'ed384c17f96f96f597cf2362ea0864eeef3f41ef103427d04f77a673a08ed6c7';
+export const ENTRY_CONNECTION_SOURCE = 'docs/integration/planet-entry-connection-source.json';
+const ENTRY_CONNECTION_SHA256 = '5287e431c456bbe9e009a99adb9e93d34b11d5d6d44ef20fcf874cd2e1c41366';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -95,6 +97,10 @@ function applySourceSupplement(root, record, source, digest, schema, parentDiges
       check(prior && path.startsWith('design/phone-ui/components/'), 'visual successor must have a canonical predecessor');
       record.reviewedVisualInputs[path] = {...review, previous: record.reviewedVisualInputs[path]?.previous ?? prior, current};
     }
+  }
+  for (const [path, entry] of Object.entries(supplement.newInputs ?? {})) {
+    check(!Object.hasOwn(record.inputs, path), `existing source input requires its predecessor: ${path}`);
+    record.inputs[path] = entry;
   }
   record.evidence[source] = {bytes: bytes.length, sha256: digest};
   return true;
@@ -184,6 +190,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, CINEMATIC_MUSIC_SOURCE), 'Boarding at Last Light requires the cinematic music registration');
       applySourceSupplement(root, record, BOARDING_LAST_LIGHT_SOURCE, BOARDING_LAST_LIGHT_SHA256,
         'mothership.boarding-at-last-light-source/1', CINEMATIC_MUSIC_SHA256);
+    }
+    if (exists(root, ENTRY_CONNECTION_SOURCE)) {
+      check(exists(root, BOARDING_LAST_LIGHT_SOURCE), 'The entry screen requires the deployed Last Light release');
+      applySourceSupplement(root, record, ENTRY_CONNECTION_SOURCE, ENTRY_CONNECTION_SHA256,
+        'mothership.planet-entry-connection-source/1', BOARDING_LAST_LIGHT_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

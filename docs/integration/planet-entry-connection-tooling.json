@@ -1,0 +1,37 @@
+{
+  "schema": "mothership.planet-entry-connection-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "455a98b7adb136e0224410cc76b7aee5f168686877a8f7167c948351575841b8",
+  "requiredFiles": {
+    "apps/game/hosted/planet/app.mjs": "28a185ed6a87db4805cd9bdd899d3ba7a4ea50851243bdfebb2d9b7c91e46160",
+    "apps/game/hosted/planet/entry-startup.mjs": "8d2abbbca59db70715621240fad7313f07236b2ef9e9fdb64045c54b74303a4b",
+    "apps/game/hosted/planet/index.html": "83b47adf6b51f3b9538ee63371ec604bbc37cd284e376ee702c598ed7bc53abf",
+    "apps/game/hosted/planet/lobby-music.mjs": "6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a",
+    "apps/game/hosted/planet/main.mjs": "f29be9ee76976f7b53754eba089803d543a93854fb904aa217db1069bec73509",
+    "apps/game/hosted/planet/music-preference.mjs": "e9610166307576c05e864aa8d799dce9708cbd452b9fdc07a3819d0339745c33",
+    "apps/game/hosted/vite.config.mjs": "11488de1494fa31de33350a51567d375e16e08598fee4380cd2c14bd64393591",
+    "apps/game/src/planet/session.ts": "a27469f24aeba692ec42dc013beb2b813321e2098b82ae3058bfa9d73c94416b",
+    "design/phone-ui/components/entry-connection/entry-connection.css": "37b58187eab094c6ef35b979d6d6d285a51cef0edb1b3ff7f322f9221e98f058",
+    "design/phone-ui/components/entry-connection/entry-connection.mjs": "340c89c34abb2202d61e71b2d416e45eb4c7ba369d6cc8b3a2cf8af576f589e1",
+    "docs/integration/planet-entry-connection-source.json": "5287e431c456bbe9e009a99adb9e93d34b11d5d6d44ef20fcf874cd2e1c41366",
+    "scripts/check-staging-pregame-release.mjs": "f2f5c4eb2701d28d8c98d2334dd5e1be8def3c59e1b184124a50e98d31956f44",
+    "scripts/hosted-preview-policy.mjs": "24ce689c9373c56fddca05e9865731977d1013dc51793762573b220d7a5e3890",
+    "scripts/match-phone-connection-source.mjs": "6b4c1768d14c94758671348c9a1b2b879322b388067ff2db4d31c07d8b2ee0b8",
+    "scripts/planet-entry-document.mjs": "77d83f0696b8738be64061e82f0049d9e657acb27474bdb77014e4ed3949bec4",
+    "scripts/planet-entry-guard.js": "24521ab76ebfef8a2a256fb605a7ec0de7082b1f5d208e4e7b8c4a7365e83b41",
+    "scripts/prepare-hosted-preview.mjs": "9f516f06a1fc6033dadd1ba1565a4403f7b99c26405d52fde107991296994567"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "6b4c1768d14c94758671348c9a1b2b879322b388067ff2db4d31c07d8b2ee0b8",
+      "scripts/planet-entry-document.mjs": "77d83f0696b8738be64061e82f0049d9e657acb27474bdb77014e4ed3949bec4",
+      "scripts/planet-entry-guard.js": "24521ab76ebfef8a2a256fb605a7ec0de7082b1f5d208e4e7b8c4a7365e83b41",
+      "design/phone-ui/components/entry-connection/entry-connection.mjs": "340c89c34abb2202d61e71b2d416e45eb4c7ba369d6cc8b3a2cf8af576f589e1",
+      "design/phone-ui/components/entry-connection/entry-connection.css": "37b58187eab094c6ef35b979d6d6d285a51cef0edb1b3ff7f322f9221e98f058"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/app.mjs": "28a185ed6a87db4805cd9bdd899d3ba7a4ea50851243bdfebb2d9b7c91e46160",
+    "apps/game/hosted/planet/lobby-music.mjs": "6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a"
+  }
+}
