@@ -11,6 +11,15 @@
         "bytes": 16527,
         "path": "docs/integration/match-phone-predecessors/bbe33b0d117551bf84d62f1361643ddde5470063faf10364aabb029a21bbeb32"
       }
+    },
+    "scripts/prepare-hosted-preview.mjs": {
+      "sha256": "a6268567543004ce81f559c97627ca68477e5387a5cafd106b71ed50b81d5129",
+      "bytes": 6050,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/6f82259fcead00ca081c83a44b627b87adeffd6b1c4140131ecd3d5cbbee3b68",
+        "sha256": "6f82259fcead00ca081c83a44b627b87adeffd6b1c4140131ecd3d5cbbee3b68",
+        "bytes": 5932
+      }
     }
   }
 }

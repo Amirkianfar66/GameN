@@ -3,15 +3,15 @@
   "status": "technical-source-registration",
   "parentApprovalSha256": "7bd8af7a2b3253948cdb26e2f9013ee9df0a656ec420adc4b6300f98b97d1df3",
   "requiredFiles": {
-    "docs/integration/staging-pregame-release-source-2026-12-05.json": "3a200918f7f18cfb1e9c3ad42748cb626e1ee4420058ed7118d595a8b1962a50",
-    "scripts/match-phone-connection-source.mjs": "7280020db319a2bccdb763a6156abc3026c7e28a52f092cb2c8979c5ec2d1658",
+    "docs/integration/staging-pregame-release-source-2026-12-05.json": "2463d44899b983961ef32c07c3eae5044689b7b83515fc67d7826cf300b90f02",
+    "scripts/match-phone-connection-source.mjs": "d371e6af5c04da71fa8f4fd45be0abf08a0f00791b59ab764bb6a897ab61d114",
     "design/phone-ui/components/host-room/host-lobby.mjs": "dde8c9d244ceb1d5e45dbbbf12d1a12c1589ad1958549ae7d66cb2063fa5d77b",
     "scripts/prepare-hosted-preview.mjs": "a6268567543004ce81f559c97627ca68477e5387a5cafd106b71ed50b81d5129",
     "scripts/check-staging-pregame-release.mjs": "4bc54e5e8622eab0c958d197827844b41427eb741a3ad26e13d5fcdef74067b2"
   },
   "buildAssetHashes": {
     "apps/game/hosted/vite.config.mjs": {
-      "scripts/match-phone-connection-source.mjs": "7280020db319a2bccdb763a6156abc3026c7e28a52f092cb2c8979c5ec2d1658"
+      "scripts/match-phone-connection-source.mjs": "d371e6af5c04da71fa8f4fd45be0abf08a0f00791b59ab764bb6a897ab61d114"
     }
   }
 }

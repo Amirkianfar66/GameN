@@ -30,7 +30,7 @@ const BOARDING_DUSK_SHA256 = '5d70d2a93968871a6ecfe4401d2d8083e22a6fe1904ba1be28
 export const SELECTION_TIMING_SOURCE = 'docs/integration/boarding-dusk-character-selection-20s-source-2026-12-05.json';
 const SELECTION_TIMING_SHA256 = '3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd';
 export const STAGING_PREGAME_SOURCE = 'docs/integration/staging-pregame-release-source-2026-12-05.json';
-const STAGING_PREGAME_SHA256 = '3a200918f7f18cfb1e9c3ad42748cb626e1ee4420058ed7118d595a8b1962a50';
+const STAGING_PREGAME_SHA256 = '2463d44899b983961ef32c07c3eae5044689b7b83515fc67d7826cf300b90f02';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
