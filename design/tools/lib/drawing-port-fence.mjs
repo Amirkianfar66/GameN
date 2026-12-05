@@ -54,6 +54,8 @@ export const CINEMATIC_MUSIC_TOOLING = 'docs/integration/staging-cinematic-music
 const CINEMATIC_MUSIC_TOOLING_SHA256 = '3615ad333b50e16f4bf08a90e19ee46c2e3cbe0569bfea1568b7f618699b4063';
 export const BOARDING_LAST_LIGHT_TOOLING = 'docs/integration/boarding-at-last-light-tooling.json';
 const BOARDING_LAST_LIGHT_TOOLING_SHA256 = '455a98b7adb136e0224410cc76b7aee5f168686877a8f7167c948351575841b8';
+export const ENTRY_CONNECTION_TOOLING = 'docs/integration/planet-entry-connection-tooling.json';
+const ENTRY_CONNECTION_TOOLING_SHA256 = '89327485ec062f2e973c03877c01431396d28a175a5b2b829764d17fe8f61131';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -284,17 +286,31 @@ export function readDrawingPolicy(root) {
     CINEMATIC_MUSIC_TOOLING_SHA256, 'mothership.boarding-at-last-light-tooling/1');
   if (lastLight) {
     if (!cues) throw Error('Boarding at Last Light requires the cinematic music registration');
-    applyBoardingBuilder(policy, lastLight);
+    applyHostedBuilder(policy, lastLight);
     applyAdapterMetadata(policy, lastLight);
+  }
+  const entry = applyToolingSupplement(root, policy, ENTRY_CONNECTION_TOOLING, ENTRY_CONNECTION_TOOLING_SHA256,
+    BOARDING_LAST_LIGHT_TOOLING_SHA256, 'mothership.planet-entry-connection-tooling/1');
+  if (entry) {
+    if (!lastLight) throw Error('The entry screen requires the Last Light release');
+    applyHostedBuilder(policy, entry);
+    applyAdapterMetadata(policy, entry);
+    const main = 'apps/game/hosted/planet/main.mjs';
+    const sha256 = entry.requiredFiles[main];
+    if (!/^[a-f0-9]{64}$/.test(sha256) || Object.hasOwn(policy.metadataFiles, main))
+      throw Error('The entry module requires its own registered hash');
+    policy.metadataFiles[main] = {sha256, permittedLiterals: [
+      '../../../../design/phone-ui/components/entry-connection/entry-connection.mjs',
+    ]};
   }
   return policy;
 }
 
-function applyBoardingBuilder(policy, record) {
+function applyHostedBuilder(policy, record) {
   const builder = 'apps/game/hosted/vite.config.mjs';
   const sha256 = record.requiredFiles[builder];
   if (!Object.hasOwn(policy.buildFiles, builder) || !/^[a-f0-9]{64}$/.test(sha256))
-    throw Error('Boarding requires the registered hosted builder and its exact hash');
+    throw Error('The hosted builder requires its registered hash');
   policy.buildFiles[builder] = {...policy.buildFiles[builder], sha256};
 }
 

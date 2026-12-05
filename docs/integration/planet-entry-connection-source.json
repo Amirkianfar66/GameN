@@ -1,0 +1,144 @@
+{
+  "schema": "mothership.planet-entry-connection-source/1",
+  "parentSha256": "ed384c17f96f96f597cf2362ea0864eeef3f41ef103427d04f77a673a08ed6c7",
+  "stagingCommit": "f0f640229ee4cee283b3564b89bb4fba38bb6ee1",
+  "screenSource": "f0958ddb774b571b754d5d30113f117d3e783088",
+  "frontendSource": "ab3a5caf6414f08b9ea04b1b96049976a007b8cd",
+  "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "28a185ed6a87db4805cd9bdd899d3ba7a4ea50851243bdfebb2d9b7c91e46160",
+      "bytes": 23383,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+        "sha256": "133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+        "bytes": 23049
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/lobby-music.mjs": {
+      "sha256": "6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a",
+      "bytes": 13374,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+        "sha256": "c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+        "bytes": 13473
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/session.ts": {
+      "sha256": "a27469f24aeba692ec42dc013beb2b813321e2098b82ae3058bfa9d73c94416b",
+      "bytes": 55364,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/a7c1cc1474e5a60cbd91df1f9f403aefc40afdfe6f9d4d8acfb491a926d808b3",
+        "sha256": "a7c1cc1474e5a60cbd91df1f9f403aefc40afdfe6f9d4d8acfb491a926d808b3",
+        "bytes": 54669
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "28a185ed6a87db4805cd9bdd899d3ba7a4ea50851243bdfebb2d9b7c91e46160",
+      "bytes": 23383,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+        "sha256": "133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+        "bytes": 23049
+      }
+    },
+    "apps/game/hosted/planet/index.html": {
+      "sha256": "83b47adf6b51f3b9538ee63371ec604bbc37cd284e376ee702c598ed7bc53abf",
+      "bytes": 538,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/1f0ee23be7b4eb94609b576244f6b305d4cbec931a25ea77256d197ab812ea6c",
+        "sha256": "1f0ee23be7b4eb94609b576244f6b305d4cbec931a25ea77256d197ab812ea6c",
+        "bytes": 482
+      }
+    },
+    "apps/game/hosted/planet/lobby-music.mjs": {
+      "sha256": "6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a",
+      "bytes": 13374,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+        "sha256": "c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+        "bytes": 13473
+      }
+    },
+    "apps/game/hosted/planet/main.mjs": {
+      "sha256": "f29be9ee76976f7b53754eba089803d543a93854fb904aa217db1069bec73509",
+      "bytes": 2656,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/ad94aacf51ccefa60621d902f2d2690db0560c837c5662399a4ae753afabe9f8",
+        "sha256": "ad94aacf51ccefa60621d902f2d2690db0560c837c5662399a4ae753afabe9f8",
+        "bytes": 863
+      }
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "sha256": "11488de1494fa31de33350a51567d375e16e08598fee4380cd2c14bd64393591",
+      "bytes": 4039,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/8379783f47e4b7df6ff70ab7428b78682719c0245605a0e0729e078b44b64037",
+        "sha256": "8379783f47e4b7df6ff70ab7428b78682719c0245605a0e0729e078b44b64037",
+        "bytes": 3922
+      }
+    },
+    "scripts/check-staging-pregame-release.mjs": {
+      "sha256": "f2f5c4eb2701d28d8c98d2334dd5e1be8def3c59e1b184124a50e98d31956f44",
+      "bytes": 6036,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/4158954c5dced53a998ee21c3d1901c57d3e7a96c553fbda057ed052b59efa71",
+        "sha256": "4158954c5dced53a998ee21c3d1901c57d3e7a96c553fbda057ed052b59efa71",
+        "bytes": 5620
+      }
+    },
+    "scripts/hosted-preview-policy.mjs": {
+      "sha256": "24ce689c9373c56fddca05e9865731977d1013dc51793762573b220d7a5e3890",
+      "bytes": 3739,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/098c7e6e948f141d4ab224b2d33e7e1cd036935bc25084c98a6d3ec31a64f4d2",
+        "sha256": "098c7e6e948f141d4ab224b2d33e7e1cd036935bc25084c98a6d3ec31a64f4d2",
+        "bytes": 3479
+      }
+    },
+    "scripts/prepare-hosted-preview.mjs": {
+      "sha256": "9f516f06a1fc6033dadd1ba1565a4403f7b99c26405d52fde107991296994567",
+      "bytes": 6512,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/e29c5f163858e0eccd141139d72bfc841a47d7b976998fd977e3ebfa7ed779d4",
+        "sha256": "e29c5f163858e0eccd141139d72bfc841a47d7b976998fd977e3ebfa7ed779d4",
+        "bytes": 6290
+      }
+    }
+  },
+  "addedInputs": [
+    "apps/game/hosted/planet/index.html",
+    "apps/game/hosted/planet/main.mjs",
+    "scripts/check-staging-pregame-release.mjs"
+  ],
+  "newInputs": {
+    "apps/game/hosted/planet/entry-startup.mjs": {
+      "sha256": "8d2abbbca59db70715621240fad7313f07236b2ef9e9fdb64045c54b74303a4b",
+      "bytes": 1715
+    },
+    "apps/game/hosted/planet/music-preference.mjs": {
+      "sha256": "e9610166307576c05e864aa8d799dce9708cbd452b9fdc07a3819d0339745c33",
+      "bytes": 445
+    },
+    "design/phone-ui/components/entry-connection/entry-connection.css": {
+      "sha256": "37b58187eab094c6ef35b979d6d6d285a51cef0edb1b3ff7f322f9221e98f058",
+      "bytes": 8101
+    },
+    "design/phone-ui/components/entry-connection/entry-connection.mjs": {
+      "sha256": "340c89c34abb2202d61e71b2d416e45eb4c7ba369d6cc8b3a2cf8af576f589e1",
+      "bytes": 6355
+    },
+    "scripts/planet-entry-document.mjs": {
+      "sha256": "77d83f0696b8738be64061e82f0049d9e657acb27474bdb77014e4ed3949bec4",
+      "bytes": 2181
+    },
+    "scripts/planet-entry-guard.js": {
+      "sha256": "24521ab76ebfef8a2a256fb605a7ec0de7082b1f5d208e4e7b8c4a7365e83b41",
+      "bytes": 1263
+    }
+  }
+}

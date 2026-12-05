@@ -7,6 +7,7 @@ import {planetBoardingFilmRelease} from '../packages/contracts/dist/index.js';
 import {assertBoardingExports} from './boarding-dusk-media.mjs';
 import {assertRoleStoryExports, roleStoryRelease} from './role-story-media.mjs';
 import {assertStagingMenuMedia} from './pregame-menu-media.mjs';
+import {assertPlanetEntryDocument} from './planet-entry-document.mjs';
 import {readRuntimeArtRelease, BOARDING_ART_VERSIONS} from './runtime-art-release.mjs';
 
 const staging = 'gamen-mothership-staging';
@@ -74,6 +75,10 @@ async function checkBeforePublishing() {
   if (git('rev-parse', 'HEAD') !== release.sourceCommit || git('status', '--porcelain'))
     throw Error('Rebuild staging from this clean checkout before publishing.');
   await checkArtifact(directory, release);
+  const {hosting} = await readJson(join(root, 'dist/firebase-hosting.json'));
+  const entryPolicy = hosting.headers.find(rule => rule.source === '/planet{,/**}')
+    ?.headers.find(header => header.key === 'Content-Security-Policy');
+  assertPlanetEntryDocument(await readFile(join(directory, 'planet/index.html'), 'utf8'), entryPolicy?.value);
   const response = await fetch('https://gamen-mothership-staging.web.app/preview-release.json', {
     cache:'no-store', redirect:'error', signal:AbortSignal.timeout(15000),
   });

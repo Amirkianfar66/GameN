@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { build } from 'vite';
-import { createHostedPreviewHeaders } from './hosted-preview-policy.mjs';
+import { createHostedPreviewCsp, createHostedPreviewHeaders } from './hosted-preview-policy.mjs';
 import { assertStagingMenuMedia, menuMediaRangeHeaders } from './pregame-menu-media.mjs';
 import { assertRoleStoryExports, installRoleStoryMedia, roleStoryRangeHeaders, roleStoryRelease } from './role-story-media.mjs';
 import { installBoardingMedia, assertBoardingExports, boardingSoundHeaders } from './boarding-dusk-media.mjs';
@@ -83,6 +83,8 @@ const hosting = { hosting: { site: config.projectId, public: 'hosted-preview',
   ],
   ignore: ['firebase.json', '**/.*', '**/node_modules/**'],
   headers: [{ source: '**', headers: createHostedPreviewHeaders(config.projectId, config.planetAuthority, {privateRoleFilms}) },
+    { source: '/planet{,/**}', headers: [{ key: 'Content-Security-Policy',
+      value: createHostedPreviewCsp(config.projectId, config.planetAuthority, {privateRoleFilms, planetEntry: true}) }] },
     ...menuMediaRangeHeaders(files), ...boardingSoundHeaders(boardingCatalogs), ...(privateRoleFilms ? roleStoryRangeHeaders() : [])],
 } };
 await writeFile(join(root, 'dist/firebase-hosting.json'), JSON.stringify(hosting, null, 2) + '\n');

@@ -7,6 +7,7 @@ import { pregameAssetsPlugin } from '../../../scripts/pregame-art-release.mjs';
 import { roomDrawingAssetsPlugin } from '../../../scripts/room-drawing-release.mjs';
 import { foodSupplyAssetsPlugin } from '../../../scripts/food-supply-art.mjs';
 import { pregameMenuMediaPlugin } from '../../../scripts/pregame-menu-media.mjs';
+import { planetEntryDocumentPlugin } from '../../../scripts/planet-entry-document.mjs';
 import { BOARDING_LAST_LIGHT_ART_VERSION, readRuntimeArtRelease } from '../../../scripts/runtime-art-release.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
@@ -25,7 +26,7 @@ export default {
   // All Firebase services must register with the client SDK's one app factory.
   // Admin dependencies can otherwise contribute another hoisted @firebase/app.
   resolve: { dedupe: ['@firebase/app'] },
-  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), roomDrawingAssetsPlugin(repositoryRoot), pregameMenuMediaPlugin(), {
+  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), roomDrawingAssetsPlugin(repositoryRoot), pregameMenuMediaPlugin(), planetEntryDocumentPlugin(), {
     name: 'hosted-preview-source-boundary',
     transform(_code, id) {
       const path = id.split('?')[0];
