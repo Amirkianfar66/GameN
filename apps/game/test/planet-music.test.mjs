@@ -103,3 +103,13 @@ test('a gesture on a quiet screen prepares the same Safari audio element silentl
   music.mountControl(body);button.send('click');button.send('click');await flush();assert.deepEqual(body.children,[button]);
   music.frame('board-vignette',1510);await flush();assert.equal(audio.currentTime,1.51);assert.equal(mutedWhenRequested,false);music.dispose();
 });
+
+
+test('an overlapping public film takes precedence over a vignette and the vignette resumes at its actual position', async () => {
+  const {music,model,audio,body}=fixture();Object.assign(model,{matchId:'room',status:'running'});music.sync();
+  music.frame('board-vignette',2400);await flush();assert.equal(audio.currentTime,2.4);
+  music.frame('public-movie',1200);await flush();assert.equal(audio.currentTime,1.2);
+  music.frame('board-vignette',3000);assert.equal(audio.playCount,2);
+  music.frame('public-movie',null);music.frame('board-vignette',4200);await flush();assert.deepEqual(body.children,[audio]);assert.equal(audio.currentTime,4.2);
+  music.dispose();
+});

@@ -25,6 +25,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
   let playback = 'idle';
   let attempt = 0;
   let cue = null;
+  let authority = session.getModel();
   let lastSeek = -Infinity;
   let suspended = false;
   let disposed = false;
@@ -36,7 +37,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
     if (!cue || disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible' || !doc.hasFocus()) return false;
     if (root.closest('[hidden]') || root.parentElement?.closest('[inert]')) return false;
     if (root.inert && !root.nextElementSibling?.matches('.pregame-overlay[data-pregame]:not([hidden])')) return false;
-    const model = session.getModel();
+    const model = authority;
     if (cue.name === 'title') return !model.matchId && !model.status;
     if (model.connection !== 'live' || model.uncertain || cue.match !== model.matchId) return false;
     if (cue.name === 'menu') return model.status === 'lobby' || model.status === null;
@@ -91,9 +92,14 @@ export function mountLobbyMusic(root, session, soundtrack) {
       if (cue?.name === name) { cue = null; stop(); }
       return;
     }
-    const match = session.getModel().matchId;
-    if (cue?.name !== name || cue.match !== match) { stop(); lastSeek = -Infinity; }
-    cue = {name, elapsed, at: now(), match};
+    // One foreground film can cover a board vignette. Let the visible film finish before
+    // resuming a still-visible vignette at its own current point.
+    if (name === 'board-vignette' && cue?.name === 'public-movie') return;
+    if (cue?.name !== name) {
+      stop(); lastSeek = -Infinity;
+      authority = session.getModel();
+      cue = {name, elapsed, at: now(), match: authority.matchId};
+    } else { cue.elapsed = elapsed; cue.at = now(); }
     if (!canPlay()) { cue = null; stop(); return; }
     play();
   }
@@ -195,6 +201,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
   return {
     frame, video,
     sync() {
+      authority = session.getModel();
       if (!canPlay()) { cue = null; if (audio.hasAttribute('src') && playback !== 'priming') stop(); }
       else play();
 

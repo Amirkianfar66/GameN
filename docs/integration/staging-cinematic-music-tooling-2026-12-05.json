@@ -6,23 +6,23 @@
     "apps/game/hosted/board-v2-films.mjs": "9a2706fddf88acb73f37a7935d8178aaebd2c5c98a8c8efe17a72087fc9c7631",
     "apps/game/hosted/planet/app.mjs": "b7a9b3a87dc1b4d7ca9a175c37ff76ad7ceaec3c32c492a80bdeb5f5c98a472f",
     "apps/game/hosted/planet/cinematic.mjs": "ac0180d45dd5b71655537c0814f98fe207b3c8900971350f240b723e2e7a8468",
-    "apps/game/hosted/planet/lobby-music.mjs": "a6d00d424db41857ed1f2673f9260df4c5015cc1e9bae50bc85854917bf5b7bb",
+    "apps/game/hosted/planet/lobby-music.mjs": "ee897968fbe9315e48f9fbe3f40c14d59e01717bd8c7ea2dcc1428b58d058dc8",
     "apps/game/hosted/planet/pregame-screens.mjs": "af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc",
     "apps/game/hosted/planet/pregame.mjs": "3d38a12345129788ad6ef5e35503ada975afd495a36e422652a5d95f023451b9",
     "apps/game/hosted/planet/render.mjs": "750300123ea6660456988230ffec0c42854e26ee38d8e2f9cbf085ab15860702",
     "apps/game/hosted/planet/rescue.mjs": "7c664ccb0a88f4dc6f5d0485097aff1f437e5f1f77581039e98ef5ed5222a757",
     "apps/game/hosted/planet/role-story.mjs": "ec58499695907e213644b23b28d04080f3b3ebaf374382f8a8193e176b63661c",
-    "docs/integration/staging-cinematic-music-source-2026-12-05.json": "b202c6e333933a1e6f75a61006380ed54766fb918bc8006be49087b7ec0d4e60",
-    "scripts/match-phone-connection-source.mjs": "d5ce46101bc4086b148a9963954ab1d911a037a898f611eda8d6564fb9712737"
+    "docs/integration/staging-cinematic-music-source-2026-12-05.json": "c6317fe23955b05f31417d51855b340c8fc3dee69708e9d620260793b3707c62",
+    "scripts/match-phone-connection-source.mjs": "a8aa7e4f8d7a1797c9f2ee8c13dfd3fc870ff1adf52321ccab5f2133960554ac"
   },
   "buildAssetHashes": {
     "apps/game/hosted/vite.config.mjs": {
-      "scripts/match-phone-connection-source.mjs": "d5ce46101bc4086b148a9963954ab1d911a037a898f611eda8d6564fb9712737"
+      "scripts/match-phone-connection-source.mjs": "a8aa7e4f8d7a1797c9f2ee8c13dfd3fc870ff1adf52321ccab5f2133960554ac"
     }
   },
   "metadataHashes": {
     "apps/game/hosted/planet/app.mjs": "b7a9b3a87dc1b4d7ca9a175c37ff76ad7ceaec3c32c492a80bdeb5f5c98a472f",
-    "apps/game/hosted/planet/lobby-music.mjs": "a6d00d424db41857ed1f2673f9260df4c5015cc1e9bae50bc85854917bf5b7bb",
+    "apps/game/hosted/planet/lobby-music.mjs": "ee897968fbe9315e48f9fbe3f40c14d59e01717bd8c7ea2dcc1428b58d058dc8",
     "apps/game/hosted/planet/pregame-screens.mjs": "af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc",
     "apps/game/hosted/planet/pregame.mjs": "3d38a12345129788ad6ef5e35503ada975afd495a36e422652a5d95f023451b9",
     "apps/game/hosted/planet/render.mjs": "750300123ea6660456988230ffec0c42854e26ee38d8e2f9cbf085ab15860702"
