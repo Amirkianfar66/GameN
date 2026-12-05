@@ -252,7 +252,7 @@ export function readDrawingPolicy(root) {
     ROLE_STORY_MOBILE_TOOLING_SHA256, 'mothership.boarding-at-dusk-tooling/1');
   if (dusk) {
     if (!mobilePlayback) throw Error('Boarding at Dusk requires the mobile role playback registration');
-    applyBoardingBuilder(policy, dusk);
+    applyHostedBuilder(policy, dusk);
     for (const [path, sha256] of Object.entries(dusk.metadataHashes)) {
       if (!Object.hasOwn(policy.metadataFiles, path) || dusk.requiredFiles[path] !== sha256)
         throw Error('Boarding at Dusk requires an existing phone adapter and its registered hash');
