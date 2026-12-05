@@ -25,6 +25,8 @@ export const CLOUDFLARE_MATCH_SOURCE = 'docs/integration/staging-cloudflare-matc
 const CLOUDFLARE_MATCH_SHA256 = '9863ac257c0c7eef412c0eefc2ff83a9aac2e14d14437363d78f451cf48152e8';
 export const ROLE_STORY_SOURCE = 'docs/integration/staging-private-role-stories-source-2026-12-04.json';
 const ROLE_STORY_SHA256 = '2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125';
+export const BOARDING_DUSK_SOURCE = 'docs/integration/boarding-at-dusk-consumer.json';
+const BOARDING_DUSK_SHA256 = '5d70d2a93968871a6ecfe4401d2d8083e22a6fe1904ba1be289e7396f89a77e3';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -137,6 +139,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, CLOUDFLARE_MATCH_SOURCE), 'Private role stories require the Cloudflare match registration');
       applySourceSupplement(root, record, ROLE_STORY_SOURCE, ROLE_STORY_SHA256,
         'mothership.private-role-stories-source/1', CLOUDFLARE_MATCH_SHA256);
+    }
+    if (exists(root, BOARDING_DUSK_SOURCE)) {
+      check(exists(root, ROLE_STORY_SOURCE), 'Boarding at Dusk requires the private role stories registration');
+      applySourceSupplement(root, record, BOARDING_DUSK_SOURCE, BOARDING_DUSK_SHA256,
+        'mothership.boarding-at-dusk-source/1', ROLE_STORY_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

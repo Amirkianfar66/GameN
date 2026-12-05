@@ -4,7 +4,7 @@ import type {PlanetPhaseWaitRequest} from '@mothership/contracts';
 import {
   PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_BOARDING_DURATION_MS,
   PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE,PLANET_MATCH_SCREEN_PROJECTION,planetPinsForEngineProfile,
-  PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,PLANET_READING_DURATION_MS,IdentifierSchema,
+  PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,PLANET_BOARDING_DUSK_ART_VERSION,PLANET_READING_DURATION_MS,IdentifierSchema,
   planetTimedReadingDurations,comparePlanetPrivateRoleFilmContacts,PlanetSetupFlowVersionSchema,planetCanPlayFilm,
   PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetReceiptSchema,
   PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRecoveryResultSchema,CrewCharacterIdSchema,
@@ -135,6 +135,11 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   const newRecoveryCode=dependencies.newRecoveryCode??randomPlanetRecoveryCode;
   const pins=planetPinsForEngineProfile(dependencies.engineProfile);
   const versions=PlanetVersionsSchema.parse({...pins,assetManifestVersion:dependencies.assetManifestVersion??'design-0.5.0'});
+  const checkBoardingSetup=(v:PlanetVersions,flow:unknown)=>{
+    if(v.assetManifestVersion===PLANET_BOARDING_DUSK_ART_VERSION&&flow!==PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION)
+      throw new Error('Boarding at Dusk requires the private film setup');
+  };
+  checkBoardingSetup(versions,creationSetupFlowVersion);
   if(creationSetupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION&&!planetCanPlayFilm(versions,creationSetupFlowVersion,'role'))
     throw new Error('Private role film requires its exact Planet release tuple');
   const context=():PlanetContext=>({now:clock(),nextPhaseId:newId(),nextDeadlineToken:newId(),random:randomSamples()});
@@ -158,6 +163,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
     // saved lobby, deal or running match using its current creation configuration.
     if(Object.hasOwn(s,'setupFlowVersion')&&!PlanetSetupFlowVersionSchema.safeParse(s.setupFlowVersion).success)
       throw new Error('Unsupported saved Planet setup flow version');
+    checkBoardingSetup(s.versions,s.setupFlowVersion);
     if(s.setupFlowVersion===PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION&&!planetCanPlayFilm(s.versions,s.setupFlowVersion,'role'))
       throw new Error('Saved private role film requires its exact Planet release tuple');
     const reading=planetTimedReadingDurations(s.setupFlowVersion);

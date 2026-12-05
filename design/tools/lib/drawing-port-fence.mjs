@@ -40,6 +40,8 @@ export const ROLE_STORY_TOOLING = 'docs/integration/staging-private-role-stories
 const ROLE_STORY_TOOLING_SHA256 = 'fa9bdab8b9df006ca1cc8b55ba6356ac97de67e36310f91d810c5a792d7c97f5';
 export const ROLE_STORY_MOBILE_TOOLING = 'docs/integration/private-role-stories-mobile-playback-tooling.json';
 const ROLE_STORY_MOBILE_TOOLING_SHA256 = 'b8a5d6691edc97ef5b797d99d40467a2bfa67c197105e10add7c64e0e21e9e07';
+export const BOARDING_DUSK_TOOLING = 'docs/integration/boarding-at-dusk-tooling.json';
+const BOARDING_DUSK_TOOLING_SHA256 = '1ed0d8829b8e83b9b1894ea500b1826ea2e7e7137587a3963bb3639b7686521f';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -229,6 +231,21 @@ export function readDrawingPolicy(root) {
   const mobilePlayback = applyToolingSupplement(root, policy, ROLE_STORY_MOBILE_TOOLING, ROLE_STORY_MOBILE_TOOLING_SHA256,
     ROLE_STORY_TOOLING_SHA256, 'mothership.private-role-stories-mobile-playback/1');
   if (mobilePlayback && !stories) throw Error('Mobile role playback requires the private role stories registration');
+  const dusk = applyToolingSupplement(root, policy, BOARDING_DUSK_TOOLING, BOARDING_DUSK_TOOLING_SHA256,
+    ROLE_STORY_MOBILE_TOOLING_SHA256, 'mothership.boarding-at-dusk-tooling/1');
+  if (dusk) {
+    if (!mobilePlayback) throw Error('Boarding at Dusk requires the mobile role playback registration');
+    const builder = 'apps/game/hosted/vite.config.mjs';
+    const sha256 = dusk.requiredFiles[builder];
+    if (!Object.hasOwn(policy.buildFiles, builder) || !/^[a-f0-9]{64}$/.test(sha256))
+      throw Error('Boarding at Dusk requires the registered hosted builder and its exact hash');
+    policy.buildFiles[builder] = {...policy.buildFiles[builder], sha256};
+    for (const [path, sha256] of Object.entries(dusk.metadataHashes)) {
+      if (!Object.hasOwn(policy.metadataFiles, path) || dusk.requiredFiles[path] !== sha256)
+        throw Error('Boarding at Dusk requires an existing phone adapter and its registered hash');
+      policy.metadataFiles[path] = {...policy.metadataFiles[path], sha256};
+    }
+  }
   return policy;
 }
 
