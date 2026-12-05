@@ -1,0 +1,10 @@
+/* The phone and the shared display use the same uncropped portrait frame. */
+.boarding-at-dusk-film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #0c1115;
+  pointer-events: none;
+}

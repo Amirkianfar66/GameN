@@ -1,0 +1,141 @@
+{
+  "schema": "mothership.boarding-at-dusk-source/1",
+  "parentSha256": "2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125",
+  "stagingCommit": "7a952f279120e810b8fa47571ed404cd7f2ee75e",
+  "filmSource": "79d8e3a0cc02b67e23a900e8350d4ec05f6f7aa1",
+  "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "104baea0d60804dfbcdc4c17db62c34656b56af7ca8071bc00d0523b43e3976f",
+      "bytes": 22785,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/1825364485db4e3de828395d5b32364f99d43bd9bdad35a8bd27830ba9a94644",
+        "sha256": "1825364485db4e3de828395d5b32364f99d43bd9bdad35a8bd27830ba9a94644",
+        "bytes": 22694
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/pregame.mjs": {
+      "sha256": "738477c2f443bb30817c29b396206333ae0638f6aa203fb8079cc3a6ee419fac",
+      "bytes": 9298,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/6c01adf220930077e5f865094329a25bbd676a4cc72d262e2524acf6f56fc79c",
+        "sha256": "6c01adf220930077e5f865094329a25bbd676a4cc72d262e2524acf6f56fc79c",
+        "bytes": 7078
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/pregame.ts": {
+      "sha256": "7d738788b81db509f420510c8ef17bbf17692d066b8fc4e6b2277147a3352aef",
+      "bytes": 11886,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/905646a0070d5d940768cf968b974192d8df2a6c8d18b20260117de7aee36c14",
+        "sha256": "905646a0070d5d940768cf968b974192d8df2a6c8d18b20260117de7aee36c14",
+        "bytes": 11143
+      },
+      "earlier": []
+    },
+    "packages/contracts/src/planet-art-capabilities.json": {
+      "sha256": "2ec3e942a3ac99d49620939ee681297d5f2362e66764a619f91d022ec1feddc6",
+      "bytes": 1726,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/3710f5e8cc83e7ed633e899da5c5e0bae1c32ca71036b627d609ed6a2060a43a",
+        "sha256": "3710f5e8cc83e7ed633e899da5c5e0bae1c32ca71036b627d609ed6a2060a43a",
+        "bytes": 1412
+      },
+      "earlier": []
+    },
+    "packages/contracts/src/planet-release-capabilities.ts": {
+      "sha256": "f9b87c1be0a6d05b2c75f8055c48d5b028eb60543600fee36c69613974cece13",
+      "bytes": 5083,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/18abb9602081b68fe14d2dc58be4460770fa77c1c4d679946961fc037c18ab97",
+        "sha256": "18abb9602081b68fe14d2dc58be4460770fa77c1c4d679946961fc037c18ab97",
+        "bytes": 4189
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "104baea0d60804dfbcdc4c17db62c34656b56af7ca8071bc00d0523b43e3976f",
+      "bytes": 22785,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/1825364485db4e3de828395d5b32364f99d43bd9bdad35a8bd27830ba9a94644",
+        "sha256": "1825364485db4e3de828395d5b32364f99d43bd9bdad35a8bd27830ba9a94644",
+        "bytes": 22694
+      }
+    },
+    "packages/contracts/src/planet-art-capabilities.json": {
+      "sha256": "2ec3e942a3ac99d49620939ee681297d5f2362e66764a619f91d022ec1feddc6",
+      "bytes": 1726,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/3710f5e8cc83e7ed633e899da5c5e0bae1c32ca71036b627d609ed6a2060a43a",
+        "sha256": "3710f5e8cc83e7ed633e899da5c5e0bae1c32ca71036b627d609ed6a2060a43a",
+        "bytes": 1412
+      }
+    },
+    "packages/contracts/src/planet-game.ts": {
+      "sha256": "77f4e9f4cb8e86cf5192dd9241d2f9c7f2ec6bc073d33996186b14f516c2ea15",
+      "bytes": 32726,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/992b3d33b428a84d1596c2bdcc95f92077a43265038740c040ef64cb2cb9de40",
+        "sha256": "992b3d33b428a84d1596c2bdcc95f92077a43265038740c040ef64cb2cb9de40",
+        "bytes": 32583
+      }
+    },
+    "packages/contracts/src/planet-release-capabilities.ts": {
+      "sha256": "f9b87c1be0a6d05b2c75f8055c48d5b028eb60543600fee36c69613974cece13",
+      "bytes": 5083,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/18abb9602081b68fe14d2dc58be4460770fa77c1c4d679946961fc037c18ab97",
+        "sha256": "18abb9602081b68fe14d2dc58be4460770fa77c1c4d679946961fc037c18ab97",
+        "bytes": 4189
+      }
+    },
+    "packages/contracts/src/planet-service.ts": {
+      "sha256": "2e6d474d63c8e5edf1c4d2ec3ebd0d2e7db49ca4a0bf4ceddadb4d8b49acccea",
+      "bytes": 15310,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/ff981145ba1fae6d979bb2193949158e27718cb073898c5cb08472079012e355",
+        "sha256": "ff981145ba1fae6d979bb2193949158e27718cb073898c5cb08472079012e355",
+        "bytes": 15062
+      }
+    },
+    "scripts/hosted-art-releases.mjs": {
+      "sha256": "f2145da96cd34e86ff162493eaaf3203c05731e660759ab2b32a359a1891e106",
+      "bytes": 3810,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/a7da46b41e1376ea53270d6ca8c9eab5a8a5b5e957e994f098cb5bbe9e3204d8",
+        "sha256": "a7da46b41e1376ea53270d6ca8c9eab5a8a5b5e957e994f098cb5bbe9e3204d8",
+        "bytes": 3584
+      }
+    },
+    "scripts/prepare-hosted-preview.mjs": {
+      "sha256": "6f82259fcead00ca081c83a44b627b87adeffd6b1c4140131ecd3d5cbbee3b68",
+      "bytes": 5932,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/c1a9f829c13375505fc18a385c2e791bb1916cf305bfa7fec130744165d65458",
+        "sha256": "c1a9f829c13375505fc18a385c2e791bb1916cf305bfa7fec130744165d65458",
+        "bytes": 5083
+      }
+    },
+    "scripts/runtime-art-release.mjs": {
+      "sha256": "7195315d85b5304a7b0e8ffe0f84ba14e0390f4735e9097fb109f2cf29bea187",
+      "bytes": 20190,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/da0259bad16ec7387c960975fc2ff532deece194a60f541f853afddba063fa68",
+        "sha256": "da0259bad16ec7387c960975fc2ff532deece194a60f541f853afddba063fa68",
+        "bytes": 18433
+      }
+    },
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "24ad0a6cc0bbba65ce76b945379fdb38dd69062710d1eba03fe1ca4acbb902fe",
+      "bytes": 52735,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/612dbc0e01313ba2c6e02bb5433133a2ceb05d060a8b36390b13af5927b7066f",
+        "sha256": "612dbc0e01313ba2c6e02bb5433133a2ceb05d060a8b36390b13af5927b7066f",
+        "bytes": 52335
+      }
+    }
+  }
+}

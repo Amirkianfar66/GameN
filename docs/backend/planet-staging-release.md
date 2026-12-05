@@ -29,6 +29,12 @@ On the published origin, request bytes 0–1 and a second range from the middle 
 
 Check visible movement across consecutive frames of the menu. A foreground asteroid should cross the ship with motion enabled, and the same view should stay still with Reduce Motion. Include an Apple playback check when verifying media delivery.
 
+### Boarding at Dusk
+
+The `design-0.10.1` presentation uses the existing Food rules and setup flow 4. Set `MOTHERSHIP_PLANET_ASSET_MANIFEST_VERSION=design-0.10.1` for the integrated Hosting build. Supply `MOTHERSHIP_BOARDING_GIT_DIR` pointing to the Git repository containing Animator commit `79d8e3a0cc02b67e23a900e8350d4ec05f6f7aa1`, or `MOTHERSHIP_BOARDING_MEDIA_DIR` pointing to its compact export. The packager verifies all 58 WebPs against the canonical inventory. The integrated staging build also packages Dusk when creation selects an older release, so saved Dusk rooms can resume. Supply the approved menu media and private role-story media in the same build. The walking performances use Carnegie Mellon Graphics Lab Motion Capture Database subject 07, trial 01, funded by NSF EIA-0196217.
+
+Publish the compatible Hosting build before activating `NEW_MATCH_ART_VERSION=design-0.10.1` on the staging Worker. Compare a newly created room and a saved older room through Ready and boarding. Check the actual first seat's close-up on both phone and display, then the transition to Round 1 at the server deadline. To revert creation, keep the compatible client and Worker and select `design-0.10.0` for new rooms. The agreed scope, integrated review and deployment receipt belong to [#375](https://github.com/Amirkianfar66/GameN/issues/375).
+
 ## Isolated Backend deployment
 
 `node scripts/package-backend.mjs --planet --verify-install` creates `dist/backend-planet`, Firebase codebase `mothership-planet`. Its five exports are `planetApi`, `planetDeadlineTask`, `planetDispatchDeadline`, `planetRunBots` and `planetRepairDeadlines`. Its isolated entrypoint excludes legacy endpoints and Designer fixtures.

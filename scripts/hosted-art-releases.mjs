@@ -1,5 +1,5 @@
 import {ROOM_ART_VERSION} from './room-drawing-release.mjs';
-import {readRuntimeArtRelease, PLANET_ART_VERSION, CREW_ART_VERSION, PREGAME_ART_VERSION, FOOD_ART_VERSION} from './runtime-art-release.mjs';
+import {readRuntimeArtRelease, PLANET_ART_VERSION, CREW_ART_VERSION, PREGAME_ART_VERSION, FOOD_ART_VERSION, BOARDING_DUSK_ART_VERSION} from './runtime-art-release.mjs';
 import {readPregameConsumerApproval} from './pregame-consumer-approval.mjs';
 import {readPhoneUiConsumerApproval} from './phone-ui-consumer-approval.mjs';
 import {readFoodProductionConsumerApproval} from './food-consumer-approval.mjs';
@@ -26,10 +26,11 @@ export function readHostedArtReleases(root, {engineProfile, assetManifestVersion
   const food09 = foodApproval === null ? null : readRuntimeArtRelease(root, FOOD_ART_VERSION);
   if (food09 !== null && foodApproval.artManifest.sha256 !== food09.manifestSha256)
     throw Error('Food creation metadata differs from the accepted art release');
-  if (assetManifestVersion !== undefined && (!food09 || ![FOOD_ART_VERSION, ROOM_ART_VERSION].includes(assetManifestVersion)))
+  if (assetManifestVersion !== undefined && (!food09 || ![FOOD_ART_VERSION, ROOM_ART_VERSION, BOARDING_DUSK_ART_VERSION].includes(assetManifestVersion)))
     throw Error('Unsupported art selection for the Planet creation profile');
-  const rooms = assetManifestVersion === ROOM_ART_VERSION ? readRuntimeArtRelease(root, ROOM_ART_VERSION) : null;
-  const planetArt = rooms ?? food09 ?? (adoption === null ? planet06 : pregame08);
+  const dusk = assetManifestVersion === BOARDING_DUSK_ART_VERSION ? readRuntimeArtRelease(root, BOARDING_DUSK_ART_VERSION) : null;
+  const rooms = assetManifestVersion === ROOM_ART_VERSION || dusk ? readRuntimeArtRelease(root, ROOM_ART_VERSION) : null;
+  const planetArt = dusk ?? rooms ?? food09 ?? (adoption === null ? planet06 : pregame08);
   // Build metadata describes the separately selected server creation profile.
   // It does not activate that profile or rewrite immutable artwork gameplay pins.
   if (engineProfile !== undefined && !readPhoneUiConsumerApproval(root))
@@ -38,7 +39,7 @@ export function readHostedArtReleases(root, {engineProfile, assetManifestVersion
     engineProfile === PLANET_BLACKOUT_ENGINE_PROFILE ? PLANET_BLACKOUT_PINS :
     engineProfile === PLANET_PHONE_ENGINE_PROFILE ? PLANET_PHONE_OFFER_PINS : planetArt.gameplayPins;
   return Object.freeze({rootArt, planetArt,
-    validationReleases: Object.freeze([rootArt, planet06, crew07, pregame08, ...(food09 === null ? [] : [food09]), ...(rooms ? [rooms] : [])]),
+    validationReleases: Object.freeze([rootArt, planet06, crew07, pregame08, ...(food09 === null ? [] : [food09]), ...(rooms ? [rooms] : []), ...(dusk ? [dusk] : [])]),
     planetRelease: Object.freeze({entryPath: '/planet/', assetManifestVersion: planetArt.manifestVersion,
       artManifestSha256: planetArt.manifestSha256, gameplayPins,
       ...(engineProfile === undefined ? {} : {creationProfile: engineProfile, selectionScope: 'new-matches-only'})}),
