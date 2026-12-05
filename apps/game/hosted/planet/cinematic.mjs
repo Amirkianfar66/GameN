@@ -2,7 +2,7 @@ import {planetTerminalArrival} from '@mothership/presentation';
 import {PLANET_LIBRARY_MEDIA} from './library-assets.mjs';
 
 /** Native underlays only, from the exact Integration-approved common media catalogue. */
-export function createPlanetCinematic(holder,catalogue=[]){
+export function createPlanetCinematic(holder,catalogue=[],onMovie){
  const document=holder.ownerDocument,win=document.defaultView,assets=new Map(),canvases=new Map();
  const field=document.createElement('canvas'),fieldContext=field.getContext('2d');
  const approved=new Map(PLANET_LIBRARY_MEDIA.map(f=>[f.name,f])),allowedUrls=new Set(PLANET_LIBRARY_MEDIA.flatMap(f=>[f.video,f.poster]));
@@ -14,8 +14,8 @@ export function createPlanetCinematic(holder,catalogue=[]){
   video.preload='auto';video.muted=true;video.playsInline=true;video.src=mediaUrl(item.video);poster.src=mediaUrl(item.poster);
   video.addEventListener('error',()=>{entry.failed=true;});assets.set(item.name,entry);video.load();
  }
- function clear(){for(const canvas of canvases.values())canvas.remove();canvases.clear();for(const entry of assets.values())entry.video.pause();delete holder.dataset.cinematic;}
- function paint({model,sample,frame,layout,reduced=false}={}){
+ function clear(){onMovie?.(null);for(const canvas of canvases.values())canvas.remove();canvases.clear();for(const entry of assets.values())entry.video.pause();delete holder.dataset.cinematic;}
+ function paint({model,sample,frame,layout,reduced=false,visibleForMusic=null}={}){
   if(model?.phase?.kind==='FINISHED'&&previous&&previous.matchId===model.matchId&&!['FINISHED','ABORTED'].includes(previous.kind))arrivalPhase=model.phase.id;
   if(!fieldContext||!model||!sample||model.connection!=='live'||model.concealed||model.dark||!model.phase?.trusted||model.phase.expired||!frame||!layout?.fits){if(!model||model.connection!=='live'||model.concealed||model.dark||!model.phase?.trusted||!frame||!layout?.fits){previous=null;arrivalPhase=null;}clear();return false;}
   if(model.phase.kind!=='FINISHED')arrivalPhase=null;
@@ -50,6 +50,8 @@ export function createPlanetCinematic(holder,catalogue=[]){
   }
   for(const [room,canvas]of canvases)if(!visible.has(room)){canvas.remove();canvases.delete(room);}
   holder.dataset.cinematic=name;
+  const shown=()=>!!visibleForMusic&&[...canvases.values()].some(visibleForMusic);
+  onMovie?.(picture===video&&canPlay&&shown()?video:null,shown);
   return !reduced&&canPlay;
  }
  return {paint,clear(){previous=null;arrivalPhase=null;clear();},dispose(){previous=null;arrivalPhase=null;clear();for(const entry of assets.values()){entry.video.removeAttribute('src');entry.video.load();entry.poster.removeAttribute('src');}assets.clear();}};

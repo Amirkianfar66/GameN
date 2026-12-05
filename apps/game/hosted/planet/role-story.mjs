@@ -45,7 +45,7 @@ function mediaUrl(value,origin){
 }
 
 /** Owns only the private media element. The canonical stage owns the card, clock and Skip. */
-export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer}){
+export function mountRoleStory(doc,{sample,slot,reduced,onChange,onVideo,load=loadPlayer}){
  const win=doc.defaultView;
  let active=null,raf=null,film='pending',filmKey=null,disposed=false;
  const visible=()=>doc.visibilityState==='visible'&&doc.hasFocus();
@@ -63,6 +63,7 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
  function detach(binding){
   const video=binding.video;
   if(video){
+   onVideo?.(null);
    video.onerror=null;
    video.pause();
    video.removeAttribute('src');
@@ -107,6 +108,7 @@ export function mountRoleStory(doc,{sample,slot,reduced,onChange,load=loadPlayer
    video.onerror=()=>failed(binding);
    binding.video=video;
    binding.host.append(video);
+   onVideo?.(video,()=>current(binding)&&film==='playing'&&binding.host.parentElement?.dataset.shown==='');
    video.src=url;
   }catch{failed(binding);}
  }

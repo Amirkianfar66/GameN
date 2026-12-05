@@ -76,7 +76,7 @@ const PRIVATE_PARTS=Object.freeze({card:mountCardSheet,'captain-console':mountCa
 const SHEET_ONLY=new Set(['VOTE','SUBMIT_CODE','PANEL_CODE','APPOINT_OFFICER','BLOCK_MOVE',...PROMISE_COMMANDS]);
 
 /** Native consumer renderer: public scene DTOs feed approved pure drawings, never legacy wire views. */
-export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby=null,settings=null,food=null,reconnect=null,hostSheet=null}={}){
+export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,returnToLobby=null,settings=null,food=null,reconnect=null,hostSheet=null}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const library=createPlanetLibrary(document);
  const el=(tag,text=null,cls=null)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -107,7 +107,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  // an empty, unseen box the height of the shell's top bar keeps that place.
  const barMeasure=el('div',null,'planet-header planet-bar-measure');barMeasure.setAttribute('aria-hidden','true');
  stage.append(sceneHost,holder,targets,scrollSpace);root.replaceChildren(shellHost,barMeasure,words,rosterText,facts);
- const media=win.matchMedia('(prefers-reduced-motion: reduce)'),motion=createPlanetMotion({transitDurationMs:cinematics.find(c=>c.name==='transit')?.durationMs??0}),capsule=createBoardV2Capsule(),blackout=createBoardV2Blackout(),films=createBoardV2Films(root,holder),rescue=createPlanetRescuePainter(holder),cinematic=createPlanetCinematic(holder,cinematics);
+ const media=win.matchMedia('(prefers-reduced-motion: reduce)'),motion=createPlanetMotion({transitDurationMs:cinematics.find(c=>c.name==='transit')?.durationMs??0}),capsule=createBoardV2Capsule(),blackout=createBoardV2Blackout(),films=createBoardV2Films(root,holder),rescue=createPlanetRescuePainter(holder),cinematic=createPlanetCinematic(holder,cinematics,music?(movie,visible)=>music.video('public-movie',movie,visible):undefined);
  let checkpointText='';
  let model=null,layout=null,frame=null,raf=null,disposed=false,more=false,uiKey=null,lastPanel='board',sceneMode='room',currentRoom='room-a',allLayouts=null;
  let foodSurface={active:false,exclusive:false,top:null,bottom:null};
@@ -513,9 +513,31 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   if(!mark){mark=el('span',null,'planet-move-block');mark.setAttribute('aria-hidden','true');parent.append(mark);}
   mark.style.left=`${blocked.left+blocked.side-16}px`;mark.style.top=`${blocked.top}px`;
  }
+ function visibleForScore(node){
+  if(!node?.isConnected||node.closest('[hidden],[inert]')||node.style.opacity==='0')return false;
+  const box=node.getBoundingClientRect(),clip=shell.stage.getBoundingClientRect();
+  return box.width>0&&box.height>0&&box.left<clip.right&&box.right>clip.left&&box.top<clip.bottom&&box.bottom>clip.top;
+ }
+ function scoreBoard(sample,capsuleFrame){
+  const event=sample.items.find(entry=>entry.occurrence?.audience.kind==='public'&&
+   (entry.kind==='medical'&&entry.clinical==='HEALED'?rescue:films).hasVisibleEvent(entry.event.eventId,visibleForScore));
+  if(event)return event.t;
+  if(capsuleFrame.animate&&['result','exit'].includes(capsuleFrame.stage)&&visibleForScore(holder._boardV2Paint?.capsule))return capsuleFrame.t;
+  return null;
+ }
  function paint(){
   if(disposed||!model)return;raf=null;
-  if(stage.hidden)return;
+  if(stage.hidden){
+   cinematic.clear();music?.frame('board-vignette',null);
+   // The canonical ending exposes its last drawn frame. Its no-winner field and its held poster are quiet.
+   const frame=music&&terminal?.scene.frame();
+   const playing=frame?.kind==='arrival'&&frame.shown&&frame.running&&!frame.still&&!frame.reduced
+    &&frame.status==='live'&&shellRunning&&visibleForScore(terminal.scene.element);
+   music?.frame('arrival',playing?frame.t:null);
+   if(playing)raf=win.requestAnimationFrame(paint);
+   return;
+  }
+  music?.frame('arrival',null);
   const sample=motion.sample();films.beforePaint();clearBlocks();
   const view=frame&&layout?.fits&&sceneOn?paintScene():null,shown=view?.frame??frame,where=view?.layout??layout,presses=view?view.rects:rects;
   if(frame&&layout?.fits){
@@ -547,7 +569,11 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    }
   }
   if(!frame||!layout?.fits)rescue.clear();
-  const cinematicAnimating=cinematic.paint({model:{matchId:model.matchId,connection:model.connection,concealed:model.concealed||!document.hasFocus(),dark:model.dark,phase:model.phase,navigation:model.navigation,result:model.result},sample:{nowMs:sample.nowMs,special:sample.special.filter(e=>e.kind==='transit'&&e.occurrence?.audience.kind==='public').map(e=>({kind:e.kind,t:e.t}))},frame:shown,layout:where,reduced:reduced()});
+  const scoreVisible=!!music&&model.connection==='live'&&!model.concealed&&!model.dark&&!blurred&&document.hasFocus()
+   &&!foodSurface.active&&!foodSurface.exclusive&&!shellFrame&&!voteCover&&!reduced()&&!holder.hidden;
+  const vignette=scoreVisible&&frame&&layout?.fits?scoreBoard(sample,capsule.sample()):null;
+  music?.frame('board-vignette',vignette);
+  const cinematicAnimating=cinematic.paint({visibleForMusic:scoreVisible?visibleForScore:null,model:{matchId:model.matchId,connection:model.connection,concealed:model.concealed||!document.hasFocus(),dark:model.dark,phase:model.phase,navigation:model.navigation,result:model.result},sample:{nowMs:sample.nowMs,special:sample.special.filter(e=>e.kind==='transit'&&e.occurrence?.audience.kind==='public').map(e=>({kind:e.kind,t:e.t}))},frame:shown,layout:where,reduced:reduced()});
   const blackhole=planetBlackholePresentation(model),synced=blackhole!==null||!model.concealed&&!model.dark&&sample.special.some(effect=>effect.kind==='blackhole');
   root.dataset.syncCue=String(synced);checkpoint.textContent=checkpointText+(blackhole?(blackhole.status==='presenting'?' · Ship synchronized':' · Waiting for server'):synced?' · BLACKHOLE synced':'');
   for(const effect of sample.special)if(effect.kind==='blocked')paintBlock(effect,shown);
@@ -763,7 +789,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
   terminalChanged:paintCurrent,
   settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},
   dispose(){
-   if(disposed)return;disposed=true;stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();disposeRoundStamp();disconnect();
+   if(disposed)return;disposed=true;music?.frame('board-vignette',null);music?.frame('arrival',null);stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();disposeRoundStamp();disconnect();
    blackoutGeometry.clear();if(raf!==null)win.cancelAnimationFrame(raf);disposeCrewMounts(holder);motion.dispose();capsule.dispose();blackout.dispose();films.dispose();rescue.dispose();cinematic.dispose();windows=null;shell.dispose();delete root.dataset.crewArt;root.replaceChildren();
   }};
 }

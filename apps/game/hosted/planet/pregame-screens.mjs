@@ -134,7 +134,7 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
   if(host){
    if(!lobbyFilm){lobbyFilm=mountMenuSpaceFilm(host,media);root.dataset.lobbyFilm='';}
   }else if(lobbyFilm){
-   lobbyFilm.dispose();lobbyFilm=null;delete root.dataset.lobbyFilm;
+   hooks.lobbyVideo?.(null);lobbyFilm.dispose();lobbyFilm=null;delete root.dataset.lobbyFilm;
   }
  }
 
@@ -207,7 +207,13 @@ export function createPregameScreens(root,{session,preferences,draft,media,hooks
    }
    root.className='planet-setup';root.replaceChildren();return root;
   },
-  syncLobbyFilm(allowPlayback){lobbyFilm?.update({visible:allowPlayback&&visible()&&lobbyFilmAllowed(mounted?.screen??'display-lobby',model),reduced:prefs().reduced});},
+  syncLobbyFilm(allowPlayback){
+   if(!lobbyFilm)return;
+   const shown=allowPlayback&&visible()&&lobbyFilmAllowed(mounted?.screen??'display-lobby',model),reduced=prefs().reduced;
+   lobbyFilm.update({visible:shown,reduced});
+   const layer=root.querySelector(':scope > .night-passage');
+   hooks.lobbyVideo?.(shown&&!reduced?layer?.querySelector('video'):null,()=>layer.isConnected&&layer.dataset.picture==='playing'&&!root.inert);
+  },
   get boardingFilm(){return mounted?.screen==='boarding'?mounted.view.film:null;},
   get roleFilm(){return mounted?.screen==='role'?mounted.view.film:null;},
   get screen(){return mounted?.screen??null;},

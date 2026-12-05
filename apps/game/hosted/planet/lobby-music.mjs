@@ -24,51 +24,112 @@ export function mountLobbyMusic(root, session, soundtrack) {
 
   let playback = 'idle';
   let attempt = 0;
-  let position = 0;
-  let boundMatch = null;
+  let cue = null;
+  let lastSeek = -Infinity;
   let suspended = false;
   let disposed = false;
+  let unlocked = false;
+  const videos = new Map();
+  const now = () => win.performance.now();
 
-  // The same score runs across every authorized screen. Neither the player's role, input,
-  // Skip, motion preference nor an individual film's loading time selects audible cues.
-  function canPlay(model) {
-    if (disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible'
-        || !doc.hasFocus() || root.closest('[hidden]') || root.parentElement?.closest('[inert]')) return false;
-    // The title and the seatless-host cinema put the app behind their own foreground overlay.
+  function canPlay() {
+    if (!cue || disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible' || !doc.hasFocus()) return false;
+    if (root.closest('[hidden]') || root.parentElement?.closest('[inert]')) return false;
     if (root.inert && !root.nextElementSibling?.matches('.pregame-overlay[data-pregame]:not([hidden])')) return false;
-    if (model.connection !== 'live' || model.uncertain) return false;
-    return model.status !== null || model.matchId === null || (model.pendingAdmission != null
-      && (model.pendingAdmission.status === null || model.pendingAdmission.status === 'pending'));
+    const model = session.getModel();
+    if (cue.name === 'title') return !model.matchId && !model.status;
+    if (model.connection !== 'live' || model.uncertain || cue.match !== model.matchId) return false;
+    if (cue.name === 'menu') return model.status === 'lobby' || model.status === null;
+    if (cue.name === 'role' || cue.name === 'legacy-role') return model.status === 'reading' && !!model.selfSeatId;
+    if (cue.name === 'boarding') return model.status === 'boarding';
+    return model.status === 'running' || model.status === 'finished';
   }
 
   function stop(next = 'idle') {
     ++attempt;
     playback = next;
     if (!audio.hasAttribute('src')) return;
-    if (audio.readyState >= 1 && Number.isFinite(audio.currentTime)) position = audio.currentTime;
     audio.pause();
+    audio.muted = false;
     audio.removeAttribute('src');
     audio.load();
     audio.remove();
   }
 
+  function align(force = false) {
+    if (!cue || audio.readyState < 1 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const at = now();
+    const target = ((cue.elapsed + Math.max(0, at - cue.at)) / 1000) % audio.duration;
+    if ((force || at - lastSeek >= 500) && Math.abs(audio.currentTime - target) > (force ? .08 : .35)) {
+      try { audio.currentTime = target; lastSeek = at; } catch { /* Retry after metadata or the next frame. */ }
+    }
+  }
+
   function play(fromGesture = false) {
-    const model = session.getModel();
-    if (!enabled || !canPlay(model)) return;
-    if (playback === 'playing' || (playback === 'blocked' && !fromGesture)) return;
+    if (!enabled || !canPlay()) return;
+    if (playback === 'playing') { align(); return; }
+    if (playback === 'blocked' && !fromGesture) return;
     if (playback === 'starting' && (!fromGesture || !audio.paused)) return;
     const request = ++attempt;
     playback = 'starting';
-    boundMatch = model.matchId;
-    if (!audio.hasAttribute('src')) {
-      audio.src = soundtrack;
-      doc.body.append(audio);
-    }
+    audio.muted = false;
+    if (!audio.hasAttribute('src')) audio.src = soundtrack;
+    if (!audio.parentNode) doc.body.append(audio);
+    align(true);
     let started;
     try { started = audio.play(); } catch { stop('blocked'); return; }
     Promise.resolve(started).then(() => {
-      if (request === attempt) playback = 'playing';
+      if (request === attempt) { unlocked = true; playback = 'playing'; align(true); }
     }).catch(() => { if (request === attempt) stop('blocked'); });
+  }
+
+  // Each painter reports its own elapsed time. A competing or late teardown can only
+  // stop its own cue. Quiet screens have no cue and never request an audio source.
+  function frame(name, elapsed) {
+    if (disposed) return;
+    if (!Number.isFinite(elapsed) || elapsed < 0) {
+      if (cue?.name === name) { cue = null; stop(); }
+      return;
+    }
+    const match = session.getModel().matchId;
+    if (cue?.name !== name || cue.match !== match) { stop(); lastSeek = -Infinity; }
+    cue = {name, elapsed, at: now(), match};
+    if (!canPlay()) { cue = null; stop(); return; }
+    play();
+  }
+
+  // Watch only the known movie attached by the visual component. A pending play(),
+  // loaded poster or stalled movie supplies no music. Frame times also handle a late seek.
+  function video(name, element, visible) {
+    const previous = videos.get(name);
+    if (previous?.element === element) return;
+    previous?.dispose(); videos.delete(name);
+    if (!element || disposed) return;
+    let callback = null, lastTime = null, loops = 0;
+    const quiet = () => frame(name, null);
+    function sample(seconds) {
+      if (element.paused || element.ended || element.seeking || element.readyState < 2 || !visible()) { quiet(); return; }
+      if (lastTime !== null && element.loop && lastTime > element.duration - .5 && seconds < .5) loops += element.duration;
+      if (seconds !== lastTime) frame(name, 1000 * (loops + seconds));
+      lastTime = seconds;
+    }
+    function presented(_time, meta) {
+      if (videos.get(name)?.element !== element) return;
+      sample(meta.mediaTime);
+      callback = element.requestVideoFrameCallback(presented);
+    }
+    const timeupdate = () => { if (element.currentTime > 0) sample(element.currentTime); };
+    const pausedEvents = ['pause','waiting','seeking','emptied','ended','error'];
+    for (const event of pausedEvents) element.addEventListener(event, quiet);
+    const binding = {element, dispose() {
+      if (callback !== null) element.cancelVideoFrameCallback(callback);
+      for (const event of pausedEvents) element.removeEventListener(event, quiet);
+      element.removeEventListener('timeupdate',timeupdate);
+      quiet();
+    }};
+    videos.set(name, binding);
+    if (element.requestVideoFrameCallback) callback = element.requestVideoFrameCallback(presented);
+    else element.addEventListener('timeupdate',timeupdate);
   }
 
   function setEnabled(next) {
@@ -80,7 +141,7 @@ export function mountLobbyMusic(root, session, soundtrack) {
   button.addEventListener('click', () => {
     setEnabled(!enabled);
     try { win.localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch { /* Tab-local preference. */ }
-    if (enabled) play(true);
+    if (enabled) gesture();
   });
   function onStorage(event) {
     if (event.key === preferenceKey) {
@@ -89,21 +150,33 @@ export function mountLobbyMusic(root, session, soundtrack) {
     }
   }
 
+  function gesture() {
+    if (cue) { play(true); return; }
+    if (!enabled || unlocked || disposed || suspended || playback === 'priming' || !doc.hasFocus() || doc.visibilityState !== 'visible') return;
+    // Safari grants playback to the individual element. A touch on a quiet screen may prepare
+    // this same element silently; it is detached and never becomes audible without a painted cue.
+    const request = ++attempt;
+    playback = 'priming';
+    audio.muted = true;
+    audio.src = soundtrack;
+    let result;
+    try { result = audio.play(); } catch { stop(); return; }
+    Promise.resolve(result).then(() => {
+      if (request === attempt) { unlocked = true; stop(); }
+    }).catch(() => { if (request === attempt) stop(); });
+  }
+
   // Capture the gesture and let Host, Join and Settings receive it as usual.
   // A tap on the note itself toggles the user preference.
   function resumeOnGesture(event) {
     if (!event.isTrusted || button.contains(event.target)) return;
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
-    play(true);
+    gesture();
   }
-  const suspend = () => { suspended = true; stop(); };
+  const suspend = () => { suspended = true; cue = null; stop(); };
   const resume = () => { suspended = false; play(); };
   const onVisibility = () => { if (doc.visibilityState === 'visible') resume(); else suspend(); };
-  const restorePosition = () => {
-    if (position > 0 && audio.hasAttribute('src') && audio.readyState >= 1) {
-      try { audio.currentTime = position; } catch { /* An unseekable stream can restart. */ }
-    }
-  };
+  const restorePosition = () => align(true);
   const onError = () => { if (audio.error && audio.hasAttribute('src')) stop('blocked'); };
   const onPause = () => { if (audio.paused && playback === 'playing') stop('blocked'); };
   doc.addEventListener('touchend', resumeOnGesture, { capture: true, passive: true });
@@ -120,11 +193,9 @@ export function mountLobbyMusic(root, session, soundtrack) {
   audio.addEventListener('pause', onPause);
 
   return {
+    frame, video,
     sync() {
-      const model = session.getModel();
-      if (boundMatch && boundMatch !== model.matchId) { stop(); position = 0; }
-      boundMatch = model.matchId;
-      if (!canPlay(model)) stop();
+      if (!canPlay()) { cue = null; if (audio.hasAttribute('src') && playback !== 'priming') stop(); }
       else play();
 
       const page = root.querySelector('.planet-pregame-host');
@@ -140,7 +211,10 @@ export function mountLobbyMusic(root, session, soundtrack) {
       if (!disposed && button.parentNode !== parent) parent.append(button);
     },
     dispose() {
+      for (const binding of videos.values()) binding.dispose();
+      videos.clear();
       disposed = true;
+      cue = null;
       stop();
       button.remove();
       doc.removeEventListener('touchend', resumeOnGesture, true);

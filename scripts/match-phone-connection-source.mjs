@@ -33,6 +33,8 @@ export const STAGING_PREGAME_SOURCE = 'docs/integration/staging-pregame-release-
 const STAGING_PREGAME_SHA256 = '001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258';
 export const ANIMATION_MUSIC_SOURCE = 'docs/integration/staging-animation-music-source-2026-12-05.json';
 const ANIMATION_MUSIC_SHA256 = 'd3dd89b9de53dbd80e8791b7f80ff265b236dc6830ee66d95a6b92c2641d0893';
+export const CINEMATIC_MUSIC_SOURCE = 'docs/integration/staging-cinematic-music-source-2026-12-05.json';
+const CINEMATIC_MUSIC_SHA256 = 'b202c6e333933a1e6f75a61006380ed54766fb918bc8006be49087b7ec0d4e60';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -170,6 +172,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, STAGING_PREGAME_SOURCE), 'Animation music requires the cumulative staging pre-game release');
       applySourceSupplement(root, record, ANIMATION_MUSIC_SOURCE, ANIMATION_MUSIC_SHA256,
         'mothership.staging-animation-music-source/1', STAGING_PREGAME_SHA256);
+    }
+    if (exists(root, CINEMATIC_MUSIC_SOURCE)) {
+      check(exists(root, ANIMATION_MUSIC_SOURCE), 'Cinematic music requires the preceding staging audio release');
+      applySourceSupplement(root, record, CINEMATIC_MUSIC_SOURCE, CINEMATIC_MUSIC_SHA256,
+        'mothership.staging-cinematic-music-source/1', ANIMATION_MUSIC_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

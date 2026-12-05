@@ -21,6 +21,10 @@ export function createPlanetRescuePainter(holder){
  };
  const clear=()=>{for(const node of nodes.values())node.remove();nodes.clear();};
  return {
+  hasVisibleEvent(id,visible){
+   for(const [key,node] of nodes)if(key.startsWith(`${id}-`)&&visible(node))return true;
+   return false;
+  },
   paint({entries=[],frame,seats=[],enabled=false,dark=false}={}){
    used=new Set();const room=frame?.rooms.find(r=>r.room==='hospital'),parent=holder._boardV2Paint?.rooms.get('hospital');
    if(enabled&&!dark&&room&&parent)for(const entry of entries){

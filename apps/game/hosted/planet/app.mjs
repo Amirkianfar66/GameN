@@ -66,7 +66,9 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  // END pre-game connection
  const entryDraft={roomCode:'',displayName:'',kind:'player'};
  // BEGIN pre-game connection: the menu, Display settings, host, join, recover, characters, the role stage and boarding.
+ const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl):null;
  const screens=createPregameScreens(root,{session,preferences,draft:entryDraft,media:PREGAME_MEDIA,hooks:{
+  lobbyVideo:(movie,visible)=>music?.video('menu',movie,visible),
   rerender:()=>{sessionKey=null;if(model)render(session.getModel());},
   boardingPlaying:()=>presentation.boardingPlaying(),
   skipBoarding:()=>presentation.skipBoarding(),
@@ -76,10 +78,10 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   beforeRecover:()=>{pregame.suppressRolePlayback();roleStory.clear();presentation.clear();}}});
  const roleStory=mountRoleStory(document,{sample:pregame.story,slot:()=>screens.roleFilm,
   reduced:()=>preferences.get().reduced,
+  onVideo:(movie,visible)=>music?.video('role',movie,visible),
   onChange:()=>{if(!disposed&&screens.screen==='role')screens.sync(session.getModel());}});
- const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl):null;
  const presentation=mountPregamePresentation(root,pregame,{
-  preferences:preferences.get,
+  preferences:preferences.get,onFilmFrame:music?.frame,
   onEntryEnd:syncPregameMedia,
   boardingFilm:()=>screens.boardingFilm,
   boardingWindow:()=>{
@@ -207,7 +209,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
     game=createPlanetController(session.gameTransport(surface),ports,{matchId:model.matchId,surface});
     // The shell's Retry reads the session again at once, as the lobby's Reconnect does.
     matchSettings=createMatchSettings({session,preferences,game,win,rerender:()=>renderer?.settingsChanged()});
-    renderer=mountPlanetRenderer(gameRoot,game,{cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],returnToLobby:{activate:returnToLobby,enabled:canReturnToLobby},reconnect:()=>void session.refresh(),
+    renderer=mountPlanetRenderer(gameRoot,game,{music,cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],returnToLobby:{activate:returnToLobby,enabled:canReturnToLobby},reconnect:()=>void session.refresh(),
      food:planetHasFood(model.versions)?{openTasks:()=>food?.openTasks()}:null,
      // BEGIN pre-game connection (part 8): today's controls and host buttons leave the match's Settings.
      settings:parent=>{matchSettings?.settings(parent);music?.mountControl(parent);},hostSheet:matchSettings?.hostSheet});
