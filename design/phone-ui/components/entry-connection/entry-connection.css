@@ -1,0 +1,313 @@
+/* The built /planet/ document and the mounted screen use this same stylesheet. */
+#planet-root:has(> [data-entry-connection]) {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+}
+
+[data-entry-connection] {
+  --ec-paper: #f4ebdd;
+  --ec-amber: #f1b84b;
+  --ec-ink: #10141c;
+  --ec-scale: 1;
+  position: relative;
+  isolation: isolate;
+  container: entry-connection / inline-size;
+  display: grid;
+  grid-template-columns: min(100%, 480px);
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  color-scheme: dark;
+  color: var(--ec-paper);
+  background: radial-gradient(ellipse at 39% 36%, #13292b, #0c151c 39%, #090e15 65%, #070b11);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-entry-text-scale="1.5"] { --ec-scale: 1.5; }
+[data-entry-text-scale="2"] { --ec-scale: 2; }
+
+[data-entry-connection]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .7;
+  background-image:
+    radial-gradient(1px 1px at 79% 9%, #d2d3cc 30%, transparent 95%),
+    radial-gradient(1.2px 1.2px at 56% 15%, #779296 20%, transparent 90%),
+    radial-gradient(1px 1px at 19% 23%, #b1b8c5 30%, transparent 90%),
+    radial-gradient(1.3px 1.3px at 86% 61%, #829696 20%, transparent 95%),
+    radial-gradient(1px 1px at 27% 68%, #8e9ba8 30%, transparent 95%),
+    radial-gradient(1px 1px at 69% 77%, #aeaca0 25%, transparent 95%),
+    radial-gradient(1px 1px at 91% 87%, #637784 20%, transparent 90%);
+}
+
+.ms-ec-frame {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ms-ec-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ms-ec-art img {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 71%, transparent);
+  mask-image: linear-gradient(transparent, #000 8%, #000 71%, transparent);
+}
+
+@container entry-connection (min-width: 481px) {
+  .ms-ec-art {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+}
+
+.ms-ec-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: max(11.5cqw, env(safe-area-inset-top, 0px)) max(8cqw, env(safe-area-inset-right, 0px))
+    max(13cqw, env(safe-area-inset-bottom, 0px)) max(8cqw, env(safe-area-inset-left, 0px));
+}
+
+.ms-ec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ms-ec-head .ms-entry-title {
+  display: grid;
+  height: auto;
+  place-content: start;
+  justify-items: start;
+  gap: 4px;
+  background: transparent;
+  font-family: Courier, "Courier New", monospace;
+}
+
+.ms-ec-head .ms-entry-title__name {
+  color: var(--ec-paper);
+  font-size: clamp(24px, 8.6cqw, 38px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+
+.ms-ec-head .ms-entry-title__credit {
+  color: #b7c1c5;
+  font-size: clamp(12px, 3.5cqw, 16px);
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.ms-ec-tools {
+  display: flex;
+  align-items: center;
+  margin: -5px -5px 0 0;
+}
+
+[data-entry-connection] .ms-ec-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: #d3d9d8;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ms-ec-icon svg { width: 16px; height: 16px; }
+[data-entry-connection] .ms-ec-icon[aria-expanded="true"] { background: #19212a; }
+
+@media (hover: hover) {
+  [data-entry-connection] .ms-ec-icon:hover { background: #19212a; }
+}
+
+[data-entry-music][aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 1px #0e151d;
+}
+
+.ms-ec-settings {
+  display: grid;
+  gap: 5px;
+  margin-inline: -1cqw;
+  padding: 12px 16px;
+  border: 1px solid #48515e;
+  border-radius: 14px;
+  color: var(--ec-paper);
+  background: #171d29;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 35%);
+  font-size: calc(15px * var(--ec-scale));
+}
+
+[data-entry-connection] .ms-ec-settings h2 {
+  margin: 0;
+  padding: 4px 0;
+  font-size: calc(17px * var(--ec-scale));
+  font-weight: 600;
+}
+
+.ms-ec-settings label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 400;
+}
+
+[data-entry-connection] .ms-ec-settings input {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  min-height: 20px;
+  accent-color: var(--ec-amber);
+}
+
+[data-entry-connection] .ms-ec-settings select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+}
+
+.ms-ec-status {
+  display: grid;
+  justify-items: start;
+  gap: 2.4cqw;
+  margin: auto 0 0;
+  padding-top: 12px;
+}
+
+[data-entry-connection] .ms-ec-title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--ec-paper);
+  font: 600 calc(clamp(24px, 8.9cqw, 39px) * var(--ec-scale))/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.ms-ec-action {
+  display: flex;
+  align-items: center;
+  min-height: max(44px, 11.6cqw);
+}
+
+.ms-ec-signal {
+  position: relative;
+  width: 33cqw;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #39434c;
+}
+
+.ms-ec-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 31%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a77726, #ffe2a1 70%, #f1b84b);
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) [data-entry-connection]:not([data-entry-still]) .ms-ec-signal::after {
+    animation: ms-entry-search 1.65s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ms-entry-search {
+  from { transform: translateX(0); }
+  to { transform: translateX(222%); }
+}
+
+[data-entry-connection] [data-entry-reconnect] {
+  display: none;
+  min-height: max(44px, 11.6cqw);
+  padding: 0 max(21px, 6cqw);
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  border: 0;
+  border-radius: 13px;
+  background: var(--ec-amber);
+  color: var(--ec-ink);
+  font: 650 calc(clamp(15px, 4.1cqw, 18px) * var(--ec-scale))/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-entry-connection] [data-entry-label],
+[data-entry-connection] [hidden],
+[data-entry-state="loading"] .ms-ec-tools,
+[data-entry-state="failed"] .ms-ec-signal { display: none; }
+
+[data-entry-state="loading"] [data-entry-label="loading"],
+[data-entry-state="connecting"] [data-entry-label="connecting"],
+[data-entry-state="reconnecting"] [data-entry-label="reconnecting"],
+[data-entry-state="failed"] [data-entry-label="failed"] { display: inline; }
+
+[data-entry-state="failed"] [data-entry-reconnect] { display: inline-flex; }
+
+[data-entry-connection] :focus-visible { outline: 2px solid var(--ec-amber); outline-offset: -2px; }
+[data-entry-connection] [data-entry-reconnect]:focus-visible { outline-color: var(--ec-paper); outline-offset: 4px; }
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .ms-ec-content {
+    padding-block: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-bottom, 0px));
+  }
+  .ms-ec-art img { top: 15%; width: min(100%, 78dvh); }
+}
+
+@media (forced-colors: active) {
+  [data-entry-connection] { background: Canvas; }
+  [data-entry-connection]::before, .ms-ec-art { display: none; }
+  .ms-ec-signal { background: GrayText; forced-color-adjust: none; }
+  .ms-ec-signal::after { background: Highlight; }
+  [data-entry-connection] [data-entry-reconnect] { border: 1px solid ButtonText; }
+}
