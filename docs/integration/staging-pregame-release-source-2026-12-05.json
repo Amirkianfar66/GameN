@@ -21,5 +21,13 @@
         "bytes": 5932
       }
     }
+  },
+  "reviewedVisualInputs": {
+    "design/phone-ui/components/host-room/host-lobby.mjs": {
+      "release": "host-lobby-0.1.4",
+      "pullRequest": 380,
+      "commit": "62ca8cb5a695dbc433a17734191b93522f02ee4c",
+      "scope": "owner-authorized-staging"
+    }
   }
 }

@@ -30,7 +30,7 @@ const BOARDING_DUSK_SHA256 = '5d70d2a93968871a6ecfe4401d2d8083e22a6fe1904ba1be28
 export const SELECTION_TIMING_SOURCE = 'docs/integration/boarding-dusk-character-selection-20s-source-2026-12-05.json';
 const SELECTION_TIMING_SHA256 = '3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd';
 export const STAGING_PREGAME_SOURCE = 'docs/integration/staging-pregame-release-source-2026-12-05.json';
-const STAGING_PREGAME_SHA256 = '2463d44899b983961ef32c07c3eae5044689b7b83515fc67d7826cf300b90f02';
+const STAGING_PREGAME_SHA256 = '001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -84,6 +84,11 @@ function applySourceSupplement(root, record, source, digest, schema, parentDiges
       `Food transport input predecessor differs: ${path}`);
     record.evidence[previous.path] = {sha256: previous.sha256, bytes: previous.bytes};
     record.inputs[path] = current;
+    const review = supplement.reviewedVisualInputs?.[path];
+    if (review) {
+      check(prior && path.startsWith('design/phone-ui/components/'), 'visual successor must have a canonical predecessor');
+      record.reviewedVisualInputs[path] = {...review, previous: record.reviewedVisualInputs[path]?.previous ?? prior, current};
+    }
   }
   record.evidence[source] = {bytes: bytes.length, sha256: digest};
   return true;
