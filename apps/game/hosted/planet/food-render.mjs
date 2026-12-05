@@ -15,7 +15,7 @@ import './food-host.css';
 
 /** The native Food surface. It consumes one own-seat controller, public identity
  * and the same-response ordinary board. No review navigation or Task simulator. */
-export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
+export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},musicControl=null,exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const ui=createFoodUi(document,{portrait:(character,{size=36,alt=''})=>{
   const node=document.createElement('span');node.className='pt food-portrait';node.style.width=`${size}px`;node.style.height=`${size}px`;
@@ -64,7 +64,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   const controls=h('div.fs-controls',{role:'group','aria-label':`${task.selfControl==='WINCH'?'Winch':'Panel'} controls`});
   const role=h('div.fs-role'),instrument=h('div.food-instrument'),dock=h('div.fs-dock',instrument,controls),panel=h('section.fs-panel',{'aria-label':'Your controls'},role,hint,dock);
   const body=h('div.fs-screen',view,panel),cards=h('div.food-cards'),notices=h('div.food-notices');frame.append(body,cards,notices);
-  taskNodes={art,view,role,hint,hintIcon,hintText,controls,instrument,body,cards,notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null};
+  taskNodes={art,view,role,hint,hintIcon,hintText,controls,instrument,body,cards,notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null,musicSlot:musicControl?h('span.ms-kit'):null};
  }
  function control(b,v){
   const id=b.act==='release'||b.act==='lock'?'food-panel-main':`food-control-${b.act}`;
@@ -118,7 +118,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   const nodes=taskNodes,top=frame.querySelector('.tb').offsetHeight;nodes.body.style.top=`${top}px`;nodes.view.style.flexBasis=`${Math.round(frame.clientWidth*VIEW[3]/VIEW[2])}px`;
   const roleKey=JSON.stringify([v.role,v.partner,identities()]);
   if(roleKey!==nodes.roleKey){nodes.roleKey=roleKey;replace(nodes.role,pill(`${v.role==='winch'?'Winch':'Panel'} · ${v.role==='winch'?'up and down':'left and right'}`,{icon:v.role==='panel'?'lock':'move',tone:'accent'}),
-   h('span.fs-who',{'data-state':v.partner},h('b',`${person(v.partnerSeatId).seat} ${v.partnerName}`),` · ${v.partnerRole==='winch'?'Winch':'Panel'}${v.partner==='down'?' · Out':v.partner==='offline'?' · Offline':''}`));}
+   h('span.fs-who',{'data-state':v.partner},h('b',`${person(v.partnerSeatId).seat} ${v.partnerName}`),` · ${v.partnerRole==='winch'?'Winch':'Panel'}${v.partner==='down'?' · Out':v.partner==='offline'?' · Offline':''}`),nodes.musicSlot);}
   nodes.controls.dataset.role=v.role;attr(nodes.controls,'data-landed',v.crate.state==='landed'?'':null);
   put(nodes.hintText,v.hint.text);if(nodes.hint.dataset.icon!==v.hint.icon){const icon=ic(v.hint.icon,{filled:true});nodes.hintIcon.replaceWith(icon);nodes.hintIcon=icon;nodes.hint.dataset.icon=v.hint.icon;}nodes.hint.dataset.tone=v.hint.tone;
   const liveIds=new Set(v.buttons.map(b=>control(b,v)));for(const [id,node]of nodes.buttons)node.hidden=!liveIds.has(id);
@@ -135,6 +135,11 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   if(cardChanged){nodes.cardKey=card?.key??null;replace(nodes.cards,card?.node);if(card)focusCard();else if(document.activeElement===document.body)nodes.controls.querySelector('button:not([hidden])')?.focus({preventScroll:true});}
   else if(card?.key==='briefing'){put(nodes.cards.querySelector('.fs-count'),v.briefingLeft);}
   nodes.controls.inert=!!card;
+  // The participant's ordinary Settings sheet is concealed while this private Task owns the screen.
+  if(nodes.musicSlot){
+   if(nodes.musicSlot.inert!==!!card)nodes.musicSlot.inert=!!card;
+   if(!nodes.musicSlot.firstElementChild)musicControl(nodes.musicSlot);
+  }
   const notices=[];const stop=v.recent.find(e=>e.kind==='STOPPED');if(stop&&v.phase==='running')notices.push(toast(stop.mechanism==='CUT'?"Stopped · the cab's buffer held":'Stopped · the winch brake held','block'));
   if(v.offline)notices.push(banner({icon:'offline',title:'Reconnecting…',sub:'The Task goes on without your presses.'}));
   const f=model.feedback;if(f&&['Hold','let-go','LOCK','RELEASE','key'].includes(f.name)){

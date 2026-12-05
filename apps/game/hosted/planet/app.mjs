@@ -11,6 +11,7 @@ import {mountRoleStory} from './role-story.mjs';
 import {createPlanetPreferences} from './preferences.mjs';
 import {PREGAME_MEDIA} from './pregame-media.mjs';
 import {mountLobbyMusic} from './lobby-music.mjs';
+import './lobby-music.css';
 import {mountFoodApp,mountFoodPublic} from './food-app.mjs';
 import {createFoodAssets} from './food-assets.mjs';
 import {labelPhoneControl} from './phone-controls.mjs';
@@ -76,7 +77,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
  const roleStory=mountRoleStory(document,{sample:pregame.story,slot:()=>screens.roleFilm,
   reduced:()=>preferences.get().reduced,
   onChange:()=>{if(!disposed&&screens.screen==='role')screens.sync(session.getModel());}});
- const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl,{autoplay:!recoveringEntry}):null;
+ const music=PREGAME_MEDIA?mountLobbyMusic(root,session,PREGAME_MEDIA.musicUrl):null;
  const presentation=mountPregamePresentation(root,pregame,{
   preferences:preferences.get,
   onEntryEnd:syncPregameMedia,
@@ -170,7 +171,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
   if(!planetHasFood(model.versions))return;
   if(surface==='display'){const host=el('div');gameRoot.append(host);foodPublic=mountFoodPublic(host,game);return;}
   const binding=foodBinding(),recovery=foodRecoveryStore(binding);
-  food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,
+  food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,musicControl:music?.mountControl,
    renderer:renderer??{navigate(){},foodSurface(){},get view(){return 'room';},bars(){return {top:0,bottom:0};}}});
  }
  function setRoomArt(versions){
@@ -209,7 +210,7 @@ export async function mountPlanetApp(root,{connection,matchId,allowSynthetic=fal
     renderer=mountPlanetRenderer(gameRoot,game,{cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],returnToLobby:{activate:returnToLobby,enabled:canReturnToLobby},reconnect:()=>void session.refresh(),
      food:planetHasFood(model.versions)?{openTasks:()=>food?.openTasks()}:null,
      // BEGIN pre-game connection (part 8): today's controls and host buttons leave the match's Settings.
-     settings:parent=>matchSettings?.settings(parent),hostSheet:matchSettings?.hostSheet});
+     settings:parent=>{matchSettings?.settings(parent);music?.mountControl(parent);},hostSheet:matchSettings?.hostSheet});
      // END pre-game connection
     connectFood(surface);void game.start();
    }

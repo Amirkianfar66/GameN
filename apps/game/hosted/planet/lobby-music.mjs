@@ -1,11 +1,8 @@
 import { createKit } from '../../../../design/phone-ui/components/kit/kit.mjs';
-import './lobby-music.css';
 
 // Keep the preference from the owner's version 6 playtest.
 const preferenceKey = 'mothership:playtest:lobby-music';
-const screens = new Set(['menu', 'display', 'host-setup', 'host-lobby', 'join', 'join-wait', 'recover']);
-
-export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
+export function mountLobbyMusic(root, session, soundtrack) {
   const doc = root.ownerDocument;
   const win = doc.defaultView;
   const audio = doc.createElement('audio');
@@ -14,7 +11,8 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   audio.hidden = true;
   audio.dataset.lobbyMusic = 'cold-wake';
 
-  const button = createKit(doc).iconButton({ label: 'Lobby music' });
+  const button = createKit(doc).iconButton({ label: 'Music' });
+  button.id = 'planet-music-control';
   button.dataset.lobbyMusicControl = '';
   button.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" focusable="false" class="ms-k-ic" viewBox="0 0 24 24" fill="currentColor">
     <path d="M9 5.8 20 3.4v12.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1V7.1l-7.4 1.6v9.1c0 1.6-1.5 2.8-3.4 2.8-1.5 0-2.6-.9-2.6-2.1 0-1.6 1.5-2.8 3.4-2.8.3 0 .5 0 .8.1z"/>
@@ -24,24 +22,30 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   try { enabled = win.localStorage.getItem(preferenceKey) !== 'off'; } catch { /* Tab-local preference. */ }
   button.setAttribute('aria-pressed', String(enabled));
 
-  let playback = autoplay ? 'initial' : 'waiting';
+  let playback = 'idle';
   let attempt = 0;
+  let position = 0;
   let boundMatch = null;
+  let suspended = false;
   let disposed = false;
 
-  function lobby() {
-    const model = session.getModel();
-    const atEntry = model.status === null && (model.matchId === null || model.pendingAdmission);
-    if (disposed || model.connection !== 'live' || model.uncertain || !root.isConnected
-        || doc.visibilityState !== 'visible' || !doc.hasFocus() || root.closest('[hidden],[inert]')) return null;
-    return atEntry || model.status === 'lobby' ? model : null;
+  // The same score runs across every authorized screen. Neither the player's role, input,
+  // Skip, motion preference nor an individual film's loading time selects audible cues.
+  function canPlay(model) {
+    if (disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible'
+        || !doc.hasFocus() || root.closest('[hidden]') || root.parentElement?.closest('[inert]')) return false;
+    // The title and the seatless-host cinema put the app behind their own foreground overlay.
+    if (root.inert && !root.nextElementSibling?.matches('.pregame-overlay[data-pregame]:not([hidden])')) return false;
+    if (model.connection !== 'live' || model.uncertain) return false;
+    return model.status !== null || model.matchId === null || (model.pendingAdmission != null
+      && (model.pendingAdmission.status === null || model.pendingAdmission.status === 'pending'));
   }
 
-  function stop() {
+  function stop(next = 'idle') {
     ++attempt;
-    playback = 'waiting';
-    boundMatch = null;
+    playback = next;
     if (!audio.hasAttribute('src')) return;
+    if (audio.readyState >= 1 && Number.isFinite(audio.currentTime)) position = audio.currentTime;
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
@@ -49,10 +53,10 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
   }
 
   function play(fromGesture = false) {
-    const model = lobby();
-    if (!enabled || !button.isConnected || !model) return;
-    if (playback === 'playing' || (!fromGesture && playback !== 'initial')) return;
-    if (playback === 'starting' && !audio.paused) return;
+    const model = session.getModel();
+    if (!enabled || !canPlay(model)) return;
+    if (playback === 'playing' || (playback === 'blocked' && !fromGesture)) return;
+    if (playback === 'starting' && (!fromGesture || !audio.paused)) return;
     const request = ++attempt;
     playback = 'starting';
     boundMatch = model.matchId;
@@ -60,9 +64,11 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
       audio.src = soundtrack;
       doc.body.append(audio);
     }
-    audio.play().then(() => {
+    let started;
+    try { started = audio.play(); } catch { stop('blocked'); return; }
+    Promise.resolve(started).then(() => {
       if (request === attempt) playback = 'playing';
-    }).catch(() => { if (request === attempt) stop(); });
+    }).catch(() => { if (request === attempt) stop('blocked'); });
   }
 
   function setEnabled(next) {
@@ -77,7 +83,10 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
     if (enabled) play(true);
   });
   function onStorage(event) {
-    if (event.key === preferenceKey) setEnabled(event.newValue !== 'off');
+    if (event.key === preferenceKey) {
+      setEnabled(event.newValue !== 'off');
+      if (enabled) play();
+    }
   }
 
   // Capture the gesture and let Host, Join and Settings receive it as usual.
@@ -87,35 +96,48 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
     if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
     play(true);
   }
-  const onVisibility = () => { if (doc.visibilityState !== 'visible') stop(); };
-  const onError = () => { if (audio.error && audio.hasAttribute('src')) stop(); };
-  const onPause = () => { if (audio.paused && playback === 'playing') stop(); };
+  const suspend = () => { suspended = true; stop(); };
+  const resume = () => { suspended = false; play(); };
+  const onVisibility = () => { if (doc.visibilityState === 'visible') resume(); else suspend(); };
+  const restorePosition = () => {
+    if (position > 0 && audio.hasAttribute('src') && audio.readyState >= 1) {
+      try { audio.currentTime = position; } catch { /* An unseekable stream can restart. */ }
+    }
+  };
+  const onError = () => { if (audio.error && audio.hasAttribute('src')) stop('blocked'); };
+  const onPause = () => { if (audio.paused && playback === 'playing') stop('blocked'); };
   doc.addEventListener('touchend', resumeOnGesture, { capture: true, passive: true });
   doc.addEventListener('click', resumeOnGesture, true);
   doc.addEventListener('keydown', resumeOnGesture, true);
   doc.addEventListener('visibilitychange', onVisibility);
-  win.addEventListener('blur', stop);
-  win.addEventListener('pagehide', stop);
+  win.addEventListener('blur', suspend);
+  win.addEventListener('focus', resume);
+  win.addEventListener('pagehide', suspend);
+  win.addEventListener('pageshow', resume);
   win.addEventListener('storage', onStorage);
+  audio.addEventListener('loadedmetadata', restorePosition);
   audio.addEventListener('error', onError);
   audio.addEventListener('pause', onPause);
 
   return {
     sync() {
-      const model = lobby();
-      if (audio.hasAttribute('src')) {
-        if (!model || (boundMatch && model.matchId !== boundMatch)) stop();
-        else if (model.matchId) boundMatch = model.matchId;
-      }
+      const model = session.getModel();
+      if (boundMatch && boundMatch !== model.matchId) { stop(); position = 0; }
+      boundMatch = model.matchId;
+      if (!canPlay(model)) stop();
+      else play();
+
       const page = root.querySelector('.planet-pregame-host');
-      const screen = page?.dataset.screen;
-      const slot = model && screens.has(screen) && page.querySelector(screen === 'menu' ? '.ms-mm-settings' : '.ms-ep-nav-spacer');
-      if (!slot) {
-        button.remove();
-        return;
+      const slot = page?.querySelector(page.dataset.screen === 'menu' ? '.ms-mm-settings' : '.ms-ep-nav-spacer');
+      if (slot) {
+        if (button.parentNode !== slot) slot.prepend(button);
+      } else {
+        const top = root.querySelector('.planet-setup-top');
+        if (top && button.parentNode !== top) top.append(button);
       }
-      if (button.parentNode !== slot) slot.prepend(button);
-      if (playback === 'initial') play();
+    },
+    mountControl(parent) {
+      if (!disposed && button.parentNode !== parent) parent.append(button);
     },
     dispose() {
       disposed = true;
@@ -125,9 +147,12 @@ export function mountLobbyMusic(root, session, soundtrack, { autoplay }) {
       doc.removeEventListener('click', resumeOnGesture, true);
       doc.removeEventListener('keydown', resumeOnGesture, true);
       doc.removeEventListener('visibilitychange', onVisibility);
-      win.removeEventListener('blur', stop);
-      win.removeEventListener('pagehide', stop);
+      win.removeEventListener('blur', suspend);
+      win.removeEventListener('focus', resume);
+      win.removeEventListener('pagehide', suspend);
+      win.removeEventListener('pageshow', resume);
       win.removeEventListener('storage', onStorage);
+      audio.removeEventListener('loadedmetadata', restorePosition);
       audio.removeEventListener('error', onError);
       audio.removeEventListener('pause', onPause);
     },

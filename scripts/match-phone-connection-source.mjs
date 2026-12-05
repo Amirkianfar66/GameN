@@ -31,6 +31,8 @@ export const SELECTION_TIMING_SOURCE = 'docs/integration/boarding-dusk-character
 const SELECTION_TIMING_SHA256 = '3707eb6fb930e676c782cf99cb011dca025707944bd12b1ce1cee6223a5f32dd';
 export const STAGING_PREGAME_SOURCE = 'docs/integration/staging-pregame-release-source-2026-12-05.json';
 const STAGING_PREGAME_SHA256 = '001f923d4ddef2352533abbdcc2ba9032fc4bcac2245ec578791ed7fb4891258';
+export const ANIMATION_MUSIC_SOURCE = 'docs/integration/staging-animation-music-source-2026-12-05.json';
+const ANIMATION_MUSIC_SHA256 = 'd3dd89b9de53dbd80e8791b7f80ff265b236dc6830ee66d95a6b92c2641d0893';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -163,6 +165,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, SELECTION_TIMING_SOURCE), 'The host lobby requires its parent release');
       applySourceSupplement(root, record, STAGING_PREGAME_SOURCE, STAGING_PREGAME_SHA256,
         'mothership.staging-pregame-release-source/1', SELECTION_TIMING_SHA256);
+    }
+    if (exists(root, ANIMATION_MUSIC_SOURCE)) {
+      check(exists(root, STAGING_PREGAME_SOURCE), 'Animation music requires the cumulative staging pre-game release');
+      applySourceSupplement(root, record, ANIMATION_MUSIC_SOURCE, ANIMATION_MUSIC_SHA256,
+        'mothership.staging-animation-music-source/1', STAGING_PREGAME_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {
