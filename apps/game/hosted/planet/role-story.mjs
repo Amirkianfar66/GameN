@@ -1,6 +1,6 @@
 import {CREW} from '../crew-drawing/crew.mjs';
 
-const BASE='/role-films/a97490cb';
+const BASE='/role-films/046e71dc';
 const players=new WeakMap();
 const sign=id=>Object.hasOwn(CREW,id)?CREW[id].sign.toLowerCase():null;
 const contactsFor=story=>story.contacts??(story.prepareDirect?[]:null);

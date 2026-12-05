@@ -28,7 +28,7 @@ function mediaRig(privateFilm){
 }
 
 test('a browser that defers loading receives one playback request once the private cast is authorized',async()=>{
- const r=mediaRig(async()=>({url:'/role-films/a97490cb/doctor/mira.mp4',release(){}}));
+ const r=mediaRig(async()=>({url:'/role-films/046e71dc/doctor/mira.mp4',release(){}}));
  r.project({t:0,contacts:null,playing:false,castWindowConfirmed:false});
  await flush();
  r.video.readyState=0;
@@ -48,7 +48,7 @@ test('a browser that defers loading receives one playback request once the priva
 });
 
 test('a late private film decodes one initial seek before clock correction resumes',async()=>{
- const r=mediaRig(async()=>({url:'/role-films/a97490cb/doctor/mira.mp4',release(){}}));
+ const r=mediaRig(async()=>({url:'/role-films/046e71dc/doctor/mira.mp4',release(){}}));
  r.player.sync();
  await flush();
  r.advance(20);
@@ -66,7 +66,7 @@ test('a late private film decodes one initial seek before clock correction resum
 
 test('a preloaded direct film is released when the first film-window snapshot omits the cast',async()=>{
  let releases=0;
- const r=mediaRig(async()=>({url:'/role-films/a97490cb/doctor/mira.mp4',release(){releases++;}}));
+ const r=mediaRig(async()=>({url:'/role-films/046e71dc/doctor/mira.mp4',release(){releases++;}}));
  r.project({contacts:null,playing:false,castWindowConfirmed:false});
  await flush();
  assert.ok(r.video);
