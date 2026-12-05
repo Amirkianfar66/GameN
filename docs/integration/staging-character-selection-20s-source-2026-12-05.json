@@ -1,0 +1,17 @@
+{
+  "schema": "mothership.staging-character-selection-20s-source/1",
+  "parentSha256": "2df72455922fa0ec98b356c9117721fecb67363616b106687a1600aef93d1125",
+  "stagingCommit": "7a952f279120e810b8fa47571ed404cd7f2ee75e",
+  "files": {},
+  "inputs": {
+    "services/game-api/src/planet-game.ts": {
+      "sha256": "b0a6b6013202e4f02b7a98e6a4938efbdce12920e4cbb687ed313d2ef4fc61ba",
+      "bytes": 53047,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/612dbc0e01313ba2c6e02bb5433133a2ceb05d060a8b36390b13af5927b7066f",
+        "sha256": "612dbc0e01313ba2c6e02bb5433133a2ceb05d060a8b36390b13af5927b7066f",
+        "bytes": 52335
+      }
+    }
+  }
+}

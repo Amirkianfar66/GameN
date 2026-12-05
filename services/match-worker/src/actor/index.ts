@@ -6,7 +6,7 @@ import {
 import type { PlanetServiceRequest, PlanetServiceResponse, PlanetSessionSnapshot } from '@mothership/contracts';
 import * as engine from '@mothership/engine';
 import { createPlanetService } from '../../../game-api/dist/planet-game.js';
-import type { PlanetDeadlineJob, PlanetPersistence } from '../../../game-api/dist/planet-game.js';
+import type { PlanetCharacterSelectionMs, PlanetDeadlineJob, PlanetPersistence } from '../../../game-api/dist/planet-game.js';
 import { openMatchAuthority } from './storage.js';
 import type { MatchDurableStorage } from './storage.js';
 
@@ -47,6 +47,7 @@ export interface MatchActorOptions {
   clock?: () => number;
   randomSamples?: () => number[];
   creationSetupFlowVersion?: typeof PLANET_TIMED_READING_SETUP_FLOW_VERSION | typeof PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION;
+  creationCharacterSelectionMs?: PlanetCharacterSelectionMs;
 }
 
 export interface MatchActor {
@@ -87,6 +88,7 @@ interface SessionStatus {
 
 export async function openMatchActor({
   storage, onCommit, clock = Date.now, randomSamples, creationSetupFlowVersion = PLANET_PRIVATE_FILM_SETUP_FLOW_VERSION,
+  creationCharacterSelectionMs = 30_000,
 }: MatchActorOptions): Promise<MatchActor> {
   const authority = openMatchAuthority(storage);
   let tail = Promise.resolve<void>(undefined);
@@ -110,6 +112,7 @@ export async function openMatchActor({
       engineProfile: PLANET_FOOD_TASK_ENGINE_PROFILE,
       assetManifestVersion: PLANET_ROOM_DRAWING_ART_VERSION,
       setupFlowVersion: creationSetupFlowVersion,
+      creationCharacterSelectionMs,
     });
   }
 

@@ -1,0 +1,14 @@
+{
+  "schema": "mothership.staging-character-selection-20s-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "b8a5d6691edc97ef5b797d99d40467a2bfa67c197105e10add7c64e0e21e9e07",
+  "requiredFiles": {
+    "docs/integration/staging-character-selection-20s-source-2026-12-05.json": "50ada8b916bd103ab30b70f99ef0036459c5b0a1818119d90b8f274257db19cc",
+    "scripts/match-phone-connection-source.mjs": "4a2db0971e99a58ff0b5b96e8a015609e2c1de15bdcfb94a20e9c501cd2f7879"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "4a2db0971e99a58ff0b5b96e8a015609e2c1de15bdcfb94a20e9c501cd2f7879"
+    }
+  }
+}

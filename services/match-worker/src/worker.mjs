@@ -27,9 +27,11 @@ export class MatchSession extends DurableObject {
       ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS socket_ticket (
         digest TEXT PRIMARY KEY, uid TEXT NOT NULL, match_id TEXT NOT NULL,
         valid_until INTEGER NOT NULL, auth_until INTEGER NOT NULL)`);
-      this.actor = await openMatchActor({storage:ctx.storage,onCommit:event => {
-        if (event.sessionChanged) this.scheduleViews();
-      }});
+      this.actor = await openMatchActor({
+        storage: ctx.storage,
+        creationCharacterSelectionMs: env.NEW_MATCH_CHARACTER_SELECTION_MS,
+        onCommit: event => { if (event.sessionChanged) this.scheduleViews(); },
+      });
     });
   }
 
