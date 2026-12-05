@@ -42,6 +42,8 @@ export const ROLE_STORY_MOBILE_TOOLING = 'docs/integration/private-role-stories-
 const ROLE_STORY_MOBILE_TOOLING_SHA256 = 'b8a5d6691edc97ef5b797d99d40467a2bfa67c197105e10add7c64e0e21e9e07';
 export const BOARDING_DUSK_TOOLING = 'docs/integration/boarding-at-dusk-tooling.json';
 const BOARDING_DUSK_TOOLING_SHA256 = '1ed0d8829b8e83b9b1894ea500b1826ea2e7e7137587a3963bb3639b7686521f';
+export const SELECTION_TIMING_TOOLING = 'docs/integration/boarding-dusk-character-selection-20s-tooling-2026-12-05.json';
+const SELECTION_TIMING_TOOLING_SHA256 = '7bd8af7a2b3253948cdb26e2f9013ee9df0a656ec420adc4b6300f98b97d1df3';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -246,6 +248,9 @@ export function readDrawingPolicy(root) {
       policy.metadataFiles[path] = {...policy.metadataFiles[path], sha256};
     }
   }
+  const timing = applyToolingSupplement(root, policy, SELECTION_TIMING_TOOLING, SELECTION_TIMING_TOOLING_SHA256,
+    BOARDING_DUSK_TOOLING_SHA256, 'mothership.boarding-dusk-character-selection-20s-tooling/1');
+  if (timing && !dusk) throw Error('Character selection timing requires its parent tooling');
   return policy;
 }
 
