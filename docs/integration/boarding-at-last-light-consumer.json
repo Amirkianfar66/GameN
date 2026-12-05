@@ -4,9 +4,19 @@
   "stagingCommit": "b8eb4629a6c61bee627ddc0f4b7a6ce54b52ca19",
   "filmSource": "a9cbd4aa33446e1af9383c206f8028ee356f31be",
   "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+      "bytes": 23049,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/b7a9b3a87dc1b4d7ca9a175c37ff76ad7ceaec3c32c492a80bdeb5f5c98a472f",
+        "sha256": "b7a9b3a87dc1b4d7ca9a175c37ff76ad7ceaec3c32c492a80bdeb5f5c98a472f",
+        "bytes": 23009
+      },
+      "earlier": []
+    },
     "apps/game/hosted/planet/lobby-music.mjs": {
-      "sha256": "7bd9b817f0e45413e94f50afd155bc80890d71f0a6413be741cc4f2e0f7c5685",
-      "bytes": 11596,
+      "sha256": "c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+      "bytes": 13473,
       "previous": {
         "path": "docs/integration/match-phone-predecessors/ee897968fbe9315e48f9fbe3f40c14d59e01717bd8c7ea2dcc1428b58d058dc8",
         "sha256": "ee897968fbe9315e48f9fbe3f40c14d59e01717bd8c7ea2dcc1428b58d058dc8",
@@ -15,8 +25,8 @@
       "earlier": []
     },
     "apps/game/hosted/planet/pregame.mjs": {
-      "sha256": "9ea5d8dfe4618b05a8a8db35f233c2c59a2f4c0a30d9f4f70455dee91fca89ec",
-      "bytes": 11162,
+      "sha256": "81db9eb026acd0009f6f16642b774eff6eef1133ed73e3065affc7630ebd4514",
+      "bytes": 11301,
       "previous": {
         "path": "docs/integration/match-phone-predecessors/3d38a12345129788ad6ef5e35503ada975afd495a36e422652a5d95f023451b9",
         "sha256": "3d38a12345129788ad6ef5e35503ada975afd495a36e422652a5d95f023451b9",
@@ -56,9 +66,18 @@
     }
   },
   "inputs": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "133a2169ce83a1b6c6ea08203024bcbb18e697f8d8b6dd55e8e097a5d807d4e8",
+      "bytes": 23049,
+      "previous": {
+        "path": "docs/integration/match-phone-predecessors/b7a9b3a87dc1b4d7ca9a175c37ff76ad7ceaec3c32c492a80bdeb5f5c98a472f",
+        "sha256": "b7a9b3a87dc1b4d7ca9a175c37ff76ad7ceaec3c32c492a80bdeb5f5c98a472f",
+        "bytes": 23009
+      }
+    },
     "apps/game/hosted/planet/lobby-music.mjs": {
-      "sha256": "7bd9b817f0e45413e94f50afd155bc80890d71f0a6413be741cc4f2e0f7c5685",
-      "bytes": 11596,
+      "sha256": "c801b8e48239186d01f1c21d06877ae3e2c908bdd6f84fc1fdcb8f43de183364",
+      "bytes": 13473,
       "previous": {
         "path": "docs/integration/match-phone-predecessors/ee897968fbe9315e48f9fbe3f40c14d59e01717bd8c7ea2dcc1428b58d058dc8",
         "sha256": "ee897968fbe9315e48f9fbe3f40c14d59e01717bd8c7ea2dcc1428b58d058dc8",

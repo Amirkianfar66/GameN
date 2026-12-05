@@ -17,7 +17,7 @@ const castBinding=film=>film?.kind==='boarding'&&film.cast?JSON.stringify([film.
 
 /** One presentation surface; every exit destroys the private scene, captions and retained bindings. */
 export function mountPregamePresentation(root,controller,{
- preferences=()=>({reduced:false}),boardingFilm=()=>null,boardingWindow=()=>null,onBoardingStart,onBoardingEnd,onEntryEnd,onFilmFrame,legacyBoarding=()=>false,
+ preferences=()=>({reduced:false}),boardingFilm=()=>null,boardingWindow=()=>null,onBoardingStart,onBoardingEnd,onEntryEnd,onFilmFrame,onBoardingWarmup,legacyBoarding=()=>false,
 }={}){
  const document=root.ownerDocument,win=document.defaultView,media=win.matchMedia('(prefers-reduced-motion: reduce)');
  let overlay=null,picture=null,captions=null,words=null,skip=null,scene=null,key=null,raf=null,disposed=false,lastPaint=-Infinity,previousFocus=null,previousInert=false,slotSize=null;
@@ -97,7 +97,7 @@ export function mountPregamePresentation(root,controller,{
  function skipBoarding(){
   const film=controller.sample(),slot=picture;
   const binding=film?.kind==='boarding'&&film.key===key?visibleBoardingWindow(slot):null;
-  controller.skip();onFilmFrame?.('boarding',null);onFilmFrame?.('last-light',null);
+  controller.skip();onFilmFrame?.('boarding',null);onFilmFrame?.('last-light',null);onBoardingWarmup?.(null);
   if(binding){
    // The stage hides Skip now. Keep the last public picture in its own fading layer.
    onBoardingEnd?.(slot);
@@ -118,6 +118,7 @@ export function mountPregamePresentation(root,controller,{
     return;
    }
    const warmup=controller.boardingWarmup();
+   onBoardingWarmup?.(warmup?.release==='boarding-at-last-light-1.0.0'?BOARDING_SOUND_URL:null);
    clear({keepWarm:!!warmup});
    if(warmup)warmCast(warmup);
    return;

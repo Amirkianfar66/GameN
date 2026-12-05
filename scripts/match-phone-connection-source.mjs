@@ -36,7 +36,7 @@ const ANIMATION_MUSIC_SHA256 = 'd3dd89b9de53dbd80e8791b7f80ff265b236dc6830ee66d9
 export const CINEMATIC_MUSIC_SOURCE = 'docs/integration/staging-cinematic-music-source-2026-12-05.json';
 const CINEMATIC_MUSIC_SHA256 = 'c6317fe23955b05f31417d51855b340c8fc3dee69708e9d620260793b3707c62';
 export const BOARDING_LAST_LIGHT_SOURCE = 'docs/integration/boarding-at-last-light-consumer.json';
-const BOARDING_LAST_LIGHT_SHA256 = 'b16e01326a02444198fa98baef4843884b3ae3045fee1c40fe9bbf63a7d28dc3';
+const BOARDING_LAST_LIGHT_SHA256 = 'ed384c17f96f96f597cf2362ea0864eeef3f41ef103427d04f77a673a08ed6c7';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
