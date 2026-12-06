@@ -3,8 +3,9 @@
 // The room scene's check (design/phone-ui/components/room-scene). It bundles the component's preview the
 // way the game bundles the component (Vite: ordinary bundling, no copy), serves the bundle with the hosted
 // game's production response headers (scripts/prepare-hosted-preview.mjs: the Content Security Policy of
-// scripts/hosted-preview-policy.mjs and the six other headers), and captures every preview state at the two
-// development phone sizes, 390 × 844 and 430 × 932, in desktop Chromium at 2× pixels.
+// scripts/hosted-preview-policy.mjs and the six other headers), and captures every preview state at the
+// owner's phone, 402 × 742, and the two development sizes, 390 × 844 and 430 × 932, in desktop Chromium at
+// 2× pixels.
 // A capture passes with no policy violation, no failed or refused request and no page error, with the
 // release's pictures requested and the crew drawn where the state shows people.
 // It then runs the preview's lifecycle probe (preview/probe.mjs) in the same bundle under the same
@@ -32,7 +33,7 @@ import { connect, launchBrowser, openPage, sleep } from './lib/chrome.mjs';
 const REPO = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const COMPONENT = join(REPO, 'design/phone-ui/components/room-scene');
 const REVIEW = join(COMPONENT, 'review');
-const SIZES = { '390x844': [390, 844], '430x932': [430, 932] };
+const SIZES = { '390x844': [390, 844], '402x742': [402, 742], '430x932': [430, 932] };
 const STATES = ['lit', 'own', 'targets', 'moves', 'dark', 'cold', 'stale', 'concealed', 'reduced', 'unavailable', 'today'];
 // The moment of the voyage the captures hold, as the pack's sheet 55 does (2:10).
 const AT = 130;

@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/room-scene-check.mjs",
   "component": "design/phone-ui/components/room-scene",
-  "sourceCommit": "ba6c6be86ac543df363ab2a69c4b128216d89b2b",
+  "sourceCommit": "8b4e3d9d9b3a6f39a68d109185ad4f0d3e1b9b02",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -39,13 +39,13 @@
   "captures": {
     "390x844/lit": {
       "file": "design/phone-ui/components/room-scene/review/390x844-lit.jpg",
-      "sha256": "2351bcb65420592074bf81b9d925efa042b9fa9c52672ed250781deb8ec7823c",
+      "sha256": "e803e956e83d1ed333bd7943a1001026d5ca2555fc835ba6a87d1e123d569050",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -87,13 +87,13 @@
     },
     "390x844/own": {
       "file": "design/phone-ui/components/room-scene/review/390x844-own.jpg",
-      "sha256": "642a22eebf4bd467b3cd9399fc9fb6d6906aada1702dae0728a04d612cd2da63",
+      "sha256": "7cca4f9ef11b134a33831b87c6673660532998e963591260efd75e87ecdd48aa",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -135,13 +135,13 @@
     },
     "390x844/targets": {
       "file": "design/phone-ui/components/room-scene/review/390x844-targets.jpg",
-      "sha256": "cb9acceb62f704dc183b0f715a4fefac0a98b04e8f7dbb5cd877e9b84bea5a32",
+      "sha256": "5feb7e5d5fc618ae33ad73f4d28d79bdc9c9a4855fc7be53228fc70fd4f094a6",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -183,13 +183,13 @@
     },
     "390x844/moves": {
       "file": "design/phone-ui/components/room-scene/review/390x844-moves.jpg",
-      "sha256": "390ba7c06cae452edff2a70f6819ea1ae83740b05c91b8d18d10667145593e77",
+      "sha256": "6ecc51d4b512584326ad43102d762575e0a9bff3db9478019aec42de0d43646e",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -237,7 +237,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -288,7 +288,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -332,13 +332,13 @@
     },
     "390x844/stale": {
       "file": "design/phone-ui/components/room-scene/review/390x844-stale.jpg",
-      "sha256": "ed3dc836872e945a84257d63ae884f0a3bbc80b1e2ace94344923320cf04250d",
+      "sha256": "1febe2c6c1d44ffad36a5abea1bd7b9e7fcff30341a9f5da30f9d30fe88592cb",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -386,7 +386,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -426,7 +426,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -474,7 +474,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -513,13 +513,13 @@
     },
     "390x844/today": {
       "file": "design/phone-ui/components/room-scene/review/390x844-today.jpg",
-      "sha256": "f07a4ea9eaae7c77c63c896878519ff8d2233baa7c61fd44570f862dbe5da644",
+      "sha256": "4b6b3b38f3c92c2803bd822c6a57b83b9c7857108aba292ec9e3fe279a5031f5",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -557,15 +557,535 @@
       ],
       "problems": []
     },
-    "430x932/lit": {
-      "file": "design/phone-ui/components/room-scene/review/430x932-lit.jpg",
-      "sha256": "20dea1fddf51038110eee232a95102df6df6e1b63a115474a1f6c533e5c0e46d",
+    "402x742/lit": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-lit.jpg",
+      "sha256": "9742b37a1197c507e23c701c7c90720c57542d2c26e245d7f3ea25201228fc54",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "402x742/own": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-own.jpg",
+      "sha256": "07331cd7388caa2761657de0ef56081662e233bfed8a27669f5ef2c15e4c5e96",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "402x742/targets": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-targets.jpg",
+      "sha256": "5cfc25cf3f03875a055e82c00827ada574195c9c5b1442464e5094246494e547",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 3,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "402x742/moves": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-moves.jpg",
+      "sha256": "675111905c1a78436cb7f3f34cb9b332ef46390521e3c44d0be91076cf866ae1",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 1,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "402x742/dark": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-dark.jpg",
+      "sha256": "62381faccf11ba2b69374458590a715c4f6e9297f1ab85fe7bc7a6615c661bff",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "dark",
+        "extend-dark"
+      ],
+      "cards": 0,
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg",
+        "assets/room-b.dark-NvXI4ylh.svg",
+        "assets/room-b.extend-dark-Ci_cOjc8.svg"
+      ],
+      "problems": []
+    },
+    "402x742/cold": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-cold.jpg",
+      "sha256": "62381faccf11ba2b69374458590a715c4f6e9297f1ab85fe7bc7a6615c661bff",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "dark",
+        "extend-dark"
+      ],
+      "cards": 0,
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": true
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.dark-NvXI4ylh.svg",
+        "assets/room-b.extend-dark-Ci_cOjc8.svg"
+      ],
+      "problems": []
+    },
+    "402x742/stale": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-stale.jpg",
+      "sha256": "dbda0dacf003b7ac1c90d0835a2e34be2c80ac0ab81459db1ff9609b660480dd",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "control": null,
+      "cover": 0,
+      "veil": 1,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "402x742/concealed": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-concealed.jpg",
+      "sha256": "1916880f3d5afc76da235678cda1f9cd2cc10f3d1cec5532f43ba6c5e26171d9",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 0,
+      "layers": [],
+      "cards": 0,
+      "control": null,
+      "cover": 1,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [],
+      "problems": []
+    },
+    "402x742/reduced": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-reduced.jpg",
+      "sha256": "43af01536292a723483e9e73d1e23e939408ede9a1e9b3dccc2a296cb1f368d1",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "402x742/unavailable": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-unavailable.jpg",
+      "sha256": "6c74bb7ec34fe1a790f60eec1c20d8786f40c1eaf88a625afa2bf12fd275de2d",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 0,
+      "layers": [],
+      "cards": 4,
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.6054945054945056,
+        "tx": -144.13186813186815,
+        "ty": 13.163638461538426,
+        "zoom": 0.8,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg"
+      ],
+      "problems": []
+    },
+    "402x742/today": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-today.jpg",
+      "sha256": "fcf9f7978584d4a15811ad1f73cfde05b53fc304f2e6fba7ef66f89a2262802b",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
+          "line": 1,
+          "column": 6049,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench"
+      ],
+      "cards": 0,
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.7568681318681318,
+        "tx": -230.41483516483515,
+        "ty": -15.137362637362603,
+        "zoom": 1,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/lit": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-lit.jpg",
+      "sha256": "17d4cb736b23f35bb468eb693453a0287253dc5678bc79ba7f1d08a8c4e89e96",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -607,13 +1127,13 @@
     },
     "430x932/own": {
       "file": "design/phone-ui/components/room-scene/review/430x932-own.jpg",
-      "sha256": "c81d2a8f2a049fca564eaf0cccce7b869bf2846b02b792c8b73592dc06b0e87d",
+      "sha256": "7fc932dbaf6a11a9cec31fd9a998220fe6970c5e439662b1179832398ce145fe",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -655,13 +1175,13 @@
     },
     "430x932/targets": {
       "file": "design/phone-ui/components/room-scene/review/430x932-targets.jpg",
-      "sha256": "266f5d0803c23851985637a88f4965878e10e12ebaa13ffb69d7b0cfe64493df",
+      "sha256": "17f6a13e257a5c43700cf0fd963a83d0d4142a0102b7fa3b6fd6ebf1a679a45d",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -703,13 +1223,13 @@
     },
     "430x932/moves": {
       "file": "design/phone-ui/components/room-scene/review/430x932-moves.jpg",
-      "sha256": "8cb72ab07c7366a4571a265ee8bbb25fec4ea6df3a54b9f49824b773d9bfacaf",
+      "sha256": "7e1ed81a827afe80da8b4ce8517706e62cd206406d1b7be0fa560f73497e0f59",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -757,7 +1277,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -808,7 +1328,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -852,13 +1372,13 @@
     },
     "430x932/stale": {
       "file": "design/phone-ui/components/room-scene/review/430x932-stale.jpg",
-      "sha256": "619776139079b87dad238d230f3abd99ac51bd9e1d6e4062b895e3559b2b9656",
+      "sha256": "1628f9381d0d0a0278f1ec7ad8f293a1a753beeb7e27909ebe3028f8f1e81e66",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -906,7 +1426,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -946,7 +1466,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -994,7 +1514,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1033,13 +1553,13 @@
     },
     "430x932/today": {
       "file": "design/phone-ui/components/room-scene/review/430x932-today.jpg",
-      "sha256": "857791eda91abd058b46f0a872d845e8cb18bd9d254529f619f60165e6ab56b8",
+      "sha256": "d6aae02d533a6e1e0d522722ae23ce0f341b12f2c4269e37f5b72b2bdbda44b0",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1268,15 +1788,15 @@
           "detail": {
             "resumedAt": 13000,
             "clock": 13000,
-            "afterFrames": 13016.669000000045
+            "afterFrames": 13016.703999999916
           }
         },
         {
           "id": "time: suspended, it stands where it was, through clock and updates",
           "ok": true,
           "detail": {
-            "suspendedAt": 13016.669000000045,
-            "afterUpdates": 13016.669000000045,
+            "suspendedAt": 13016.703999999916,
+            "afterUpdates": 13016.703999999916,
             "clock": 31500
           }
         },
@@ -1307,41 +1827,41 @@
           "id": "time: the clock withdrawn and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12050.010999999993,
-            "after": 12050.010999999993,
+            "stood": 12033.313999999891,
+            "after": 12033.313999999891,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12050.010999999993
+            "afterUpdates": 12033.313999999891
           }
         },
         {
           "id": "time: reconnecting and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12033.351000000013,
-            "after": 12033.351000000013,
+            "stood": 12049.988000000038,
+            "after": 12049.988000000038,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12033.351000000013
+            "afterUpdates": 12049.988000000038
           }
         },
         {
           "id": "time: Reduce motion and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12033.323000000008,
-            "after": 12033.323000000008,
+            "stood": 12033.293999999933,
+            "after": 12033.293999999933,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12033.323000000008
+            "afterUpdates": 12033.293999999933
           }
         },
         {
           "id": "time: concealed while running, then shown with Reduce motion: where it stood when hidden",
           "ok": true,
           "detail": {
-            "stood": 12033.295000000002,
-            "shown": 12033.295000000002,
+            "stood": 12049.999999999827,
+            "shown": 12049.999999999827,
             "clockWhenHidden": 30000,
             "clockWhenShown": 40000
           }
@@ -1581,16 +2101,24 @@
           "detail": {
             "box": {
               "left": 100.984375,
-              "top": 212.734375,
+              "top": 325.546875,
               "width": 183,
               "height": 52
             },
             "p1": {
               "left": 102.984375,
-              "top": 268.734375,
+              "top": 217.546875,
               "right": 281.984375,
-              "bottom": 316.734375
+              "bottom": 265.546875
             }
+          }
+        },
+        {
+          "id": "blocked: in a crowded room at the Largest text, under a choice's bar and the chip, at each phone, whoever is blocked, the pill stays 8 px over its own tag, and it and every tag are apart, inside and clear",
+          "ok": true,
+          "detail": {
+            "cases": 15,
+            "failed": []
           }
         },
         {
@@ -1610,7 +2138,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1639,7 +2167,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CGNQmPpF.js",
+          "source": "assets/index-CH_5C_c0.js",
           "line": 1,
           "column": 6049,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"

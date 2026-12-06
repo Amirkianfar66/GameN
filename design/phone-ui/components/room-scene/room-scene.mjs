@@ -34,7 +34,7 @@ import { clearOfOverlays, phoneFrame, pressRects } from './framing.mjs';
 import { roomLayers } from './room-art.mjs';
 import { REACH, extensionLayer, zoomFor } from './room-extension.mjs';
 
-export const ROOM_SCENE_VERSION = 'room-scene-0.6.0';
+export const ROOM_SCENE_VERSION = 'room-scene-0.6.1';
 export const ROOM_NAMES = Object.freeze({ 'command-room': 'Command Room', 'room-a': 'Room A', 'room-b': 'Room B', hospital: 'Hospital', jail: 'Jail' });
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const [bx, by, box] = FRAME.box;
@@ -459,39 +459,47 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
    * than the bottom inset and a standard tag's height above its foot, clear of the room's name and its
    * control, the shell's overlays and what the art keeps clear (0.6.0); where two would meet, one moves
    * up, or else down, no further than it needs ("You" first). At the standard text, where none meet and
-   * nothing overlays the scene, each is where the pack puts it. Then the Blocked pill (0.6.0): centred
-   * over its person's tag, 8 px above it as the pack draws it, by the same rules, clear of every tag too.
+   * nothing overlays the scene, each is where the pack puts it. The Blocked pill (sheet 21) is centred over
+   * its person's tag, 8 px above it as the pack draws it: 0.6.1 places the two as one, before the other
+   * tags and by the same rules, so the other tags give way and the pill never leaves its tag.
    * Offsets, not boxes on screen, so a transform around the scene (the board's zoom) never moves a tag.
    */
   function placeTags() {
     const { width, height, pad: bottom } = frame.panel;
     const shown = [...people.values()].filter(entry => entry.tag && entry.at);
     if (!shown.length) return;
-    const measured = shown.map(entry => ({ seat: entry.group.dataset.seat, at: entry.at, self: entry.self,
-      width: entry.tag.offsetWidth || 72, height: entry.tag.offsetHeight || 26 }));
+    const measure = entry => ({ seat: entry.group.dataset.seat, at: entry.at, self: entry.self,
+      width: entry.tag.offsetWidth || 72, height: entry.tag.offsetHeight || 26 });
     const keepClear = roomSceneKeepClear(state, frame, artKeepClear());
     const label = overlay.label;
     if (label?.offsetWidth) keepClear.push({ left: label.offsetLeft, top: label.offsetTop, width: label.offsetWidth, height: label.offsetHeight });
     const control = overlay.control;
     // The control is centred by a translateX(-50%): its box starts half its width left of its offset.
     if (control?.offsetWidth) keepClear.push({ left: control.offsetLeft - control.offsetWidth / 2, top: control.offsetTop, width: control.offsetWidth, height: control.offsetHeight });
-    const { places } = layoutTags({ panel: { width, height }, pad: 4, gap: 2, lift: 2, footClear: bottom + 26, keepClear, tags: measured });
+    const rules = { panel: { width, height }, pad: 4, gap: 2, lift: 2, footClear: bottom + 26 };
+    // The Blocked pill and its person's tag, as one: the pill's height and 8 px ride on the tag's top, the
+    // two centred on the tag's press point. Placed first, so the other tags keep 2 px clear of both.
+    let others = shown;
+    const pilled = shown.find(entry => entry.blocked);
+    if (pilled) {
+      const pill = pilled.blocked, rise = (pill.offsetHeight || 24) + 8, tag = measure(pilled);
+      const w = Math.max(tag.width, pill.offsetWidth || 88), h = tag.height + rise;
+      const [unit] = layoutTags({ ...rules, keepClear, tags: [{ ...tag, at: { x: tag.at.x, bottom: tag.at.bottom - rise }, width: w, height: h }] }).places;
+      // Both are centred on their left by a translateX(-50%), as the pack's.
+      Object.assign(pilled.tag.style, { left: `${unit.left + w / 2}px`, top: `${unit.top + rise}px` });
+      Object.assign(pill.style, { left: `${unit.left + w / 2}px`, top: `${unit.top}px` });
+      keepClear.push({ left: unit.left - 2, top: unit.top - 2, width: w + 4, height: h + 4 });
+      others = shown.filter(entry => entry !== pilled);
+    }
+    if (!others.length) return;
+    const measured = others.map(measure);
+    const { places } = layoutTags({ ...rules, keepClear, tags: measured });
     const at = new Map(places.map(p => [String(p.seat), p]));
-    const boxes = [];
-    shown.forEach((entry, i) => {
+    others.forEach((entry, i) => {
       const place = at.get(measured[i].seat);
       // The tag is centred on its left by a translateX(-50%), as the pack's.
       Object.assign(entry.tag.style, { left: `${place.left + measured[i].width / 2}px`, top: `${place.top}px` });
-      boxes.push({ entry, left: place.left, top: place.top, width: measured[i].width, height: measured[i].height });
     });
-    const pilled = boxes.find(b => b.entry.blocked);
-    if (pilled) {
-      const pill = pilled.entry.blocked, w = pill.offsetWidth || 88, h = pill.offsetHeight || 24;
-      const [spot] = layoutTags({ panel: { width, height }, pad: 4, gap: 2, lift: 0, footClear: 0,
-        keepClear: [...keepClear, ...boxes.map(({ left, top, width: bw, height: bh }) => ({ left, top, width: bw, height: bh }))],
-        tags: [{ seat: 'blocked', at: { x: pilled.left + pilled.width / 2, bottom: pilled.top - 8 - h }, width: w, height: h, self: false }] }).places;
-      Object.assign(pill.style, { left: `${spot.left + w / 2}px`, top: `${spot.top}px` });
-    }
   }
 
   /** The turn mark at the place's own square (`rect`); the press square where a tap lands (`press`, 0.6.0: clear of the shell's overlays). */
