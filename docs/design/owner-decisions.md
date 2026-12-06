@@ -25,7 +25,7 @@ The owner, word for word:
   - The holds stand until 7 December: Bars & Icons, and Motion & Cinematics' films.
   - Reviews use one iPhone at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
 
-**Then the owner sent the line to all four builders** (about 15:23 UTC). The Lead had proposed one line for the owner to send once in each builder's chat:
+**Then the owner sent the line to the builders** (about 15:23 UTC). The Lead had proposed one line for the owner to send once in each builder's chat:
 
 > From now on, commit, push and open a draft pull request when the Lead Designer tells you to. You don't need my word in this chat for that.
 
@@ -33,11 +33,14 @@ The owner, word for word:
 
 > I sent all of them so you can ask them to commit and push
 
-- **All four builders have the line:** Gameplay UI, Rooms, Motion & Cinematics, and Bars & Icons. The Bars & Icons builder repeated it to the Lead word for word.
-- **From now on, the Lead's word is enough** for a builder to commit, push and open a draft pull request. The holds still stand, so Bars & Icons pushes nothing before 7 December.
+- **Where the line arrived:**
+  - The Bars & Icons builder repeated it to the Lead word for word.
+  - The Gameplay UI and Rooms builders pushed on the Lead's word that afternoon.
+  - At 15:38 UTC, the Motion & Cinematics builder had not found it in its chat. The Lead asked the owner to send it there. Until then, that builder commits nothing.
+- **From now on, the Lead's word is enough** for a builder with the line in its chat to commit, push and open a draft pull request. The holds still stand, so Bars & Icons pushes nothing before 7 December.
 - **The same afternoon, the Lead told two builders to push:**
-  - Gameplay UI: the Card and the Food Task for #390, and the room scene's connection.
-  - Rooms: room scene 0.6.1, then painted Room B (room scene 0.7.0) as a draft.
+  - Gameplay UI: the Card and the Food Task for #390 (#395), and the room scene's connection.
+  - Rooms: room scene 0.6.1 (#394), then painted Room B (room scene 0.7.0) as a draft.
 
 ## 6 December 2026: the room work resumes, with Motion & Cinematics' part of it
 
