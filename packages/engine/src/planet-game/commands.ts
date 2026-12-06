@@ -8,6 +8,7 @@ export function planetMovementOpen(state:PlanetGameState):boolean {
   if(state.phase.kind==='ORDINARY_TURN')return true;
   return ['HACK_DECLARE','HACK_RESULT','HACK'].includes(state.phase.kind)&&state.turnOrder.slice(state.turnIndex+1).some(id=>alive(planetSeat(planetWorld(state,id),id)));
 }
+/** A false result leaves the draft unchanged. Throwing does not guarantee that. */
 export function planetBaseCommand(state:PlanetGameState,actorId:SeatId,command:PlanetCommand,commandId:string,now:number):boolean {
   if(!state.roles[actorId]||state.result)return false;
   const world=planetWorld(state,actorId),actor=planetSeat(world,actorId);
@@ -89,4 +90,3 @@ export function planetBaseCommand(state:PlanetGameState,actorId:SeatId,command:P
 export function planetCommand(state:PlanetGameState,id:SeatId,command:PlanetCommand,commandId:string,now:number):boolean {
   return planetBaseCommand(state,id,command,commandId,now)||physicalPlanetCommand(state,id,command,commandId)||socialPlanetCommand(state,id,command,commandId,now);
 }
-export function canPlanetBaseCommand(state:PlanetGameState,id:SeatId,command:PlanetCommand):boolean {return planetBaseCommand(copyPlanet(state),id,command,'offer',state.evaluatedAt);}
