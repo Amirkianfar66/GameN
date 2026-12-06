@@ -19,7 +19,7 @@ import {FRAME} from '../scene-drawing/body.mjs';
 import {INJURED} from '../scene-drawing/gestures.mjs';
 import {outfitFor} from '../scene-drawing/wardrobe.mjs';
 import {mountRoomScene,roomSceneFrame,roomScenePlaces,ROOM_SCENE_DEFAULTS} from '../../../../design/phone-ui/components/room-scene/room-scene.mjs';
-import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
+import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneOverlays,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
 import {connectShellLifecycle,createServerClock,ownPersonSeen,phaseClosed,shellFocusOrder,shellHandlers,shellHostSheet,shellInput,shellHeldEnter,shellOpenerKeeps,shellRuns,shellSheetEntered,shellSheetFocus,shellStatus,SHELL_SHEET_TITLE} from './shell-input.mjs';
 import {mountActionCheck,mountActions,mountAfterRegister,mountOutcomeUnknown,mountPassNote,mountTargetList} from '../../../../design/phone-ui/components/actions/actions.mjs';
@@ -444,10 +444,13 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
  function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else scene.suspend();}}
  function paintScene(){
   const size=shellStage??{width:allLayouts.width,height:allLayouts.stageHeight};
-  const input=roomSceneInput(model,{room:currentRoom,size,dark:blackout.sample()?.dark===true,reducedMotion:reduced(),interactive:!foodSurface.active,artReady:roomSceneArtReady(document.documentElement.dataset),monotonic:()=>win.performance.now(),flow});
+  putBox(sceneHost,{left:0,top:0,...size});
+  // The shell's boxes over the room (room scene 0.6.0): a choice's bar and the "Other rooms · n" chip, measured where
+  // the shell draws them, in the scene's own pixels. Offered people and positions step clear of them.
+  const overlays=roomSceneOverlays(sceneHost.getBoundingClientRect(),[...shellHost.querySelectorAll('.ms-ps-target,.ms-ps-chip')].map(node=>node.getBoundingClientRect()));
+  const input=roomSceneInput(model,{room:currentRoom,size,dark:blackout.sample()?.dark===true,reducedMotion:reduced(),interactive:!foodSurface.active,artReady:roomSceneArtReady(document.documentElement.dataset),monotonic:()=>win.performance.now(),flow,overlays});
   // The pack hides the room's own control under a docked sheet (the shell's handoff, "A sheet").
   if(shellFrame)input.control=null;
-  putBox(sceneHost,{left:0,top:0,...size});
   if(!scene){
    // The scene hands the focus back when its focused person or position goes: with a sheet open (the check a choice
    // opened), to that sheet's title; otherwise as the shell's own hand-back goes, Cancel first while choosing. The
@@ -505,14 +508,6 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    if(figure.style.visibility==='hidden')standIns.push(seat);if(moved&&(Number(moved[1])||Number(moved[2])))brace={seat,dx:Number(moved[1]),dy:Number(moved[2])};}
   const key=JSON.stringify([standIns,brace]);if(key!==sceneMarks){sceneMarks=key;scene.update({standIns,brace});}
  }
- /** The Officer's move block on the blocked person's press square, as on the board. The scene's tags show the offices. */
- function paintSceneMarks(view){
-  const parent=holder._boardV2Paint?.rooms.get(currentRoom);if(!parent)return;
-  const blocked=view.people.find(p=>String(p.seat)===model.offices?.blockedSeatId);let mark=parent.querySelector('.planet-move-block');
-  if(!blocked){mark?.remove();return;}
-  if(!mark){mark=el('span',null,'planet-move-block');mark.setAttribute('aria-hidden','true');parent.append(mark);}
-  mark.style.left=`${blocked.left+blocked.side-16}px`;mark.style.top=`${blocked.top}px`;
- }
  function paint(){
   if(disposed||!model)return;raf=null;
   if(stage.hidden)return;
@@ -536,8 +531,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby
    for(const room of shown.rooms){const parent=holder._boardV2Paint?.rooms.get(room.room);if(!parent)continue;
     for(const slot of presses(room.room,model.playerCount,room.panel).filter(s=>['A1','A2','B1','B2'].includes(s.id))){let mark=parent.querySelector(`[data-library-station="${slot.id}"]`);if(!mark){mark=el('span',null,'planet-window-station');mark.dataset.libraryStation=slot.id;mark.setAttribute('aria-hidden','true');parent.append(mark);}mark.hidden=model.dark;putBox(mark,{left:slot.left+slot.side*.25,top:slot.top+slot.side*.7,width:slot.side*.5,height:slot.side*.3});}
    }
-   if(view)paintSceneMarks(view);
-   else{
+   // In the room scene its tags show the offices and its "Blocked" pill the Officer's block (room scene 0.6.0).
+   if(!view){
     for(const actor of holder.querySelectorAll('.bv2-actor')){
      const seat=model.board?.seats.find(s=>s.seatId===actor.dataset.seat);let badge=actor.querySelector('.planet-office-badge');
      const label=[model.offices?.captainSeatId===actor.dataset.seat?'Captain':null,model.offices?.officerSeatId===actor.dataset.seat?'Officer':null].filter(Boolean).join(' · ');

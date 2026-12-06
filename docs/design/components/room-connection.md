@@ -1,11 +1,13 @@
 # Room connection: the room view on the room scene
 
-**Status (17 November 2026):** a draft for the Lead Designer's review, then Frontend's. It is not in the game yet. On room scene 0.5.1 (#261 at `4955301a`) since 17 November: concealment drops the people too, and a Blackout window's held frame can survive a remount. Before, on 0.5.0 (#261 at `bdfe90ee`) since 16 November: its name tags stay whole and apart at the Large and Largest text, laid out by the shared `tag-layout.mjs`.
+**Status (3 December 2026):** the connection takes [room scene 0.6.0](room-scene.md)'s two new inputs on main at `51f2d67d`, locally, with no commit yet (see [Room scene 0.6.0's inputs](#room-scene-060s-inputs)). A commit and push wait for the owner's word. It is not in tonight's test build; it goes into the next one. Integration registers the two changed Planet files when it admits them (see [The gates](#the-gates)).
+
+**Earlier status (17 November 2026):** a draft for the Lead Designer's review, then Frontend's. It is not in the game yet. On room scene 0.5.1 (#261 at `4955301a`) since 17 November: concealment drops the people too, and a Blackout window's held frame can survive a remount. Before, on 0.5.0 (#261 at `bdfe90ee`) since 16 November: its name tags stay whole and apart at the Large and Largest text, laid out by the shared `tag-layout.mjs`.
 - Integration first approves the source fence's marked hunk and the frozen releases' consumer pins, which refuse the changed Planet files (see [The gates](#the-gates)).
 - This is not a release.
 
 **What it is:**
-- On a player's phone, the Planet app's room view draws all five rooms through Designer's [room scene](room-scene.md) (`room-scene-0.5.1`; with 0.6.0 the same, as the connection does not pass 0.6.0's `overlays` or `blocked` yet):
+- On a player's phone, the Planet app's room view draws all five rooms through Designer's [room scene](room-scene.md) (`room-scene-0.6.0`, with its `overlays` and `blocked`):
   - Room A, Room B, the Command Room, the Hospital and the Jail.
   - The scene replaces the app's own picture, framing, places, tags, targets and Blackout darkness.
 - The owner decided this on 15 November 2026: "Yes lets do it for all 5 rooms nothing related to design should be inside of frontend".
@@ -13,6 +15,38 @@
   - The decision is recorded in `owner-decisions.md` by #280.
 - The look and the motion come only from `design/`. The app keeps the data, the commands and the lifecycle.
 - The board view, the private-talk capsule and the shared display are unchanged. They stay on the board renderer.
+
+## Room scene 0.6.0's inputs
+
+The Lead's instruction (3 December, 00:03 UTC), on main once #340, #343 and #351 (room scene 0.6.0) landed:
+- pass 0.6.0's `overlays` (the shell's boxes) and `blocked`;
+- let `blocked` replace `render.mjs`'s own move-block mark;
+- keep the chip's offers out: they belong to the painted rooms.
+
+**What changed:**
+- **`overlays`.** Each time the scene is painted, `render.mjs` measures the shell's choice bar (`.ms-ps-target`) and its "Other rooms · n" chip (`.ms-ps-chip`) where the shell draws them, against the scene's host. `roomSceneOverlays()` turns them into the scene's own CSS pixels from its top left, cut to the scene, to the hundredth. A box outside the scene is none.
+  - The scene then moves an offered person's or position's press square the least distance that keeps it 4 px clear of both, on its own place. The tags and the Blocked pill keep clear of them too. The frame never moves for them.
+  - The bar and the chip come and go with the shell's update, which runs before each paint, so they are measured as drawn. While the model withholds the room (reconnecting), the shell takes both away and the scene takes only its status, as before.
+  - The boxes are geometry, and the scene keeps them while concealed, so the connection passes them then too.
+- **`blocked`.** `model.offices.blockedSeatId`, a public fact (the offices line already says "Move blocked: N"). The scene draws sheet 21's "Blocked" pill, centred 8 px above that person's tag, while the lit room shows them. Concealed, the connection passes none.
+  - The renderer's own 16 px badge on the press square (`paintSceneMarks`) is gone from the room view. The board view keeps its own badge.
+- **Not connected:** `layout().covered`, the places no step can clear. The chip's offers, which would offer those another way, belong to the painted rooms.
+
+**What it shows**, at 402 × 742 (the owner's phone), 390 × 844 and 430 × 932, against unmodified main:
+
+| State | Main at `51f2d67d` | With the change |
+| --- | --- | --- |
+| `blocked-pill`: the Officer has blocked Player 7, in Room B | No pill: the old 16 px badge | The pill over Player 7's tag, centred and 8 px above it, at all three sizes |
+| `move-largest`: the Largest text, a move within Room A to A5 | At 402 × 742 and 390 × 844, A5's press square is under the move's bar; at 402 × 742 the "You" tag is too | A5 steps 4 px below the bar on its own place, and the tag comes clear. Cancel takes both boxes away, and the frame stays where it was |
+| `scan-largest`: the Largest text, the Hacker's Scan from Room A, Player 1 blocked | At 402 × 742 Player 4's press square is under the scan's bar; no pill at any size | Every offered square 4 px clear of both; the pill clear of both |
+
+**The pill's placement in the room scene**, recorded as information (`infoPillOverTags`, `infoOffset`), not as a failure of the connection. In `scan-largest`, at the Largest text, with Player 1 blocked and the Scan's bar over the room:
+- **402 × 742:** the pill sits where sheet 21 puts it, centred 8 px above Player 1's tag, and lands on Player 2's tag (179 × 48 over 162 × 52, about 70 px across), which hides its icon. With no boxes passed, it would sit clear of every tag but under the bar.
+- **390 × 844 and 430 × 932:** the pill is clear of everything, but 141 and 156 px above Player 1's tag, level with the "You" tag, so it reads as theirs as much as Player 1's.
+- The Lead (3 December) rules it a defect in the room scene's own placement. Rooms reviewed the comparison and takes both up in room scene 0.6.1: the pill and its person's tag placed as one, the pill always 8 px above its own tag, and the other tags giving way. The connection's inputs do not change. It stays open here until then.
+- The Lead (3 December): the connection does not wait for 0.6.1. Integration is asked to take both into the same next build.
+
+**The pack comparison** (`design/tools/phone-ui-native-compare.mjs`) draws the pack's own sizes only (320 × 568, 390 × 844, 430 × 932 and 390 × 664), so it sets the pack beside this build for `room-a` (sheet 20), `room-b` (sheet 21), `targeting` (sheet 29) and `blackout` (sheet 30) at 390 × 844 and 430 × 932. At 402 × 742 the evidence is the room check's own captures.
 
 ## Files
 
@@ -65,6 +99,8 @@ The room scene's own files are used as they are.
 | `interactive` | A player's phone, while the Food task is not over the screen |
 | `versions` | `model.versions` |
 | `roomArt` | `roomArtFor(versions)`: `null` until Integration registers `room-drawing-1.0.0` for a match's art version (DSN-REQ-18). Then that version maps to it |
+| `overlays` | 0.6.0: the shell's choice bar and "Other rooms · n" chip, measured where they are drawn, in the scene's pixels (`roomSceneOverlays()`). Kept while concealed |
+| `blocked` | 0.6.0: `model.offices.blockedSeatId`; `null` when there is none, and while concealed |
 
 **Targets:**
 - **People:** the action's seat choices, with `picked` set to the action's selection.
@@ -98,7 +134,7 @@ The scene does not draw the films yet; they are its next components. Until it do
 | The Captain's console inset; the Jail's door, airlock, suction, debris, emergency light and exterior | In the scene, at the board's depths |
 | The cinematic field (transit, Blackhole, arrival) | In the scene, just above the back picture and under the furniture and people, as on the board. Not captured: it needs the films' media and their phases |
 | The window stations | In the scene, under the feet |
-| The Officer's move block | In the scene, on the person's press square |
+| The Officer's move block | The scene's own "Blocked" pill (sheet 21), over the person's tag (0.6.0). The renderer's 16 px badge on the press square is gone from the room view |
 | Office badges | The scene's tags show each office's icon, so the old "Captain · Officer" text badge is not drawn |
 | The Blackout | As sheet 30. The lit seconds are the ordinary room: the game's film (S1) draws its darkness over the lit scene at the board's depth (z 3000) for the flicker, and again for the lights' return. In the dark, everyone sees the scene's own lights-out picture, which is that darkness, so no layer is drawn over it and its windows still move (z 2802). The lights cut out at the same instant in both (`previewEndsAt`), so the hand-over has no jump. The film's position markers are not drawn in the room view, since sheet 30 has none: the Disabler's positions are the scene's own offered positions. The board view keeps its markers |
 
@@ -131,7 +167,10 @@ These refuse the changed Planet files until Integration approves. Each was found
 
 | Gate | Refuses |
 | --- | --- |
-| `npm run check:sources`, through `scripts/food-consumer-source.mjs`, which reads the frozen Food release `docs/integration/food-consumer-source-2026-11-13.json` | `apps/game/hosted/planet/app.mjs` ("Food consumer source: content differs"). With that reverted, `apps/game/hosted/planet/render.mjs`. With both reverted it passes, so the `vite.config.mjs` hunk alone is accepted |
+| `npm run check:sources` (3 December, the 0.6.0 change) | `apps/game/hosted/planet/render.mjs` ("Food consumer source: content differs"). With that reverted, `apps/game/hosted/planet/room-scene-input.mjs`. Both are pinned by main's registrations, among them `match-phone-room-source-2026-12-01.json`, `match-base-room-scene-source-2026-12-02.json` and `room-drawing-release-source-2026-12-02.json` |
+| `npm run test:design` (3 December) | 25 of 548 fail, every one on that same refusal |
+| `npm run test:tooling` (3 December) | 71 of 360 fail, every one on that same refusal |
+| `npm run check:sources`, through `scripts/food-consumer-source.mjs`, which reads the frozen Food release `docs/integration/food-consumer-source-2026-11-13.json` (17 November) | `apps/game/hosted/planet/app.mjs` ("Food consumer source: content differs"). With that reverted, `apps/game/hosted/planet/render.mjs`. With both reverted it passes, so the `vite.config.mjs` hunk alone is accepted |
 | The hosted Vite build, plugin `reviewed-crew-drawing-release` (`readHostAbortConsumerApproval` → `readFoodConsumerSource`) | The same file first: `app.mjs` |
 | `npm run test:design` | 25 of 370 fail, every one on that same refusal (`board-motion` checks, `pregame-films` runtime ports) |
 | `npm run test:tooling` | 68 of 356 fail, every one on that same refusal (release adoption, crew and pregame fences, the hosted Firebase registry builds) |
@@ -139,14 +178,15 @@ These refuse the changed Planet files until Integration approves. Each was found
 **Also pinned:** `app.mjs` and `render.mjs` are pinned by `phone-ui-production-consumer-approval.json`, `crew-consumer-approval-2026-11-07.json` and `pregame-production-consumer-approval-2026-11-08.json`. The Food record also pins `vite.config.mjs`.
 
 **These pass:**
-- `test:frontend` (226 + 845 tests and the production-exclusion check);
+- 3 December: `test:frontend` (226 + 945 tests and the production-exclusion check: "85 modules reachable from 2 production entries … no fixture, test or development module or marker found"), and the game's own suite, 945 of 945;
+- 17 November: `test:frontend` (226 + 845 tests and the production-exclusion check);
 - `typecheck`, `build`, `check:toolchain`, `check:workspace` and `node design/tools/check-assets.mjs`.
 
 ## Evidence
 
 ### Tests
 
-`apps/game/test/planet-room-scene.test.mjs` passes 10 of 10. It covers:
+`apps/game/test/planet-room-scene.test.mjs` passes 14 of 14 (3 December). It covers:
 - the inputs for each room, including the Food Task's absences and the turn mark;
 - the targets from the viewer's own action;
 - privacy:
@@ -158,16 +198,24 @@ These refuse the changed Planet files until Integration approves. Each was found
 - Room B's control;
 - art readiness;
 - the callbacks;
-- the lifecycle: mount, dispose, kept while the model withholds the room, and a remount for a new match, seat or art version.
+- the lifecycle: mount, dispose, kept while the model withholds the room, and a remount for a new match, seat or art version;
+- 0.6.0's boxes: in the scene's pixels, cut to it, none outside it or with no scene, to the hundredth;
+- 0.6.0's `blocked`: passed as the offices give it, none when concealed; the boxes copied and kept while concealed; a change in either is a new input.
+
+Eight mutations of the two new parts each fail a test. A ninth, dropping the guard for a scene with no size, changes nothing: cutting to an empty scene already leaves none.
 
 ### The check
 
 `GAMEN_PHONE_ART_BASE=<clean worktree of origin/main> node design/tools/room-connection-check.mjs`:
 - It builds Frontend's phone harness (`apps/game/dev/phone`: the real Planet app, controller and renderer over its synthetic connection) from this tree, with art from origin/main.
 - It serves the harness with the hosted game's production headers (`createHostedPreviewHeaders`, headers SHA-256 `424e5dec…`, the same as the room scene's check).
-- It drives the app at 390 × 844 and 430 × 932.
+- It drives the app at 402 × 742 (the owner's phone), 390 × 844 and 430 × 932 (3 December; before, at the last two). Each page starts with no stored preferences, and each capture checks the text size it was drawn at.
 
-**Result:** 32 of 32 captures pass, recorded on `e2640346` (room scene 0.5.1) with the source clean and the art from `64e55516`.
+**Result (3 December):** 57 of 57 captures pass on main at `51f2d67d` with the change uncommitted (the record names the four changed files), the art from `51f2d67d`. The record is made again with the source clean once the change is committed.
+- On unmodified main, the old 32 captures were 26 of 32: `seats`, `expired` and `blackout-slots` had fallen behind the game. The Officer's block now chooses in its own sheet, so `seats` and `expired` use the Hacker's Scan; a Blackout position now registers on the tap, with no check. Their states follow that now.
+- The new states on unmodified main: 1 of 9 (`move-largest` at 430 × 932, where A5 is clear of the bar anyway). See [Room scene 0.6.0's inputs](#room-scene-060s-inputs).
+
+**Result (17 November):** 32 of 32 captures pass, recorded on `e2640346` (room scene 0.5.1) with the source clean and the art from `64e55516`.
 - Against `e5b81698`'s record (0.5.0), 4 captures are the same byte for byte.
 - The other 28 differ only inside the room (its moving windows, the Hospital's fan and the crew's idle motion) and at the old header's clock (the harness's time).
 
@@ -177,8 +225,8 @@ Each has no unexpected policy report (only zod's known, caught eval probe), no f
 | --- | --- |
 | `room-a`, `room-b`, `command-room`, `hospital`, `jail` | Each room lit, as its occupant sees it. The windows' motion runs on today's pictures in all five. Room B shows its Windows control |
 | `blackout-lit`, `blackout-dark` | Room A is opened in the dark, which frames every place. A new window's lit seconds then frame the four people present, which differs from the dark-open frame. The dark keeps exactly that frame |
-| `blackout-slots` | The four fixed positions are offered in the dark, in the held frame. A tap on A2 reaches the controller's confirmation |
-| `seats` | The Officer's block offers Players 1–3 in Room A, and everyone else is dimmed. A tap on Player 2 reaches "Block movement — Player 2?" |
+| `blackout-slots` | The four fixed positions are offered in the dark, in the held frame. A tap on A2 registers it: the command names A2, and the scene marks it |
+| `seats` | The Hacker's Scan offers Players 1–3 in Room A, and everyone else is dimmed. A tap on Player 2 chooses them, and the scan asks for a faction |
 | `slots` | A move offers B5 in Room B. A tap reaches the confirmation for B5 |
 | `expired` | The phase runs out: the room stands dimmed, and the controller's withdrawn action takes the offers with it |
 | `reconnecting` | The model withholds the room. The scene keeps the last room, dimmed, with no control (sheet 45) |
@@ -187,6 +235,9 @@ Each has no unexpected policy report (only zod's known, caught eval probe), no f
 | `hospital` | The injured occupant's own view. The film's breathing patient stands in for the scene's figure, whose "You · Injured" tag stays |
 | `blocked` | "ATTACK BLOCKED" is drawn in the scene and lands on Crew 7, the person it names |
 | `hospital-films` | The Doctor's Rescue offers Crew 3 in the Hospital. The RESCUE tag and the monitor lie on that patient. The film's patient stands in for the scene's figure only; the tag and the offer's ring stay, and every film part is inside the scene |
+| `blocked-pill` | 0.6.0: the Officer has blocked Player 7. Sheet 21's "Blocked" pill is over their tag, centred and 8 px above it, clear of every tag, and the old badge is gone |
+| `move-largest` | 0.6.0, the Largest text: a move within Room A offers A5. Its square is 4 px clear of the move's bar and the "Other rooms on the Board" chip, and the tags are clear of both. Cancel takes both away, and the frame stays where it was |
+| `scan-largest` | 0.6.0, the Largest text: the Hacker's Scan from Room A offers Players 1–4 there and Player 7 in Room B ("Other rooms · 1"). Every offered square is 4 px clear of the bar and the chip, and Player 1's pill is clear of both. Where the pill meets another tag, and where it is from Player 1's own tag, are noted |
 
 ### Differences from the room scene's own captures
 
@@ -216,6 +267,8 @@ Each has no unexpected policy report (only zod's known, caught eval probe), no f
 
 ## Open
 
+- **For Rooms (3 December):** room scene 0.6.1, the pill placed with its own tag (see [Room scene 0.6.0's inputs](#room-scene-060s-inputs)). Rooms reviewed the comparison on 3 December and gives its acceptance in the PR, on its candidate commit.
+- **For Integration (3 December):** registering `render.mjs` and `room-scene-input.mjs` once the change is admitted.
 - **For the Lead:**
   - Room B's control;
   - the bands with today's art.
