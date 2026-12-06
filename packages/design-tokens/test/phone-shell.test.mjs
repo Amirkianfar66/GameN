@@ -130,7 +130,11 @@ test('its words are the pack\'s: the hero, the tabs, the bar and the two banners
   }
   for (const words of ['Show the whole board', 'Show my room', 'Your turn', 'Private talk', 'Match status', 'Settings', "'Promises'"]) assert.ok(ui.includes(words), words);
   const game = read('design/phone-ui/prototype/screens-game.mjs');
-  for (const words of [RECONNECTING.title, RECONNECTING.sub, `'${RECONNECTING.action}'`]) assert.ok(game.includes(words), `sheet 45: ${words}`);
+  for (const words of [RECONNECTING.title, `'${RECONNECTING.action}'`]) assert.ok(game.includes(words), `sheet 45: ${words}`);
+  // 0.3.9: the banner's line is the owner's of 29 November 2026, not sheet 45's. The pack stays frozen and still draws
+  // its own line, so the departure is exactly this one sentence.
+  assert.ok(game.includes('Controls return when the match is current'), 'sheet 45 as drawn keeps its line');
+  assert.equal(RECONNECTING.sub, 'Controls return when you are back online');
   // An eliminated player's banner (0.2.8): sheet 44's Eliminated frame, with the pack's eliminated icon and no action.
   assert.ok(read('design/phone-ui/prototype/screens-more.mjs').includes(`banner({ icon: 'eliminated', title: '${OUT.title}', sub: '${OUT.sub}' })`), 'sheet 44: the eliminated player\'s banner');
   assert.deepEqual(BANNER_KINDS, ['reconnecting', 'out']);
