@@ -1,6 +1,6 @@
 import { PlanetCommandSchema, PlanetCommandRequestSchema, PlanetDrawingSchema,foodTaskRevisionBody } from '@mothership/contracts';
 import type { PlanetCommand, PlanetCommandRequest, PlanetDrawing, PlanetOffer, PlanetPlayerView, SeatId,FoodTaskPublicView } from '@mothership/contracts';
-import { PLANET_ACTION_LABELS, ownPlanetWindows, planetConfirmation, planetIsPlayer, planetRolePresentation,planetPromiseTerms,planetPlayerNumberChoices,planetRegistrationText,planetHasPrivateOffers,planetHasPrivateFeedback,planetBoardLabel } from '@mothership/presentation';
+import { PLANET_ACTION_LABELS, ownPlanetWindows, planetConfirmation, planetIsPlayer, planetRolePresentation,planetPromiseTerms,planetPlayerNumberChoices,planetRegistrationText,planetHasPrivateOffers,planetHasPrivateFeedback,planetBoardLabel,planetHasFood } from '@mothership/presentation';
 import type { PlanetActionModel, PlanetCommandType, PlanetPanel, PlanetScreenModel, PlanetView } from '@mothership/presentation';
 import type { PlayerPorts } from '../ports.js';
 import { createServerClock } from '../clock/server-clock.js';
@@ -102,10 +102,17 @@ export function createPlanetController(transport:PlanetTransport,ports:PlayerPor
   const captain = !!p&&!dark&&p.abilities.captainCommands!==null&&p.offices.captainSeatId===p.self.seatId;
   if(p&&!dark){
    if(panel==='card'){
+    const available=canAct()?p.offers.filter(o=>phaseAllows(o.type)):[];
     privateArea.role=planetRolePresentation(p); privateArea.abilities=p.abilities;privateArea.knowledge={...p.knowledge,insiderSeatIds:[...p.knowledge.insiderSeatIds].sort()};
-    privateArea.resources={ordinaryWeapons:p.self.ordinaryWeapons,roleActionSpent:p.self.roleActionSpent,roleActionAvailable:canAct()&&p.offers.some(o=>roleCommands.has(o.type)&&phaseAllows(o.type)),movementSpent:p.self.movementSpent};
+    privateArea.resources={ordinaryWeapons:p.self.ordinaryWeapons,roleActionSpent:p.self.roleActionSpent,roleActionAvailable:available.some(o=>roleCommands.has(o.type)),movementSpent:p.self.movementSpent};
     privateArea.promiseQuota=p.promiseQuota;
-    privateArea.offers=canAct()?p.offers.filter(o=>['SUBMIT_CODE','ACTIVATE_SHIP_HACK','ENGINEER_SUPPRESS'].includes(o.type)&&phaseAllows(o.type)):[];
+    privateArea.offers=available.filter(o=>['SUBMIT_CODE','ACTIVATE_SHIP_HACK','ENGINEER_SUPPRESS'].includes(o.type));
+    if(planetHasFood(p.versions)){
+     privateArea.promises=p.promises.filter(promise=>promise.giverSeatId===p.self.seatId||promise.recipientSeatId===p.self.seatId);
+     privateArea.resources={...privateArea.resources,
+      roundRoleActionAvailable:available.some(({type})=>type!=='SUBMIT_CODE'&&roleCommands.has(type)),
+      movementAvailable:available.some(({type})=>type==='MOVE')};
+    }
    }
    if(panel==='actions'){
     privateArea.offers=canAct()?p.offers.filter(o=>phaseAllows(o.type)):[];

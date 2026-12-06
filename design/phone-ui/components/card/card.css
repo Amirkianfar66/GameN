@@ -47,3 +47,19 @@
 /* Hidden: the card's back alone, 240 px wide at most at 5 : 7 (the pack's card() sets it on its card back). */
 .ms-card-sheet[data-view="hidden"] .ms-card-fit { flex: none; display: block; padding: 0; }
 .ms-card-sheet[data-view="hidden"] .ms-card-host { max-width: 240px; height: auto; max-height: none; aspect-ratio: 5 / 7; margin: 0 auto; }
+
+/*
+ * 0.2.0: the unmapped trio's portraits (the owner, 6 December 2026, #390): in one row under its line, each with its
+ * seat number below, lined up with the line's words (the row's 14 px inset, 36 px icon and 12 px gap). The portraits
+ * are the kit's, 56 px; the number is the kit's seat number.
+ */
+.ms-card-sheet .ms-card-trio { display: flex; flex-wrap: wrap; gap: 18px; padding: 0 14px 12px 62px; }
+.ms-card-sheet .ms-card-trio-person { display: grid; justify-items: center; gap: 6px; }
+.ms-card-sheet .ms-card-trio .ms-k-pt { width: 56px; height: 56px; }
+
+/*
+ * 0.2.0: the Promise history. Each Promise is the Promises sheet's row (the partner's portrait, the kind, to or from
+ * whom and when, and the outcome's pill), with Frontend's exact terms under it in the row's second line's type and
+ * colour (the kit's .ms-k-row-sub), lined up with the row's words.
+ */
+.ms-card-sheet .ms-card-terms { margin: -4px 0 0; padding: 0 14px 10px 62px; overflow-wrap: anywhere; }

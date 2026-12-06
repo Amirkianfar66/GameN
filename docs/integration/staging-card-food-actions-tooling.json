@@ -1,0 +1,40 @@
+{
+  "schema": "mothership.staging-card-food-actions-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "ce65298461de3a9f3e6ecc1b5fa87d3f5ec5b89f93ffa1539f63476bf482cd9f",
+  "runtimeSource": "1fed247b330883c2b2c8298128e996267c660d1f",
+  "requiredFiles": {
+    "apps/game/hosted/planet/actions-input.mjs": "ae40e65835af0aac968e3c833dd379d1a0f6578a9cff362f4212a1e4c7dd4e16",
+    "apps/game/hosted/planet/app.mjs": "e8b335146da6fb6e70cff119e7fda2fde26e2bbff4b11025be3433c2fbc18d2b",
+    "apps/game/hosted/planet/card-details.mjs": "e563427e1e22381bd1dbe291fddf164688ccbcb5a6f2183924635bd924939c71",
+    "apps/game/hosted/planet/food-app.mjs": "8ac890ab42b0ecc74756bb5c1105bb39036a21da7070892239682450c35cbbee",
+    "apps/game/hosted/planet/food-render.mjs": "4a794c26068bc2f6ded1b3998007d58f7d89306ed2a425ab9d1a2060e99e4f3b",
+    "apps/game/hosted/planet/private-match-input.mjs": "b5a15f1a3182476dc387c0c8a621d70b9a0ffe8ffcff06c2a3546dd41104af21",
+    "apps/game/hosted/planet/render.mjs": "97e36c4565c2a8f396b657546eb67b5697cdb239365d182defa0fcf4903e419c",
+    "apps/game/src/planet/controller.ts": "12b62af0154d0ae0079f65c1ad458d1c91e4afff69c595e161b43469743f735b",
+    "packages/presentation/src/planet/model.ts": "effad442ffdcd39ccd58cc1a4ed49c48db82ee8871335122e4bbfe395582e2b3",
+    "scripts/match-phone-connection-source.mjs": "7d2483b9758e9bf5dc41d62760db88b62d306424865e8b39cd03ca3f395045ca",
+    "docs/integration/staging-card-food-actions-source.json": "24652b82cc0e834f9fdfae4d1469d2a831b01519ba2eac6f6e4cfc4bf2dd770f"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "7d2483b9758e9bf5dc41d62760db88b62d306424865e8b39cd03ca3f395045ca"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/actions-input.mjs": "ae40e65835af0aac968e3c833dd379d1a0f6578a9cff362f4212a1e4c7dd4e16",
+    "apps/game/hosted/planet/app.mjs": "e8b335146da6fb6e70cff119e7fda2fde26e2bbff4b11025be3433c2fbc18d2b",
+    "apps/game/hosted/planet/private-match-input.mjs": "b5a15f1a3182476dc387c0c8a621d70b9a0ffe8ffcff06c2a3546dd41104af21",
+    "apps/game/hosted/planet/render.mjs": "97e36c4565c2a8f396b657546eb67b5697cdb239365d182defa0fcf4903e419c"
+  },
+  "foodPorts": {
+    "apps/game/hosted/planet/food-app.mjs": {
+      "previousSha256": "01c1053bba7a745f9814cc44d61e72a10bd94e89e01f568be12a29c2ea36ea70",
+      "sha256": "8ac890ab42b0ecc74756bb5c1105bb39036a21da7070892239682450c35cbbee"
+    },
+    "apps/game/hosted/planet/food-render.mjs": {
+      "previousSha256": "36b6a9fccac72149a34df11a641bdc24e6126e02447d20833dd2ca48aebc50b4",
+      "sha256": "4a794c26068bc2f6ded1b3998007d58f7d89306ed2a425ab9d1a2060e99e4f3b"
+    }
+  }
+}

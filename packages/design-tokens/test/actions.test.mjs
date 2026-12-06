@@ -9,11 +9,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ACTIONS_DEFAULTS, ACTIONS_VERSION, ACTION_LOOKS, ACTION_WORDS, actionWords, actionsSheet, afterSheet, afterWords, blackoutBar, checkActionCheck, checkActions, checkAfterRegister,
-  checkOutcomeUnknown, checkPassNote, checkSheet, checkTargetList, moveBar, moveChip, movedToast, nextActionsInput, passSheet, passedToast, registeredToast, targetBar,
-  targetChip, targetListSheet, tileLine, unknownSheet,
+  ACTIONS_DEFAULTS, ACTIONS_VERSION, ACTION_LOOKS, ACTION_WORDS, FOOD_TASK_ICON, actionWords, actionsSheet, afterSheet, afterWords, blackoutBar, checkActionCheck, checkActions,
+  checkAfterRegister, checkOutcomeUnknown, checkPassNote, checkSheet, checkTargetList, foodTaskTile, moveBar, moveChip, movedToast, nextActionsInput, passSheet, passedToast,
+  registeredToast, targetBar, targetChip, targetListSheet, tileLine, unknownSheet,
 } from '../../../design/phone-ui/components/actions/actions.mjs';
 import { ICON_NAMES } from '../../../design/phone-ui/components/icons.mjs';
+import { iconPaintedSvg } from '../../../design/phone-ui/components/icon-paint.mjs';
 import { ACTIONS_STATES, PACK_FRAMES } from '../../../design/phone-ui/components/actions/preview/states.mjs';
 import { afterRegister } from '../../../design/phone-ui/prototype/screens-game.mjs';
 import { SELF, seatOf as packSeat } from '../../../design/phone-ui/prototype/fixtures.mjs';
@@ -60,15 +61,15 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
   }
   assert.deepEqual(packages, ['@mothership/contracts'], 'one package import, the game\'s own contracts (through the kit\'s crew-runtime.mjs)');
   for (const path of [`${COMPONENT}/actions.mjs`, `${COMPONENT}/actions.css`, 'design/phone-ui/components/play-parts/play-parts.mjs', 'design/phone-ui/components/play-parts/play-parts.css',
-    'design/phone-ui/components/kit/kit.mjs', 'design/phone-ui/components/kit/kit.css', 'design/phone-ui/components/icons.mjs']) {
+    'design/phone-ui/components/kit/kit.mjs', 'design/phone-ui/components/kit/kit.css', 'design/phone-ui/components/icons.mjs', 'design/phone-ui/components/icon-paint.mjs']) {
     assert.ok(local.includes(path), `${path} is in the graph`);
   }
-  assert.ok(!local.some(p => /\/(?:room-scene|phone-shell|vote|card|role-stage)\//.test(p)), 'no other component: Frontend mounts each part in the shell\'s sheet body');
+  assert.ok(!local.some(p => /\/(?:room-scene|phone-shell|vote|card|role-stage|food)\//.test(p)), 'no other component: Frontend mounts each part in the shell\'s sheet body, and opens the Food flow itself');
   for (const path of ['preview/index.html', 'preview/preview.css', 'preview/preview.mjs', 'preview/probe.mjs', 'preview/agree.mjs', 'preview/states.mjs']) {
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/actions-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(ACTIONS_VERSION, 'actions-0.2.6');
+  assert.equal(ACTIONS_VERSION, 'actions-0.3.0');
 });
 
 test('its styles reach nothing outside the component: every rule is under its root, weighs two classes, and places the kit\'s and the parts\' only inside its own', () => {
@@ -173,7 +174,7 @@ test('inputs: checked and normalized, an error for anything unknown; this viewer
   const once = checkActions(input);
   assert.equal(once.viewer, 4, 'the viewer\'s seat, as a number');
   assert.deepEqual(checkActions(once), once, 'checking a checked input changes nothing');
-  assert.deepEqual(Object.keys(ACTIONS_DEFAULTS).sort(), ['interactive', 'note', 'reducedMotion', 'round', 'status', 'tiles', 'turn', 'versions', 'viewer']);
+  assert.deepEqual(Object.keys(ACTIONS_DEFAULTS).sort(), ['foodTask', 'interactive', 'note', 'reducedMotion', 'round', 'status', 'tiles', 'turn', 'versions', 'viewer']);
   for (const [what, bad, pattern] of [['an unknown key', { colour: 'red' }, /Unknown input "colour"/], ['a type twice', { tiles: [{ type: 'MOVE' }, { type: 'MOVE' }] }, /lists MOVE twice/],
     ['an unknown type', { tiles: [{ type: 'FLY' }] }, /tiles\[0\]\.type is one of RESCUE/], ['an unknown state', { tiles: [{ type: 'MOVE', state: 'done' }] }, /state is available, selected, sending, registered, unavailable, spent/],
     ['a badge that is not a whole number', { tiles: [{ type: 'MOVE', badge: 1.5 }] }, /badge is a whole number/], ['an unknown turn', { turn: 'mine' }, /turn is own or other/],
@@ -234,6 +235,46 @@ test('inputs: checked and normalized, an error for anything unknown; this viewer
   }
 });
 
+test('0.3.0: the Food Task tile, after the role\'s tiles: Frontend\'s { enabled, reason }, its words, its privacy, and the gauge\'s icon, apart from Supply\'s', () => {
+  const input = { viewer: 'seat-4', turn: 'own', round: 3, tiles: [{ type: 'SUPPLY', state: 'available', note: 'Round 3 only' }], foodTask: { enabled: true } };
+  const once = checkActions(input);
+  assert.deepEqual(once.foodTask, { enabled: true, reason: null });
+  assert.deepEqual(checkActions(once), once, 'checking a checked input changes nothing');
+  assert.equal(checkActions({ ...input, foodTask: undefined }).foodTask, null, 'not given: no tile');
+  assert.deepEqual(checkActions({ ...input, foodTask: { enabled: false, reason: 'Not open in this phase' } }).foodTask, { enabled: false, reason: 'Not open in this phase' });
+  assert.deepEqual(checkActions({ ...input, foodTask: { enabled: false, reason: '' } }).foodTask, { enabled: false, reason: null }, 'an empty reason is none');
+  assert.equal(checkActions({ ...input, foodTask: { enabled: true, reason: 'x' } }).foodTask.reason, null, 'open: no reason kept');
+  for (const [what, bad, pattern] of [['not a record', true, /foodTask is \{ enabled, reason \}, or null/], ['no enabled', {}, /foodTask is \{ enabled, reason \}, or null/],
+    ['enabled as words', { enabled: 'yes' }, /foodTask is \{ enabled, reason \}, or null/], ['a reason that is not text', { enabled: false, reason: 3 }, /foodTask\.reason is text, or null/]]) {
+    assert.throws(() => checkActions({ ...input, foodTask: bad }), pattern, what);
+  }
+  // Not a command: no type is the Food Task, and Supply keeps its own tile, icon and words.
+  assert.throws(() => checkActions({ ...input, tiles: [{ type: 'FOOD_TASK' }] }), /tiles\[0\]\.type is one of RESCUE/);
+  assert.deepEqual([ACTION_LOOKS.SUPPLY.icon, ACTION_LOOKS.SUPPLY.tile], ['supply', 'Supply']);
+  // This viewer's own: dropped while concealed and for a new viewer; the same viewer keeps it.
+  assert.equal(nextActionsInput(once, { status: 'concealed' }).foodTask, null);
+  assert.equal(nextActionsInput(nextActionsInput(once, { status: 'concealed' }), { status: 'live' }).foodTask, null, 'not back by itself');
+  assert.equal(nextActionsInput(once, { viewer: 'seat-7' }).foodTask, null);
+  assert.deepEqual(nextActionsInput(once, { viewer: 4 }).foodTask, { enabled: true, reason: null });
+  // Its tile: "Food Task"; open, no line; not open, the server's reason or "Not available now" (T3), and no tap.
+  assert.equal(ACTION_WORDS.foodTask, 'Food Task');
+  const tile = foodTask => { const { art, ...rest } = foodTaskTile(foodTask); return rest; };
+  assert.deepEqual(tile({ enabled: true, reason: null }), { name: 'Food Task', state: 'available', note: null, intent: 'food-task', value: 'food-task' });
+  assert.deepEqual(tile({ enabled: false, reason: 'Not open in this phase' }), { name: 'Food Task', state: 'unavailable', note: 'Not open in this phase', intent: 'food-task', value: 'food-task' });
+  assert.equal(tile({ enabled: false, reason: null }).note, ACTION_WORDS.notAvailable);
+  // Its icon (#390, the Lead): the shared family's food mark, the one the top bar's gauge draws, which is the supply
+  // drawing filled; painted by the family's painter. No icon is drawn for it, and it is not Supply's open drawing.
+  assert.deepEqual(FOOD_TASK_ICON, { name: 'supply', form: 'filled' });
+  assert.ok(ICON_NAMES.includes(FOOD_TASK_ICON.name));
+  assert.match(read('design/phone-ui/components/food/food-gauge.mjs'), /ic\('supply',\{filled:true\}\)/, 'the gauge draws the supply drawing filled');
+  const art = foodTaskTile({ enabled: true }).art;
+  assert.equal(art, iconPaintedSvg('supply', { className: 'ms-k-paint', id: 'ms-ac-food', open: false }), 'the family\'s painted supply, filled');
+  assert.notEqual(art, iconPaintedSvg('supply', { className: 'ms-k-paint', id: 'ms-ac-food', open: true }), 'not the open drawing Supply\'s tile paints');
+  // Its styles place it as a painted tile's icon, with the kit's own treatments and no colour of its own.
+  const css = read(`${COMPONENT}/actions.css`).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(css, /\.ms-actions \.ms-ac-tiles \.ms-ac-food \.ms-k-tile-art \{ width: 46px; height: 46px;/);
+});
+
 test('every preview state is a valid input of its part, and every compared pack frame has its state', () => {
   const kinds = new Set();
   for (const [key, state] of Object.entries(ACTIONS_STATES)) {
@@ -242,7 +283,7 @@ test('every preview state is a valid input of its part, and every compared pack 
     assert.doesNotThrow(() => CHECKS[state.part.kind]({ viewer: 'seat-4', ...state.part.input }), key);
   }
   assert.deepEqual([...kinds].sort(), Object.keys(CHECKS).sort(), 'every part has a preview state');
-  assert.equal(Object.keys(ACTIONS_STATES).length, 63, '61, and the refusal at both sizes and at the Largest text (0.2.5, R2)');
+  assert.equal(Object.keys(ACTIONS_STATES).length, 68, '61, the refusal at both sizes and at the Largest text (0.2.5, R2), and the Food Task\'s five (0.3.0)');
   // The preview shows what a player sees (0.2.6; the Lead, 2 December 2026): a refused command says the words the
   // Lead ruled, alone, and a registration after a reload the game's; no state's refusal or headline names the server.
   const words = key => ACTIONS_STATES[key].part.input;
@@ -431,7 +472,7 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   assert.match(csp, /default-src 'none'/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 117, 'every state at both phone sizes, the small phone\'s and the text sizes\' at their own');
+  assert.equal(captures.length, 127, 'every state at both phone sizes, the small phone\'s and the text sizes\' at their own');
   for (const [key, c] of captures) {
     assert.ok(c.ok && c.drawn, `${key} passed and drew what its state asks`);
     assert.deepEqual(c.mismatched, [], `${key}: nothing differs from what its state asks`);
@@ -446,13 +487,25 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
     assert.ok(run.ok && run.checks.length > 0 && run.checks.every(c => c.ok), `probe ${mode}: every check passed`);
     assert.deepEqual(run.problems, [], `probe ${mode}: no page problem`);
   }
-  assert.deepEqual(record.probe.full.checks.map(c => c.id), ['tiles', 'refused', 't3', 'list', 'check', 'after', 'words', 'footer', 'unknown', 'move', 'inputs', 'private', 'focus', 'text', 'dispose', 'motion']);
+  assert.deepEqual(record.probe.full.checks.map(c => c.id), ['tiles', 'refused', 't3', 'food', 'list', 'check', 'after', 'words', 'footer', 'unknown', 'move', 'inputs', 'private', 'focus', 'text', 'dispose', 'motion']);
   assert.deepEqual(record.probe['device-reduced'].checks.map(c => c.id), ['motion'], 'with the device\'s Reduce motion, the motion check');
   const agree = record.agree;
   assert.ok(agree.ok, 'the agreement with the pack');
   assert.deepEqual(agree.problems, [], 'agreement: no page problem');
   assert.equal(agree.checks.length, 31, 'every compared frame');
   for (const c of agree.checks) assert.ok(c.ok, `${c.id} agrees with the pack`);
+  // 0.3.0: kit 0.9.0's look (the owner, 19 November 2026: painted icons with nothing behind them, one 46 px size, no
+  // cell frame), read through the kit's own list (kit/preview/look-0-9-0.mjs) as Promises, Panels and Windows read it:
+  // only in the tiles' frames and the three checks whose head is an icon, and only for these reasons.
+  const look090 = agree.checks.filter(c => Object.keys(c.detail.look090 ?? {}).length).map(c => c.id.match(/^agree: ([\w-]+)/)[1]);
+  assert.deepEqual(look090, ['tiles-doctor', 'tiles-hacker', 'tiles-undercover-other', 'tiles-spent', 'tiles-doctor-other', 'check-blackout', 'check-clone', 'check-suppress', 'small-tiles', 'large-tiles']);
+  assert.deepEqual([...new Set(agree.checks.flatMap(c => Object.keys(c.detail.look090 ?? {})))].sort(), [
+    'An Actions cell has no frame: its icon and words stand on the sheet',
+    'The head is as tall as its 46 px icon, so what follows it sits higher and the sheet is shorter',
+    'The head\'s icon is the painted line drawing at 46 px with nothing behind it, where the pack has a 64 px tile',
+    'The head\'s words sit beside a 46 px icon',
+    'The icon has no tile behind it',
+  ]);
   // 0.2.6 (CD4, the Lead's ruling of 1 December 2026, approved by the owner on 2 December): exactly three amendments of the
   // pack's After Register words, each recorded with its reason; no other word of the pack is amended.
   const cd4 = agree.checks.flatMap(c => (c.detail.departures ?? []).filter(d => /CD4/.test(d)).map(d => `${c.id.match(/^agree: ([\w-]+)/)[1]}: ${d.split(':')[0]}`));
@@ -486,6 +539,19 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   // As drawn too (0.2.6): no recorded refusal or headline names the server; the refusals are the player's words.
   for (const [key, c] of Object.entries(record.captures)) assert.doesNotMatch(`${c.error ?? ''}|${c.headline ?? ''}`, /server/i, key);
   assert.deepEqual(['check-error', 'move-error'].map(k => at(k).error), ['That was not accepted.', 'That was not accepted.']);
+  // 0.3.0 (#390), as drawn at both sizes: the Food Task last in the same grid, its icon the gauge's filled supply at 46 px,
+  // drawn apart from Supply's; open on either turn; not open with the server's reason or "Not available now"; none elsewhere.
+  for (const size of ['390x844', '430x932']) {
+    const c = key => record.captures[`${size}/${key}`];
+    for (const key of ['tiles-food', 'tiles-food-other', 'tiles-food-off', 'tiles-food-t3', 'tiles-supplier-food']) {
+      const f = c(key).food;
+      assert.ok(f && f.last && f.sameGrid && f.art && f.size[0] === 46 && f.size[1] === 46 && f.name === 'Food Task', `${size} ${key}: the Food Task, last in the grid, its icon at 46 px`);
+    }
+    assert.deepEqual(['tiles-food', 'tiles-food-other', 'tiles-food-off', 'tiles-food-t3'].map(k => [c(k).food.line, c(k).food.refused]),
+      [[null, false], [null, false], ['Not open in this phase', true], ['Not available now', true]]);
+    assert.equal(c('tiles-supplier-food').food.apartFromSupply, true, `${size}: the Supplier's Supply and the Food Task drawn apart`);
+    assert.equal(c('tiles-doctor').food, null, `${size}: none when not given`);
+  }
   // The pack's room shows its own control on 27.3's third frame: the room scene's, named, not compared here.
   assert.deepEqual(agree.checks.find(c => c.id.startsWith('agree: passed')).detail.notCompared, ['chip "Window · Hospital": the room\'s own control, the room scene\'s (#261)']);
 });

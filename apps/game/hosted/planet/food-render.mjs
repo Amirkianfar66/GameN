@@ -15,7 +15,7 @@ import './food-host.css';
 
 /** The native Food surface. It consumes one own-seat controller, public identity
  * and the same-response ordinary board. No review navigation or Task simulator. */
-export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},musicControl=null,timing=null,exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
+export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},musicControl=null,timing=null,exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0}),showGameActions=false}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const ui=createFoodUi(document,{portrait:(character,{size=36,alt=''})=>{
   const node=document.createElement('span');node.className='pt food-portrait';node.style.width=`${size}px`;node.style.height=`${size}px`;
@@ -195,7 +195,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   if(signature===lastStructure)return;lastStructure=signature;
   const focus=document.activeElement?.id,scroll=frame.querySelector('.sheet-body')?.scrollTop??0;
   const flowKey=JSON.stringify([screen,model.view?.invitation?.requestId,model.view?.invitation?.state,model.feedback?.receipt?.status==='rejected'?model.feedback.receipt.requestClosure?.state:null]);
-  const header=frame.querySelector(':scope > .tb');replace(frame,header,chrome?tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',go:{switch:'food:switch',actions:'food:tasks',card:'food:card',panels:'food:panels'}}):null);
+  const header=frame.querySelector(':scope > .tb');replace(frame,header,chrome?tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',go:{switch:'food:switch',actions:showGameActions?'food:actions':'food:tasks',card:'food:card',panels:'food:panels'}}):null);
   const top=header?.offsetHeight??bars().top,nodes=flow(top,tight);frame.append(...nodes);
   const away=model.view?.step?.kind==='AWAY';if(away&&!screen&&!nodes.length)frame.append(h('div.fs-banner',{style:{top:`${top+44}px`}},banner({icon:'supply',title:'Two players are away on the Food Supply Task',sub:'The board shows who. They come back when its time is up; the Task shows on their phones only.'})));
   if(!screen&&!nodes.length&&!away&&stockToast)frame.append(h('div.fs-banner',{style:{top:`${top+44}px`}},toast(stockToast,stockToastIcon)));

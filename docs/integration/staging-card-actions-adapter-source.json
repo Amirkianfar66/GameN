@@ -1,0 +1,46 @@
+{
+  "schema": "mothership.staging-card-actions-adapter-source/1",
+  "parentSha256": "31320a739d07ec9d7df781b59efa93c9a5d14602012d4a83c4f07ffe8d1416f5",
+  "runtimeSource": "8913a85fa343fa4fde125e0fe1638273c97f277e",
+  "files": {
+    "apps/game/hosted/planet/actions-input.mjs": {
+      "sha256": "f385b8748521dc24f2d1106ad15595dd3d252da14b134180ea96cc46a91351a7",
+      "bytes": 31748,
+      "previous": {
+        "sha256": "ae40e65835af0aac968e3c833dd379d1a0f6578a9cff362f4212a1e4c7dd4e16",
+        "bytes": 31736,
+        "path": "docs/integration/match-phone-predecessors/ae40e65835af0aac968e3c833dd379d1a0f6578a9cff362f4212a1e4c7dd4e16"
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/actions-input.mjs": {
+      "sha256": "f385b8748521dc24f2d1106ad15595dd3d252da14b134180ea96cc46a91351a7",
+      "bytes": 31748,
+      "previous": {
+        "sha256": "ae40e65835af0aac968e3c833dd379d1a0f6578a9cff362f4212a1e4c7dd4e16",
+        "bytes": 31736,
+        "path": "docs/integration/match-phone-predecessors/ae40e65835af0aac968e3c833dd379d1a0f6578a9cff362f4212a1e4c7dd4e16"
+      }
+    },
+    "apps/game/hosted/planet/card-details.mjs": {
+      "sha256": "7c88934dc69c29559c10353fcd33de60369c4ff7e062785834358231d53c4f9d",
+      "bytes": 2429,
+      "previous": {
+        "sha256": "e563427e1e22381bd1dbe291fddf164688ccbcb5a6f2183924635bd924939c71",
+        "bytes": 2605,
+        "path": "docs/integration/match-phone-predecessors/e563427e1e22381bd1dbe291fddf164688ccbcb5a6f2183924635bd924939c71"
+      }
+    },
+    "apps/game/hosted/planet/private-match-input.mjs": {
+      "sha256": "b5bdbc6ff900b5697246c9d399d047c85006a9b161ef09a5563b684b1c57c506",
+      "bytes": 10124,
+      "previous": {
+        "sha256": "b5a15f1a3182476dc387c0c8a621d70b9a0ffe8ffcff06c2a3546dd41104af21",
+        "bytes": 9961,
+        "path": "docs/integration/match-phone-predecessors/b5a15f1a3182476dc387c0c8a621d70b9a0ffe8ffcff06c2a3546dd41104af21"
+      }
+    }
+  }
+}

@@ -43,6 +43,12 @@ export const MUSIC_CONTINUITY_SOURCE = 'docs/integration/staging-music-continuit
 const MUSIC_CONTINUITY_SHA256 = '883f130e85a641e47f5a23f2f96fe828fca4344480037da38b6f22246ef2decf';
 export const FOOD_PAINT_SOURCE = 'docs/integration/staging-food-input-paint-source.json';
 const FOOD_PAINT_SHA256 = 'a1c393296fa184386ecf9b53dc459e5f31349059fa3a81976d419ba2e3a8c227';
+export const CARD_FOOD_SOURCE = 'docs/integration/staging-card-food-actions-source.json';
+const CARD_FOOD_SHA256 = '24652b82cc0e834f9fdfae4d1469d2a831b01519ba2eac6f6e4cfc4bf2dd770f';
+export const CARD_ACTIONS_COMPONENTS_SOURCE = 'docs/integration/staging-card-actions-components-source.json';
+const CARD_ACTIONS_COMPONENTS_SHA256 = '31320a739d07ec9d7df781b59efa93c9a5d14602012d4a83c4f07ffe8d1416f5';
+export const CARD_ACTIONS_ADAPTER_SOURCE = 'docs/integration/staging-card-actions-adapter-source.json';
+const CARD_ACTIONS_ADAPTER_SHA256 = 'aa68b07dba111bbd8db1af7874d8a510636ce8f6406e48761a55fff430f67374';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -209,6 +215,21 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, MUSIC_CONTINUITY_SOURCE), 'Food input and painting require the current staging audio release');
       applySourceSupplement(root, record, FOOD_PAINT_SOURCE, FOOD_PAINT_SHA256,
         'mothership.staging-food-input-paint-source/1', MUSIC_CONTINUITY_SHA256);
+    }
+    if (exists(root, CARD_FOOD_SOURCE)) {
+      check(exists(root, FOOD_PAINT_SOURCE), 'Card and Food Task navigation require the staging Food input release');
+      applySourceSupplement(root, record, CARD_FOOD_SOURCE, CARD_FOOD_SHA256,
+        'mothership.staging-card-food-actions-source/1', FOOD_PAINT_SHA256);
+    }
+    if (exists(root, CARD_ACTIONS_COMPONENTS_SOURCE)) {
+      check(exists(root, CARD_FOOD_SOURCE), 'The reviewed Card and Actions components require the registered Card and Food navigation');
+      applySourceSupplement(root, record, CARD_ACTIONS_COMPONENTS_SOURCE, CARD_ACTIONS_COMPONENTS_SHA256,
+        'mothership.staging-card-actions-components-source/1', CARD_FOOD_SHA256);
+    }
+    if (exists(root, CARD_ACTIONS_ADAPTER_SOURCE)) {
+      check(exists(root, CARD_ACTIONS_COMPONENTS_SOURCE), 'The integrated Card and Actions adapter requires the reviewed components');
+      applySourceSupplement(root, record, CARD_ACTIONS_ADAPTER_SOURCE, CARD_ACTIONS_ADAPTER_SHA256,
+        'mothership.staging-card-actions-adapter-source/1', CARD_ACTIONS_COMPONENTS_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

@@ -20,6 +20,18 @@
 /* ── The tiles (sheet 28: screens.css .tiles; the turn head is the kit's section head) ── */
 .ms-actions .ms-ac-tiles-wrap { container: ms-ac-tiles / inline-size; }
 .ms-actions .ms-ac-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+/*
+ * 0.3.0, the Food Task tile (#390): its icon is the family's supply drawing in the filled form the top bar's food gauge
+ * draws, painted by the family's painter and given as the tile's art (actions.mjs FOOD_TASK_ICON). It sits as every
+ * painted tile's icon does (kit.css, 0.9.0): 46 px, nothing behind it and no plate under the tile; greyed when it
+ * cannot be pressed; pressed, a little smaller. Only its place and the kit's own treatments: no colour of its own.
+ */
+.ms-actions .ms-ac-tiles .ms-ac-food.ms-k-tile { background: none; box-shadow: none; }
+.ms-actions .ms-ac-tiles .ms-ac-food .ms-k-tile-art { width: 46px; height: 46px; flex: none; }
+.ms-actions .ms-ac-tiles .ms-ac-food .ms-k-tile-art .ms-k-paint { display: block; width: 100%; height: 100%; overflow: visible; }
+.ms-actions .ms-ac-tiles .ms-ac-food[data-state="unavailable"] .ms-k-tile-art { opacity: 1; filter: none; }
+.ms-actions .ms-ac-tiles .ms-ac-food[data-state="unavailable"] .ms-k-tile-art .ms-k-paint { filter: grayscale(1) brightness(1.25); opacity: 0.85; }
+.ms-actions .ms-ac-tiles .ms-ac-food:active .ms-k-tile-art { transform: scale(0.92); }
 
 /*
  * With less room (the Lead's L3): the tiles stay three to a row at Large (150 %, sheet 53) and on 320 × 568
@@ -37,6 +49,7 @@
     grid-template-areas: "icon . ." "icon name badge" "icon note note" "icon mark mark" "icon . ."; column-gap: 12px; row-gap: 0; align-items: center;
     min-height: 62px; padding: 8px 12px 8px 8px; text-align: left; }
   .ms-actions .ms-ac-tiles .ms-k-tile-icon { grid-area: icon; align-self: center; }
+  .ms-actions .ms-ac-tiles .ms-ac-food .ms-k-tile-art { grid-area: icon; align-self: center; }
   .ms-actions .ms-ac-tiles .ms-k-tile-name { grid-area: name; min-width: 0; overflow-wrap: anywhere; }
   .ms-actions .ms-ac-tiles .ms-k-tile-note { grid-area: note; min-width: 0; margin-top: 2px; overflow-wrap: anywhere; }
   .ms-actions .ms-ac-tiles .ms-k-tile-badge { grid-area: badge; position: static; justify-self: end; }

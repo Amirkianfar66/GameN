@@ -1,0 +1,19 @@
+{
+  "schema": "mothership.staging-card-actions-components-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "6bb6865dc9f345fc45e3ddb89be0438c526eb0ba130caa7b4f764638978108d8",
+  "runtimeSource": "654c960c4d283c5a75b0332df29c67fb81a1c572",
+  "requiredFiles": {
+    "design/phone-ui/components/card/card.mjs": "395a3496d7f2175ea0aaa8fc6794b453997e0d259f0e6f3d61a14ca8ae0d4b60",
+    "design/phone-ui/components/card/card.css": "432612166cb3ffd137ec2a08851113900179c38ffa9d1fc2aa7f080f5fe690ea",
+    "design/phone-ui/components/actions/actions.mjs": "fc31b7c75ff91789afe312906af1d94169f7646ea49a3b9a0833c1ebb544c250",
+    "design/phone-ui/components/actions/actions.css": "ed8f6346fe2e36f51743809f2b5fe5cd6a07d2157f193c8aa7d1b473f450652b",
+    "scripts/match-phone-connection-source.mjs": "13c3b860c622d987400379eb039b3cb0a72c240f31ede15082b27d8266ad9964",
+    "docs/integration/staging-card-actions-components-source.json": "31320a739d07ec9d7df781b59efa93c9a5d14602012d4a83c4f07ffe8d1416f5"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "13c3b860c622d987400379eb039b3cb0a72c240f31ede15082b27d8266ad9964"
+    }
+  }
+}

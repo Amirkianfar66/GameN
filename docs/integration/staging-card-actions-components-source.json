@@ -1,0 +1,68 @@
+{
+  "schema": "mothership.staging-card-actions-components-source/1",
+  "parentSha256": "24652b82cc0e834f9fdfae4d1469d2a831b01519ba2eac6f6e4cfc4bf2dd770f",
+  "integrationBase": "cd7cc2903d9c0b54275926ab22e8072721ca0a75",
+  "runtimeSource": "654c960c4d283c5a75b0332df29c67fb81a1c572",
+  "componentAcceptance": "https://github.com/Amirkianfar66/GameN/pull/395#issuecomment-7459961529",
+  "files": {},
+  "inputs": {
+    "design/phone-ui/components/card/card.mjs": {
+      "sha256": "395a3496d7f2175ea0aaa8fc6794b453997e0d259f0e6f3d61a14ca8ae0d4b60",
+      "bytes": 30635,
+      "previous": {
+        "sha256": "43734b073b1a7102b68c36d281a6a6fb670c641a1ad7db9c50efe744568a238f",
+        "bytes": 17292,
+        "path": "docs/integration/match-phone-predecessors/43734b073b1a7102b68c36d281a6a6fb670c641a1ad7db9c50efe744568a238f"
+      }
+    },
+    "design/phone-ui/components/card/card.css": {
+      "sha256": "432612166cb3ffd137ec2a08851113900179c38ffa9d1fc2aa7f080f5fe690ea",
+      "bytes": 4475,
+      "previous": {
+        "sha256": "a7ee621653255a4fdce8925614cfe08cefdcd48d8e627d074a3bd8d743ddecfb",
+        "bytes": 3496,
+        "path": "docs/integration/match-phone-predecessors/a7ee621653255a4fdce8925614cfe08cefdcd48d8e627d074a3bd8d743ddecfb"
+      }
+    },
+    "design/phone-ui/components/actions/actions.mjs": {
+      "sha256": "fc31b7c75ff91789afe312906af1d94169f7646ea49a3b9a0833c1ebb544c250",
+      "bytes": 61644,
+      "previous": {
+        "sha256": "fb01c5444de9a1fa94aa32a023af11e58f8a050f4492e919952d85494cb44b40",
+        "bytes": 58261,
+        "path": "docs/integration/match-phone-predecessors/fb01c5444de9a1fa94aa32a023af11e58f8a050f4492e919952d85494cb44b40"
+      }
+    },
+    "design/phone-ui/components/actions/actions.css": {
+      "sha256": "ed8f6346fe2e36f51743809f2b5fe5cd6a07d2157f193c8aa7d1b473f450652b",
+      "bytes": 5935,
+      "previous": {
+        "sha256": "94e667ecb2a0ddfc682e23b212b2871facf94335c22cf59e95461a06df1a7f20",
+        "bytes": 4709,
+        "path": "docs/integration/match-phone-predecessors/94e667ecb2a0ddfc682e23b212b2871facf94335c22cf59e95461a06df1a7f20"
+      }
+    }
+  },
+  "reviewedVisualInputs": {
+    "design/phone-ui/components/card/card.mjs": {
+      "release": "card-sheet-0.2.0",
+      "pullRequest": 395,
+      "commit": "654c960c4d283c5a75b0332df29c67fb81a1c572"
+    },
+    "design/phone-ui/components/card/card.css": {
+      "release": "card-sheet-0.2.0",
+      "pullRequest": 395,
+      "commit": "654c960c4d283c5a75b0332df29c67fb81a1c572"
+    },
+    "design/phone-ui/components/actions/actions.mjs": {
+      "release": "actions-0.3.0",
+      "pullRequest": 395,
+      "commit": "654c960c4d283c5a75b0332df29c67fb81a1c572"
+    },
+    "design/phone-ui/components/actions/actions.css": {
+      "release": "actions-0.3.0",
+      "pullRequest": 395,
+      "commit": "654c960c4d283c5a75b0332df29c67fb81a1c572"
+    }
+  }
+}
