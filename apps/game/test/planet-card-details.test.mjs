@@ -88,9 +88,11 @@ test('both directions and each current outcome remain readable with empty starti
  const r = await openCard(view);
  const model = r.read(), rows = cardPromiseHistory(model);
  assert.deepEqual(model.privateArea.knowledge,{insiderSeatIds:[],knownUndercoverSeatId:null,scanResults:[]});
+ assert.deepEqual(rows.map(row=>row.id),['expired','refused','pending','mine-in','mine-out']);
+ assert.deepEqual(model.privateArea.promises.map(p=>p.id),view.promises.map(p=>p.id));
  assert.deepEqual(rows.map(({direction,partner,kind,round,offer,status})=>[direction,partner.seat,kind,round,offer,status]),[
-  ['given',3,'MEET_B',6,'accepted','Pending'],['received',4,'MEET_B',6,'accepted','Condition not met'],
-  ['received',2,'MEET_B',6,'offered',null],['given',8,'MEET_B',6,'declined',null],['received',5,'MEET_B',6,'expired',null],
+  ['received',5,'MEET_B',6,'expired',null],['given',8,'MEET_B',6,'declined',null],['received',2,'MEET_B',6,'offered',null],
+  ['received',4,'MEET_B',6,'accepted','Condition not met'],['given',3,'MEET_B',6,'accepted','Pending'],
  ]);
  const connected = privateMatchPart(model,opts).input;
  if (historySupported) {
@@ -98,19 +100,19 @@ test('both directions and each current outcome remain readable with empty starti
   assert.deepEqual(checked.promises,rows);
   assert.equal(card.knowledgeRows(checked.knowledge).empty,true);
   const shown = card.promiseRows(checked.promises);
-  assert.deepEqual(shown.map(row=>row.pill.text),['Pending','Condition not met','Offered','Declined','Expired']);
-  assert.match(shown[0].sub,/^To Crew 3/);
-  assert.match(shown[1].sub,/^From Crew 4/);
+  assert.deepEqual(shown.map(row=>row.pill.text),['Expired','Declined','Offered','Condition not met','Pending']);
+  assert.match(shown.at(-1).sub,/^To Crew 3/);
+  assert.match(shown.at(-2).sub,/^From Crew 4/);
  } else assert.equal(connected.promises,undefined);
- assert.deepEqual(rows[1].partner,{seat:4,character:'c6',name:'Crew 4'});
- assert.deepEqual(rows.map(row=>row.terms),view.promises.map(planetPromiseTerms));
+ assert.deepEqual(rows.find(row=>row.id==='mine-in').partner,{seat:4,character:'c6',name:'Crew 4'});
+ assert.deepEqual(rows.map(row=>row.terms),view.promises.toReversed().map(planetPromiseTerms));
  assert.deepEqual(model.privateArea.offers,[]);
  assert.equal(r.sent.length,0);
  const updated = structuredClone(view);
  updated.viewRevision++;
  updated.promises[0].status = 'Fulfilled';
  r.push(updated);
- assert.equal(cardPromiseHistory(r.read())[0].status,'Fulfilled');
+ assert.equal(cardPromiseHistory(r.read()).at(-1).status,'Fulfilled');
  r.controller.dismiss();
  assert.deepEqual(cardPromiseHistory(r.read()),[]);
  r.controller.openPanel('card');

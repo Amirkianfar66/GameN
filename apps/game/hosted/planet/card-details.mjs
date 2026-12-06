@@ -31,7 +31,8 @@ export function cardPromiseHistory(model) {
    round: promise.round,
   });
  }
- return rows;
+ // Offers enter the ledger in registration order, including offers made in the same round.
+ return rows.reverse();
 }
 
 export function cardResourceDetails(model) {
