@@ -52,7 +52,12 @@ const TILES = {
   sending: [T('RESCUE', 'sending', '2 injections', { badge: 2 }), MOVE, TALK, SHOOT],
   // Q3: no empty position anywhere, so the server offers no MOVE and gives no reason: "Not available now", and no bar.
   moveNone: [T('RESCUE', 'available', '2 injections', { badge: 2 }), T('MOVE', 'unavailable', null), TALK, SHOOT],
+  // 0.3.0: the Supplier's (the pack's roleTiles(): "Supply", "Round 3 only"), for the Food Task beside Supply.
+  supplier: [T('SUPPLY', 'available', 'Round 3 only'), MOVE, TALK, SHOOT],
 };
+/** 0.3.0 (#390): the Food Task's input. Its reason when not open is the server's: this one only stands in for it. */
+const FOOD_OPEN = Object.freeze({ enabled: true });
+const FOOD_REASON = 'Not open in this phase';
 const OTHER_NOTE = 'Move works on any turn, once a round. The rest wait for your turn.';
 
 // ── The check's facts (screens-game.mjs actions() ACT), as Frontend's copy would pass them (B7) ──
@@ -276,6 +281,14 @@ export const ACTIONS_STATES = Object.freeze({
   'largest-move': { ...moveState('Largest text · Move within the room', '56-like'), sizes: ['320x568'], text: 200 },
   'largest-blackout': { ...blackoutState('Largest text · “Position A3 fixed”', '56-like', { fixed: 'A3', seconds: 6 }), sizes: ['320x568'], text: 200 },
   'largest-move-check': { ...moveCheckState('Largest text · Move’s check', '56-like', MOVE_A), sizes: ['320x568'], text: 200 },
+  // 0.3.0 (#390): the Food Task tile after the role's tiles, in the same grid, on "Your turn" and on "Not your turn"
+  // (where it is open, it opens there too); not open, with the server's reason or with none (T3); and the Supplier,
+  // whose Supply keeps its own tile beside it. Panels have no Food entry (Frontend's).
+  'tiles-food': tilesState('Food Task · your turn', '28·#390', 'Doctor', TILES.doctor, { extra: { foodTask: FOOD_OPEN } }),
+  'tiles-food-other': tilesState('Food Task · not your turn, still open', '28·#390', 'Doctor', TILES.doctorOther, { own: false, extra: { foodTask: FOOD_OPEN } }),
+  'tiles-food-off': tilesState('Food Task · not open, the server’s reason', '28·#390', 'Doctor', TILES.doctor, { extra: { foodTask: { enabled: false, reason: FOOD_REASON } } }),
+  'tiles-food-t3': tilesState('Food Task · not open, no reason given (T3)', '28·#390', 'Doctor', TILES.doctor, { extra: { foodTask: { enabled: false } } }),
+  'tiles-supplier-food': tilesState('The Supplier · Supply and the Food Task', '28·#390', 'Supplier', TILES.supplier, { extra: { foodTask: FOOD_OPEN } }),
 });
 
 /** The pack's frame each state is compared with (sheets/catalog.mjs), where the pack draws it, and its size and text. */

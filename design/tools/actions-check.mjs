@@ -43,7 +43,7 @@ const checkOf = (who, footer, more = {}) => ({ part: 'check', sheet: 'Check and 
 const afterOf = (sheet, stamp, headline, more = {}) => ({ part: 'after', sheet, stamp, headline, footer: 'Done', ...more });
 /** What each state must draw, from its fixture (preview/states.mjs): the pack's words, written out here. */
 const EXPECT = {
-  'tiles-doctor': tilesOf(DOCTOR, { head: 'Your turn|Round 3', lines: '2 injections|Once a round|Once a match|From Round 4' }),
+  'tiles-doctor': tilesOf(DOCTOR, { head: 'Your turn|Round 3', lines: '2 injections|Once a round|Once a match|From Round 4', food: null }),
   'tiles-hacker': tilesOf('SCAN:available,SUBMIT_CODE:available,ACTIVATE_SHIP_HACK:unavailable,MOVE:available,REQUEST_HACK:available,REGISTER_SHOT:unavailable'),
   'tiles-undercover-other': tilesOf('PROTECT:unavailable,MOVE:available,REQUEST_HACK:unavailable,REGISTER_SHOT:unavailable',
     { head: 'Not your turn|Round 3', note: 'Move works on any turn, once a round. The rest wait for your turn.' }),
@@ -64,12 +64,13 @@ const EXPECT = {
   'check-suppress': checkOf('Suppress navigation|Only you see this', 'Cancel|Suppress navigation', { facts: 3 }),
   'check-supply': checkOf('Supply Ava and Gus|Players 1 and 7', 'Cancel|Register Supply', { facts: 2, portraits: 2, whoJoined: true }),
   'check-shiphack': checkOf('Hack Spaceship|Only you see this', 'Cancel|Hack Spaceship', { facts: 2 }),
-  'check-error': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'The server did not accept Rescue. Check the target, then register again.', whoJoined: true }),
-  // A refusal (0.2.5, R2): Frontend's words, the check kept open with Register off, the words last in the part and
+  // A refused command's words are the player's (0.2.6; the Lead, 2 December 2026): "That was not accepted.", alone.
+  'check-error': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'That was not accepted.', whoJoined: true }),
+  // A refusal (0.2.5, R2): the game's words, the check kept open with Register off, the words last in the part and
   // starting in view; whole at both sizes. At the Largest text on the smallest phone their end may be a scroll away
   // (errorWhole recorded): the owner accepted the note as drawn there (18 November); the shell's 0.3.3 gives it room.
-  'check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'The server did not allow that command.', registerOff: true, errorLast: true, errorStarts: true, errorWhole: true, whoJoined: true }),
-  'largest-check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'The server did not allow that command.', registerOff: true, errorLast: true, errorStarts: true, whoJoined: true }),
+  'check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'That was not accepted.', registerOff: true, errorLast: true, errorStarts: true, errorWhole: true, whoJoined: true }),
+  'largest-check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'That was not accepted.', registerOff: true, errorLast: true, errorStarts: true, whoJoined: true }),
   'after-rescue': afterOf('Rescue', 'REGISTERED', 'Rescue of Eli registered.', { steps: 2 }),
   'after-rescue-ava': afterOf('Rescue', 'REGISTERED', 'Rescue of Ava registered.', { steps: 2 }),
   'after-protect': afterOf('Grant Protection', 'REGISTERED', 'Protection for Gus registered.', { steps: 3 }),
@@ -79,7 +80,7 @@ const EXPECT = {
   'after-talk': afterOf('Private talk', 'ACCEPTED', 'Private talk with Ava accepted.', { steps: 3 }),
   'after-clone': afterOf('Clone', 'ACTIVE', 'Clone active.', { steps: 2 }),
   'after-suppress': afterOf('Suppress navigation', 'CAPTURED', 'Navigation suppressed.', { steps: 2, people: 3 }),
-  'after-reload': afterOf('Rescue', 'REGISTERED', 'The server accepted your action.', { steps: 0 }),
+  'after-reload': afterOf('Rescue', 'REGISTERED', 'Registered. Waiting for the game to confirm.', { steps: 0 }),
   unknown: { part: 'unknown', sheet: 'Outcome unknown', notice: 'Rescue Eli was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
   'unknown-blackout': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Request Blackout was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
   'unknown-panel': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Panel request was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
@@ -88,6 +89,17 @@ const EXPECT = {
   'unknown-position': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Position A3 was sent, but no answer came back.', footer: 'Retry the same|Check receipt', lighting: 'dark', dark: true },
   pass: { part: 'pass', sheet: 'Pass your turn?', sub: 'The turn goes to Eli · Player 5', subJoined: true, note: 'Your move stays open on the other turns this round.', footer: 'Cancel|Pass' },
   stale: tilesOf(DOCTOR, { banner: 'Connection lost', refused: true }),
+  // 0.3.0 (#390): the Food Task, last in the same grid, with the gauge's filled supply as its 46 px icon.
+  'tiles-food': tilesOf(`${DOCTOR},food-task:available`, { head: 'Your turn|Round 3', lines: '2 injections|Once a round|Once a match|From Round 4|',
+    food: { index: 4, last: true, sameGrid: true, art: true, size: [46, 46], name: 'Food Task', line: null, refused: false, apartFromSupply: null } }),
+  'tiles-food-other': tilesOf('RESCUE:unavailable,MOVE:available,REQUEST_HACK:unavailable,REGISTER_SHOT:unavailable,food-task:available', { head: 'Not your turn|Round 3',
+    food: { index: 4, last: true, sameGrid: true, art: true, size: [46, 46], name: 'Food Task', line: null, refused: false, apartFromSupply: null } }),
+  'tiles-food-off': tilesOf(`${DOCTOR},food-task:unavailable`, {
+    food: { index: 4, last: true, sameGrid: true, art: true, size: [46, 46], name: 'Food Task', line: 'Not open in this phase', refused: true, apartFromSupply: null } }),
+  'tiles-food-t3': tilesOf(`${DOCTOR},food-task:unavailable`, {
+    food: { index: 4, last: true, sameGrid: true, art: true, size: [46, 46], name: 'Food Task', line: 'Not available now', refused: true, apartFromSupply: null } }),
+  'tiles-supplier-food': tilesOf('SUPPLY:available,MOVE:available,REQUEST_HACK:available,REGISTER_SHOT:unavailable,food-task:available', { lines: 'Round 3 only|Once a round|Once a match|From Round 4|',
+    food: { index: 4, last: true, sameGrid: true, art: true, size: [46, 46], name: 'Food Task', line: null, refused: false, apartFromSupply: true } }),
   concealed: { concealed: true },
   'small-tiles': tilesOf(DOCTOR, { perRow: 3 }),
   'large-tiles': tilesOf(DOCTOR, { perRow: 3 }),
@@ -104,7 +116,7 @@ const EXPECT = {
   'move-check': checkOf('Move to A5|Room A', 'Cancel|Register move', { facts: 1, slots: 'A5*', target: null }),
   'move-check-board': checkOf('Move to B4|Room B', 'Cancel|Register move', { facts: 1, board: true }),
   'move-sending': checkOf('Move to A5|Room A', 'Cancel|Registering…', { facts: 1, slots: 'A5*' }),
-  'move-error': checkOf('Move to A5|Room A', 'Cancel|Register move', { facts: 1, error: 'The server did not accept the move. Choose a position again.' }),
+  'move-error': checkOf('Move to A5|Room A', 'Cancel|Register move', { facts: 1, error: 'That was not accepted.' }),
   'move-unknown': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Move to A5 was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
   'move-moved': { part: null, sheet: null, target: null, toast: 'Moved to A5' },
   // The Disabler's position during a Blackout (sheet 30). `dark`: the dark room hides its people, so no crew is
@@ -176,6 +188,16 @@ try {
           footer: all('.ms-ps-sheet-foot .ms-k-btn').map(b => b.textContent.replace(/\\s+/g, ' ').trim()).join('|') || null,
           head: root?.querySelector('.ms-k-section-head') ? [t(root.querySelector('.ms-k-section-title')), t(root.querySelector('.ms-k-section-aside'))].join('|') : null,
           tiles: tiles.map(n => n.dataset.value + ':' + n.dataset.state).join(',') || null,
+          // 0.3.0: the Food Task tile: its place, its icon (the gauge's filled supply, 46 px), and that it draws apart
+          // from Supply's open one; its words, and whether a tap is refused.
+          food: (() => {
+            const f = q('.ms-actions .ms-ac-food');
+            if (!f) return null;
+            const art = f.querySelector('.ms-k-tile-art .ms-k-paint'), box = art?.getBoundingClientRect(), supply = q('.ms-actions [data-value="SUPPLY"] .ms-k-paint');
+            return { index: tiles.indexOf(f), last: tiles.at(-1) === f, sameGrid: f.parentElement === tiles[0]?.parentElement, art: !!art,
+              size: box ? [Math.round(box.width), Math.round(box.height)] : null, name: t(f.querySelector('.ms-k-tile-name')), line: t(f.querySelector('.ms-k-tile-note')),
+              refused: f.getAttribute('aria-disabled') === 'true', apartFromSupply: supply ? supply.innerHTML !== art?.innerHTML : null };
+          })(),
           lines: tiles.map(n => t(n.querySelector('.ms-k-tile-note'))).join('|') || null,
           mark: t(q('.ms-actions .ms-k-tile-stamp:not([hidden])')),
           perRow: tiles.length ? tiles.filter(n => top(n) === top(tiles[0])).length : null,
@@ -225,7 +247,8 @@ try {
       const leaked = PRIVATE.filter(w => seen.page.includes(w));
       const mismatched = want.concealed
         ? (seen.part !== null && seen.status !== 'concealed') || seen.sheet !== null || leaked.length || seen.figures !== 0 ? ['concealed'] : []
-        : Object.entries(want).filter(([key, value]) => (key === 'offered' ? seen.offered < value : seen[key] !== value)).map(([key]) => key);
+        : Object.entries(want).filter(([key, value]) => (key === 'offered' ? seen.offered < value
+          : value !== null && typeof value === 'object' ? JSON.stringify(seen[key]) !== JSON.stringify(value) : seen[key] !== value)).map(([key]) => key);
       const drawn = mismatched.length === 0 && (want.concealed || onBoard || (dark && seen.figures === 0) || seen.figures > 0);
       const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && drawn;
       if (!ok) failed += 1;
