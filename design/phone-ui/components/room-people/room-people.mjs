@@ -35,19 +35,20 @@ export const ROOM_PEOPLE_VERSION = 'room-people-0.2.0';
 
 /**
  * Where the module can paint, for each place a painted view draws, in that view's plate pixels (1024 × 1536):
- * [x0, y0, x1, y1], clipped to the plate. Room B's are measured (design/tools/room-people-reach.mjs; its record is
- * review/reach.json). Room A's, until the module draws Room A, are each place's layer square from the scene's place,
- * with room below the feet for the floor shadow; Room A's drawing must stay inside them.
+ * [x0, y0, x1, y1], clipped to the plate. Both rooms' are measured on this module's drawing
+ * (design/tools/room-people-reach.mjs; its record is review/reach.json): the measured union, outward to whole pixels
+ * and 2 px more. Room A's lie inside the bound they replace, each place's layer square with room below the feet for
+ * the floor shadow, which the Rooms builder's front parts (version 2) were cut by.
  */
 const freezeAll = o => Object.freeze(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? Object.freeze(v) : freezeAll(v)])));
 const REACH = freezeAll({
-  // Room A: the bound from the scene's places (the Rooms builder's Room A scene files at #335's 670c6f12).
+  // Room A: measured at the three phones, with the places and frames of the Rooms builder's Room A scene files.
   'room-a': {
-    A: { A2: [601, 636, 1024, 1230], A3: [271, 636, 734, 1228], A5: [0, 582, 620, 1536] },
-    B: { A1: [303, 638, 754, 1214], A4: [0, 586, 661, 1536], A5: [596, 632, 1024, 1257] },
-    C: { A1: [605, 638, 1024, 1219], A2: [0, 587, 609, 1536], A4: [268, 636, 734, 1230] },
-    D: { A1: [0, 577, 652, 1536], A3: [589, 630, 1024, 1269], A5: [267, 636, 733, 1230] },
-    E: { A2: [243, 639, 689, 1208], A3: [0, 596, 589, 1499], A4: [575, 638, 1024, 1220] },
+    A: { A2: [754, 687, 933, 1087], A3: [384, 689, 584, 1086], A5: [24, 846, 397, 1447] },
+    B: { A1: [435, 743, 606, 1097], A4: [21, 693, 397, 1328], A5: [766, 829, 947, 1126] },
+    C: { A1: [751, 745, 945, 1083], A2: [76, 672, 368, 1390], A4: [379, 687, 594, 1087] },
+    D: { A1: [38, 769, 395, 1431], A3: [747, 687, 1024, 1116], A5: [394, 816, 591, 1107] },
+    E: { A2: [367, 688, 553, 1072], A3: [10, 689, 340, 1388], A4: [727, 687, 916, 1087] },
   },
   // Room B: measured at the three phones.
   'room-b': {

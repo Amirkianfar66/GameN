@@ -370,8 +370,15 @@ test('the reach: each room\'s boxes hold every pixel measured at the three phone
       const box = roomPeopleReach('room-a', view, place).box;
       assert.deepEqual(Object.keys(entry.measured).sort(), ['390x844', '402x742', '430x932', 'union']);
       for (const [size, measured] of Object.entries(entry.measured)) assert.ok(inside(clip(measured), box), `room-a ${view} ${place} ${size}`);
-      // Room A's boxes are still the bound; its measured boxes, each inside it, replace it next.
-      assert.deepEqual(box, bound, `room-a ${view} ${place}: the bound`);
+      // The measured union, outward to whole pixels and 2 px more. The record keeps it to 0.01 px, so an edge within
+      // 0.005 px of a whole pixel may have been on either side of it when the box was made.
+      const u = clip(entry.measured.union);
+      const low = v => [Math.floor(v - 0.005) - 2, Math.floor(v + 0.005) - 2].map(e => Math.max(0, e));
+      const high = (v, end) => [Math.ceil(v - 0.005) + 2, Math.ceil(v + 0.005) + 2].map(e => Math.min(end, e));
+      const want = [low(u[0]), low(u[1]), high(u[2], PLATE[2]), high(u[3], PLATE[3])];
+      assert.ok(box.every((b, i) => want[i].includes(b)), `room-a ${view} ${place}: the measured union, outward and 2 px more: ${box} for ${u}`);
+      // Inside the bound it replaces, which the Rooms builder's front parts, version 2, were cut by.
+      assert.ok(inside(box, bound), `room-a ${view} ${place}: inside the bound it replaces`);
     }
   }
 });

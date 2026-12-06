@@ -38,8 +38,8 @@ Agreed with the Rooms builder and the Lead on 6 December 2026 (the Lead at 18:31
 - **What the box holds.** The union, over all nine characters at the place, of every pixel the module paints there: the figure through its idle cycle (and its work, in Room A's views A and D), its floor shadow, and each drawn health state. Injured stands as Healthy, and someone eliminated is not drawn. It covers 390 × 844, 402 × 742 and 430 × 932.
 - **There is no brace in it.** A braced figure moves by the scene's `{ dx, dy }`. The scene adds its own allowance for that, `ceil(2 × camera.across ÷ 390)` plate pixels a side, then its 16 px.
 - **Room B's boxes are measured.** The reach tool mounts the module in a browser at the three phones, with the scene's own frame for each (`paintedFrame`). It puts each of the nine at each place in turn and samples the idle cycle at 16 moments of the ship's clock. Each layer is drawn again at 3 device pixels a CSS pixel, over a window wider than the layer, and every painted pixel is counted. A box is the measured union, outward to whole pixels and 2 px more, clipped to the plate.
-- **Room A is measured too (0.2.0),** the same way, with the places and frames of the Rooms builder's Room A scene files at #335's `670c6f12`, at each phone. Room A's people work in views A and D, with moments as short as 250 ms (Mira's arms on the way down, Echo's wire coming out). So Room A is sampled every 100 ms through its longest work cycle, Mira's 11.2 s: 113 moments. Room B keeps the 16 moments it was measured with.
-- **Room A's boxes are still the bound:** each place's layer square, with room below the feet for the floor shadow (300 units across centred on the feet, 273 units above them and 110 below). Every box measured in either room is inside its place's square. Room A's measured boxes replace the bound next.
+- **Room A's boxes are measured too (0.2.0),** the same way, with the places and frames of the Rooms builder's Room A scene files at #335's `670c6f12`, at each phone. Room A's people work in views A and D, with moments as short as 250 ms (Mira's arms on the way down, Echo's wire coming out). So Room A is sampled every 100 ms through its longest work cycle, Mira's 11.2 s: 113 moments. Room B keeps the 16 moments it was measured with.
+- **The bound they replace still holds in both rooms.** Each place's layer square, with room below the feet for the floor shadow (300 units across centred on the feet, 273 units above them and 110 below), holds every measured box. Each of Room A's boxes is inside that bound, the one the Rooms builder's front parts, version 2 (#406), were cut by. Room A's boxes were the bound in this version's first commit, `ca4bbcf0`.
 - **The record** is [`review/reach.json`](../../../design/phone-ui/components/room-people/review/reach.json): 186 of 186 checks, over 107,514 layers measured at the three phones (Room B 15,984, Room A 91,530), with no painted pixel at the edge of the window drawn. Each view is measured on a page of its own. Injured's markup is Healthy's in every layer, and every measured box is inside its place's box at every phone.
 - **The test** pins the boxes to the record and the record to this module file's sha256. Any change to the module needs the reach measured again, and the Rooms builder's guard fails if a box grows.
 
@@ -55,15 +55,15 @@ The boxes, `x0, y0, x1, y1` in each view's plate pixels; — where the view does
 | D | 66, 675, 600, 1473 | — | 755, 673, 965, 1223 | — | 405, 687, 660, 1148 |
 | E | — | 289, 742, 473, 1065 | 47, 646, 530, 1536 | 739, 734, 968, 1126 | — |
 
-**Room A** (the bound, until its measured boxes are pinned)
+**Room A** (measured)
 
 | View | A1 | A2 | A3 | A4 | A5 |
 | --- | --- | --- | --- | --- | --- |
-| A | — | 601, 636, 1024, 1230 | 271, 636, 734, 1228 | — | 0, 582, 620, 1536 |
-| B | 303, 638, 754, 1214 | — | — | 0, 586, 661, 1536 | 596, 632, 1024, 1257 |
-| C | 605, 638, 1024, 1219 | 0, 587, 609, 1536 | — | 268, 636, 734, 1230 | — |
-| D | 0, 577, 652, 1536 | — | 589, 630, 1024, 1269 | — | 267, 636, 733, 1230 |
-| E | — | 243, 639, 689, 1208 | 0, 596, 589, 1499 | 575, 638, 1024, 1220 | — |
+| A | — | 754, 687, 933, 1087 | 384, 689, 584, 1086 | — | 24, 846, 397, 1447 |
+| B | 435, 743, 606, 1097 | — | — | 21, 693, 397, 1328 | 766, 829, 947, 1126 |
+| C | 751, 745, 945, 1083 | 76, 672, 368, 1390 | — | 379, 687, 594, 1087 | — |
+| D | 38, 769, 395, 1431 | — | 747, 687, 1024, 1116 | — | 394, 816, 591, 1107 |
+| E | — | 367, 688, 553, 1072 | 10, 689, 340, 1388 | 727, 687, 916, 1087 | — |
 
 ## Inputs
 
