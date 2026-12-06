@@ -64,12 +64,13 @@ const EXPECT = {
   'check-suppress': checkOf('Suppress navigation|Only you see this', 'Cancel|Suppress navigation', { facts: 3 }),
   'check-supply': checkOf('Supply Ava and Gus|Players 1 and 7', 'Cancel|Register Supply', { facts: 2, portraits: 2, whoJoined: true }),
   'check-shiphack': checkOf('Hack Spaceship|Only you see this', 'Cancel|Hack Spaceship', { facts: 2 }),
-  'check-error': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'The server did not accept Rescue. Check the target, then register again.', whoJoined: true }),
-  // A refusal (0.2.5, R2): Frontend's words, the check kept open with Register off, the words last in the part and
+  // A refused command's words are the player's (0.2.6; the Lead, 2 December 2026): "That was not accepted.", alone.
+  'check-error': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'That was not accepted.', whoJoined: true }),
+  // A refusal (0.2.5, R2): the game's words, the check kept open with Register off, the words last in the part and
   // starting in view; whole at both sizes. At the Largest text on the smallest phone their end may be a scroll away
   // (errorWhole recorded): the owner accepted the note as drawn there (18 November); the shell's 0.3.3 gives it room.
-  'check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'The server did not allow that command.', registerOff: true, errorLast: true, errorStarts: true, errorWhole: true, whoJoined: true }),
-  'largest-check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'The server did not allow that command.', registerOff: true, errorLast: true, errorStarts: true, whoJoined: true }),
+  'check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'That was not accepted.', registerOff: true, errorLast: true, errorStarts: true, errorWhole: true, whoJoined: true }),
+  'largest-check-refused': checkOf('Rescue Eli|Player 5 · Hospital', 'Cancel|Register Rescue', { facts: 3, error: 'That was not accepted.', registerOff: true, errorLast: true, errorStarts: true, whoJoined: true }),
   'after-rescue': afterOf('Rescue', 'REGISTERED', 'Rescue of Eli registered.', { steps: 2 }),
   'after-rescue-ava': afterOf('Rescue', 'REGISTERED', 'Rescue of Ava registered.', { steps: 2 }),
   'after-protect': afterOf('Grant Protection', 'REGISTERED', 'Protection for Gus registered.', { steps: 3 }),
@@ -79,7 +80,7 @@ const EXPECT = {
   'after-talk': afterOf('Private talk', 'ACCEPTED', 'Private talk with Ava accepted.', { steps: 3 }),
   'after-clone': afterOf('Clone', 'ACTIVE', 'Clone active.', { steps: 2 }),
   'after-suppress': afterOf('Suppress navigation', 'CAPTURED', 'Navigation suppressed.', { steps: 2, people: 3 }),
-  'after-reload': afterOf('Rescue', 'REGISTERED', 'The server accepted your action.', { steps: 0 }),
+  'after-reload': afterOf('Rescue', 'REGISTERED', 'Registered. Waiting for the game to confirm.', { steps: 0 }),
   unknown: { part: 'unknown', sheet: 'Outcome unknown', notice: 'Rescue Eli was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
   'unknown-blackout': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Request Blackout was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
   'unknown-panel': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Panel request was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
@@ -104,7 +105,7 @@ const EXPECT = {
   'move-check': checkOf('Move to A5|Room A', 'Cancel|Register move', { facts: 1, slots: 'A5*', target: null }),
   'move-check-board': checkOf('Move to B4|Room B', 'Cancel|Register move', { facts: 1, board: true }),
   'move-sending': checkOf('Move to A5|Room A', 'Cancel|Registering…', { facts: 1, slots: 'A5*' }),
-  'move-error': checkOf('Move to A5|Room A', 'Cancel|Register move', { facts: 1, error: 'The server did not accept the move. Choose a position again.' }),
+  'move-error': checkOf('Move to A5|Room A', 'Cancel|Register move', { facts: 1, error: 'That was not accepted.' }),
   'move-unknown': { part: 'unknown', sheet: 'Outcome unknown', notice: 'Move to A5 was sent, but no answer came back.', footer: 'Retry the same|Check receipt' },
   'move-moved': { part: null, sheet: null, target: null, toast: 'Moved to A5' },
   // The Disabler's position during a Blackout (sheet 30). `dark`: the dark room hides its people, so no crew is

@@ -16,6 +16,7 @@ import { MORE_SCREENS } from '../../../prototype/screens-more.mjs';
 import { mountPhoneShell } from '../../phone-shell/phone-shell.mjs';
 import { mountPart } from './preview.mjs';
 import { PACK_FRAMES } from './states.mjs';
+import { splitLook090 } from '../../kit/preview/look-0-9-0.mjs';
 
 const TOLERANCE = 0.5;
 const SCREENS = { ...GAME_SCREENS, ...MORE_SCREENS };
@@ -223,8 +224,10 @@ export async function runActionsAgreement({ sizes, inputsFor }) {
     compareBox('notice', box(bodyA, noticeA), box(bodyB, noticeB));
     compareBox('notice icon', box(noticeA, noticeA?.querySelector('.big-icon .ic')), box(noticeB, noticeB?.querySelector('.ms-k-notice-icon .ms-k-ic')));
     [...(noticeA?.querySelectorAll('p') ?? [])].forEach((p, i) => compareBox(`notice line ${i + 1}`, box(noticeA, p), box(noticeB, noticeB?.querySelectorAll('p')[i] ?? null)));
-    checks.push({ id: `agree: ${c.state} (${c.frame}${c.size !== '390x844' ? ` at ${c.size}` : ''}${c.text ? ` at ${c.text}% text` : ''})`, ok: differences.length === 0,
-      detail: { differences, ...(notCompared.length ? { notCompared } : {}), ...(departures.length ? { departures } : {}) } });
+    // Kit 0.9.0's look (the owner's departure, named in kit/preview/look-0-9-0.mjs) passes; every other difference fails.
+    const split = splitLook090(differences);
+    checks.push({ id: `agree: ${c.state} (${c.frame}${c.size !== '390x844' ? ` at ${c.size}` : ''}${c.text ? ` at ${c.text}% text` : ''})`, ok: split.kept.length === 0,
+      detail: { differences: split.kept, look090: split.look, ...(notCompared.length ? { notCompared } : {}), ...(departures.length ? { departures } : {}) } });
     part?.dispose();
     shell.dispose();
     pack.remove();
