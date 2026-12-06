@@ -9,8 +9,10 @@
 //             same picture as a new mount at that moment; stale holds where it stands; Reduce motion holds the pose
 //   down      update({ slots: null }) takes everything down; new slots draw it again; dispose() leaves nothing
 //   private   concealed, nothing is drawn and nothing kept: the status alone brings nobody back
-//   people    eliminated fades out and is gone; injured stands; a stand-in goes and comes back at once; the recoil
-//             moves one figure and back; another character at a place; one person a place; only the view's places
+//   people    eliminated fades out and is gone; injured stands; a stand-in goes at once; anyone else arriving while
+//             a film runs still fades in; the person a film gives back appears at once, at full opacity, with nothing
+//             fading; the recoil moves one figure and back; another character at a place; one person a place; only
+//             the view's places
 // With the device's Reduce motion (a check emulates it), everyone is held at the pose: then nothing runs, by design.
 
 import { mountRoomScene } from '../../room-scene/room-scene.mjs';
@@ -97,10 +99,24 @@ export async function runRoomPeopleProbe() {
   check('people', 'eliminated: fades, then is not drawn', fading.includes('c3') && who() === 'c1,c7', `${fading} → ${who()}`);
   p.update({ people: toPeople(CAST).map(q => (q.seat === 3 ? { ...q, health: 'Injured' } : q)) }); await fades();
   check('people', 'injured: drawn standing', who() === 'c1,c3,c7');
+  const layersOf = id => layers().filter(svg => svg.getAttribute('data-rb-person') === id);
+  const opacities = id => layersOf(id).map(svg => `${svg.getAttribute('data-rb-layer')}:${getComputedStyle(svg).opacity}`).join(',');
+  const restC1 = opacities('c1');
   p.update({ standIns: [5] });
   check('people', 'a stand-in: no figure, at once', who() === 'c3,c7');
+  // Someone else arriving while a film runs still fades in, as everyone arriving does.
+  p.update({ people: toPeople(CAST).filter(q => q.seat !== 3) }); await fades();
+  p.update({ people: toPeople(CAST) });
+  const arriving = layersOf('c3');
+  check('people', 'someone else arriving while a film runs: fades in', arriving.length > 0 && arriving.every(svg => svg.getAnimations().length > 0),
+    arriving.map(svg => svg.getAnimations().length).join(','));
+  await fades();
+  // The film over: the person it gives back appears at once, at full opacity, with nothing fading.
   p.update({ standIns: [] });
-  check('people', 'the stand-in over: drawn again at once', who() === 'c1,c3,c7');
+  const given = layersOf('c1');
+  check('people', 'the stand-in over: given back at once, at full opacity, nothing fading',
+    who() === 'c1,c3,c7' && given.length > 0 && given.every(svg => svg.getAnimations().length === 0) && opacities('c1') === restC1,
+    `${opacities('c1')} (at rest before the film: ${restC1})`);
   const leftOf = id => parseFloat(host.querySelector(`svg[data-rb-person="${id}"][data-rb-layer="figure"]`).style.left);
   const l0 = leftOf('c7');
   p.update({ brace: { seat: 2, dx: 6, dy: 0 } }); const l1 = leftOf('c7');

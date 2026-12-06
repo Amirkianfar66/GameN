@@ -13,7 +13,8 @@
 // draws again over nearer furniture in `front`. Someone eliminated is not drawn; someone injured keeps the standing
 // pose (the scene's tag reads "· Out" or "· Injured"). A stand-in's figure is not drawn; a braced figure moves by
 // { dx, dy }. The motion is a pure function of the ship's clock, so every phone shows the same moment, and a person
-// arriving or leaving fades for 80 ms (opacity only).
+// arriving or leaving fades for 80 ms (opacity only). A film taking a person over, or giving them back, is at once:
+// that is decided per seat, so anyone else arriving while a film runs still fades.
 //
 // The ported files under room-b-people/, room-b-views/ and room-b-visit/ are #335's byte for byte, except the lines
 // sources.json lists; the game's crew and scene drawing are imported from apps/game/hosted/, where they live.
@@ -40,9 +41,10 @@ export const ROOM_PEOPLE_DEFAULTS = Object.freeze({
   frame: null,
   // The painted view drawn, 'A' to 'E' (layout().frame.view), the held Blackout view included.
   view: null,
-  // The view's places, { [place]: { crew, pose, feet, head, headR, unit, press, side } } in plate px, as
-  // room-views-room-b.mjs gives them (views[view].places): the viewer's own place is left out, so the viewer is
-  // never drawn. Only the people at these places are drawn.
+  // The places the drawn view shows, as the scene gives them: { [place]: { crew, pose, feet, head, headR, unit, press,
+  // side } } in plate px, as room-views-room-b.mjs gives them (views[view].places). In the viewer's own view, the
+  // viewer's place is not among them. When an explicit view shows it, the viewer is drawn there like anyone else.
+  // Only the people at these places are drawn.
   places: null,
   // Who is where: [{ seat, character, place, health }], public facts only: the people standing at one of `places`.
   people: Object.freeze([]),
@@ -224,6 +226,8 @@ export function mountRoomPeople(input = {}) {
   // Who is drawn, by seat: { place, character, handle, layers, feet, unit, fade }. Leaving: fading out, then gone.
   const drawn = new Map();
   const leaving = new Set();
+  // The seats a film stood in for at the previous render: a seat given back by a film appears at once.
+  let lastStandIns = new Set();
 
   const drawable = () => state.slots !== null && state.frame !== null && state.view !== null && state.places !== null && state.status !== 'concealed';
   const anyLayer = () => { for (const entry of drawn.values()) return entry.layers[0]; return null; };
@@ -312,6 +316,8 @@ export function mountRoomPeople(input = {}) {
   }
 
   function render() {
+    const wasStandIn = lastStandIns;
+    lastStandIns = new Set(state.standIns.map(String));
     if (!drawable()) { takeDown(); return; }
     const key = JSON.stringify([state.view, state.frame, state.places]);
     const rebuilt = geometry === null || key !== geometry.key || state.slots !== geometry.slots;
@@ -340,7 +346,8 @@ export function mountRoomPeople(input = {}) {
       if (!entry) continue;
       drawn.set(seat, entry);
       show(entry, t);
-      if (!rebuilt && !state.standIns.length) fade(entry, 0, 1);
+      // Anyone arriving fades in, also while a film runs; a person a film gives back appears at once.
+      if (!rebuilt && !wasStandIn.has(seat)) fade(entry, 0, 1);
     }
     // The recoil moves the braced figure, with what it leaves on the deck; everyone else stands at their place.
     for (const [seat, entry] of drawn) {
