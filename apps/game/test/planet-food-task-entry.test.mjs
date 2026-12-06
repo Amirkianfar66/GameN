@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {actionsHandlers,actionsPart,foodTaskTile,foodTaskViewReady} from '../hosted/planet/actions-input.mjs';
+import * as actions from '../../../design/phone-ui/components/actions/actions.mjs';
+import {actionsHandlers,actionsPart,foodTaskTile,foodTaskViewReady,supportsFoodTaskTile} from '../hosted/planet/actions-input.mjs';
 
 const food = {stock:{doses:2},step:{kind:'AWAY',awaySeatIds:['seat-2','seat-3']}};
 const base = {
@@ -14,10 +15,18 @@ const taskFor = model => foodTaskTile(model,true,true);
 test('the Food Task navigation is available out of turn and independent of Supply',()=>{
  const foodTask = taskFor(base);
  const {input} = actionsPart(base,{frame,foodTask});
- assert.deepEqual(input.foodTask,{enabled:true,reason:null});
+ if (supportsFoodTaskTile) {
+  assert.deepEqual(input.foodTask,{enabled:true,reason:null});
+  const tile = actions.foodTaskTile(input.foodTask);
+  assert.equal(tile.intent,'food-task');
+  assert.equal(tile.name,'Food Task');
+  assert.equal(tile.state,'available');
+ } else assert.equal(input.foodTask,undefined);
  assert.equal(input.turn,'other');
  assert.equal(input.tiles.filter(tile=>tile.type==='SUPPLY').length,1);
- assert.equal(Object.hasOwn(actionsPart(base,{frame}).input,'foodTask'),false);
+ const withoutFood = actionsPart(base,{frame}).input;
+ const updated = actions.nextActionsInput(actions.checkActions(input),withoutFood);
+ assert.equal(updated.foodTask,supportsFoodTaskTile?null:undefined);
  assert.deepEqual(base.food.step.awaySeatIds,['seat-2','seat-3']);
  const calls = [];
  const handlers = actionsHandlers({model:()=>base,begin:type=>calls.push(type),openFoodTask:()=>calls.push('open'),foodTaskFor:taskFor});
@@ -50,7 +59,12 @@ test('the tile and its callback wait for the same current own-seat Food view',()
  let model = base,scoped = {visible:true,fresh:true,view:null},opened = 0;
  const foodTaskFor = current => foodTaskTile(current,true,foodTaskViewReady(current,scoped));
  const handlers = actionsHandlers({model:()=>model,openFoodTask:()=>opened++,foodTaskFor});
- const enabled = () => actionsPart(model,{frame,foodTask:foodTaskFor(model)}).input.foodTask.enabled;
+ const enabled = () => {
+  const offered = foodTaskFor(model);
+  const {input} = actionsPart(model,{frame,foodTask:offered});
+  assert.deepEqual(input.foodTask,supportsFoodTaskTile ? offered : undefined);
+  return offered.enabled;
+ };
  assert.equal(enabled(),false);
  handlers.onFoodTask();
 

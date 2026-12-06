@@ -20,15 +20,15 @@ export function cardPromiseHistory(model) {
   if (!given && promise.recipientSeatId !== model.ownSeatId) continue;
   const partnerId = given ? promise.recipientSeatId : promise.giverSeatId;
   const seat = seatNumber(partnerId), identity = model.identities.find(person => person.seatId === partnerId);
-  const outcome = promise.offerStatus === 'accepted' ? promise.status
-   : promise.offerStatus === 'declined' ? 'Declined'
-   : promise.offerStatus === 'expired' ? 'Expired' : 'Offered';
   rows.push({
    id: promise.id,
    direction: given ? 'given' : 'received',
    partner: {seat, name: identity?.displayName || `Player ${seat}`, character: identity?.characterId ?? null},
+   kind: promise.kind,
    terms: planetPromiseTerms(promise),
-   outcome,
+   offer: promise.offerStatus,
+   status: promise.accepted ? promise.status : null,
+   round: promise.round,
   });
  }
  return rows;
@@ -38,21 +38,19 @@ export function cardResourceDetails(model) {
  const {resources, abilities, promiseQuota} = model.privateArea ?? {};
  if (resources?.roundRoleActionAvailable === undefined || resources.movementAvailable === undefined) return null;
  const usage = (kind, spent, available) => ({
-  kind, value: `${Number(spent)}/1 used`, period: 'This round',
-  availability: available ? 'Available' : 'Not available now',
+  kind, used: Number(spent), of: 1, period: 'round', available,
  });
  const lines = [
-  {kind: 'weapons', value: String(resources.ordinaryWeapons), period: 'Held now', availability: null},
+  {kind: 'weapons', count: resources.ordinaryWeapons},
   usage('role-action', resources.roleActionSpent, resources.roundRoleActionAvailable),
   usage('move', resources.movementSpent, resources.movementAvailable),
  ];
  if (abilities?.injectionsRemaining != null) {
-  lines.push({kind: 'injections', value: String(abilities.injectionsRemaining), period: 'Remaining now', availability: null});
+  lines.push({kind: 'injections', count: abilities.injectionsRemaining});
  }
  if (promiseQuota) {
   lines.push({
-   kind: 'promises', value: `Given ${Number(promiseQuota.given)}/1 · Received ${Number(promiseQuota.received)}/1`,
-   period: 'This match', availability: null,
+   kind: 'promises', given: Number(promiseQuota.given), received: Number(promiseQuota.received), period: 'match',
   });
  }
  return lines;
