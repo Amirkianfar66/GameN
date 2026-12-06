@@ -527,19 +527,20 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.2.0` (#405 at `ac9f620e`) merged in at `ffa2c458`,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the merge `ffa2c458` with the source clean; the build and the tests on the commit that records it. Before the merge, on `786263ef`, the check gave the same counts (80 of 80, 50 of 50):
+- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.2.0` (#405 at `ac9f620e`) merged in at `ffa2c458`, and Room A's front parts version 2 (#406 at `389eb794`) in `1d48d133`,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on `1d48d133` with the source clean; the build and the tests on the commit that records it. On `ffa2c458` and, before the merge, on `786263ef`, the check gave the same counts (80 of 80, 50 of 50):
 
   | Check | Result |
   | --- | --- |
-  | `packages/design-tokens/test/room-scene.test.mjs` | 19 of 19 |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 19 of 19, with the reach guard |
   | `packages/design-tokens/test/room-people.test.mjs` (the people module's own, 0.2.0) | 15 of 15 |
   | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
   | `npm run build`, then `npm run test:design` | The build passes. 541 of 566: the new test passes. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.8.0 also changes `room-scene.mjs`, `painted.mjs`, `room-extension.mjs` and `room-views-room-b.mjs`, and adds `room-views-room-a.mjs` to the room graph |
   | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads |
   | `node design/tools/room-scene-check.mjs` | 80 of 80 captures (twenty states at 402 × 742, 390 × 844, 430 × 932 and 412 × 915), and 50 of 50 probe checks |
   | `node design/tools/room-people-check.mjs` (the people module's own check, on this tree; its record left as committed) | 30 of 30 captures, and 50 of 50 probe checks |
-  | `python3 -I design/tools/room-views-release.py check`, against #335's `design/room-views/` at `670c6f12` | Passed: 77 copies, 5,425,802 bytes, each view under its budget. Room A's views are 443,094 to 516,484 bytes; Room B's are 1.0.0's |
+  | `python3 -I design/tools/room-views-release.py check`, against #406's `design/room-views/` at `389eb794` | Passed: 92 copies, 5,919,388 bytes, each view under its budget. Room A's views are 505,688 to 644,738 bytes; Room B's are 1.0.0's |
   | `node design/tools/room-views-data.mjs … --check`, with `--room room-a` and `--room room-b`, against the same | Current, both |
+  | `python3 -I design/room-views/room-a/kit/fronts/frontsV2.py check` and the people sets' `assemble.mjs --check`, on #406 | Passed, both |
 
   - **The new test** checks Room A's data against the release's manifest, copy for copy, and then:
     - the five views, the view from each place, and view A for a viewer with no place in Room A;
@@ -556,13 +557,15 @@ These are listed, not omitted:
     - view D asked for shows its round window's sky, stretched, with slots for A1, A3 and A5; a viewer with no place in Room A sees view A, which has no window;
     - with Reduce motion, Room A's window sky stands still at the clock's moment, through an update.
   - **The captures** add six Room A states at each phone: `painted-a` (the player at A2, view B), `painted-a-d` (view D asked for), `painted-a-set` (no place: view A), `painted-a-dark`, `painted-a-concealed` and `painted-a-offer`. The record's test asks for each view's plate first, the window's sky in B and D only, the slots, tags and chip, only the held view in the dark, nothing at all concealed and no picture loaded, and the chip as a button when offered.
+  - **The reach guard** in the new test: at every place of Room A's five views, `roomPeopleReach` widened by the brace (5 px) and 16 px lies inside the columns its parts were cut to, and each part is drawn after its place's person and before any nearer person. With the columns cut to the bare reach, all 15 places fail it.
+  - **Version 2's front parts** (`1d48d133`): Room B's twelve painted captures and Room A's four concealed ones are byte-identical to the merge's. Room A's other twenty differ only along the new parts' outlines, where their WebP copies are drawn over the plate's own: a mean difference under 1 of 255, at most 8,597 pixels by more than 32 of 255 (390 × 844, a viewer with no place), the largest 230; at 4× the two can't be told apart. The four lights-out ones differ by at most 21 of 255. Of the 44 captures with today's pictures, 20 are unchanged and 24 differ in the crew's idle motion (at most 120 pixels by more than 32 of 255).
   - **The merge with the people module's 0.2.0:** all 36 painted captures (Room B's twelve and Room A's twenty-four) are byte-identical to those recorded on `786263ef`. Of the other 44, 20 are unchanged and 24 differ only in the crew's idle motion, at most 198 pixels by more than 32 of 255 (seven in none).
   - **0.7.1's fourteen states,** on `786263ef`: 32 of their 56 captures are unchanged byte for byte, among them all twelve of Room B's painted ones, now drawn from `room-views-1.1.0`. The other 24, with today's pictures, differ only in the crew's idle motion: at most 239 pixels by more than 32 of 255 (three in none). The largest is on the crew's heads and shoulders.
   - **Run beside the checks, not committed:**
     - the release tool, without the earlier fill, remakes `room-views-1.0.0` byte for byte;
     - with view D's rule as first previewed, without its ramps, the make stops: the end rays would move 0.27 and 0.33 px;
     - with view D's recorded departure changed (its rays moved, its centres' count, or its plate's hash), the check fails.
-  - **The record** (`review/check.json`) and the captures were recorded on `ffa2c458` (0.8.0 with the people module's 0.2.0), with the source clean; first on `786263ef`; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
+  - **The record** (`review/check.json`) and the captures were recorded on `1d48d133` (0.8.0 with the people module's 0.2.0 and version 2's front parts), with the source clean; before on `ffa2c458` and `786263ef`; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
 
 - **0.7.1, on the people module's commit `e51ee70a` (#398, `room-people-0.1.0`), stacked on 0.7.0,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `a66293fe` with the source clean; the build and the tests on the commit that records it:
 
