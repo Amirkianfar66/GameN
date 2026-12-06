@@ -464,8 +464,39 @@ These are listed, not omitted:
 | Ship life (#230) | The gameplay contract |
 | The top bar, the tabs and Pass | In the shell component ([phone-shell](phone-shell.md), #265), which hosts this scene in its stage |
 | Captures of the other rooms | Not taken yet; the component draws all five rooms |
+| The tags fitted to the drawn people: under the feet, over the head when the feet are hidden, never more than 30 px from the drawn box | The scene's next step, by the people's builder's rules (the Lead, 6 December) |
+| Room A's people, and the reach of everyone at each place | The people module's 0.2.0 |
 
 ## Checks run on this version
+
+- **0.7.1, on the people module's commit `e51ee70a` (#398, `room-people-0.1.0`), stacked on 0.7.0,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `a66293fe` with the source clean; the build and the tests on the commit that records it:
+
+  | Check | Result |
+  | --- | --- |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 18 of 18 |
+  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own) | 13 of 13 |
+  | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
+  | `npm run build`, then `npm run test:design` | The build passes. 538 of 563: the new tests pass. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.7.1 also changes `room-scene.mjs` and `painted.mjs`, and brings the people module's 26 files into the room graph |
+  | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads |
+  | `node design/tools/room-scene-check.mjs` | 56 of 56 captures (fourteen states at 402 × 742, 390 × 844, 430 × 932 and 412 × 915), and 46 of 46 probe checks |
+  | `node design/tools/room-people-check.mjs` (the people module's own check, on this tree) | 30 of 30 captures, and 50 of 50 probe checks |
+
+  - **The new test** checks what the people's module is given:
+    - exactly the agreed keys, for the people at the drawn view's places;
+    - never the viewer in their own view, and never anyone out of view (seat 5 at B5 in view C);
+    - the viewer when a view asked for shows their place: the viewer at B3, view A asked for, seat 3 passed;
+    - nothing else of a person, nor the viewer's offers or the room's control, which throw if read;
+    - nobody in the dark, concealed or with today's pictures;
+    - only what changed in each update.
+
+    It also checks the brace's clamp: 6, −3 comes out at 2, −1, and a malformed brace is still refused. With the place filter taken out, the test fails.
+  - **The probe's two new checks** (`people`): every place's slots are body, front and floor, with the floor over the plate, sky and extension bands and under every band; and whatever is drawn in the slots is gone in the dark and when concealed. The recoil check expects the clamped offset.
+  - **The captures** in today's states differ from 0.7.0's only in the crew's idle motion: 20 of the 44 are unchanged byte for byte, and the other 24 differ in at most 74 pixels by more than 32 of 255 (three in none), all where the crew stand. In `painted` and `painted-offer` the people's module now draws Room B's people at their places, with their floor shadows. In `painted-dark` nobody is drawn: one is unchanged, and three differ by at most 5 of 255.
+  - **The empty floor slot.** Without people, the painted captures differ from 0.7.0's by at most 5 of 255 before JPEG (13 after). 0.7.0's own captures are byte-identical run to run, so this is not noise. With the floor slot left out the captures are pixel-identical to 0.7.0's.
+    - In Chrome's layer tree (one painted view at 390 × 844 and device scale 3), 0.7.0 and 0.7.1, with and without people, composite the same 71 layers with the same total bounds: 12.89 screens.
+    - The one place slot composited for overlapping the sky's animated layers is B5's body in 0.7.0 and B5's floor in 0.7.1, so a few bands are drawn into that layer rather than the root. The full-size slots stay (the Lead, 6 December).
+  - **The joint page** "Scene and People Check" shows Room B's five views with their people at 390 × 844, each as the player at its place sees it, with lights out, concealed and an offer. The Lead accepted it as 0.7.1's look on 6 December.
+  - **The record** (`review/check.json`) and the captures were recorded on `a66293fe` (0.7.1), with the source clean; 0.7.0's on `ff9775e5`. The headers' SHA-256 is unchanged.
 
 - **0.7.0, on main at `51f2d67d` with 0.6.1,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ff9775e5` with the source clean; the build and the tests on the commit that records it:
 
