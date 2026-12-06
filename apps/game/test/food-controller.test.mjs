@@ -35,6 +35,20 @@ function landed(){const v=playerView(7),t=v.participantTask;v.viewRevision++;t.r
  t.crate={...t.crate,state:'LANDED',x:5,height:FOOD_TASK_VERTICAL.platform};t.ownGesture.highestSequence=1;t.ownGesture.recoveryRevision++;
  v.offers=[{...v.offers[0],controlRevision:t.controlRevision,inputs:['KEY']}];return v;}
 
+test('both saved contact edges enter transport before synchronous screen subscribers run',()=>{
+ const order=[],waiting=deferred();
+ const r=rig({send:q=>{
+  assert.ok(JSON.parse(r.saved()).entries.some(entry=>entry.commandId===q.commandId));
+  order.push(q.command.input.edge);return waiting.promise;
+ }});
+ assert.equal(r.observe(),true);
+ r.controller.subscribe(model=>{if(model.feedback?.status==='sending')order.push(model.feedback.name);});
+ r.controller.holdDown();r.controller.holdUp();
+ assert.ok(order.indexOf('DOWN')>=0&&order.indexOf('DOWN')<order.indexOf('Hold'));
+ assert.ok(order.indexOf('UP')>=0&&order.indexOf('UP')<order.indexOf('let-go'));
+ r.controller.dispose();
+});
+
 test('causal UP leaves while DOWN is pending; late DOWN receipt cannot regress the newer feedback or move the crate',async()=>{
  const a=deferred(),b=deferred(),r=rig({send:q=>q.command.input.edge==='DOWN'?a.promise:b.promise});assert.equal(r.observe(),true);
  assert.equal(r.controller.holdDown(),true);assert.equal(r.sent.length,1);r.controller.holdUp();assert.equal(r.sent.length,2);

@@ -1,0 +1,39 @@
+{
+  "schema": "mothership.staging-food-input-paint-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "efc5a75d58c58a6f41cff8e7a5c6056a3c7e70115c0b12f17f77e1702ea42180",
+  "runtimeSource": "65ccd061bbcafb2aa9c800e3b996f87ac37f632f",
+  "foodPorts": {
+    "apps/game/hosted/planet/food-app.mjs": {
+      "previousSha256": "c321aa061a743b73b22a66952b06a7a5ba1270fd1249fadf34633411b14c1464",
+      "sha256": "01c1053bba7a745f9814cc44d61e72a10bd94e89e01f568be12a29c2ea36ea70"
+    },
+    "apps/game/hosted/planet/food-render.mjs": {
+      "previousSha256": "0ac0645b05186135e701ce73c2566e708c5375732c5f133ad10855b5f46e94c9",
+      "sha256": "36b6a9fccac72149a34df11a641bdc24e6126e02447d20833dd2ca48aebc50b4"
+    },
+    "apps/game/hosted/planet/food-scene.mjs": {
+      "previousSha256": "807ee7596c6dd792a6ed6ba907f66ceb5e6570b4d7a3dbb770fca95373b4dba4",
+      "sha256": "664b39b5bec4ee90f35b19ce57c8c28a89bef9d7fb23797ebee0e01bb3dd6794"
+    },
+    "apps/game/hosted/planet/food-timing.mjs": {
+      "previousSha256": null,
+      "sha256": "e2d26c0fe62a87230230249c77ea9c3081c89f9c5744f2a1856e7e17fa7d2f02"
+    }
+  },
+  "requiredFiles": {
+    "apps/game/hosted/planet/food-app.mjs": "01c1053bba7a745f9814cc44d61e72a10bd94e89e01f568be12a29c2ea36ea70",
+    "apps/game/hosted/planet/food-render.mjs": "36b6a9fccac72149a34df11a641bdc24e6126e02447d20833dd2ca48aebc50b4",
+    "apps/game/hosted/planet/food-scene.mjs": "664b39b5bec4ee90f35b19ce57c8c28a89bef9d7fb23797ebee0e01bb3dd6794",
+    "apps/game/hosted/planet/food-timing.mjs": "e2d26c0fe62a87230230249c77ea9c3081c89f9c5744f2a1856e7e17fa7d2f02",
+    "apps/game/src/planet/food.ts": "ef7c5a9c5838979a687cd4ce7acd12dc819a73869709280b555f7950e666ec23",
+    "apps/game/src/planet/session.ts": "808b9c78e5deaad6970a6868cccda8875fc38dac95a6875e60de92e623ff461f",
+    "docs/integration/staging-food-input-paint-source.json": "a1c393296fa184386ecf9b53dc459e5f31349059fa3a81976d419ba2e3a8c227",
+    "scripts/match-phone-connection-source.mjs": "f76cfbfee2152cdb144997408e61dd8f9824d7a50993b9a6b5dca2a0c6c0a08c"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "f76cfbfee2152cdb144997408e61dd8f9824d7a50993b9a6b5dca2a0c6c0a08c"
+    }
+  }
+}

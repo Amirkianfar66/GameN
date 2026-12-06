@@ -58,6 +58,8 @@ export const ENTRY_CONNECTION_TOOLING = 'docs/integration/planet-entry-connectio
 const ENTRY_CONNECTION_TOOLING_SHA256 = '89327485ec062f2e973c03877c01431396d28a175a5b2b829764d17fe8f61131';
 export const MUSIC_CONTINUITY_TOOLING = 'docs/integration/staging-music-continuity-tooling.json';
 const MUSIC_CONTINUITY_TOOLING_SHA256 = 'efc5a75d58c58a6f41cff8e7a5c6056a3c7e70115c0b12f17f77e1702ea42180';
+export const FOOD_PAINT_TOOLING = 'docs/integration/staging-food-input-paint-tooling.json';
+const FOOD_PAINT_TOOLING_SHA256 = 'ce65298461de3a9f3e6ecc1b5fa87d3f5ec5b89f93ffa1539f63476bf482cd9f';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -310,6 +312,18 @@ export function readDrawingPolicy(root) {
   if (continuity) {
     if (!entry) throw Error('Continuous playback requires the silent entry screen tooling');
     applyAdapterMetadata(policy, continuity);
+  }
+  const foodPaint = applyToolingSupplement(root, policy, FOOD_PAINT_TOOLING, FOOD_PAINT_TOOLING_SHA256,
+    MUSIC_CONTINUITY_TOOLING_SHA256, 'mothership.staging-food-input-paint-tooling/1');
+  if (foodPaint) {
+    if (!continuity) throw Error('Food input and painting require the current staging audio tooling');
+    for (const [path, {previousSha256, sha256}] of Object.entries(foodPaint.foodPorts)) {
+      const prior = policy.ports[path];
+      if ((prior?.sha256 ?? null) !== previousSha256 || foodPaint.requiredFiles[path] !== sha256)
+        throw Error('Food painting requires each exact registered predecessor and successor');
+      policy.ports[path] = {...prior, sha256, sourceCommit: foodPaint.runtimeSource,
+        sourceRegistration: 'docs/integration/staging-food-input-paint-source.json', permittedLiterals: prior?.permittedLiterals ?? []};
+    }
   }
   return policy;
 }

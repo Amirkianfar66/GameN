@@ -41,6 +41,8 @@ export const ENTRY_CONNECTION_SOURCE = 'docs/integration/planet-entry-connection
 const ENTRY_CONNECTION_SHA256 = '5287e431c456bbe9e009a99adb9e93d34b11d5d6d44ef20fcf874cd2e1c41366';
 export const MUSIC_CONTINUITY_SOURCE = 'docs/integration/staging-music-continuity-source.json';
 const MUSIC_CONTINUITY_SHA256 = '883f130e85a641e47f5a23f2f96fe828fca4344480037da38b6f22246ef2decf';
+export const FOOD_PAINT_SOURCE = 'docs/integration/staging-food-input-paint-source.json';
+const FOOD_PAINT_SHA256 = 'a1c393296fa184386ecf9b53dc459e5f31349059fa3a81976d419ba2e3a8c227';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -202,6 +204,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, ENTRY_CONNECTION_SOURCE), 'Continuous playback requires the silent entry screen registration');
       applySourceSupplement(root, record, MUSIC_CONTINUITY_SOURCE, MUSIC_CONTINUITY_SHA256,
         'mothership.staging-music-continuity-source/1', ENTRY_CONNECTION_SHA256);
+    }
+    if (exists(root, FOOD_PAINT_SOURCE)) {
+      check(exists(root, MUSIC_CONTINUITY_SOURCE), 'Food input and painting require the current staging audio release');
+      applySourceSupplement(root, record, FOOD_PAINT_SOURCE, FOOD_PAINT_SHA256,
+        'mothership.staging-food-input-paint-source/1', MUSIC_CONTINUITY_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

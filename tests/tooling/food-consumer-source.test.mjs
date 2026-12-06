@@ -100,6 +100,8 @@ test('a changed component, adapter, predecessor, report or registration invalida
   for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
     'apps/game/src/planet/food.ts', 'infra/firebase/src/planet-runtime.ts', FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE,
     CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE, 'apps/game/hosted/planet/food-render.mjs',
+    'apps/game/hosted/planet/food-scene.mjs', 'apps/game/hosted/planet/food-timing.mjs',
+    'docs/integration/staging-food-input-paint-source.json',
     'apps/game/hosted/planet/pregame-input.mjs', 'apps/game/src/planet/session.ts',
     connection.files['apps/game/src/planet/session.ts'].previous.path,
     HOST_MENU_SOURCE, 'apps/game/src/planet/controller.ts', connection.files['apps/game/src/planet/controller.ts'].previous.path,
