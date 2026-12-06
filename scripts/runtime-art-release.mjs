@@ -1,3 +1,4 @@
+import {extendFoodArtWithRooms, ROOM_ART_VERSION} from './room-drawing-release.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
@@ -107,6 +108,7 @@ for (const [version, release] of Object.entries(releases)) {
 
 /** Build-time only. Match pins name this immutable art set, not the Hosting digest. */
 export function readRuntimeArtRelease(root, version = RUNTIME_ART_VERSION) {
+  if (version === ROOM_ART_VERSION) return extendFoodArtWithRooms(root, readRelease(root, FOOD_ART_VERSION, false));
   return readRelease(root, version, false);
 }
 
@@ -258,7 +260,7 @@ export function assertRuntimeArtOutput(manifest, output) {
     ...(manifest.staticAssets ?? []).map(entry => ({...entry, name:entry.url}))];
   for (const entry of entries) {
     check(/^\/art\/(?:planet-library\/)?[a-z0-9.-]+\.(?:css|mp4|webp)$/.test(entry.url) ||
-      manifest.manifestVersion === FOOD_ART_VERSION &&
+      [FOOD_ART_VERSION, ROOM_ART_VERSION].includes(manifest.manifestVersion) &&
       /^\/art\/food-supply\/(?:supply-room\.back|operators\/c[1-9]-(?:panel|winch)-(?:alive|out))\.svg$/.test(entry.url), 'invalid publication path');
     check(sha(readFileSync(resolve(output, entry.url.slice(1)))) === entry.sha256, `published output differs: ${entry.name}`);
   }

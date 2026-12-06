@@ -23,6 +23,7 @@ import { PANEL_STATES } from './states.mjs';
 /** The development phone sizes, with the pack's review frames' safe areas; 320 × 568 for the smallest phone. */
 export const PREVIEW_SIZES = Object.freeze({
   '390x844': Object.freeze({ width: 390, height: 844, insets: Object.freeze({ top: 47, bottom: 34 }) }),
+  '402x742': Object.freeze({ width: 402, height: 742, insets: Object.freeze({ top: 0, bottom: 0 }) }), // for the draft's captures only: the owner's phone in the Claude app
   '430x932': Object.freeze({ width: 430, height: 932, insets: Object.freeze({ top: 47, bottom: 34 }) }),
   '320x568': Object.freeze({ width: 320, height: 568, insets: Object.freeze({ top: 20, bottom: 0 }) }),
 });

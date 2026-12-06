@@ -38,17 +38,43 @@ export const ACCEPTED = Object.freeze([
     why: 'Sheet 25 draws its unavailable sides as disabled buttons, with a button\'s hand cursor and, on glass, no halo; the kit draws every tile that takes no tap as sheet 28 does (kit 0.6.0): no hand cursor, and on glass the halo under its words, so an unavailable tile looks the same on both sheets' },
   // Kit 0.8.0: the toast, the shell's and the entry screens' one part. Its glass cases draw it inside a sheet, as the
   // pack's comparison does; in the game the toast lies over the sheet, never inside it, so the halo there is only the comparison's.
-  { cases: /^toast/, part: 'toast words', keys: ['overflow-x', 'overflow-y', 'text-overflow'],
-    why: 'The kit cuts a toast\'s words with an ellipsis where they would run past the phone (its max-width, the phone less 16 px a side), as the shell\'s and the entry screens\' toasts did; the pack\'s words run on past the edge. Words that fit are drawn the same' },
+  // Kit 0.8.2: words too long for one line wrap inside the phone instead of being cut (0.8.0 to 0.8.1 cut them with an ellipsis).
+  { cases: /^toast/, partMatch: /^toast( icon| words)?$/, keys: ['white-space'],
+    why: 'The kit\'s toast wraps words too long for one line inside the phone (its max-width, the phone less 16 px a side), so every word shows; the pack\'s words run on past the edge. Words that fit keep one line and are drawn the same, which the boxes show' },
+  { cases: /^toast/, part: 'toast', keys: ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'],
+    why: 'The kit\'s corners are as round as a one-line toast\'s ends (half its line, the icon\'s 20 px or the words\' 1.2 em, and the 9 px padding: 19 px at 100 %, 27 px at 200 %) instead of the pack\'s 999 px, so a wrapped toast\'s paper still holds its words. On one line both draw the same pill, which the boxes show' },
   // Kit 0.5.1: the device choice (sheet 12), with its chosen option's icon filled.
   { texts: [200], sections: ['plain'], cases: /^segmented icons$/, partMatch: /^option \d icon$/, keys: ['w'],
     why: 'At 200 % text the pack\'s two long options squeeze their icons below the 18 px they are drawn at (to 12.8 and 11.4 px); the kit\'s icons keep their 18 px, as at 100 %' },
   { texts: [200], sections: ['glass'], cases: /^segmented icons$/, partMatch: /^(control|option \d( icon)?)$/, keys: ['h', 'w', 'x', 'y'],
     why: 'At 200 % in a phone root (the shell\'s, which the glass cases sit in), a stacking segmented control puts one option per row, the kit 0.5.0 rule (#228\'s .seg[data-stack]); the pinned pack keeps the two options side by side, squeezed' },
+  // Kit 0.9.0: the panels' painted icons. The owner, 19 November 2026: "I like painted icons but I dont want them to
+  // have any  background"; "I want all size of Icons on these panels to be the same follow the size of action panel 3
+  // column matrix"; "Still they  have a background"; then, on draft 3, "No background now, go ahead". The pack's icon
+  // on its tile and the pack's tile frame are replaced whole, so every key of those parts differs on purpose (`any`);
+  // what the kit draws there instead is held by the kit's own tests (packages/design-tokens/test/kit.test.mjs).
+  { cases: /^(tiles|tile spent)$/, partMatch: /^tile \d+( icon| drawing)?$/, any: true,
+    why: 'Kit 0.9.0, the owner\'s decision of 19 November 2026: an Actions cell is a painted line icon and its words on the sheet, with no frame and no tile behind the icon; the pack draws a framed tile with the icon on a paper tile' },
+  { cases: /^tiles$/, partMatch: /^tile \d+ name$/, keys: ['color', 'text-decoration-line', 'text-decoration-color', 'text-decoration-thickness', 'text-underline-offset', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'outline-color', 'text-decoration'],
+    why: 'Kit 0.9.0: with no frame, a chosen cell says so in its name, amber with a line under it, and by its icon\'s glow; the pack says it with the frame' },
+  { cases: /^who icon$/, partMatch: /^lead( drawing)?$/, any: true,
+    why: 'Kit 0.9.0, the owner\'s decision of 19 November 2026: the head\'s icon is the painted line icon at the one panel size (46 px) with nothing behind it; the pack draws it on a 64 px paper tile' },
+  { cases: /^who icon$/, partMatch: /^(who|title|sub|words)$/, keys: ['x', 'y', 'w', 'h'],
+    why: 'Kit 0.9.0: beside a 46 px icon in place of the pack\'s 64 px tile, the words start further left and the head is as tall as its words' },
+  { cases: /^(list|group|notice extra|row unavailable|row pill value)$/, partMatch: /^row( \d+)? icon( drawing)?$/, any: true,
+    why: 'Kit 0.9.0, the owner\'s decision of 19 November 2026: a row\'s icon is the painted line icon at the one panel size (46 px) with nothing behind it; the pack draws a small icon on a tinted chip' },
+  { cases: /^(list|group|notice extra|row unavailable|row pill value)$/, partMatch: /^(list|row( \d+)?( (title|sub|main|value))?)$/, keys: ['x', 'w', '::before left', '::before width'],
+    why: 'Kit 0.9.0: beside the 46 px painted icon a row\'s words start 6 px further right (62 px) and the line between rows starts there too; the row keeps its height' },
+  // Kit 0.9.0: the dark button's edge and the weighty button's fill, in the owner's draft pictures of 19 November 2026
+  // ("No background now, go ahead"; recorded by the Lead Designer on #280 as built as drafted).
+  { cases: /^button (secondary|small|busy secondary)$/, part: 'button', keys: ['box-shadow', 'background-color'],
+    why: 'Kit 0.9.0: the dark button carries a light edge that stands 3 : 1 from its ground (34 % off the glass, 62 % and a darker fill on it); the pack\'s stood 1.0 to 1.5 : 1, so beside the amber button it read as words' },
+  { cases: /^button warn$/, parts: ['button', 'icon', 'label'], keys: ['color', 'background-color', 'box-shadow', '--ic-knock', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'outline-color', 'text-decoration-color', 'text-shadow', 'text-decoration', 'caret-color', 'column-rule-color', 'text-emphasis-color', 'stroke', 'fill'],
+    why: 'Kit 0.9.0: the weighty button (Eject, Abort match) is a solid paper fill with an ink label; with its edge the dark button came to look like the pack\'s outline, so the careful step forward takes a look of its own' },
 ]);
 
 const accepted = ({ section, text }, caseId, part, key) => ACCEPTED.find(a => (!a.sections || a.sections.includes(section)) && (!a.texts || a.texts.includes(text))
-  && a.cases.test(caseId) && (a.partMatch ? a.partMatch.test(part) : (a.parts ?? [a.part]).includes(part)) && a.keys.includes(key));
+  && a.cases.test(caseId) && (a.partMatch ? a.partMatch.test(part) : (a.parts ?? [a.part]).includes(part)) && (a.any === true || a.keys.includes(key)));
 
 /** The differences between the pack's and the kit's measurement of one case, on one surface ({ section, text }). */
 export function compareCase(where, caseDef, pack, kit) {

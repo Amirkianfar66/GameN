@@ -11,8 +11,15 @@
 
 import { crewPortraitVariable } from '../../../../apps/game/hosted/crew-runtime.mjs';
 import { iconSvg } from '../icons.mjs';
+import { iconPaintedSvg } from '../icon-paint.mjs';
 
-export const COMPONENT_KIT_VERSION = 'component-kit-0.8.0';
+export const COMPONENT_KIT_VERSION = 'component-kit-0.9.1';
+/**
+ * 0.9.1: what a control refused while the phone is reconnecting gives as its reason, and the phone shell's banner's
+ * line. One sentence, held here so the shell and every part read it and none keeps a copy. The owner, 29 November
+ * 2026 (through the Lead Designer), in place of sheet 45's "Controls return when the match is current".
+ */
+export const RECONNECTING_REASON = 'Controls return when you are back online';
 export const BUTTON_KINDS = Object.freeze(['primary', 'secondary', 'tinted', 'plain', 'outline', 'warn']);
 export const CELL_STATES = Object.freeze(['available', 'selected', 'confirmed', 'taken', 'ineligible', 'empty', 'winner', 'faded']);
 export const STAMP_TONES = Object.freeze([null, 'amber', 'pending', 'gold', 'steel']);
@@ -51,6 +58,26 @@ export function createKit(doc) {
     t.innerHTML = iconSvg(name, { filled, className: 'ms-k-ic' }).trim();
     return t.content.firstChild;
   };
+  /**
+   * Kit 0.9.0 (the panels' style): an icon painted, in the bottom bar's family, with nothing behind it
+   * (the owner, 19 November 2026: "I like painted icons but I dont want them to have any  background", then, on
+   * draft 2, "Still they  have a background"; on draft 3, "No background now, go ahead"). The line drawing itself is painted (`open`): no icon is a plate with
+   * marks on it, and no holder has a tile. `on`: in colour. `off`: the same icon greyed, it cannot be pressed now.
+   * Redrawn only when the icon changes.
+   */
+  const setPaint = (holder, name, mood) => {
+    const key = `paint:${name}`;
+    if (holder.dataset.icon !== key) {
+      const t = doc.createElement('template');
+      t.innerHTML = iconPaintedSvg(name, { className: 'ms-k-paint', open: true }).trim();
+      holder.replaceChildren(t.content.firstChild);
+      holder.dataset.icon = key;
+    }
+    holder.dataset.paint = mood;
+    holder.hidden = false;
+    return holder;
+  };
+  const noPaint = holder => { if ('paint' in holder.dataset) { delete holder.dataset.paint; holder.dataset.icon = ''; holder.replaceChildren(); } return holder; };
   /** Puts an icon in a holder, or clears it; redrawn only when the icon or its form changes. */
   const setIcon = (holder, name, filled = false) => {
     const key = name ? `${name}:${filled ? 'filled' : ''}` : '';
@@ -70,7 +97,8 @@ export function createKit(doc) {
     if (node.className !== cls) node.className = cls;
     if (!node.firstChild) node.append(h('span', 'ms-k-btn-icon'), h('span', 'ms-k-btn-label'));
     // The pack fills a primary button's icon; a floating chip's (filled) too.
-    setIcon(node.firstChild, props.icon ?? null, props.filled ?? kind === 'primary');
+    if (props.painted && props.icon) setPaint(node.firstChild, props.icon, 'on');
+    else setIcon(noPaint(node.firstChild), props.icon ?? null, props.filled ?? kind === 'primary');
     text(node.lastChild, props.label);
     attr(node, 'aria-label', props.aria ?? null);
     attr(node, 'aria-pressed', props.pressed === undefined || props.pressed === null ? null : String(!!props.pressed));
@@ -116,8 +144,13 @@ export function createKit(doc) {
       lead.hidden = false;
     } else if (props.icon) {
       if (lead.className !== 'ms-k-row-icon') { lead.replaceChildren(); lead.dataset.icon = ''; lead.className = 'ms-k-row-icon'; }
-      attr(lead, 'data-tint', props.tint ?? null);
-      setIcon(lead, props.icon, true);
+      // 0.9.0: every row's icon is painted with nothing behind it, whether the row opens or only tells: no tinted
+      // tile is left. A row that waits for the player's answer (an amber tint on a row that opens, as
+      // the incoming Promise names it) carries an amber dot at its icon's corner; the part will name it itself later.
+      const opens = props.tag !== 'div' && (!!props.chevron || !!props.intent);
+      lead.removeAttribute('data-tint');
+      setPaint(lead, props.icon, 'on');
+      lead.toggleAttribute('data-waiting', opens && props.tint === 'amber');
     } else { lead.replaceChildren(); lead.dataset.icon = ''; lead.hidden = true; }
     text(main.firstChild, props.title);
     text(main.lastChild, props.sub ?? '');
@@ -375,7 +408,11 @@ export function createKit(doc) {
     } else {
       if (glyph.className !== 'ms-k-tile-icon') { glyph.className = 'ms-k-tile-icon'; glyph.removeAttribute('aria-hidden'); glyph.removeAttribute('data-node'); tileArt.delete(glyph); glyph.replaceChildren(); glyph.dataset.icon = ''; }
       // The pack fills the icon, but not on an unavailable or a spent tile.
-      setIcon(glyph, props.icon, state !== 'unavailable' && state !== 'spent');
+      // 0.9.0: painted with nothing behind it, in colour when it can be pressed (and once it is registered or being
+      // sent) and greyed when it cannot.
+      setPaint(glyph, props.icon, state === 'unavailable' || state === 'spent' ? 'off' : 'on');
+      // `waiting`: it waits for the player's answer (an offer to answer): the amber dot at the icon's corner.
+      glyph.toggleAttribute('data-waiting', props.waiting === true);
     }
     text(name, props.name);
     if (note !== null && isText(props.noteIcon)) {
@@ -421,7 +458,7 @@ export function createKit(doc) {
     const [lead, words] = node.children;
     const form = people.length === 2 ? 'pair' : people.length === 1 ? 'person' : 'icon';
     if (lead.dataset.form !== form) { lead.replaceChildren(); lead.dataset.form = form; lead.dataset.icon = ''; lead.hidden = false; }
-    if (form === 'icon') setIcon(lead, props.icon, true);
+    if (form === 'icon') setPaint(lead, props.icon, 'on'); // 0.9.0: the head's icon painted, as the tile that led here, and at its size
     else {
       while (lead.children.length > people.length) lead.lastChild.remove();
       while (lead.children.length < people.length) lead.append(h('span'));
@@ -501,7 +538,8 @@ export function createKit(doc) {
   // ── The toast (ui.mjs toast; kit.css .toast; 0.8.0) ─────────────────
   /**
    * { text, icon, filled, leaving, extra }: a local confirmation ("Copied", "Turn passed"), read as it is drawn.
-   * The icon is filled, as the pack's (default `check`); long words are cut with an ellipsis inside the phone.
+   * The icon is filled, as the pack's (default `check`). Words too long for one line wrap inside the phone, so every
+   * word shows (0.8.2; they were cut with an ellipsis before).
    * It takes no tap: a tap reaches what is under it. It drops in where it is added and fades out once `leaving`.
    * How long it shows and when it goes are its owner's (the shell's TOAST_MS, once per id), and so is where it sits:
    * 10 px under --ms-k-toast-top, which the owner sets to where its bar ends (the pack's --top). `extra` adds the
@@ -632,4 +670,43 @@ export function createControlPolicy({ root, accepts = () => true, defaultReason 
   }
   function dispose() { disposed = true; reasons.remove(); }
   return Object.freeze({ control, refused, remove, dispose });
+}
+
+/**
+ * Keeps a phone root's container (.ms-k-phone, kit.css) in step with the text size (0.8.1). A component whose root
+ * carries .ms-k-phone (the shell's; an entry screen's) calls it once, and dispose() when the root goes.
+ * Chromium (153) re-reads a container's em for its queries only while something inside it uses one of them. When the
+ * text size changed while nothing did, a part added afterwards took the old size's rules: at 200 % a target bar
+ * opened afterwards stood side by side, its chip's label was cut, a sheet's two footer actions stayed side by side
+ * and a row's value stayed beside its title (the Gameplay builder's finding, 17 November 2026; a part already open
+ * through the change was right). A hidden 1 em box among the root's children reports each change of the root's
+ * text size, and the root's container is set up again at once, before anything is drawn: every part, open or added
+ * later, then takes the new size's rules. It keeps the focus, the scroll positions and what is moving; it draws
+ * nothing. A root that replaces all its children gets its box back at the next change.
+ */
+export function followTextSize(root) {
+  if (!root?.ownerDocument) throw new TypeError('followTextSize needs the phone root');
+  const doc = root.ownerDocument, win = doc.defaultView;
+  const em = doc.createElement('span');
+  em.className = 'ms-k-em';
+  em.setAttribute('aria-hidden', 'true');
+  root.append(em);
+  let height = null, disposed = false;
+  /** The root's container once more: off for one layout, then as its style has it. Nothing is drawn between. */
+  function renew() {
+    const inline = root.style.getPropertyValue('container-type'), priority = root.style.getPropertyPriority('container-type');
+    root.style.setProperty('container-type', 'normal');
+    void root.offsetWidth;
+    if (inline) root.style.setProperty('container-type', inline, priority); else root.style.removeProperty('container-type');
+  }
+  const observer = typeof win?.ResizeObserver === 'function' ? new win.ResizeObserver(entries => {
+    if (disposed) return;
+    if (em.parentNode !== root) { root.append(em); return; }
+    const next = entries[entries.length - 1].contentRect.height;
+    if (height !== null && next !== height) renew();
+    height = next;
+  }) : null;
+  observer?.observe(em);
+  function dispose() { if (disposed) return; disposed = true; observer?.disconnect(); em.remove(); }
+  return Object.freeze({ dispose });
 }

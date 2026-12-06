@@ -1,11 +1,16 @@
+import { readMatchPhoneConnectionSource } from '../../../scripts/food-consumer-source.mjs';
 import { fileURLToPath } from 'node:url';
 import { comicAssetsPlugin } from './comic-assets.mjs';
 import { planetLibraryAssetsPlugin } from './build/planet-library-art.mjs';
 import { crewDrawingAssetsPlugin } from '../../../scripts/crew-drawing-art.mjs';
 import { pregameAssetsPlugin } from '../../../scripts/pregame-art-release.mjs';
+import { roomDrawingAssetsPlugin } from '../../../scripts/room-drawing-release.mjs';
 import { foodSupplyAssetsPlugin } from '../../../scripts/food-supply-art.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
+const matchSource = readMatchPhoneConnectionSource(repositoryRoot);
+if (!matchSource) throw new Error('The hosted match requires its reviewed phone components');
+const componentFiles = new Set(Object.keys(matchSource.inputs).filter(path => path.startsWith('design/phone-ui/components/')));
 const allowedSources = ['apps/game/hosted/', 'apps/game/dist/', 'packages/contracts/dist/', 'packages/presentation/dist/', 'packages/design-tokens/dist/'];
 
 export default {
@@ -14,14 +19,14 @@ export default {
   // All Firebase services must register with the client SDK's one app factory.
   // Admin dependencies can otherwise contribute another hoisted @firebase/app.
   resolve: { dedupe: ['@firebase/app'] },
-  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), {
+  plugins: [comicAssetsPlugin(repositoryRoot), planetLibraryAssetsPlugin(repositoryRoot), crewDrawingAssetsPlugin(repositoryRoot), pregameAssetsPlugin(repositoryRoot), foodSupplyAssetsPlugin(repositoryRoot), roomDrawingAssetsPlugin(repositoryRoot), {
     name: 'hosted-preview-source-boundary',
     transform(_code, id) {
       const path = id.split('?')[0];
       if (!path.startsWith(repositoryRoot) || path.includes('/node_modules/')) return;
       const local = path.slice(repositoryRoot.length);
       if (local === 'apps/game/src/styles/shell.css') return;
-      if (!allowedSources.some(prefix => local.startsWith(prefix))
+      if ((!componentFiles.has(local) && !allowedSources.some(prefix => local.startsWith(prefix)))
         || /(?:^|\/)(?:dev|test|tests|fixtures|reference)(?:\/|\.)/.test(local)
         || local.endsWith('/browser/firebase-transport.js')) {
         throw new Error(`Non-hosted source entered the preview bundle: ${local}`);

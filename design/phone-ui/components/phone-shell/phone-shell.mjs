@@ -18,18 +18,50 @@
 // the public match status; the Promises count, the tabs, the target bar, the chip, the sheet, the
 // toast and an eliminated player's banner are this viewer's own, and the shell drops them when it is
 // concealed or its viewer changes.
+//
+// The words of a phase bar are not the shell's to choose: phase-bars.mjs (0.2.10) holds the pack's for
+// each game step, and returns this file's `bar` input from the facts Frontend gives.
+//
+// One departure from the pack's sheet 08, the owner's of 18 November 2026 (docs/design/owner-decisions.md,
+// "The Card tab moves to the right and shows the player's own character"), 0.3.0: Card is the last tab,
+// after Panels, and its icon is this viewer's own crew portrait (`tabs.me`), the plain portrait the top
+// bar draws. With no character it keeps the pack's card icon. From 0.3.1 (the owner, the same day) the
+// portrait has the top bar's own shape and size: its rounded-square tile, whole, at 32 px.
+//
+// A second departure from sheet 08, the owner's of the same day ("This is what i am thinking of bottom bar",
+// with a picture; "I am ok with this new bar" on the draft), 0.3.2: every game tab's icon is a painted tile
+// like the portrait (../icon-paint.mjs: the portrait's own frame, one warm ground that follows no player, the
+// icon's drawing in cream), in the portrait's 32 px box, and the round button's icon is painted. An open tab
+// has the Card tab's amber ring and amber label in place of the filled icon. The Card tab with no character
+// draws the card's tile. The private talk's two buttons, the large-content view and every icon outside the
+// game's tab bar keep the family's line drawings.
+//
+// 0.3.3 (the Lead Designer's proposals, approved by the owner on 18 November 2026: "I approve all as your
+// recommendation"), where the pack's sheets leave a state open:
+// - the toast never covers the bar, a banner or an open sheet's head: it takes the first free place below them;
+// - a squeezed sheet's footer scrolls with its body, when the body would get under a third of the sheet;
+// - a sheet's head stacks, its buttons above its title, when the title would take more than two lines beside them
+//   and the head is shorter that way.
+// 0.3.4 (the Lead Designer, 18 November 2026; no change of look): a sheet's title can take the focus. It is not in
+// the tab order and draws no ring, since nothing can be pressed there. When another sheet opens, the consumer puts
+// the focus on its title: a screen reader announces it, a held Enter presses nothing, and Tab moves on to the
+// sheet's controls.
 
 import { crewPortraitVariable } from '../../../../apps/game/hosted/crew-runtime.mjs';
+import { iconPaintedSvg } from '../icon-paint.mjs';
 import { iconSvg } from '../icons.mjs';
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, followTextSize, RECONNECTING_REASON } from '../kit/kit.mjs';
 
-export const PHONE_SHELL_VERSION = 'phone-shell-0.2.9';
+export const PHONE_SHELL_VERSION = 'phone-shell-0.3.9';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const KINDS = Object.freeze(['turn', 'phase', 'pair']);
 const HERO_MODES = Object.freeze(['pass', 'vote', 'voted']);
 
-/** The game's tabs, in order, and the private talk's two buttons (sheet 25). */
-export const GAME_TABS = Object.freeze(['switch', 'actions', 'hero', 'card', 'panels']);
+/**
+ * The game's tabs, in order, and the private talk's two buttons (sheet 25). Card is last (0.3.0, the owner's
+ * 18 November 2026 decision); the pack's sheet 08 draws it before Panels.
+ */
+export const GAME_TABS = Object.freeze(['switch', 'actions', 'hero', 'panels', 'card']);
 export const TALK_BUTTONS = Object.freeze(['promises', 'my-card']);
 
 /** The pack's words: the hero's accessible names (ui.mjs tabs()), the reconnecting banner (sheet 45) and an
@@ -39,7 +71,11 @@ export const HERO_WORDS = Object.freeze({
   vote: Object.freeze({ label: 'Vote', aria: 'Open the ballot', icon: 'vote' }),
   voted: Object.freeze({ label: 'Voted', aria: 'Ballot registered', icon: 'vote' }),
 });
-export const RECONNECTING = Object.freeze({ title: 'Connection lost', sub: 'Controls return when the match is current', action: 'Retry' });
+// 0.3.9: the line is the kit's RECONNECTING_REASON (the owner's words of 29 November 2026, in place of sheet 45's).
+export const RECONNECTING = Object.freeze({ title: 'Connection lost', sub: RECONNECTING_REASON, action: 'Retry' });
+/** 0.3.9: on the shared display (`surface: 'display'`), which has no controls: its own line, and no Retry. */
+export const RECONNECTING_DISPLAY = Object.freeze({ title: 'Connection lost', sub: 'Updates when the connection is back', action: null });
+export const SURFACES = Object.freeze(['phone', 'display']);
 export const OUT = Object.freeze({ title: 'You’re out', sub: 'You can watch. Your role stays private.' });
 /** The banner's kinds and how each is drawn: its icon, filled as the pack's, and its words. Only reconnecting has an action. */
 export const BANNER_KINDS = Object.freeze(['reconnecting', 'out']);
@@ -50,6 +86,8 @@ export const TOAST_MS = 2400;
 /** Every input, with its default. */
 export const PHONE_SHELL_DEFAULTS = Object.freeze({
   status: 'live', interactive: true, reducedMotion: false,
+  // 0.3.9: 'phone', or 'display' for the shared display, whose reconnecting banner is words only.
+  surface: 'phone',
   // null: the safe areas come from the browser (env(safe-area-inset-*)); or { top, right, bottom, left } in px.
   insets: null,
   // An opaque id for whose phone this is (a seat id, or null for a shared display): when it changes, this
@@ -122,7 +160,11 @@ function checkHero(hero) {
   return { mode: hero.mode, enabled: hero.enabled !== false, busy: !!hero.busy, reason: optionalText(hero.reason, 'hero.reason') };
 }
 
-/** The tabs' input, checked. `null` is no tab bar (a shared display). */
+/**
+ * The tabs' input, checked. `null` is no tab bar (a shared display).
+ * `me` (0.3.0) is this viewer's own person, { seat, name, character }, as the bar's `who`: the Card tab draws
+ * their crew portrait in place of the card icon. null, or a person with no character: the card icon.
+ */
 export function checkTabs(tabs) {
   if (tabs === null || tabs === undefined) return null;
   const variant = tabs.variant ?? 'game';
@@ -135,7 +177,8 @@ export function checkTabs(tabs) {
   const enabled = Object.fromEntries(keys.map(k => [k, tabs.enabled?.[k] !== false]));
   const reasons = Object.fromEntries(keys.map(k => [k, optionalText(tabs.reasons?.[k], `reasons.${k}`)]));
   const badges = Object.fromEntries(keys.map(k => [k, Math.max(0, Number(tabs.badges?.[k]) || 0)]));
-  return { variant, view, open, enabled, reasons, badges, hero: variant === 'game' ? checkHero(tabs.hero) : null };
+  const me = variant === 'game' && tabs.me ? checkPerson(tabs.me, 'tabs.me') : null;
+  return { variant, view, open, enabled, reasons, badges, me, hero: variant === 'game' ? checkHero(tabs.hero) : null };
 }
 
 /** A footer action's looks: the kit's buttons the pack's sheets use. 'warn' is the pack's Abort match (paper, outlined). */
@@ -181,8 +224,11 @@ export function nextPhoneShellInput(previous, input) {
   // The tab bar's shape (game, talk or none) is not this viewer's: it stays while concealed, so the
   // stage between the bars keeps its size and nothing on the phone moves.
   next.shape = 'tabs' in input ? (next.tabs ? next.tabs.variant : 'none') : (previous.shape ?? 'none');
-  if (next.target) next.target = { icon: next.target.icon ?? 'actions', title: String(next.target.title ?? ''), sub: optionalText(next.target.sub, 'target.sub') };
-  else next.target = null;
+  if (next.target) {
+    if (next.target.cancel !== undefined && typeof next.target.cancel !== 'boolean') throw new TypeError('target.cancel is true or false');
+    // `cancel: false` (0.2.12): a choice made and final (the Disabler's fixed position): the bar keeps its words, with no Cancel.
+    next.target = { icon: next.target.icon ?? 'actions', title: String(next.target.title ?? ''), sub: optionalText(next.target.sub, 'target.sub'), cancel: next.target.cancel !== false };
+  } else next.target = null;
   if (next.chip) {
     if (!isText(next.chip.label)) throw new TypeError('A chip needs a label');
     next.chip = { id: String(next.chip.id ?? ''), label: next.chip.label, icon: next.chip.icon ?? 'chevronRight', tone: next.chip.tone === 'steel' ? 'steel' : 'paper', enabled: next.chip.enabled !== false };
@@ -248,6 +294,38 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     holder.replaceChildren(icon(name, filled));
     holder.dataset.icon = key;
   };
+  // A tab's picture in its icon's place (0.3.0, the Card tab's): `picture` is a CSS image. Decorative, as an icon is.
+  // The holder still names the tab's own icon first, which the large-content view draws.
+  const setPicture = (holder, name, picture) => {
+    const key = `${name}:picture:${picture}`;
+    if (holder.dataset.icon === key) return;
+    const node = el('span', 'ms-ps-tab-pt', { 'aria-hidden': 'true' });
+    node.style.backgroundImage = picture;
+    holder.replaceChildren(node);
+    holder.dataset.icon = key;
+  };
+  // 0.3.2 (the owner, 18 November 2026): a game tab's icon as a painted tile, in the portrait's own box and
+  // frame, and the round button's icon painted. Decorative, as an icon is. The holder names the icon first,
+  // which the large-content view draws as the family's line drawing.
+  const painted = svg => {
+    const t = doc.createElement('template');
+    t.innerHTML = svg.trim();
+    return t.content.firstChild;
+  };
+  const setTile = (holder, name) => {
+    const key = `${name}:tile`;
+    if (holder.dataset.icon === key) return;
+    const node = el('span', 'ms-ps-tab-pt', { 'aria-hidden': 'true', 'data-tile': '' });
+    node.append(painted(iconPaintedSvg(name, { className: 'ms-ps-tile', open: true }))); // 0.3.8: the tab's icon painted with no ground, as the panels' icons are
+    holder.replaceChildren(node);
+    holder.dataset.icon = key;
+  };
+  const setPainted = (holder, name) => {
+    const key = `${name}:painted`;
+    if (holder.dataset.icon === key) return;
+    holder.replaceChildren(painted(iconPaintedSvg(name, { className: 'ms-ps-ic ms-ps-ic-paint' })));
+    holder.dataset.icon = key;
+  };
   const text = (node, value) => { if (node.textContent !== value) node.textContent = value; };
   const attr = (node, name, value) => {
     if (value === null || value === undefined || value === false) { if (node.hasAttribute(name)) node.removeAttribute(name); }
@@ -268,6 +346,9 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
   root.append(stage, cover, bar, over, guide);
   host.append(root);
   const kit = createKit(doc);
+  // The text size (0.2.11): a part opened after it changes takes the new size's rules, as one open through the change
+  // does (the kit's followTextSize; before, at 200 % a target bar opened afterwards stood side by side).
+  const textSize = followTextSize(root);
 
   let state = nextPhoneShellInput(PHONE_SHELL_DEFAULTS, input);
   let disposed = false, suspended = false, seq = 0, lastLayout = null, toastShown = null, toastTimer = null, press = null;
@@ -339,18 +420,39 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     const who = el('div', 'ms-ps-who');
     const lines = el('div', 'ms-ps-lines');
     const name = el('span', 'ms-ps-name'), sub = el('span', 'ms-ps-sub');
+    // 0.3.5: a part of a line that stays together when the line wraps ("Player 6", a person's name), so a
+    // line breaks at its "·" or "+" and never inside a name. The line's words are the same.
+    const part = text => { const node = el('span', 'ms-ps-part'); node.textContent = text; return node; };
+    // The "·" between two parts of a second line. Where that line wraps, the break takes the dot's place ("Player 6"
+    // over "Crew 6"); the line's words, and what a screen reader reads, keep it.
+    const dot = () => { const node = el('span', 'ms-ps-dot'); node.textContent = ' · '; return node; };
+    // A line under the name, from its words (a talk's, a phase's): a number stays with the word before it ("Round 12",
+    // "in 0:03"), and each "·" is a dot of its own, which gives way where the line breaks at it (fitBar()). The line
+    // is not split into parts at its dots: it wraps at any space. Its words are the same.
+    const fill = (node, words) => {
+      words.split(' · ').forEach((piece, i) => {
+        if (i) node.append(dot());
+        let at = 0;
+        for (const found of piece.matchAll(/\S+ \d\S*/g)) {
+          if (found.index > at) node.append(piece.slice(at, found.index));
+          node.append(part(found[0]));
+          at = found.index + found[0].length;
+        }
+        if (at < piece.length) node.append(piece.slice(at));
+      });
+    };
     if (b.kind === 'turn') {
       const n = seatNumber(b.who), face = portrait(b.who);
       if (face) who.append(face);
       name.textContent = b.self ? 'Your turn' : b.who.name;
-      if (b.self) { const strong = el('b'); strong.textContent = `Player ${n} · ${b.who.name}`; sub.append(strong); }
-      else sub.textContent = `Player ${n} · Turn`;
+      if (b.self) { const strong = el('b'); strong.append(part(`Player ${n}`), dot(), part(b.who.name)); sub.append(strong); }
+      else sub.append(part(`Player ${n}`), dot(), part('Turn'));
       lines.append(name, sub);
     } else if (b.kind === 'pair') {
       const faces = b.pair.map(portrait).filter(Boolean);
       if (faces.length) { const pair = el('span', 'ms-ps-pair'); pair.append(...faces); who.append(pair); }
-      name.textContent = b.pair.map(p => p.name).join(' + ');
-      sub.textContent = b.sub ?? 'Private talk';
+      b.pair.forEach((p, i) => name.append(...(i ? [' + '] : []), part(p.name)));
+      fill(sub, b.sub ?? 'Private talk');
       lines.append(name, sub);
     } else {
       const glyph = el('span', 'ms-ps-glyph', { 'data-tone': b.tone });
@@ -363,7 +465,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
         name.append(long, short);
       } else name.textContent = b.title;
       lines.append(name);
-      if (b.sub) { sub.textContent = b.sub; lines.append(sub); }
+      if (b.sub) { fill(sub, b.sub); lines.append(sub); }
     }
     who.append(lines);
     if (parts.who) parts.who.replaceWith(who); else bar.prepend(who);
@@ -392,18 +494,17 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     if (concealed || !b) {
       // The bars' empty material only (or no bar): no name, number, time or control for anyone to read.
       for (const name of ['who', 'promises', 'round', 'timer', 'menu']) { remove(parts[name]); parts[name] = null; }
-      for (const d of parts.divs ?? []) d.remove();
-      parts.divs = null; parts.whoKey = null;
+      parts.whoKey = null;
       return;
     }
     paintWho(b);
-    // Promises after the name, between two dividers (the owner, 9 November).
+    // Promises after the name (the owner, 9 November). 0.3.5: the handshake and its count on every phone and in
+    // every bar, with no word and no hairlines beside it (the owner, 19 November 2026: "Icon is enough for
+    // promises"). Its name for a screen reader is still "Promises".
     const pr = keep('promises', !!b.promises, () => {
       const node = button('ms-ps-promises', 'promises');
       const pill = el('span', 'ms-ps-pill');
-      const glyph = el('span', 'ms-ps-pill-icon'), label = el('span', 'ms-ps-pill-label');
-      label.textContent = 'Promises';
-      pill.append(glyph, label);
+      pill.append(el('span', 'ms-ps-pill-icon'));
       node.append(pill, el('b', 'ms-ps-badge', { 'aria-hidden': 'true' }));
       return node;
     }, bar, parts.right);
@@ -416,9 +517,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       attr(pr, 'aria-label', p.count ? `Promises, ${p.count} new` : 'Promises');
       attr(pr, 'aria-expanded', String(p.open));
       control(pr, { intent: 'promises', off: !p.enabled, reason: p.reason });
-      if (!parts.divs) { parts.divs = [el('span', 'ms-ps-div', { 'aria-hidden': 'true' }), el('span', 'ms-ps-div', { 'aria-hidden': 'true' })]; }
-      pr.before(parts.divs[0]); pr.after(parts.divs[1]);
-    } else if (parts.divs) { for (const d of parts.divs) d.remove(); parts.divs = null; }
+    }
     if (right !== bar.lastElementChild) bar.append(right);
     const round = keep('round', b.round !== null, () => el('span', 'ms-ps-round'), right, clock);
     if (round) { text(round, `R${b.round}`); attr(round, 'aria-label', `Round ${b.round}`); }
@@ -485,7 +584,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       let node = parts.tabNodes.get(key);
       if (!node) {
         if (variant === 'talk') {
-          node = kit.button({ label: TAB_WORDS[key].label, kind: 'secondary', icon: TAB_WORDS[key].icon, intent: 'tab', value: key });
+          node = kit.button({ label: TAB_WORDS[key].label, kind: 'secondary', icon: TAB_WORDS[key].icon, painted: true, intent: 'tab', value: key }); // 0.3.6: painted, as the tab bar they stand for
         } else if (key === 'hero') {
           node = el('div', 'ms-ps-tab ms-ps-tab-hero');
           const hero = button('ms-ps-hero', 'hero');
@@ -501,7 +600,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       if (variant === 'talk') {
         const w = TAB_WORDS[key];
         // As the pack draws a tab: the open one's icon is filled.
-        kit.setButton(node, { label: w.label, kind: 'secondary', icon: w.icon, filled: tabs.open === key, expanded: tabs.open === key, intent: 'tab', value: key });
+        kit.setButton(node, { label: w.label, kind: 'secondary', icon: w.icon, painted: true, filled: tabs.open === key, expanded: tabs.open === key, intent: 'tab', value: key });
         control(node, { intent: 'tab', off: !tabs.enabled[key], reason: tabs.reasons[key] });
         continue;
       }
@@ -509,7 +608,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
         const h = tabs.hero, words = HERO_WORDS[h.mode], hero = node.firstChild;
         hero.dataset.mode = h.mode;
         hero.dataset.value = h.mode;
-        setIcon(hero.firstChild, words.icon, true);
+        setPainted(hero.firstChild, words.icon);
         text(hero.lastChild, words.label);
         text(node.lastChild, words.label);
         attr(hero, 'aria-label', words.aria);
@@ -518,7 +617,13 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       }
       const w = key === 'switch' ? (tabs.view === 'room' ? { icon: 'board', label: 'Board', aria: 'Show the whole board' } : { icon: 'room', label: 'Room', aria: 'Show my room' }) : TAB_WORDS[key];
       const open = key !== 'switch' && tabs.open === key;
-      setIcon(node.firstChild, w.icon, open);
+      // The Card tab (0.3.0): this viewer's own crew portrait, the plain one the top bar draws. With no character,
+      // or no portrait in the match's crew bundle, the card's own tile (0.3.2): never an empty one. Every other
+      // tab draws its icon's tile. A tile says nothing of the viewer: it is the same for every phone.
+      const picture = key === 'card' && tabs.me?.character ? crewPortraitVariable(tabs.me.character, state.versions) : 'none';
+      if (picture !== 'none') setPicture(node.firstChild, w.icon, picture);
+      else setTile(node.firstChild, w.icon);
+      attr(node, 'data-picture', picture !== 'none' ? '' : null);
       text(node.children[1], w.label);
       const badge = tabs.badges[key];
       text(node.lastChild, badge ? String(badge) : '');
@@ -537,7 +642,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       const node = el('div', 'ms-ps-target', { role: 'status' });
       const glyph = el('span', 'ms-ps-target-icon'), words = el('div', 'ms-ps-text');
       words.append(el('b'), el('span'));
-      node.append(glyph, words, kit.button({ label: 'Cancel', kind: 'secondary', small: true, intent: 'cancel-target' }));
+      node.append(glyph, words);
       return node;
     });
     if (target) {
@@ -545,14 +650,20 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       text(target.children[1].firstChild, state.target.title);
       text(target.children[1].lastChild, state.target.sub ?? '');
       target.children[1].lastChild.hidden = !state.target.sub;
-      control(target.lastChild, { intent: 'cancel-target' });
+      // Cancel only while the choice can still be left (0.2.12). A final one (`cancel: false`) keeps its words and
+      // drops Cancel, so nothing on the bar reads as undo; if Cancel had the focus, the policy hands it back.
+      let cancel = target.children[2] ?? null;
+      if (state.target.cancel && !cancel) target.append(cancel = kit.button({ label: 'Cancel', kind: 'secondary', small: true, intent: 'cancel-target' }));
+      else if (!state.target.cancel && cancel) { remove(cancel); cancel = null; }
+      if (cancel) control(cancel, { intent: 'cancel-target' });
+      target.toggleAttribute('data-final', !state.target.cancel);
     }
     // A banner is drawn for its kind (BANNERS: its icon, its words, and Retry for reconnecting only), so one of
     // another kind is drawn afresh; the policy returns the focus if Retry had it.
-    if (parts.banner && parts.banner.dataset.kind !== state.banner?.kind) { remove(parts.banner); parts.banner = null; }
+    if (parts.banner && (parts.banner.dataset.kind !== state.banner?.kind || (parts.banner.dataset.surface ?? 'phone') !== (state.surface ?? 'phone'))) { remove(parts.banner); parts.banner = null; }
     const banner = keep('banner', !concealed && !!state.banner, () => {
-      const look = BANNERS[state.banner.kind];
-      const node = el('div', 'ms-ps-banner', { role: 'status', 'data-kind': state.banner.kind });
+      const look = state.banner.kind === 'reconnecting' && state.surface === 'display' ? { icon: 'offline', ...RECONNECTING_DISPLAY } : BANNERS[state.banner.kind];
+      const node = el('div', 'ms-ps-banner', { role: 'status', 'data-kind': state.banner.kind, 'data-surface': state.surface === 'display' ? 'display' : null });
       const glyph = el('span', 'ms-ps-banner-icon');
       glyph.append(icon(look.icon, true));
       const words = el('div', 'ms-ps-text');
@@ -563,7 +674,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       if (look.action) node.append(kit.button({ label: look.action, kind: 'secondary', small: true, intent: 'retry' }));
       return node;
     });
-    if (banner && state.banner.kind === 'reconnecting') control(banner.lastChild, { intent: 'retry', busy: state.banner.busy });
+    if (banner && state.banner.kind === 'reconnecting' && state.surface !== 'display') control(banner.lastChild, { intent: 'retry', busy: state.banner.busy });
     // While a banner shows, a docked sheet stays below it (phone-shell.css [data-banner]), so the banner (and
     // Retry) and the sheet's Close are all in sight: the banner is in the over layer, under the sheet, as the pack's.
     attr(root, 'data-banner', banner ? '' : null);
@@ -586,10 +697,144 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     }
   }
 
+  /**
+   * A sheet's head, stacked when its title needs the room (0.3.3; the Lead Designer's proposal, the owner's approval
+   * of 18 November 2026). Beside Back and Close a title has a narrow column, and at the Largest text on a narrow phone
+   * it breaks into three lines or more. When it would, and the head is shorter that way, the head stacks: its buttons
+   * on a row of their own (Back at the left, the rest at the right, in the order they are read), then the title and
+   * its line on the full width. The text keeps the size the player chose.
+   *
+   * The decision is made from two measured heights and nothing else: the head as a row and the head stacked, each
+   * laid out in a hidden copy that is taken away again at once. So the head the player sees is never rearranged to be
+   * measured, and the answer never depends on the arrangement now showing. It is measured again only when what it
+   * depends on changes: the head's width, the title's text size, its words, its line, or its buttons.
+   */
+  let headKey = null, headFor = null;
+  function fitHead() {
+    const sheet = parts.sheet?.isConnected ? parts.sheet : null;
+    if (!sheet) { headKey = null; headFor = null; return; }
+    const head = sheet.querySelector('.ms-ps-sheet-head'), title = head.querySelector('.ms-ps-sheet-title'), h2 = title.firstChild, sub = title.lastChild;
+    const buttons = [...head.children].filter(node => node !== title);
+    const cs = win.getComputedStyle(h2);
+    const key = [sheet.dataset.sheet, head.clientWidth, cs.fontSize, doc.fonts?.status ?? '', h2.textContent, sub.hidden ? '' : sub.textContent,
+      buttons.map(b => `${b.dataset.intent}:${b.offsetWidth}x${b.offsetHeight}`).join()].join('\u0001');
+    if (key === headKey && head === headFor) return;
+    headKey = key; headFor = head;
+    let stacked = false;
+    if (buttons.length && head.clientWidth > 0) {
+      // Two copies of the head, one a row and one stacked, in a box of the head's own width that draws nothing and
+      // holds no control: each button is a stand-in of the button's size.
+      const copy = isStacked => {
+        const node = el('div', 'ms-ps-sheet-head', { 'data-stacked': isStacked ? '' : null });
+        for (const child of head.children) {
+          if (child === title) {
+            const words = el('div', 'ms-ps-sheet-title'), line = el('p');
+            words.append(el('h2'), line);
+            words.firstChild.textContent = h2.textContent;
+            line.textContent = sub.textContent;
+            line.hidden = sub.hidden;
+            node.append(words);
+          } else {
+            const stand = el('span', 'ms-ps-sheet-stand', { 'data-stand': child.dataset.intent === 'sheet-back' ? 'back' : 'button' });
+            stand.style.width = `${child.offsetWidth}px`;
+            stand.style.height = `${child.offsetHeight}px`;
+            node.append(stand);
+          }
+        }
+        return node;
+      };
+      const box = el('div', 'ms-ps-measure', { 'aria-hidden': 'true', inert: '' }), asRow = copy(false), asStack = copy(true);
+      box.style.width = `${head.offsetWidth}px`;
+      box.append(asRow, asStack);
+      root.append(box);
+      const line = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      stacked = line > 0 && asRow.querySelector('h2').offsetHeight > line * 2.5 && asStack.offsetHeight < asRow.offsetHeight;
+      box.remove();
+    }
+    if (stacked !== head.hasAttribute('data-stacked')) head.toggleAttribute('data-stacked', stacked);
+  }
+
+  /**
+   * 0.3.5: the bar's words are never cut. In a private talk the pair's name was cut ("Crew 6 + Cre…"), on a turn
+   * the second line ("Player 6 · Cr…"), and a phase's line under its title, on the commonest phones. The Lead
+   * Designer's rule, 18 November 2026, for every kind of bar. The first step that makes the words whole:
+   *   a. as it is. The controls are already at their least: Promises is the handshake and its count on every
+   *      phone, and the clock has no icon in a bar up to 25 rem wide (the stylesheet);
+   *   b. the name takes its second line's place, on two lines, the second line kept for screen readers (`name2`);
+   *      or, when the second line is the one cut, that line wraps to a line of its own (`sub2`);
+   *   c. the controls take a row of their own, together at its right as in the one-row bar, and the words the
+   *      full width (`stack`), then b again there.
+   * The text keeps the size the player chose. Decided from a hidden copy of the bar, taken away at once, and only
+   * when what it depends on changes: the bar's width, the text size, the words, or what stands beside them.
+   */
+  let barKey = null;
+  function fitBar() {
+    const who = parts.who;
+    if (!state.bar || state.status === 'concealed' || !who?.isConnected || bar.clientWidth <= 0) {
+      barKey = null;
+      if (bar.hasAttribute('data-fit')) bar.removeAttribute('data-fit');
+      root.style.removeProperty('--ms-ps-bar-h');
+      return;
+    }
+    const name = who.querySelector('.ms-ps-name'), cs = win.getComputedStyle(name);
+    const key = [bar.clientWidth, cs.fontSize, doc.fonts?.status ?? '', parts.whoKey, !!parts.promises, parts.promises?.textContent ?? '',
+      (parts.right?.textContent ?? '').length, root.style.getPropertyValue('--ms-ps-safe-t')].join('\u0001');
+    if (key === barKey) return;
+    barKey = key;
+    const box = el('div', 'ms-ps-measure', { 'aria-hidden': 'true', inert: '' }), copy = bar.cloneNode(true);
+    box.style.width = `${bar.offsetWidth}px`;
+    copy.removeAttribute('data-fit');
+    for (const node of copy.querySelectorAll('[id]')) node.removeAttribute('id');
+    box.append(copy);
+    root.append(box);
+    const words = [copy.querySelector('.ms-ps-name'), copy.querySelector('.ms-ps-sub')];
+    // Cut: drawn, and wider than its box or with a line more than it shows (half a line, since tall letters alone
+    // reach past a line's box). A line kept only for screen readers (a 1 px box) is not drawn.
+    const cut = node => {
+      if (!node || node.offsetWidth <= 1) return false;
+      const line = parseFloat(win.getComputedStyle(node).lineHeight) || node.clientHeight;
+      return node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + line / 2;
+    };
+    const set = tokens => { if (tokens.length) copy.setAttribute('data-fit', tokens.join(' ')); else copy.removeAttribute('data-fit'); };
+    const whole = tokens => { set(tokens); return !words.some(cut); };
+    const lines = tokens => { set(tokens); const more = cut(words[0]) ? 'name2' : cut(words[1]) ? 'sub2' : null; return more ? [...tokens, more] : null; };
+    let fit = [];
+    const settle = () => {
+      if (whole(fit)) return;
+      const c = lines(fit);
+      if (c && whole(c)) { fit = c; return; }
+      const d = [...fit, 'stack'];
+      if (whole(d)) { fit = d; return; }
+      fit = lines(d) ?? d;
+    };
+    settle();
+    set(fit);
+    // Where the line under the name breaks at a "·", the dot gives way to the break: the break says what the dot said.
+    // Found one dot at a time, in order, since a dot that goes moves the words after it.
+    const breaks = [], under = words[1];
+    if (under && under.offsetWidth > 1) {
+      const range = doc.createRange(), drawn = r => r.width > 0;
+      for (const [i, mark] of [...under.querySelectorAll('.ms-ps-dot')].entries()) {
+        range.setStart(under, 0); range.setEndBefore(mark);
+        const before = [...range.getClientRects()].filter(drawn).pop();
+        range.setStartAfter(mark); range.setEnd(under, under.childNodes.length);
+        const after = [...range.getClientRects()].find(drawn);
+        if (before && after && after.top > before.top + before.height / 2) { mark.setAttribute('data-break', ''); breaks.push(i); }
+      }
+    }
+    [...bar.querySelectorAll('.ms-ps-sub .ms-ps-dot')].forEach((mark, i) => { if (mark.hasAttribute('data-break') !== breaks.includes(i)) mark.toggleAttribute('data-break', breaks.includes(i)); });
+    const style = win.getComputedStyle(copy), least = parseFloat(style.minHeight) || 0, tall = copy.offsetHeight;
+    box.remove();
+    const value = fit.join(' ');
+    if ((bar.getAttribute('data-fit') ?? '') !== value) { if (value) bar.setAttribute('data-fit', value); else bar.removeAttribute('data-fit'); }
+    if (tall > least + 0.5) root.style.setProperty('--ms-ps-bar-h', `calc(${tall}px - var(--ms-ps-safe-t))`);
+    else root.style.removeProperty('--ms-ps-bar-h');
+  }
+
   // ── The docked sheet's frame (ui.mjs sheet) ─────────────────────────
   function paintSheet() {
     const s = state.status === 'concealed' ? null : state.sheet;
-    if (parts.sheet && (!s || parts.sheet.dataset.sheet !== s.id)) { remove(parts.sheet); parts.sheet = null; }
+    if (parts.sheet && (!s || parts.sheet.dataset.sheet !== s.id)) { observer?.unobserve(parts.sheet.querySelector('.ms-ps-sheet-head')); observer?.unobserve(parts.sheet); remove(parts.sheet); parts.sheet = null; }
     root.toggleAttribute('data-sheet', !!s);
     if (!s) return;
     if (!parts.sheet) {
@@ -598,12 +843,23 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       node.dataset.sheet = s.id;
       const head = el('div', 'ms-ps-sheet-head');
       const title = el('div', 'ms-ps-sheet-title');
-      const h2 = el('h2', null, { id: `${uid}-t${(seq += 1)}` });
+      // The title can take the focus (0.3.4): by script only, never by Tab.
+      const h2 = el('h2', null, { id: `${uid}-t${(seq += 1)}`, tabindex: '-1' });
       title.append(h2, el('p'));
       head.append(title);
       node.setAttribute('aria-labelledby', h2.id);
-      node.append(el('div', 'ms-ps-sheet-grab', { 'aria-hidden': 'true' }), head, el('div', 'ms-ps-sheet-body'));
+      // The body and the footer share a wrapper that is no box of its own, so the sheet lays them out as before,
+      // until the body would be squeezed (fitSheet): then the wrapper scrolls, and the footer follows the body.
+      const scroll = el('div', 'ms-ps-sheet-scroll');
+      scroll.append(el('div', 'ms-ps-sheet-body'));
+      node.append(el('div', 'ms-ps-sheet-grab', { 'aria-hidden': 'true' }), head, scroll);
       parts.sheet = node;
+      // What the body holds is its content's own; only its size is watched, to fit the footer again when it changes.
+      observer?.observe(node);
+      sheetWatch?.disconnect();
+      sheetWatch?.observe(scroll, { childList: true, subtree: true, characterData: true });
+      // The head is watched for its size: its words grow with the text size, and fitHead() fits it again.
+      observer?.observe(head);
       const before = parts.tabs && parts.tabs.parentNode === root ? parts.tabs : null;
       root.insertBefore(node, before);
     }
@@ -633,8 +889,8 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       anchor = b;
     }
     // The footer's buttons, kept by id.
-    let foot = node.querySelector(':scope > .ms-ps-sheet-foot');
-    if (s.actions.length && !foot) { foot = el('div', 'ms-ps-sheet-foot'); node.append(foot); }
+    let foot = node.querySelector('.ms-ps-sheet-scroll > .ms-ps-sheet-foot');
+    if (s.actions.length && !foot) { foot = el('div', 'ms-ps-sheet-foot'); node.querySelector('.ms-ps-sheet-scroll').append(foot); }
     if (!s.actions.length && foot) { remove(foot); foot = null; }
     if (!foot) return;
     const ids = s.actions.map(a => a.id);
@@ -653,17 +909,60 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
   // ── A toast: a local confirmation, shown once per id ────────────────
   function paintToast() {
     const t = state.status === 'concealed' ? null : state.toast;
-    if (!t) { if (toastTimer) win.clearTimeout(toastTimer); toastTimer = null; if (parts.toast) { parts.toast.remove(); parts.toast = null; } return; }
+    if (!t) { if (toastTimer) win.clearTimeout(toastTimer); toastTimer = null; if (parts.toast) { observer?.unobserve(parts.toast); parts.toast.remove(); parts.toast = null; } return; }
     if (toastShown === t.id) return;
     toastShown = t.id;
-    if (parts.toast) parts.toast.remove();
+    if (parts.toast) { observer?.unobserve(parts.toast); parts.toast.remove(); }
     // The kit's toast (0.8.0) draws it, drops it in and fades it out; its time and its place are the shell's.
     const props = { text: t.text, icon: t.icon, extra: ['ms-ps-toast'] };
     const node = kit.toast(props);
     root.append(node);
     parts.toast = node;
+    // Its height changes with the text size, and with it whether it would touch an open sheet's head (placeToast).
+    observer?.observe(node);
     if (toastTimer) win.clearTimeout(toastTimer);
-    toastTimer = win.setTimeout(() => { toastTimer = null; if (parts.toast === node) { kit.setToast(node, { ...props, leaving: true }); win.setTimeout(() => { if (parts.toast === node) { node.remove(); parts.toast = null; } }, 200); } }, TOAST_MS);
+    toastTimer = win.setTimeout(() => { toastTimer = null; if (parts.toast === node) { kit.setToast(node, { ...props, leaving: true }); win.setTimeout(() => { if (parts.toast === node) { observer?.unobserve(node); node.remove(); parts.toast = null; placeToast(); } }, 200); } }, TOAST_MS);
+  }
+  /**
+   * The toast's place (0.3.3; the Lead Designer's proposal, the owner's approval of 18 November 2026): it never covers the bar, a banner or an open sheet's head. Its own place is
+   * 10 px under the bar. From there it takes the first free place going down: 8 px under the banner when it would
+   * touch the banner, so the banner's words and Retry stay whole; then 8 px under an open sheet's head when it would
+   * touch that, over the sheet's body, so Back, the title and Close stay whole and in reach. A sheet that starts
+   * lower down is not touched, and the toast keeps the place it has. Measured in layout, so a sheet still sliding in
+   * counts where it comes to rest.
+   */
+  function placeToast() {
+    const toast = parts.toast?.isConnected ? parts.toast : null;
+    delete root.dataset.toastUnder;
+    root.style.removeProperty('--ms-ps-toast-top');
+    if (!toast) return;
+    // Its own place and height, read with the override off. Every place is from the shell's top.
+    const own = toast.offsetTop, tall = toast.offsetHeight;
+    let top = own;
+    const clear = (from, to) => { if (top + tall + 8 > from && top < to + 8) top = to + 8; };
+    const banner = parts.banner?.isConnected ? parts.banner : null;
+    if (banner) clear(banner.offsetTop, banner.offsetTop + banner.offsetHeight);
+    const sheet = parts.sheet?.isConnected ? parts.sheet : null, head = sheet?.querySelector('.ms-ps-sheet-head') ?? null;
+    if (head) clear(sheet.offsetTop, sheet.offsetTop + head.offsetTop + head.offsetHeight);
+    if (top === own) return;
+    root.dataset.toastUnder = '';
+    // The kit draws a toast 10 px under --ms-k-toast-top.
+    root.style.setProperty('--ms-ps-toast-top', `${top - 10}px`);
+  }
+  /**
+   * The footer of a squeezed sheet (0.3.3; the Lead Designer's proposal, the owner's approval of 18 November 2026). A sheet's footer stays at its foot, and the body scrolls above
+   * it. On a small phone at a large text size, a long title and a footer of stacked buttons can leave the body a
+   * line or two. When the body would get less than a third of the sheet's height and its content needs more, the
+   * footer scrolls with the body instead: the body takes all the room under the head, and the actions follow the
+   * content. Everywhere else nothing changes. Measured in layout, from sizes that are the same in both forms.
+   */
+  function fitSheet() {
+    const sheet = parts.sheet?.isConnected ? parts.sheet : null;
+    if (!sheet) return;
+    const head = sheet.querySelector('.ms-ps-sheet-head'), body = sheet.querySelector('.ms-ps-sheet-body'), foot = sheet.querySelector('.ms-ps-sheet-scroll > .ms-ps-sheet-foot');
+    const whole = sheet.clientHeight, room = foot ? whole - (head.offsetTop + head.offsetHeight) - foot.offsetHeight : whole;
+    const squeezed = !!foot && whole > 0 && room < whole / 3 && body.scrollHeight > room + 1;
+    if (sheet.hasAttribute('data-foot-scrolls') !== squeezed) sheet.toggleAttribute('data-foot-scrolls', squeezed);
   }
 
   // ── The large-content view: a tab's word, large, on a long press ────
@@ -742,7 +1041,14 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     else root.style.removeProperty('--ms-ps-talk-h');
   }
   let observedBanner = null;
-  const observer = typeof win.ResizeObserver === 'function' ? new win.ResizeObserver(() => { placeBanner(); placeTalk(); reportLayout(); }) : null;
+  // The head is fitted first: stacking it changes the room the footer's fit and the toast's place are measured in.
+  const observer = typeof win.ResizeObserver === 'function' ? new win.ResizeObserver(() => { placeBanner(); placeTalk(); fitBar(); fitHead(); fitSheet(); placeToast(); reportLayout(); }) : null;
+  // A sheet's content is mounted and changed by its owner, after the shell's own update: the footer is fitted again then.
+  let sheetFit = 0;
+  const sheetWatch = typeof win.MutationObserver === 'function' ? new win.MutationObserver(() => {
+    if (sheetFit) return;
+    sheetFit = win.requestAnimationFrame(() => { sheetFit = 0; if (!disposed) { fitSheet(); placeToast(); } });
+  }) : null;
   observer?.observe(root);
   observer?.observe(bar);
   observer?.observe(stage);
@@ -757,12 +1063,16 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     root.dataset.backdrop = state.backdrop;
     applyInsets();
     paintBar();
+    fitBar();
     paintTabs();
     if (parts.tabs) observer?.observe(parts.tabs);
     if (!observer) placeTalk();
     paintOver();
     paintSheet();
+    fitHead();
     paintToast();
+    fitSheet();
+    placeToast();
     if (suspended) root.dataset.suspended = ''; else delete root.dataset.suspended;
     // The ResizeObserver reports every change of the bars or the stage, without measuring on each update
     // (the model updates about four times a second); without one, each update measures.
@@ -792,6 +1102,9 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     hideHud();
     if (toastTimer) win.clearTimeout(toastTimer);
     observer?.disconnect();
+    sheetWatch?.disconnect();
+    if (sheetFit) win.cancelAnimationFrame(sheetFit);
+    textSize.dispose();
     policy.dispose();
     root.removeEventListener('click', onClick);
     root.removeEventListener('pointerdown', onPointerDown);

@@ -4,14 +4,107 @@ import {mkdtempSync, mkdirSync, readFileSync, writeFileSync, unlinkSync, symlink
 import {tmpdir} from 'node:os';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, acceptsFoodConsumerSource} from '../../scripts/food-consumer-source.mjs';
+import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, acceptsFoodConsumerSource,
+  MATCH_PHONE_CONNECTION_SOURCE, readMatchPhoneConnectionSource} from '../../scripts/food-consumer-source.mjs';
 import {FOOD_STATIC_ART} from '../../scripts/food-supply-art.mjs';
 import {readRuntimeArtRelease} from '../../scripts/runtime-art-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
-import {prototypeReferences} from '../../design/tools/lib/drawing-port-fence.mjs';
+import {prototypeReferences, readDrawingPolicy} from '../../design/tools/lib/drawing-port-fence.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const record = JSON.parse(readFileSync(resolve(root, FOOD_CONSUMER_SOURCE)));
+
+function verifyReviewedVisual(connection, path, original) {
+  const current = connection.inputs[path];
+  assert.ok(current, path);
+  if (current.sha256 === original.sha256) {
+    assert.deepEqual(current, original, path);
+    return;
+  }
+  const approval = connection.reviewedVisualInputs?.[path];
+  assert.ok(approval, `missing reviewed successor for ${path}`);
+  assert.deepEqual(approval.previous, original, path);
+  assert.deepEqual(approval.current, current, path);
+  assert.match(approval.commit, /^[a-f0-9]{40}$/);
+  assert.ok(Number.isInteger(approval.pullRequest) && approval.pullRequest > 0);
+  assert.deepEqual(connection.evidence[`docs/integration/match-phone-predecessors/${original.sha256}`], original, path);
+}
+
+test('the match phone connection accepts its exact same-file predecessors only', () => {
+  const source = readFoodConsumerSource(root), connection = readMatchPhoneConnectionSource(root);
+  for (const [path, entry] of Object.entries(connection.files)) {
+    assert.equal(acceptsFoodConsumerSource(source, path, entry.previous.sha256, entry.sha256), true, path);
+    assert.equal(acceptsFoodConsumerSource(source, path, entry.previous.sha256, '0'.repeat(64)), false);
+    assert.equal(acceptsFoodConsumerSource(source, path, '0'.repeat(64), entry.sha256), false);
+    assert.equal(acceptsFoodConsumerSource(source, path + '.copy', entry.previous.sha256, entry.sha256), false);
+    assert.equal(acceptsFoodConsumerSource(structuredClone(source), path, entry.previous.sha256, entry.sha256), false);
+  }
+});
+
+test('the next-wave phone registration retains the exact Step 1 graphs and consumer history', () => {
+  const connection = readMatchPhoneConnectionSource(root);
+  const step1 = JSON.parse(readFileSync(resolve(root, connection.parentRegistration.path)));
+  for (const [path, entry] of Object.entries(step1.inputs)) {
+    assert.ok(Object.hasOwn(connection.inputs, path), path);
+    if (path.startsWith('design/phone-ui/components/')) verifyReviewedVisual(connection, path, entry);
+  }
+  for (const [path, entry] of Object.entries(step1.files)) {
+    const current = connection.files[path];
+    const accepted = new Set([current.sha256, current.previous.sha256, ...current.earlier.map(prior => prior.sha256)]);
+    for (const digest of [entry.sha256, entry.previous.sha256, ...entry.earlier.map(prior => prior.sha256)]) {
+      assert.ok(accepted.has(digest), path);
+    }
+  }
+});
+
+test('one hosted build retains both reviewed phone component sets and their exact consumer predecessors', () => {
+  const connection = readMatchPhoneConnectionSource(root);
+  const policy = readDrawingPolicy(root);
+  assert.deepEqual(connection.reviewedCandidates.map(candidate => candidate.pr), [340, 341]);
+  for (const {source, drawing} of connection.reviewedCandidates) {
+    assert.ok(Object.hasOwn(connection.evidence, source));
+    assert.ok(Object.hasOwn(connection.evidence, drawing));
+    const candidate = JSON.parse(readFileSync(resolve(root, source)));
+    for (const [path, original] of Object.entries(candidate.inputs)) {
+      assert.ok(Object.hasOwn(connection.inputs, path), path);
+      if (path.startsWith('design/phone-ui/components/')) verifyReviewedVisual(connection, path, original);
+    }
+    for (const [path, original] of Object.entries(candidate.files)) {
+      const current = connection.files[path];
+      const history = new Set([current.sha256, current.previous.sha256, ...current.earlier.map(entry => entry.sha256)]);
+      for (const entry of [original, original.previous, ...original.earlier]) assert.ok(history.has(entry.sha256), path);
+    }
+  }
+  for (const drawing of ['end-scene/arrival-art.mjs', 'ship-travel/ship-art.mjs', 'role-stage/role-card.mjs', 'role-stage/role-card.css']) {
+    const path = 'design/phone-ui/components/' + drawing;
+    assert.equal(policy.requiredFiles[path], connection.inputs[path].sha256, path);
+  }
+});
+
+test('a changed component, adapter, predecessor, report or registration invalidates the match phone connection', t => {
+  const folder = mkdtempSync(resolve(tmpdir(), 'gamen-pregame-connection-'));
+  t.after(() => rmSync(folder, {recursive:true, force:true}));
+  assert.equal(readMatchPhoneConnectionSource(folder), null);
+  const connection = readMatchPhoneConnectionSource(root);
+  const paths = new Set([MATCH_PHONE_CONNECTION_SOURCE, connection.parentRegistration.path, ...Object.keys(connection.inputs),
+    ...Object.keys(connection.evidence), ...Object.keys(connection.files)]);
+  for (const entry of Object.values(connection.files)) {
+    for (const prior of [entry.previous, ...entry.earlier]) paths.add(prior.path);
+  }
+  for (const path of paths) {
+    mkdirSync(dirname(resolve(folder, path)), {recursive:true});
+    writeFileSync(resolve(folder, path), readFileSync(resolve(root, path)));
+  }
+  assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
+  for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
+    connection.files['apps/game/hosted/planet/render.mjs'].previous.path,
+    'design/phone-ui/review/room-connection/check.json', connection.parentRegistration.path, MATCH_PHONE_CONNECTION_SOURCE]) {
+    const original = readFileSync(resolve(folder, path));
+    writeFileSync(resolve(folder, path), Buffer.concat([original, Buffer.from('\n')]));
+    assert.throws(() => readMatchPhoneConnectionSource(folder), /differs/, path);
+    writeFileSync(resolve(folder, path), original);
+  }
+});
 function fixture(t) {
   const folder = mkdtempSync(resolve(tmpdir(), 'gamen-food-consumer-'));
   t.after(() => rmSync(folder, {recursive:true, force:true}));

@@ -1,10 +1,32 @@
 # Component kit: the controls every Designer component shares
 
-**Version:** `component-kit-0.8.0` (not the #121 phone kit, `phone-kit-0.1.0`, which the hosted app stamps on its root). **Status (16 November 2026):** built, used by the phone shell (#265), and drawn beside the pinned pack in a browser, where every builder agrees with the pack's. It is not in the game yet: Integration admits its two files with the shell's graph, once for every component that uses it. It is not a release.
+**Version:** `component-kit-0.9.1` (0.9.1: `RECONNECTING_REASON`, "Controls return when you are back online", the one sentence a control refused while reconnecting gives and the phone shell's banner reads, the owner's words of 29 November 2026; the shell and every part read it from here and none keeps a copy; nothing else in the kit changes). Before it: `component-kit-0.9.0` (not the #121 phone kit, `phone-kit-0.1.0`, which the hosted app stamps on its root). **Status (17 November 2026):** built, used by the phone shell (#265), and drawn beside the pinned pack in a browser, where every builder agrees with the pack's. It is not in the game yet: Integration admits its two files with the shell's graph, once for every component that uses it. It is not a release.
 
 **What it is:** one look and one behaviour for the controls in every Designer component: the shell, and the screens the Designer team builds next (the role card and Ready, the ballot and results, the sheets' contents, the lobby).
 - It follows the owner's decisions of 14 and 15 November 2026 ([ownership](../../architecture/visual-component-ownership.md)): Designer builds each visual component once, and Frontend connects it without rebuilding, restyling or copying it.
 - A component that draws its own buttons or cells would drift from the others. So every component draws them from here.
+
+
+## The panels' icons (0.9.0)
+
+The owner, 19 November 2026: "I like painted icons but I dont want them to have any  background"; "I want all size of Icons on these panels to be the same follow the size of action panel 3 column matrix"; "Still they  have a background"; then, on draft 3, "No background now, go ahead".
+
+- **Painted, with nothing behind it.** A tile's, a row's and a check sheet's head's icon is the family's line drawing, painted (`iconPaintedSvg(name, { open: true })`, icons 1.2.0). Nothing is filled but a dot, so no icon is a plate with marks on it, and its holder has no fill, corner or shadow. No row keeps a tinted chip: a row's `tint` no longer draws anything, except that an amber tint on a row that opens draws an amber dot at the icon's corner ("it waits for your answer").
+- **One size.** 46 px on every panel, the Actions cell's. A row keeps its 52 px: the icon's box overhangs the row's padding, its drawing does not, and the row's words and the line between rows start at 62 px (6 px further right). A check sheet's head is as tall as its 46 px icon (it was a 64 px tile), so the sheet is about 20 px shorter.
+- **An Actions cell has no frame.** A tile with an icon is its icon and its words on the sheet; a tile with a card's art keeps its card. The cell keeps its whole press area (104 px high at least) and the kit's focus outline round the whole cell. Each state has a cue that is not a ground:
+  - can be pressed: the icon in colour;
+  - pressed: the icon gives a little (92 %);
+  - chosen: the icon's amber glow, and the name in amber with a line under it;
+  - sending: the spinner where the icon was;
+  - registered: the icon in colour under the tile's stamp;
+  - not now or spent: the same drawing greyed, with its words ("Not available now" or the reason), never colour alone.
+- **One grid for what a sheet offers.** The owner, 19 November 2026: "Actions follow the 3 column matrix order but the panel is like a row and wrong i want all follow a shared system". Panels' five destinations (`panels-0.2.0`) and Promises' Offer and offer to answer (`promises-0.2.0`) are the same cells as Actions', three across. A tile takes `waiting: true` for the amber dot ("it waits for your answer"). What only tells or lists stays lines, as the owner chose ("As you recommended"): "Your quota", Players' people, Round order's steps. A cell's name and note are balanced over their lines.
+- **The dark button and the weighty button.** The dark button carries a light edge that stands 3 : 1 from its ground (34 % off the glass; on glass 62 % over a 42 % fill): the pack's stood 1.0 to 1.5 : 1. The weighty button (Eject, Abort match) is a solid paper fill with an ink label. Both were in the owner's draft pictures and are recorded by the Lead Designer as built as drafted; the glass stays at 56 %.
+- **The greyed icon** is greyscale, a quarter lighter, at 85 %: 3.3 to 4.7 : 1 from the glass in Room B and the Hospital (at 55 % it stood 1.7 to 2.3 : 1).
+- **Not in 0.9.0:** the bottom bar, whose painted tiles are as approved on 18 November.
+- **Against the pack:** the pinned pack draws the framed tile, the icon on a paper tile and the tinted chips. `preview/compare.mjs` accepts those parts whole (`any`, six rules, each naming the owner's decision) and `preview/look-0-9-0.mjs` names the same departure for the Actions, Panels and Promises comparisons, by part, by what differs and, for a box, by how much. Sheets 28, 32 and 33 are the ones departed from.
+- **The record:** 202 of 202 cases agree (1,401 parts; 1,535 accepted differences, of which 0.9.0 adds the icons, frames and the 6 px), 4 of 4 pages clean, on `a842e488`.
+- **In the game:** `apps/game/hosted/planet/phone.css` and `planet.css` restyle every button not on their exclusion list, and `.ms-k-tile` is not on it, so the game still gives an Actions cell its own fill, border, padding and font. Until that exclusion is added (the match connection's, #310), the game shows a frame the kit does not draw.
 
 ## Files
 
@@ -12,7 +34,7 @@ Designer's, runtime-safe, in `design/phone-ui/components/kit/`:
 
 | Path | What |
 | --- | --- |
-| `kit.mjs` | `createKit(doc)`, `createControlPolicy()`, `seatNumber()`, `COMPONENT_KIT_VERSION`, `BUTTON_KINDS`, `CELL_STATES`, `STAMP_TONES`, `PILL_TONES`, `ROW_TINTS` |
+| `kit.mjs` | `createKit(doc)`, `createControlPolicy()`, `followTextSize()` (0.8.1), `seatNumber()`, `COMPONENT_KIT_VERSION`, `BUTTON_KINDS`, `CELL_STATES`, `STAMP_TONES`, `PILL_TONES`, `ROW_TINTS` |
 | `kit.css` | Every style, applied only inside an `.ms-kit` root and only to elements with an `ms-k-` class |
 | `preview/` | Development only: the comparison with the pack. `cases.mjs` (every builder, from the same inputs as the pack's), `pack.html` and `kit.html` (one half each, with only its own styles), `page.mjs` (draws and measures a half) and `compare.mjs` (how two halves are compared, and the differences the kit has on purpose) |
 | `review/` | The check's pictures of each half and `check.json` |
@@ -26,7 +48,7 @@ Designer's, runtime-safe, in `design/phone-ui/components/kit/`:
 ## Using it in a component
 
 ```js
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 // the component's own CSS starts with: @import url("../kit/kit.css");
 
 const root = doc.createElement('div');
@@ -35,7 +57,7 @@ const kit = createKit(doc);
 const policy = createControlPolicy({
   root,
   accepts: intent => live && interactive,      // what the component takes now
-  defaultReason: intent => (stale ? 'Controls return when the match is current' : null),
+  defaultReason: intent => (stale ? RECONNECTING_REASON : null), // from kit.mjs: "Controls return when you are back online"
   onFocusReturn: detail => handlers.onFocusReturn?.(detail),
 });
 
@@ -104,7 +126,7 @@ Each `x(props)` makes an element; each `setX(node, props)` changes it in place.
 | `who`, `setWho` | `screens.css` `.confirm-who` | `people` (none, one or two `{ seat, character }`), or without people an `icon` on its 64 px paper tile; `title` ("Rescue Eli", "Offer to Ava"); `sub`; `versions` (0.6.0) |
 | `facts`, `setFacts` | `screens.css` `.facts` | `[line, …]`: each text, with the amber "i", or `{ icon, text }` (Promises' lock). Each line kept by its place (0.6.0) |
 | `comic(...children)` | `kit.css` `.comic` | The paper card: paper, an ink border and the ink shadow. The caller fills and pads it, as the pack's screens do (0.6.0) |
-| `toast`, `setToast` | `toast()`, `kit.css` `.toast` | `text`, `icon` (default `check`, filled as the pack's, or `filled: false`), `leaving` (it fades out), `extra` (your own part's class). A local confirmation, read as it is drawn (`role="status"`), 10 px under `--ms-k-toast-top`, which you set to where your bar ends (the pack's `--top`). It takes no tap. How long it shows, once per what, and its removal are yours (0.8.0) |
+| `toast`, `setToast` | `toast()`, `kit.css` `.toast` | `text`, `icon` (default `check`, filled as the pack's, or `filled: false`), `leaving` (it fades out), `extra` (your own part's class). A local confirmation, read as it is drawn (`role="status"`), 10 px under `--ms-k-toast-top`, which you set to where your bar ends (the pack's `--top`). It takes no tap. Words too long for one line wrap inside the phone (0.8.2). How long it shows, once per what, and its removal are yours (0.8.0) |
 
 **The cells' states:** `available`, `selected`, `confirmed`, `taken`, `ineligible`, `empty`, `winner`, `faded`.
 - Seat *n* is always cell *n*. An empty seat (a 7- or 8-player match) is an empty frame, hidden from screen readers.
@@ -120,7 +142,7 @@ Each `x(props)` makes an element; each `setX(node, props)` changes it in place.
   - at 200 % text a long name stays on one line and scrolls, where the pack's span wraps to a second;
   - on glass the count keeps the halo under its light words. The pack's reset for the cell's dark vote count (`.sheet .count`) also catches the field's count, which shares its class.
 - A cell's tag is the component's choice, and its availability is the policy's, where the pack infers both from the state.
-- The toast (0.8.0) cuts its words with an ellipsis where they would run past the phone (the phone's width less 16 px a side), as the shell's and the entry screens' toasts did; the pack's words run on past the edge. Words that fit are drawn the same. `preview/compare.mjs` gives the reason.
+- The toast (0.8.2) wraps words too long for one line inside the phone (the phone's width less 16 px a side), so every word shows, and its corners are as round as a one-line toast's ends. The pack's words run on past the edge, on a 999 px pill. Words that fit keep one line and are drawn the same, the same pill. `preview/compare.mjs` gives the reasons. From 0.8.0 to 0.8.1 the kit cut them with an ellipsis.
 - The seat number comes from `number`, or from the digits at the end of the seat's id (`seat-4` → 4).
 - A tile is always a button, so a focused tile keeps its element and its focus through every state; its availability is the policy's. The pack makes a tile that can't be chosen now (`sending`, `registered`, `unavailable`) a `div`, so the kit gives those the `div`'s look: no hand cursor, and on glass the sheet's halo under their words, which a button's own styles drop. `sending` is the pack's `submitting`.
 
@@ -138,13 +160,22 @@ Each `x(props)` makes an element; each `setX(node, props)` changes it in place.
   - **Rows:** under 19 em across (the Large or Largest text on any phone up to 456 px wide), a row's value goes under its title instead of beside it, so "Promises" and "Given 0/1 · Received 1/1" no longer run into each other. A long value wraps. The icon or portrait and the chevron, switch or stepper keep their places at the sides.
   - **Segmented controls:** `seg({ …, stack: true })` for options that are words, which may not fit side by side ("Card · Knowledge · Resources"). Under 15 em across (the Largest text on any phone, or Large on the smallest) they stack, one per row, each still 44 px. Leave `stack` off for short options ("7 · 8 · 9"), which stay a row.
   - A component inside the shell (its sheets, its cover) is already in the shell's container and needs nothing more.
+  - **When the text size changes (0.8.1),** a phone root calls `followTextSize(root)` once, and `dispose()` when it goes. The shell does (0.2.11).
+    - In Chromium (153), a container reads its em again for its queries only while something inside it uses one of them. When the text size changed while nothing did, a part added afterwards took the old size's rules. The Gameplay builder found it on 17 November: at 200 % a target bar opened afterwards stood side by side, its chip's label was cut, a sheet's two footer actions stayed side by side and a row's value stayed beside its title. A part already open through the change was right, and a 1 px resize put it right.
+    - `followTextSize` keeps a hidden box, 1 em tall, among the root's children (`.ms-k-em`). When its height changes, the root's container is set up again at once: off for one layout, then as its style has it, before anything is drawn. The focus, scroll positions, a text selection and what is moving are kept.
+    - A root that replaces all its children gets the box back at the next change. Without a `ResizeObserver` it does nothing.
 - **A segmented control's chosen icon (0.5.1).** The chosen option's icon is filled and the others plain, as sheet 12 draws Join's device choice ("Player phone" filled, "Shared display" plain). Options without icons are unchanged.
 - **The tile, who, the facts and the paper card (0.6.0).** The Gameplay builder's play-parts drew the first three for Actions and the private talk. When Promises needed them too, they moved into the kit, with the same props, states and behaviour (the Lead's L2: a part another builder needs goes into the kit). The kit also takes the pack's tiles grid and its paper card (`.comic`).
   - play-parts delegates its `tile`, `who` and `facts` to the kit and keeps its own API, so Actions and the private talk don't change. Its notice and time line stay in play-parts until another builder needs them.
 - **The toast (0.8.0).** The shell drew its own toast, and the entry screens (#287) drew another. They take the kit's now, the pack's `.toast`, drawn by the Pre-game builder's patch.
-  - Its drop in from 8 px up over 220 ms, its 180 ms fade out and its 80 ms fade with Reduce motion are the shell's toast's since 0.1.0. Its words are cut with an ellipsis inside the phone, as both toasts did, where the pack's run on past the edge. That is accepted with its reason.
+  - Its drop in from 8 px up over 220 ms, its 180 ms fade out and its 80 ms fade with Reduce motion are the shell's toast's since 0.1.0. Its words were cut with an ellipsis inside the phone, as both toasts did, where the pack's run on past the edge. Since 0.8.2 they wrap (below).
   - It has no action, so it takes no tap (`pointer-events: none`): a tap on Copy, Retry or a sheet's Close under it reaches them. The pack's toast caught the tap and did nothing with it.
   - Set `--ms-k-toast-top` to where your bar ends; the kit adds the pack's 10 px. The shell sets it to its overlays' place, and the lobby to its nav bar's foot.
+- **The toast's words at larger text (0.8.2).** The in-game animation builder measured the toast cutting the game's own words at the Large and Largest text. "That phase closed · choices cleared" needed 390 and 520 px of the 302 its words had at 390 × 844, and showed as "That phase closed · choi…".
+  - Words too long for one line now wrap, so every word shows. The game's longest toasts take two lines on the 390 and 430 px phones at Large and Largest, and three on a 320 px phone at Largest.
+  - The toast is as wide as its words, and never wider than the phone less 16 px a side.
+  - Its corners are as round as a one-line toast's ends: half its one line (the icon's 20 px or the words' 1.2 em) and the 9 px padding. One line is the pack's pill, and a wrapped toast's paper still holds its words.
+  - At the Standard text, every toast the game shows keeps its width and its one line.
 - **The teams' colours (0.8.0).** `--ms-k-faction-blue` (#70AFFF), `--ms-k-faction-red` (#FF8C8C) and `--ms-k-faction-alien` (#C4A4FF), the pack's `--faction-*`, are kit tokens now, so the components that show a team draw it in one colour. Use them only where the viewer may see that team: a player's own card (the role stage, the Card), or the roles once the match has ended (sheet 44's Roles list). Never for a team the viewer may not see, and never on a public surface before the end. The kit itself draws nothing in them.
 - **A picture node is the component's to draw (0.7.2).** An unavailable tile faded every art; now it fades only the markup the kit draws, as sheet 25 fades its one picture of each side. A picture node is drawn for its state by the component, as the pack draws the Captain console's unavailable Eject plate as a picture of its own at full strength, so the kit leaves it as given. Faded twice, the plate was a pale ghost: the Pre-game builder's agreement for the console (#302) found it, two cases of nine. Nothing else changes: markup art, icons and every other part are as in 0.7.1.
 - **The spent tile and a picture node (0.7.1).** The pack draws a used tile as `spent` (`.tile[data-state="spent"]`: Actions' used Talk, the Captain console's used plate), with the unavailable tile's look; the kit had missed it. And a tile's `art` takes a node the component draws, as the Captain console (#302) draws its plates from the film bundle's pictures, sized in its own rules.
@@ -167,13 +198,14 @@ The component's own check draws its states, runs its probe and writes its record
 
 ## Checks run on this version
 
-- **`packages/design-tokens/test/kit.test.mjs`:** 7 of 7.
+- **`packages/design-tokens/test/kit.test.mjs`:** 8 of 8.
+  - **`followTextSize` (0.8.1):** its box (`.ms-k-em`, hidden, 1 em tall, no taps); the first size sets nothing up again; a change sets the container off for one layout and back, and a root's own inline value comes back; the same size does nothing; a root that dropped its children gets the box back; `dispose()` stops it, twice safely. A stand-in for the browser reports the sizes; the shell's probe holds it in Chromium.
   - **The graph:** runtime-safe, with no development marker; one package import, `@mothership/contracts`, through `crew-runtime.mjs`.
   - **The scope:** every rule is under `.ms-kit`, styles only `ms-k-` elements (or a component's own `.ms-kit` root on glass), uses no universal selector, and declares only `--ms-k-` properties (and `--ic-knock`, which the icons read). Its keyframes are `ms-k-`.
     - Proven by injecting six bad rules one at a time (a bare element, a universal selector, an element under `.ms-kit`, a rule outside `.ms-kit`, a foreign property, an unprefixed keyframe). Each fails the test.
   - **The weight:** every selector is `.ms-kit` and `:where(…)` alone, and the root `:where(.ms-kit)`. An injected `.ms-kit .ms-k-btn` fails it.
   - **The values:** every token is the pinned pack's, `--ms-k-paper-shade` and the teams' colours (0.8.0) included. Every button kind, cell state, stamp tone, pill tone and row tint is one the pack draws. On glass, the pack's lighter greys, in a component's root too.
-  - **The toast (0.8.0):** every declaration of the pack's `.toast` is the kit's, with the tokens' names mapped, and so is its 20 px icon. Its own: the 16 px a side inside the phone, `pointer-events: none`, the shell's drop and fade and the 80 ms fade with Reduce motion. The shell draws its toast with the kit's (`kit.toast`), sets only `--ms-k-toast-top`, and draws no second look of its own.
+  - **The toast (0.8.0):** every declaration of the pack's `.toast` is the kit's, with the tokens' names mapped, and so is its 20 px icon. Its own: the 16 px a side inside the phone, words that wrap where they don't fit and corners as round as one line's ends (0.8.2), `pointer-events: none`, the shell's drop and fade and the 80 ms fade with Reduce motion. The shell draws its toast with the kit's (`kit.toast`), sets only `--ms-k-toast-top`, and draws no second look of its own.
   - **The comparison is development only:** the pages, cases, rules and tools carry the development marker, and each half loads only its own styles.
   - **The check's record**, below.
 - **`node design/tools/kit-check.mjs`:**
@@ -182,6 +214,12 @@ The component's own check draws its states, runs its probe and writes its record
     - Each is drawn on a plain surface. 48 are also drawn on glass: in the pack's sheet, and in the shell's docked sheet inside a component's own `.ms-kit` root, as a sheet's content will be.
     - Everything is drawn at 100 % and at 200 % text: 202 comparisons in all.
   - **What is compared, part by part:** the box to within half a pixel, the computed type, colours, spacing and shape, the `::before` and `::after`, each icon's drawing and knock-out colour, and the words.
+  - **0.8.2 against 0.8.1:** the toast's eight comparisons change in their style, not their boxes. "Copied" and "Turn passed" keep the pack's boxes, within half a pixel, at 100 % and 200 %, plain and on glass.
+    - Two accepted differences replace the ellipsis's one. Its `white-space` (`normal`, where the pack's is `nowrap`: the words wrap where they don't fit) is on the pill, its icon and its words. Its corners are 19 px at 100 % and 27 px at 200 %, where the pack's are 999 px: the same pill on one line, which the boxes show.
+    - The 202 comparisons agree, with 330 accepted instances. The ellipsis's 24 are gone and these two entries' 56 are new.
+    - The 100 % page's picture is the same down to the last case but for the toast's rounded ends: 12 pixels in 11 rows, at most 36 of 255 apart. It now ends 3 px later, after the last case. The 200 % page differs at the toast's ends only: 11 pixels, at most 41 apart.
+    - In Chromium, the shell's probe measures the toast at larger text: 32 toasts at 100, 150 and 200 % on 390, 430 and 320 px phones ([the shell's page](phone-shell.md)).
+  - **0.8.1 against 0.8.0:** no case changed. `followTextSize` draws nothing: the same 202 comparisons agree, with the same 298 accepted instances, and the 100 % page's picture is the same in its 12,063 rows down to the last case (it now ends 3 px sooner, after it). In Chromium, the shell's probe holds it: a target bar, a chip, a sheet's footer, a row and a stacking segmented control opened after the text size changes draw what a shell mounted at that size draws ([the shell's page](phone-shell.md)).
   - **0.8.0 against 0.7.2:** two new cases, eight comparisons and 24 parts: the toast's pill, its icon and its words, each drawn in a holder whose top stands for a bar's foot (the pack's `--top`, the kit's `--ms-k-toast-top`).
     - All eight agree with the pack, plain and on glass, at 100 % and at 200 %, but for one difference: the words' overflow (`overflow-x`, `overflow-y`, `text-overflow`), the ellipsis inside the phone. It is accepted with its reason (one entry in `ACCEPTED`, 24 instances). Words that fit are drawn the same.
     - On glass, both halves' words take the sheet's halo, since the pack's `.sheet` reset doesn't name `.toast`. That is only the comparison's: in the game the toast lies over the sheet, never in it.
@@ -217,6 +255,6 @@ The component's own check draws its states, runs its probe and writes its record
   - **0.4.0 against 0.3.0:** the inline error takes an icon (two comparisons, the menu's offline note, 6 parts); the 138 earlier comparisons agree as before.
   - **0.5.0 against 0.4.0:** the glass cases sit in the shell, whose root is now the phone container. So at 200 % two of them, the list and the group, take the larger-text row rule: the rows with a value put it under their title, and what follows moves down. Those 47 differences are accepted with their reason (three entries in `ACCEPTED`), where the pinned pack's title and value run into each other. The other 138 comparisons agree as before. The rule itself, and the stacking segmented control, are measured in the shell's probe (`large`: under its title at 200 %, beside it at 100 %; three stacked options at 200 %, one row of short ones at both).
   - **0.3.0 against 0.2.0:** the waiting block is new (ten comparisons, 48 parts). The 128 earlier comparisons agree as before. In the pack, its portrait is the 44 px `.pt` even where a screen asks `pt(…, 76)`, because the CSS sizes every `.pt`; the kit's portrait agrees.
-  - **Where the record is:** `review/check.json` (each case, part and difference) and a picture of each half at each text size. Recorded on `5ac3354f` (0.8.0), with the source clean. Before: `d486603d` (0.7.2), `92a67b7a` (0.7.1), `b1917427` (0.7.0: its section head on `39778572`, its notice on `15fe53cb`, the tile's card art on `b1917427`).
-- **In the shell:** the shell's check draws the kit's buttons and icon buttons in its 35 captures, and its probe drives the control policy (focus kept, refused taps, reasons, reconnecting, focus return) and the kit's toast (0.8.0): it drops in, fades in 80 ms with Reduce motion, and a tap at its centre reaches the control under it. Recorded on `5ac3354f` ([the shell's page](phone-shell.md)).
+  - **Where the record is:** `review/check.json` (each case, part and difference) and a picture of each half at each text size. Recorded on `f0c24a26` (0.8.2), with the source clean. Before: `1f5ad81b` (0.8.1), `5ac3354f` (0.8.0), `d486603d` (0.7.2), `92a67b7a` (0.7.1), `b1917427` (0.7.0: its section head on `39778572`, its notice on `15fe53cb`, the tile's card art on `b1917427`).
+- **In the shell:** the shell's check draws the kit's buttons and icon buttons in its 64 captures, and its probe drives the control policy (focus kept, refused taps, reasons, reconnecting, focus return), the kit's toast (0.8.0): it drops in, fades in 80 ms with Reduce motion, and a tap at its centre reaches the control under it, `followTextSize` (0.8.1), and the toast's words at larger text (0.8.2). Recorded on `f0c24a26` ([the shell's page](phone-shell.md)).
 - **Not run:** physical phones, Safari, screen readers.

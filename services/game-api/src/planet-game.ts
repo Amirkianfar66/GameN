@@ -1,13 +1,13 @@
 import {createHash,randomBytes,randomInt,randomUUID} from 'node:crypto';
 import {
-  PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_SETUP_FLOW_VERSION,PLANET_BOARDING_DURATION_MS,
-  PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE,
+  PLANET_PHONE_ENGINE_PROFILE,PLANET_BLACKOUT_PINS,PLANET_BLACKOUT_ENGINE_PROFILE,PLANET_SETUP_FLOW_VERSION,PLANET_BOARDING_DURATION_MS,
+  PLANET_FOOD_TASK_PINS,PLANET_FOOD_TASK_ENGINE_PROFILE, planetPinsForEngineProfile,
   PLANET_TIMED_READING_SETUP_FLOW_VERSION,PLANET_ROLE_CARD_DURATION_MS,PLANET_ROLE_FILM_DURATION_MS,PLANET_READING_DURATION_MS,IdentifierSchema,
   PlanetServiceRequestSchema,PlanetSessionSnapshotSchema,PlanetReceiptSchema,
   PlanetPublicViewSchema,PlanetPlayerViewSchema,PlanetVersionsSchema,PlanetRecoveryResultSchema,CrewCharacterIdSchema,
 } from '@mothership/contracts';
 import type {
-  PlanetCommandRequest,PlanetReceipt,PlanetPublicView,PlanetPlayerView,PlanetRole,PlanetVersions,
+  PlanetEngineProfile,PlanetCommandRequest,PlanetReceipt,PlanetPublicView,PlanetPlayerView,PlanetRole,PlanetVersions,
   PlanetServiceRequest,PlanetServiceResponse,PlanetServiceFailure,PlanetSessionSnapshot,SeatId,
   FoodTaskCommandRequest,FoodTaskReceipt,FoodTaskPublicView,FoodTaskPlayerView,
 } from '@mothership/contracts';
@@ -31,8 +31,8 @@ export interface PlanetEnginePort<S extends PlanetStateEnvelope> {
   planetDeadlineAt(state:S):number|null;
   assertPlanetGameState(state:unknown):asserts state is S;
   abortPlanetGame(state:S,context:PlanetContext):S;
-  projectPlanetPublic(state:S):PlanetPublicView;
-  projectPlanetPlayer(state:S,seatId:SeatId):PlanetPlayerView;
+  projectPlanetPublic(state:S,matchScreenDetails?:boolean):PlanetPublicView;
+  projectPlanetPlayer(state:S,seatId:SeatId,matchScreenDetails?:boolean):PlanetPlayerView;
   applyPlanetFoodCommand?(state:S,actor:SeatId,request:FoodTaskCommandRequest,context:PlanetContext):{state:S;receipt:FoodTaskReceipt};
   setPlanetFoodPresence?(state:S,actor:SeatId,online:boolean,context:PlanetContext):S;
   projectPlanetFoodPublic?(state:S,serverNowMs:number):FoodTaskPublicView;
@@ -96,7 +96,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   store:PlanetPersistence;engine:PlanetEnginePort<S>;clock?:()=>number;newId?:()=>string;
   waitForBotWake?:(delayMs:number)=>Promise<void>;
   randomSamples?:()=>number[];newRecoveryCode?:()=>string;assetManifestVersion?:string;enabled?:boolean;setupFlowVersion?:1|2|3;
-  engineProfile?:typeof PLANET_PHONE_ENGINE_PROFILE|typeof PLANET_BLACKOUT_ENGINE_PROFILE|typeof PLANET_FOOD_TASK_ENGINE_PROFILE;
+  engineProfile?:PlanetEngineProfile;
 }){
   if(dependencies.setupFlowVersion!==undefined&&dependencies.setupFlowVersion!==1&&dependencies.setupFlowVersion!==2&&dependencies.setupFlowVersion!==3)
     throw new Error('Unsupported Planet setup flow version');
@@ -109,8 +109,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
   const {store}=dependencies,clock=dependencies.clock??Date.now,newId=dependencies.newId??randomUUID;
   const randomSamples=dependencies.randomSamples??(()=>Array.from({length:64},()=>randomInt(0x1_0000_0000)/0x1_0000_0000));
   const newRecoveryCode=dependencies.newRecoveryCode??(()=>randomBytes(24).toString('base64url'));
-  const pins=dependencies.engineProfile===PLANET_FOOD_TASK_ENGINE_PROFILE?PLANET_FOOD_TASK_PINS:dependencies.engineProfile===PLANET_BLACKOUT_ENGINE_PROFILE?PLANET_BLACKOUT_PINS:
-    dependencies.engineProfile===PLANET_PHONE_ENGINE_PROFILE?PLANET_PHONE_OFFER_PINS:PLANET_GAME_PINS;
+  const pins=planetPinsForEngineProfile(dependencies.engineProfile);
   const versions=PlanetVersionsSchema.parse({...pins,assetManifestVersion:dependencies.assetManifestVersion??'design-0.5.0'});
   const context=():PlanetContext=>({now:clock(),nextPhaseId:newId(),nextDeadlineToken:newId(),random:randomSamples()});
   const foodContext=():PlanetContext=>({...context(),foodIds:{requestId:newId(),taskId:newId(),winchControlSessionId:newId(),panelControlSessionId:newId()}});
@@ -183,14 +182,17 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
       if(!prior){const job:PlanetDeadlineJob={...timer,matchId:s.matchId,taskId,status:'pending',nextAttemptAt:Math.min(clock(),timer.endsAt)};tx.set(path,job);}
     }
   }
-  function snapshot(s:Session<S>,uid:string,serverNowMs?:number):PlanetSessionSnapshot{
+  function snapshot(s:Session<S>,uid:string,serverNowMs?:number,matchScreenDetails=false):PlanetSessionSnapshot{
     const own=member(s,uid),isHost=s.hostUid===uid;
     const admission=s.admissions.find(a=>a.uid===uid),participant=isParticipant(s,uid);
     if(!participant&&!admission)reject('FORBIDDEN');
     const standing=admission&&!isHost?{requestId:admission.requestId,kind:admission.kind,
       status:admission.approved&&participant?'admitted':s.status==='lobby'?'pending':'closed'}:null;
     const denied=!participant;
-    const running=!denied&&s.state!==null&&['running','finished'].includes(s.status);
+    // These tuples retain an already-public board at abort instead of finalizing the current world.
+    const showAbort=matchScreenDetails&&s.status==='aborted'&&s.state?.phase.kind==='ABORTED'
+      &&(s.versions.engineVersion===PLANET_BLACKOUT_PINS.engineVersion||s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion);
+    const hasGameView=!denied&&s.state!==null&&(['running','finished'].includes(s.status)||showAbort);
     const prepared=!denied&&s.status==='reading'&&own&&s.preparedState?engine.projectPlanetPlayer(s.preparedState,own.seatId):null;
     const foodNow=s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion?(serverNowMs??clock()):undefined;
     return PlanetSessionSnapshotSchema.parse({
@@ -203,11 +205,11 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         ...(s.status==='boarding'||s.status==='reading'&&s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION?{startedAt:s.setup.startedAt}:{}),
         ...(s.status==='reading'&&s.setupFlowVersion===PLANET_TIMED_READING_SETUP_FLOW_VERSION?{roleFilmStartsAt:s.setup.roleFilmStartsAt}:{})}:null,
       privateRole:prepared?{role:prepared.self.role,faction:prepared.self.faction,knowledge:prepared.knowledge}:null,
-      publicView:running?PlanetPublicViewSchema.parse(engine.projectPlanetPublic(s.state!)):null,
-      playerView:running&&own?PlanetPlayerViewSchema.parse(engine.projectPlanetPlayer(s.state!,own.seatId)):null,
+      publicView:hasGameView?PlanetPublicViewSchema.parse(engine.projectPlanetPublic(s.state!,matchScreenDetails)):null,
+      playerView:hasGameView&&own?PlanetPlayerViewSchema.parse(engine.projectPlanetPlayer(s.state!,own.seatId,matchScreenDetails)):null,
       ...(s.versions.engineVersion===PLANET_FOOD_TASK_PINS.engineVersion?{
-        foodPublicView:running?engine.projectPlanetFoodPublic!(s.state!,foodNow!):null,
-        foodPlayerView:running&&own?engine.projectPlanetFoodPlayer!(s.state!,own.seatId,foodNow!):null,
+        foodPublicView:hasGameView?engine.projectPlanetFoodPublic!(s.state!,foodNow!):null,
+        foodPlayerView:hasGameView&&own?engine.projectPlanetFoodPlayer!(s.state!,own.seatId,foodNow!):null,
       }:{}),
     });
   }
@@ -317,7 +319,7 @@ export function createPlanetService<S extends PlanetStateEnvelope>(dependencies:
         token.used=true;tx.set(recoveryKey,token);record(tx,s,{kind:'RECOVER',seatId:seat.seatId,bindingRevision:seat.bindingRevision});await publish(tx,s,ctx);
         const response=success(PlanetRecoveryResultSchema.parse({matchId:s.matchId,seatId:seat.seatId}));tx.set(rk,{fingerprint,response});return response;
       }
-      if(request.operation==='read')return success(snapshot(s,uid));
+      if(request.operation==='read')return success(snapshot(s,uid,undefined,request.projection!==undefined));
       if(!isParticipant(s,uid))reject('FORBIDDEN');
       if(request.operation==='receipt'){
         const actor=requireMember(s,uid);
