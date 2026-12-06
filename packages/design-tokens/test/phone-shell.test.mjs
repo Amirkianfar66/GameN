@@ -140,7 +140,7 @@ test('its words are the pack\'s: the hero, the tabs, the bar and the two banners
   assert.deepEqual(GAME_TABS, ['switch', 'actions', 'hero', 'panels', 'card'], 'the owner\'s tab order: Card last');
   assert.match(read('design/phone-ui/prototype/ui.mjs'), /tab\('card', 'card', 'Card'\),\s*tab\('panels', 'panels', 'Panels'\)/, 'the pack draws Card before Panels');
   assert.deepEqual(TALK_BUTTONS, ['promises', 'my-card']);
-  assert.equal(PHONE_SHELL_VERSION, 'phone-shell-0.3.8');
+  assert.equal(PHONE_SHELL_VERSION, 'phone-shell-0.3.9');
   assert.ok(TOAST_MS > 0);
 });
 
@@ -489,9 +489,10 @@ test('a banner\'s words are balanced over their lines, so no word is left alone 
     assert.deepEqual(c.detail.cases.map(x => `${x.phone}@${x.text}`), ['390x844@100', '390x844@200', '402x742@100', '402x742@200', '430x932@100', '430x932@200']);
     for (const x of c.detail.cases) assert.ok(x.lines.length === 1 || x.lines.at(-1).split(' ').length >= 2, `${x.phone} at ${x.text} %: ${x.lines.join(' / ')}`);
   }
-  // The words themselves are sheet 45's still: new words are the owner's to decide.
   const source = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.mjs'), 'utf8');
-  assert.match(source, /RECONNECTING = Object\.freeze\(\{ title: 'Connection lost', sub: 'Controls return when the match is current', action: 'Retry' \}\)/);
+  // 0.3.9: the line is the kit's one sentence; the display has its own, and no Retry.
+  assert.match(source, /RECONNECTING = Object\.freeze\(\{ title: 'Connection lost', sub: RECONNECTING_REASON, action: 'Retry' \}\)/);
+  assert.match(source, /RECONNECTING_DISPLAY = Object\.freeze\(\{ title: 'Connection lost', sub: 'Updates when the connection is back', action: null \}\)/);
 });
 
 // 0.3.8: the owner, 29 November 2026, "Without tiles background".

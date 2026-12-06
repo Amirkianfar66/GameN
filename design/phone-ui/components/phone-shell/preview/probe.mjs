@@ -1336,13 +1336,32 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
                 const atBreak = !!before && !!after && after.top > before.top + before.height / 2;
                 return { atBreak, marked: mark.hasAttribute('data-break'), hidden: mark.getBoundingClientRect().height === 0 };
               });
+              // 0.3.9: the sub's lines as drawn, word by word. A sub over two lines must not leave one word alone on the last.
+              const subLines = (() => {
+                if (!sub || sub.offsetWidth <= 1) return [];
+                const rows = new Map(), walker = document.createTreeWalker(sub, NodeFilter.SHOW_TEXT), range = document.createRange();
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  for (const found of node.textContent.matchAll(/\S+/g)) {
+                    range.setStart(node, found.index); range.setEnd(node, found.index + found[0].length);
+                    const r = range.getBoundingClientRect();
+                    if (r.width === 0 || r.height === 0 || found[0] === '·') continue;
+                    const top = Math.round(r.top);
+                    rows.set(top, [...(rows.get(top) ?? []), found[0]]);
+                  }
+                }
+                return [...rows.keys()].sort((x, y) => x - y).map(top => rows.get(top).join(' '));
+              })();
+              // A last line that is a whole piece between dots ("Officer block · Blackhole" breaking at its dot) is not a
+              // word left alone: the line broke where the bar's own separator gives way.
+              const pieces = sub ? sub.textContent.split('·').map(piece => piece.trim().replace(/\s+/g, ' ')) : [];
+              const alone = subLines.length > 1 && subLines.at(-1).split(' ').length < 2 && !pieces.includes(subLines.at(-1));
               const row = { phone: `${width} × ${height}`, text, bar: id, fit: fit || 'as it is', height: px(box.height), inner: px(inner / rem),
                 whole: !cut(name) && !cut(sub), inside: inside && holds && box.right <= phone.right + 0.5 && box.bottom <= phone.bottom,
                 stage: Math.abs(stage.top - box.bottom) <= 0.5,
                 pill: promises ? (pill.textContent === '' && Math.abs(pill.getBoundingClientRect().width - 36) <= 0.5 && /^Promises/.test(promises.getAttribute('aria-label') ?? '') && promises.getBoundingClientRect().width >= 44 && s.qa('.ms-ps-div, .ms-ps-pill-label').length === 0) : true,
                 clock: !mark || ring ? markDrawn === !!mark : markDrawn === (inner / rem > 25),
                 read: said && (!fit.includes('name2') || !sub || (sub.textContent.trim() !== '' && sub.offsetWidth <= 1)),
-                together, numbers, numberParts, dots: dots.every(d => d.atBreak === d.marked && d.marked === d.hidden), breaks: dots.filter(d => d.marked).length };
+                together, numbers, numberParts, dots: dots.every(d => d.atBreak === d.marked && d.marked === d.hidden), breaks: dots.filter(d => d.marked).length, subLines, alone };
               // Without the fit the same bar, where the fit changed it, cuts a word: the check sees a cut, and the fit was needed.
               if (fit) {
                 const height0 = s.root.style.getPropertyValue('--ms-ps-bar-h'), gone = s.qa('.ms-ps-dot[data-break]');
@@ -1354,7 +1373,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
                 for (const mark of gone) mark.setAttribute('data-break', '');
                 if (height0) s.root.style.setProperty('--ms-ps-bar-h', height0);
               }
-              row.ok = row.whole && row.inside && row.stage && row.pill && row.clock && row.read && row.together && row.numbers && row.dots && row.needed !== false;
+              row.ok = row.whole && row.inside && row.stage && row.pill && row.clock && row.read && row.together && row.numbers && row.dots && row.needed !== false && !row.alone;
               results.push(row);
               if (!row.ok) failures.push(row);
             } finally { s.shell.dispose(); }
@@ -1370,7 +1389,9 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         fits: { 'as it is': count('as it is'), name2: count('name2'), sub2: count('sub2'), stack: count('stack') },
         tallest: { phone: tallest.phone, text: tallest.text, bar: tallest.bar, height: tallest.height, fit: tallest.fit },
         breaks: results.filter(r => r.breaks > 0).length,
-        grown: results.filter(r => r.fit !== 'as it is').map(r => `${r.phone} at ${r.text}% · ${r.bar} · ${r.fit} · ${r.height} px`), failures };
+        grown: results.filter(r => r.fit !== 'as it is').map(r => `${r.phone} at ${r.text}% · ${r.bar} · ${r.fit} · ${r.height} px`),
+        // 0.3.9: every sub drawn over two lines, as it broke.
+        twoLines: results.filter(r => r.subLines.length > 1).map(r => `${r.phone} at ${r.text}% · ${r.bar} · ${r.height} px · ${r.subLines.join(' / ')}`), failures };
     });
 
     await check('title: a sheet\'s title takes the focus by script, is not in the tab order, draws no ring and moves nothing; a sheet that goes with the focus on its title hands it back', async () => {
@@ -1438,8 +1459,24 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
           } finally { s.shell.dispose(); }
         }
       } finally { document.documentElement.style.fontSize = ''; Object.assign(frame.style, was); }
-      const ok = cases.length === 6 && cases.every(c => c.inside && c.lines.length >= 1 && (c.lines.length === 1 || c.lines.at(-1).split(' ').length >= 2));
-      return { ok, cases };
+      // 0.3.9: the shared display's banner, words only: its own line, no Retry, and the same rule for its lines.
+      const display = [];
+      try {
+        for (const [width, height] of phones) for (const text of texts) {
+          document.documentElement.style.fontSize = text === 100 ? '' : `${text}%`;
+          Object.assign(frame.style, { width: `${width}px`, height: `${height}px` });
+          const s = mount({ ...own(), status: 'stale', surface: 'display', banner: { kind: 'reconnecting' } });
+          try {
+            await frames();
+            const sub = s.q('.ms-ps-banner .ms-ps-text > span');
+            display.push({ phone: `${width}x${height}`, text, words: sub.textContent, lines: linesOf(sub), buttons: s.qa('.ms-ps-banner button').length });
+          } finally { s.shell.dispose(); }
+        }
+      } finally { document.documentElement.style.fontSize = ''; Object.assign(frame.style, was); }
+      const last2 = c => c.lines.length === 1 || c.lines.at(-1).split(' ').length >= 2;
+      const ok = cases.length === 6 && cases.every(c => c.inside && c.lines.length >= 1 && last2(c))
+        && display.length === 6 && display.every(c => c.words === 'Updates when the connection is back' && c.buttons === 0 && last2(c));
+      return { ok, cases, display };
     });
     await check('dispose: twice is safe; layout(), slot() and sheetBody are null; nothing is left and nothing fires', async () => {
       const s = mount({ ...own(), sheet: passSheet });

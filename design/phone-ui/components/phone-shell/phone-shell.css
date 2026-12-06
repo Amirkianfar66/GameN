@@ -170,7 +170,10 @@
    b: the name on two lines in its second line's place, which screen readers still read; or the second line on two. */
 .ms-phone-shell .ms-ps-tb[data-fit~="name2"] .ms-ps-name { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.1; }
 .ms-phone-shell .ms-ps-tb[data-fit~="name2"] .ms-ps-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ms-phone-shell .ms-ps-tb[data-fit~="sub2"] .ms-ps-sub { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* 0.3.9: a sub over two lines leaves no word alone on the second ("Showing Round 3 as last / seen" becomes "… as / last
+   seen"): text-wrap: pretty, which moves only such a last line. Balance was tried: it re-broke 17 of the 32 two-line
+   subs and took five breaks off their dots. */
+.ms-phone-shell .ms-ps-tb[data-fit~="sub2"] .ms-ps-sub { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-wrap: pretty; }
 /* c: the controls on a row of their own, together at its right in the one-row bar's order (Promises, the round,
    the clock, the menu), so they read as the same controls moved down and stay where a thumb finds them. */
 .ms-phone-shell .ms-ps-tb[data-fit~="stack"] { flex-wrap: wrap; align-content: center; row-gap: 0; }

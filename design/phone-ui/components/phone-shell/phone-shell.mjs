@@ -50,9 +50,9 @@
 import { crewPortraitVariable } from '../../../../apps/game/hosted/crew-runtime.mjs';
 import { iconPaintedSvg } from '../icon-paint.mjs';
 import { iconSvg } from '../icons.mjs';
-import { createControlPolicy, createKit, followTextSize } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, followTextSize, RECONNECTING_REASON } from '../kit/kit.mjs';
 
-export const PHONE_SHELL_VERSION = 'phone-shell-0.3.8';
+export const PHONE_SHELL_VERSION = 'phone-shell-0.3.9';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const KINDS = Object.freeze(['turn', 'phase', 'pair']);
 const HERO_MODES = Object.freeze(['pass', 'vote', 'voted']);
@@ -71,7 +71,11 @@ export const HERO_WORDS = Object.freeze({
   vote: Object.freeze({ label: 'Vote', aria: 'Open the ballot', icon: 'vote' }),
   voted: Object.freeze({ label: 'Voted', aria: 'Ballot registered', icon: 'vote' }),
 });
-export const RECONNECTING = Object.freeze({ title: 'Connection lost', sub: 'Controls return when the match is current', action: 'Retry' });
+// 0.3.9: the line is the kit's RECONNECTING_REASON (the owner's words of 29 November 2026, in place of sheet 45's).
+export const RECONNECTING = Object.freeze({ title: 'Connection lost', sub: RECONNECTING_REASON, action: 'Retry' });
+/** 0.3.9: on the shared display (`surface: 'display'`), which has no controls: its own line, and no Retry. */
+export const RECONNECTING_DISPLAY = Object.freeze({ title: 'Connection lost', sub: 'Updates when the connection is back', action: null });
+export const SURFACES = Object.freeze(['phone', 'display']);
 export const OUT = Object.freeze({ title: 'You’re out', sub: 'You can watch. Your role stays private.' });
 /** The banner's kinds and how each is drawn: its icon, filled as the pack's, and its words. Only reconnecting has an action. */
 export const BANNER_KINDS = Object.freeze(['reconnecting', 'out']);
@@ -82,6 +86,8 @@ export const TOAST_MS = 2400;
 /** Every input, with its default. */
 export const PHONE_SHELL_DEFAULTS = Object.freeze({
   status: 'live', interactive: true, reducedMotion: false,
+  // 0.3.9: 'phone', or 'display' for the shared display, whose reconnecting banner is words only.
+  surface: 'phone',
   // null: the safe areas come from the browser (env(safe-area-inset-*)); or { top, right, bottom, left } in px.
   insets: null,
   // An opaque id for whose phone this is (a seat id, or null for a shared display): when it changes, this
@@ -654,10 +660,10 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     }
     // A banner is drawn for its kind (BANNERS: its icon, its words, and Retry for reconnecting only), so one of
     // another kind is drawn afresh; the policy returns the focus if Retry had it.
-    if (parts.banner && parts.banner.dataset.kind !== state.banner?.kind) { remove(parts.banner); parts.banner = null; }
+    if (parts.banner && (parts.banner.dataset.kind !== state.banner?.kind || (parts.banner.dataset.surface ?? 'phone') !== (state.surface ?? 'phone'))) { remove(parts.banner); parts.banner = null; }
     const banner = keep('banner', !concealed && !!state.banner, () => {
-      const look = BANNERS[state.banner.kind];
-      const node = el('div', 'ms-ps-banner', { role: 'status', 'data-kind': state.banner.kind });
+      const look = state.banner.kind === 'reconnecting' && state.surface === 'display' ? { icon: 'offline', ...RECONNECTING_DISPLAY } : BANNERS[state.banner.kind];
+      const node = el('div', 'ms-ps-banner', { role: 'status', 'data-kind': state.banner.kind, 'data-surface': state.surface === 'display' ? 'display' : null });
       const glyph = el('span', 'ms-ps-banner-icon');
       glyph.append(icon(look.icon, true));
       const words = el('div', 'ms-ps-text');
@@ -668,7 +674,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
       if (look.action) node.append(kit.button({ label: look.action, kind: 'secondary', small: true, intent: 'retry' }));
       return node;
     });
-    if (banner && state.banner.kind === 'reconnecting') control(banner.lastChild, { intent: 'retry', busy: state.banner.busy });
+    if (banner && state.banner.kind === 'reconnecting' && state.surface !== 'display') control(banner.lastChild, { intent: 'retry', busy: state.banner.busy });
     // While a banner shows, a docked sheet stays below it (phone-shell.css [data-banner]), so the banner (and
     // Retry) and the sheet's Close are all in sight: the banner is in the over layer, under the sheet, as the pack's.
     attr(root, 'data-banner', banner ? '' : null);
