@@ -7,7 +7,8 @@
 // title, sub, close, body and footer; the number display; each key's place, words, pressed state and look; the line
 // under the keys; and each status's stamp or icon and lines, and where each sits, to within half a pixel. It is how
 // the component shows it draws the pack's frames and not a second design of them. No word is amended, and nothing
-// is taken out of the pack's frames.
+// is taken out of the pack's frames. One look departs from them, by the owner's approval (HP2, below), and is
+// accepted only by name and only at its exact values.
 
 import { MORE_SCREENS } from '../../../prototype/screens-more.mjs';
 import { mountPhoneShell } from '../../phone-shell/phone-shell.mjs';
@@ -42,6 +43,18 @@ const frames = () => new Promise(done => requestAnimationFrame(() => requestAnim
 /** The computed look a person sees: colours, the edge, the type, the halo. */
 const LOOK = ['background-color', 'box-shadow', 'color', 'font-size', 'font-weight', 'line-height', 'border-radius', 'text-shadow', 'letter-spacing', 'font-variant-numeric'];
 const lookOf = node => (visible(node) ? Object.fromEntries(LOOK.map(p => [p, getComputedStyle(node).getPropertyValue(p)])) : null);
+/**
+ * HP2, the keys on glass (the owner, 2 December 2026; recorded by the Lead Designer on #280): each key has the dark
+ * button's edge, a 42 % fill with a 1.5 px light edge at 62 %, where sheets 23 and 43 draw the pack's glass key
+ * (`.sheet .key`). A key's fill and edge pass only as exactly that change, from the pack's value to HP2's, and each
+ * is recorded as the departure; any other value, and every other difference, still fails. The picked key keeps its
+ * amber fill (its own rule), so only its edge is HP2's.
+ */
+const HP2 = Object.freeze({
+  'background-color': Object.freeze({ pack: 'rgba(8, 11, 18, 0.24)', component: 'rgba(8, 11, 18, 0.42)' }),
+  'box-shadow': Object.freeze({ pack: 'rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset', component: 'rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset' }),
+});
+const isHP2 = d => /^key \d+$/.test(d.part) && Object.hasOwn(HP2, d.what) && d.pack === HP2[d.what].pack && d.component === HP2[d.what].component;
 /** Every finite animation in a subtree (the sheet's slide, a stamp's snap), finished, so each part is measured at rest. */
 const settle = root => Promise.all((root?.getAnimations?.({ subtree: true }) ?? []).filter(a => a.effect?.getTiming?.().iterations !== Infinity).map(a => a.finished.catch(() => null)));
 /** The picture an icon draws: each shape's path and how it is painted (the pack's ic() and the kit's icon family). */
@@ -140,7 +153,11 @@ export async function runPanelAgreement({ sizes, inputsFor }) {
     const linesA = [...(noticeA?.querySelectorAll(':scope > p') ?? [])], linesB = [...(noticeB?.querySelectorAll(':scope > p') ?? [])];
     compare('status', 'lines', linesA.map(words), linesB.map(words));
     linesA.forEach((p, i) => { compareBox(`status line ${i + 1}`, box(noticeA, p), box(noticeB, linesB[i] ?? null)); compareLook(`status line ${i + 1}`, p, linesB[i] ?? null); });
-    checks.push({ id: `agree: ${c.state} (${c.frame}${c.size !== '390x844' ? ` at ${c.size}` : ''}${c.text ? ` at ${c.text}% text` : ''})`, ok: differences.length === 0, detail: { differences } });
+    // HP2's two values pass by name (above) and are recorded as the departure; every other difference fails the case.
+    const kept = differences.filter(d => !isHP2(d));
+    const departures = differences.filter(isHP2).map(d => `${d.part} ${d.what}: the pack's ${d.pack}, HP2's ${d.component} (the owner, 2 December 2026)`);
+    checks.push({ id: `agree: ${c.state} (${c.frame}${c.size !== '390x844' ? ` at ${c.size}` : ''}${c.text ? ` at ${c.text}% text` : ''})`, ok: kept.length === 0,
+      detail: { differences: kept, ...(departures.length ? { departures } : {}) } });
     part?.dispose();
     shell.dispose();
     pack.remove();
