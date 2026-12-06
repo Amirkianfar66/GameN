@@ -1,6 +1,6 @@
 {
  "what": "Room A view A: each person at their station in the held pose, measured from the drawn pixels on the three stages (stage px; drawing units from the feet)",
- "root": "tools/out/snap-a14",
+ "root": "tools/out/snap-a4",
  "rows": [
   {
    "id": "c8",

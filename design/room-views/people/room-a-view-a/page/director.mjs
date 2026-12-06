@@ -9,16 +9,89 @@
 // person keeps on them through a visit (station.carried: Mira's checklist at the belt) is put into the visit's
 // drawings; and walkers() also gives the whole visit ahead of time, as the name tags' guard against flicker needs it
 // (the Lead, 19 November 2026): where the walker stands in each drawing, read from the plan, with nothing drawn.)
+// (The Lead's rulings of 30 November 2026. A person who stands up has the walker's tag from the rise's first drawing
+// to the settle's last, in place of the station's: so "walking", for the tags, is every drawing the walker's own
+// layer shows. And each drawing is given to the tags with its lowest drawn pixel and its head's box, worked out from
+// the drawing's skeleton: people/room-a-views/drawn.mjs.)
+// (The Lead's rulings of 30 November 2026, later that day. The tags move evenly: a tag at the feet goes by the lowest
+// drawn pixel of the whole stride around a drawing, and one over the head by the head's highest (evenTags, below);
+// each drawing also comes with its boots, for a walker at the frame's edge, with its face and the head's area, and
+// with the whole drawing's outline as the view shows it, for the station tags that hide under a walker.)
 import {DRAWING_MS, boxOf} from './people/room-b-views/walker.mjs';
 import {planVisit} from './people/room-b-views/visit-plan.mjs';
 import {carry} from './people/room-a-views/carried.mjs';
+import {drawnOn} from './people/room-a-views/drawn.mjs';
 
 export {DRAWING_MS};
 /** A cancelled visit puts its figure back at its place in this long: out where it stands, in at its place (ship-life). */
 export const CANCEL_MS = 300;
-const WALKING = new Set(['there', 'at', 'back']);
+/** The parts of a visit in which a person with a station has the walker's tag, not the station's: all but the stop. */
+const WALKING = new Set(['rise', 'there', 'at', 'back', 'settle']);
 /** How many drawings are kept made ahead of the one that shows. */
 const AHEAD = 6;
+/**
+ * The stride around a drawing, for the tags' even move: this many drawings before it and after it. A walk's cycle is
+ * six drawings (two steps), so three each way hold a whole stride.
+ */
+export const TAG_STRIDE = 3;
+/** And the stride's own low, or high, is carried over this many drawings each way, so the tag moves evenly into it. */
+export const TAG_EASE = 2;
+
+/**
+ * The even move (the Lead, 30 November 2026). items: a visit as the tags have it, one a drawing ({box, feet, unit,
+ * boots, lowU, headTopU, rising}; box null out of the frame; null while the person's tag is their station's).
+ * width: the stage's. Each item with a box is given:
+ *   feetOn:   a boot's ankle is between the stage's two sides (the walker's feet are drawn on the stage);
+ *   feetX:    at the frame's edge (a boot, or the feet's point, is past the stage's side): how far the boots that
+ *             are on the stage reach, kept to the stage, so the tag at the feet stays under them; null elsewhere;
+ *   lowOwn:   the lowest drawn pixel of the boots that are on the stage, in this drawing alone;
+ *   low:      the lowest such pixel of the whole stride around the drawing (TAG_STRIDE drawings each way), carried
+ *             evenly (the mean over TAG_EASE each way). It is never above lowOwn, so a tag placed by it never comes
+ *             over a drawn pixel; and where the walker stops it is the standing feet's own within
+ *             TAG_STRIDE + TAG_EASE drawings;
+ *   headOwn:  the head's highest drawn pixel in this drawing alone;
+ *   headTop:  the highest of the stride around the drawing, carried the same way; never below headOwn. While a
+ *             person gets up or settles it is headOwn: the tag follows the head up.
+ * All in the stage's px. The stride is worked out in the walker's own drawing units, so the walker's size on the
+ * stage (nearer the camera, or farther) does not come into it.
+ */
+export function evenTags(items, width) {
+  const n = items.length;
+  for (const s of items) {
+    if (!s || !s.box) continue;
+    const on = s.boots.filter(b => b.x >= 0 && b.x <= width);
+    s.feetOn = on.length > 0;
+    // (Only at the frame's edge: a boot, or the feet's own point, is past the stage's side. Elsewhere the tag goes by the point alone.)
+    s.feetX = on.length && (on.length < s.boots.length || s.feet[0] < 0 || s.feet[0] > width) ? [Math.max(0, Math.min(...on.map(b => b.left))), Math.min(width, Math.max(...on.map(b => b.right)))] : null;
+    s.lowOnU = on.length ? Math.max(...on.map(b => b.lowU)) : null;
+    s.lowOwn = on.length ? s.feet[1] + s.unit * s.lowOnU : s.feet[1] + s.unit * s.lowU;
+    s.headOwn = s.feet[1] + s.unit * s.headTopU;
+  }
+  // One run after another of drawings that have a value: the stride's own over TAG_STRIDE each way, then the mean of that over TAG_EASE each way.
+  const carried = (has, value, pick) => {
+    const out = new Array(n).fill(null);
+    for (let i = 0; i < n;) {
+      if (!has(items[i])) { i += 1; continue; }
+      let j = i;
+      while (j + 1 < n && has(items[j + 1])) j += 1;
+      const stride = [];
+      for (let k = i; k <= j; k += 1) { let m = value(items[k]); for (let q = Math.max(i, k - TAG_STRIDE); q <= Math.min(j, k + TAG_STRIDE); q += 1) m = pick(m, value(items[q])); stride.push(m); }
+      for (let k = i; k <= j; k += 1) { let sum = 0, count = 0; for (let q = Math.max(i, k - TAG_EASE); q <= Math.min(j, k + TAG_EASE); q += 1) { sum += stride[q - i]; count += 1; } out[k] = sum / count; }
+      i = j + 1;
+    }
+    return out;
+  };
+  const lows = carried(s => Boolean(s && s.box && s.feetOn), s => s.lowOnU, Math.max);
+  const tops = carried(s => Boolean(s && s.box && !s.rising), s => s.headTopU, Math.min);
+  items.forEach((s, i) => {
+    if (!s || !s.box) return;
+    s.low = lows[i] === null ? s.lowOwn : s.feet[1] + s.unit * lows[i];
+    s.headTop = tops[i] === null ? s.headOwn : s.feet[1] + s.unit * tops[i];
+    // The box the tags use: from the head's highest drawn pixel over the stride (it always holds the head).
+    s.box[1] = Math.min(s.headTop, s.headOwn);
+  });
+  return items;
+}
 
 /**
  * built: a view (stage.mjs buildView). live(): whether the people at their stations are playing now (so one who
@@ -26,9 +99,14 @@ const AHEAD = 6;
  * own: true puts each walker on a layer of its own (will-change: transform).
  * Returns {start(id, kind), stepTo(id, kind, index), cancel(id), cancelAll(), at(ms), walkers(), visits, clock(),
  * suspend(), resume(), dispose()}.
- * walkers(): who walks now, [{id, box, feet, part, standing, n, visit}]. n is the visit's drawing that shows; visit
- * is the whole visit for the name tags, one item a drawing: {box, feet, hidden} where the walker has a tag of their
- * own (box null while they are out of the frame), null while their tag is their station's.
+ * walkers(): who walks now, [{id, box, feet, low, head, headRows, ..., part, standing, n, visit}]. n is the visit's
+ * drawing that shows; visit is the whole visit for the name tags, one item a drawing, where the walker has a tag of
+ * their own (box null while they are out of the frame), null while their tag is their station's. An item: box, the
+ * box the tags use (from the head's highest drawn pixel over the stride; lower while the person gets up or settles);
+ * feet, the feet's point; low, lowOwn, headTop, headOwn, feetOn, feetX (evenTags, above); head, the head's box;
+ * headRows, its outline as rows of boxes; face, the face's rows; headArea, the drawn head's area; rows, the whole
+ * drawing's outline as the view shows it, or null where it is not measured; hidden, the feet are behind something
+ * nearer (all in the stage's px). The walker now is the visit's own item for the drawing that shows.
  */
 export function createDirector({built, live = () => true, onChange = () => {}, manual = false, own = true}) {
   const visits = new Map();
@@ -56,14 +134,19 @@ export function createDirector({built, live = () => true, onChange = () => {}, m
     return v.visit;
   }
 
+  /** A drawing as the name tags need it, where it stands on the stage (before the even move: evenTags). */
+  function forTags(v, entry, placed) {
+    const drawn = drawnOn(v.id, entry, placed, built.heads, built.outlines);
+    return {box: boxOf(placed), feet: placed.feet, unit: placed.unit, boots: drawn.boots, lowU: drawn.lowU, headTopU: drawn.headTopU, rising: entry.kind === 'rise', head: drawn.head, headRows: drawn.headRows, face: drawn.face, headArea: drawn.headArea, rows: drawn.rows};
+  }
+
   /** The visit as the name tags need it ahead of time (see walkers()): made once, from the plan alone. */
   function tagsAhead(v) {
-    v.ahead ??= v.visit.frames.map(f => {
+    v.ahead ??= evenTags(v.visit.frames.map(f => {
       if (v.person && !WALKING.has(f.part)) return null;
-      if (!f.entry || !f.entry.inFrame) return {box: null, feet: null, hidden: false};
-      const placed = v.w.placeOf(f.entry);
-      return {box: boxOf(placed), feet: placed.feet, hidden: Boolean(built.where && built.where(v.w, f.entry).feetHidden)};
-    });
+      if (!f.entry || !f.entry.inFrame) return {box: null, feet: null, low: null, head: null, headRows: null, hidden: false};
+      return {...forTags(v, f.entry, v.w.placeOf(f.entry)), part: f.part, hidden: Boolean(built.where && built.where(v.w, f.entry).feetHidden)};
+    }), built.P.W);
     return v.ahead;
   }
 
@@ -199,13 +282,13 @@ export function createDirector({built, live = () => true, onChange = () => {}, m
     /** Sets the clock by hand (ms) and draws that moment: for the checks, which play the same moments every time. */
     at(ms) { clock = ms; advance(); },
     clock: () => clock,
-    /** Who is walking now, for the tags: [{id, box, feet}], box null while they are out of the frame. */
+    /** Who is walking now, for the tags: each the visit's own item for the drawing that shows (box null while they are out of the frame). */
     walkers() {
       const out = [];
       for (const v of visits.values()) {
         if (v.person ? !v.person.walking : v.part === null) continue;
-        const placed = v.entry ? v.w.placed : null;
-        out.push({id: v.id, box: placed ? boxOf(placed) : null, feet: placed ? placed.feet : null, part: v.part, standing: v.standing, n: v.frame, visit: tagsAhead(v)});
+        const visit = tagsAhead(v);
+        out.push({id: v.id, ...(visit[v.frame] ?? {box: null, feet: null, low: null, head: null, headRows: null}), part: v.part, standing: v.standing, n: v.frame, visit});
       }
       return out;
     },

@@ -21,6 +21,7 @@ export const ROWS = [
   {key: 'mira', label: '… and Mira’s visit from its start: the checklist goes down to the belt, and Mira walks to the food unit', short: 'Mira’s visit from its start', who: 'c8', from: 0, own: true},
   {key: 'echo', label: '… and Echo’s visit from its start: Echo turns from the cabinet and walks to the food unit', short: 'Echo’s visit from its start', who: 'c9', from: 0, own: true},
   {key: 'lyra', label: '… and Lyra’s visit from its start: Lyra gets up from the hatch and walks round the lid, close to the camera', short: 'Lyra’s visit from its start', who: 'c3', from: 0, own: true},
+  {key: 'atlas', label: '… and Atlas’s visit from its start: Atlas, who is out of view, walks in by the right edge, close to the camera, and on to the food unit', short: 'Atlas’s visit from its start', who: 'c4', from: 0, own: true},
   {key: 'at', label: '… and Mira at the food unit: the hatch opens, a portion is taken and eaten', short: 'Mira at the food unit', who: 'c8', from: 'reach', own: true},
   {key: 'lyraOne', pairOf: 'lyra', who: 'c3', from: 0, own: false},
   {key: 'atOne', pairOf: 'at', who: 'c8', from: 'reach', own: false},

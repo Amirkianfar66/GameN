@@ -17,6 +17,8 @@ import {mountPathWalker, boxOf} from './people/room-b-views/walker.mjs';
 import {cameraOf, PHONES} from './people/room-b-views/camera.mjs';
 import {mountCapsuleParts} from './people/room-b-views/capsule-parts.mjs';
 import {ROOM_A_VIEWS, ROOM_A_CREW} from './people/room-a-views/views-a.mjs';
+import {HEADS_MEASURED} from './people/room-a-views/measured-heads-a.mjs';
+import {OUTLINES_MEASURED} from './people/room-a-views/measured-outlines-a.mjs';
 import {VISITS} from './people/room-a-views/visits-a.mjs';
 import {furnitureOf} from './people/room-a-views/furniture-a.mjs';
 
@@ -244,6 +246,10 @@ export async function buildView({view, phone, stage, world, document: doc = glob
   return {
     view, phone, P, spec, scene, occlusion, marks, layers, people, walkers, walker, stand, where, ready, furniture, cam, capsule, sequence,
     crew: ROOM_A_CREW, walks: VISITS.views[view].walks,
+    // The walkers' heads as this view draws them, for the name tags (drawn.mjs).
+    heads: HEADS_MEASURED,
+    // And each walker's drawing as this view shows it, for the station tags that hide under a walker.
+    outlines: OUTLINES_MEASURED,
     dispose() {
       for (const person of Object.values(people)) person.handle.dispose();
       for (const w of walkers.values()) w.dispose();

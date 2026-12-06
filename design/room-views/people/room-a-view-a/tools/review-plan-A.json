@@ -1,0 +1,436 @@
+{
+ "phone": "430x932",
+ "moments": [
+  {
+   "name": "rest",
+   "choices": [
+    "all",
+    "monitors",
+    "unit",
+    "but:c8",
+    "but:c9",
+    "but:c3"
+   ]
+  },
+  {
+   "name": "atlas-9",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 8
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-10",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 9
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-11",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 10
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-14",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 13
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-16",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 15
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-17",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 16
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-18",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 17
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-19",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 18
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-20",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 19
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-21",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 20
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-23",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 22
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-26",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 25
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-29",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 28
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-40",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 39
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-55",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 54
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-80",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 79
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-88",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 87
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-90",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 89
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-91",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 90
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-92",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 91
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-93",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 92
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-94",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 93
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-95",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 94
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-96",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 95
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-97",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 96
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-98",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 97
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "atlas-99",
+   "visit": {
+    "id": "c4",
+    "kind": "stocked",
+    "frame": 98
+   },
+   "choices": [
+    "all",
+    "base:c4"
+   ]
+  },
+  {
+   "name": "lyra-4",
+   "visit": {
+    "id": "c3",
+    "kind": "stocked",
+    "frame": 3
+   },
+   "choices": [
+    "all",
+    "base:c3"
+   ]
+  },
+  {
+   "name": "lyra-8",
+   "visit": {
+    "id": "c3",
+    "kind": "stocked",
+    "frame": 7
+   },
+   "choices": [
+    "all",
+    "base:c3"
+   ]
+  },
+  {
+   "name": "lyra-10",
+   "visit": {
+    "id": "c3",
+    "kind": "stocked",
+    "frame": 9
+   },
+   "choices": [
+    "all",
+    "base:c3"
+   ]
+  },
+  {
+   "name": "lyra-12",
+   "visit": {
+    "id": "c3",
+    "kind": "stocked",
+    "frame": 11
+   },
+   "choices": [
+    "all",
+    "base:c3"
+   ]
+  },
+  {
+   "name": "mira-20",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 19
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "echo-7",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 6
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-8",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 7
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-9",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 8
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  }
+ ]
+}

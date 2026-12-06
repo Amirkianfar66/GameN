@@ -118,6 +118,16 @@ const LYRA_FIT = Object.freeze({
      */
     down: Object.freeze({from: [302.6, 1296.1], to: [326.9, 1354.6], up: 0.03, on: 'the left rim\'s band, between its middle and lower rivets', picture: 'RA-A-4'}),
   }),
+  /**
+   * View D (RA-D-4c, 29 November). Just inside the hatch's north rim the painting has a bent pipe with two collars.
+   * The jaw meets the top of its lower collar, at (547, 1100) of the painting, taken as high over the deck as view A's
+   * collar is (0.06 m): from there the wrench is within the crouch's reach, as it is in view A.
+   * While Lyra is away the wrench lies along the middle of the north rim's band, where the plan has it.
+   */
+  D: Object.freeze({
+    jaw: Object.freeze({painting: [547, 1100], up: 0.06, on: 'the top of the lower collar on the bent pipe, inside the north rim', picture: 'RA-D-4c'}),
+    down: Object.freeze({from: [533.6, 1069], to: [508.4, 1090], up: 0.01, on: 'the north rim\'s band, along its middle', picture: 'RA-D-4c'}),
+  }),
 });
 /** The wrist and the wrench's way for a jaw that ends at a point of Lyra's frame: straight from the shoulder's side. */
 function wrenchTo(jaw) {
