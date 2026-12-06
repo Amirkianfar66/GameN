@@ -60,6 +60,8 @@ export const MUSIC_CONTINUITY_TOOLING = 'docs/integration/staging-music-continui
 const MUSIC_CONTINUITY_TOOLING_SHA256 = 'efc5a75d58c58a6f41cff8e7a5c6056a3c7e70115c0b12f17f77e1702ea42180';
 export const FOOD_PAINT_TOOLING = 'docs/integration/staging-food-input-paint-tooling.json';
 const FOOD_PAINT_TOOLING_SHA256 = 'ce65298461de3a9f3e6ecc1b5fa87d3f5ec5b89f93ffa1539f63476bf482cd9f';
+export const CARD_FOOD_TOOLING = 'docs/integration/staging-card-food-actions-tooling.json';
+const CARD_FOOD_TOOLING_SHA256 = '6bb6865dc9f345fc45e3ddb89be0438c526eb0ba130caa7b4f764638978108d8';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -323,6 +325,19 @@ export function readDrawingPolicy(root) {
         throw Error('Food painting requires each exact registered predecessor and successor');
       policy.ports[path] = {...prior, sha256, sourceCommit: foodPaint.runtimeSource,
         sourceRegistration: 'docs/integration/staging-food-input-paint-source.json', permittedLiterals: prior?.permittedLiterals ?? []};
+    }
+  }
+  const cardFood = applyToolingSupplement(root, policy, CARD_FOOD_TOOLING, CARD_FOOD_TOOLING_SHA256,
+    FOOD_PAINT_TOOLING_SHA256, 'mothership.staging-card-food-actions-tooling/1');
+  if (cardFood) {
+    if (!foodPaint) throw Error('Card and Food Task navigation require the staging Food input tooling');
+    applyAdapterMetadata(policy, cardFood);
+    for (const [path, {previousSha256, sha256}] of Object.entries(cardFood.foodPorts)) {
+      const prior = policy.ports[path];
+      if (!prior || prior.sha256 !== previousSha256 || cardFood.requiredFiles[path] !== sha256)
+        throw Error('Food Task navigation requires its registered Food port predecessor');
+      policy.ports[path] = {...prior, sha256, sourceCommit:cardFood.runtimeSource,
+        sourceRegistration:'docs/integration/staging-card-food-actions-source.json'};
     }
   }
   return policy;
