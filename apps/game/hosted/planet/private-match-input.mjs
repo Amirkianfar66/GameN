@@ -21,6 +21,17 @@ export function talkPair(model) {
   });
 }
 
+export function talkCapsuleView(model, {visible, width, height}) {
+  const phase = model.phase;
+  if (!visible || width <= 0 || height <= 0 || model.connection !== 'live' || model.concealed ||
+      model.surface !== 'player' || model.dark || model.result || phase?.kind !== 'HACK' || !phase.trusted) return null;
+  const pair = talkPair(model);
+  if (!pair?.some(person => person.seat === model.ownSeatId)) return null;
+  const scope = JSON.stringify([model.matchId, model.ownSeatId, model.versions, model.talk.id,
+    phase.id, phase.startedAt, phase.endsAt, pair.map(person => person.seat)]);
+  return {scope, pair, expired:phase.expired};
+}
+
 function sheet(model, name, input, frame) {
   return {name, key:model.phase.id, input, frame:{...frame, kind:'private-match'}};
 }

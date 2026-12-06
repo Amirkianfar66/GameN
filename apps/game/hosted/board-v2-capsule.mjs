@@ -8,9 +8,15 @@ const same=(a,b)=>a&&b&&a.hackId===b.hackId&&a.actorSeatId===b.actorSeatId&&a.ta
 export function createBoardV2Capsule({now=()=>performance.now()}={}) {
  let previous=null,previousLive=false,entry=null,exit=null,current=null,clock=null,sampledAt=0,foreground=true,reduced=false;
  return {
-  update(session,phaseClock,{visible=true,reducedMotion=false}={}) {
+  update(session,phaseClock,{visible=true,reducedMotion=false,waitingForReturn=false}={}) {
    const fresh=phaseClock?.current===true;
    const usable=fresh&&visible&&!['FINISHED','ABORTED'].includes(phaseClock.kind);
+   // An expired snapshot can hold the last public pose. Only the next live phase can start the exit.
+   if(waitingForReturn&&visible&&!reducedMotion&&previousLive&&previous?.stage==='HACK'
+     &&same(previous,session)&&session.phaseId===previous.phaseId
+     &&session.startedAt===previous.startedAt&&session.endsAt===previous.endsAt){
+    clock=phaseClock;return this.sample();
+   }
    if(!usable||reducedMotion||!same(session,previous)&&session?.hackId!==previous?.hackId){entry=null;exit=null;}
    if(usable&&previousLive&&!reducedMotion&&session?.stage==='HACK_RESULT'&&previous?.stage==='HACK_DECLARE'
      &&previous.current&&same(previous,session))entry=session.hackId;
