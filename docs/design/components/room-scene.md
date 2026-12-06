@@ -32,6 +32,7 @@ The owner, 6 December 2026, about 18:22 UTC: "Lets finish Room A today then we u
   - For anyone who can stand at a place, not only the accepted cast: each piece's pixels nearer than the place, in the columns of the people module's reach there (`roomPeopleReach`, `room-people-0.2.0`), widened by the 5 px brace and 16 px, in every row.
   - De-duplicated: a pixel held by several places' parts stays only in the nearest place's part, drawn right after that person and before any nearer one.
   - `fronts` in `room-views-room-a.mjs` records each place's columns and the module they came from. The test checks the module's reach, with the brace and 16 px, stays inside them.
+  - The parts were cut by the reach's bound for Room A. The module's reach is now measured (#405 at `2d29f70f`), every box inside that bound, and the parts are not cut again (the Lead, 19:25).
   - One named exception and three named adjustments, from the Motion & Cinematics builder's measurements (the Lead, 20:09 and 20:48):
     - view B's crates part at A4 is left out: whoever stands there leans back on the crates and is nearer than them;
     - view E's A3 cabinet loses the hands and forearms of whoever leans in at the breakers;
@@ -532,12 +533,12 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.2.0` (#405) merged in twice: at `ac9f620e` in `ffa2c458`, and at `ca4bbcf0`, which draws Room A, in `908cd1e6`. Room A's people are wired in `6637e701`, with `room-views-1.1.0` remade from Room A's front parts version 2 (#406 at `8ca95751`, accepted by the Lead),** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on `6637e701` with the source clean. The build and the suites ran on `6637e701`'s files, and the room scene's tests, which read the record, ran again on the record. On `1d48d133`, `ffa2c458` and `786263ef`, the check gave the same counts (80 of 80, 50 of 50):
+- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.2.0` (#405) merged in three times: at `ac9f620e` in `ffa2c458`; at `ca4bbcf0`, which draws Room A, in `908cd1e6`; and at `2d29f70f`, which measures Room A's reach, in `9f528887`. Room A's people are wired in `6637e701`, with `room-views-1.1.0` remade from Room A's front parts version 2 (#406 at `8ca95751`, accepted by the Lead),** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on `9f528887` with the source clean, and before on `6637e701`. The build and the suites ran on `9f528887`'s files, and the room scene's tests, which read the record, ran again on the record. On `1d48d133`, `ffa2c458` and `786263ef`, the check gave the same counts (80 of 80, 50 of 50):
 
   | Check | Result |
   | --- | --- |
   | `packages/design-tokens/test/room-scene.test.mjs` | 19 of 19, with the reach guard and Room A's people |
-  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own, 0.2.0 at `ca4bbcf0`) | 20 of 20 |
+  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own, 0.2.0 at `2d29f70f`) | 20 of 20 |
   | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
   | `npm run build`, then `npm run test:design` | The build passes. 546 of 571: the new tests pass. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.8.0 also changes `room-scene.mjs`, `painted.mjs`, `room-extension.mjs` and `room-views-room-b.mjs`, and adds `room-views-room-a.mjs` to the room graph |
   | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads |
@@ -568,6 +569,10 @@ These are listed, not omitted:
     - Room A's sixteen lit captures now show its people, with #406's exception and adjustments.
     - Its four lights-out ones differ by at most 18 of 255, no pixel by more than 32: the parts #406 changed, under the night rule.
     - Of the 44 captures with today's pictures, 20 are unchanged, and 24 differ only in the crew's idle motion: at most 484 pixels by more than 32 of 255, on the crew's heads.
+  - **The merge with the people module at `2d29f70f`** (Room A's measured reach, `9f528887`):
+    - all 36 painted captures, Room A's twenty-four and Room B's twelve, are byte-identical to those recorded on `6637e701`;
+    - of the 44 with today's pictures, 20 are unchanged and 24 differ only in the crew's idle motion, at most 205 pixels by more than 32 of 255;
+    - the reach guard passes against the measured boxes.
   - **Version 2's front parts** (`1d48d133`): Room B's twelve painted captures and Room A's four concealed ones are byte-identical to the merge's. Room A's other twenty differ only along the new parts' outlines, where their WebP copies are drawn over the plate's own: a mean difference under 1 of 255, at most 8,597 pixels by more than 32 of 255 (390 × 844, a viewer with no place), the largest 230; at 4× the two can't be told apart. The four lights-out ones differ by at most 21 of 255. Of the 44 captures with today's pictures, 20 are unchanged and 24 differ in the crew's idle motion (at most 120 pixels by more than 32 of 255).
   - **The merge with the people module's 0.2.0:** all 36 painted captures (Room B's twelve and Room A's twenty-four) are byte-identical to those recorded on `786263ef`. Of the other 44, 20 are unchanged and 24 differ only in the crew's idle motion, at most 198 pixels by more than 32 of 255 (seven in none).
   - **0.7.1's fourteen states,** on `786263ef`: 32 of their 56 captures are unchanged byte for byte, among them all twelve of Room B's painted ones, now drawn from `room-views-1.1.0`. The other 24, with today's pictures, differ only in the crew's idle motion: at most 239 pixels by more than 32 of 255 (three in none). The largest is on the crew's heads and shoulders.
@@ -575,7 +580,7 @@ These are listed, not omitted:
     - the release tool, without the earlier fill, remakes `room-views-1.0.0` byte for byte;
     - with view D's rule as first previewed, without its ramps, the make stops: the end rays would move 0.27 and 0.33 px;
     - with view D's recorded departure changed (its rays moved, its centres' count, or its plate's hash), the check fails.
-  - **The record** (`review/check.json`) and the captures were recorded on `6637e701` (0.8.0 with Room A's people), with the source clean; before on `1d48d133`, `ffa2c458` and `786263ef`; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
+  - **The record** (`review/check.json`) and the captures were recorded on `9f528887` (0.8.0 with Room A's people and the people module at `2d29f70f`), with the source clean; before on `6637e701`, `1d48d133`, `ffa2c458` and `786263ef`; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
 
 - **0.7.1, on the people module's commit `e51ee70a` (#398, `room-people-0.1.0`), stacked on 0.7.0,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `a66293fe` with the source clean; the build and the tests on the commit that records it:
 
