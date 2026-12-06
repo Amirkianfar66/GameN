@@ -6,6 +6,27 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: the Food Task approved for now
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 14:24 UTC). The Lead had just reported that canonical Food's adoption ([#347](https://github.com/Amirkianfar66/GameN/pull/347)) was waiting on one correction: the Panel button's tint.
+
+The owner, word for word:
+
+> Do now review the food task for now approve the food task environment
+
+**What it decides, as the Lead reads it:**
+- **The Food Task is approved for now, for the staging test.** That covers canonical Food (`food-0.1.0`) with the five drawn rooms, in `design-0.11.0`.
+- **"The food task environment" is the Supply Room, where the Task plays.**
+  - The Lead reviewed it again the same day, on the five states Integration captured at 390 × 844.
+  - It matches the Food component's own reference captures, apart from the parts that move with the state.
+  - The approval is [on #347](https://github.com/Amirkianfar66/GameN/pull/347#issuecomment-7459001391).
+- **The Panel button's tint no longer holds the Food Task back.**
+  - It is still to be fixed, in the next Food build.
+  - The Lead then reviews the two recaptured states.
+- **What stays the same:**
+  - Integration merges, and releases to staging.
+  - The test profile is still one iPhone at 390 × 844.
+
 ## 6 December 2026: the owner's playtest changes to the Card, Actions and Panels
 
 **Relayed by Integration on [#390](https://github.com/Amirkianfar66/GameN/issues/390)** (about 12:50 UTC), from the owner's phone playtest on regular staging (`c2e6d415`). The issue gives the changes in Integration's words. It doesn't quote the owner's message.
