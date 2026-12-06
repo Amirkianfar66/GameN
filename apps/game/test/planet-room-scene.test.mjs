@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
-import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneControl,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneRemount,
+import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneControl,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneOverlays,roomSceneRemount,
  roomSceneStatus,roomSceneTargets,trustedClock,wantsRoomScene,ROOM_SCENE_ROOMS} from '../hosted/planet/room-scene-input.mjs';
 
 // The room view on a player's phone is drawn by the room scene (the owner, 15 November 2026). These cover
@@ -75,6 +75,45 @@ test('privacy: a shared display and a hidden phone get no viewer, offers or cont
  // In the authoritative dark the model has no board: nobody is passed, and no name.
  const dark=roomSceneInput(model({dark:true,board:null,identities:[]}),view);
  assert.equal(dark.lighting,'dark');assert.deepEqual(dark.people,[]);assert.ok(!JSON.stringify(dark).includes('Crew '));
+});
+
+test('the shell\'s boxes over the scene (room scene 0.6.0): in its own pixels from its top left, cut to it, to the hundredth',()=>{
+ const scene={left:0,top:52,width:390,height:734};
+ // A choice's bar across the top of the stage, and the "Other rooms · n" chip at its foot, as measured on the screen.
+ assert.deepEqual(roomSceneOverlays(scene,[{left:10,top:60,width:370,height:120.333},{left:25.5,top:700,width:339,height:44}]),
+  [{left:10,top:8,width:370,height:120.33},{left:25.5,top:648,width:339,height:44}]);
+ // Cut to the scene: a box reaching above it or past its side keeps only its part over the scene.
+ assert.deepEqual(roomSceneOverlays(scene,[{left:-5,top:40,width:100,height:30}]),[{left:0,top:0,width:95,height:18}]);
+ assert.deepEqual(roomSceneOverlays(scene,[{left:300,top:770,width:200,height:40}]),[{left:300,top:718,width:90,height:16}]);
+ // A box wholly outside it, one that only meets its edge, or one with no size is none.
+ assert.deepEqual(roomSceneOverlays(scene,[{left:0,top:0,width:390,height:52},{left:0,top:786,width:390,height:58},{left:50,top:100,width:0,height:20}]),[]);
+ // A scene with no size (hidden, or not laid out) has none.
+ for(const none of [{left:0,top:0,width:0,height:0},{left:0,top:52,width:390,height:0},null,undefined])
+  assert.deepEqual(roomSceneOverlays(none,[{left:10,top:60,width:370,height:120}]),[]);
+ assert.deepEqual(roomSceneOverlays(scene,[]),[]);
+});
+
+test('room scene 0.6.0: the Officer\'s block, a public fact, and the shell\'s boxes, which are geometry',()=>{
+ const boxes=[{left:10,top:8,width:370,height:120.33},{left:25.5,top:648,width:339,height:44}];
+ const offices={captainSeatId:'seat-5',officerSeatId:'seat-6',blockedSeatId:'seat-5'};
+ const input=roomSceneInput(model({offices}),{...view,overlays:boxes});
+ assert.equal(input.blocked,'seat-5');assert.deepEqual(input.overlays,boxes);
+ // Only each box's place and size, as copies.
+ assert.notEqual(input.overlays[0],boxes[0]);
+ assert.deepEqual(roomSceneInput(model(),{...view,overlays:[{...boxes[0],node:'x'}]}).overlays,[boxes[0]]);
+ // Nobody blocked and no boxes given: neither.
+ const plain=roomSceneInput(model(),view);
+ assert.equal(plain.blocked,null);assert.deepEqual(plain.overlays,[]);
+ // Someone blocked in another room is passed all the same: the scene draws the pill only over a person it shows.
+ assert.equal(roomSceneInput(model({offices:{...offices,blockedSeatId:'seat-1'}}),view).blocked,'seat-1');
+ // Concealed: no block, as the scene shows nobody; the boxes stay, as the scene keeps them.
+ const hidden=roomSceneInput(model({concealed:true,offices}),{...view,overlays:boxes});
+ assert.equal(hidden.status,'concealed');assert.equal(hidden.blocked,null);assert.deepEqual(hidden.overlays,boxes);
+ // A change in either is a new input for the scene; the same boxes are not.
+ const key=roomSceneInputKey(plain);
+ assert.notEqual(roomSceneInputKey(roomSceneInput(model({offices}),view)),key);
+ assert.notEqual(roomSceneInputKey(roomSceneInput(model(),{...view,overlays:boxes})),key);
+ assert.equal(roomSceneInputKey(roomSceneInput(model(),{...view,overlays:[]})),key);
 });
 
 test('lights out and the Blackout hold: the window\'s id for its lit and dark seconds, and only then',()=>{
