@@ -1,0 +1,120 @@
+{
+ "view": "E",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A2": {
+   "name": "Mira",
+   "Z": 2.953,
+   "reach": [
+    243,
+    639,
+    689,
+    1208
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    222,
+    710
+   ]
+  },
+  "A4": {
+   "name": "Atlas",
+   "Z": 2.883,
+   "reach": [
+    575,
+    638,
+    1024,
+    1220
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    554,
+    1024
+   ]
+  },
+  "A3": {
+   "name": "Echo",
+   "Z": 1.859,
+   "reach": [
+    0,
+    596,
+    589,
+    1499
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    610
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A4",
+   "name": "Atlas",
+   "piece": "D crates",
+   "layer": "E-crates.png",
+   "file": "front-A4-crates.png",
+   "px": 45678,
+   "perPlacePx": 45678,
+   "box": [
+    840,
+    825,
+    1024,
+    1157
+   ],
+   "pixelsSha256": "a80af357f6baaef6304dbf7442a34f06f0f8604c536123ffe88627e51a39b853"
+  },
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "C electrical cabinet",
+   "layer": "E-electrical-cabinet.png",
+   "file": "front-A3-electrical-cabinet.png",
+   "px": 42053,
+   "perPlacePx": 42053,
+   "box": [
+    0,
+    548,
+    98,
+    1086
+   ],
+   "pixelsSha256": "609a3ef56d1f10fe0cf249b18fea97e9dc30c1cbcce8aabbf09cd7eb4544ce30"
+  }
+ ],
+ "order": [
+  "the plate (RA-E-2c, every piece painted in it)",
+  "Mira",
+  "Atlas",
+  "D crates's part in front of A4 (front-A4-crates.png)",
+  "Echo",
+  "C electrical cabinet's part in front of A3 (front-A3-electrical-cabinet.png)"
+ ],
+ "dedup": {
+  "perPlacePx": 87731,
+  "keptPx": 87731
+ },
+ "version1": {
+  "file": "occlusion-E.json",
+  "sha256": "731f89418e0cdb556e0b3ec7c9b861f3f13616cde130593ae8b90ae2d50835d9",
+  "frontParts": [
+   "front-Atlas-crates.png"
+  ],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}

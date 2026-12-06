@@ -1,0 +1,171 @@
+{
+ "view": "D",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A5": {
+   "name": "Lyra",
+   "Z": 2.827,
+   "reach": [
+    267,
+    636,
+    733,
+    1230
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    246,
+    754
+   ]
+  },
+  "A3": {
+   "name": "Echo",
+   "Z": 2.63,
+   "reach": [
+    589,
+    630,
+    1024,
+    1269
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    568,
+    1024
+   ]
+  },
+  "A1": {
+   "name": "Vega",
+   "Z": 1.601,
+   "reach": [
+    0,
+    577,
+    652,
+    1536
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    673
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "A PC workstation",
+   "layer": "D-PC-workstation.png",
+   "file": "front-A5-pc-workstation.png",
+   "px": 21754,
+   "perPlacePx": 21754,
+   "box": [
+    246,
+    923,
+    334,
+    1219
+   ],
+   "pixelsSha256": "d5930a224a67643342b80067d5f83432673abce945295dfaaca74337af7b25b8"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E floor hatch",
+   "layer": "D-floor-hatch.png",
+   "file": "front-A5-floor-hatch.png",
+   "px": 9263,
+   "perPlacePx": 17026,
+   "box": [
+    489,
+    1055,
+    695,
+    1206
+   ],
+   "pixelsSha256": "a5f714627e635b11f38a8b552ad04dd9932af006adc31a2066084ba79d98d35d"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E toolbox",
+   "layer": "D-toolbox.png",
+   "file": "front-A5-toolbox.png",
+   "px": 15889,
+   "perPlacePx": 15889,
+   "box": [
+    385,
+    1078,
+    542,
+    1218
+   ],
+   "pixelsSha256": "6246fb2bcf2ed3c5ec1e5b6b537b9c5e646aac70f98832dbad4af9782df2dddf"
+  },
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "E floor hatch",
+   "layer": "D-floor-hatch.png",
+   "file": "front-A3-floor-hatch.png",
+   "px": 7763,
+   "perPlacePx": 7763,
+   "box": [
+    568,
+    1085,
+    672,
+    1208
+   ],
+   "pixelsSha256": "f3dcd7d4361fc0b608d6b7c867c76d99c185a7a6d6d823b69d87c4d6e79b7356"
+  },
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "A PC workstation",
+   "layer": "D-PC-workstation.png",
+   "file": "front-A1-pc-workstation.png",
+   "px": 26112,
+   "perPlacePx": 26112,
+   "box": [
+    0,
+    1046,
+    94,
+    1402
+   ],
+   "pixelsSha256": "14e8b7d72c69a25840273a745ceefe7a2bdf95a9c756ff32816b963504a979ad"
+  }
+ ],
+ "order": [
+  "the plate (RA-D-4c, every piece painted in it)",
+  "Lyra",
+  "A PC workstation's part in front of A5 (front-A5-pc-workstation.png)",
+  "E floor hatch's part in front of A5 (front-A5-floor-hatch.png)",
+  "E toolbox's part in front of A5 (front-A5-toolbox.png)",
+  "Echo",
+  "E floor hatch's part in front of A3 (front-A3-floor-hatch.png)",
+  "Vega",
+  "A PC workstation's part in front of A1 (front-A1-pc-workstation.png)"
+ ],
+ "dedup": {
+  "perPlacePx": 88544,
+  "keptPx": 80781
+ },
+ "version1": {
+  "file": "occlusion-D.json",
+  "sha256": "be283b82ad15861a9a2cb05b4845edd392b2e277c5d6bc5df72607b92d6362c0",
+  "frontParts": [
+   "front-Lyra-floor-hatch.png"
+  ],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}

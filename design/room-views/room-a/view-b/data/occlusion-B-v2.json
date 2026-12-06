@@ -1,0 +1,155 @@
+{
+ "view": "B",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A1": {
+   "name": "Vega",
+   "Z": 2.919,
+   "reach": [
+    303,
+    638,
+    754,
+    1214
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    282,
+    775
+   ]
+  },
+  "A5": {
+   "name": "Lyra",
+   "Z": 2.691,
+   "reach": [
+    596,
+    632,
+    1024,
+    1257
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    575,
+    1024
+   ]
+  },
+  "A4": {
+   "name": "Atlas",
+   "Z": 1.715,
+   "reach": [
+    0,
+    586,
+    661,
+    1536
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    682
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "E toolbox",
+   "layer": "B-toolbox.png",
+   "file": "front-A1-toolbox.png",
+   "px": 640,
+   "perPlacePx": 15754,
+   "box": [
+    668,
+    1024,
+    732,
+    1038
+   ],
+   "pixelsSha256": "c61ab106f55a4eefbd56d88e806dcee8ff7a9feb43069ae3f996387044b76b0a"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E floor hatch",
+   "layer": "B-floor-hatch.png",
+   "file": "front-A5-floor-hatch.png",
+   "px": 29701,
+   "perPlacePx": 29701,
+   "box": [
+    732,
+    1073,
+    1024,
+    1226
+   ],
+   "pixelsSha256": "752752cc12035be9620253c0be96b3973d2a49c82bd724ec911fbeddcb3afda4"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E toolbox",
+   "layer": "B-toolbox.png",
+   "file": "front-A5-toolbox.png",
+   "px": 15114,
+   "perPlacePx": 15114,
+   "box": [
+    589,
+    1027,
+    735,
+    1162
+   ],
+   "pixelsSha256": "ee56b982fcd7a8514a02f252de401ce901afa1855b245b06da7ec020c7b674f8"
+  },
+  {
+   "place": "A4",
+   "name": "Atlas",
+   "piece": "D crates",
+   "layer": "B-crates.png",
+   "file": "front-A4-crates.png",
+   "px": 78242,
+   "perPlacePx": 78242,
+   "box": [
+    0,
+    930,
+    182,
+    1489
+   ],
+   "pixelsSha256": "0ca8e79d311e0eb86b87a91cc45a0b0749f9f298041f678d6973e27ebe563546"
+  }
+ ],
+ "order": [
+  "the plate (RA-B-3c, every piece painted in it)",
+  "Vega",
+  "E toolbox's part in front of A1 (front-A1-toolbox.png)",
+  "Lyra",
+  "E floor hatch's part in front of A5 (front-A5-floor-hatch.png)",
+  "E toolbox's part in front of A5 (front-A5-toolbox.png)",
+  "Atlas",
+  "D crates's part in front of A4 (front-A4-crates.png)"
+ ],
+ "dedup": {
+  "perPlacePx": 142647,
+  "keptPx": 123697
+ },
+ "version1": {
+  "file": "occlusion-B.json",
+  "sha256": "5f8f64341fa2c9f64fb0d96e0f9e5ffc6ff81825a2ada3282beee49337fd5a4f",
+  "frontParts": [
+   "front-Atlas-crates.png",
+   "front-Lyra-floor-hatch.png"
+  ],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}
