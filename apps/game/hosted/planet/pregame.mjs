@@ -65,9 +65,10 @@ export function mountPregamePresentation(root,controller,{
    overlay.innerHTML=ENTRY_TITLE_MARKUP;
    const titleCue=event=>{
     const showing=controller.sample();
-    if(event.animationName==='ms-entry-type'&&showing?.kind==='brand'&&overlay?.dataset.entryMotion==='full'){
-     onFilmFrame?.('title',event.type==='animationstart'?showing.t:null);
-    }
+    if(event.currentTarget!==overlay||event.animationName!=='ms-entry-type'||showing?.kind!=='brand'||overlay.dataset.entryMotion!=='full')return;
+    // The title and credit are two lines of one reveal.
+    if(event.type==='animationstart'&&event.target.classList.contains('ms-entry-title__name'))onFilmFrame?.('title',showing.t);
+    if(event.type==='animationcancel'||event.type==='animationend'&&event.target.classList.contains('ms-entry-title__credit'))onFilmFrame?.('title',null);
    };
    for(const event of ['animationstart','animationend','animationcancel'])overlay.addEventListener(event,titleCue);
    root.after(overlay);

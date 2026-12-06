@@ -55,32 +55,40 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
       .catch(() => { /* The original same-origin URL is still playable. */ });
   }
 
-  function canPlay() {
-    if (!cue || disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible' || !doc.hasFocus()) return false;
+  function canPlay(name = cue?.name, match = cue?.match) {
+    if (!name || disposed || suspended || !root.isConnected || doc.visibilityState !== 'visible' || !doc.hasFocus()) return false;
     if (root.closest('[hidden]') || root.parentElement?.closest('[inert]')) return false;
     if (root.inert && !root.nextElementSibling?.matches('.pregame-overlay[data-pregame]:not([hidden])')) return false;
     const model = authority;
-    if (cue.name === 'title') return !model.matchId && !model.status;
-    if (model.connection !== 'live' || model.uncertain || cue.match !== model.matchId) return false;
-    if (cue.name === 'menu') return model.status === 'lobby' || model.status === null;
-    if (cue.name === 'role' || cue.name === 'legacy-role') return model.status === 'reading' && !!model.selfSeatId;
-    if (cue.name === 'boarding' || cue.name === 'last-light') return model.status === 'boarding';
+    if (name === 'title') return !model.matchId && !model.status;
+    if (model.connection !== 'live' || model.uncertain || match !== model.matchId) return false;
+    if (name === 'menu') return model.status === 'lobby' || model.status === null;
+    if (name === 'role' || name === 'legacy-role') return model.status === 'reading' && !!model.selfSeatId;
+    if (name === 'boarding' || name === 'last-light') return model.status === 'boarding';
     return model.status === 'running' || model.status === 'finished';
   }
 
-  function stop(next = 'idle') {
+  function park(next) {
     ++attempt;
     playback = next;
     if (!audio.hasAttribute('src')) return;
     audio.pause();
-    audio.muted = false;
-    audio.removeAttribute('src');
-    audio.load();
     audio.remove();
   }
 
+  function stop(next = 'idle') {
+    park(next);
+    if (!audio.hasAttribute('src')) return;
+    audio.muted = false;
+    audio.removeAttribute('src');
+    audio.load();
+  }
+
   function align(force = false) {
-    if (!cue || audio.readyState < 1 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    if (!cue || cue.buffering || audio.seeking || audio.readyState < 1 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    // Cold Wake is a musical bed. Repeated corrections to ordinary decoder
+    // latency can keep WebKit seeking for an entire scene.
+    if (audio.loop && !force) return;
     const at = now();
     const seconds = (cue.elapsed + Math.max(0, at - cue.at)) / 1000;
     const target = audio.loop ? seconds % audio.duration : Math.min(seconds, audio.duration);
@@ -91,7 +99,7 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
   }
 
   function play(fromGesture = false) {
-    if (!enabled || !canPlay()) return;
+    if (!enabled || !canPlay() || cue.buffering) return;
     if (playback === 'playing') { align(); return; }
     if (playback === 'blocked' && !fromGesture) return;
     if (playback === 'starting' && (!fromGesture || !audio.paused)) return;
@@ -113,8 +121,12 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
     let started;
     try { started = audio.play(); } catch { stop('blocked'); return; }
     Promise.resolve(started).then(() => {
-      if (request === attempt) { unlocked = true; playback = 'playing'; align(true); }
-    }).catch(() => { if (request === attempt) stop('blocked'); });
+      if (request === attempt) { unlocked = true; playback = 'playing'; align(); }
+    }).catch(error => {
+      if (request !== attempt) return;
+      if (error?.name === 'NotAllowedError') park('blocked');
+      else stop('blocked');
+    });
   }
 
   // Each painter reports its own elapsed time. A competing or late teardown can only
@@ -123,17 +135,32 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
     if (disposed) return;
     const source = name === 'last-light' ? filmMix : soundtrack;
     if (!Number.isFinite(elapsed) || elapsed < 0 || !source) {
-      if (cue?.name === name) { cue = null; stop(); }
+      if (cue?.name === name) {
+        const nextIsMenu = name === 'title' && enabled && canPlay() && audio.getAttribute('src') === soundtrack;
+        cue = null;
+        if (nextIsMenu) park('preloading');
+        else stop();
+      }
       return;
     }
     // One foreground film can cover a board vignette. Let the visible film finish before
     // resuming a still-visible vignette at its own current point.
     if (name === 'board-vignette' && cue?.name === 'public-movie') return;
     if (cue?.name !== name || cue.source !== source) {
-      stop(); lastSeek = -Infinity;
+      const prepared = !cue && (playback === 'preloading' || playback === 'priming') && audio.getAttribute('src') === source;
+      if (prepared) { ++attempt; playback = 'idle'; }
+      else stop();
+      lastSeek = -Infinity;
       authority = session.getModel();
       cue = {name, source, elapsed, at: now(), match: authority.matchId};
-    } else { cue.elapsed = elapsed; cue.at = now(); }
+    } else {
+      const at = now();
+      const jumped = Math.abs(elapsed - (cue.elapsed + at - cue.at)) > 750;
+      cue.elapsed = elapsed;
+      cue.at = at;
+      cue.buffering = false;
+      if (jumped && audio.loop && playback === 'playing') align(true);
+    }
     if (!canPlay()) { cue = null; stop(); return; }
     play();
   }
@@ -144,13 +171,48 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
     const previous = videos.get(name);
     if (previous?.element === element) return;
     previous?.dispose(); videos.delete(name);
-    if (!element || disposed) return;
-    let callback = null, lastTime = null, loops = 0;
-    const quiet = () => frame(name, null);
+    if (!element || disposed) {
+      if (name === 'menu' && !root.inert && playback === 'preloading') stop();
+      return;
+    }
+    let callback = null, lastTime = null, loops = 0, loopTimer = null;
+    const clearLoopTimer = () => {
+      if (loopTimer !== null) win.clearTimeout(loopTimer);
+      loopTimer = null;
+    };
+    const quiet = () => { clearLoopTimer(); frame(name, null); };
+    const release = () => {
+      quiet();
+      if (name === 'menu' && !cue && playback === 'preloading') stop();
+    };
+    function holdScore() {
+      loopTimer = null;
+      if (cue?.name !== name || cue.buffering) return;
+      if (!visible() || !canPlay()) { quiet(); return; }
+      cue.buffering = true;
+      if (playback !== 'blocked') park('idle');
+    }
+    function buffering() {
+      if (cue?.name !== name) return;
+      if (element.paused || element.ended || !visible() || !canPlay()) { quiet(); return; }
+      // Night Passage loops every 12 seconds. Browsers report a seek and waiting
+      // even when the next picture arrives one frame later and the score is continuous.
+      const atLoop = name === 'menu' && element.loop && lastTime !== null &&
+        lastTime >= element.duration - .5 && (element.currentTime < .5 || element.currentTime >= element.duration - .5);
+      if (atLoop && !cue.buffering) {
+        if (loopTimer === null) loopTimer = win.setTimeout(holdScore, 150);
+      } else {
+        clearLoopTimer();
+        holdScore();
+      }
+    }
     function sample(seconds) {
-      if (element.paused || element.ended || element.seeking || element.readyState < 2 || !visible()) { quiet(); return; }
-      if (lastTime !== null && element.loop && lastTime > element.duration - .5 && seconds < .5) loops += element.duration;
-      if (seconds !== lastTime) frame(name, 1000 * (loops + seconds));
+      if (element.paused || element.ended || !visible()) { quiet(); return; }
+      if (element.seeking || element.readyState < 2) { buffering(); return; }
+      if (seconds === lastTime) return;
+      clearLoopTimer();
+      if (lastTime !== null && element.loop && lastTime - seconds > element.duration / 2) loops += element.duration;
+      frame(name, 1000 * (loops + seconds));
       lastTime = seconds;
     }
     function presented(_time, meta) {
@@ -158,18 +220,35 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
       sample(meta.mediaTime);
       callback = element.requestVideoFrameCallback(presented);
     }
-    const timeupdate = () => { if (element.currentTime > 0) sample(element.currentTime); };
-    const pausedEvents = ['pause','waiting','seeking','emptied','ended','error'];
-    for (const event of pausedEvents) element.addEventListener(event, quiet);
+    const timeupdate = () => {
+      if (element.currentTime > 0 || (lastTime !== null && element.loop)) sample(element.currentTime);
+    };
+    const loopPlaying = () => { if (loopTimer !== null) timeupdate(); };
+    const pausedEvents = ['pause','emptied','ended','error'];
+    for (const event of pausedEvents) element.addEventListener(event, release);
+    element.addEventListener('waiting', buffering);
+    element.addEventListener('seeking', buffering);
     const binding = {element, dispose() {
       if (callback !== null) element.cancelVideoFrameCallback(callback);
-      for (const event of pausedEvents) element.removeEventListener(event, quiet);
+      for (const event of pausedEvents) element.removeEventListener(event, release);
+      element.removeEventListener('waiting', buffering);
+      element.removeEventListener('seeking', buffering);
       element.removeEventListener('timeupdate',timeupdate);
-      quiet();
+      element.removeEventListener('playing',loopPlaying);
+      release();
     }};
     videos.set(name, binding);
+    if (name === 'menu' && enabled && !root.inert && !cue && !audio.hasAttribute('src') && canPlay('menu', authority.matchId)) {
+      playback = 'preloading';
+      audio.preload = 'auto';
+      audio.loop = true;
+      audio.src = soundtrack;
+    }
     if (element.requestVideoFrameCallback) callback = element.requestVideoFrameCallback(presented);
-    else element.addEventListener('timeupdate',timeupdate);
+    else {
+      element.addEventListener('timeupdate',timeupdate);
+      element.addEventListener('playing',loopPlaying);
+    }
   }
 
   function setEnabled(next) {
@@ -198,11 +277,16 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
     const request = ++attempt;
     playback = 'priming';
     audio.muted = true;
-    audio.src = soundtrack;
+    audio.loop = true;
+    if (audio.getAttribute('src') !== soundtrack) audio.src = soundtrack;
     let result;
     try { result = audio.play(); } catch { stop(); return; }
     Promise.resolve(result).then(() => {
-      if (request === attempt) { unlocked = true; stop(); }
+      if (request === attempt) {
+        unlocked = true;
+        if (videos.has('menu') && !root.inert && canPlay('menu', authority.matchId)) park('preloading');
+        else stop();
+      }
     }).catch(() => { if (request === attempt) stop(); });
   }
 
@@ -241,7 +325,13 @@ export function mountLobbyMusic(root, session, soundtrack, {initialEnabled} = {}
     frame, video, prepareBoarding,
     sync() {
       authority = session.getModel();
-      if (!canPlay()) { cue = null; if (audio.hasAttribute('src') && playback !== 'priming') stop(); }
+      if (!canPlay()) {
+        cue = null;
+        const warmingMenu = playback === 'preloading' && (videos.has('menu')
+          ? !root.inert && canPlay('menu', authority.matchId)
+          : root.inert && canPlay('title'));
+        if (!warmingMenu && audio.hasAttribute('src') && playback !== 'priming') stop();
+      }
       else play();
       if (preparedMix && (preparedMix.match !== authority.matchId || authority.connection !== 'live' || authority.uncertain
         || !['reading', 'boarding'].includes(authority.status))) releasePreparedMix();

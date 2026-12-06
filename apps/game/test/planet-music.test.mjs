@@ -15,7 +15,7 @@ function fixture(initialPreference) {
   }
   class Element extends Target {
     attrs = new Map(); dataset = {}; children = []; currentTime = 0; readyState = 0;
-    duration = 179; paused = true; muted = false; playCount = 0; error = null;
+    duration = 179; paused = true; muted = false; playCount = 0; loadCount = 0; error = null;
     contains(child) { return this === child || this.children.includes(child); }
     setAttribute(k,v) { this.attrs.set(k,v); }
     removeAttribute(k) { this.attrs.delete(k); }
@@ -30,7 +30,7 @@ function fixture(initialPreference) {
     insertAdjacentHTML() {}
     play() { ++this.playCount; return this.start(); }
     pause() { this.paused = true; }
-    load() { this.readyState = 0; this.currentTime = 0; }
+    load() { ++this.loadCount; this.readyState = 0; this.currentTime = 0; }
     async start() { this.paused = false; this.readyState = 4; this.send('loadedmetadata'); }
     querySelector() { return null; }
     closest() { return null; }
@@ -84,6 +84,81 @@ test('legacy timeupdate fallback waits for advancing play, and leaves still or f
   v.send('error');assert.deepEqual(body.children,[]);music.dispose();
 });
 
+test('a natural menu loop keeps the score running; a real buffer stall pauses and reuses the loaded track', async () => {
+  const {win, doc, audio, music} = fixture();
+  const movie = doc.createElement('video');
+  Object.assign(movie, {loop:true, duration:12, paused:false, readyState:4});
+  let timer = null;
+  win.setTimeout = fn => { timer = fn; return 1; };
+  win.clearTimeout = () => { timer = null; };
+  music.video('menu', movie, () => true);
+  assert.equal(audio.getAttribute('src'), song);
+  assert.equal(audio.playCount, 0);
+  movie.currentTime = 11.96;
+  movie.send('timeupdate');
+  await flush();
+  const loads = audio.loadCount;
+  movie.currentTime = .01;
+  movie.seeking = true;
+  movie.send('seeking');
+  movie.send('waiting');
+  assert.equal(audio.paused, false);
+  movie.seeking = false;
+  movie.send('timeupdate');
+  await flush();
+  assert.equal(timer, null);
+  assert.equal(audio.playCount, 1);
+  assert.equal(audio.loadCount, loads);
+
+  movie.currentTime = 2;
+  movie.send('timeupdate');
+  movie.send('waiting');
+  assert.equal(audio.paused, true);
+  assert.equal(audio.getAttribute('src'), song);
+  music.sync();
+  assert.equal(audio.playCount, 1);
+  movie.currentTime = 2.2;
+  movie.send('timeupdate');
+  await flush();
+  assert.equal(audio.playCount, 2);
+  assert.equal(audio.loadCount, loads);
+  assert.equal(audio.currentTime, 14.2);
+  music.video('menu', null);
+  assert.equal(audio.hasAttribute('src'), false);
+  music.dispose();
+});
+
+test('a loop that really stalls falls silent, and concealment cancels pending loop recovery', async () => {
+  const {win, doc, audio, music} = fixture();
+  const movie = doc.createElement('video');
+  Object.assign(movie, {loop:true, duration:12, currentTime:11.92, paused:false, readyState:4});
+  let timer = null;
+  win.setTimeout = fn => { timer = fn; return 1; };
+  win.clearTimeout = () => { timer = null; };
+  music.video('menu', movie, () => true);
+  movie.send('timeupdate');
+  await flush();
+  movie.currentTime = .01;
+  movie.send('waiting');
+  assert.equal(typeof timer, 'function');
+  timer();
+  assert.equal(audio.paused, true);
+  music.sync();
+  assert.equal(audio.playCount, 1);
+  movie.send('timeupdate');
+  await flush();
+  movie.currentTime = 11.96;
+  movie.send('timeupdate');
+  movie.currentTime = .01;
+  movie.send('seeking');
+  assert.equal(typeof timer, 'function');
+  music.video('menu', null);
+  assert.equal(timer, null);
+  assert.equal(audio.paused, true);
+  assert.equal(audio.hasAttribute('src'), false);
+  music.dispose();
+});
+
 test('saved mute, denied autoplay, interruption and re-entry never replay old cues', async () => {
   const {model,doc,win,music,button,audio,body,storage}=fixture('off');Object.assign(model,{status:'lobby',matchId:'one'});
   music.frame('menu',1000);await flush();assert.deepEqual(body.children,[]);assert.equal(button.getAttribute('aria-pressed'),'false');
@@ -102,6 +177,93 @@ test('a gesture on a quiet screen prepares the same Safari audio element silentl
   doc.send('click',{isTrusted:true});await flush();assert.equal(mutedWhenRequested,true);assert.deepEqual(body.children,[]);assert.equal(audio.hasAttribute('src'),false);
   music.mountControl(body);button.send('click');button.send('click');await flush();assert.deepEqual(body.children,[button]);
   music.frame('board-vignette',1510);await flush();assert.equal(audio.currentTime,1.51);assert.equal(mutedWhenRequested,false);music.dispose();
+});
+
+test('the first film frame adopts an in-flight gesture on the same score without unloading or seeking twice', async () => {
+  const {doc, audio, music} = fixture();
+  let finishPrime;
+  audio.start = () => new Promise(resolve => { finishPrime = resolve; });
+  doc.send('click', {isTrusted:true});
+  assert.equal(audio.muted, true);
+  const movie = doc.createElement('video');
+  Object.assign(movie, {paused:false, readyState:4, currentTime:.12});
+  music.video('menu', movie, () => true);
+  delete audio.start;
+  movie.send('timeupdate');
+  await flush();
+  const loads = audio.loadCount;
+  finishPrime();
+  await flush();
+  assert.equal(loads, 0);
+  assert.equal(audio.loadCount, loads);
+  assert.equal(audio.paused, false);
+  assert.equal(audio.muted, false);
+  assert.equal(audio.currentTime, .12);
+  audio.seeking = true;
+  movie.currentTime = 3;
+  movie.send('timeupdate');
+  assert.equal(audio.currentTime, .12);
+  music.dispose();
+});
+
+test('a muted menu never preloads and losing the scene discards an unused warm score', () => {
+  const muted = fixture('off');
+  muted.music.video('menu', muted.doc.createElement('video'), () => false);
+  assert.equal(muted.audio.hasAttribute('src'), false);
+  muted.music.dispose();
+  const {doc, audio, music, model} = fixture();
+  const movie = doc.createElement('video');
+  music.video('menu', movie, () => false);
+  assert.equal(audio.getAttribute('src'), song);
+  model.connection = 'error';
+  music.sync();
+  assert.equal(audio.hasAttribute('src'), false);
+  assert.equal(audio.paused, true);
+  music.dispose();
+});
+
+test('the brand hold is silent and the first menu picture reuses the already loaded score', async () => {
+  const {root, audio, body, music, doc} = fixture();
+  root.inert = true;
+  root.nextElementSibling = {matches:() => true};
+  music.frame('title', 0);
+  await flush();
+  music.frame('title', null);
+  music.sync();
+  assert.equal(audio.paused, true);
+  assert.deepEqual(body.children, []);
+  assert.equal(audio.getAttribute('src'), song);
+  const loads = audio.loadCount;
+  root.inert = false;
+  const movie = doc.createElement('video');
+  Object.assign(movie, {paused:false, readyState:4, currentTime:.08});
+  music.video('menu', movie, () => true);
+  music.sync();
+  movie.send('timeupdate');
+  await flush();
+  assert.equal(audio.paused, false);
+  assert.equal(audio.loadCount, loads);
+  music.video('menu', null);
+  assert.equal(audio.hasAttribute('src'), false);
+  music.dispose();
+});
+
+test('ordinary video output latency does not force the music to seek every frame; a real time jump resynchronizes it', async () => {
+  const {win, audio, music} = fixture();
+  let at = 0;
+  win.performance.now = () => at;
+  music.frame('menu', 0);
+  await flush();
+  for (const elapsed of [700, 1400, 2100]) {
+    at = elapsed;
+    const audioClock = elapsed / 1000 - .42;
+    audio.currentTime = audioClock;
+    music.frame('menu', elapsed);
+    assert.equal(audio.currentTime, audioClock);
+  }
+  music.frame('menu', 7200);
+  assert.equal(audio.currentTime, 7.2);
+  music.dispose();
 });
 
 
