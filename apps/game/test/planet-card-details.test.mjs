@@ -66,7 +66,7 @@ test('only the authorized trio joins to public portraits, in neutral seat order'
 test('both directions and each current outcome remain readable with empty starting knowledge',async () => {
  const view = foodView('Supplier'),own = view.self.seatId;
  view.promises = [
-  draft('mine-out',own,'seat-3','accepted','Fulfilled'),
+  draft('mine-out',own,'seat-3','accepted'),
   draft('mine-in','seat-4',own,'accepted','Condition not met'),
   draft('pending','seat-2',own,'offered'),
   draft('refused',own,'seat-8','declined'),
@@ -77,12 +77,17 @@ test('both directions and each current outcome remain readable with empty starti
  const model = r.read(), rows = cardPromiseHistory(model);
  assert.deepEqual(model.privateArea.knowledge,{insiderSeatIds:[],knownUndercoverSeatId:null,scanResults:[]});
  assert.deepEqual(rows.map(({direction,partner,outcome})=>[direction,partner.seat,outcome]),[
-  ['given',3,'Fulfilled'],['received',4,'Condition not met'],['received',2,'Pending'],['given',8,'Declined'],['received',5,'Expired'],
+  ['given',3,'Pending'],['received',4,'Condition not met'],['received',2,'Offered'],['given',8,'Declined'],['received',5,'Expired'],
  ]);
  assert.deepEqual(rows[1].partner,{seat:4,character:'c6',name:'Crew 4'});
  assert.deepEqual(rows.map(row=>row.terms),view.promises.map(planetPromiseTerms));
  assert.deepEqual(model.privateArea.offers,[]);
  assert.equal(r.sent.length,0);
+ const updated = structuredClone(view);
+ updated.viewRevision++;
+ updated.promises[0].status = 'Fulfilled';
+ r.push(updated);
+ assert.equal(cardPromiseHistory(r.read())[0].outcome,'Fulfilled');
  r.controller.dismiss();
  assert.deepEqual(cardPromiseHistory(r.read()),[]);
  r.controller.openPanel('card');
@@ -118,7 +123,7 @@ test('verified round usage survives voting and follows the retained ledger acros
  const byKind = () => Object.fromEntries(cardResourceDetails(r.read()).map(line=>[line.kind,line]));
  assert.deepEqual(byKind().weapons,{kind:'weapons',value:'2',period:'Held now',availability:null});
  assert.deepEqual(byKind().injections,{kind:'injections',value:'1',period:'Remaining now',availability:null});
- assert.deepEqual(byKind().move,{kind:'move',value:'Unused',period:'This round',availability:'Available'});
+ assert.deepEqual(byKind().move,{kind:'move',value:'0/1 used',period:'This round',availability:'Available'});
  const vote = structuredClone(view);
  vote.viewRevision++;
  vote.phase = {...view.phase,id:'vote',kind:'JAIL_VOTE'};
@@ -128,8 +133,8 @@ test('verified round usage survives voting and follows the retained ledger acros
  vote.activeSeatId = null;
  r.push(vote);
  r.controller.openPanel('card');
- assert.deepEqual(byKind()['role-action'],{kind:'role-action',value:'Used',period:'This round',availability:'Not available now'});
- assert.deepEqual(byKind().move,{kind:'move',value:'Unused',period:'This round',availability:'Not available now'});
+ assert.deepEqual(byKind()['role-action'],{kind:'role-action',value:'1/1 used',period:'This round',availability:'Not available now'});
+ assert.deepEqual(byKind().move,{kind:'move',value:'0/1 used',period:'This round',availability:'Not available now'});
  r.controller.dispose();
 
  const fork = await openCard(view);
@@ -146,8 +151,8 @@ test('verified round usage survives voting and follows the retained ledger acros
  fork.push(retained);
  fork.controller.openPanel('card');
  const retainedRows = Object.fromEntries(cardResourceDetails(fork.read()).map(line=>[line.kind,line]));
- assert.equal(retainedRows['role-action'].value,'Unused');
- assert.equal(retainedRows.move.value,'Used');
+ assert.equal(retainedRows['role-action'].value,'0/1 used');
+ assert.equal(retainedRows.move.value,'1/1 used');
  assert.equal(retainedRows.injections.value,'2');
  fork.controller.dispose();
 });
@@ -160,7 +165,7 @@ test('the final Code does not make the round allowance available and Promise quo
  const line = kind => cardResourceDetails(r.read()).find(row=>row.kind===kind);
  assert.equal(r.read().privateArea.offers[0].type,'SUBMIT_CODE');
  assert.equal(line('role-action').availability,'Not available now');
- assert.equal(line('role-action').value,'Unused');
+ assert.equal(line('role-action').value,'0/1 used');
  assert.deepEqual(line('promises'),{kind:'promises',value:'Given 0/1 · Received 0/1',period:'This match',availability:null});
  const restored = structuredClone(view);
  restored.viewRevision++;

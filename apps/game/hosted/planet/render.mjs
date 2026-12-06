@@ -160,10 +160,11 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  const begin=type=>{more=false;calm();controller.begin(type,{manualCode:type==='SUBMIT_CODE'});};
  const dismiss=()=>{more=false;listOpen=false;calm();controller.dismiss();};
  const openFoodTasks=()=>{dismiss();food?.openTasks();};
+ const foodTaskFor=current=>supportsFoodTaskTile?foodTaskTile(current,!!food,!blurred&&food?.canOpenTasks(current)===true):null;
  // Every tap that chooses goes through Actions' handlers: they keep this phone's pick (the model has none at the
  // check, A2) and replay a move's room and position (actions-input.mjs actionsHandlers).
  const actions=actionsHandlers({model:()=>controller.getModel(),begin,choose:value=>controller.choose(value),confirm:()=>controller.confirm(),dismiss,openPanel,
-  openFoodTask:()=>{if(supportsFoodTaskTile&&!blurred&&food?.canOpenTasks())openFoodTasks();},
+  openFoodTask:openFoodTasks,foodTaskFor,
   hold:pick=>{flow=holdActionsPick(flow,controller.getModel(),pick);},focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  // The Panels tab's rows open the game's own panels, as its buttons did (panels-input.mjs panelsHandlers).
  const panelTaps=panelsHandlers({openPanel:panel=>openPanel(panel,true),focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
@@ -367,8 +368,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  function syncSheetPart(status){
   const selected=privatePart??decision;
   const decided=selected?.frame.id===shellFrame?.id?selected:null;
-  const task=supportsFoodTaskTile?foodTaskTile(model,!!food):null;
-  const want=decided??actionsPart(model,{frame:shellFrame,flow,reducedMotion:reduced(),foodTask:task})??panelsPart(model,{frame:shellFrame,status,reducedMotion:reduced()})
+  const want=decided??actionsPart(model,{frame:shellFrame,flow,reducedMotion:reduced(),foodTask:foodTaskFor(model)})??panelsPart(model,{frame:shellFrame,status,reducedMotion:reduced()})
    ??promisesPart(model,{frame:shellFrame,flow:promises,status,reducedMotion:reduced()})
    ??windowsPart(model,{frame:shellFrame,flow:windows,status,reducedMotion:reduced()}),host=shell.sheetBody;
   if(part&&(!want||!host||part.name!==want.name||part.key!==want.key||part.host!==host))closeSheetPart();
@@ -787,6 +787,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  const stop=controller.subscribe(render);
  return {get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
   foodSurface(next){if(JSON.stringify(next)===JSON.stringify(foodSurface))return;foodSurface=next;uiKey=null;if(model)render(controller.getModel());},
+  foodTaskChanged(){if(!disposed&&shellFrame?.kind==='actions')syncSheetPart(shellStatus(model,{food:foodSurface}));},
   navigate(next){calm();if(next==='switch'){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;controller.dismiss();}else controller.openPanel(next);},
   terminalChanged:paintCurrent,
   settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},

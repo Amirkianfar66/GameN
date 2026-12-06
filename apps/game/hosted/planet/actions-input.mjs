@@ -50,10 +50,16 @@ const isSeat=value=>/^seat-[1-9]$/.test(String(value));
 const player=model=>model.surface==='player'&&!model.concealed;
 export const supportsFoodTaskTile=Object.hasOwn(ACTIONS_DEFAULTS,'foodTask');
 
+export function foodTaskViewReady(model,food) {
+ const view=food.view;
+ return food.visible&&food.fresh&&!!view&&!view.participantTask&&view.matchId===model.matchId
+  &&view.seatId===model.ownSeatId&&view.round===model.round&&view.phaseId===model.phase?.id;
+}
+
 /** Navigation into the own-seat Food view. Its controller checks each Food offer separately. */
-export function foodTaskTile(model,connected) {
+export function foodTaskTile(model,connected,ready) {
  if(!connected||!player(model)||!model.ownSeatId||!model.food||model.result)return null;
- const enabled=model.connection==='live'&&model.phase?.trusted===true&&!model.phase.expired&&!model.dark
+ const enabled=ready&&model.connection==='live'&&model.phase?.trusted===true&&!model.phase.expired&&!model.dark
   &&!model.recovery&&!model.action;
  return {enabled,reason:enabled?null:'Not available now'};
 }
@@ -407,7 +413,7 @@ export function actionsHeard(model,{frame=null,flow=null}={}){
  * other than the one chosen starts the move again from the rooms. The Disabler's position is fixed with one tap,
  * as sheet 30 draws it: choose, then confirm, which checks the offer before it sends.
  */
-export function actionsHandlers({model,begin,choose,confirm,dismiss,openPanel,hold,openFoodTask=null,focusReturn=null,live=()=>true}){
+export function actionsHandlers({model,begin,choose,confirm,dismiss,openPanel,hold,openFoodTask=null,foodTaskFor=()=>null,focusReturn=null,live=()=>true}){
  const when=run=>(...args)=>{if(live())run(...args);};
  const pick=value=>{
   const action=model().action;
@@ -432,7 +438,7 @@ export function actionsHandlers({model,begin,choose,confirm,dismiss,openPanel,ho
    if(action?.type!=='MOVE'){openPanel('actions');return;}
    if(action.step==='targets'&&action.choices.some(choice=>choice.value===own))choose(own);
   }),
-  onFoodTask:when(()=>{const current=model();if(openFoodTask&&current.panel==='actions'&&foodTaskTile(current,true)?.enabled)openFoodTask();}),
+  onFoodTask:when(()=>{const current=model();if(current.panel==='actions'&&foodTaskFor(current)?.enabled)openFoodTask?.();}),
   onPick:when(seat=>pick(String(seat))),
   onFocusReturn:when(detail=>focusReturn?.(detail)),
   choose:when(value=>pick(String(value))),

@@ -213,7 +213,7 @@ export async function mountPlanetApp(root,{connection,matchId,entry=null,allowSy
     // The shell's Retry reads the session again at once, as the lobby's Reconnect does.
     matchSettings=createMatchSettings({session,preferences,game,win,rerender:()=>renderer?.settingsChanged()});
     renderer=mountPlanetRenderer(gameRoot,game,{music,cinematics:planetHasLibraryArt(model.versions)?PLANET_LIBRARY_MEDIA:[],returnToLobby:{activate:returnToLobby,enabled:canReturnToLobby},reconnect:()=>void session.refresh(),
-     food:planetHasFood(model.versions)?{canOpenTasks:()=>food?.canOpenTasks()===true,openTasks:()=>food?.openTasks()}:null,
+     food:planetHasFood(model.versions)?{canOpenTasks:current=>food?.canOpenTasks(current)===true,openTasks:()=>food?.openTasks()}:null,
      // BEGIN pre-game connection (part 8): today's controls and host buttons leave the match's Settings.
      settings:parent=>{matchSettings?.settings(parent);music?.mountControl(parent);},hostSheet:matchSettings?.hostSheet});
      // END pre-game connection

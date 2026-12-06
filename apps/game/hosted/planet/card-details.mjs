@@ -22,7 +22,7 @@ export function cardPromiseHistory(model) {
   const seat = seatNumber(partnerId), identity = model.identities.find(person => person.seatId === partnerId);
   const outcome = promise.offerStatus === 'accepted' ? promise.status
    : promise.offerStatus === 'declined' ? 'Declined'
-   : promise.offerStatus === 'expired' ? 'Expired' : 'Pending';
+   : promise.offerStatus === 'expired' ? 'Expired' : 'Offered';
   rows.push({
    id: promise.id,
    direction: given ? 'given' : 'received',
@@ -38,7 +38,7 @@ export function cardResourceDetails(model) {
  const {resources, abilities, promiseQuota} = model.privateArea ?? {};
  if (resources?.roundRoleActionAvailable === undefined || resources.movementAvailable === undefined) return null;
  const usage = (kind, spent, available) => ({
-  kind, value: spent ? 'Used' : 'Unused', period: 'This round',
+  kind, value: `${Number(spent)}/1 used`, period: 'This round',
   availability: available ? 'Available' : 'Not available now',
  });
  const lines = [
