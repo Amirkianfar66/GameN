@@ -1,4 +1,5 @@
 // mothership:dev-only
+globalThis[Symbol.for('mothership:dev-only')]=true;
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
