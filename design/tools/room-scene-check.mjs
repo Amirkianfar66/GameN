@@ -36,7 +36,9 @@ const REVIEW = join(COMPONENT, 'review');
 // 0.7.0: and a 20:9 Android phone (the Lead, 30 November 2026), taller for its width than a painted plate.
 // And the owner's own iPhone, 402 x 742, one of the beta's three (the owner's direction, 2 December 2026).
 const SIZES = { '402x742': [402, 742], '390x844': [390, 844], '430x932': [430, 932], '412x915': [412, 915] };
-const STATES = ['lit', 'own', 'targets', 'moves', 'dark', 'cold', 'stale', 'concealed', 'reduced', 'unavailable', 'today', 'painted', 'painted-dark', 'painted-offer'];
+const STATES = ['lit', 'own', 'targets', 'moves', 'dark', 'cold', 'stale', 'concealed', 'reduced', 'unavailable', 'today', 'painted', 'painted-dark', 'painted-offer',
+  // 0.8.0: Room A painted, from the same release.
+  'painted-a', 'painted-a-d', 'painted-a-set', 'painted-a-dark', 'painted-a-concealed', 'painted-a-offer'];
 // The moment of the voyage the captures hold, as the pack's sheet 55 does (2:10).
 const AT = 130;
 
@@ -139,10 +141,14 @@ try {
       // A painted view's people are their own module's (0.7.0): the preview mounts none, so its tags stand for them.
       const painted = state.startsWith('painted');
       const people = !['dark', 'cold', 'concealed', 'unavailable'].includes(state) && !painted;
+      // 0.8.0: Room A's view B (the player's own, at A2) and view D (asked for) show the round window's sky; view A (a
+      // viewer with no place in the room) has no window.
       const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && (!people || seen.figures > 0)
-        && (state !== 'painted' || (seen.tags > 0 && seen.places > 0 && seen.skies > 0 && seen.away > 0))
-        && (state !== 'painted-dark' || seen.away === 0) && (state !== 'painted-offer' || seen.awayOffered > 0)
-        && (state === 'concealed' || state === 'unavailable' || art.length > 0);
+        && (!['painted', 'painted-a', 'painted-a-d'].includes(state) || (seen.tags > 0 && seen.places > 0 && seen.skies > 0 && seen.away > 0))
+        && (state !== 'painted-a-set' || (seen.tags > 0 && seen.places > 0 && seen.skies === 0 && seen.away > 0))
+        && (!['painted-dark', 'painted-a-dark'].includes(state) || seen.away === 0) && (!['painted-offer', 'painted-a-offer'].includes(state) || seen.awayOffered > 0)
+        && (state !== 'painted-a-concealed' || seen.tags + seen.figures + seen.places === 0)
+        && (['concealed', 'unavailable', 'painted-a-concealed'].includes(state) || art.length > 0);
       if (!ok) failed += 1;
       results[`${sizeKey}/${state}`] = { file: file.slice(REPO.length + 1), sha256: sha256(bytes), ok, ...seen, art, problems };
       await page.close();

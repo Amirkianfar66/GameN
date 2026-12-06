@@ -21,9 +21,9 @@ export const REACH = 200;
 
 /**
  * The room-art releases framed wider than the filled view, and how much: the owner's "a fifth wider". A match on the
- * painted rooms' release (room-views-1.0.0, 0.7.0) draws its other rooms from the approved pictures, framed the same.
+ * painted rooms' release (0.8.0: room-views-1.1.0, Rooms A and B) draws its other rooms from the approved pictures, framed the same.
  */
-export const WIDER = Object.freeze({ [ROOM_ART_RELEASE]: 0.8, 'room-views-1.0.0': 0.8 });
+export const WIDER = Object.freeze({ [ROOM_ART_RELEASE]: 0.8, 'room-views-1.1.0': 0.8 });
 
 /** The view's zoom for a match's room art: below 1 when its release is framed wider, else 1 (the pack's framing). */
 export const zoomFor = roomArt => WIDER[roomArt] ?? 1;

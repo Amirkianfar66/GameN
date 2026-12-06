@@ -16,6 +16,7 @@ import { ROOM_NAMES, mountRoomScene } from '../room-scene.mjs';
 import { SKY_EPOCH } from '../ambient.mjs';
 import { ROOM_ART, ROOM_ART_RELEASE } from '../room-art.mjs';
 import { ROOM_EXTENSION } from '../room-extension.mjs';
+import { ROOM_VIEWS_ROOM_A } from '../room-views-room-a.mjs';
 import { ROOM_VIEWS_RELEASE, ROOM_VIEWS_ROOM_B } from '../room-views-room-b.mjs';
 import { FIXTURE_LABEL, ROOM_FIXTURES, SELF, board } from '../../../prototype/fixtures.mjs';
 import { runRoomSceneProbe } from './probe.mjs';
@@ -42,13 +43,15 @@ for (const ext of Object.values(ROOM_EXTENSION)) {
   }
 }
 
-// 0.7.0: the painted rooms' release candidate (room-views-1.0.0), its web copies on the properties its bundle will
-// define (room-views-room-b.mjs). Every picture is AI-generated.
-for (const view of Object.values(ROOM_VIEWS_ROOM_B.views)) {
-  for (const { property, file } of view.pictures) {
-    // One path segment for each part, so the bundler finds every copy (room-b/<view>/<picture>.webp).
-    const [, letter, name] = file.split('/');
-    document.documentElement.style.setProperty(property, `url("${new URL(`../../../../room-views/release/room-views-1.0.0/room-b/${letter}/${name}`, import.meta.url).href}")`);
+// 0.7.0: the painted rooms' release candidate (0.8.0: room-views-1.1.0, Rooms A and B), its web copies on the properties
+// its bundle will define (room-views-room-a.mjs, room-views-room-b.mjs). Every picture is AI-generated.
+for (const painted of [ROOM_VIEWS_ROOM_A, ROOM_VIEWS_ROOM_B]) {
+  for (const view of Object.values(painted.views)) {
+    for (const { property, file } of view.pictures) {
+      // One path segment for each part, so the bundler finds every copy (<room>/<view>/<picture>.webp).
+      const [room, letter, name] = file.split('/');
+      document.documentElement.style.setProperty(property, `url("${new URL(`../../../../room-views/release/room-views-1.1.0/${room}/${letter}/${name}`, import.meta.url).href}")`);
+    }
   }
 }
 
@@ -83,6 +86,8 @@ const base = Object.freeze({ room: 'room-b', roster: 9, people: roomB, self: SEL
   control: { id: 'windows', label: 'Windows · 2', icon: 'window' }, versions, clock,
   // A match on the approved room pictures: the owner's "a fifth wider", with the room's extension.
   roomArt: ROOM_ART_RELEASE });
+// 0.8.0: Room A on the painted rooms' release, with its own four and no control of its own.
+const baseA = Object.freeze({ ...base, room: 'room-a', people: roomA, active: ROOM_FIXTURES['room-a'].active, control: null, roomArt: ROOM_VIEWS_RELEASE });
 
 /** Each state Frontend checks before the first connection (#222), and a few more of sheet 21's. */
 export const PREVIEW_STATES = Object.freeze({
@@ -102,6 +107,14 @@ export const PREVIEW_STATES = Object.freeze({
   'painted-dark': { caption: 'Painted view · lights out, held', input: { ...base, roomArt: ROOM_VIEWS_RELEASE }, then: { lighting: 'dark', hold: 'blackout-1', control: null } },
   // 0.7.0: someone out of view offered and picked: the chip on the right edge is how they are picked.
   'painted-offer': { caption: 'Painted view · targets offered, the one out of view picked', input: { ...base, roomArt: ROOM_VIEWS_RELEASE, active: SELF, control: null, targets: { seats: [3, 6, 8], picked: [6] } } },
+  // 0.8.0: Room A painted. Its fixtures' four are players 1, 4, 7 and 9 at A1 to A4; this player (4) is at A2 and sees
+  // view B, the round window's. Its people come with the people's module 0.2.0: until then its slots stay empty.
+  'painted-a': { caption: 'Room A painted · from your place, A2 (view B)', input: baseA },
+  'painted-a-d': { caption: 'Room A painted · view D asked for', input: { ...baseA, view: 'D' } },
+  'painted-a-set': { caption: 'Room A painted · a viewer with no place in the room (view A)', input: { ...baseA, self: null } },
+  'painted-a-dark': { caption: 'Room A painted · lights out, held', input: baseA, then: { lighting: 'dark', hold: 'blackout-1' } },
+  'painted-a-concealed': { caption: 'Room A painted · concealed', input: { ...baseA, status: 'concealed' } },
+  'painted-a-offer': { caption: 'Room A painted · targets offered, the one out of view picked', input: { ...baseA, active: SELF, targets: { seats: [1, 7, 9], picked: [7] } } },
 });
 
 const intents = [];

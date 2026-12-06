@@ -1,5 +1,5 @@
-// Runtime source of the room scene's painted path (0.7.0): the painted rooms (room-views-1.0.0), one view from each
-// player's place, Room B first. The owner approved the painted rooms for the game's room view on 30 November 2026
+// Runtime source of the room scene's painted path (0.7.0): the painted rooms (0.8.0: room-views-1.1.0, Rooms A and B), one
+// view from each player's place, Room B first. The owner approved the painted rooms for the game's room view on 30 November 2026
 // (recorded on #280); Room B's five views are the page the owner accepted on 18 November.
 //
 // A view is a painted plate and the bands lifted from it, drawn far to near with the people between them
@@ -17,23 +17,37 @@
 // (lighting.mjs: every colour to the ink-to-steel ramp by the root of its luminance, with a trace of its hue), the
 // voyage dimmed by the night rule's space mix, and nobody drawn.
 //
+// 0.8.0: Room A joins, from the same release (room-views-1.1.0, Rooms A and B; Room B's copies are 1.0.0's byte for
+// byte), at Room B's scope: its five views from the players' places A1 to A5, its people in their slots, lights out,
+// concealment, reduced motion and a remount. Room A's round window (views B and D) shows the sky as the owner's page of
+// 28 November drew it: Room A's own window layer of the voyage (its glass circle, the planet's limb, Room A's clock),
+// stretched along the opening's fitted ellipse onto that ellipse and grown to cover the whole opening, then cut to the
+// plate's own black by the opening's mask.
+//
 // It never shows a game fact, takes no taps and loads nothing itself: every picture comes through the CSS property its
 // art bundle defines. Every picture is AI-generated (cut from the image tool's room pictures).
 
 import { NIGHT } from '../../../../apps/game/hosted/board-v2-drawing/lighting.mjs';
 import { AMBIENT_ROOMS, SKY, WINDOW_DELAY, ambientLayer, windowCrossings } from './ambient.mjs';
+import { ROOM_VIEWS_ROOM_A } from './room-views-room-a.mjs';
 import { ROOM_VIEWS_RELEASE, ROOM_VIEWS_ROOM_B } from './room-views-room-b.mjs';
 
+// One release draws both rooms (0.8.0): the two rooms' view data must come from it.
+if (ROOM_VIEWS_ROOM_A.release !== ROOM_VIEWS_RELEASE || ROOM_VIEWS_ROOM_B.release !== ROOM_VIEWS_RELEASE) {
+  throw new Error(`painted rooms: Room A's views are from ${ROOM_VIEWS_ROOM_A.release} and Room B's from ${ROOM_VIEWS_ROOM_B.release}, not one release`);
+}
 export const PAINTED_RELEASE = ROOM_VIEWS_RELEASE;
 /** The painted rooms, by room. */
-export const PAINTED_ROOMS = Object.freeze({ 'room-b': ROOM_VIEWS_ROOM_B });
-/** Which view a place's own eyes see: Room B's places B1 to B5 are views A to E. */
-export const VIEW_OF_PLACE = Object.freeze({ 'room-b': Object.freeze({ B1: 'A', B2: 'B', B3: 'C', B4: 'D', B5: 'E' }) });
+export const PAINTED_ROOMS = Object.freeze({ 'room-a': ROOM_VIEWS_ROOM_A, 'room-b': ROOM_VIEWS_ROOM_B });
+/** Which view a place's own eyes see, from each view's `from`: Room A's places A1 to A5 and Room B's B1 to B5 are views A to E. */
+export const VIEW_OF_PLACE = Object.freeze(Object.fromEntries(Object.entries(PAINTED_ROOMS).map(([room, r]) =>
+  [room, Object.freeze(Object.fromEntries(Object.entries(r.views).map(([letter, v]) => [v.from, letter])))])));
 /**
- * The view a viewer with no place in the room is shown: a shared display, or a phone whose player is elsewhere. The
- * owner's call (the display's view): until it is made, Mira's place, view A, the one the owner saw first.
+ * The view a viewer with no place in the room is shown: a shared display, or a phone whose player is elsewhere. View A
+ * in each room: in Room B, Mira's place, the one the owner saw first, until the owner's call on the display's view; in
+ * Room A, the owner's rule (6 December 2026, about 17:33 UTC, recorded on #280; room-views-room-a.mjs `setView`).
  */
-export const SET_VIEW = Object.freeze({ 'room-b': 'A' });
+export const SET_VIEW = Object.freeze({ 'room-a': ROOM_VIEWS_ROOM_A.setView, 'room-b': 'A' });
 
 /** The painted view a scene draws, or null when this match's art has none for the room (then today's pictures). */
 export function paintedView(room, roomArt, view) {
@@ -41,6 +55,9 @@ export function paintedView(room, roomArt, view) {
   const painted = PAINTED_ROOMS[room];
   return painted?.views[view] ?? null;
 }
+
+/** 0.8.0: Room A's round window as its own window layer draws it (ambient.mjs ROOM_A): the glass circle the stretch starts from. */
+const ROOM_A_GLASS = AMBIENT_ROOMS['room-a'].windows[0];
 
 /** A sky unit, in the plate's pixels: the accepted page's 1300 / 3 units across a stage (the people's skylight.mjs). */
 const SKY_UNITS_ACROSS = 1300 / 3;
@@ -123,15 +140,38 @@ function voyageFor(base, b, low, homeWorld) {
 const clearOfEachOther = (a, b) => Math.ceil(Math.max(...SKY.flybys.map(fb => (a.w / 2 + b.w / 2 + 2 * fb.half) / fb.speed)));
 
 /**
+ * 0.8.0: Room A's round window as the owner's page of 28 November drew it: Room A's own window layer (ROOM_A_GLASS, at
+ * its own pixels) stretched along the opening's fitted ellipse onto that ellipse, a stretch alone so the sky stays
+ * upright, and grown by `grow` to cover every point of the opening's outline. `box` is the opening's mask on the stage,
+ * where the sky is drawn; `stretch` the CSS matrix that takes the layer's pixels into that box. Null if it does not show.
+ */
+export function stretchedOpening(name, o, view, frame, { width, height }) {
+  const mask = view.pictures.find(p => p.id === o.mask);
+  if (!mask) return null;
+  const at = ([x, y]) => [frame.tx + x * frame.k, frame.ty + y * frame.k];
+  const [x0, y0] = at([mask.box[0], mask.box[1]]), [x1, y1] = at([mask.box[2], mask.box[3]]);
+  const box = [Math.max(0, Math.floor(x0)), Math.max(0, Math.floor(y0)), Math.min(width, Math.ceil(x1)), Math.min(height, Math.ceil(y1))];
+  if (box[2] <= box[0] || box[3] <= box[1]) return null;
+  const th = (o.ellipse.rotationDeg * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th);
+  const a = (o.ellipse.semiAxes[0] * frame.k * o.grow) / ROOM_A_GLASS.r, b = (o.ellipse.semiAxes[1] * frame.k * o.grow) / ROOM_A_GLASS.r;
+  const m = [a * c * c + b * s * s, (a - b) * s * c, (a - b) * s * c, a * s * s + b * c * c];
+  const [cx, cy] = at(o.ellipse.centre);
+  const stretch = [...m, cx - box[0] - (m[0] * ROOM_A_GLASS.cx + m[2] * ROOM_A_GLASS.cy), cy - box[1] - (m[1] * ROOM_A_GLASS.cx + m[3] * ROOM_A_GLASS.cy)];
+  return { name, box, homeWorld: false, mask: o.mask, stretch };
+}
+
+/**
  * The openings' sky on this stage: for each opening that shows, its glass cut to the stage, the voyage drawn there
  * (ambientLayer's windows option), and the opening's mask to lay over it. The skylight has the home world; a wall window
- * has none and runs `ahead` seconds before it. Null for an opening that does not show.
+ * has none and runs `ahead` seconds before it. Null for an opening that does not show. An opening with a fitted
+ * `ellipse` (Room A's round window, 0.8.0) is drawn as its own room's window layer, stretched (stretchedOpening).
  */
 export function paintedSkies(view, frame, { width, height }) {
   const base = AMBIENT_ROOMS['room-b'].windows[0].voyage;
   const unit = width / SKY_UNITS_ACROSS;
   const out = [];
   for (const [name, o] of Object.entries(view.glass)) {
+    if (o.ellipse) { const s = stretchedOpening(name, o, view, frame, { width, height }); if (s) out.push(s); continue; }
     const onStage = o.glass.map(([x, y]) => [frame.tx + x * frame.k, frame.ty + y * frame.k]);
     const shows = cutTo(onStage, [0, 0, width, height]);
     if (shows.length < 3) continue;
@@ -145,7 +185,7 @@ export function paintedSkies(view, frame, { width, height }) {
         voyage: voyageFor(base, b, [lowest[0] / unit, lowest[1] / unit], homeWorld), delay: WINDOW_DELAY['room-b'] } });
   }
   const sky = out.find(s => s.homeWorld);
-  for (const s of out) s.ahead = s.homeWorld || !sky ? 0 : clearOfEachOther(sky.units, s.units);
+  for (const s of out) s.ahead = s.homeWorld || !sky || s.stretch ? 0 : clearOfEachOther(sky.units, s.units);
   return { unit, openings: out };
 }
 
@@ -166,13 +206,30 @@ export function nightFilterMarkup(id) {
   </filter>`;
 }
 
-/** How a slot is named in the order: a place's body ('B2') or what is drawn in front of the bands that cover it ('B2 front'). */
-export const slotOf = entry => { const m = /^(B\d)( front)?$/.exec(entry); return m ? { place: m[1], part: m[2] ? 'front' : 'body' } : null; };
+/**
+ * How a slot is named in the order: a place's body ('B2', 0.8.0 'A2' too) or what is drawn in front of the bands that
+ * cover it ('B2 front'). Room A's order names its front parts by their pictures ('front-Atlas-crates'), drawn as bands.
+ */
+export const slotOf = entry => { const m = /^([AB]\d)( front)?$/.exec(entry); return m ? { place: m[1], part: m[2] ? 'front' : 'body' } : null; };
 
 /** The z-index of the order's i-th entry: 10 apart, over the plate (1), the sky (2), the screen (3) and the extension bands (4). */
 export const ORDER_Z = i => 10 + 10 * i;
 /** 0.7.1: the z-index of every place's floor slot (a person's shadow): over the plate, the sky and the extension bands, under every band. */
 export const FLOOR_Z = 5;
+
+/**
+ * 0.8.0: a room's own window layer alone (Room A's), as the owner's page of 28 November drew it: the room's ambient layer
+ * at its own pixels, keeping only its defs, the window's keyframes and the window's glass (the monitors, consoles, keys
+ * and lights belong to the room's older pictures). Null if the layer is not as expected.
+ */
+function roomWindowLayer(room, dark) {
+  const svg = ambientLayer(room, { tx: 0, ty: 0, k: 1 }, { dark });
+  const glass = svg ? [...svg.children].find(n => n.localName === 'g' && /-glass0\)$/.test(n.getAttribute('clip-path') ?? '')) : null;
+  const keyframes = glass?.previousElementSibling, defs = svg ? [...svg.children].find(n => n.localName === 'defs') : null;
+  if (!glass || !defs || keyframes?.localName !== 'style') return null;
+  for (const node of [...svg.children]) if (node !== defs && node !== keyframes && node !== glass) node.remove();
+  return svg;
+}
 
 /**
  * The painted view's pictures, sky and slots, built in `layers` (the scene's own container) for a frame and a stage.
@@ -215,9 +272,10 @@ export function mountPainted(doc, layers, { room, view, frame, size, dark, id })
   const skies = [];
   const { unit, openings } = paintedSkies(view, frame, size);
   for (const o of openings) {
-    const svg = ambientLayer(room, { tx: -o.box[0], ty: -o.box[1], k: unit }, { dark, windows: [o.window] });
+    const svg = o.stretch ? roomWindowLayer(room, dark) : ambientLayer(room, { tx: -o.box[0], ty: -o.box[1], k: unit }, { dark, windows: [o.window] });
     if (!svg) continue;
     svg.style.zIndex = 'auto';
+    if (o.stretch) Object.assign(svg.style, { left: '0px', top: '0px', transformOrigin: '0 0', transform: `matrix(${o.stretch.map(n => Number(n.toFixed(5))).join(', ')})` });
     svg.dataset.ahead = String(o.ahead);
     const holder = el('div', 'ms-rs-sky');
     holder.dataset.opening = o.name;

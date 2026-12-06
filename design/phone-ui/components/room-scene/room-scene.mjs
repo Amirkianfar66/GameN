@@ -38,7 +38,13 @@ import { REACH, extensionLayer, zoomFor } from './room-extension.mjs';
 // imports it as it is and drives it (roomPeopleInput and roomPeopleUpdate below).
 import { mountRoomPeople } from '../room-people/room-people.mjs';
 
-export const ROOM_SCENE_VERSION = 'room-scene-0.7.1';
+export const ROOM_SCENE_VERSION = 'room-scene-0.8.0';
+/**
+ * 0.8.0: the rooms whose people the people's module draws in the painted views: Room B's (room-people 0.1.0). Room A's
+ * people come with the module's 0.2.0; until then Room A's painted views give the module nothing (no slots, no view, no
+ * places, nobody), and the tags, chips and press squares there are the scene's own, as in every room.
+ */
+export const PEOPLE_ROOMS = Object.freeze(['room-b']);
 export const ROOM_NAMES = Object.freeze({ 'command-room': 'Command Room', 'room-a': 'Room A', 'room-b': 'Room B', hospital: 'Hospital', jail: 'Jail' });
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const [bx, by, box] = FRAME.box;
@@ -76,7 +82,7 @@ export const ROOM_SCENE_DEFAULTS = Object.freeze({
   // null for none. Seats, as in `people`.
   blocked: null,
   // 0.7.0: which painted view of the room to draw ('A' to 'E'), on a match whose room art is the painted rooms'
-  // (room-views-1.0.0). null: the view from this viewer's own place in the room, or the room's set view (a shared
+  // (0.8.0: room-views-1.1.0, Rooms A and B). null: the view from this viewer's own place in the room, or the room's set view (a shared
   // display, a viewer elsewhere). The view is geometry and art only; who is drawn in it is `people`'s.
   view: null,
 });
@@ -411,9 +417,9 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
    * when the lit room first shows a painted view. The scene's own suspend() and resume() follow its update().
    */
   function driveCrew() {
-    const letter = viewOfFrame(frame);
+    const letter = PEOPLE_ROOMS.includes(state.room) ? viewOfFrame(frame) : null;
     const view = letter ? paintedView(state.room, PAINTED_RELEASE, letter) : null;
-    const wanted = roomPeopleInput(state, { slots: placeSlots, frame, view: letter, places: view?.places ?? null, deviceReduced: deviceReducedNow() });
+    const wanted = roomPeopleInput(state, { slots: letter ? placeSlots : null, frame, view: letter, places: view?.places ?? null, deviceReduced: deviceReducedNow() });
     if (!crew) {
       if (!wanted.slots) return;
       crew = mountRoomPeople(wanted);
