@@ -132,5 +132,42 @@ export async function runRoomPeopleProbe() {
   scene.dispose();
   check('down', 'all gone', layers().length === 0 && !host.childElementCount);
   host.remove();
+
+  // Room A (0.2.0): the module in plain slots, with view A's places from Room A's own cameras, in the 390 × 653 stage's
+  // pixels (frame k 1). Room A's plates are the room scene's (0.8.0), so this checks the module, not the picture.
+  const { cameraOf } = await import('../room-a-views/camera.mjs');
+  const { ROOM_A_VIEWS } = await import('../room-a-views/views.mjs');
+  const hostA = document.createElement('div');
+  Object.assign(hostA.style, { position: 'relative', width: '390px', height: '653px' });
+  document.body.append(hostA);
+  const castA = { A2: 'c8', A3: 'c9', A5: 'c3' }, camA = cameraOf('A');
+  const placesA = Object.fromEntries(Object.entries(castA).map(([place, id]) => {
+    const { feet, unit } = camA.feetOn('390x844', ROOM_A_VIEWS.A.stations[id].spot);
+    return [place, { pose: 'p', feet, unit }];
+  }));
+  const slotsA = new Map(Object.keys(castA).map(place => {
+    const slot = {};
+    for (const part of ['floor', 'body', 'front']) { const el = document.createElement('div'); Object.assign(el.style, { position: 'absolute', inset: '0' }); el.dataset.place = place; el.dataset.part = part; hostA.append(el); slot[part] = el; }
+    return [place, slot];
+  }));
+  const layersA = () => [...hostA.querySelectorAll('svg[data-rb-layer]')];
+  const whoA = () => [...new Set(layersA().map(svg => svg.getAttribute('data-rb-person')))].sort().join(',');
+  const headsA = () => layersA().flatMap(svg => [...svg.querySelectorAll('[data-crew-head]')].map(g => g.getAttribute('transform'))).join('|');
+  const snapA = () => layersA().map(svg => `${svg.getAttribute('data-rb-person')}:${svg.getAttribute('data-rb-layer')}:${svg.style.left}:${svg.innerHTML}`).join('\n');
+  const peopleA = Object.entries(castA).map(([place, character], i) => ({ seat: i + 1, character, place, health: 'Healthy' }));
+  const a = mountRoomPeople({ room: 'room-a', slots: slotsA, frame: { k: 1, tx: 0, ty: 0 }, view: 'A', places: placesA, people: peopleA, clock: live });
+  await frames();
+  check('room-a', 'view A\'s three, in their slots', whoA() === 'c3,c8,c9' && layersA().every(svg => [...slotsA.values()].some(s => s.body === svg.parentElement || s.front === svg.parentElement || s.floor === svg.parentElement)), whoA());
+  const ha = headsA(); await wait(700);
+  check('room-a', systemReduced ? 'the device\'s Reduce motion: held' : 'runs on the clock', moves(ha, headsA()));
+  a.update({ clock: fixed }); a.suspend(); const sa = snapA(); await wait(400);
+  check('room-a', 'suspend(): frozen, nothing taken down', snapA() === sa && layersA().length > 0);
+  a.update({ people: peopleA.map(q => (q.place === 'A5' ? { ...q, character: 'c2' } : q)) }); a.resume(); a.suspend(); await fades();
+  check('room-a', 'another character at a place, in the place\'s pose', whoA() === 'c2,c8,c9', whoA());
+  a.update({ room: 'room-b' }); await fades();
+  check('room-a', 'a change of room keeps nothing of the last one', layersA().length === 0);
+  a.dispose();
+  check('room-a', 'dispose(): nothing left', layersA().length === 0);
+  hostA.remove();
   return { systemReduced, passed: results.filter(r => r.ok).length, failed: results.filter(r => !r.ok).length, results };
 }

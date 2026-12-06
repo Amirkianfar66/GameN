@@ -2,7 +2,7 @@
 
 `room-people-0.2.0` draws the crew at a painted room's places, inside the room scene's own slots. It is the accepted Room B people: the page "Room B · all five views", version `1795033977-0ba3`, which the owner accepted on 18 November 2026. That page is kept on #335 under `design/room-views/people/room-b/`. The room scene imports this component and drives it, so Frontend passes nothing new.
 
-0.2.0 adds the reach, `roomPeopleReach`, for Rooms A and B. Room A's people at their places come in this version's next commits. Room B's drawing is 0.1.0's, unchanged.
+0.2.0 adds Room A and the reach. Room A's people stand at their places in its five views, with `room: 'room-a'`: views A and D as the Lead accepted them on #403, and views B, C and E held (breathing and blinking), as the Lead's review sheet of 6 December 2026 draws them. `roomPeopleReach` says where the module paints, for Rooms A and B. Room B's drawing is 0.1.0's, unchanged.
 
 - Source: [`design/phone-ui/components/room-people/`](../../../design/phone-ui/components/room-people/)
 - Its test: [`packages/design-tokens/test/room-people.test.mjs`](../../../packages/design-tokens/test/room-people.test.mjs)
@@ -19,6 +19,15 @@ The Lead accepted the plan at 15:35, with the head rule, the first version's sco
 - **Health.** Someone eliminated is not drawn, and the scene's tag reads "· Out". Someone injured keeps the standing pose, and the tag reads "· Injured". Painted down and injured poses come right after this version.
 - **Not in this version:** the visits and the walkers (they need the public turn ends and the capsule's state, a contract change), the capsule's moving parts, and anything only for larger text. Reviews are at 390 × 844 with Standard text.
 
+**Room A (0.2.0).** The owner made the B, C and E sheet Room A's last design review (via the Lead, 19:54 UTC). The Lead's rulings of 19:46 and 20:09 UTC:
+
+- **Atlas at the crates** half sits on the lower crate's front edge, about 10° back, the right ankle over the left, with the feet on the place's spot.
+- **Atlas's face** is turned as Room B's people's faces are (`headFlip`): from Atlas's right in B and C it looks the way he faces, and front-on in E.
+- **Echo in E** leans in, with the hands on the junction box under the lower breaker row, and on that row. E's cabinet is painted about 0.25 m further away than the plan has it.
+- **Lyra's wrench in B** has its jaw on the collar of the painted pipe, 0.1 m below the deck. The jaw below deck level is covered by the scene's part for the floor hatch in front of A5.
+- **Mira** keeps view A's checklist pose in C and E, and **Vega** the groundwork's seated pose and chair in B and C, as in D.
+- **The scene's parts in front of the people** are the Rooms builder's (#406). In view B, the crates' part in front of A4 is left out, because the person leaning there is the nearer one wherever they overlap (the Lead, 20:09).
+
 ## The reach (0.2.0)
 
 Agreed with the Rooms builder and the Lead on 6 December 2026 (the Lead at 18:31 and 18:36 UTC). The room scene keeps the columns of a front layer wherever a person can be drawn, and this says where.
@@ -26,12 +35,12 @@ Agreed with the Rooms builder and the Lead on 6 December 2026 (the Lead at 18:31
 - **The call.** `roomPeopleReach(room, view, place)`. The room is `'room-a'` or `'room-b'`, the view `'A'` to `'E'`, and the place `'A1'` to `'A5'` or `'B1'` to `'B5'`.
 - **It returns `null` where the view does not draw the place:** the viewer's own place, the place out of view, and anything it does not know.
 - **Otherwise it returns `{ version: 'room-people-0.2.0', box: [x0, y0, x1, y1] }`,** frozen, in the view's plate pixels (1024 × 1536): whole pixels, clipped to the plate.
-- **What the box holds.** The union, over all nine characters at the place, of every pixel the module paints there: the figure through its idle cycle, its floor shadow, and each drawn health state. Injured stands as Healthy, and someone eliminated is not drawn. It covers 390 × 844, 402 × 742 and 430 × 932.
+- **What the box holds.** The union, over all nine characters at the place, of every pixel the module paints there: the figure through its idle cycle (and its work, in Room A's views A and D), its floor shadow, and each drawn health state. Injured stands as Healthy, and someone eliminated is not drawn. It covers 390 × 844, 402 × 742 and 430 × 932.
 - **There is no brace in it.** A braced figure moves by the scene's `{ dx, dy }`. The scene adds its own allowance for that, `ceil(2 × camera.across ÷ 390)` plate pixels a side, then its 16 px.
 - **Room B's boxes are measured.** The reach tool mounts the module in a browser at the three phones, with the scene's own frame for each (`paintedFrame`). It puts each of the nine at each place in turn and samples the idle cycle at 16 moments of the ship's clock. Each layer is drawn again at 3 device pixels a CSS pixel, over a window wider than the layer, and every painted pixel is counted. A box is the measured union, outward to whole pixels and 2 px more, clipped to the plate.
-- **Room A's boxes are a bound until the module draws Room A.** Each is the place's layer square, with room below the feet for the floor shadow: 300 units across centred on the feet, 273 units above them and 110 below. Every figure is drawn in that square. The places are the Rooms builder's Room A scene files at #335's `670c6f12`, at each phone. Room A's drawing must stay inside these boxes.
-- **The same rule holds where the module draws Room B:** every measured Room B box is inside it.
-- **The record** is [`review/reach.json`](../../../design/phone-ui/components/room-people/review/reach.json): 163 of 163 checks, over 15,984 layers measured at the three phones, with no painted pixel at the edge of the window drawn. Injured's markup is Healthy's in every layer, and every measured box is inside its place's box at every phone.
+- **Room A is measured too (0.2.0),** the same way, with the places and frames of the Rooms builder's Room A scene files at #335's `670c6f12`, at each phone. Room A's people work in views A and D, with moments as short as 250 ms (Mira's arms on the way down, Echo's wire coming out). So Room A is sampled every 100 ms through its longest work cycle, Mira's 11.2 s: 113 moments. Room B keeps the 16 moments it was measured with.
+- **Room A's boxes are still the bound:** each place's layer square, with room below the feet for the floor shadow (300 units across centred on the feet, 273 units above them and 110 below). Every box measured in either room is inside its place's square. Room A's measured boxes replace the bound next.
+- **The record** is [`review/reach.json`](../../../design/phone-ui/components/room-people/review/reach.json): 186 of 186 checks, over 107,514 layers measured at the three phones (Room B 15,984, Room A 91,530), with no painted pixel at the edge of the window drawn. Each view is measured on a page of its own. Injured's markup is Healthy's in every layer, and every measured box is inside its place's box at every phone.
 - **The test** pins the boxes to the record and the record to this module file's sha256. Any change to the module needs the reach measured again, and the Rooms builder's guard fails if a box grows.
 
 The boxes, `x0, y0, x1, y1` in each view's plate pixels; — where the view does not draw the place:
@@ -46,7 +55,7 @@ The boxes, `x0, y0, x1, y1` in each view's plate pixels; — where the view does
 | D | 66, 675, 600, 1473 | — | 755, 673, 965, 1223 | — | 405, 687, 660, 1148 |
 | E | — | 289, 742, 473, 1065 | 47, 646, 530, 1536 | 739, 734, 968, 1126 | — |
 
-**Room A** (the bound, until the module draws Room A)
+**Room A** (the bound, until its measured boxes are pinned)
 
 | View | A1 | A2 | A3 | A4 | A5 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,6 +69,7 @@ The boxes, `x0, y0, x1, y1` in each view's plate pixels; — where the view does
 
 | Input | What it is |
 | --- | --- |
+| `room` | `'room-b'` (the default), whose places are `'B1'` to `'B5'`, or `'room-a'` (0.2.0), whose places are `'A1'` to `'A5'`. A change of room keeps nothing of the last room's slots, places or people: the same update brings the new room's. |
 | `slots` | The scene's `slots`: a `Map` from place (`'B2'`) to `{ body, front, floor }`. `body` sits at the place's depth. `front`, where the view's order has one, sits over the bands nearer than the place. `floor` sits under every band (0.7.1). Only `body` is always there. `null` draws nothing and keeps nothing. |
 | `frame` | `layout().frame`. Only `k`, `tx` and `ty` are read: CSS px per plate px, and the plate's offset. |
 | `view` | The painted view drawn, `'A'` to `'E'`, the held Blackout view included. |
@@ -99,6 +109,16 @@ The ported files under `room-b-people/`, `room-b-views/` and `room-b-visit/` are
 - **Not ported:** the page, its tools and records; the walker and the visits (the second version); the skylight, the wall window and the screen, which are the room scene's.
 - The game's crew and scene drawing that the module uses are the 20 files #335 names; all 20 have the bytes #335 names at this branch's base.
 
+**Room A (0.2.0).** The files under `room-a-views/` are #403's at `d38d8d72` byte for byte, except the lines `sources.json`'s `roomA` lists. Each source is the file #403's view D set lays out at its path (view D's own, else view A's, else Room B's), with the sha256 #403's manifest gives it. The test rebuilds each one the same way.
+
+- **12 files ported, 36 changes listed:**
+  - 12 header lines that said the file was not in the repository;
+  - 10 imports: Room A's own files in this folder, its excerpts, and `finishAt` from the excerpt 0.1.0 ported;
+  - the walks cut from the camera, as 0.1.0 cut Room B's;
+  - 13 changes for the drawing of views B, C and E, in four files (`views.mjs`, `people-views.mjs`, `stations-a.mjs`, `measured.mjs`), listed with "sheet" as their reason: the Lead's review sheet of 6 December 2026. Views A and D are #403's as accepted.
+- **Three excerpts:** `at-capsule.mjs` (`placeInFrame`, with the two names it reads), `walk.mjs` (`offAxis` and its `rad`), and `cameras-a.mjs` (the visits' data with everything but the five cameras and the reports' people left out).
+- The drawing of Room A in this module is the review sheet's, layer for layer: 150 of 150 layers the same across the five views, at the same moments.
+
 ## Evidence
 
 Measured on 6 December 2026, in desktop Chromium at 390 × 844 (the 390 × 653 stage), with the port mounted in room scene 0.7.0's slots:
@@ -112,5 +132,6 @@ Measured on 6 December 2026, in desktop Chromium at 390 × 844 (the 390 × 653 s
 
 - **The head rule's twelve.** At view A's B2 (96°) and view E's B3 (98°), the head rule puts a three-quarter face on a body seen side-on. These twelve are on the sheet, accepted by the Lead, 6 December, 17:12 UTC.
 - **An empty place keeps nothing.** With nobody at a place, nothing of its station is drawn. Juno's laptop on the cart is the station's own drawing, so it goes with Juno.
-- **Room A** is not drawn in this commit. Its reach is the bound above, and its people at their places come in this version's next commits; the walks come later.
+- **Room A's work in views B, C and E** comes later, with the walks: there the people breathe and blink, held. In views A and D they work as accepted. Room A's visits and walks come with Room B's.
+- **Room A's any of the nine** take the place's station with their own figure and head, as in Room B. Every Room A head is a traced one, the character's own approved drawing, so the head rule has nothing to replace there.
 - Desktop Chromium is not a phone, not Safari and not a performance measure.
