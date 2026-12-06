@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/room-people-check.mjs",
   "component": "design/phone-ui/components/room-people",
-  "sourceCommit": "127c62bd910ff59f49e837d6a8c4f3f2010a0288",
+  "sourceCommit": "8389bb9845dedf7cf3923d8ecaea357d6235b25d",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -47,7 +47,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -87,7 +87,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -127,7 +127,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -170,7 +170,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -213,7 +213,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -263,7 +263,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -313,7 +313,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -353,7 +353,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -393,7 +393,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -438,7 +438,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -483,7 +483,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -522,7 +522,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -562,7 +562,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -602,7 +602,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -638,7 +638,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -673,7 +673,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -713,7 +713,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -753,7 +753,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -796,7 +796,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -839,7 +839,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -889,7 +889,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -939,7 +939,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -979,7 +979,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1019,7 +1019,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1064,7 +1064,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1109,7 +1109,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1148,7 +1148,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1188,7 +1188,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1228,7 +1228,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1264,7 +1264,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1296,7 +1296,7 @@
       "ok": true,
       "emulated": {},
       "systemReduced": false,
-      "passed": 24,
+      "passed": 25,
       "failed": 0,
       "results": [
         {
@@ -1409,9 +1409,15 @@
         },
         {
           "group": "people",
-          "name": "the stand-in over: drawn again at once",
+          "name": "someone else arriving while a film runs: fades in",
           "ok": true,
-          "detail": ""
+          "detail": "1,1"
+        },
+        {
+          "group": "people",
+          "name": "the stand-in over: given back at once, at full opacity, nothing fading",
+          "ok": true,
+          "detail": "shadow:1,figure:1 (at rest before the film: shadow:1,figure:1)"
         },
         {
           "group": "people",
@@ -1448,7 +1454,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1462,7 +1468,7 @@
         "prefers-reduced-motion": "reduce"
       },
       "systemReduced": true,
-      "passed": 24,
+      "passed": 25,
       "failed": 0,
       "results": [
         {
@@ -1575,9 +1581,15 @@
         },
         {
           "group": "people",
-          "name": "the stand-in over: drawn again at once",
+          "name": "someone else arriving while a film runs: fades in",
           "ok": true,
-          "detail": ""
+          "detail": "1,1"
+        },
+        {
+          "group": "people",
+          "name": "the stand-in over: given back at once, at full opacity, nothing fading",
+          "ok": true,
+          "detail": "shadow:1,figure:1 (at rest before the film: shadow:1,figure:1)"
         },
         {
           "group": "people",
@@ -1614,7 +1626,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BFyTAoik.js",
+          "source": "assets/index-BCRs0sQ9.js",
           "line": 10,
           "column": 38899,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
