@@ -522,6 +522,42 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
+- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.1.0` (#398),** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `786263ef` with the source clean; the build and the tests on the commit that records it:
+
+  | Check | Result |
+  | --- | --- |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 19 of 19 |
+  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own) | 13 of 13 |
+  | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
+  | `npm run build`, then `npm run test:design` | The build passes. 539 of 564: the new test passes. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.8.0 also changes `room-scene.mjs`, `painted.mjs`, `room-extension.mjs` and `room-views-room-b.mjs`, and adds `room-views-room-a.mjs` to the room graph |
+  | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads |
+  | `node design/tools/room-scene-check.mjs` | 80 of 80 captures (twenty states at 402 × 742, 390 × 844, 430 × 932 and 412 × 915), and 50 of 50 probe checks |
+  | `node design/tools/room-people-check.mjs` (the people module's own check, on this tree; its record left as committed) | 30 of 30 captures, and 50 of 50 probe checks |
+  | `python3 -I design/tools/room-views-release.py check`, against #335's `design/room-views/` at `670c6f12` | Passed: 77 copies, 5,425,802 bytes, each view under its budget. Room A's views are 443,094 to 516,484 bytes; Room B's are 1.0.0's |
+  | `node design/tools/room-views-data.mjs … --check`, with `--room room-a` and `--room room-b`, against the same | Current, both |
+
+  - **The new test** checks Room A's data against the release's manifest, copy for copy, and then:
+    - the five views, the view from each place, and view A for a viewer with no place in Room A;
+    - in each view three of the other four places, never the viewer's own; each place once in the order, and each front part as its band;
+    - the round window in views B and D only: Room A's glass circle centred on the opening's ellipse, stretched along its axes and grown (B ×1.0171), in the mask's box;
+    - view D's departure as recorded: 79 rays, at most 4.02 px, the end rays unmoved, 32,353 to 32,443 px, and no centre at lightness 0.25 or more under the sky;
+    - the frame: seat 4 at A2 sees view B, unwidened, on four stages, with the three places' press squares inside the scene; the view asked for; the view held in the dark;
+    - nobody given to the people's module in Room A yet.
+
+    The 0.7.0 test now asks for the release `room-views-1.1.0`, with Room B's copies in it equal to 1.0.0's byte for byte.
+  - **The probe's four new checks** (`painted-a`):
+    - Room A from the player's own place (A2, view B): its plate, its round window's sky (Room A's own window layer, stretched: defs, keyframes and glass only), a slot for each place it shows, empty until the people's module draws Room A, and tags for those people only; a remount draws the same view and frame;
+    - a Blackout window holds Room A's view and frame through the dark and a resize, with no slots and nobody, and the window's sky dimmed; lit again, the slots return; concealed, no slots and nobody;
+    - view D asked for shows its round window's sky, stretched, with slots for A1, A3 and A5; a viewer with no place in Room A sees view A, which has no window;
+    - with Reduce motion, Room A's window sky stands still at the clock's moment, through an update.
+  - **The captures** add six Room A states at each phone: `painted-a` (the player at A2, view B), `painted-a-d` (view D asked for), `painted-a-set` (no place: view A), `painted-a-dark`, `painted-a-concealed` and `painted-a-offer`. The record's test asks for each view's plate first, the window's sky in B and D only, the slots, tags and chip, only the held view in the dark, nothing at all concealed and no picture loaded, and the chip as a button when offered.
+  - **0.7.1's fourteen states:** 32 of their 56 captures are unchanged byte for byte, among them all twelve of Room B's painted ones, now drawn from `room-views-1.1.0`. The other 24, with today's pictures, differ only in the crew's idle motion: at most 239 pixels by more than 32 of 255 (three in none). The largest is on the crew's heads and shoulders.
+  - **Run beside the checks, not committed:**
+    - the release tool, without the earlier fill, remakes `room-views-1.0.0` byte for byte;
+    - with view D's rule as first previewed, without its ramps, the make stops: the end rays would move 0.27 and 0.33 px;
+    - with view D's recorded departure changed (its rays moved, its centres' count, or its plate's hash), the check fails.
+  - **The record** (`review/check.json`) and the captures were recorded on `786263ef` (0.8.0), with the source clean; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
+
 - **0.7.1, on the people module's commit `e51ee70a` (#398, `room-people-0.1.0`), stacked on 0.7.0,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `a66293fe` with the source clean; the build and the tests on the commit that records it:
 
   | Check | Result |
