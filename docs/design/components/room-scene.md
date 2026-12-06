@@ -18,7 +18,7 @@
 
 ## What changed in 0.7.0
 
-The owner approved the painted rooms for the game's room view on 30 November 2026 (recorded on #280). The Lead set the order: Room B first, alone; `room-views-1.0.0` its own release, prepared as a candidate outside `design/releases/`; `room-drawing-1.0.0` unchanged for pinned matches and as the fallback.
+The owner approved the painted rooms for the game's room view on 30 November 2026 (recorded on #280). On 2 December the owner approved Room B in the game as the Lead's page showed it: the camera on each phone, the lights-out look, and the shared display's framing, with Mira's view (A) as the display's view (also on #280). The Lead set the order: Room B first, alone; `room-views-1.0.0` its own release, prepared as a candidate outside `design/releases/`; `room-drawing-1.0.0` unchanged for pinned matches and as the fallback.
 
 - **The painted path (`painted.mjs`).** With `roomArt: 'room-views-1.0.0'`, Room B is drawn from its painted view:
   - its plate;
@@ -26,7 +26,7 @@ The owner approved the painted rooms for the game's room view on 30 November 202
   - its bands, far to near, as `room-views-room-b.mjs` orders them;
   - between the bands, two slots for each place the view shows: the person's body, and what is drawn in front of the bands that cover them.
 - **The view (`view`, new input).** Each of Room B's five places sees its own view: B1 to B5 are views A to E.
-  - `view: null` draws the view from this viewer's own place. A viewer with no place in the room, such as a shared display, gets the room's set view: A, until the owner chooses the display's view.
+  - `view: null` draws the view from this viewer's own place. A viewer with no place in the room, such as a shared display, gets the room's set view: A, Mira's view, which the owner chose for the display on 2 December.
   - The view is held with the frame: through a Blackout window, while concealed and across a remount (`hold()` keeps it in its context), since whose place it is may not be known in the dark.
 - **The frame.** On every stage, a painted view shows the same 854.49 plate pixels across, centred, with the stage's middle on plate row 767.4. A phone only scales and moves the plate, so the frame depends on nothing but the stage's size. `layout().frame.k` is CSS pixels per plate pixel, and `layout().frame.view` names the view.
   - Every person stays in view across the full width, and the sides are never cropped.
@@ -40,7 +40,7 @@ The owner approved the painted rooms for the game's room view on 30 November 202
   - each opening is cut to the plate's own black by its mask.
 
   It runs on the ship's one clock, as every window does.
-- **Lights out (my design, for the owner's approval).** The whole room by the game's night rule (`lighting.mjs`), applied to each pixel by an SVG filter: the ink-to-steel ramp by the root of the luminance, with a trace of the colour's hue. The voyage is dimmed by the night rule's space mix, and nobody is drawn.
+- **Lights out (my design, approved by the owner on 2 December).** The whole room by the game's night rule (`lighting.mjs`), applied to each pixel by an SVG filter: the ink-to-steel ramp by the root of the luminance, with a trace of the colour's hue. The voyage is dimmed by the night rule's space mix, and nobody is drawn.
 - **The people.** The scene draws no crew figure in a painted view.
   - `scene.slots` gives each place's slots, `{ body, front }`, for the people's own module to draw in. It is `null` in the dark, while concealed and with today's pictures.
   - The scene draws the tags, the turn mark and the offered press squares, for the places the view shows. A press square is the place's own, at least 44 px, and steps clear of the shell's overlays as 0.6.0's squares do.
@@ -60,7 +60,7 @@ The owner approved the painted rooms for the game's room view on 30 November 202
   - Each copy is pinned beside its master's sha256. The copies carry no content credentials (the masters keep theirs), and the manifest marks each one AI-generated.
 - **The data.** `design/tools/room-views-data.mjs` writes `room-views-room-b.mjs` from the room views' files (#335) and the candidate's manifest: 61,499 bytes, 11,780 gzipped. Writing it again, and checking the candidate against its masters, need #335's files: 0.7.0 depends on #335.
 
-Not in 0.7.0 yet, and listed: the wall screen's atom diagram (views B and C; the painted screen stays black), the food capsule's moving parts (a game part, through a hook like the fixed rooms'), the "You" pill, and the people's module fitted to the slots (the Motion & Cinematics builder's, after the hold).
+Not in 0.7.0 yet, and listed: the wall screen's atom diagram (views B and C; the painted screen stays black), the food capsule's moving parts (a game part, through a hook like the fixed rooms'), the "You" pill, the shared display's own framing (approved on 2 December; until then a display is framed by the phones' rule), and the people's module fitted to the slots (the Motion & Cinematics builder's, after the hold).
 
 ## What changed in 0.6.1
 
@@ -439,7 +439,7 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.7.0, on main at `51f2d67d` with 0.6.1,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4), run on the files before the commit:
+- **0.7.0, on main at `51f2d67d` with 0.6.1,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ff9775e5` with the source clean; the build and the tests on the commit that records it:
 
   | Check | Result |
   | --- | --- |
@@ -470,7 +470,8 @@ These are listed, not omitted:
       - Measured in 160 trials, at one, four, eight and sixteen times slower CPU: they started on the 2nd to 4th frame, mostly the 3rd. The check read them after a fixed four, so one slow frame was enough to read them unstarted.
       - The check now waits on the voyage itself: every animation started (its `ready`), up to 120 frames, then one frame more. It records how many frames that took. In each of the three runs: started after 3 frames, and a frame later 33 to 50 ms past the clock's 13 s.
     - In the first 412 × 915 capture, the top band was a flat black strip over the skylight: it continued the plate's own black glass. Now the sky goes on into the band.
-  - **The captures and the record** (`review/`) are recorded on this commit in the next one, as 0.6.0's and 0.6.1's were.
+  - **The captures** at 390 × 844, 402 × 742 and 430 × 932 differ from 0.6.1's only in the crew's idle motion: 15 of the 33 are unchanged byte for byte, and the other 18 differ in at most 125 pixels by more than 32 of 255 (four in none), all where the crew stand. The 14 at 412 × 915, and the painted states at the other three phones, are new.
+  - **The record** (`review/check.json`) and the captures were recorded on `ff9775e5` (0.7.0), with the source clean; 0.6.1's on `8b4e3d9d`. The headers' SHA-256 is unchanged.
 
 - **0.6.1, as recorded on main at `51f2d67d`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `8b4e3d9d` with the source clean; the build and the tests on the commit that records it:
 
