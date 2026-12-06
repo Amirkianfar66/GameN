@@ -24,7 +24,7 @@ const REPO = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const COMPONENTS = join(REPO, 'design/phone-ui/components');
 const read = path => readFileSync(join(REPO, path), 'utf8');
 const ROOMS = ['command-room', 'room-a', 'room-b', 'hospital', 'jail'];
-const SIZES = { '390x844': [390, 844 - 99 - 92], '430x932': [430, 932 - 99 - 92] };
+const SIZES = { '390x844': [390, 844 - 99 - 92], '402x742': [402, 742 - 99 - 92], '430x932': [430, 932 - 99 - 92] };
 /** A place's press square, without the frame it was worked out from. */
 const squares = rects => rects.map(({ id, left, top, side, press }) => ({ id, left, top, side, press }));
 
@@ -280,7 +280,7 @@ test('a Blackout window holds one frame, lit and dark, through any resize, until
 
 test('0.4.0: stand-ins and the recoil are plain inputs, checked on the way in', async () => {
   const { nextRoomSceneInput, ROOM_SCENE_DEFAULTS, ROOM_SCENE_VERSION } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
-  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.6.0');
+  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.6.1');
   assert.deepEqual([ROOM_SCENE_DEFAULTS.standIns, ROOM_SCENE_DEFAULTS.brace], [[], null]);
   const next = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, { standIns: ['seat-4', 6], brace: { seat: 'seat-4', dx: 6, dy: -3, extra: true } });
   assert.deepEqual(next.standIns, ['seat-4', 6]);
@@ -565,14 +565,14 @@ test('inputs: unknown rooms, rosters, lights and states are refused; seat number
   }
 });
 
-test('the check\'s record: every capture passed under the production headers, at both phone sizes', () => {
+test('the check\'s record: every capture passed under the production headers, at the three phone sizes', () => {
   const record = JSON.parse(read('design/phone-ui/components/room-scene/review/check.json'));
   const csp = record.headers.find(h => h.key === 'Content-Security-Policy')?.value ?? '';
   assert.match(csp, /default-src 'none'/);
   assert.match(csp, /img-src 'self' data:/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 22);
+  assert.equal(captures.length, 33);
   for (const [key, c] of captures) {
     assert.ok(c.ok, `${key} passed`);
     assert.deepEqual(c.problems, [], `${key}: no page error or failed request`);
@@ -604,7 +604,7 @@ test('the check\'s record: every capture passed under the production headers, at
     for (const c of run.checks) assert.ok(c.ok, `probe ${mode}: ${c.id}`);
   }
   const groups = probe.full.checks.map(c => c.id.split(':')[0]);
-  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 3 })) {
+  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 4 })) {
     assert.equal(groups.filter(g => g === group).length, count, `probe: the ${group} checks`);
   }
   assert.deepEqual(probe['device-reduced'].checks.map(c => c.id.split(':')[0]), ['device-reduced']);

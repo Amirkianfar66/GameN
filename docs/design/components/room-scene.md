@@ -1,6 +1,6 @@
 # Room scene: Designer's runtime component
 
-**Version:** `room-scene-0.6.0`. **Status (2 December 2026):** 0.6.0 is the first step of the painted rooms' path into the room view (the owner's approval is recorded on #280). It adds three things, all code with no new art: offered people and positions step clear of the shell's overlays, the tags keep clear of the boxes they are given, and the ambient layer can draw the voyage in a painted view's own windows. It also draws the Officer's "Blocked" pill of sheet 21. Without the new inputs it draws what 0.5.1 drew. Its base is main at `273b0e0f`.
+**Version:** `room-scene-0.6.1`. **Status (3 December 2026):** 0.6.1 keeps the Officer's "Blocked" pill on its own person's tag in a crowded room. Gameplay UI's comparison for connecting 0.6.0's inputs found it on another person's tag, or far above its own, at the Largest text under a choice's bar. 0.6.0 is the first step of the painted rooms' path into the room view (the owner's approval is recorded on #280). It adds three things, all code with no new art: offered people and positions step clear of the shell's overlays, the tags keep clear of the boxes they are given, and the ambient layer can draw the voyage in a painted view's own windows. It also draws the Officer's "Blocked" pill of sheet 21. Without the new inputs it draws what 0.5.1 drew. 0.6.1's base is main at `51f2d67d`.
 
 0.5.1 answered two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). Integration admits its module graph to the hosted build and registers the room art's version. It is not a release.
 
@@ -15,6 +15,21 @@
 - the approved room pictures, `room-drawing-1.0.0` (DSN-REQ-18), through the art bundles;
 - the owner's "a fifth wider" framing, with the rooms' extension above and below the pictures (11 November);
 - the Officer's "Blocked" pill on sheet 21 (0.6.0).
+
+## What changed in 0.6.1
+
+Gameplay UI's comparison for connecting 0.6.0's two inputs (3 December) put Room A at the Largest text during the Hacker's Scan, with Player 1 blocked, under the choice's bar and the "Other rooms · 1" chip:
+
+- At 402 × 742 the pill found no free place over Player 1's tag and stayed where it was, on Player 2's tag, which hid its icon.
+- At 390 × 844 and 430 × 932 it moved up past three other tags to just under the bar, level with "You": 141 and 156 px from the pill's foot to the top of its own tag. There it read as theirs as much as Player 1's.
+
+Now the pill and its person's tag are placed as one, before the other tags, by the same rules:
+
+- The pill is always centred over its own tag and 8 px above it, as sheet 21 draws it. Where the two would meet an overlay or the room's name or control, they move together.
+- The other tags give way to the two, 2 px clear, as they give way to each other.
+- Where no place clears the overlays and the room's name and control, the two stay together at the tag's own place, as a lone tag does. A tag that then finds no free place stays at its own place too. So the pill never leaves its tag and is never placed on another person's tag; another tag could meet it only if the overlays covered nearly the whole room.
+- Without `blocked`, every tag is placed exactly as 0.6.0 placed it.
+- The check now captures the owner's phone, 402 × 742, as well (33 captures). The probe adds one `blocked` check: a crowded Room A at the Largest text, under a choice's bar and the chip, at each of the three phones, with each of its five people blocked in turn.
 
 ## What changed in 0.6.0
 
@@ -34,7 +49,7 @@ The Lead's step 1 of the painted rooms' path (30 November): three changes the pa
 - **The Officer's block (`blocked`).** Sheet 21's paper pill, "Blocked" with the block icon, is centred over the blocked person's tag and 8 px above it, as the pack draws it. It grows with the text size and keeps clear of every tag, the room's name and control, and the overlays.
   - It shows only while the lit room shows that person.
   - It is public, but concealment drops it with the people, so a wake with the status alone shows none.
-  - The connection still draws its own 16 px badge on the press square. It moves to this pill when the connection takes 0.6.0's inputs.
+  - The connection drew its own 16 px badge on the press square. Gameplay UI's connection of these inputs replaces it with this pill in the room view; the board keeps its badge.
 
 ## What changed in 0.5.1
 
@@ -258,7 +273,7 @@ No input carries a role, a team or any other private fact.
 | `heldFrame` | Public | `null` | 0.5.1: another scene's `hold()`, given when this room is mounted again in the same Blackout window (Board → Room). Coordinates only; anything else is refused |
 | `roomArt` | Public | `null` | The room-art release the match's bundles carry. `'room-drawing-1.0.0'` frames a fifth wider, with the extension; anything else, or `null`, keeps the pack's framing. A change frames afresh, even within a hold |
 | `overlays` | Phone | `[]` | 0.6.0: the boxes the shell lays over the scene, `{ left, top, width, height }` in CSS pixels from its top left: a choice's bar, the "Other rooms · n" chip. Offered people and positions step clear of them, on their own place; the tags and the Blocked pill keep clear; the frame never moves for them. Kept while concealed: they are the shell's geometry |
-| `blocked` | Public | `null` | 0.6.0: the seat the Officer has blocked: sheet 21's "Blocked" pill over that person's tag, while the lit room shows them. Dropped when concealed |
+| `blocked` | Public | `null` | 0.6.0: the seat the Officer has blocked: sheet 21's "Blocked" pill over that person's tag, while the lit room shows them, placed with the tag as one (0.6.1). Dropped when concealed |
 
 ## Callbacks
 
@@ -372,7 +387,21 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.6.0, on main at `273b0e0f`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ba6c6be8` with the source clean; the build and the tests on the commit that records it:
+- **0.6.1, on main at `51f2d67d`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4), run on the files before the commit:
+
+  | Check | Result |
+  | --- | --- |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 16 of 16 |
+  | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
+  | `npm run build`, then `npm run test:design` | The build passes. 523 of 548. All 25 failures stop at `Food consumer source: content differs: design/phone-ui/components/room-scene/room-scene.mjs`. Main's registration (`docs/integration/room-scene-060-source-2026-12-02.json`, from `63ab1e50`) pins 0.6.0's `room-scene.mjs`, and 0.6.1 changes it. Main without 0.6.1, with its own install and the same build: 548 of 548 |
+  | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads. Main without 0.6.1: 364 of 364 |
+  | `node design/tools/room-scene-check.mjs` | 33 of 33 captures (eleven states at 390 × 844, 402 × 742 and 430 × 932), and 39 of 39 probe checks |
+
+  - **The probe's new `blocked` check:** Room A with five people at the Largest text, under a 172 px choice's bar and a 272 × 52 chip, at each phone, with each person blocked in turn: 15 cases. Against 0.6.0's component the same probe fails 11 of them: in nine the pill is 54 to 159 px above its own tag, in one it is 7 px off its centre, and in one it touches it. With 0.6.1 all 15 pass.
+  - **In the game:** Gameplay UI's room check, with its connection of 0.6.0's inputs (uncommitted) and this `room-scene.mjs` under the production headers: 57 of 57 at 402 × 742, 390 × 844 and 430 × 932. In the Hacker's Scan at the Largest text with Player 1 blocked, the pill is 8 px over its own tag at each size, at most 0.01 px off its centre, over no other tag, and nothing meets the bar or the chip. On 0.6.0 the same check put it on Player 2's tag at 402 × 742, and 141 and 156 px above its own tag at 390 × 844 and 430 × 932.
+  - **The captures and the record** (`review/`) are recorded on this commit in the next one, as 0.6.0's were.
+
+- **0.6.0, as recorded on main at `273b0e0f`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ba6c6be8` with the source clean; the build and the tests on the commit that records it:
 
   | Check | Result |
   | --- | --- |

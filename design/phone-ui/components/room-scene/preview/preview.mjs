@@ -2,10 +2,11 @@
 //
 // The room scene's preview: the runtime component itself (../room-scene.mjs, unchanged) mounted on the
 // phone pack's synthetic fixtures (design/phone-ui/prototype/fixtures.mjs: invented names, seats and
-// places, as the review sheets use), at the two development phone sizes, in each state Frontend checks.
+// places, as the review sheets use), at the owner's phone and the two development sizes, in each state
+// Frontend checks.
 // The app's bars around it are plain stand-ins: they are Frontend's. The room pictures come from the
 // approved release's own files (room-drawing-1.0.0), set on the CSS properties the game's bundles fill.
-//   index.html                                   every state at 390 × 844 and 430 × 932
+//   index.html                                   every state at 390 × 844, 402 × 742 and 430 × 932
 //   index.html?single=1&size=390x844&state=lit   one phone, for the check's captures
 //   …&clock=still                                no trusted clock: the ambient layer still at 0 s
 //   index.html?single=1&probe=1                  the lifecycle probe (probe.mjs), for the check
@@ -18,7 +19,8 @@ import { ROOM_EXTENSION } from '../room-extension.mjs';
 import { FIXTURE_LABEL, ROOM_FIXTURES, SELF, board } from '../../../prototype/fixtures.mjs';
 import { runRoomSceneProbe } from './probe.mjs';
 
-export const PREVIEW_SIZES = Object.freeze({ '390x844': [390, 844], '430x932': [430, 932] });
+// The owner's phone (402 × 742, 0.6.1) beside the two development sizes.
+export const PREVIEW_SIZES = Object.freeze({ '390x844': [390, 844], '402x742': [402, 742], '430x932': [430, 932] });
 // The pack's review frames: safe areas 47 and 34 px, a 52 px top bar and 58 px tabs (kit.css).
 const BAR_TOP = 47 + 52, BAR_BOTTOM = 34 + 58;
 
@@ -58,6 +60,11 @@ function peopleIn(room) {
   }));
 }
 const roomB = peopleIn('room-b');
+// A crowded room for the probe (0.6.1): Room A with the pack's four and a fifth at A5, as the Hacker's Scan
+// from Room A offers four people there.
+const roomA = peopleIn('room-a');
+const crowd = Object.freeze({ room: 'room-a', people: [...roomA, { ...roomB.find(p => !roomA.some(q => q.seat === p.seat)), slot: 'A5' }],
+  self: SELF, active: SELF, control: null });
 const base = Object.freeze({ room: 'room-b', roster: 9, people: roomB, self: SELF, active: ROOM_FIXTURES['room-b'].active,
   control: { id: 'windows', label: 'Windows · 2', icon: 'window' }, versions, clock,
   // A match on the approved room pictures: the owner's "a fifth wider", with the room's extension.
@@ -118,12 +125,14 @@ function phone(sizeKey, stateKey) {
 const scenes = [];
 let probe = null;
 if (params.get('probe')) {
-  // The probe mounts its own scenes in a 390 × 844 phone and resizes one to 430 × 932's room area.
+  // The probe mounts its own scenes in a 390 × 844 phone and resizes one to 430 × 932's room area; the
+  // crowded room's checks size their scenes to each phone's room area.
   document.body.classList.add('pv-single');
   const { frame, host, size } = shell('390x844');
   document.body.append(frame);
   const large = shell('430x932').size;
-  probe = document.fonts.ready.then(() => runRoomSceneProbe({ host, base, size, large }))
+  const phones = Object.fromEntries(Object.keys(PREVIEW_SIZES).map(key => [key, shell(key).size]));
+  probe = document.fonts.ready.then(() => runRoomSceneProbe({ host, base, size, large, phones, crowd }))
     .catch(error => ({ mode: 'error', ok: false, checks: [], error: String(error?.stack ?? error) }));
 } else if (params.get('single')) {
   document.body.classList.add('pv-single');

@@ -22,7 +22,9 @@
 //             place, and back when they go; the frame stays, held in a Blackout window too; the tags
 //             keep clear; a square no step can clear is reported covered
 //   blocked   (0.6.0, sheet 21) the Officer's block: a paper pill over its person's tag, clear of the
-//             tags, the room's name and control and the overlays; none in the dark or once concealed
+//             tags, the room's name and control and the overlays; none in the dark or once concealed;
+//             (0.6.1) in a crowded room at the Largest text, under a choice's bar and the chip, at each
+//             phone, still 8 px over its own tag
 // With the device's Reduce motion (the check emulates it), it checks that setting instead.
 // design/tools/room-scene-check.mjs runs it under the production headers and records each result.
 // Desktop Chromium: not a phone, not Safari, not a screen reader.
@@ -46,7 +48,7 @@ function voyage(scene) {
 const geometry = scene => { const { frame, places } = scene.layout(); return JSON.stringify([frame.k, frame.tx, frame.ty, frame.panel, places]); };
 const boxOf = node => node && JSON.stringify([node.style.left, node.style.top, node.style.width, node.style.height]);
 
-export async function runRoomSceneProbe({ host, base, size, large }) {
+export async function runRoomSceneProbe({ host, base, size, large, phones, crowd }) {
   const checks = [];
   const check = (id, ok, detail = {}) => { checks.push({ id, ok: !!ok, detail }); };
   const intents = [], returns = [];
@@ -552,6 +554,41 @@ export async function runRoomSceneProbe({ host, base, size, large }) {
       const ok = !meetsBox(p1, box, 0) && kept.every(k => !meetsRect(p1, k, 0)) && p1.left >= 4 - 0.5 && p1.top >= 4 - 0.5 && p1.right <= w - 4 + 0.5 && p1.bottom <= h - 4 + 0.5;
       big.dispose();
       check('blocked: at the Largest text the pill keeps clear of an overlay where it stood, of every tag and of the room\'s name and control', ok, { box, p1 });
+    } finally {
+      html.style.fontSize = wasSize;
+    }
+
+    // A crowded room at the Largest text (0.6.1): Room A with five people, the four others offered as the
+    // Hacker's Scan offers them, under a choice's bar across the top and the "Other rooms" chip at the foot as
+    // the shell draws them there, at each phone. Whoever is blocked, the pill stays centred 8 px over its own
+    // tag, as sheet 21 draws it, and the pill and every tag are apart, inside the scene and clear of the
+    // overlays and of the room's name and control.
+    try {
+      html.style.fontSize = '200%';
+      const others = crowd.people.filter(p => String(p.seat) !== String(crowd.self)).map(p => p.seat);
+      const results = [];
+      for (const [phone, at] of Object.entries(phones)) {
+        const bar = { left: 8, top: 4, width: at.width - 16, height: 172 };
+        const chip = { left: (at.width - 272) / 2, top: at.height - 8 - 52, width: 272, height: 52 };
+        for (const person of crowd.people) {
+          const one = mount({ ...crowd, size: at, targets: { seats: others, picked: [] }, blocked: person.seat, overlays: [bar, chip] });
+          const r = one.element, w = r.clientWidth, h = r.clientHeight;
+          const pill = r.querySelector('.ms-rs-blocked'), own = r.querySelector(`.ms-rs-person[data-seat="${person.seat}"] .ms-rs-tag`);
+          const p = pill && rel(r, pill), t = own && rel(r, own);
+          const tags = [...r.querySelectorAll('.ms-rs-tag')].map(n => rel(r, n));
+          const named = [...r.querySelectorAll('.ms-rs-label, .ms-rs-control')].map(n => rel(r, n));
+          const all = p ? [...tags, p] : tags;
+          const over = !!p && !!t && near((p.left + p.right) / 2, (t.left + t.right) / 2, 0.75) && near(p.bottom, t.top - 8, 0.75);
+          const apart = tags.every((a, i) => tags.every((b, j) => j <= i || !meetsRect(a, b, 2 - 0.01))) && !!p && tags.every(k => !meetsRect(p, k, 0));
+          const inside = all.every(a => a.left >= 4 - 0.5 && a.top >= 4 - 0.5 && a.right <= w - 4 + 0.5 && a.bottom <= h - 4 + 0.5);
+          const clear = all.every(a => !meetsBox(a, bar, 0) && !meetsBox(a, chip, 0) && named.every(k => !meetsRect(a, k, 0)));
+          results.push({ phone, seat: person.seat, over, apart, inside, clear, pill: p, tag: t });
+          one.dispose();
+        }
+      }
+      const failed = results.filter(x => !(x.over && x.apart && x.inside && x.clear));
+      check('blocked: in a crowded room at the Largest text, under a choice\'s bar and the chip, at each phone, whoever is blocked, the pill stays 8 px over its own tag, and it and every tag are apart, inside and clear',
+        results.length === Object.keys(phones).length * crowd.people.length && failed.length === 0, { cases: results.length, failed });
     } finally {
       html.style.fontSize = wasSize;
     }
