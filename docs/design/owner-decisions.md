@@ -6,6 +6,27 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: Rooms A and B and the Food Task are the focus, and the other locations wait
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 19:09 UTC).
+
+The owner, word for word:
+
+> For now lets not focus on other locations Room A and B and food task is our focus other locations for now should be on hold
+
+**What it decides:**
+- **The focus:**
+  - Room A and Room B: painted, with their people, for the next test deploy, then to Integration together, as recorded below;
+  - the Food Task, including the Three.js test of each player's own 3D view.
+- **On hold:** the other locations, which are the four fixed rooms: the Command Room, the Hospital, the Jail and the Private Room. The hold covers:
+  - their people and moving parts from the Motion & Cinematics builder (the drone, the visits to the food units and the Captain console's screen);
+  - their path into the game through the room scene's painted path.
+
+**What stays as it is:**
+- The four fixed rooms' painted pictures, approved on 2 December, stay saved with Rooms A and B, unchanged.
+- In the game, those rooms keep today's drawn rooms, and no new work goes into them.
+- The hold lasts until the owner lifts it.
+
 ## 6 December 2026: Rooms A and B go to Integration together, once Room A is finished
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 18:40 UTC). At 18:24 the Lead had taken Room B's chain out of draft. The Lead had also given the owner two texts for Integration, at about 18:25 and 18:37 UTC, so that Integration could start on Room B while Room A was finished.
