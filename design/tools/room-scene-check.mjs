@@ -4,8 +4,8 @@
 // way the game bundles the component (Vite: ordinary bundling, no copy), serves the bundle with the hosted
 // game's production response headers (scripts/prepare-hosted-preview.mjs: the Content Security Policy of
 // scripts/hosted-preview-policy.mjs and the six other headers), and captures every preview state at the
-// owner's phone, 402 × 742, and the two development sizes, 390 × 844 and 430 × 932, in desktop Chromium at
-// 2× pixels.
+// owner's phone, 402 × 742, the two development sizes, 390 × 844 and 430 × 932, and a 20:9 Android phone,
+// 412 × 915, in desktop Chromium at 2× pixels.
 // A capture passes with no policy violation, no failed or refused request and no page error, with the
 // release's pictures requested and the crew drawn where the state shows people.
 // It then runs the preview's lifecycle probe (preview/probe.mjs) in the same bundle under the same
@@ -33,8 +33,10 @@ import { connect, launchBrowser, openPage, sleep } from './lib/chrome.mjs';
 const REPO = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const COMPONENT = join(REPO, 'design/phone-ui/components/room-scene');
 const REVIEW = join(COMPONENT, 'review');
-const SIZES = { '390x844': [390, 844], '402x742': [402, 742], '430x932': [430, 932] };
-const STATES = ['lit', 'own', 'targets', 'moves', 'dark', 'cold', 'stale', 'concealed', 'reduced', 'unavailable', 'today'];
+// 0.7.0: and a 20:9 Android phone (the Lead, 30 November 2026), taller for its width than a painted plate.
+// And the owner's own iPhone, 402 x 742, one of the beta's three (the owner's direction, 2 December 2026).
+const SIZES = { '402x742': [402, 742], '390x844': [390, 844], '430x932': [430, 932], '412x915': [412, 915] };
+const STATES = ['lit', 'own', 'targets', 'moves', 'dark', 'cold', 'stale', 'concealed', 'reduced', 'unavailable', 'today', 'painted', 'painted-dark', 'painted-offer'];
 // The moment of the voyage the captures hold, as the pack's sheet 55 does (2:10).
 const AT = 130;
 
@@ -119,10 +121,14 @@ try {
         const root = document.querySelector('.ms-room-scene'), q = s => root.querySelectorAll(s).length;
         return { violations: window.__policy, figures: q('.ms-rs-fig svg'), tags: q('.ms-rs-tag'), presses: q('.ms-rs-press'), slots: q('.ms-rs-slot'),
           ambient: q('svg.amb'), layers: [...root.querySelectorAll('.ms-rs-art')].map(n => n.dataset.layer), cards: q('.ms-rs-card'),
+          places: q('.ms-rs-place'), skies: q('.ms-rs-sky'), away: q('.ms-rs-away'), awayOffered: q('button.ms-rs-away'),
+          awayBox: (n => n && [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight])(root.querySelector('.ms-rs-away')), awayText: root.querySelector('.ms-rs-away')?.textContent ?? null,
+          labelBox: (n => n && [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight])(root.querySelector('.ms-rs-label')),
           control: root.querySelector('.ms-rs-control')?.textContent ?? null, cover: q('.ms-rs-cover'), veil: q('.ms-rs-veil'),
           layout: window.__roomScene.scenes[0].layout().frame };
       })()`);
-      const art = page.requests().filter(url => /\.svg$/.test(url)).map(url => url.slice(origin.length + 1));
+      // The room's pictures: today's (SVG) and the painted rooms' web copies (WebP, 0.7.0).
+      const art = page.requests().filter(url => /\.(svg|webp)$/.test(url)).map(url => url.slice(origin.length + 1));
       // The browser asks for /favicon.ico by itself; the preview has none, as the live site has none.
       const problems = page.problems().filter(p => !/\/favicon\.ico$/.test(p));
       for (const v of seen.violations) v.kind = await classify(out, v);
@@ -130,8 +136,13 @@ try {
       const { data } = await page.send('Page.captureScreenshot', { format: 'jpeg', quality: 82, clip: { x: 0, y: 0, width, height, scale: 1 } });
       const bytes = Buffer.from(data, 'base64');
       await writeFile(file, bytes);
-      const people = !['dark', 'cold', 'concealed', 'unavailable'].includes(state);
-      const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && (!people || seen.figures > 0) && (state === 'concealed' || state === 'unavailable' || art.length > 0);
+      // A painted view's people are their own module's (0.7.0): the preview mounts none, so its tags stand for them.
+      const painted = state.startsWith('painted');
+      const people = !['dark', 'cold', 'concealed', 'unavailable'].includes(state) && !painted;
+      const ok = seen.violations.every(v => v.kind !== 'unexpected') && problems.length === 0 && (!people || seen.figures > 0)
+        && (state !== 'painted' || (seen.tags > 0 && seen.places > 0 && seen.skies > 0 && seen.away > 0))
+        && (state !== 'painted-dark' || seen.away === 0) && (state !== 'painted-offer' || seen.awayOffered > 0)
+        && (state === 'concealed' || state === 'unavailable' || art.length > 0);
       if (!ok) failed += 1;
       results[`${sizeKey}/${state}`] = { file: file.slice(REPO.length + 1), sha256: sha256(bytes), ok, ...seen, art, problems };
       await page.close();

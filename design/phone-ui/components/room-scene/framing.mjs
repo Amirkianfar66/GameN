@@ -149,10 +149,15 @@ export function clearOfOverlays(rects, overlays, { room, roster, frame, bounds }
     const s = r.side, c = OVERLAY_CLEAR;
     const meets = (left, top) => overlays.some(o => left < o.left + o.width + c && o.left < left + s + c && top < o.top + o.height + c && o.top < top + s + c);
     if (!meets(r.left, r.top)) return r;
-    const slot = slots.get(r.id);
-    const outlines = [paintedExtent({ ...slot, eliminated: false }), ...(slot.down ? [paintedExtent({ ...slot, eliminated: true })] : [])];
-    const [x0, y0] = [Math.min(...outlines.map(o => o[0])), Math.min(...outlines.map(o => o[1]))].map((v, i) => (i ? frame.ty : frame.tx) + v * frame.k);
-    const [x1, y1] = [Math.max(...outlines.map(o => o[2])), Math.max(...outlines.map(o => o[3]))].map((v, i) => (i ? frame.ty : frame.tx) + v * frame.k);
+    // The place's own outline: given with the square (a painted view's, 0.7.0), or its painted extent in the room's drawing.
+    let x0, y0, x1, y1;
+    if (r.outline) [x0, y0, x1, y1] = r.outline;
+    else {
+      const slot = slots.get(r.id);
+      const outlines = [paintedExtent({ ...slot, eliminated: false }), ...(slot.down ? [paintedExtent({ ...slot, eliminated: true })] : [])];
+      [x0, y0] = [Math.min(...outlines.map(o => o[0])), Math.min(...outlines.map(o => o[1]))].map((v, i) => (i ? frame.ty : frame.tx) + v * frame.k);
+      [x1, y1] = [Math.max(...outlines.map(o => o[2])), Math.max(...outlines.map(o => o[3]))].map((v, i) => (i ? frame.ty : frame.tx) + v * frame.k);
+    }
     const tops = [r.top, ...overlays.flatMap(o => [o.top - c - s, o.top + o.height + c])];
     const lefts = [r.left, ...overlays.flatMap(o => [o.left - c - s, o.left + o.width + c])];
     let best = null;

@@ -5,7 +5,7 @@
 - This is not a release.
 
 **What it is:**
-- On a player's phone, the Planet app's room view draws all five rooms through Designer's [room scene](room-scene.md) (`room-scene-0.5.1`; with 0.6.0 the same, as the connection does not pass 0.6.0's `overlays` or `blocked` yet):
+- On a player's phone, the Planet app's room view draws all five rooms through Designer's [room scene](room-scene.md) (`room-scene-0.5.1`; with 0.6.0 and 0.7.0 the same, as the connection does not pass 0.6.0's `overlays` or `blocked` yet, and its room art, `roomArtFor()`, is still `null`, so 0.7.0's painted path is not reached):
   - Room A, Room B, the Command Room, the Hospital and the Jail.
   - The scene replaces the app's own picture, framing, places, tags, targets and Blackout darkness.
 - The owner decided this on 15 November 2026: "Yes lets do it for all 5 rooms nothing related to design should be inside of frontend".

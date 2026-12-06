@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/room-scene-check.mjs",
   "component": "design/phone-ui/components/room-scene",
-  "sourceCommit": "8b4e3d9d9b3a6f39a68d109185ad4f0d3e1b9b02",
+  "sourceCommit": "ff9775e508085789422467387fd24e29e55412f8",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -37,537 +37,17 @@
   "headersSha256": "424e5dec8d595ac44d179f0e22f7bb42d51a1e84f8c7982676606e850754dcbb",
   "voyageAt": 130,
   "captures": {
-    "390x844/lit": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-lit.jpg",
-      "sha256": "e803e956e83d1ed333bd7943a1001026d5ca2555fc835ba6a87d1e123d569050",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "extend"
-      ],
-      "cards": 0,
-      "control": "Windows · 2",
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg"
-      ],
-      "problems": []
-    },
-    "390x844/own": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-own.jpg",
-      "sha256": "7cca4f9ef11b134a33831b87c6673660532998e963591260efd75e87ecdd48aa",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "extend"
-      ],
-      "cards": 0,
-      "control": "Windows · 2",
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg"
-      ],
-      "problems": []
-    },
-    "390x844/targets": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-targets.jpg",
-      "sha256": "5feb7e5d5fc618ae33ad73f4d28d79bdc9c9a4855fc7be53228fc70fd4f094a6",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 3,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "extend"
-      ],
-      "cards": 0,
-      "control": null,
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg"
-      ],
-      "problems": []
-    },
-    "390x844/moves": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-moves.jpg",
-      "sha256": "6ecc51d4b512584326ad43102d762575e0a9bff3db9478019aec42de0d43646e",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 0,
-      "slots": 1,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "extend"
-      ],
-      "cards": 0,
-      "control": null,
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg"
-      ],
-      "problems": []
-    },
-    "390x844/dark": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-dark.jpg",
-      "sha256": "b87c02e1145b895946efb28c90949d17d7f95d4cda7d4c506fa3ae034aea7fd3",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 0,
-      "tags": 0,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "dark",
-        "extend-dark"
-      ],
-      "cards": 0,
-      "control": null,
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": true,
-        "window": "blackout-1",
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg",
-        "assets/room-b.dark-NvXI4ylh.svg",
-        "assets/room-b.extend-dark-Ci_cOjc8.svg"
-      ],
-      "problems": []
-    },
-    "390x844/cold": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-cold.jpg",
-      "sha256": "b87c02e1145b895946efb28c90949d17d7f95d4cda7d4c506fa3ae034aea7fd3",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 0,
-      "tags": 0,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "dark",
-        "extend-dark"
-      ],
-      "cards": 0,
-      "control": null,
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": true
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.dark-NvXI4ylh.svg",
-        "assets/room-b.extend-dark-Ci_cOjc8.svg"
-      ],
-      "problems": []
-    },
-    "390x844/stale": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-stale.jpg",
-      "sha256": "1febe2c6c1d44ffad36a5abea1bd7b9e7fcff30341a9f5da30f9d30fe88592cb",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "extend"
-      ],
-      "cards": 0,
-      "control": null,
-      "cover": 0,
-      "veil": 1,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg"
-      ],
-      "problems": []
-    },
-    "390x844/concealed": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-concealed.jpg",
-      "sha256": "ca71742d5669f0d5a5e9bad2ce42ab3aeb534c9415d278234f919040ff1bf1d1",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 0,
-      "tags": 0,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 0,
-      "layers": [],
-      "cards": 0,
-      "control": null,
-      "cover": 1,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [],
-      "problems": []
-    },
-    "390x844/reduced": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-reduced.jpg",
-      "sha256": "7a55e8e0fbbde700382b3cc2cb024dcc4bcf055ccd17fc302cfcfb1b16c8b375",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench",
-        "extend"
-      ],
-      "cards": 0,
-      "control": "Windows · 2",
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg",
-        "assets/room-b.extend-BVwX8Ezm.svg"
-      ],
-      "problems": []
-    },
-    "390x844/unavailable": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-unavailable.jpg",
-      "sha256": "a6faeeac62d305f385f56a9f208f66027f4dc79da4c8ff253998fdb0319ba583",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 0,
-      "tags": 0,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 0,
-      "layers": [],
-      "cards": 4,
-      "control": "Windows · 2",
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.7175824175824177,
-        "tx": -214.0219780219781,
-        "ty": 12.083223076923048,
-        "zoom": 0.8,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/portrait-c6-BIWsqi3I.svg",
-        "assets/portrait-c1-VMeNAzm6.svg",
-        "assets/portrait-c9-BC_Dw7-k.svg",
-        "assets/portrait-c2-oTWtNY8M.svg"
-      ],
-      "problems": []
-    },
-    "390x844/today": {
-      "file": "design/phone-ui/components/room-scene/review/390x844-today.jpg",
-      "sha256": "4b6b3b38f3c92c2803bd822c6a57b83b9c7857108aba292ec9e3fe279a5031f5",
-      "ok": true,
-      "violations": [
-        {
-          "directive": "script-src",
-          "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
-          "line": 1,
-          "column": 6049,
-          "kind": "known: zod eval probe, caught; the live game bundle has it too"
-        }
-      ],
-      "figures": 5,
-      "tags": 4,
-      "presses": 0,
-      "slots": 0,
-      "ambient": 1,
-      "layers": [
-        "back",
-        "bench"
-      ],
-      "cards": 0,
-      "control": "Windows · 2",
-      "cover": 0,
-      "veil": 0,
-      "layout": {
-        "k": 0.896978021978022,
-        "tx": -313.46743131868135,
-        "ty": -17.939560439560424,
-        "zoom": 1,
-        "panel": {
-          "width": 390,
-          "height": 653
-        },
-        "held": false,
-        "window": null,
-        "cold": false
-      },
-      "art": [
-        "assets/room-b.back-DyyX5mRn.svg",
-        "assets/room-b.bench-CXPEIkTR.svg"
-      ],
-      "problems": []
-    },
     "402x742/lit": {
       "file": "design/phone-ui/components/room-scene/review/402x742-lit.jpg",
-      "sha256": "9742b37a1197c507e23c701c7c90720c57542d2c26e245d7f3ea25201228fc54",
+      "sha256": "afc1bdfe074e90c7ddfa9a5d170d4ff8dc5e9ce27f3987fedfa885db5cb9a348",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -582,6 +62,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -596,7 +88,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -607,15 +100,15 @@
     },
     "402x742/own": {
       "file": "design/phone-ui/components/room-scene/review/402x742-own.jpg",
-      "sha256": "07331cd7388caa2761657de0ef56081662e233bfed8a27669f5ef2c15e4c5e96",
+      "sha256": "6e2a60ea7ed4ea5a2b2db47277dd91b0ab77388ea90d4aa0a3e92ffbc789f441",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -630,6 +123,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -644,7 +149,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -655,15 +161,15 @@
     },
     "402x742/targets": {
       "file": "design/phone-ui/components/room-scene/review/402x742-targets.jpg",
-      "sha256": "5cfc25cf3f03875a055e82c00827ada574195c9c5b1442464e5094246494e547",
+      "sha256": "511a488da096d505abc4dbc07ab4e3843871df3d1ab3518dde10adfed9d6fb15",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -678,6 +184,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -692,7 +210,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -703,15 +222,15 @@
     },
     "402x742/moves": {
       "file": "design/phone-ui/components/room-scene/review/402x742-moves.jpg",
-      "sha256": "675111905c1a78436cb7f3f34cb9b332ef46390521e3c44d0be91076cf866ae1",
+      "sha256": "16671824a9ae343cf20d61562f5fb91e9e46bfc050fc556b0473ce7778a0803c",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -726,6 +245,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -740,7 +271,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -757,9 +289,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -775,6 +307,18 @@
         "extend-dark"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -789,7 +333,8 @@
         },
         "held": true,
         "window": "blackout-1",
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -808,9 +353,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -826,6 +371,18 @@
         "extend-dark"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -840,7 +397,8 @@
         },
         "held": false,
         "window": null,
-        "cold": true
+        "cold": true,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -852,15 +410,15 @@
     },
     "402x742/stale": {
       "file": "design/phone-ui/components/room-scene/review/402x742-stale.jpg",
-      "sha256": "dbda0dacf003b7ac1c90d0835a2e34be2c80ac0ab81459db1ff9609b660480dd",
+      "sha256": "cd75726542152e30bb742be4caba96a938640ca423f3357e29598d316c73a6a9",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -875,6 +433,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 1,
@@ -889,7 +459,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -906,9 +477,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -919,6 +490,13 @@
       "ambient": 0,
       "layers": [],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": null,
       "control": null,
       "cover": 1,
       "veil": 0,
@@ -933,7 +511,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [],
       "problems": []
@@ -946,9 +525,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -963,6 +542,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -977,7 +568,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -994,9 +586,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1007,6 +599,18 @@
       "ambient": 0,
       "layers": [],
       "cards": 4,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -1021,7 +625,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/portrait-c6-BIWsqi3I.svg",
@@ -1033,15 +638,15 @@
     },
     "402x742/today": {
       "file": "design/phone-ui/components/room-scene/review/402x742-today.jpg",
-      "sha256": "fcf9f7978584d4a15811ad1f73cfde05b53fc304f2e6fba7ef66f89a2262802b",
+      "sha256": "2d7dab4c68300065a772894023557e9603d1e19acec30746d2ab75e79c62620e",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1055,6 +660,18 @@
         "bench"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -1069,7 +686,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1077,17 +695,219 @@
       ],
       "problems": []
     },
-    "430x932/lit": {
-      "file": "design/phone-ui/components/room-scene/review/430x932-lit.jpg",
-      "sha256": "17d4cb736b23f35bb468eb693453a0287253dc5678bc79ba7f1d08a8c4e89e96",
+    "402x742/painted": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-painted.jpg",
+      "sha256": "b86d092eaa3d451b33c3f749e65a29ff6c703f66fee08968effba6f44eec01ca",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 0,
+      "awayBox": [
+        228,
+        10,
+        166,
+        26
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.4704560615103746,
+        "tx": -39.8735034933118,
+        "ty": -85.52798160306145,
+        "zoom": 1,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "402x742/painted-dark": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-painted-dark.jpg",
+      "sha256": "c25a55209e8c4cd0af04fa8c1264f18e330aae4282b42d63878d0c529927e913",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.4704560615103746,
+        "tx": -39.8735034933118,
+        "ty": -85.52798160306145,
+        "zoom": 1,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "402x742/painted-offer": {
+      "file": "design/phone-ui/components/room-scene/review/402x742-painted-offer.jpg",
+      "sha256": "ab01342b515c078b53756a6176f21231ef9c76f32c93928a42914fb5949adcf2",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 2,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 1,
+      "awayBox": [
+        219,
+        10,
+        175,
+        44
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.4704560615103746,
+        "tx": -39.8735034933118,
+        "ty": -85.52798160306145,
+        "zoom": 1,
+        "panel": {
+          "width": 402,
+          "height": 551
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "390x844/lit": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-lit.jpg",
+      "sha256": "278e59a795b79f402d5ce5aabb0c16ff5f297c92e021c454d8309e9bebd18882",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1102,21 +922,34 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
       "layout": {
-        "k": 0.8142857142857143,
-        "tx": -249.14285714285717,
-        "ty": 11.151100000000014,
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
         "zoom": 0.8,
         "panel": {
-          "width": 430,
-          "height": 741
+          "width": 390,
+          "height": 653
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1125,17 +958,17 @@
       ],
       "problems": []
     },
-    "430x932/own": {
-      "file": "design/phone-ui/components/room-scene/review/430x932-own.jpg",
-      "sha256": "7fc932dbaf6a11a9cec31fd9a998220fe6970c5e439662b1179832398ce145fe",
+    "390x844/own": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-own.jpg",
+      "sha256": "707172d7103dd059e47b721668764d97d63ac642c75c170868b19e949b4ba058",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1150,21 +983,34 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
       "layout": {
-        "k": 0.8142857142857143,
-        "tx": -249.14285714285717,
-        "ty": 11.151100000000014,
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
         "zoom": 0.8,
         "panel": {
-          "width": 430,
-          "height": 741
+          "width": 390,
+          "height": 653
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1173,17 +1019,17 @@
       ],
       "problems": []
     },
-    "430x932/targets": {
-      "file": "design/phone-ui/components/room-scene/review/430x932-targets.jpg",
-      "sha256": "17f6a13e257a5c43700cf0fd963a83d0d4142a0102b7fa3b6fd6ebf1a679a45d",
+    "390x844/targets": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-targets.jpg",
+      "sha256": "a885c8fa95197bcd5834271fa50c41f55242015fdcc5ff9ae6d64fbf9610083d",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1198,21 +1044,34 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
       "layout": {
-        "k": 0.8142857142857143,
-        "tx": -249.14285714285717,
-        "ty": 11.151100000000014,
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
         "zoom": 0.8,
         "panel": {
-          "width": 430,
-          "height": 741
+          "width": 390,
+          "height": 653
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1221,17 +1080,17 @@
       ],
       "problems": []
     },
-    "430x932/moves": {
-      "file": "design/phone-ui/components/room-scene/review/430x932-moves.jpg",
-      "sha256": "7e1ed81a827afe80da8b4ce8517706e62cd206406d1b7be0fa560f73497e0f59",
+    "390x844/moves": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-moves.jpg",
+      "sha256": "d7c98f3dcdf15fd63fab3e3a882c3e69a6b679159d0ead15a8a3bf08497d9437",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1246,6 +1105,817 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "390x844/dark": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-dark.jpg",
+      "sha256": "b87c02e1145b895946efb28c90949d17d7f95d4cda7d4c506fa3ae034aea7fd3",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "dark",
+        "extend-dark"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg",
+        "assets/room-b.dark-NvXI4ylh.svg",
+        "assets/room-b.extend-dark-Ci_cOjc8.svg"
+      ],
+      "problems": []
+    },
+    "390x844/cold": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-cold.jpg",
+      "sha256": "b87c02e1145b895946efb28c90949d17d7f95d4cda7d4c506fa3ae034aea7fd3",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "dark",
+        "extend-dark"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": true,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.dark-NvXI4ylh.svg",
+        "assets/room-b.extend-dark-Ci_cOjc8.svg"
+      ],
+      "problems": []
+    },
+    "390x844/stale": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-stale.jpg",
+      "sha256": "12da2c30e68170831271a0e70723c187ab7f14182323444cb4ec6d187791c377",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 1,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "390x844/concealed": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-concealed.jpg",
+      "sha256": "ca71742d5669f0d5a5e9bad2ce42ab3aeb534c9415d278234f919040ff1bf1d1",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 0,
+      "layers": [],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": null,
+      "control": null,
+      "cover": 1,
+      "veil": 0,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [],
+      "problems": []
+    },
+    "390x844/reduced": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-reduced.jpg",
+      "sha256": "7a55e8e0fbbde700382b3cc2cb024dcc4bcf055ccd17fc302cfcfb1b16c8b375",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "390x844/unavailable": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-unavailable.jpg",
+      "sha256": "a6faeeac62d305f385f56a9f208f66027f4dc79da4c8ff253998fdb0319ba583",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 0,
+      "layers": [],
+      "cards": 4,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.7175824175824177,
+        "tx": -214.0219780219781,
+        "ty": 12.083223076923048,
+        "zoom": 0.8,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg"
+      ],
+      "problems": []
+    },
+    "390x844/today": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-today.jpg",
+      "sha256": "164d1ca96f6d3af331cf786deeb0778d40549ec048da525625823097955da1e7",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.896978021978022,
+        "tx": -313.46743131868135,
+        "ty": -17.939560439560424,
+        "zoom": 1,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg"
+      ],
+      "problems": []
+    },
+    "390x844/painted": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-painted.jpg",
+      "sha256": "5088beb01bf8ba55c603acc7351342c6866fca5b9190465c335d7ebe4cad8ea3",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 0,
+      "awayBox": [
+        216,
+        10,
+        166,
+        26
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.45641259698767683,
+        "tx": -38.683249657690546,
+        "ty": -23.751026928343208,
+        "zoom": 1,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "390x844/painted-dark": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-painted-dark.jpg",
+      "sha256": "d420fbbffe66b3f72b0dc09594337d5412a0d761b9081035a31ff8a70ec28962",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.45641259698767683,
+        "tx": -38.683249657690546,
+        "ty": -23.751026928343208,
+        "zoom": 1,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "390x844/painted-offer": {
+      "file": "design/phone-ui/components/room-scene/review/390x844-painted-offer.jpg",
+      "sha256": "10e7a333787ef846c19784ccd2d83a0512f93ca84bd114f1fe95e0f5314c3fdb",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 2,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 1,
+      "awayBox": [
+        207,
+        10,
+        175,
+        44
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.45641259698767683,
+        "tx": -38.683249657690546,
+        "ty": -23.751026928343208,
+        "zoom": 1,
+        "panel": {
+          "width": 390,
+          "height": 653
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "430x932/lit": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-lit.jpg",
+      "sha256": "6dd525d64a24ba2fd6590828d129b8e55ca83d77dc045d619842f24814cdaf7f",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8142857142857143,
+        "tx": -249.14285714285717,
+        "ty": 11.151100000000014,
+        "zoom": 0.8,
+        "panel": {
+          "width": 430,
+          "height": 741
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "430x932/own": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-own.jpg",
+      "sha256": "66f3dff88dade6f5f252f4c3c1a4984cfa29b4a128c95dee77ee142584675fef",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8142857142857143,
+        "tx": -249.14285714285717,
+        "ty": 11.151100000000014,
+        "zoom": 0.8,
+        "panel": {
+          "width": 430,
+          "height": 741
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "430x932/targets": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-targets.jpg",
+      "sha256": "85d5cb77d460dd33e766af10ad975fa8d34a6827b7fa7f59ab648e35506d394f",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 3,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -1260,7 +1930,69 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "430x932/moves": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-moves.jpg",
+      "sha256": "690a1e5e75e029bf871107f9084edef255e709f459d05205b70407c2f1179828",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 1,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8142857142857143,
+        "tx": -249.14285714285717,
+        "ty": 11.151100000000014,
+        "zoom": 0.8,
+        "panel": {
+          "width": 430,
+          "height": 741
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1277,9 +2009,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1295,6 +2027,18 @@
         "extend-dark"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -1309,7 +2053,8 @@
         },
         "held": true,
         "window": "blackout-1",
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1328,9 +2073,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1346,6 +2091,18 @@
         "extend-dark"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 0,
@@ -1360,7 +2117,8 @@
         },
         "held": false,
         "window": null,
-        "cold": true
+        "cold": true,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1372,15 +2130,15 @@
     },
     "430x932/stale": {
       "file": "design/phone-ui/components/room-scene/review/430x932-stale.jpg",
-      "sha256": "1628f9381d0d0a0278f1ec7ad8f293a1a753beeb7e27909ebe3028f8f1e81e66",
+      "sha256": "270981d20219cefe4d0fdad1f278790885de1d6e52d92c81d04d5d1e8e8a7ed5",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1395,6 +2153,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": null,
       "cover": 0,
       "veil": 1,
@@ -1409,7 +2179,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1426,9 +2197,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1439,6 +2210,13 @@
       "ambient": 0,
       "layers": [],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": null,
       "control": null,
       "cover": 1,
       "veil": 0,
@@ -1453,7 +2231,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [],
       "problems": []
@@ -1466,9 +2245,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1483,6 +2262,18 @@
         "extend"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -1497,7 +2288,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
@@ -1514,9 +2306,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1527,6 +2319,18 @@
       "ambient": 0,
       "layers": [],
       "cards": 4,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -1541,7 +2345,8 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/portrait-c6-BIWsqi3I.svg",
@@ -1553,15 +2358,15 @@
     },
     "430x932/today": {
       "file": "design/phone-ui/components/room-scene/review/430x932-today.jpg",
-      "sha256": "d6aae02d533a6e1e0d522722ae23ce0f341b12f2c4269e37f5b72b2bdbda44b0",
+      "sha256": "8acf534f7957dd6d9ce0476484e2c5862c2729aed6974a669c2d825fed3073cb",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1575,6 +2380,18 @@
         "bench"
       ],
       "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
       "control": "Windows · 2",
       "cover": 0,
       "veil": 0,
@@ -1589,11 +2406,1089 @@
         },
         "held": false,
         "window": null,
-        "cold": false
+        "cold": false,
+        "view": null
       },
       "art": [
         "assets/room-b.back-DyyX5mRn.svg",
         "assets/room-b.bench-CXPEIkTR.svg"
+      ],
+      "problems": []
+    },
+    "430x932/painted": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-painted.jpg",
+      "sha256": "9ea22294e95908139e5eebb92b306831c6f97bfba946b3db8259edd375762f42",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 0,
+      "awayBox": [
+        256,
+        10,
+        166,
+        26
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.5032241453966694,
+        "tx": -42.65076244309471,
+        "ty": -15.674209177404066,
+        "zoom": 1,
+        "panel": {
+          "width": 430,
+          "height": 741
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "430x932/painted-dark": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-painted-dark.jpg",
+      "sha256": "462fed651386eeab66644687ba7b6403ed62e1720718cb78f17476a83090dd4c",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.5032241453966694,
+        "tx": -42.65076244309471,
+        "ty": -15.674209177404066,
+        "zoom": 1,
+        "panel": {
+          "width": 430,
+          "height": 741
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "430x932/painted-offer": {
+      "file": "design/phone-ui/components/room-scene/review/430x932-painted-offer.jpg",
+      "sha256": "bb54fc6196cb3dd1114df444a564d6c0d056ec3910e68027e16bc757a03d900e",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 2,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 1,
+      "awayBox": [
+        247,
+        10,
+        175,
+        44
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.5032241453966694,
+        "tx": -42.65076244309471,
+        "ty": -15.674209177404066,
+        "zoom": 1,
+        "panel": {
+          "width": 430,
+          "height": 741
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "412x915/lit": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-lit.jpg",
+      "sha256": "9bbf1f9dec8d930612149fdf9254fdad372622889e0a4b2055b8172eb89db9d9",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "412x915/own": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-own.jpg",
+      "sha256": "48c558521fe6180f376266c18aaecd12b3f6d97a6e74e8e586e7ddec013322db",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "412x915/targets": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-targets.jpg",
+      "sha256": "7a851c97a6899d40d21c4ffe62cae4cb8391665b3364bbd853ba7c2d1a812768",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 3,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "412x915/moves": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-moves.jpg",
+      "sha256": "20c4eea78cbce983c2d5bc3ac583227f36eec62d66b44d8660658482a9b77a2c",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 1,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "412x915/dark": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-dark.jpg",
+      "sha256": "34f099443229d48ace2c67987581f1c97b72364528c0601a62a3e85d1dd87234",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "dark",
+        "extend-dark"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg",
+        "assets/room-b.dark-NvXI4ylh.svg",
+        "assets/room-b.extend-dark-Ci_cOjc8.svg"
+      ],
+      "problems": []
+    },
+    "412x915/cold": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-cold.jpg",
+      "sha256": "34f099443229d48ace2c67987581f1c97b72364528c0601a62a3e85d1dd87234",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "dark",
+        "extend-dark"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": true,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.dark-NvXI4ylh.svg",
+        "assets/room-b.extend-dark-Ci_cOjc8.svg"
+      ],
+      "problems": []
+    },
+    "412x915/stale": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-stale.jpg",
+      "sha256": "051bbe0ddc12fbaa99915b6111520600dc9a2f790bc8c88187bb41021f659772",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 1,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "412x915/concealed": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-concealed.jpg",
+      "sha256": "51dfb7ae046586543d0d7c2c89217f63ba6e1fbb4b36f48f1f25715221b7c956",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 0,
+      "layers": [],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": null,
+      "control": null,
+      "cover": 1,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [],
+      "problems": []
+    },
+    "412x915/reduced": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-reduced.jpg",
+      "sha256": "d99a74c02ab3d5136d6b704bec7a41872665a9ce49a7d3b901f7d5cc8d4660a7",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench",
+        "extend"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg",
+        "assets/room-b.extend-BVwX8Ezm.svg"
+      ],
+      "problems": []
+    },
+    "412x915/unavailable": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-unavailable.jpg",
+      "sha256": "1ba6d12cb519411e22d0a61da2f95b8ad62e4b3b129e8a5149eea43e72908a17",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 0,
+      "layers": [],
+      "cards": 4,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.8582417582417583,
+        "tx": -283.1978021978022,
+        "ty": 10.727407692307679,
+        "zoom": 0.8,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/portrait-c6-BIWsqi3I.svg",
+        "assets/portrait-c1-VMeNAzm6.svg",
+        "assets/portrait-c9-BC_Dw7-k.svg",
+        "assets/portrait-c2-oTWtNY8M.svg"
+      ],
+      "problems": []
+    },
+    "412x915/today": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-today.jpg",
+      "sha256": "de02429cdae210dfc7c404139d53ccb2f16ca57dd70c7c792389c492ec284226",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 5,
+      "tags": 4,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "back",
+        "bench"
+      ],
+      "cards": 0,
+      "places": 0,
+      "skies": 0,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.972402073815908,
+        "tx": -340.16226598566436,
+        "ty": 17.097603654691287,
+        "zoom": 1,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": null
+      },
+      "art": [
+        "assets/room-b.back-DyyX5mRn.svg",
+        "assets/room-b.bench-CXPEIkTR.svg"
+      ],
+      "problems": []
+    },
+    "412x915/painted": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-painted.jpg",
+      "sha256": "136feb71827baf1d03203150e2a7735105e6baa4058936f677b71acecd31dddd",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "extend-top",
+        "extend-bottom",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 0,
+      "awayBox": [
+        238,
+        10,
+        166,
+        26
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": "Windows · 2",
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.4821589486126227,
+        "tx": -40.86538168966283,
+        "ty": 20.49122283467335,
+        "zoom": 1,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/extend-top-DM2HzLkA.webp",
+        "assets/extend-bottom-Dh43IHQc.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/mask-skylight-top-DExxgzT8.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "412x915/painted-dark": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-painted-dark.jpg",
+      "sha256": "fc3035563b61ee8b0670e9e92e0967c752e7098baa0fd1543c2930d413cdb005",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 0,
+      "presses": 0,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "extend-top",
+        "extend-bottom",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 0,
+      "awayOffered": 0,
+      "awayBox": null,
+      "awayText": null,
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.4821589486126227,
+        "tx": -40.86538168966283,
+        "ty": 20.49122283467335,
+        "zoom": 1,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": true,
+        "window": "blackout-1",
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/extend-top-DM2HzLkA.webp",
+        "assets/extend-bottom-Dh43IHQc.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/mask-skylight-top-DExxgzT8.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
+      ],
+      "problems": []
+    },
+    "412x915/painted-offer": {
+      "file": "design/phone-ui/components/room-scene/review/412x915-painted-offer.jpg",
+      "sha256": "73cf897cabbd9567c5d46b9dc1051e0ed242a8d766f4466edb14af5a2c42d507",
+      "ok": true,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "source": "assets/index-BMnKVVp3.js",
+          "line": 1,
+          "column": 9361,
+          "kind": "known: zod eval probe, caught; the live game bundle has it too"
+        }
+      ],
+      "figures": 0,
+      "tags": 2,
+      "presses": 2,
+      "slots": 0,
+      "ambient": 1,
+      "layers": [
+        "PV6-D-3",
+        "extend-top",
+        "extend-bottom",
+        "band-0",
+        "band-1",
+        "band-2"
+      ],
+      "cards": 0,
+      "places": 5,
+      "skies": 1,
+      "away": 1,
+      "awayOffered": 1,
+      "awayBox": [
+        229,
+        10,
+        175,
+        44
+      ],
+      "awayText": "6Fay· out of view",
+      "labelBox": [
+        12,
+        10,
+        90,
+        26
+      ],
+      "control": null,
+      "cover": 0,
+      "veil": 0,
+      "layout": {
+        "k": 0.4821589486126227,
+        "tx": -40.86538168966283,
+        "ty": 20.49122283467335,
+        "zoom": 1,
+        "panel": {
+          "width": 412,
+          "height": 781
+        },
+        "held": false,
+        "window": null,
+        "cold": false,
+        "view": "D"
+      },
+      "art": [
+        "assets/PV6-D-3-BKt5byfn.webp",
+        "assets/extend-top-DM2HzLkA.webp",
+        "assets/extend-bottom-Dh43IHQc.webp",
+        "assets/mask-skylight-Bq4fMjUZ.webp",
+        "assets/mask-skylight-top-DExxgzT8.webp",
+        "assets/band-0-HAOO1tWu.webp",
+        "assets/band-1-CejYb0fB.webp",
+        "assets/band-2-B6XXvH9B.webp"
       ],
       "problems": []
     }
@@ -1788,15 +3683,16 @@
           "detail": {
             "resumedAt": 13000,
             "clock": 13000,
-            "afterFrames": 13016.703999999916
+            "startedAfterFrames": 3,
+            "aFrameLater": 13049.982000000076
           }
         },
         {
           "id": "time: suspended, it stands where it was, through clock and updates",
           "ok": true,
           "detail": {
-            "suspendedAt": 13016.703999999916,
-            "afterUpdates": 13016.703999999916,
+            "suspendedAt": 13049.982000000076,
+            "afterUpdates": 13049.982000000076,
             "clock": 31500
           }
         },
@@ -1827,41 +3723,41 @@
           "id": "time: the clock withdrawn and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12033.313999999891,
-            "after": 12033.313999999891,
+            "stood": 12033.294000000093,
+            "after": 12033.294000000093,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12033.313999999891
+            "afterUpdates": 12033.294000000093
           }
         },
         {
           "id": "time: reconnecting and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12049.988000000038,
-            "after": 12049.988000000038,
+            "stood": 12049.999999999987,
+            "after": 12049.999999999987,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12049.988000000038
+            "afterUpdates": 12049.999999999987
           }
         },
         {
           "id": "time: Reduce motion and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12033.293999999933,
-            "after": 12033.293999999933,
+            "stood": 12033.339999999893,
+            "after": 12033.339999999893,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12033.293999999933
+            "afterUpdates": 12033.339999999893
           }
         },
         {
           "id": "time: concealed while running, then shown with Reduce motion: where it stood when hidden",
           "ok": true,
           "detail": {
-            "stood": 12049.999999999827,
-            "shown": 12049.999999999827,
+            "stood": 12049.948000000055,
+            "shown": 12049.948000000055,
             "clockWhenHidden": 30000,
             "clockWhenShown": 40000
           }
@@ -2117,7 +4013,7 @@
           "id": "blocked: in a crowded room at the Largest text, under a choice's bar and the chip, at each phone, whoever is blocked, the pill stays 8 px over its own tag, and it and every tag are apart, inside and clear",
           "ok": true,
           "detail": {
-            "cases": 15,
+            "cases": 20,
             "failed": []
           }
         },
@@ -2132,15 +4028,190 @@
             "follows": true,
             "gone": true
           }
+        },
+        {
+          "id": "painted: the view from the player's own place: its plate, sky and bands, a slot for each place it shows, tags and press squares for those people only, the rest off view",
+          "ok": true,
+          "detail": {
+            "view": "D",
+            "order": [
+              "PV6-D-3",
+              "sky:skylight",
+              "band-0",
+              "B5",
+              "band-1",
+              "B3",
+              "band-2",
+              "B5 front",
+              "B3 front",
+              "B1"
+            ],
+            "slots": [
+              "B5",
+              "B3",
+              "B1"
+            ],
+            "inView": [
+              "3",
+              "8"
+            ],
+            "tagged": [
+              "3",
+              "8"
+            ],
+            "pressed": [
+              "3",
+              "8"
+            ],
+            "offView": [
+              {
+                "seat": 4,
+                "slot": "B4"
+              },
+              {
+                "seat": 6,
+                "slot": "B2"
+              }
+            ],
+            "ownPlace": "B4"
+          }
+        },
+        {
+          "id": "painted: a Blackout window holds the view and the frame through the dark and a resize; no slots and nobody in the dark; lit again, the slots return",
+          "ok": true,
+          "detail": {
+            "before": {
+              "k": 0.45641259698767683,
+              "tx": -38.683249657690546,
+              "ty": -23.751026928343208,
+              "zoom": 1,
+              "panel": {
+                "width": 390,
+                "height": 653
+              },
+              "held": false,
+              "window": "probe-painted",
+              "cold": false,
+              "view": "D"
+            },
+            "darkFrame": {
+              "k": 0.45641259698767683,
+              "tx": -38.683249657690546,
+              "ty": -23.751026928343208,
+              "zoom": 1,
+              "panel": {
+                "width": 390,
+                "height": 653
+              },
+              "held": true,
+              "window": "probe-painted",
+              "cold": false,
+              "view": "D"
+            },
+            "after": {
+              "k": 0.5032241453966694,
+              "tx": -42.65076244309471,
+              "ty": -15.674209177404066,
+              "zoom": 1,
+              "panel": {
+                "width": 430,
+                "height": 741
+              },
+              "held": false,
+              "window": null,
+              "cold": false,
+              "view": "D"
+            },
+            "nobody": true
+          }
+        },
+        {
+          "id": "painted: the view asked for wins; a viewer with no place sees the set view; the wall window's sky runs ahead of the skylight's",
+          "ok": true,
+          "detail": {
+            "viewC": "C",
+            "setView": "A",
+            "skies": [
+              {
+                "opening": "skylight",
+                "ahead": 0
+              },
+              {
+                "opening": "window",
+                "ahead": 55
+              }
+            ]
+          }
+        },
+        {
+          "id": "painted: whoever is in the room but out of view, other than the viewer, is a chip on the right edge, level with the room's name, \"· out of view\"; offered, a 44 px button there that picks them; none in the dark or concealed",
+          "ok": true,
+          "detail": {
+            "awaySeats": [
+              "6"
+            ],
+            "plainSeats": [
+              "6"
+            ],
+            "onEdge": true,
+            "labelTop": 10,
+            "level": true,
+            "levelOffered": true,
+            "worded": true,
+            "quiet": true,
+            "buttons": true,
+            "picked": [
+              [
+                "seat",
+                6
+              ]
+            ],
+            "darkNone": true,
+            "hiddenNone": true,
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "painted: at the Largest text the chip goes under the room's name, clear of it and inside the scene; offered, its ring clear and no shorter than the plain chip",
+          "ok": true,
+          "detail": {
+            "w": 390,
+            "h": 653,
+            "nameBottom": 51,
+            "plainBig": [
+              {
+                "left": 51,
+                "top": 57,
+                "right": 382,
+                "bottom": 109
+              }
+            ],
+            "offeredBig": [
+              {
+                "left": 33,
+                "top": 63,
+                "right": 382,
+                "bottom": 115
+              }
+            ],
+            "taller": true
+          }
         }
       ],
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2167,9 +4238,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CH_5C_c0.js",
+          "source": "assets/index-BMnKVVp3.js",
           "line": 1,
-          "column": 6049,
+          "column": 9361,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
