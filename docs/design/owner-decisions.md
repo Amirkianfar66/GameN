@@ -6,6 +6,27 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: Rooms A and B go to Integration together, once Room A is finished
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 18:40 UTC). At 18:24 the Lead had taken Room B's chain out of draft. The Lead had also given the owner two texts for Integration, at about 18:25 and 18:37 UTC, so that Integration could start on Room B while Room A was finished.
+
+The owner, word for word:
+
+> Regarding Rooms I told you. Let’s finish Room A today then we use both rooms A And B  for the next test deploy stage then go for  codex . We need to present both rooms A and B together
+
+**What it decides, as the Lead reads it:**
+- **The order is: Room A finished, then both rooms together, then Integration (Codex).** Integration gets Rooms A and B together once Room A is finished, not Room B first. This replaces the line in the 18:22 section below that had Room B's chain leave draft so that Integration could start on it.
+- **Room B's chain is back in draft:** #394, #396, #397, #398 and #401.
+  - When Room A's pull requests are ready, the Lead marks all of them ready together, each with the Lead's acceptance.
+  - #335 stays ready for review. It already holds both rooms' design source together, and nothing in the game loads it.
+- **The owner sees both rooms together first.** The Lead's final page shows Room A's and Room B's five views each, with their people, at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)). Then one message to Integration covers both rooms.
+- **The Lead's two texts for Integration are withdrawn.** What they said goes into that one message.
+- **What stays the same:**
+  - "Finished" for Room A is as set in the 18:22 section.
+  - The next test deploy carries both rooms with their people.
+  - Motion & Cinematics' films and Bars & Icons' work stay out of the test.
+  - Nothing reaches staging without the owner's go-ahead.
+
 ## 6 December 2026: Room A finished today, then both painted rooms in the next test deploy
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 18:22 UTC). The Lead had asked whether painted Room B, with Motion & Cinematics' people, goes into the next test game, and had recommended yes.
