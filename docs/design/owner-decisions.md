@@ -6,6 +6,33 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: the menu and pre-game as approved, and the rest as the Lead recommended
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 17:33 UTC). The Lead's messages that afternoon had left three questions open, each with the Lead's recommendation:
+- whether #335 could leave draft (the Lead recommended yes);
+- whether the main menu's film keeps its close shot, as built, or shows the whole ship;
+- whether the Lead should set up an hourly GitHub check for requests addressed to it (the Lead offered to).
+
+The Lead's last message also named one item for later: view A as Room A's view for a viewer with no place in the room.
+
+The owner, word for word:
+
+> All the decisions related to menu and pre-game I already approved them. Others as you recommended
+
+**What it decides, as the Lead reads it:**
+- **The menu and the pre-game stand as the owner already approved them.**
+  - The main menu's film keeps its full-screen close shot, as built ([3 December](#3-december-2026-the-main-menus-film-fills-the-screen)).
+  - The Lead doesn't ask the owner about them again. Since the handover, the pre-game is Integration's to bring to the owner.
+- **#335 leaves draft.**
+  - The Lead marked it ready for review at `670c6f12`, the head the Lead accepted on 2 December.
+  - Integration merges it. It's design source only: nothing in the game loads `design/room-views/`.
+- **The hourly GitHub check is set up.** It's a scheduled task in the Lead's session, at 34 minutes past each hour. It looks for requests addressed to the Lead or the Designer, and runs until the owner tells the Lead to stop it.
+- **Room A's view for a viewer with no place in it is view A** (Vega's), as Room B's is its view A. The owner sees it again on Room A's page.
+- **What stays the same:**
+  - Nothing reaches staging without the owner's go-ahead.
+  - Bars & Icons' and Motion & Cinematics' work stays out of this test game ([2 December](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold)).
+  - Reviews use one iPhone at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
+
 ## 6 December 2026: Bars & Icons' hold ends
 
 **Recorded by the Lead Designer from the Bars & Icons builder's report** (15:43 UTC). The owner wrote in that builder's own chat, and the builder gave the Lead the words exactly. The Lead hasn't seen that chat.
@@ -198,9 +225,9 @@ The owner, word for word, as Integration quoted it:
 - The controls keep their places, sizes and taps. The two-second title and the match screens don't change.
 - The Codex Pre-game Screen Designer owns the screen. The Lead accepted the full-screen menu [on #355](https://github.com/Amirkianfar66/GameN/pull/355#issuecomment-7458649518) at `c1bd3fd0`.
 
-**Still open:**
+**Settled on 6 December:**
 - The full-screen crop is closer, so the ship's nose and its left engine run past the screen's edges. It reads as a close shot, with the camera following the ship.
-- The Lead asked the owner on 6 December whether to keep it or show the whole ship.
+- The Lead asked the owner on 6 December whether to keep it or show the whole ship. The owner answered that the menu's decisions were already approved, so the close shot stays as built ([6 December](#6-december-2026-the-menu-and-pre-game-as-approved-and-the-rest-as-the-lead-recommended)).
 
 ## 2 December 2026: the test game goes ahead without the work on hold
 
