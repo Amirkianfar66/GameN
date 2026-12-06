@@ -34,8 +34,11 @@ import { clearOfOverlays, phoneFrame, pressRects } from './framing.mjs';
 import { PAINTED_ROOMS, PAINTED_RELEASE, SET_VIEW, VIEW_OF_PLACE, mountPainted, paintedFrame, paintedPlaces, paintedView } from './painted.mjs';
 import { roomLayers } from './room-art.mjs';
 import { REACH, extensionLayer, zoomFor } from './room-extension.mjs';
+// 0.7.1: the people of a painted view are drawn by their own module, the Motion & Cinematics builder's; the scene
+// imports it as it is and drives it (roomPeopleInput and roomPeopleUpdate below).
+import { mountRoomPeople } from '../room-people/room-people.mjs';
 
-export const ROOM_SCENE_VERSION = 'room-scene-0.7.0';
+export const ROOM_SCENE_VERSION = 'room-scene-0.7.1';
 export const ROOM_NAMES = Object.freeze({ 'command-room': 'Command Room', 'room-a': 'Room A', 'room-b': 'Room B', hospital: 'Hospital', jail: 'Jail' });
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const [bx, by, box] = FRAME.box;
@@ -106,6 +109,15 @@ function checkHeldFrame(held) {
 const HELD_KEYS = Object.freeze(['context', 'window', 'k', 'tx', 'ty', 'zoom', 'panel', 'cold']);
 
 /**
+ * 0.7.1: the farthest a brace moves a figure, in CSS pixels each way: the blocked film's own largest recoil
+ * (apps/game/hosted/board-v2-drawing/blocked-film.mjs: [-2, 1] times an ease from 0 to 1). A finite brace past it is
+ * clamped, never refused; a malformed one is still refused (the Lead, 6 December 2026). The people's own module moves a
+ * figure and its shadow by exactly the brace, so this bounds how far anyone at a place can draw.
+ */
+export const BRACE_LIMIT = Object.freeze({ dx: 2, dy: 1 });
+const clampBrace = (value, limit) => Math.max(-limit, Math.min(limit, value));
+
+/**
  * The next input from the previous one and an update. The offers and the room's control belong to this
  * viewer: they are dropped while the scene is concealed (never kept for when it shows again), and when
  * the viewer (`self`) changes, unless the same update gives the new viewer's own.
@@ -134,7 +146,7 @@ export function nextRoomSceneInput(previous, input) {
   const blocked = next.blocked ?? null;
   if (blocked !== null && typeof blocked !== 'string' && typeof blocked !== 'number') throw new TypeError('blocked is a seat, or null');
   next.standIns = [...standIns];
-  next.brace = brace === null ? null : { seat: brace.seat, dx: brace.dx, dy: brace.dy };
+  next.brace = brace === null ? null : { seat: brace.seat, dx: clampBrace(brace.dx, BRACE_LIMIT.dx), dy: clampBrace(brace.dy, BRACE_LIMIT.dy) };
   next.overlays = overlays.map(overlayBox);
   next.blocked = blocked;
   next.size = { width, height };
@@ -158,6 +170,58 @@ export function nextRoomSceneInput(previous, input) {
 function placed(state) {
   const places = new Map(slotsOf(state.room, state.roster).map(slot => [slot.id, slot]));
   return state.people.map(person => ({ person, slot: places.get(person.slot) })).filter(p => p.slot);
+}
+
+/**
+ * 0.7.1: the keys of each person the people's own module is given, and the only ones: the same list in room-people,
+ * in this call and in its test (the Lead, 6 December 2026). Public facts: no role, team, offer or the room's control.
+ */
+export const ROOM_PEOPLE_KEYS = Object.freeze(['seat', 'character', 'place', 'health']);
+
+/**
+ * 0.7.1: what the people's own module (../room-people/room-people.mjs) is given for this scene. In a painted view the
+ * lit room shows: its slots, the frame (k, tx, ty), the view, its places and the people standing at those places, each
+ * by ROOM_PEOPLE_KEYS alone: the viewer too when a view asked for shows their place, as the scene draws their tag there
+ * (the view from their own place never does; the Lead, 6 December 2026); nobody out of view, whose chip is the scene's. Elsewhere
+ * (today's pictures, the dark, concealed) `slots` is null and nobody is passed: the module takes down what it drew.
+ * Reads only those facts of a person, and never the offers (`targets`) or the room's control.
+ */
+export function roomPeopleInput(state, { slots = null, frame = null, view = null, places = null, deviceReduced = false } = {}) {
+  const showing = !!(slots && frame && view && places) && state.status !== 'concealed' && state.lighting === 'lit' && state.artReady;
+  const people = showing ? placed(state).filter(({ slot }) => places[slot.id])
+    .map(({ person, slot }) => ({ seat: person.seat, character: person.character, place: slot.id, health: person.health })) : [];
+  return {
+    slots: showing ? slots : null,
+    frame: frame ? { k: frame.k, tx: frame.tx, ty: frame.ty } : null,
+    view: view ?? null,
+    places: places ?? null,
+    people,
+    standIns: [...(state.standIns ?? [])],
+    brace: state.brace ? { seat: state.brace.seat, dx: state.brace.dx, dy: state.brace.dy } : null,
+    clock: state.clock ?? null,
+    reducedMotion: !!(state.reducedMotion || deviceReduced),
+    status: state.status,
+  };
+}
+
+const samePeopleInput = Object.freeze({
+  slots: (a, b) => a === b, view: (a, b) => a === b, places: (a, b) => a === b, clock: (a, b) => a === b,
+  reducedMotion: (a, b) => a === b, status: (a, b) => a === b,
+  frame: (a, b) => a === b || (!!a && !!b && a.k === b.k && a.tx === b.tx && a.ty === b.ty),
+  people: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+  standIns: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+  brace: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+});
+
+/**
+ * 0.7.1: the update the people's module needs, from what it was last given (`sent`) to what it should have now
+ * (`wanted`, from roomPeopleInput): only the inputs that changed, or null when none did. New slots come with their
+ * frame and view in one update; going dark or concealed is `slots: null` (with the status and nobody).
+ */
+export function roomPeopleUpdate(sent, wanted) {
+  const next = {};
+  for (const [key, same] of Object.entries(samePeopleInput)) if (!same(sent[key], wanted[key])) next[key] = wanted[key];
+  return Object.keys(next).length ? next : null;
 }
 
 /** The hold's window: a Blackout window's id, `true` for one Frontend does not name, or null for none. */
@@ -286,8 +350,11 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
 
   let state = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, input);
   let frame = null, layersKey = null, suspended = false, disposed = false, seq = 0;
-  // 0.7.0: a painted view's slots for its people, by place: { body, front }, in the view's depth order. null otherwise.
+  // 0.7.0: a painted view's slots for its people, by place: { body, front, floor (0.7.1) }, in the view's depth order.
+  // null otherwise.
   let placeSlots = null;
+  // 0.7.1: the people's own module, mounted when the lit room first shows a painted view, and what it was last given.
+  let crew = null, crewSent = null;
   // The ambient layer's time: running on the ship's clock, or held still at one sampled moment.
   let ambientLive = false, heldMs = null;
   const people = new Map();
@@ -337,6 +404,29 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
   function clearPeople() {
     for (const entry of people.values()) release(entry);
     people.clear();
+  }
+  const deviceReducedNow = () => !!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  /**
+   * 0.7.1: gives the people's module what changed since it was last given anything (roomPeopleUpdate), and mounts it
+   * when the lit room first shows a painted view. The scene's own suspend() and resume() follow its update().
+   */
+  function driveCrew() {
+    const letter = viewOfFrame(frame);
+    const view = letter ? paintedView(state.room, PAINTED_RELEASE, letter) : null;
+    const wanted = roomPeopleInput(state, { slots: placeSlots, frame, view: letter, places: view?.places ?? null, deviceReduced: deviceReducedNow() });
+    if (!crew) {
+      if (!wanted.slots) return;
+      crew = mountRoomPeople(wanted);
+      crewSent = wanted;
+      if (suspended) crew.suspend();
+      return;
+    }
+    const next = roomPeopleUpdate(crewSent, wanted);
+    if (next) { crew.update(next); crewSent = { ...crewSent, ...next }; }
+  }
+  /** 0.7.1: the slots emptied by the scene itself, whatever the module did, so nothing of the people is left in them. */
+  function emptySlots() {
+    for (const parts of placeSlots?.values() ?? []) for (const node of [parts.body, parts.front, parts.floor]) node?.replaceChildren();
   }
 
   /** Builds the room's pictures and ambient layer when the room, the lights or the frame change; true if rebuilt. */
@@ -398,7 +488,7 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
    */
   function settle(rebuilt, standing = NaN) {
     // The device's Reduce motion counts as well as the game's: a play() here would override the CSS pause.
-    const deviceReduced = !!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const deviceReduced = deviceReducedNow();
     const live = !suspended && state.status === 'live' && !state.reducedMotion && !deviceReduced && state.clock !== null;
     const animations = ambientAnimations();
     if (live) {
@@ -830,6 +920,10 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     films.hidden = concealed;
     frame = roomSceneFrame(state, frame);
     if (concealed) {
+      // 0.7.1: the people's module takes down what it drew, then the scene empties the slots itself.
+      driveCrew();
+      emptySlots();
+      placeSlots = null;
       layers.replaceChildren();
       layersKey = null;
       clearPeople();
@@ -840,8 +934,12 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     }
     const rects = new Map(roomScenePlaces(state, frame).map(r => [r.id, r]));
     const base = new Map(ownPlaces(state, frame).map(r => [r.id, r]));
+    // 0.7.1: going dark, the people's module takes down what it drew before the room is drawn again, and the scene
+    // empties the slots itself.
+    if (crewSent?.slots && state.lighting !== 'lit') { driveCrew(); emptySlots(); }
     const rebuilt = paintLayers();
     paintPeople(rects, base);
+    driveCrew();
     paintAway();
     figureMarks();
     paintOver(rects);
@@ -854,15 +952,21 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     state = nextRoomSceneInput(state, next);
     // A film's every frame changes only its stand-ins or recoil: nothing else is drawn again.
     const keys = Object.keys(next);
-    if (keys.length && keys.every(key => key === 'brace' || key === 'standIns')) { figureMarks(); return; }
+    if (keys.length && keys.every(key => key === 'brace' || key === 'standIns')) { figureMarks(); driveCrew(); return; }
     render();
   }
-  function suspend() { if (disposed) return; const standing = standingNow(); suspended = true; settle(false, standing); }
-  function resume() { if (disposed) return; suspended = false; settle(false, standingNow()); }
+  function suspend() { if (disposed) return; const standing = standingNow(); suspended = true; settle(false, standing); crew?.suspend(); }
+  function resume() { if (disposed) return; suspended = false; settle(false, standingNow()); crew?.resume(); }
   function dispose() {
     if (disposed) return;
     disposed = true;
     root.removeEventListener('click', onClick);
+    // 0.7.1: the people's module goes with the scene and keeps nothing; the scene empties the slots itself.
+    crew?.dispose();
+    crew = null;
+    crewSent = null;
+    emptySlots();
+    placeSlots = null;
     clearPeople();
     disposeCrewMounts(root);
     root.remove();
@@ -919,11 +1023,12 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
      */
     get films() { return disposed ? null : films; },
     /**
-     * 0.7.0: a painted view's slots for its people, by place ('B1'): { body, front }, each an element in the scene's
-     * stacking context at its depth in the view's order, between the bands that hide the person and the ones they stand
-     * in front of. The people's own module draws each person there, in the plate's pixels placed by layout().frame
-     * (k, tx, ty). null for today's pictures, in the dark, concealed, and after dispose(). The scene empties them on
-     * each rebuild of its pictures (a new size, the lights), so the module mounts again then.
+     * 0.7.0: a painted view's slots for its people, by place ('B1'): { body, front, floor }, each an element in the
+     * scene's stacking context at its depth in the view's order, between the bands that hide the person and the ones
+     * they stand in front of; the floor (0.7.1) under every band, for the shadow. The scene gives them to the people's
+     * own module itself (0.7.1), which draws each person there, in the plate's pixels placed by layout().frame
+     * (k, tx, ty). null for today's pictures, in the dark, concealed, and after dispose(). Each rebuild of the pictures
+     * (a new size, the lights) makes new slots, which the scene hands the module in its next update.
      */
     get slots() { return disposed || !placeSlots || state.status === 'concealed' || state.lighting === 'dark' ? null : placeSlots; },
   });

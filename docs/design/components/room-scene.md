@@ -1,6 +1,6 @@
 # Room scene: Designer's runtime component
 
-**Version:** `room-scene-0.7.0`. **Status (6 December 2026):** 0.7.0 is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. It is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room. Its base is 0.6.1 (#394), on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
+**Version:** `room-scene-0.7.1`. **Status (6 December 2026):** 0.7.1 wires the people's own module into the painted view: the scene imports the Motion & Cinematics builder's `room-people` and drives it, with a floor slot for each person's shadow. It runs on that module's own commit, `room-people-0.1.0` at `e51ee70a` (#398, stacked on #397), shown with it on one joint page for the Lead (6 December). 0.7.0, its base (#397), is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. 0.7.0 is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room, on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
 
 0.5.1 answered two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). Integration admits its module graph to the hosted build and registers the room art's version. It is not a release.
 
@@ -15,6 +15,33 @@
 - the approved room pictures, `room-drawing-1.0.0` (DSN-REQ-18), through the art bundles;
 - the owner's "a fifth wider" framing, with the rooms' extension above and below the pictures (11 November);
 - the Officer's "Blocked" pill on sheet 21 (0.6.0).
+
+## What changed in 0.7.1
+
+The people of a painted view are the Motion & Cinematics builder's own runtime component, `design/phone-ui/components/room-people/room-people.mjs` (`room-people-0.1.0`). The scene imports it as it is and drives it; Frontend passes nothing new. The order agreed with the Lead and that builder on 6 December: their stub first, then this wiring against it, then one joint page for the Lead before anything is pushed.
+
+- **The call.** When the lit room first shows a painted view, the scene mounts `mountRoomPeople(input)`. After that, each change sends `update(next)` with only the inputs that changed (`roomPeopleUpdate()`). The input is `roomPeopleInput()`'s:
+  - `slots`, `frame` (`k`, `tx`, `ty`), `view` and the view's `places`;
+  - `people`: people are those at the drawn view's places, the viewer included when the view shows their place (the Lead, 6 December). Each has exactly `seat`, `character`, `place` and `health` (`ROOM_PEOPLE_KEYS`): the one list in the module, in this call and in its test (the Lead, 6 December).
+    - The view from the viewer's own place never shows that place, so there the viewer is not passed.
+    - A view asked for (`view`) that shows the viewer's place passes them like anyone there, as the scene draws their tag and press square there.
+    - Anyone out of view is not passed; the out-of-view chip stays the scene's;
+  - `standIns`, `brace`, `clock`, `reducedMotion` (the game's or the device's) and `status`, as the scene has them.
+
+  Nothing else is read of a person, and the viewer's offers (`targets`) and the room's control are never read.
+- **The slots.** Every place now has three: `body`, `front` and `floor`.
+  - The floor lies under every band, at z 5, over the plate, the sky and the extension bands. The module draws each person's shadow there.
+  - Where the view's order names no front for a place (view A's B3 and B5, view D's B1), the front lies just over the body, under the order's next entry.
+- **The brace is clamped** to the blocked film's largest recoil, 2 CSS px across and 1 up or down (`BRACE_LIMIT`). `apps/game/hosted/board-v2-drawing/blocked-film.mjs` moves the figure by [−2, 1] times an ease from 0 to 1. A finite brace past the limit is clamped, never refused; a malformed one is still a `TypeError` (the Lead, 6 December). The module moves a figure and its shadow by exactly the brace, so the limit bounds how far anyone at a place can draw, and the people's builder counts it in each place's reach.
+- **The lifecycle,** as agreed with the module's builder:
+  - Going dark or concealed: `update({ slots: null, … })` with nobody, then the scene empties every slot itself, whatever the module did.
+  - Lit again, a new size or a new view: the new slots and frame in one update. The module draws the clock's moment.
+  - The scene's own `suspend()` and `resume()` are forwarded after its update. The module freezes rather than taking anything down, since the room stays on screen when the window only loses focus.
+  - The module's `dispose()` goes with the scene's. A remount is a new mount on the same clock.
+- **Drawn:** the module draws the accepted Room B people in their places' slots, each with a floor shadow. In the dark and concealed, nobody.
+- **The slots are full size,** each the whole stage, empty until the module draws in it. The Lead's check on 6 December, one painted view at 390 × 844 and device scale 3 (CDP LayerTree):
+  - 0.7.1 composites the same 71 layers, with the same total bounds, as 0.7.0, with and without the people.
+  - One slot is composited for overlapping the sky's animated layers: B5's body in 0.7.0, B5's floor in 0.7.1. The bands between the two are rasterized in that layer rather than the root, which moves a few pixels of the painted captures by at most 5 of 255 before JPEG. 0.7.0's own captures are byte-identical run to run.
 
 ## What changed in 0.7.0
 
@@ -131,7 +158,7 @@ The owner decided on 15 November that Designer writes the game's connection for 
 | Added | What it does |
 | --- | --- |
 | `standIns: [seat]` | Those people's figures are not drawn, because the game's film draws them (a gowned patient, a walk, a release). Their tag, turn mark, press square and place in `layout()` stay |
-| `brace: { seat, dx, dy }` | Moves that person's figure by `dx`, `dy` CSS pixels: the recoil of "ATTACK BLOCKED". The tag, press square and everyone else stay. Updates that change only `brace` or `standIns` redraw nothing else, so a film can send one every frame |
+| `brace: { seat, dx, dy }` | Moves that person's figure by `dx`, `dy` CSS pixels: the recoil of "ATTACK BLOCKED". The tag, press square and everyone else stay. Updates that change only `brace` or `standIns` redraw nothing else, so a film can send one every frame. From 0.7.1 the offset is clamped to `BRACE_LIMIT`: 2 px across and 1 px up or down, the blocked film's largest recoil |
 | `scene.films` | A container for the game's films inside the scene's stacking context, making none of its own, so what the game puts there interleaves with the scene by z-index (see [Films](#films)). Hidden while concealed; `null` after `dispose()` |
 
 Nothing else changes: the same pictures, framing, people, offers, states and records. The probe adds three `films` checks.
@@ -180,9 +207,10 @@ Designer's, runtime-safe, in `design/phone-ui/components/`:
 
 | Path | What |
 | --- | --- |
-| `room-scene/room-scene.mjs` | `mountRoomScene()`, `nextRoomSceneInput()`, `roomSceneFrame()`, `roomScenePlaces()`, `roomSceneKeepClear()` (0.6.0), `viewOfFrame()` and `roomSceneView()` (0.7.0), `seatNumber()`, `ROOM_NAMES`, `ROOM_SCENE_DEFAULTS`, `ROOM_SCENE_VERSION` |
-| `room-scene/painted.mjs` | 0.7.0: the painted path. `PAINTED_RELEASE`, `PAINTED_ROOMS`, `VIEW_OF_PLACE`, `SET_VIEW`, `paintedView()`, `paintedFrame()`, `paintedPlaces()`, `paintedSkies()`, `nightFilterMarkup()` and `mountPainted()` |
+| `room-scene/room-scene.mjs` | `mountRoomScene()`, `nextRoomSceneInput()`, `roomSceneFrame()`, `roomScenePlaces()`, `roomSceneKeepClear()` (0.6.0), `viewOfFrame()` and `roomSceneView()` (0.7.0), `roomPeopleInput()`, `roomPeopleUpdate()`, `ROOM_PEOPLE_KEYS` and `BRACE_LIMIT` (0.7.1), `seatNumber()`, `ROOM_NAMES`, `ROOM_SCENE_DEFAULTS`, `ROOM_SCENE_VERSION` |
+| `room-scene/painted.mjs` | 0.7.0: the painted path. `PAINTED_RELEASE`, `PAINTED_ROOMS`, `VIEW_OF_PLACE`, `SET_VIEW`, `paintedView()`, `paintedFrame()`, `paintedPlaces()`, `paintedSkies()`, `nightFilterMarkup()` and `mountPainted()`; `FLOOR_Z` (0.7.1) |
 | `room-scene/room-views-room-b.mjs` | 0.7.0: Room B's five painted views (pictures, camera, places, glass, order and kept-clear boxes), written by `design/tools/room-views-data.mjs` |
+| `room-people/room-people.mjs` | 0.7.1: the people of a painted view, the Motion & Cinematics builder's own component, imported as it is: `mountRoomPeople()`. Not part of this component's files |
 | `room-scene/room-scene.css` | Every style, scoped under `.ms-room-scene`; it imports `ambient.css` |
 | `room-scene/framing.mjs` | `phoneFrame`, `paintedExtent`, `pressRects`: the pack's framing (T1 as corrected in #229); `clearOfOverlays` and `OVERLAY_CLEAR` (0.6.0): the press squares clear of the shell's overlays |
 | `room-scene/figure-extents.mjs` | The measured outlines the framing needs, written by `design/tools/phone-ui-figure-extents.mjs` |
@@ -320,7 +348,7 @@ No input carries a role, a team or any other private fact.
 | `versions` | Public | `null` | The match's pinned art versions, passed to the crew runtime |
 | `label` | Phone | `true` | Show the room's name |
 | `standIns` | Public | `[]` | 0.4.0: seats whose figure the game's film draws instead. Their tag, turn mark, press square and place stay |
-| `brace` | Public | `null` | 0.4.0: `{ seat, dx, dy }`, the recoil: that person's figure moves by `dx`, `dy` CSS pixels |
+| `brace` | Public | `null` | 0.4.0: `{ seat, dx, dy }`, the recoil: that person's figure moves by `dx`, `dy` CSS pixels. 0.7.1: clamped to ±2 across and ±1 up or down (`BRACE_LIMIT`); a malformed brace is still refused |
 | `heldFrame` | Public | `null` | 0.5.1: another scene's `hold()`, given when this room is mounted again in the same Blackout window (Board → Room). Coordinates only; anything else is refused |
 | `roomArt` | Public | `null` | The room-art release the match's bundles carry. `'room-drawing-1.0.0'` frames a fifth wider, with the extension; anything else, or `null`, keeps the pack's framing. A change frames afresh, even within a hold |
 | `overlays` | Phone | `[]` | 0.6.0: the boxes the shell lays over the scene, `{ left, top, width, height }` in CSS pixels from its top left: a choice's bar, the "Other rooms · n" chip. Offered people and positions step clear of them, on their own place; the tags and the Blocked pill keep clear; the frame never moves for them. Kept while concealed: they are the shell's geometry |
@@ -436,8 +464,39 @@ These are listed, not omitted:
 | Ship life (#230) | The gameplay contract |
 | The top bar, the tabs and Pass | In the shell component ([phone-shell](phone-shell.md), #265), which hosts this scene in its stage |
 | Captures of the other rooms | Not taken yet; the component draws all five rooms |
+| The tags fitted to the drawn people: under the feet, over the head when the feet are hidden, never more than 30 px from the drawn box | The scene's next step, by the people's builder's rules (the Lead, 6 December) |
+| Room A's people, and the reach of everyone at each place | The people module's 0.2.0 |
 
 ## Checks run on this version
+
+- **0.7.1, on the people module's commit `e51ee70a` (#398, `room-people-0.1.0`), stacked on 0.7.0,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `a66293fe` with the source clean; the build and the tests on the commit that records it:
+
+  | Check | Result |
+  | --- | --- |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 18 of 18 |
+  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own) | 13 of 13 |
+  | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
+  | `npm run build`, then `npm run test:design` | The build passes. 538 of 563: the new tests pass. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.7.1 also changes `room-scene.mjs` and `painted.mjs`, and brings the people module's 26 files into the room graph |
+  | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads |
+  | `node design/tools/room-scene-check.mjs` | 56 of 56 captures (fourteen states at 402 × 742, 390 × 844, 430 × 932 and 412 × 915), and 46 of 46 probe checks |
+  | `node design/tools/room-people-check.mjs` (the people module's own check, on this tree) | 30 of 30 captures, and 50 of 50 probe checks |
+
+  - **The new test** checks what the people's module is given:
+    - exactly the agreed keys, for the people at the drawn view's places;
+    - never the viewer in their own view, and never anyone out of view (seat 5 at B5 in view C);
+    - the viewer when a view asked for shows their place: the viewer at B3, view A asked for, seat 3 passed;
+    - nothing else of a person, nor the viewer's offers or the room's control, which throw if read;
+    - nobody in the dark, concealed or with today's pictures;
+    - only what changed in each update.
+
+    It also checks the brace's clamp: 6, −3 comes out at 2, −1, and a malformed brace is still refused. With the place filter taken out, the test fails.
+  - **The probe's two new checks** (`people`): every place's slots are body, front and floor, with the floor over the plate, sky and extension bands and under every band; and whatever is drawn in the slots is gone in the dark and when concealed. The recoil check expects the clamped offset.
+  - **The captures** in today's states differ from 0.7.0's only in the crew's idle motion: 20 of the 44 are unchanged byte for byte, and the other 24 differ in at most 74 pixels by more than 32 of 255 (three in none), all where the crew stand. In `painted` and `painted-offer` the people's module now draws Room B's people at their places, with their floor shadows. In `painted-dark` nobody is drawn: one is unchanged, and three differ by at most 5 of 255.
+  - **The empty floor slot.** Without people, the painted captures differ from 0.7.0's by at most 5 of 255 before JPEG (13 after). 0.7.0's own captures are byte-identical run to run, so this is not noise. With the floor slot left out the captures are pixel-identical to 0.7.0's.
+    - In Chrome's layer tree (one painted view at 390 × 844 and device scale 3), 0.7.0 and 0.7.1, with and without people, composite the same 71 layers with the same total bounds: 12.89 screens.
+    - The one place slot composited for overlapping the sky's animated layers is B5's body in 0.7.0 and B5's floor in 0.7.1, so a few bands are drawn into that layer rather than the root. The full-size slots stay (the Lead, 6 December).
+  - **The joint page** "Scene and People Check" shows Room B's five views with their people at 390 × 844, each as the player at its place sees it, with lights out, concealed and an offer. The Lead accepted it as 0.7.1's look on 6 December.
+  - **The record** (`review/check.json`) and the captures were recorded on `a66293fe` (0.7.1), with the source clean; 0.7.0's on `ff9775e5`. The headers' SHA-256 is unchanged.
 
 - **0.7.0, on main at `51f2d67d` with 0.6.1,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ff9775e5` with the source clean; the build and the tests on the commit that records it:
 

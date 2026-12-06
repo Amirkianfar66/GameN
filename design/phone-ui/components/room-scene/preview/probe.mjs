@@ -25,6 +25,8 @@
 //             tags, the room's name and control and the overlays; none in the dark or once concealed;
 //             (0.6.1) in a crowded room at the Largest text, under a choice's bar and the chip, at each
 //             phone, still 8 px over its own tag
+//   people    (0.7.1) each place's slots are body, front and floor, the floor under every band; whatever is
+//             drawn in a slot is gone once the room goes dark or is concealed (the scene empties them itself)
 //   painted   (0.7.0) Room B's painted view from the player's place: plate, sky, bands and slots in order,
 //             tags only for the places it shows; the view held through a Blackout window; the set view
 // With the device's Reduce motion (the check emulates it), it checks that setting instead.
@@ -355,17 +357,18 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     check('films: a stand-in keeps its tag, its place and its press square without its figure, and only its own',
       hidden && kept && othersSeen && restored, { hidden, kept, othersSeen, restored });
 
-    // The recoil: one figure moves by dx, dy; its tag stays; null puts it back. No other figure moves.
+    // The recoil: one figure moves by dx, dy; its tag stays; null puts it back. No other figure moves. 0.7.1: the offset
+    // is clamped to the blocked film's largest recoil (BRACE_LIMIT), so 6, -3 moves it 2, -1.
     const at = n => { const r = n.getBoundingClientRect(); return [r.left, r.top]; };
     const figure = figs(seat)[0], tagNode = person(seat).querySelector('.ms-rs-tag'), other = figs(others[0])[0];
     const [fx, fy] = at(figure), tagBefore = at(tagNode), otherBefore = at(other);
     scene.update({ brace: { seat: first, dx: 6, dy: -3 } });
     const [bx, by] = at(figure);
-    const moved = near(bx - fx, 6, 0.5) && near(by - fy, -3, 0.5) && figs(seat)[0] === figure;
+    const moved = near(bx - fx, 2, 0.5) && near(by - fy, -1, 0.5) && figs(seat)[0] === figure;
     const still = JSON.stringify(at(tagNode)) === JSON.stringify(tagBefore) && JSON.stringify(at(other)) === JSON.stringify(otherBefore);
     scene.update({ brace: null });
     const back = JSON.stringify(at(figure)) === JSON.stringify([fx, fy]);
-    check('films: the recoil moves one figure by dx, dy, and not its tag or anyone else; null puts it back',
+    check('films: the recoil moves one figure by dx, dy, clamped to the blocked film\'s largest recoil (6, -3 moves it 2, -1), and not its tag or anyone else; null puts it back',
       moved && still && back, { moved: [bx - fx, by - fy], still, back });
 
     // The films container: in the scene's own stacking context, making none of its own, so a film at
@@ -639,7 +642,7 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     const scene = mount({ roomArt: art, targets: { seats: base.people.map(p => p.seat), picked: [] }, control: null });
     const root = scene.element, laid = scene.layout(), view = laid.frame.view;
     const own = base.people.find(p => String(p.seat) === String(base.self));
-    const order = [...root.querySelectorAll('.ms-rs-layers > *')].map(n => n.dataset.layer ?? (n.dataset.place ? `${n.dataset.place}${n.dataset.part === 'front' ? ' front' : ''}` : n.dataset.opening ? `sky:${n.dataset.opening}` : n.className));
+    const order = [...root.querySelectorAll('.ms-rs-layers > *')].map(n => n.dataset.layer ?? (n.dataset.place ? `${n.dataset.place}${n.dataset.part === 'body' ? '' : ` ${n.dataset.part}`}` : n.dataset.opening ? `sky:${n.dataset.opening}` : n.className));
     const slots = scene.slots;
     const inView = laid.people.map(p => String(p.seat)).sort();
     const tagged = [...root.querySelectorAll('.ms-rs-person')].map(n => n.dataset.seat).sort();
@@ -663,6 +666,33 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     const held = darkFrame.held && darkFrame.view === before.view && darkFrame.k === before.k && darkFrame.tx === before.tx && darkFrame.ty === before.ty;
     check('painted: a Blackout window holds the view and the frame through the dark and a resize; no slots and nobody in the dark; lit again, the slots return',
       held && darkSlots === null && nobody && scene.slots instanceof Map && after.view === before.view, { before, darkFrame, after, nobody });
+
+    // 0.7.1: every place's slots are body, front and floor; the floor over the plate, sky and extension bands and
+    // under every band; the body and front in the order (10 and up).
+    const layersNode = root.querySelector('.ms-rs-layers'), zOf = n => Number(n.style.zIndex);
+    const parts = [...scene.slots.entries()].map(([place, s]) => ({ place, body: zOf(s.body), front: zOf(s.front), floor: zOf(s.floor),
+      inLayers: [s.body, s.front, s.floor].every(n => n?.parentElement === layersNode), named: s.floor.dataset.part === 'floor' && s.front.dataset.part === 'front' }));
+    const under = [...layersNode.children].filter(n => !n.dataset.place).map(n => ({ what: n.dataset.layer ?? n.dataset.opening ?? n.className, z: zOf(n) }));
+    check('people: every place\'s slots are body, front and floor; the floor over the plate, sky and extension bands and under every band',
+      parts.length >= 3 && parts.every(p => p.inLayers && p.named && p.floor === 5 && p.body >= 10 && p.front > p.body)
+        && under.every(u => u.z < 5 || u.z >= 10), { parts, under });
+    // Whatever is drawn in a slot is gone once the room goes dark, and once it is concealed: the scene empties the
+    // slots itself, whatever the people's module does. A mark stands in for a drawn person.
+    const mark = () => { const s = scene.slots; for (const v of s?.values() ?? []) for (const n of [v.body, v.front, v.floor]) n.append(root.ownerDocument.createElement('i')); return s; };
+    const left = s => [...(s?.values() ?? [])].reduce((n, v) => n + [v.body, v.front, v.floor].filter(x => x.isConnected && x.childElementCount).length, 0);
+    const litSlots = mark();
+    scene.update({ lighting: 'dark' });
+    const afterDark = { left: left(litSlots), slots: scene.slots, shown: root.querySelectorAll('.ms-rs-layers i').length,
+      emptied: [...litSlots.values()].every(v => [v.body, v.front, v.floor].every(n => n.childElementCount === 0)) };
+    scene.update({ lighting: 'lit' });
+    const relit = mark();
+    scene.update({ status: 'concealed' });
+    const afterHidden = { left: left(relit), slots: scene.slots, shown: root.querySelectorAll('.ms-rs-layers i').length,
+      emptied: [...relit.values()].every(v => [v.body, v.front, v.floor].every(n => n.childElementCount === 0)) };
+    check('people: whatever is drawn in the slots is gone in the dark and when concealed; no slots either way',
+      litSlots instanceof Map && relit instanceof Map && afterDark.left === 0 && afterDark.slots === null && afterDark.shown === 0 && afterDark.emptied
+        && afterHidden.left === 0 && afterHidden.slots === null && afterHidden.shown === 0 && afterHidden.emptied,
+      { afterDark: { ...afterDark, slots: afterDark.slots && 'kept' }, afterHidden: { ...afterHidden, slots: afterHidden.slots && 'kept' } });
     scene.dispose();
 
     // The view asked for wins; a viewer with no place sees the room's set view; a wall window's sky runs ahead of the skylight's.
