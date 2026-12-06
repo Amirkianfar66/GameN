@@ -255,8 +255,13 @@ Each has no unexpected policy report (only zod's known, caught eval probe), no f
 - Physical phones, Safari, screen readers, the frame rate and a live match.
 ### The merge gate's comparison
 
-`design/tools/phone-ui-native-compare.mjs --only room-a,room-b,command-room,hospital,targeting,blackout,reconnecting,block`:
-- It sets the pack beside this build, part by part. Its `compare.json` is in `design/phone-ui/review/room-connection/`; its pictures stay outside the repository.
+**6 December, on room scene 0.6.0's inputs:** `design/tools/phone-ui-native-compare.mjs --build <the room check's kept bundle> --only room-a,room-b,targeting,blackout`, once with `--size 390x844` (`compare.json`) and once with `--size 430x932` (`compare-430x932.json`), both in `design/phone-ui/review/room-connection/`; the pictures stay outside the repository.
+- The pack at `f8838afb`, clean. The build is the room check's own bundle: the candidate `35e6213a`, clean, with the art from main `51f2d67d`.
+- Every part is drawn on both sides with no problem, and each native page's 33 responses carried the seven production headers.
+- The visual verdict is the Lead Designer's, on the pull request. At 402 × 742 the evidence is the room check's own captures.
+
+**16 November** (room scene 0.5.0), `--only room-a,room-b,command-room,hospital,targeting,blackout,reconnecting,block`, recorded then in `compare.json` (now in the history):
+- It sets the pack beside this build, part by part.
 - The build is the check's own bundle, so it names the same candidate and art commits.
 - **The room surfaces agree:** the pack's prototype and the game now draw the same component.
 - **The differences are elsewhere:**
