@@ -29,6 +29,11 @@
 // no room ("Captured now: the 3 players in the other room."; "Captured now: no one was in the other room."), and
 // no "server" sentence in a time line: "Captured · Round 6" and "Active now · Round 6", not "Round 6 · when the
 // server accepted it". These depart from the pack's afterRegister() words for sheets 29.1 and 29.2.
+// 0.3.0 (the owner's 6 December 2026 playtest, #390): the Food Task tile in the tiles' grid, after the role's tiles,
+// on "Your turn" and on "Not your turn" alike (`foodTask: { enabled, reason }`, `onFoodTask()`). It opens the existing
+// Food flow, which is Frontend's; it is not a command and never stands for Supply, which keeps its own tile. Its icon is
+// the food gauge's form of the family's supply drawing, filled, as the top bar's gauge draws it, painted by the family's
+// own painter; no icon is drawn for it.
 //
 // What it never does: decide which actions a role has or which are offered, why one is not, who can be
 // chosen, what an action costs or does, or whether it was accepted. Every state, line, reason, person, fact
@@ -37,8 +42,9 @@
 
 import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 import { TILE_STATES, createPlayParts } from '../play-parts/play-parts.mjs';
+import { iconPaintedSvg } from '../icon-paint.mjs';
 
-export const ACTIONS_VERSION = 'actions-0.2.6';
+export const ACTIONS_VERSION = 'actions-0.3.0';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const TURNS = Object.freeze(['own', 'other']);
 const AFTER_KINDS = Object.freeze(['registered', 'accepted', 'active', 'captured']);
@@ -79,6 +85,8 @@ export const ACTION_LOOKS = Object.freeze({
 export const ACTION_WORDS = Object.freeze({
   yourTurn: 'Your turn', notYourTurn: 'Not your turn', round: n => `Round ${n}`,
   tilesLabel: 'Your actions', notAvailable: 'Not available now',
+  // 0.3.0 (#390): the Food Task's tile.
+  foodTask: 'Food Task',
   actions: 'Actions', actionsSub: (role, room) => [role, room].filter(Boolean).join(' · ') || null,
   list: 'Choose from a list', listSub: title => `${title} · everyone you can reach`, listButton: 'List',
   // "Player" keeps its number, and a seat or name its separator, on one line (no-break spaces), so no line starts
@@ -221,8 +229,27 @@ function part(defaults, viewerKeys, check) {
   return { normalize, merge };
 }
 
-/** The tiles' inputs (sheet 28). */
-export const ACTIONS_DEFAULTS = Object.freeze({ ...COMMON, turn: 'own', round: null, tiles: Object.freeze([]), note: null });
+/**
+ * The Food Task tile's icon (0.3.0, #390): the family's supply drawing in its filled form, the form the top bar's food
+ * gauge draws (design/phone-ui/components/food/food-gauge.mjs: ic('supply', { filled: true })), painted by the family's
+ * painter, as every tile's icon is painted. Supply's tile paints the same drawing open, so the two read apart. No
+ * icon is drawn for it. Its own ids, so it never leans on another drawing's.
+ */
+export const FOOD_TASK_ICON = Object.freeze({ name: 'supply', form: 'filled' });
+const FOOD_TASK_ART = iconPaintedSvg(FOOD_TASK_ICON.name, { className: 'ms-k-paint', id: 'ms-ac-food', open: false });
+
+/** The tiles' inputs (sheet 28). 0.3.0: `foodTask`, the Food Task tile, or null for none. */
+export const ACTIONS_DEFAULTS = Object.freeze({ ...COMMON, turn: 'own', round: null, tiles: Object.freeze([]), note: null, foodTask: null });
+/**
+ * The Food Task (0.3.0): { enabled, reason } from Frontend, or null for no tile. Enabled, it opens the Food flow;
+ * not, it shows the server's reason, or "Not available now", and takes no tap. Whether it is offered is Frontend's.
+ */
+function checkFoodTask(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== 'object' || typeof value.enabled !== 'boolean') throw new TypeError('foodTask is { enabled, reason }, or null');
+  const reason = optionalText(value.reason, 'foodTask.reason');
+  return Object.freeze({ enabled: value.enabled, reason: value.enabled ? null : reason });
+}
 function checkTiles(list) {
   if (!Array.isArray(list)) throw new TypeError('tiles is a list of { type, state, note, reason, badge }');
   const seen = new Set();
@@ -240,10 +267,10 @@ function checkTiles(list) {
     return Object.freeze({ type: t.type, state, note: optionalText(t.note, `tiles[${i}].note`), reason: optionalText(t.reason, `tiles[${i}].reason`), badge });
   }));
 }
-const TILES = part(ACTIONS_DEFAULTS, ['tiles', 'note'], next => {
+const TILES = part(ACTIONS_DEFAULTS, ['tiles', 'note', 'foodTask'], next => {
   if (!TURNS.includes(next.turn)) throw new TypeError(`turn is own or other, not ${JSON.stringify(next.turn)}`);
   if (next.round !== null && next.round !== undefined && !(Number.isSafeInteger(next.round) && next.round >= 0)) throw new TypeError('round is a whole number, or null');
-  return { ...next, round: next.round ?? null, tiles: checkTiles(next.tiles), note: optionalText(next.note, 'note') };
+  return { ...next, round: next.round ?? null, tiles: checkTiles(next.tiles), note: optionalText(next.note, 'note'), foodTask: checkFoodTask(next.foodTask) };
 });
 /** The tiles' input, checked and normalized: checking it again changes nothing. */
 export const checkActions = input => TILES.normalize(input);
@@ -362,6 +389,14 @@ export function actionWords({ type, targets = [], viewer = null, position = null
  * "Not available now" (T3).
  */
 export const tileLine = t => (t.state === 'unavailable' || t.state === 'spent' ? t.reason ?? ACTION_WORDS.notAvailable : t.note);
+/**
+ * The Food Task tile's props (0.3.0): its name, its icon, and, when not enabled, the server's reason or "Not available
+ * now" under it. Enabled, it has no line.
+ */
+export const foodTaskTile = foodTask => ({
+  art: FOOD_TASK_ART, name: ACTION_WORDS.foodTask, state: foodTask.enabled ? 'available' : 'unavailable',
+  note: foodTask.enabled ? null : foodTask.reason ?? ACTION_WORDS.notAvailable, intent: 'food-task', value: 'food-task',
+});
 
 // ── The shell's frames and words ────────────────────────────────────────
 /** The tiles' sheet: "Actions", the role and the room, Close. */
@@ -641,8 +676,9 @@ function mountPart(host, name, model, input, handlers, paint) {
 
 /**
  * The tiles (sheet 28): "Your turn" or "Not your turn" and the round, every action of the viewer's role as a
- * tile in the order given, and the line under them. Handlers: onTile(type) for an available or chosen tile,
- * onFocusReturn(detail). Each tile is kept by its type, so a focused tile keeps its element and its focus.
+ * tile in the order given, then (0.3.0) the Food Task tile when given, and the line under them. Handlers:
+ * onTile(type) for an available or chosen tile, onFoodTask() for an enabled Food Task, onFocusReturn(detail). Each
+ * tile is kept by its type, and the Food Task's by itself, so a focused tile keeps its element and its focus.
  */
 export function mountActions(host, input = {}, handlers = {}) {
   return mountPart(host, 'tiles', TILES, input, handlers, ({ doc, kit, parts, root, policy }) => {
@@ -654,14 +690,19 @@ export function mountActions(host, input = {}, handlers = {}) {
     const note = kit.groupNote('');
     note.classList.add('ms-ac-note');
     const nodes = new Map();
+    let food = null;
     return {
-      tap: target => { if (target.dataset.intent === 'tile') handlers.onTile?.(target.dataset.value); },
+      tap: target => {
+        if (target.dataset.intent === 'tile') handlers.onTile?.(target.dataset.value);
+        else if (target.dataset.intent === 'food-task') handlers.onFoodTask?.();
+      },
       paint: s => {
         const concealed = s.status === 'concealed';
         if (concealed) {
           // Emptied, not hidden: no tile, name, line or reason stays in the page.
           for (const node of nodes.values()) policy.remove(node);
           nodes.clear();
+          if (food) { policy.remove(food); food = null; }
           for (const n of [head, wrap, note]) n.remove();
           return;
         }
@@ -670,7 +711,7 @@ export function mountActions(host, input = {}, handlers = {}) {
         const wanted = new Set(s.tiles.map(t => t.type));
         for (const [type, node] of nodes) if (!wanted.has(type)) { policy.remove(node); nodes.delete(type); }
         // A tile moved to its new place keeps its element; the focus, which a move drops, is put back on it.
-        const focused = [...nodes.values()].find(node => node === doc.activeElement) ?? null;
+        const focused = [...nodes.values(), food].find(node => node && node === doc.activeElement) ?? null;
         s.tiles.forEach((t, i) => {
           const l = ACTION_LOOKS[t.type];
           let node = nodes.get(t.type);
@@ -679,6 +720,13 @@ export function mountActions(host, input = {}, handlers = {}) {
           policy.control(node, { intent: 'tile', off: !['available', 'selected'].includes(t.state), busy: t.state === 'sending' });
           if (grid.children[i] !== node) grid.insertBefore(node, grid.children[i] ?? null);
         });
+        // 0.3.0: the Food Task after the role's tiles, in the same grid; none when not given.
+        if (s.foodTask) {
+          const props = foodTaskTile(s.foodTask);
+          if (!food) { food = parts.tile(props); food.classList.add('ms-ac-food'); } else parts.setTile(food, props);
+          policy.control(food, { intent: 'food-task', off: !s.foodTask.enabled, reason: s.foodTask.enabled ? null : props.note });
+          if (grid.children[s.tiles.length] !== food) grid.insertBefore(food, grid.children[s.tiles.length] ?? null);
+        } else if (food) { policy.remove(food); food = null; }
         if (focused?.isConnected && doc.activeElement !== focused) focused.focus({ preventScroll: true });
         kit.text(note, s.note ?? '');
         if (s.note && !note.isConnected) wrap.after(note);
