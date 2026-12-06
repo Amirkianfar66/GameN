@@ -10,6 +10,10 @@
 //             and is aria-disabled (sending: aria-busy too); not interactive or reconnecting, no tile takes a
 //             tap, and reconnecting says the shell's words
 //   t3        a tile not offered without the server's reason says "Not available now"; with one, says it
+//   food      (0.3.0) the Food Task tile after the role's tiles in the same grid, on either turn: open, a tap reports
+//             onFoodTask() and never onTile; not open, it says the server's reason or "Not available now", takes no
+//             tap and is aria-disabled; it keeps its element and the focus as it opens and closes and as the role's
+//             tiles change; null, no tile; concealed or for a new viewer, it is dropped; its icon is not Supply's
 //   list      a row reports its seat as Frontend gave it; each row is kept by its seat; Supply's first pick
 //             is marked; "Dev (you)"; a focused row keeps the focus when the groups change
 //   check     the person, both people (Supply) or the action's icon; "yourself" for this viewer; the facts;
@@ -72,7 +76,7 @@ export async function runActionsProbe({ sizes, versions }) {
     const intents = [];
     const record = name => (...args) => intents.push([name, ...args]);
     const shell = mountPhoneShell(frame, { ...state.shell, viewer: 'seat-4', versions, insets: size.insets }, { onSheetAction: record('onSheetAction') });
-    const part = MOUNTS[state.part.kind](shell.sheetBody, inputOf(key, extra), { onTile: record('onTile'), onPick: record('onPick'), onFocusReturn: record('onFocusReturn') });
+    const part = MOUNTS[state.part.kind](shell.sheetBody, inputOf(key, extra), { onTile: record('onTile'), onPick: record('onPick'), onFoodTask: record('onFoodTask'), onFocusReturn: record('onFocusReturn') });
     return { frame, shell, part, intents, root: part.element, dispose: () => { part.dispose(); shell.dispose(); frame.remove(); } };
   }
   const tap = node => node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
@@ -138,6 +142,56 @@ export async function runActionsProbe({ sizes, versions }) {
       p.dispose();
       return { ok: JSON.stringify(lines) === JSON.stringify([['RESCUE', 'available', '2 injections'], ['MOVE', 'available', 'Once a round'], ['REQUEST_HACK', 'unavailable', 'Not available now'], ['REGISTER_SHOT', 'unavailable', 'Not available now']])
         && reason === 'Used' && spent === 'spent', lines, reason, spent };
+    });
+
+    await check('food', async () => {
+      const food = root => root.querySelector('.ms-ac-food');
+      const order = root => [...root.querySelectorAll('.ms-ac-tiles > .ms-k-tile')].map(n => n.dataset.value);
+      const p = phone('tiles-food');
+      const f = food(p.root);
+      f.focus();
+      tap(f);
+      const open = { taps: reported(p, 'onFoodTask').length, tileTaps: reported(p, 'onTile').length, order: order(p.root), label: f.getAttribute('aria-label'), disabled: f.getAttribute('aria-disabled') };
+      // Not open, with the server's reason, then with none: the same element, focused, taking no tap.
+      p.part.update({ foodTask: { enabled: false, reason: 'Not open in this phase' } });
+      tap(f);
+      const off = { same: food(p.root) === f, focused: document.activeElement === f, taps: reported(p, 'onFoodTask').length, line: f.querySelector('.ms-k-tile-note').textContent,
+        disabled: f.getAttribute('aria-disabled'), label: f.getAttribute('aria-label') };
+      p.part.update({ foodTask: { enabled: false } });
+      const t3 = f.querySelector('.ms-k-tile-note').textContent;
+      // Open again on another player's turn, with the role's tiles changed: still last, still the same element.
+      p.part.update({ turn: 'other', foodTask: { enabled: true }, tiles: [{ type: 'MOVE', state: 'available', note: 'Once a round' }] });
+      await frames();
+      const other = { same: food(p.root) === f, focused: document.activeElement === f, order: order(p.root), head: p.root.querySelector('.ms-k-section-title')?.textContent };
+      tap(f);
+      const otherTaps = reported(p, 'onFoodTask').length;
+      // None given: no tile. Concealed, or for a new viewer: dropped, and not back by itself.
+      p.part.update({ foodTask: null });
+      const none = food(p.root) === null;
+      p.part.update({ foodTask: { enabled: true } });
+      p.part.update({ status: 'concealed' });
+      const concealed = food(p.root) === null && !/Food Task/.test(text(p.root));
+      p.part.update({ status: 'live' });
+      const back = food(p.root) === null;
+      p.part.update({ foodTask: { enabled: true } });
+      p.part.update({ viewer: 'seat-7' });
+      const viewer = food(p.root) === null;
+      p.dispose();
+      // The Supplier: Supply keeps its own tile, and the two icons are drawn apart.
+      const s = phone('tiles-supplier-food');
+      const supply = tile(s.root, 'SUPPLY'), sf = food(s.root);
+      const apart = { supplyPainted: !!supply.querySelector('.ms-k-tile-icon .ms-k-paint'), foodArt: !!sf.querySelector('.ms-k-tile-art .ms-k-paint'),
+        differ: supply.querySelector('.ms-k-paint').innerHTML !== sf.querySelector('.ms-k-paint').innerHTML, names: [supply.querySelector('.ms-k-tile-name').textContent, sf.querySelector('.ms-k-tile-name').textContent] };
+      tap(supply);
+      apart.supplyTaps = reported(s, 'onTile');
+      apart.foodTaps = reported(s, 'onFoodTask').length;
+      s.dispose();
+      return { ok: open.taps === 1 && open.tileTaps === 0 && JSON.stringify(open.order) === '["RESCUE","MOVE","REQUEST_HACK","REGISTER_SHOT","food-task"]' && open.label === 'Food Task' && open.disabled !== 'true'
+          && off.same && off.focused && off.taps === 1 && off.line === 'Not open in this phase' && off.disabled === 'true' && off.label === 'Food Task, Not open in this phase' && t3 === ACTION_WORDS.notAvailable
+          && other.same && other.focused && JSON.stringify(other.order) === '["MOVE","food-task"]' && other.head === ACTION_WORDS.notYourTurn && otherTaps === 2
+          && none && concealed && back && viewer
+          && apart.supplyPainted && apart.foodArt && apart.differ && JSON.stringify(apart.names) === '["Supply","Food Task"]' && JSON.stringify(apart.supplyTaps) === '["SUPPLY"]' && apart.foodTaps === 0,
+        open, off, t3, other, otherTaps, none, concealed, back, viewer, apart };
     });
 
     await check('list', async () => {
@@ -364,7 +418,7 @@ export async function runActionsProbe({ sizes, versions }) {
         && JSON.stringify(shown) === JSON.stringify(['Move within Room A', 'Choose an empty position · or another room on the Board', 'Other rooms on the Board'])
         && JSON.stringify(live) === JSON.stringify(['onCancelTarget', 'onChip:move-board']) && JSON.stringify(stale) === JSON.stringify(['onCancelTarget'])
         && JSON.stringify(toastSaid) === JSON.stringify(['Moved to A5', 'info:filled'])
-        && room.form === 'icon' && room.icon === 'move:filled' && room.title === 'Move to A5' && room.sub === 'Room A' && JSON.stringify(room.facts) === JSON.stringify(['Uses this round’s move']) && room.error === null
+        && room.form === 'icon' && room.icon === 'paint:move' && room.title === 'Move to A5' && room.sub === 'Room A' && JSON.stringify(room.facts) === JSON.stringify(['Uses this round’s move']) && room.error === null
         && board.title === 'Move to B4' && board.sub === 'Room B' && kept && error.error === 'That was not accepted.'
         && JSON.stringify(footer) === JSON.stringify(['cancel:Cancel:local|register:Register move', 'cancel:Cancel:local|register:Registering…:busy'])
         && JSON.stringify(unknown) === JSON.stringify(['Move to A5 was sent, but no answer came back.', 'Check before doing anything else.']), ...detail };
