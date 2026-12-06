@@ -24,8 +24,8 @@ The owner, word for word:
   - It is still to be fixed, in the next Food build.
   - The Lead then reviews the two recaptured states.
 - **What stays the same:**
-  - Integration merges, and releases to staging.
-  - The test profile is still one iPhone at 390 × 844.
+  - Integration merges, and releases to staging on the owner's next go-ahead. The owner has put staging deploys on hold while the playtest edits are made ([below](#6-december-2026-the-owners-playtest-changes-to-the-card-actions-and-panels)).
+  - Reviews still use one iPhone at 390 × 844, except for the playtest changes below.
 
 ## 6 December 2026: the owner's playtest changes to the Card, Actions and Panels
 
@@ -48,11 +48,15 @@ The owner, word for word:
 - **Panels → Players** still shows who is away.
 
 **Who does what:**
-- The Gameplay UI builder draws the Card and Actions parts. The Lead routed the changes to it [on #390](https://github.com/Amirkianfar66/GameN/issues/390#issuecomment-7458394195).
+- The Gameplay UI builder draws the Card and Actions parts. The Lead routed the changes to it [on #390](https://github.com/Amirkianfar66/GameN/issues/390#issuecomment-7458394195), and posted its interface there for Frontend ([the interface](https://github.com/Amirkianfar66/GameN/issues/390#issuecomment-7459037085)).
 - Frontend connects them, Backend supplies any missing private count, and Integration releases them.
 - The role and Food rules don't change.
 
-**Next:** the Lead reviews the game's captures, pinned to a revision, in the adoption PR ([#392](https://github.com/Amirkianfar66/GameN/pull/392)).
+**Also relayed by Integration on #390, the same day:**
+- **The review sizes for this playtest:** the owner asked for the Lead's review at 390 × 844 and 430 × 932, both with Standard text ([13:53 UTC](https://github.com/Amirkianfar66/GameN/issues/390#issuecomment-7458530040)). For these changes, this adds 430 × 932 to the one-iPhone profile of 3 December.
+- **Staging deploys are on hold** while the playtest edits are made ([14:12 UTC](https://github.com/Amirkianfar66/GameN/issues/390#issuecomment-7458793718)). Staging comes back on the owner's next go-ahead.
+
+**Next:** the Lead reviews the game's captures, pinned to a revision, in the adoption PR ([#392](https://github.com/Amirkianfar66/GameN/pull/392)), at both sizes, with one verdict.
 
 ## 5 December 2026: Boarding at Last Light for new rooms, Bots above Seats, and no wait for the Lead on staging
 
