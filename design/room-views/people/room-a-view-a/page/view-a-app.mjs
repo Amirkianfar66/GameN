@@ -48,15 +48,20 @@ function fit() {
  * Who walks now, for the tags. hidden: the stage says the walker's feet are behind something nearer the camera.
  * n and visit: the drawing that shows and the whole visit ahead of time, for the tags' guard against flicker.
  */
-const walkerTags = () => director.walkers().map(w => ({...who(w.id), box: w.box, feet: w.feet, hidden: Boolean(w.standing?.feetHidden), n: w.n, visit: w.visit}));
+const walkerTags = () => director.walkers().map(w => ({...w, ...who(w.id), hidden: Boolean(w.standing?.feetHidden)}));
 /** A walker's name tag in the drawing that shows, in words, for the readout. */
 function tagNow(id) {
-  const tag = overlay?.measure().walkerTags.find(t => t.id === id);
-  if (!tag) return '';
-  if (tag.hidden) return tag.held ? ' · name tag held back by the half-second guard' : ' · no free place for the name tag within 30 px';
+  const m = overlay?.measure(), tag = m?.walkerTags.find(t => t.id === id);
+  // A station's tag that is hidden because this walker's face, head or drawing is under it, or the half-second guard still holds it.
+  const WHY = {face: 'this face is under it', head: 'this head is under it', drawing: 'this drawing is under it', tag: 'this walker’s name tag is in its place', guard: 'the half-second guard holds it'};
+  const hides = (m?.tags ?? []).filter(t => t.hidden && t.under === id).map(t => ` · ${who(t.id).name}: name tag hidden while ${WHY[t.why] ?? 'this walker is under it'}`).join('');
+  const chip = (m?.chips ?? []).some(c => c.id === id) ? ' · the out-of-view chip shows' : '';
+  if (!tag) return chip + hides;
+  if (tag.hidden) return (tag.held ? ' · name tag held back by the half-second guard' : !tag.feetOn ? ' · no name tag until the feet are drawn on the stage' : tag.why === 'the head is not on the stage' ? ' · no name tag over the head until the head is on the stage' : ` · no free place for the name tag within ${(30 * state.pct) / 100} px`) + chip + hides;
   const place = /^head/.test(tag.where) ? 'over the head' : /^feet/.test(tag.where) ? 'at the feet' : `at the nearest free place ${tag.side === 'below' ? 'below' : 'above'}`;
-  if (!tag.kept) return ` · name tag ${place}`;
-  return tag.kept === 'rest' ? ` · name tag kept ${place}: one long move, not two within a second` : ` · name tag kept ${place}: the other side would not hold half a second`;
+  const taken = tag.inPlaceOf.length ? `, in the place of ${tag.inPlaceOf.map(q => who(q).name).join(' and ')}'s hidden tag` : '';
+  if (!tag.kept) return ` · name tag ${place}${taken}${hides}`;
+  return (tag.kept === 'rest' ? ` · name tag kept ${place}${taken}: one long move, not two within a second` : ` · name tag kept ${place}${taken}: the other side would not hold half a second`) + hides;
 }
 function onChange(event) {
   if (!overlay) return;
@@ -319,9 +324,10 @@ async function checks({pcts = [100, 200]} = {}) {
           const first = a.from, last = a.to;
           for (const q of sides) {
             if (q.side === null || q.from - 1 < first || q.to - 1 > last) continue;
-            const p = q.from - 1, into = p === first ? (plan.station && first > 0 ? far(plan.at[p], plan.station) : null) : plan.at[p - 1] ? far(plan.at[p], plan.at[p - 1]) : null;
+            // (A walk runs from the rise's first drawing to the settle's last: it starts from the station's own tag and ends at it.)
+            const p = q.from - 1, into = p === first ? (plan.station ? far(plan.at[p], plan.station) : null) : plan.at[p - 1] ? far(plan.at[p], plan.at[p - 1]) : null;
             if (into === null || !(into > TAG_LONG_MOVE)) continue;
-            const n = q.to - q.from + 1, carried = q.to - 1 === last && plan.station && last < plan.at.length - 1 && far(plan.at[last], plan.station) <= TAG_MOVE;
+            const n = q.to - q.from + 1, carried = q.to - 1 === last && plan.station && far(plan.at[last], plan.station) <= TAG_MOVE;
             g.long = (g.long ?? 0) + 1;
             if (!carried && (g.rest === undefined || n < g.rest)) g.rest = n;
             if (n < rest && !carried) g.short.push(`on one side for only ${n} drawings after a move of ${Math.round(into)} px (${nameOf(id)}, from ${q.from})`);

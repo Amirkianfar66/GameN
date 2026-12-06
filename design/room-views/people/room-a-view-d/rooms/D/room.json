@@ -1,0 +1,171 @@
+{
+ "view": "D",
+ "by": "the Motion builder: an index of the Rooms builder's files for this view (design/room-views/room-a/view-d/), made by tools/index-room.py. Nothing here is new: each file is named with its sha256, and each lifted layer with the box of its own pixels",
+ "plate": {
+  "file": "src/ra-D-4c.png",
+  "name": "RA-D-4c",
+  "sha256": "05d7a5f7a67810bf5e377ed6d4a8aaa58d333e370ea56123bf10a45977df212c",
+  "pixelsSha256": "e94c257ab580f014debb133a443940c545166dd7ef5ea9dd02ec0555628da59d",
+  "pixelsAsTheSceneSays": true,
+  "aiGenerated": true,
+  "accepted": "the Lead, 28 November 2026, 00:36"
+ },
+ "data": {
+  "geo": {
+   "file": "src/data/geo-D.json",
+   "sha256": "b77185e9d2400e0baf4fdbdef633956819df6cf6dd8318074eca56f2475959d5"
+  },
+  "lift": {
+   "file": "src/data/lift-D4c.json",
+   "sha256": "a6d6722a0fc6dabe112e6d88a6ff118abe9d4171a5b37ba2cba7d9118240fae8"
+  },
+  "occlusion": {
+   "file": "src/data/occlusion-D.json",
+   "sha256": "be283b82ad15861a9a2cb05b4845edd392b2e277c5d6bc5df72607b92d6362c0"
+  },
+  "painted": {
+   "file": "src/data/painted-D.json",
+   "sha256": "c6d12ab77e2a6717cbb3fadcbb0ebd8686ba9191bf367f85c2bd365214312b32"
+  },
+  "scene": {
+   "file": "src/data/scene-D.json",
+   "sha256": "795c747b872272e10ae88f975fae98272ab9545fff40c9e2db0c4ca09bc8365f"
+  },
+  "screens": {
+   "file": "src/data/screens-D.json",
+   "sha256": "6c29a22b82104f1eab823ed248a71c9d59e19a0599122a799f1c02d7b14bcba5"
+  },
+  "window": {
+   "file": "src/data/window-D.json",
+   "sha256": "5681bbde2e317b704fd180f84df4cb7a6ac2b737957c322a809be59d78cd56e8"
+  }
+ },
+ "stands": [
+  "E hatch lid",
+  "E toolbox"
+ ],
+ "under": [
+  "A PC workstation"
+ ],
+ "layers": {
+  "A PC workstation": {
+   "file": "src/layers/D-PC-workstation.png",
+   "sha256": "3145a72f10d4e783e12ccb5d98e11dbaeb4e7496032efbe881b989599fe07f12",
+   "px": 136546,
+   "x": [
+    0,
+    333
+   ],
+   "y": [
+    828,
+    1401
+   ],
+   "depthM": [
+    1.112,
+    2.485
+   ]
+  },
+  "C electrical cabinet": {
+   "file": "src/layers/D-electrical-cabinet.png",
+   "sha256": "69c574588c3025406651c7c39a56274d64f76965d09918e62923a5206dff4b8e",
+   "px": 68287,
+   "x": [
+    756,
+    1003
+   ],
+   "y": [
+    628,
+    928
+   ],
+   "depthM": [
+    2.671,
+    3.434
+   ]
+  },
+  "E floor hatch": {
+   "file": "src/layers/D-floor-hatch.png",
+   "sha256": "342fd1752e6625490f7b0a28b44724d665e096e9290035a1917832e4f7bd9c28",
+   "px": 21125,
+   "x": [
+    489,
+    704
+   ],
+   "y": [
+    1023,
+    1207
+   ],
+   "depthM": [
+    2.078,
+    3.179
+   ]
+  },
+  "E hatch lid": {
+   "file": "src/layers/D-hatch-lid.png",
+   "sha256": "7a87a8a88f0f9f18fae4c3cedd50d665177be12b3c924888b501e5e32e781d36",
+   "px": 15351,
+   "x": [
+    577,
+    712
+   ],
+   "y": [
+    894,
+    1043
+   ],
+   "depthM": [
+    2.883,
+    3.247
+   ]
+  },
+  "E toolbox": {
+   "file": "src/layers/D-toolbox.png",
+   "sha256": "1b6a938cd9e86094012a780d1f0fbb4df1da73eb6e62c91bdb75616d97cb2324",
+   "px": 15889,
+   "x": [
+    385,
+    541
+   ],
+   "y": [
+    1078,
+    1217
+   ],
+   "depthM": [
+    1.913,
+    2.258
+   ]
+  },
+  "wall food capsule": {
+   "file": "src/layers/D-food-capsule.png",
+   "sha256": "150cfd67154e4e291d9cbfe0db5f911eca3b39d3313bba4c1b75fd7e8d520b2e",
+   "px": 8987,
+   "x": [
+    630,
+    707
+   ],
+   "y": [
+    711,
+    831
+   ],
+   "depthM": [
+    3.529,
+    3.932
+   ]
+  }
+ },
+ "fronts": [
+  {
+   "person": "Lyra",
+   "layer": "E floor hatch",
+   "file": "src/front/front-Lyra-floor-hatch.png",
+   "sha256": "76b5ef246f26180394b07ed0eeb93b8589a6209abbd31c1b886c0a6994229318",
+   "px": 73,
+   "x": [
+    533,
+    579
+   ],
+   "y": [
+    1055,
+    1059
+   ]
+  }
+ ]
+}

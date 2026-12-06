@@ -69,6 +69,9 @@ await strip(two, 'mira-visit', [20, 240, 390, 500], [3, 4, 9, 16, 22, 30, 36, 60
 await two.page.evaluate(() => globalThis.roomA.stepOut());
 await strip(two, 'echo-visit', [20, 240, 300, 500], [3, 6, 10, 14, 20, 26, 40, 70].map(i => drawing('c9', i)), 'Echo’s visit: from the cabinet to the food unit and back', 1);
 await two.page.evaluate(() => globalThis.roomA.stepOut());
+// Atlas is out of view in this view: the visit comes in by the picture's right edge, close to the camera.
+await strip(two, 'atlas-visit', [20, 240, 390, 653], [10, 12, 15, 18, 22, 28, 40, 84].map(i => drawing('c4', i)), 'Atlas’s visit: in by the right edge, past Mira and Echo, at the food unit, and back', 1);
+await two.page.evaluate(() => globalThis.roomA.stepOut());
 await two.page.close();
 // The work at the stations, at twice the stage's size.
 const four = await open(4);

@@ -1,0 +1,375 @@
+{
+ "moments": [
+  {
+   "name": "rest",
+   "choices": [
+    "all",
+    "monitors",
+    "unit",
+    "but:c1",
+    "but:c3",
+    "but:c9"
+   ]
+  },
+  {
+   "name": "vega-0",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 0
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-1",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 1
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-2",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 2
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-3",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 3
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-4",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 4
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-5",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 5
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-6",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 6
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-7",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 7
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-112",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 112
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-113",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 113
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-114",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 114
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-115",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 115
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-116",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 116
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-59",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 59
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "mira-10",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 10
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-11",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 11
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-12",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 12
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-13",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 13
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-18",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 18
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-92",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 92
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-94",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 94
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-95",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 95
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-96",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 96
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "echo-6",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 6
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-7",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 7
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-8",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 8
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-9",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 9
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-10",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 10
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-11",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 11
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-12",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 12
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  }
+ ]
+}

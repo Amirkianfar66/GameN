@@ -1,0 +1,77 @@
+{
+ "what": "Changes to the provisional walks of Room A's people data, each by a ruling. tools/change-walks.mjs applies them to module/room-a-views/visits-a.mjs after tools/make-data-a.mjs and tools/make-data-views.mjs have written it. A change names one view (view) or several (views: the same change in each, for a path that is one path in the room).",
+ "changes": [
+  {
+   "views": [
+    "B",
+    "C",
+    "D"
+   ],
+   "id": "c1",
+   "who": "Vega",
+   "move": {
+    "point": 1,
+    "from": [
+     -0.45,
+     0.42
+    ],
+    "to": [
+     -0.25,
+     0.42
+    ]
+   },
+   "by": "the Lead, 30 November 2026",
+   "why": "On the 402 stage of view D the walker's feet went up to 20 px past the stage's foot in 14 drawings. With the corner 0.2 m east the walk stays farther from that camera. It is one path in one room, so every view that shows Vega's walk has the corner at (-0.25, 0.42): B, C and D. The corner's z is the camera reports' line round the hatch to the south; its x was this data's own choice, and it is kept here alone."
+  },
+  {
+   "view": "D",
+   "id": "c8",
+   "who": "Mira",
+   "add": {
+    "points": [
+     [
+      0.15,
+      -1.2
+     ],
+     [
+      0.95,
+      0.2
+     ],
+     [
+      1.4,
+      0.5
+     ],
+     [
+      1.45,
+      1.2
+     ]
+    ]
+   },
+   "by": "the Lead, 30 November 2026",
+   "why": "The person out of view eats at a unit that is in view: they walk in from the frame's edge nearest their place, make the visit, and leave by the same edge. The path starts at Mira's place and takes the camera reports' own way-in points for Mira (west of Echo, into the strip), as views C and E have them."
+  },
+  {
+   "view": "A",
+   "id": "c4",
+   "who": "Atlas",
+   "add": {
+    "points": [
+     [
+      -1.15,
+      -0.447
+     ],
+     [
+      1.35,
+      0.42
+     ],
+     [
+      1.5,
+      0.75
+     ]
+    ]
+   },
+   "by": "the Lead, 30 November 2026",
+   "why": "The person out of view eats at a unit that is in view: they walk in from the frame's edge nearest their place, make the visit, and leave by the same edge. The path starts at Atlas's place and takes the camera reports' own way-in point for Atlas (1.35, 0.42), as views B, C and E have it, to view A's own place at the food unit."
+  }
+ ]
+}

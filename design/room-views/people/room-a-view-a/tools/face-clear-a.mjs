@@ -4,7 +4,7 @@
 //   covered: how many of the head's pixels have something drawn over them (stage px, squared);
 //   gap: how far the nearest covering pixel is from the head's own pixels (stage px), up to 60.
 // The Lead's rule (19 November): the visitor's face must stay clear on all three stages; nothing covers the face.
-// Usage: node face-clear-a.mjs <root> <out json> [ids] [kind]
+// Usage: node face-clear-a.mjs <root> <out json> [ids, or "all": everyone the view has a walk for] [kind]
 import {createRequire} from 'node:module';
 import {writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -12,7 +12,7 @@ import {serve} from './serve.mjs';
 import {pixels} from './png.mjs';
 
 const {chromium} = createRequire(import.meta.url)('playwright');
-const [root, record, idsArg = 'c8,c9,c3', kind = 'stocked'] = process.argv.slice(2);
+const [root, record, idsArg = 'all', kind = 'stocked'] = process.argv.slice(2);
 const PHONES = ['390x844', '402x742', '430x932'], DPR = 2, REACH = 60, r1 = n => Math.round(n * 10) / 10;
 const server = await serve(resolve(root));
 const browser = await chromium.launch();
@@ -40,7 +40,7 @@ for (const phone of PHONES) {
   });
   const size = await page.evaluate(() => { const s = document.getElementById('stage'); return [s.offsetWidth, s.offsetHeight]; });
   const clip = {x: 0, y: 0, width: size[0], height: size[1]};
-  for (const id of idsArg.split(',')) {
+  for (const id of (idsArg === 'all' ? await page.evaluate(() => Object.keys(window.built.walks)) : idsArg.split(','))) {
     const count = await page.evaluate(([who, k]) => window.director.stepTo(who, k, 0).count, [id, kind]);
     const row = {id, phone, stage: size, frames: count, shown: 0, covered: [], least: null, leastBy: {}};
     for (let i = 0; i < count; i += 1) {

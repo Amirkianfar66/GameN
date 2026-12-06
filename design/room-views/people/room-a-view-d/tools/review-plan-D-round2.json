@@ -1,0 +1,135 @@
+{
+ "moments": [
+  {
+   "name": "rest",
+   "choices": [
+    "all",
+    "monitors",
+    "unit",
+    "but:c1",
+    "but:c3",
+    "but:c9"
+   ]
+  },
+  {
+   "name": "vega-3",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 3
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-5",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 5
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-13",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 13
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-16",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 16
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-107",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 107
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "mira-11",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 11
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-18",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 18
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-22",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 22
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-55",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 55
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-92",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 92
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  }
+ ]
+}

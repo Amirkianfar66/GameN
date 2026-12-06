@@ -7,18 +7,16 @@
 //      start and end on their listed points and join the station; the name tags at 100% and 200% text.
 //   5. Who is in front of whom: a visitor at the food unit is behind the hatch's lid in every drawing there. A
 //      walker's name tag, at both text sizes: at the feet, over the head (the feet hidden), the accepted place, or
-//      not shown; and never more than 30 px from its person (the Lead's ruling of 19 November). And the guard
-//      against flicker (the Lead, 19 November, 15:15): through the stocked and the empty visit, read drawing by
-//      drawing from what the page shows, a walker's tag is never on, and never off, for less than half a second.
-//      And sticky sides (the Lead, 15:51): a tag changes side (at the feet, over the head) only for a place that
-//      holds half a second. Read from the tag's own box against its person's, drawing by drawing: no side is held
-//      for less than half a second (a side that goes on from the station's own tag, within 1 px of it, has been
-//      held since before the walk); and on one side the tag never moves more than 30 px beside its person from one
-//      drawing to the next. Recorded as well: each change of side, and how far the tag is from the station's own tag
-//      where a walk starts and ends.
-//      And one move, not two (the Lead, 16:11): a move of more than 100 px on the stage, whether the tag passes from
-//      the station's own to the walker's or changes side, is followed by at least a second (12 drawings) on that
-//      side, or the tag goes on into the station's own tag with no move (30 px or less).
+//      not shown; and never more than 30 px from its person. The guard against flicker: a walker's tag is never on,
+//      and never off, for less than half a second. Sticky sides: no side is held for less than half a second. One
+//      move, not two: a move of more than 100 px is followed by at least a second on that side. (A move, on one
+//      side, is what the tag moves both on the stage and beside its person: at the feet, beside the lowest drawn
+//      pixel; over the head, beside the top of the tags' box.)
+//      The rulings of 30 November 2026: a person who is up from the station (from the rise's first drawing to the
+//      settle's last) has the walker's tag and never the station's; another person's station tag is off in every
+//      drawing with the walker's head under it, never off for under half a second, and never back on for under
+//      half a second between two hides; a tag at the feet has its top 2 px below the lowest drawn pixel as the
+//      page works it out; and where the feet are too low for a tag it is not at the feet.
 //   6. What Mira keeps on the belt is in every drawing of Mira's visit but the two with the checklist in the hands.
 //   7. Held (reduced motion): nobody moves and no visit plays. Suspend and resume do what they say. Dispose empties the stage.
 //   8. The page at a phone's width: no sideways scroll, the stage first, every control at least 44 px.
@@ -39,7 +37,7 @@ const r1 = n => Math.round(n * 10) / 10, r2 = n => Math.round(n * 100) / 100;
 const scripts = Object.fromEntries(['jaw', 'echo-hands', 'unit-hands'].map(name => [name, readFileSync(join(here, `${name}.js`), 'utf8')]));
 const server = await serve(resolve(root));
 const browser = await chromium.launch();
-const problems = [], out = {page: html, root, stations: [], fits: {lyra: [], echo: [], unit: []}, skin: [], frames: [], tags: [], hiding: [], walkerTags: [], guard: null, sides: null, placeBlinks: [], tagSizes: null, carried: [], motion: [], phoneLayout: null, issues: []};
+const problems = [], out = {page: html, root, stations: [], fits: {lyra: [], echo: [], unit: []}, skin: [], frames: [], tags: [], hiding: [], walkerTags: [], tagRules: [], guard: null, sides: null, placeBlinks: [], tagSizes: null, carried: [], motion: [], phoneLayout: null, issues: []};
 /** Half a second of a visit, in drawings: a visit is 12 drawings a second. */
 const HOLD = 6;
 const issue = text => out.issues.push(text);
@@ -140,7 +138,8 @@ for (const phone of PHONES) {
   for (const [pct, t] of Object.entries(result.tags)) {
     const found = Object.entries(t.issues);
     if (!found.length) continue;
-    const words = found.map(([what]) => what.replace(/^c8: /, 'Mira’s ').replace(/^c9: /, 'Echo’s ').replace(/^c3: /, 'Lyra’s ')).join('; ');
+    const NAMES = {c1: 'Vega', c8: 'Mira', c9: 'Echo', c4: 'Atlas', c3: 'Lyra'};
+    const words = found.map(([what]) => what.replace(/^(c\d): /, (_, id) => `${NAMES[id] ?? id}’s `)).join('; ');
     issue(`${STAGE[phone]}, name tags at ${pct}% text: ${words} (first at: ${found[0][1][0]})`);
   }
   // The brief's bar is 2 px. The Motion builder's own aim is 0.5 px once the walks' paths are final: recorded, not failed, while they are provisional.
@@ -149,12 +148,33 @@ for (const phone of PHONES) {
   // feet, over the head, the accepted place, or not shown) and how far from its person.
   const walk = await page.evaluate(async () => {
     const A = globalThis.roomA, rows = [], r1 = n => Math.round(n * 10) / 10, sizes = {};
+    // How far ahead of a drawing the tags' even move looks (drawings): the stride each way and its carry.
+    const AHEAD = await import('/page/director.mjs').then(m => m.TAG_STRIDE + m.TAG_EASE);
     for (const pct of [100, 200]) {
       await A.set({pct});
       sizes[pct] = Object.fromEntries(A.overlay.measure().tags.map(t => [A.built.crew[t.id].name, [r1(t.box[2] - t.box[0]), r1(t.box[3] - t.box[1])]]));
       for (const kind of ['stocked', 'empty']) for (const id of Object.keys(A.built.walks)) {
         const first = A.director.stepTo(id, kind, 0), v = A.director.visits.get(id);
-        const row = {pct, kind, id, name: A.built.crew[id].name, frames: first.count, shown: 0, at: 0, atBehindLid: 0, feetHidden: 0, tag: {drawings: 0, feet: 0, head: 0, nudged: 0, accepted: 0, notShown: 0, noPlace: 0, guard: 0, kept: 0, noPlaceAt: [], guardAt: [], keptAt: [], far: 0, farAt: null, runs: [], sides: [], blinks: [], within: 0, withinAt: null, station: null, firstAt: null, lastAt: null, fromStation: null, toStation: null, keptHold: [], keptRest: [], longMoves: []}, carriedIn: 0, carriedMissing: [], inHand: []};
+        const row = {pct, kind, id, name: A.built.crew[id].name, frames: first.count, shown: 0, at: 0, atBehindLid: 0, feetHidden: 0, tag: {drawings: 0, feet: 0, head: 0, nudged: 0, accepted: 0, notShown: 0, noPlace: 0, guard: 0, kept: 0, noPlaceAt: [], guardAt: [], keptAt: [], whyAt: {}, far: 0, farAt: null, runs: [], sides: [], blinks: [], within: 0, withinAt: null, withinOver: [], station: null, firstAt: null, lastAt: null, fromStation: null, toStation: null, keptHold: [], keptRest: [], longMoves: []}, carriedIn: 0, carriedMissing: [], inHand: []};
+        // The rulings of 30 November: (a) who has which tag in each drawing; (b) each station's tag on or off, read
+        // from the page, and whether the walker's head is under it by the page's plan; (c) and (d) the tag at the feet.
+        row.rules = {stationTagWhileUp: [], walkerTagWhileStopped: [], noTagOfOwn: [], outOfFrame: [], stations: {}, feetGap: {n: 0, least: null, most: null, off: []}, feetLow: 0, feetLowButAtFeet: [], stepOnStage: {px: 0, at: null}, besideThem: {px: 0, at: null},
+          // The rulings of 30 November, later that day. The frame's edge: a chip and a tag at once; in the frame with
+          // the chip (no tag yet, or none any more); with neither; out of the frame with no chip; a tag before the
+          // feet are on the stage. The even move: the tag's top against the drawing's own lowest pixel, its largest
+          // step against the feet's own point from one drawing to the next, and whether it has settled half a second
+          // after its walker stops; over the head, the tag's bottom against the head's highest pixel over the stride
+          // and against the drawing's own. A walker's tag in the place of a hidden station tag.
+          ownChip: !A.built.people[id], chipAndTag: [], chipInFrame: [], neither: [], noChipOutOfFrame: [], tagBeforeFeet: [], tagBeforeHead: [], chipMid: [], noChipAtEdge: [], neitherGuard: [], neitherNoPlace: [], neitherOther: [], took: [], tookOf: [], takenGivenBack: [],
+          feetOwn: {n: 0, least: null, most: null, over: []}, evenStep: {px: 0, at: null}, notSettled: [], settled: 0, ahead: {n: 0, most: 0, px: 0, at: null},
+          headGap: {n: 0, least: null, most: null, off: []}, headOwn: {n: 0, least: null, most: null, over: []}, headStep: {px: 0, at: null},
+          inPlaceOf: [], inPlaceOfShown: []};
+        // Each drawing's feet and own low, to know when the walker has stood still for half a second; and the last tag at the feet, and over the head, against the feet's own point.
+        const stood = [];
+        // What the walker has in each drawing (the tag, the chip, why no tag), for the chip's rule when the walk is through.
+        const seenAt = [];
+        let lastFeet = null, lastHead = null;
+        const hasStation = Boolean(A.built.people[id]);
         // Where the tag is on the stage in each drawing it shows in (its top left corner), for the moves.
         const places = [];
         // The walk's plan, as the page holds it while the person walks.
@@ -164,15 +184,65 @@ for (const phone of PHONES) {
         row.tag.station = own ? own.box.map(r1) : null;
         const SH = A.built.P.SH;
         let before = null;
+        // Rule 9 (a place once taken stays taken): for each station tag, where the walker's tag last stood on its place.
+        const stand = {};
         const carried = A.built.spec.stations[id]?.carried ? Object.keys(A.built.spec.stations[id].carried.props) : null;
         for (let i = 0; i < first.count; i += 1) {
           const s = A.director.stepTo(id, kind, i), f = v.visit.frames[i];
+          {
+            const m = A.overlay.measure(), R = row.rules, station = m.tags.some(t => t.id === id), walker = m.walkerTags.some(t => t.id === id), chip = m.chips.some(c => c.id === id), tagOn = m.walkerTags.some(t => t.id === id && !t.hidden);
+            // (a) Up from the station (the walker's own layer has the person): the walker's tag, or a chip out of the frame; never the station's.
+            if (hasStation && f.entry && station) R.stationTagWhileUp.push(i + 1);
+            if (hasStation && !f.entry && (walker || !station)) R.walkerTagWhileStopped.push(i + 1);
+            if (f.entry && !(f.entry.inFrame ? walker : chip)) R.noTagOfOwn.push(i + 1);
+            // The frame's edge: the chip and the tag swap in the same drawing, and never show together.
+            if (f.entry && tagOn && chip) R.chipAndTag.push(i + 1);
+            if (f.entry && f.entry.inFrame && !tagOn && chip) R.chipInFrame.push(i + 1);
+            { const tw = m.walkerTags.find(t => t.id === id) ?? null; seenAt.push(f.entry ? {out: !f.entry.inFrame, tag: tagOn, chip, why: tw && tw.hidden ? tw.why : null} : null); }
+            if (f.entry && f.entry.inFrame && !tagOn && !chip) R.neither.push(i + 1);
+            if ((f.entry ? !f.entry.inFrame : !hasStation) && !chip) R.noChipOutOfFrame.push(i + 1);
+            // Out of the frame: the walker's own layer has the person, off the stage; or someone with no station here has not come in yet.
+            if (f.entry ? !f.entry.inFrame : !hasStation) R.outOfFrame.push(i + 1);
+            // (b) Every other person's station tag, as the page shows it.
+            for (const t of m.tags) {
+              if (t.id === id) continue;
+              const el = document.querySelector(`#overlay .tag[data-rb-station-tag="${t.id}"]`), on = Boolean(el) && getComputedStyle(el).display !== 'none';
+              const q = (R.stations[t.id] ??= {name: A.built.crew[t.id].name, runs: [], under: [], mismatch: [], why: {}}), last = q.runs[q.runs.length - 1];
+              if (on === Boolean(t.hidden)) q.mismatch.push(i + 1);
+              // Rule 9: where the walker's tag last stood on this tag's place while it was hidden, and whether the walker's
+              // tag took the place in that run. When the tag is back, the walker's tag must have left: it may not still
+              // be standing there (within 6 px of where it stood).
+              {
+                const tw = m.walkerTags.find(x => x.id === id), shown = Boolean(tw) && !tw.hidden, st = (stand[t.id] ??= {stood: null, taken: false});
+                const meet = shown && t.box[0] < tw.box[2] + 2 && tw.box[0] < t.box[2] + 2 && t.box[1] < tw.box[3] + 2 && tw.box[1] < t.box[3] + 2;
+                if (!on) { if (meet) st.stood = [tw.box[0], tw.box[1]]; if ((m.guards.find(g => g.id === id)?.took?.[i] ?? null) === t.id) st.taken = true; }
+                else {
+                  if (last && !last.on && last.to === i && st.taken && st.stood && shown && Math.hypot(tw.box[0] - st.stood[0], tw.box[1] - st.stood[1]) <= 6) R.takenGivenBack.push({of: q.name, at: i + 1});
+                  st.stood = null; st.taken = false;
+                }
+              }
+              if (last && last.on === on && last.to === i) last.to = i + 1; else q.runs.push({on, from: i + 1, to: i + 1});
+              const plan = m.hides.find(h => h.walker === id && h.tag === t.id);
+              if (plan && plan.under[i]) q.under.push(i + 1);
+              if (plan && plan.under[i] && on) q.mismatch.push(i + 1);
+              // Why it is off in this drawing, by the page: the walker's face, head or drawing under it, the walker's tag in its place, or the guard alone.
+              if (!on) { const why = t.why ?? 'unknown'; (q.why[why] ??= []).push(i + 1); const run = q.runs[q.runs.length - 1]; (run.why ??= []).includes(why) || run.why.push(why); }
+            }
+          }
           if (!s.entry) continue;
           row.shown += 1;
           const standing = A.director.visits.get(id).standing ?? {}, behind = standing.behind ?? [];
           if (f.part === 'at') { row.at += 1; if (behind.some(b => /hatch lid/.test(b))) row.atBehindLid += 1; }
           if (standing.feetHidden) row.feetHidden += 1;
           const tag = A.overlay.measure().walkerTags.find(t => t.id === id);
+          if (!tag || tag.hidden || !/^feet/.test(tag.where)) lastFeet = null;
+          if (!tag || tag.hidden || !/^head/.test(tag.where)) lastHead = null;
+          {
+            // When the walker stops: each drawing's feet's point, its own lowest pixel and the low a tag at the feet
+            // goes by. They are looked at when the walk is through (below).
+            const wk = A.director.walkers().find(q => q.id === id);
+            stood.push(wk && wk.box ? [wk.feet[0], wk.feet[1], wk.lowOwn, wk.low, i + 1] : null);
+          }
           if (tag) {
             row.tag.drawings += 1;
             planned ??= A.overlay.measure().guards.find(q => q.id === id) ?? null;
@@ -186,17 +256,63 @@ for (const phone of PHONES) {
             if (tag.hidden) {
               row.tag.notShown += 1;
               if (tag.held) { row.tag.guard += 1; row.tag.guardAt.push(i + 1); } else { row.tag.noPlace += 1; row.tag.noPlaceAt.push(i + 1); }
+              // Why it is not shown, as the page says it (the guard; the feet, or the head, not on the stage; no place).
+              (row.tag.whyAt[tag.why] ??= []).push(i + 1);
             } else {
+              {
+                const R = row.rules, wk = A.director.walkers().find(q => q.id === id), span = (G, v) => { G.n += 1; G.least = G.least === null ? r1(v) : Math.min(G.least, r1(v)); G.most = G.most === null ? r1(v) : Math.max(G.most, r1(v)); };
+                if (!tag.feetOn) R.tagBeforeFeet.push(i + 1);
+                if (tag.side === 'above' && !tag.headOn) R.tagBeforeHead.push(i + 1);
+                // A walker's tag in the place of a station's tag: only while that tag is hidden.
+                if (tag.inPlaceOf.length) { R.inPlaceOf.push(i + 1); if (tag.inPlaceOf.some(q => { const el = document.querySelector(`#overlay .tag[data-rb-station-tag="${q}"]`); return Boolean(el) && getComputedStyle(el).display !== 'none'; })) R.inPlaceOfShown.push(i + 1); }
+                if (tag.where === 'feet') {
+                  // Never over a drawn pixel: at least the usual gap under this drawing's own lowest pixel.
+                  const own = tag.box[1] - tag.lowOwn;
+                  span(R.feetOwn, own);
+                  if (own < 2 - 0.01) R.feetOwn.over.push(i + 1);
+                  // The even move: how far the tag's top steps against the feet's own point from the drawing before.
+                  const at = tag.box[1] - wk.feet[1];
+                  if (lastFeet !== null && Math.abs(at - lastFeet) > R.evenStep.px) R.evenStep = {px: Math.round(Math.abs(at - lastFeet) * 100) / 100, at: i + 1};
+                  lastFeet = at;
+                } else lastFeet = null;
+                if (tag.where === 'head') {
+                  // Over the head: the usual gap above the head's highest drawn pixel over the stride, and never nearer than that to this drawing's own.
+                  const gap = tag.headTop - tag.box[3], own = tag.headOwn - tag.box[3];
+                  span(R.headGap, gap);
+                  // (At the stage's top the tag cannot go higher: it is then as high as the stage lets it.)
+                  if (Math.abs(gap - 2) > 0.01 && tag.box[1] > 4 + 0.01) R.headGap.off.push(i + 1);
+                  span(R.headOwn, own);
+                  if (own < 2 - 0.01 && tag.box[1] > 4 + 0.01) R.headOwn.over.push(i + 1);
+                  const at = tag.box[3] - wk.feet[1];
+                  if (lastHead !== null && Math.abs(at - lastHead) > R.headStep.px) R.headStep = {px: Math.round(Math.abs(at - lastHead) * 100) / 100, at: i + 1};
+                  lastHead = at;
+                } else lastHead = null;
+              }
               if (/nudged/.test(tag.where)) row.tag.nudged += 1;
+              // (c) and (d): at the feet the tag's top is the usual gap (2 px) below the lowest drawn pixel; where the feet are too low for a tag it is not at the feet.
+              if (tag.feetLow) { row.rules.feetLow += 1; if (/^feet/.test(tag.where)) row.rules.feetLowButAtFeet.push(i + 1); }
+              if (tag.where === 'feet' && tag.low !== null) {
+                const gap = tag.box[1] - tag.low, G = row.rules.feetGap;
+                G.n += 1; G.least = G.least === null ? r1(gap) : Math.min(G.least, r1(gap)); G.most = G.most === null ? r1(gap) : Math.max(G.most, r1(gap));
+                if (Math.abs(gap - 2) > 0.01) G.off.push(i + 1);
+              }
               if (/^head/.test(tag.where)) row.tag.head += 1; else if (/^feet/.test(tag.where)) row.tag.feet += 1; else row.tag.accepted += 1;
               if (tag.far > row.tag.far) { row.tag.far = r1(tag.far); row.tag.farAt = `${f.part} ${i + 1}`; }
               if (tag.kept) { row.tag.kept += 1; row.tag.keptAt.push(i + 1); (tag.kept === 'rest' ? row.tag.keptRest : row.tag.keptHold).push(i + 1); }
               // Which side of its person the tag is on (the tag's middle against the middle of the person's box on
               // the stage), and how far it moves beside them from one drawing to the next.
-              const w = A.director.walkers().find(q => q.id === id), side = (tag.box[1] + tag.box[3]) / 2 > (Math.max(0, w.box[1]) + Math.min(SH, w.feet[1])) / 2 ? 'below' : 'above';
-              const beside = [tag.box[0] - w.feet[0], tag.box[1] - w.feet[1]], lastSide = row.tag.sides[row.tag.sides.length - 1], next = lastSide && lastSide.to === i;
-              const moved = next && before ? Math.hypot(beside[0] - before[0], beside[1] - before[1]) : null;
-              if (next && lastSide.side === side) { lastSide.to = i + 1; if (moved > row.tag.within) { row.tag.within = r1(moved); row.tag.withinAt = i + 1; } }
+              const w = A.director.walkers().find(q => q.id === id), side = (tag.box[1] + tag.box[3]) / 2 > (Math.max(0, w.box[1]) + Math.min(SH, w.low ?? w.feet[1])) / 2 ? 'below' : 'above';
+              // Beside its person: at the feet the tag goes by the drawn feet (the lowest drawn pixel: the ruling of
+              // 30 November), over the head by the top of the box. On the stage itself it steps with the stride.
+              const beside = [tag.box[0] - w.feet[0], tag.box[1] - (side === 'below' ? (w.low ?? w.feet[1]) : w.box[1])], lastSide = row.tag.sides[row.tag.sides.length - 1], next = lastSide && lastSide.to === i;
+              // A move worth the name is one the tag makes both on the stage and beside its person: a tag held at the
+              // stage's side while its person walks in has not moved, and a tag that steps with the drawn feet has
+              // not left them. Both are also kept apart, for the record.
+              const onStage = next && before ? Math.hypot(tag.box[0] - before.at[0], tag.box[1] - before.at[1]) : null, besideThem = next && before && before.side === side ? Math.hypot(beside[0] - before[0], beside[1] - before[1]) : null;
+              const moved = besideThem !== null ? Math.min(besideThem, onStage) : onStage;
+              if (besideThem !== null) { if (onStage > row.rules.stepOnStage.px) row.rules.stepOnStage = {px: r1(onStage), at: i + 1}; if (besideThem > row.rules.besideThem.px) row.rules.besideThem = {px: r1(besideThem), at: i + 1}; }
+              beside.side = side; beside.at = [tag.box[0], tag.box[1]];
+              if (next && lastSide.side === side) { lastSide.to = i + 1; if (moved > row.tag.within) { row.tag.within = r1(moved); row.tag.withinAt = i + 1; } if (moved > 30) row.tag.withinOver.push({at: i + 1, px: r1(moved)}); }
               else row.tag.sides.push({side, from: i + 1, to: i + 1, jump: moved === null ? null : r1(moved)});
               before = beside;
               places.push({n: i + 1, at: [tag.box[0], tag.box[1]], side});
@@ -209,6 +325,49 @@ for (const phone of PHONES) {
             const has = carried.every(name => s.entry.props && s.entry.props[name] && s.entry.v.pose.order.includes(name));
             if (/^rise-(start|end)-0$/.test(s.entry.key ?? '')) row.inHand.push(s.entry.key);
             else if (has) row.carriedIn += 1; else row.carriedMissing.push(s.entry.key);
+          }
+        }
+        // A walker in view has a tag (the Lead, 30 November 2026, 06:17 UTC). The chip shows only out of the frame, at
+        // the frame's edge (the feet, or the head for a tag over it, not on the stage), and running on from those
+        // drawings while the guard holds the tag back; never in the middle of a visit. A walker in view with no tag
+        // has neither: for the guard, or for want of a place within reach. Those are counted, by which.
+        {
+          const R = row.rules, E = q => Boolean(q) && !q.tag && (q.out || q.why === 'the feet are not on the stage' || q.why === 'the head is not on the stage'), G = q => Boolean(q) && !q.out && !q.tag && q.why === 'the guard';
+          seenAt.forEach((q, k) => {
+            if (!q || q.tag) return;
+            let a = k, b = k;
+            while (a > 0 && G(seenAt[a - 1])) a -= 1;
+            while (b < seenAt.length - 1 && G(seenAt[b + 1])) b += 1;
+            const may = E(q) || (G(q) && ((a > 0 && E(seenAt[a - 1])) || (b < seenAt.length - 1 && E(seenAt[b + 1]))));
+            if (q.chip && !may) R.chipMid.push(k + 1);
+            if (!q.chip && may) R.noChipAtEdge.push(k + 1);
+            if (!q.chip && !may) (q.why === 'the guard' ? R.neitherGuard : q.why === 'no place' ? R.neitherNoPlace : R.neitherOther).push(k + 1);
+          });
+          // And where the walker's tag took the place of a station tag for want of any other, by the page's plan.
+          R.took = planned && planned.took ? planned.took.map((t, k) => (t ? k + 1 : null)).filter(Boolean) : [];
+          // Each taking, with whose tag it was.
+          R.tookOf = planned && planned.took ? planned.took.map((t, k) => (t ? {at: k + 1, of: A.built.crew[t].name} : null)).filter(Boolean) : [];
+        }
+        // When the walker stops (the Lead, 30 November 2026): has the walker stood still for half a second (the
+        // feet's point and the drawing's own lowest pixel the same in a drawing and the six before it)? Then the low
+        // a tag at the feet goes by is the standing feet's own: such a tag is 2 px under them. (Wherever the tag is:
+        // at the food unit it is over the head, the feet being behind the lid.)
+        // The tag's move is even, so it begins before the feet's own: the low goes by the stride around a drawing
+        // (TAG_STRIDE drawings each way, carried over TAG_EASE each way). So in the last drawings before the walker
+        // moves again, that many at the most, the low may already be on its way to the stride's. Those drawings are
+        // counted apart (ahead): how many, the longest run of them, and the most the low is off the standing feet's.
+        {
+          const same = (p, q) => Boolean(p && q) && Math.abs(p[0] - q[0]) < 0.01 && Math.abs(p[1] - q[1]) < 0.01 && Math.abs(p[2] - q[2]) < 0.01, R = row.rules;
+          let run = 0;
+          for (let j = 6; j < stood.length; j += 1) {
+            const q = stood[j];
+            if (!q || !stood.slice(j - 6, j).every(p => same(p, q))) { run = 0; continue; }
+            const off = Math.abs(q[3] - q[2]);
+            if (off <= 0.05) { R.settled += 1; run = 0; continue; }
+            if (stood.slice(j + 1, j + 1 + AHEAD).some(p => !same(p, q))) {
+              run += 1; R.ahead.n += 1; R.ahead.most = Math.max(R.ahead.most, run);
+              if (off > R.ahead.px) { R.ahead.px = Math.round(off * 100) / 100; R.ahead.at = q[4]; }
+            } else { R.notSettled.push(q[4]); run = 0; }
           }
         }
         // What the rule alone would do at the walk's two ends: how far its own first and last place are from the
@@ -254,22 +413,57 @@ for (const phone of PHONES) {
   const at100 = walk.rows.filter(w => w.pct === 100 && w.kind === 'stocked');
   out.hiding.push({phone, visitors: at100.map(w => ({name: w.name, at: w.at, atBehindLid: w.atBehindLid, shown: w.shown, feetHidden: w.feetHidden}))});
   out.walkerTags.push({phone, rows: walk.rows.map(w => ({pct: w.pct, kind: w.kind, name: w.name, shown: w.shown, feetHidden: w.feetHidden, ...w.tag}))});
+  // The rulings of 30 November 2026, walk by walk.
+  out.tagRules.push({phone, rows: walk.rows.map(w => ({pct: w.pct, kind: w.kind, name: w.name, frames: w.frames, ...w.rules}))});
+  for (const w of walk.rows) {
+    const R = w.rules, who = `${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit`;
+    if (R.stationTagWhileUp.length) issue(`${who}: the station's tag is there while the person is up (drawing ${R.stationTagWhileUp[0]}; ${R.stationTagWhileUp.length} drawings)`);
+    if (R.walkerTagWhileStopped.length) issue(`${who}: the walker's tag, or no station tag, while the work only stops (drawing ${R.walkerTagWhileStopped[0]})`);
+    if (R.noTagOfOwn.length) issue(`${who}: neither a walker's tag nor a chip in drawing ${R.noTagOfOwn[0]} (${R.noTagOfOwn.length} drawings)`);
+    // The rulings of 30 November, later that day.
+    if (R.chipAndTag.length) issue(`${who}: the chip and the tag show at once (drawing ${R.chipAndTag[0]}; ${R.chipAndTag.length} drawings)`);
+    if (R.noChipOutOfFrame.length) issue(`${who}: out of the frame with no chip (drawing ${R.noChipOutOfFrame[0]}; ${R.noChipOutOfFrame.length} drawings)`);
+    if (R.chipMid.length) issue(`${who}: the out-of-view chip shows in the middle of the visit (drawing ${R.chipMid[0]}; ${R.chipMid.length} drawings)`);
+    if (R.takenGivenBack.length) issue(`${who}: a station tag's place, once taken, is given back while the walker's tag still stands there (${R.takenGivenBack.map(q => `${q.of}'s tag, drawing ${q.at}`).join('; ')})`);
+    if (R.noChipAtEdge.length) issue(`${who}: at the frame's edge with neither the chip nor the tag (drawing ${R.noChipAtEdge[0]}; ${R.noChipAtEdge.length} drawings)`);
+    if (R.neitherOther.length) issue(`${who}: in view with no tag and no reason the page gives (drawing ${R.neitherOther[0]}; ${R.neitherOther.length} drawings)`);
+    if (R.tagBeforeFeet.length) issue(`${who}: the tag shows before the feet are drawn on the stage (drawing ${R.tagBeforeFeet[0]})`);
+    if (R.tagBeforeHead.length) issue(`${who}: the tag shows over the head before half the head's width is on the stage (drawing ${R.tagBeforeHead[0]})`);
+    if (R.feetOwn.over.length) issue(`${who}: a tag at the feet is nearer than 2 px to the drawing's own lowest pixel (drawing ${R.feetOwn.over[0]}; least ${R.feetOwn.least} px)`);
+    if (R.headOwn.over.length) issue(`${who}: a tag over the head is nearer than 2 px to the head's highest drawn pixel (drawing ${R.headOwn.over[0]}; least ${R.headOwn.least} px)`);
+    if (R.headGap.off.length) issue(`${who}: over the head the tag's bottom is not 2 px above the head's highest pixel over the stride (drawing ${R.headGap.off[0]}; ${R.headGap.least} to ${R.headGap.most} px)`);
+    if (R.notSettled.length) issue(`${who}: half a second after the walker stops, a tag at the feet would not be 2 px under the standing feet (drawing ${R.notSettled[0]}; ${R.notSettled.length} drawings)`);
+    if (R.inPlaceOfShown.length) issue(`${who}: the walker's tag is in the place of a station's tag that shows (drawing ${R.inPlaceOfShown[0]})`);
+    if (R.feetLowButAtFeet.length) issue(`${who}: the tag is at the feet where the feet are too low for one (drawing ${R.feetLowButAtFeet[0]})`);
+    if (R.feetGap.off.length) issue(`${who}: at the feet the tag's top is not 2 px below the lowest drawn pixel (drawing ${R.feetGap.off[0]}; ${R.feetGap.least} to ${R.feetGap.most} px)`);
+    for (const q of Object.values(R.stations)) {
+      if (q.mismatch.length) issue(`${who}: ${q.name}'s tag on the page is not as the plan says (drawing ${q.mismatch[0]})`);
+      q.runs.forEach((run, k) => {
+        const n = run.to - run.from + 1, inside = k > 0 && k < q.runs.length - 1;
+        // Off for under half a second; or back on for under half a second between two hides. (Before the visit and after it the tag is on.)
+        if (n < HOLD && (!run.on || inside)) issue(`${who}: ${q.name}'s tag is ${run.on ? 'on' : 'off'} for only ${n} drawing${n === 1 ? '' : 's'} (${run.from} to ${run.to})`);
+      });
+    }
+  }
   for (const w of at100) {
     if (w.at !== w.atBehindLid) issue(`${w.name}, ${STAGE[phone]}: at the food unit the visitor is behind the lid in ${w.atBehindLid} of ${w.at} drawings`);
     if (w.carriedMissing.length) issue(`${w.name}, ${STAGE[phone]}: what is carried is missing from ${w.carriedMissing.length} drawings (${w.carriedMissing.slice(0, 3).join(', ')})`);
   }
   for (const w of walk.rows) {
-    if (w.tag.far > 30.05) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text: a tag is ${w.tag.far} px from its person (${w.tag.farAt})`);
+    if (w.tag.far > (30 * w.pct) / 100 + 0.05) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text: a tag is ${w.tag.far} px from its person (${w.tag.farAt}); the reach is ${(30 * w.pct) / 100} px`);
     if (w.tag.mismatch) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: the tag on the page is not as the page's record says (${w.tag.mismatch})`);
     // The guard: no run of the tag on, or off, under half a second (a walk that is one run has nothing to mend).
+    // (A walker who comes in by the stage's side: a run with the tag off next to drawings out of the frame goes on
+    // out of the frame, where there is no tag either. It is not a short run; it is counted, edge.)
+    for (const run of w.tag.runs) run.edge = !run.on && (w.rules.outOfFrame.includes(run.from - 1) || w.rules.outOfFrame.includes(run.to + 1));
     if (w.tag.runs.length > 1) for (const run of w.tag.runs) {
       const n = run.to - run.from + 1;
-      if (n < HOLD) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: the tag is ${run.on ? 'on' : 'off'} for only ${n} drawing${n === 1 ? '' : 's'} (${run.from} to ${run.to})`);
+      if (n < HOLD && !run.edge) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: the tag is ${run.on ? 'on' : 'off'} for only ${n} drawing${n === 1 ? '' : 's'} (${run.from} to ${run.to})`);
     }
     // Sticky sides: no side for less than half a second, and on one side no move over 30 px beside the person.
     for (const q of w.tag.shortSides) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: the tag is ${q.side === 'below' ? 'at the feet' : 'over the head'} for only ${q.n} drawing${q.n === 1 ? '' : 's'} (${q.from} to ${q.to})`);
     for (const m of w.tag.longMoves) if (m.short) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: a move of ${m.px} px (${m.kind}, drawing ${m.at}) is followed by only ${m.rest} drawings on that side`);
-    if (w.tag.within > 30.05) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: on one side the tag moves ${w.tag.within} px beside its person in one drawing (${w.tag.withinAt})`);
+    if (w.tag.within > (30 * w.pct) / 100 + 0.05) issue(`${w.name}, ${STAGE[phone]}, ${w.pct}% text, the ${w.kind} visit: on one side the tag moves ${w.tag.within} px, on the stage and beside its person, in one drawing (${w.tag.withinAt})`);
   }
   out.carried.push({phone, visitors: at100.filter(w => w.carriedIn || w.inHand.length).map(w => ({name: w.name, carriedIn: w.carriedIn, inHand: w.inHand, missing: w.carriedMissing}))});
   // Dispose empties the stage.
@@ -302,7 +496,7 @@ server.close();
 // The guard, over every walk looked at: the shortest run with a tag on, and off.
 {
   const all = out.walkerTags.flatMap(t => t.rows.map(r => ({phone: t.phone, ...r}))), runs = all.flatMap(r => r.runs.map(run => ({...run, n: run.to - run.from + 1, who: `${r.name}, ${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`})));
-  const least = on => runs.filter(r => r.on === on).reduce((m, r) => (m === null || r.n < m.n ? r : m), null);
+  const least = on => runs.filter(r => r.on === on && !r.edge).reduce((m, r) => (m === null || r.n < m.n ? r : m), null);
   out.placeBlinks = all.filter(r => r.blinks.length).map(r => ({phone: r.phone, pct: r.pct, kind: r.kind, name: r.name, blinks: r.blinks}));
   // Sticky sides, over every walk: the shortest time on one side (that does not go on from, or into, the station's
   // own tag), the most the tag moves beside its person on one side, each change of side, what was kept on its side.
@@ -313,6 +507,8 @@ server.close();
     shortest: free.reduce((m, q) => (m === null || q.n < m.n ? q : m), null),
     shortestFromStation: sideRuns.filter(q => q.atStation).reduce((m, q) => (m === null || q.n < m.n ? q : m), null),
     mostWithin: all.reduce((m, r) => (m === null || r.within > m.px ? {px: r.within, at: r.withinAt, who: `${r.name}, ${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`} : m), null),
+    // Every move of a tag on one side of more than 30 px in one drawing (the bar at 100% text; it grows with the text).
+    movesOver30: all.filter(r => r.withinOver.length).map(r => ({name: r.name, phone: r.phone, pct: r.pct, kind: r.kind, moves: r.withinOver})),
     changes: changes.length, leastChange: changes.reduce((m, q) => (m === null || q.jump < m ? q.jump : m), null), mostChange: changes.reduce((m, q) => (m === null || q.jump > m ? q.jump : m), null),
     kept: all.filter(r => r.kept).map(r => ({phone: r.phone, pct: r.pct, kind: r.kind, name: r.name, kept: r.kept, keptAt: r.keptAt, keptHold: r.keptHold, keptRest: r.keptRest, sides: r.sides, fromStation: r.fromStation, toStation: r.toStation, ruleFromStation: r.ruleFromStation ?? null, ruleToStation: r.ruleToStation ?? null})),
     // One move, not two: every move of more than 100 px, the shortest stay after one (where the walk does not end
@@ -321,7 +517,7 @@ server.close();
       shortestRest: longMoves.filter(m => m.rest !== null && !m.carried).reduce((least, m) => (least === null || m.rest < least.rest ? m : least), null)},
     handovers: all.filter(r => r.kind === 'stocked' && ((r.fromStation ?? 0) > 30 || (r.toStation ?? 0) > 30)).map(r => ({phone: r.phone, pct: r.pct, name: r.name, fromStation: r.fromStation, toStation: r.toStation})),
   };
-  out.guard = {holdMs: 500, holdDrawings: HOLD, walks: all.length, shortestOn: least(true), shortestOff: least(false), changedByGuard: all.filter(r => r.guard).map(r => ({phone: r.phone, pct: r.pct, kind: r.kind, name: r.name, guard: r.guard, guardAt: r.guardAt, noPlace: r.noPlace, noPlaceAt: r.noPlaceAt, runs: r.runs}))};
+  out.guard = {holdMs: 500, holdDrawings: HOLD, walks: all.length, shortestOn: least(true), shortestOff: least(false), atTheFramesEdge: runs.filter(r => r.edge).map(r => ({who: r.who, from: r.from, to: r.to, n: r.n})), changedByGuard: all.filter(r => r.guard).map(r => ({phone: r.phone, pct: r.pct, kind: r.kind, name: r.name, guard: r.guard, guardAt: r.guardAt, noPlace: r.noPlace, noPlaceAt: r.noPlaceAt, runs: r.runs}))};
 }
 out.problems = [...new Set(problems)];
 for (const p of out.problems) issue(`page error: ${p}`);
@@ -341,8 +537,47 @@ console.log(`sides: shortest on one side ${out.sides.shortest ? `${out.sides.sho
 console.log(out.sides.kept.length ? `kept on its side: ${out.sides.kept.map(k => `${k.name}, ${STAGE[k.phone]}, ${k.pct}%, ${k.kind}: ${k.keptHold.length ? `for half a second's hold ${spans(k.keptHold)}` : ''}${k.keptHold.length && k.keptRest.length ? '; ' : ''}${k.keptRest.length ? `for a second's rest ${spans(k.keptRest)}` : ''}`).join(' | ')}` : 'no tag is kept on its side against the rule');
 console.log(`long moves (over 100 px): ${out.sides.longMoves.count}, of which ${out.sides.longMoves.fromStation} from a station's tag and ${out.sides.longMoves.toStation} to one; shortest stay after one ${out.sides.longMoves.shortestRest ? `${out.sides.longMoves.shortestRest.rest} drawings (${out.sides.longMoves.shortestRest.who}, drawing ${out.sides.longMoves.shortestRest.at})` : 'none'}; ${out.sides.longMoves.carried} go on into the station's own tag with no move before a second is up; ${out.sides.longMoves.short.length} too short`);
 console.log(out.sides.handovers.length ? `station's tag to the walk's first / last tag, over 30 px: ${out.sides.handovers.map(h => `${h.name}, ${STAGE[h.phone]}, ${h.pct}%: ${h.fromStation} / ${h.toStation} px`).join(' | ')}` : 'no walk starts or ends more than 30 px from the station\'s tag');
+{
+  // The rulings of 30 November 2026, over every walk.
+  const all = out.tagRules.flatMap(t => t.rows.map(r => ({phone: t.phone, ...r})));
+  const hides = all.flatMap(r => Object.values(r.stations).flatMap(q => q.runs.filter(run => !run.on).map(run => ({of: q.name, n: run.to - run.from + 1, from: run.from, to: run.to, why: run.why ?? [], phone: r.phone, pct: r.pct, kind: r.kind, by: r.name, who: `${r.name}, ${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`}))));
+  const backs = all.flatMap(r => Object.values(r.stations).flatMap(q => q.runs.filter((run, k) => run.on && k > 0 && k < q.runs.length - 1).map(run => ({of: q.name, n: run.to - run.from + 1, who: `${r.name}, ${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`}))));
+  const gaps = all.filter(r => r.feetGap.n);
+  out.rules30 = {walks: all.length, hides: hides.length, shortestHide: hides.reduce((m, h) => (m === null || h.n < m.n ? h : m), null), longestHide: hides.reduce((m, h) => (m === null || h.n > m.n ? h : m), null), shortestBack: backs.reduce((m, h) => (m === null || h.n < m.n ? h : m), null),
+    stepOnStage: all.reduce((m, r) => (m === null || r.stepOnStage.px > m.px ? {px: r.stepOnStage.px, at: r.stepOnStage.at, who: `${r.name}, ${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`} : m), null),
+    besideThem: all.reduce((m, r) => (m === null || r.besideThem.px > m.px ? {px: r.besideThem.px, at: r.besideThem.at, who: `${r.name}, ${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`} : m), null),
+    feetDrawings: gaps.reduce((n, r) => n + r.feetGap.n, 0), feetGapLeast: gaps.length ? Math.min(...gaps.map(r => r.feetGap.least)) : null, feetGapMost: gaps.length ? Math.max(...gaps.map(r => r.feetGap.most)) : null, feetLow: all.reduce((n, r) => n + r.feetLow, 0)};
+  // The rulings of 30 November, later that day, over every walk and by walker.
+  {
+    const names = [...new Set(all.map(r => r.name))], most = (list, key) => list.reduce((m, r) => (r[key].px > m.px ? {px: r[key].px, at: r[key].at, who: `${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`} : m), {px: 0, at: null, who: null});
+    const span = (list, key) => { const q = list.filter(r => r[key].n); return q.length ? {n: q.reduce((n, r) => n + r[key].n, 0), least: Math.min(...q.map(r => r[key].least)), most: Math.max(...q.map(r => r[key].most))} : {n: 0, least: null, most: null}; };
+    // A hide is (e)'s where the walker's drawing is under the tag in it and never the face or the head; (b)'s where the face or head is.
+    const kindOf = h => (h.why.includes('face') || h.why.includes('head') ? 'head' : h.why.includes('drawing') ? 'drawing' : h.why.includes('tag') ? 'tag' : 'guard');
+    const runsOf = (list, kind) => { const q = list.filter(h => kindOf(h) === kind); return {count: q.length, shortest: q.length ? Math.min(...q.map(h => h.n)) : null, longest: q.length ? Math.max(...q.map(h => h.n)) : null}; };
+    out.rules30.later = {
+      byWalker: names.map(name => { const mine = all.filter(r => r.name === name); return {name, evenStep: most(mine, 'evenStep'), headStep: most(mine, 'headStep'), feetOwn: span(mine, 'feetOwn'), headOwn: span(mine, 'headOwn'), headGap: span(mine, 'headGap'), settled: mine.reduce((n, r) => n + r.settled, 0), notSettled: mine.reduce((n, r) => n + r.notSettled.length, 0), ahead: mine.reduce((m, r) => ({n: m.n + r.ahead.n, most: Math.max(m.most, r.ahead.most), ...(r.ahead.px > m.px ? {px: r.ahead.px, at: r.ahead.at, who: `${STAGE[r.phone]}, ${r.pct}%, ${r.kind}`} : {px: m.px, at: m.at, who: m.who})}), {n: 0, most: 0, px: 0, at: null, who: null})}; }),
+      noTag: all.map(r => ({name: r.name, phone: r.phone, pct: r.pct, kind: r.kind, ownChip: r.ownChip, neither: r.neither.length, chipInFrame: r.chipInFrame.length, inPlaceOf: r.inPlaceOf.length, neitherAt: r.neither, chipAt: r.chipInFrame, inPlaceOfAt: r.inPlaceOf, guardAt: r.neitherGuard, noPlaceAt: r.neitherNoPlace, tookAt: r.took, inFrame: r.frames - r.outOfFrame.length})),
+      hides: ['head', 'drawing', 'tag', 'guard'].map(kind => ({kind, all: runsOf(hides, kind), by: [100, 200].flatMap(pct => PHONES.map(phone => ({pct, phone, ...runsOf(hides.filter(h => h.pct === pct && h.phone === phone && h.kind === 'stocked'), kind)})))})),
+      chipAndTag: all.reduce((n, r) => n + r.chipAndTag.length, 0), tagBeforeFeet: all.reduce((n, r) => n + r.tagBeforeFeet.length, 0), tagBeforeHead: all.reduce((n, r) => n + r.tagBeforeHead.length, 0),
+      chipMid: all.reduce((n, r) => n + r.chipMid.length, 0), noChipAtEdge: all.reduce((n, r) => n + r.noChipAtEdge.length, 0), neitherGuard: all.reduce((n, r) => n + r.neitherGuard.length, 0), neitherNoPlace: all.reduce((n, r) => n + r.neitherNoPlace.length, 0), took: all.reduce((n, r) => n + r.took.length, 0), takenGivenBack: all.reduce((n, r) => n + r.takenGivenBack.length, 0),
+    };
+  }
+  const R = out.rules30;
+  console.log(`rulings of 30 November, ${R.walks} walks: a station's tag hides ${R.hides} times; shortest ${R.shortestHide ? `${R.shortestHide.n} drawings (${R.shortestHide.of}'s, ${R.shortestHide.who})` : 'none'}; longest ${R.longestHide ? `${R.longestHide.n} (${R.longestHide.of}'s, ${R.longestHide.who})` : 'none'}; shortest time back on between two hides ${R.shortestBack ? `${R.shortestBack.n} (${R.shortestBack.of}'s, ${R.shortestBack.who})` : 'none'}`);
+  console.log(`      the largest step of a tag on the stage between two drawings, on one side: ${R.stepOnStage.px} px (${R.stepOnStage.who}, drawing ${R.stepOnStage.at}); the most it moves beside its person: ${R.besideThem.px} px (${R.besideThem.who}, drawing ${R.besideThem.at})`);
+  console.log(`      a walker's tag at the feet in ${R.feetDrawings} drawings, its top ${R.feetGapLeast} to ${R.feetGapMost} px below the lowest drawn pixel of the stride as the page has it; the feet too low for a tag in ${R.feetLow} drawings`);
+  const L = R.later, spans = list => { const o = []; for (const x of list) { if (o.length && x === o[o.length - 1][1] + 1) o[o.length - 1][1] = x; else o.push([x, x]); } return o.map(([a, b]) => (a === b ? `${a}` : `${a}-${b}`)).join(', '); };
+  console.log('rulings of 30 November, later that day:');
+  for (const w of L.byWalker) console.log(`      ${w.name}: at the feet in ${w.feetOwn.n} drawings, ${w.feetOwn.least} to ${w.feetOwn.most} px under the drawing's own lowest pixel, the largest step against the feet's point ${w.evenStep.px} px (${w.evenStep.who}, drawing ${w.evenStep.at}); standing still for half a second in ${w.settled + w.notSettled + w.ahead.n} drawings, the low a tag at the feet goes by is the standing feet's own in ${w.settled}, and in ${w.ahead.n} it is already on its way to the next stride's (the last ${w.ahead.most} drawings before the feet move, at the most; off the standing feet's by ${w.ahead.px} px at the most${w.ahead.at ? `: ${w.ahead.who}, drawing ${w.ahead.at}` : ''}); over the head in ${w.headOwn.n}, ${w.headOwn.least} to ${w.headOwn.most} px above the head's own highest pixel (${w.headGap.least} to ${w.headGap.most} above the stride's)`);
+  for (const q of L.noTag) if (q.kind === 'stocked' && (q.neither || q.chipInFrame || q.inPlaceOf)) console.log(`      ${q.name}, ${STAGE[q.phone]}, ${q.pct}%: in the frame with no tag of their own in ${q.neither + q.chipInFrame} drawings (${q.chipInFrame ? `at the frame's edge, with the chip ${spans(q.chipAt)}` : ''}${q.chipInFrame && q.neither ? '; ' : ''}${q.neither ? `in view with neither: the guard ${spans(q.guardAt) || 'none'}, no place ${spans(q.noPlaceAt) || 'none'}` : ''})${q.inPlaceOf ? `; in the place of a hidden station tag in ${q.inPlaceOf} (${spans(q.inPlaceOfAt)})${q.tookAt.length ? `, taken for want of any other in ${q.tookAt.length} (${spans(q.tookAt)})` : ''}` : ''}`);
+  for (const h of L.hides) console.log(`      a station's tag hidden for the walker's ${h.kind === 'head' ? 'face or head (b)' : h.kind === 'drawing' ? 'drawing alone (e)' : h.kind === 'tag' ? 'tag alone' : 'guard alone'}: ${h.all.count} times over all the walks${h.all.count ? `, ${h.all.shortest} to ${h.all.longest} drawings` : ''}; the stocked visits: ${h.by.map(q => `${STAGE[q.phone]} ${q.pct}%: ${q.count}${q.count ? ` (${q.shortest}-${q.longest})` : ''}`).join(', ')}`);
+  console.log(`      the chip and the tag at once in ${L.chipAndTag} drawings; a tag before the feet are on the stage in ${L.tagBeforeFeet}; a tag over the head before half the head's width is on the stage in ${L.tagBeforeHead}; the chip in the middle of a visit in ${L.chipMid}; at the frame's edge with neither in ${L.noChipAtEdge}; in view with neither, for the guard ${L.neitherGuard}, for want of a place ${L.neitherNoPlace}; a station tag's place taken for want of any other in ${L.took}; a taken place given back while the walker's tag stood there in ${L.takenGivenBack}`);
+}
 console.log(`guard: ${out.guard.walks} walks; shortest run on ${out.guard.shortestOn ? `${out.guard.shortestOn.n} drawings (${out.guard.shortestOn.who})` : 'none'}; shortest run off ${out.guard.shortestOff ? `${out.guard.shortestOff.n} drawings (${out.guard.shortestOff.who})` : 'none'}`);
+if (out.guard.atTheFramesEdge.length) console.log(`      in the frame with the tag not yet on, or already off, next to drawings out of the frame (the chip shows then): ${out.guard.atTheFramesEdge.map(r => `${r.who}: ${r.from === r.to ? r.from : `${r.from}-${r.to}`}`).join(' | ')}`);
 for (const c of out.carried) console.log(`carried ${c.phone}: ${c.visitors.map(v => `${v.name} in ${v.carriedIn}, in the hands in ${v.inHand.length}, missing ${v.missing.length}`).join('; ')}`);
 for (const m of out.motion) console.log(`motion ${m.phone}: ${Object.entries(m).filter(([k]) => k !== 'phone').map(([k, v]) => `${k} ${v}`).join(', ')}`);
 console.log(`phone layout: ${JSON.stringify(out.phoneLayout)}`);
+// The record again, with what the summaries above worked out (the rulings of 30 November, over every walk).
+writeFileSync(record, JSON.stringify(out, null, 1));
 console.log(out.issues.length ? `ISSUES (${out.issues.length}):\n - ${out.issues.join('\n - ')}` : 'no issues');

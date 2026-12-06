@@ -1,5 +1,6 @@
 (async () => {
-  // The visitor's working hand at the food unit against the painted unit (RA-A-4), for each of the three who visit:
+  // The visitor's working hand at the food unit against the painted unit (RA-A-4), for each of those who visit
+  // (the three at their stations, and Atlas, who walks in from out of view):
   // where the hand is when it takes the handle, when the hatch is up, and when it is at the tray. The hand's point is
   // the drawing's own (4.4 units past the wrist along the forearm); its box is what the page draws.
   const b = window.built, P = b.P, d = window.director;
@@ -12,7 +13,7 @@
   void hatchPlaces;
   const target = {handleShut: toPainting(places.handleShut).map(r1), handleOpen: toPainting(places.handleOpen).map(r1), tray: toPainting(places.tray).map(r1)};
   const out = {target, visitors: {}};
-  for (const id of ['c8', 'c9', 'c3']) {
+  for (const id of Object.keys(b.walks)) {
     const first = d.stepTo(id, 'stocked', 0), v = d.visits.get(id), rows = [];
     for (let i = 0; i < first.count; i += 1) {
       const f = v.visit.frames[i];

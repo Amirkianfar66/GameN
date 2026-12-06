@@ -1,0 +1,213 @@
+{
+ "what": "Room A view D: each monitor line against the trace's box, and against the part of the box the trace's own line can reach, on the three stages (stage px: from the line's own edge, its width and round ends counted; under 0 is an overlap)",
+ "view": "D",
+ "rows": [
+  {
+   "phone": "390x844",
+   "screens": [
+    {
+     "name": "left screen",
+     "widePx": 46.69,
+     "highPx": 37.81,
+     "lines": [
+      {
+       "line": 1,
+       "clearPx": 0.45,
+       "fromTheTraceItselfPx": 6.33,
+       "strokePx": 3.15
+      },
+      {
+       "line": 2,
+       "clearPx": 2.03,
+       "fromTheTraceItselfPx": 2.03,
+       "strokePx": 3.15
+      },
+      {
+       "line": 3,
+       "clearPx": 5.77,
+       "fromTheTraceItselfPx": 6.4,
+       "strokePx": 3.15
+      }
+     ]
+    },
+    {
+     "name": "right screen",
+     "widePx": 43.71,
+     "highPx": 33.36,
+     "lines": [
+      {
+       "line": 1,
+       "clearPx": 0.41,
+       "fromTheTraceItselfPx": 5.61,
+       "strokePx": 2.78
+      },
+      {
+       "line": 2,
+       "clearPx": 1.98,
+       "fromTheTraceItselfPx": 1.98,
+       "strokePx": 2.78
+      },
+      {
+       "line": 3,
+       "clearPx": 5.46,
+       "fromTheTraceItselfPx": 5.98,
+       "strokePx": 2.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "402x742",
+   "screens": [
+    {
+     "name": "left screen",
+     "widePx": 48.1,
+     "highPx": 38.91,
+     "lines": [
+      {
+       "line": 1,
+       "clearPx": 0.47,
+       "fromTheTraceItselfPx": 6.51,
+       "strokePx": 3.24
+      },
+      {
+       "line": 2,
+       "clearPx": 2.09,
+       "fromTheTraceItselfPx": 2.09,
+       "strokePx": 3.24
+      },
+      {
+       "line": 3,
+       "clearPx": 5.95,
+       "fromTheTraceItselfPx": 6.6,
+       "strokePx": 3.24
+      }
+     ]
+    },
+    {
+     "name": "right screen",
+     "widePx": 45.03,
+     "highPx": 34.41,
+     "lines": [
+      {
+       "line": 1,
+       "clearPx": 0.42,
+       "fromTheTraceItselfPx": 5.78,
+       "strokePx": 2.87
+      },
+      {
+       "line": 2,
+       "clearPx": 2.04,
+       "fromTheTraceItselfPx": 2.04,
+       "strokePx": 2.87
+      },
+      {
+       "line": 3,
+       "clearPx": 5.62,
+       "fromTheTraceItselfPx": 6.16,
+       "strokePx": 2.87
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "screens": [
+    {
+     "name": "left screen",
+     "widePx": 51.4,
+     "highPx": 41.66,
+     "lines": [
+      {
+       "line": 1,
+       "clearPx": 0.5,
+       "fromTheTraceItselfPx": 6.97,
+       "strokePx": 3.47
+      },
+      {
+       "line": 2,
+       "clearPx": 2.23,
+       "fromTheTraceItselfPx": 2.23,
+       "strokePx": 3.47
+      },
+      {
+       "line": 3,
+       "clearPx": 6.35,
+       "fromTheTraceItselfPx": 7.05,
+       "strokePx": 3.47
+      }
+     ]
+    },
+    {
+     "name": "right screen",
+     "widePx": 48.16,
+     "highPx": 36.76,
+     "lines": [
+      {
+       "line": 1,
+       "clearPx": 0.45,
+       "fromTheTraceItselfPx": 6.18,
+       "strokePx": 3.06
+      },
+      {
+       "line": 2,
+       "clearPx": 2.19,
+       "fromTheTraceItselfPx": 2.19,
+       "strokePx": 3.06
+      },
+      {
+       "line": 3,
+       "clearPx": 6.02,
+       "fromTheTraceItselfPx": 6.59,
+       "strokePx": 3.06
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "least": [
+  {
+   "line": 1,
+   "clearPx": 0.41,
+   "fromTheTraceItselfPx": 5.61,
+   "strokePx": 2.78,
+   "phone": "390x844",
+   "screen": "right screen"
+  },
+  {
+   "line": 2,
+   "clearPx": 1.98,
+   "fromTheTraceItselfPx": 1.98,
+   "strokePx": 2.78,
+   "phone": "390x844",
+   "screen": "right screen"
+  },
+  {
+   "line": 3,
+   "clearPx": 5.46,
+   "fromTheTraceItselfPx": 5.98,
+   "strokePx": 2.78,
+   "phone": "390x844",
+   "screen": "right screen"
+  }
+ ],
+ "leastFromTheTraceItself": [
+  {
+   "line": 1,
+   "px": 5.61
+  },
+  {
+   "line": 2,
+   "px": 1.98
+  },
+  {
+   "line": 3,
+   "px": 5.98
+  }
+ ],
+ "ok": true,
+ "problems": []
+}
