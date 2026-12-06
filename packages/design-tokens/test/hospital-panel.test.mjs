@@ -13,6 +13,7 @@ import {
   checkPanelKeypad, checkPanelStatus, panelSheet,
 } from '../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs';
 import { ICON_NAMES } from '../../../design/phone-ui/components/icons.mjs';
+import { RECONNECTING_REASON } from '../../../design/phone-ui/components/kit/kit.mjs';
 import { PACK_FRAMES, PANEL_STATES, keysFor } from '../../../design/phone-ui/components/hospital-panel/preview/states.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
@@ -49,6 +50,12 @@ const CHECKS = { keypad: checkPanelKeypad, status: checkPanelStatus };
 const DISPLAY_COLOURS = ['#0A1A1A', '#1F8A80', '#A6DFD0'];
 /** The shell's glass (its docked sheet marks itself data-ms-surface="glass"), an ancestor of the component's root. */
 const GLASS = ':where([data-ms-surface="glass"]) ';
+/**
+ * HP2, the keys on glass (the owner, 2 December 2026; recorded by the Lead Designer on #280): a key takes the dark
+ * button's edge, after the pack's own glass key. Pinned to its values, so taking the rule out or changing it fails here,
+ * whatever its comment in hospital-panel.css says until the panel's next runtime change.
+ */
+const HP2_RULE = ':where([data-ms-surface="glass"]) .ms-hospital-panel .ms-hp-key { background: rgba(8, 11, 18, 0.42); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.62); }';
 /** The one rule of one class: as the kit's own, border-box for the component's elements (nothing else sets it on them). */
 const BOX_SIZING = '.ms-hospital-panel :where([class^="ms-hp-"], [class*=" ms-hp-"]) { box-sizing: border-box; }';
 
@@ -72,10 +79,10 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/hospital-panel-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(HOSPITAL_PANEL_VERSION, 'hospital-panel-0.1.0');
+  assert.equal(HOSPITAL_PANEL_VERSION, 'hospital-panel-0.1.1');
 });
 
-test('its styles reach nothing outside the component: every rule is under its root, weighs two classes and places the kit\'s only inside its own; its colours are the pack\'s display; its one motion is the results\' stamp snap', () => {
+test('its styles reach nothing outside the component: every rule is under its root, weighs two classes and places the kit\'s only inside its own; its colours are the pack\'s display and HP2\'s keys on glass; its one motion is the results\' stamp snap', () => {
   const css = read(`${COMPONENT}/hospital-panel.css`).replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(css, /^\s*@import url\("\.\.\/kit\/kit\.css"\);\s*\.ms-hospital-panel/, 'it starts from the kit alone');
   // Q4 (the Lead, 16 November): REGISTERED, WRONG NUMBER, TREATED, NO EFFECT and DISCARDED snap in as REGISTERED
@@ -107,8 +114,11 @@ test('its styles reach nothing outside the component: every rule is under its ro
       if (/\.ms-k-/.test(selector)) assert.match(selector, /\.ms-hp-[\w-]+\s[^,]*\.ms-k-/, `"${full}": a kit part placed only inside the component's own`);
     }
   }
-  assert.equal(glass, 1, 'one rule on glass: the keys');
-  assert.match(css, /:where\(\[data-ms-surface="glass"\]\) \.ms-hospital-panel \.ms-hp-key \{ background: var\(--ms-k-glass-fill\); box-shadow: inset 0 0 0 1px var\(--ms-k-glass-line\); \}/, 'the keys on glass, as the pack\'s .sheet .key');
+  assert.equal(glass, 2, 'two rules on glass: the keys as the pack draws them, then HP2\'s edge');
+  const packKey = css.match(/:where\(\[data-ms-surface="glass"\]\) \.ms-hospital-panel \.ms-hp-key \{ background: var\(--ms-k-glass-fill\); box-shadow: inset 0 0 0 1px var\(--ms-k-glass-line\); \}/);
+  assert.ok(packKey, 'the keys on glass, as the pack\'s .sheet .key');
+  assert.ok(css.includes(HP2_RULE), 'HP2: on glass a key takes the dark button\'s edge, a 42 % fill and a 1.5 px light edge at 62 %');
+  assert.ok(css.indexOf(HP2_RULE) > packKey.index, 'HP2\'s rule follows the pack\'s, so it is the one drawn');
   assert.deepEqual([...new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]))], [], 'no kit token or other component\'s property is declared');
   // The display's three colours are the pack's own .display-num (screens.css), which no token carries; no other.
   const screens = read('design/phone-ui/prototype/screens.css');
@@ -116,7 +126,7 @@ test('its styles reach nothing outside the component: every rule is under its ro
   for (const colour of DISPLAY_COLOURS) assert.ok(packDisplay.includes(colour), `${colour} is the pack's .display-num`);
   const display = rest.match(/\.ms-hospital-panel \.ms-hp-display \{[^}]*\}/)?.[0] ?? '';
   assert.deepEqual([...display.matchAll(/#[0-9a-f]{3,8}\b/gi)].map(m => m[0]), DISPLAY_COLOURS, 'the display\'s background, edge and number, in the pack\'s order');
-  assert.doesNotMatch(rest.replace(display, ''), /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i, 'no other colour of its own');
+  assert.doesNotMatch(rest.replace(display, '').replace(HP2_RULE, ''), /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i, 'no other colour of its own, but HP2\'s');
 });
 
 test('the pack it is drawn from stays pinned: ui.mjs, kit.css, icons.mjs and art.mjs are unchanged for the frozen Food release', () => {
@@ -139,9 +149,13 @@ test('the pack it is drawn from stays pinned: ui.mjs, kit.css, icons.mjs and art
 test('its words are the pack\'s (screens-more.mjs panel(), screens-game.mjs, ui.mjs), and the few the Lead\'s answers add', () => {
   const pack = ['design/phone-ui/prototype/screens-more.mjs', 'design/phone-ui/prototype/screens-game.mjs', 'design/phone-ui/prototype/ui.mjs'].map(read).join('\n');
   const W = PANEL_WORDS;
-  for (const w of [W.title, W.onlyHere, W.note, W.submit(3), W.registered, W.queued, W.nothingYet, W.wrong, W.used, W.unavailable, W.stale]) {
+  for (const w of [W.title, W.onlyHere, W.note, W.submit(3), W.registered, W.queued, W.nothingYet, W.wrong, W.used, W.unavailable]) {
     assert.ok(pack.includes(w), `"${w}" is the pack's`);
   }
+  // While reconnecting, a refused control says the kit's one sentence, the banner's own (0.1.1; the owner, 29 November
+  // 2026): sheet 45's "Controls return when the match is current" stays in the frozen pack, and the part keeps no copy.
+  assert.equal(W.stale, RECONNECTING_REASON, 'the kit\'s one sentence while reconnecting');
+  assert.ok(!pack.includes(W.stale), 'not the pack\'s sheet 45, which departs by this one sentence');
   assert.ok(read('design/phone-ui/prototype/screens-more.mjs').includes("digit ?? '_'") && W.empty === '_', 'the display\'s "_" before a key is pressed');
   for (const icon of ['panel', 'lock']) assert.ok(ICON_NAMES.includes(icon), `${icon} is in the game's icon family`);
   // Added by the Lead's answers of 16 November, each recorded in the interface: Q1's sending word and Q4's three
@@ -272,6 +286,11 @@ test('the check\'s record: every capture, the probe and the agreement passed, on
   assert.deepEqual(agree.problems, [], 'agreement: no page problem');
   assert.equal(agree.checks.length, 6, 'the pack\'s six frames');
   for (const c of agree.checks) assert.ok(c.ok, `${c.id} agrees with the pack`);
+  // HP2 is the only departure, recorded where the keys are drawn on glass (enter, entered) and nowhere else: each key's
+  // edge, and each key's fill but the picked key's, which stays amber.
+  const departures = Object.fromEntries(agree.checks.map(c => [c.id.split(' ')[1], c.detail?.departures ?? []]));
+  assert.deepEqual(Object.entries(departures).filter(([, d]) => d.length).map(([k, d]) => [k, d.length]), [['enter', 18], ['entered', 17]], 'HP2 recorded in enter and entered only');
+  for (const d of Object.values(departures).flat()) assert.match(d, /^key \d (?:background-color|box-shadow): the pack's .+, HP2's .+ \(the owner, 2 December 2026\)$/, d);
   // The Lead's privacy note: the picked number never appears in an attribute's value. From a pick of 3 to a pick of
   // 5, the only attributes that change are the two keys' pressed states.
   const leaks = record.probe.full.checks.find(c => c.id === 'leaks').detail;
