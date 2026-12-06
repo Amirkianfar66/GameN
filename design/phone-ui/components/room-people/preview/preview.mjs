@@ -13,7 +13,7 @@
 //   …&at=<seconds>                                           a fixed moment of the voyage, held still
 //   index.html?single=1&probe=1                              the lifecycle probe (probe.mjs)
 
-import { mountRoomScene } from '../../room-scene/room-scene.mjs';
+import { ROOM_SCENE_VERSION, mountRoomScene } from '../../room-scene/room-scene.mjs';
 import { SKY_EPOCH } from '../../room-scene/ambient.mjs';
 import { paintedView } from '../../room-scene/painted.mjs';
 import { ROOM_VIEWS_RELEASE, ROOM_VIEWS_ROOM_B } from '../../room-scene/room-views-room-b.mjs';
@@ -62,7 +62,12 @@ export const PREVIEW_STATES = Object.freeze({
   concealed: { caption: 'Concealed · nothing drawn, nothing kept', people: roomB(CAST), scene: { status: 'concealed' } },
 });
 
-/** Mounts the people in a scene's slots, as the room scene will (0.7.1). */
+// Room scene 0.7.0 gives each place its slots and draws nobody in them, so the preview mounts the people itself.
+// From 0.7.1 the scene mounts and drives this component itself, from the same `people` input: the preview then mounts
+// none of its own, or everyone would be drawn twice.
+const SCENE_DRAWS_PEOPLE = ROOM_SCENE_VERSION !== 'room-scene-0.7.0';
+
+/** Mounts the people in a scene's slots, as room scene 0.7.1 does itself. */
 export function wirePeople(scene, sceneInput, people) {
   const frame = scene.layout()?.frame ?? null;
   const view = frame?.view ?? null;
@@ -99,8 +104,8 @@ function phone(sizeKey, view, stateKey) {
     const input = { room: 'room-b', roster: 9, size, people: state.people, roomArt: ROOM_VIEWS_RELEASE, view, clock, label: true, ...(state.scene ?? {}) };
     const scene = mountRoomScene(host, input);
     if (state.then) scene.update(state.then);
-    const people = wirePeople(scene, input, state.people);
-    if (at !== null) { scene.suspend(); people.suspend(); }
+    const people = SCENE_DRAWS_PEOPLE ? null : wirePeople(scene, input, state.people);
+    if (at !== null) { scene.suspend(); people?.suspend(); }
     return { scene, people };
   } };
 }

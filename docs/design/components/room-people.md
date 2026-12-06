@@ -66,6 +66,7 @@ Measured on 6 December 2026, in desktop Chromium at 390 × 844 (the 390 × 653 s
 - **The accepted cast.** In all five views, the markup inside every layer (shadow, figure and front, held and at a moment) is the accepted page's byte for byte: 74 of 74 layers. The placement is within 0.06 px, because the accepted page's room data was rounded to 0.1 px and the scene's frame is exact.
 - **Any of the nine.** All 135 pairs of character and place are drawn as the Lead's sheet of 6 December draws them: 333 layers, byte for byte.
 - **The check** (`design/tools/room-people-check.mjs`): the preview bundled by Vite and served with the hosted game's production headers. 30 captures at 2× pixels, at 390 × 844 and 430 × 932, and the lifecycle probe as the page comes and with the device's Reduce motion: 48 checks. The record is [`review/check.json`](../../../design/phone-ui/components/room-people/review/check.json).
+- **From room scene 0.7.1**, the scene mounts and drives this component itself, from its own `people` input. The preview then mounts none of its own, so nobody is drawn twice. The probe gives the scene nobody, so the probe's own mount is the only one on any version of the scene.
 
 ## Limits
 

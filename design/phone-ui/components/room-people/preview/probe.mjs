@@ -1,8 +1,9 @@
 // mothership:dev-only
 //
 // The room people's lifecycle probe (index.html?single=1&probe=1): the runtime component itself, mounted in the room
-// scene's own slots (0.7.0) on view A at 390 × 844, driven as the room scene will drive it (0.7.1). In the real DOM
-// it checks:
+// scene's own slots on view A at 390 × 844 and driven as the room scene drives it. The scene is given nobody in its own
+// `people`, so from 0.7.1, where the scene mounts this component itself, it draws nobody here, and the probe's own
+// mount is the only one, on any version of the scene. In the real DOM it checks:
 //   drawn     the view's three, in the slots: shadow, figure, and the front part in the place's front slot
 //   time      it runs on the clock; suspend() freezes it, nothing taken down; resume() draws the clock's moment, the
 //             same picture as a new mount at that moment; stale holds where it stands; Reduce motion holds the pose
@@ -42,7 +43,7 @@ export async function runRoomPeopleProbe() {
 
   const fixed = { now: () => SKY_EPOCH + 3600e3 };
   const live = { now: () => Date.now() };
-  const scene = mountRoomScene(host, { room: 'room-b', roster: 9, size: { width: 390, height: 653 }, people: CAST, roomArt: ROOM_VIEWS_RELEASE, view: 'A', clock: live, label: false });
+  const scene = mountRoomScene(host, { room: 'room-b', roster: 9, size: { width: 390, height: 653 }, people: [], roomArt: ROOM_VIEWS_RELEASE, view: 'A', clock: live, label: false });
   const input = () => ({ slots: scene.slots, frame: scene.layout().frame, view: 'A', places: paintedView('room-b', ROOM_VIEWS_RELEASE, 'A').places });
 
   const people = mountRoomPeople({ ...input(), people: toPeople(CAST), clock: live });
