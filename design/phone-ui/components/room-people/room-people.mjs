@@ -28,6 +28,8 @@ import { crew } from './room-b-people/lib.mjs';
 import { mountRoomBPerson } from './room-b-people/mount.mjs';
 import { mountStation } from './room-b-views/station.mjs';
 import { ROOM_VIEWS, ROOM_B_CREW } from './room-b-views/views.mjs';
+import { mountStation as mountRoomAStation } from './room-a-views/station.mjs';
+import { ROOM_A_VIEWS, ROOM_A_CREW } from './room-a-views/views.mjs';
 
 export const ROOM_PEOPLE_VERSION = 'room-people-0.2.0';
 
@@ -74,6 +76,9 @@ export function roomPeopleReach(room, view, place) {
 
 /** Every input, with its default. */
 export const ROOM_PEOPLE_DEFAULTS = Object.freeze({
+  // The room (0.2.0): 'room-b', whose places are B1 to B5, or 'room-a', whose places are A1 to A5. Another room keeps
+  // nothing of the last one's slots, places or people.
+  room: 'room-b',
   // The scene's `slots`: a Map from place ('B2') to { body, front, floor }, each an element in the scene's stacking
   // context: body at the place's depth; front, where the view's order has one, over the bands nearer than the place;
   // floor under every band (0.7.1). Only body is always there. null: nothing is drawn and nothing is kept.
@@ -103,7 +108,8 @@ export const ROOM_PEOPLE_DEFAULTS = Object.freeze({
 
 const INPUTS = Object.freeze(Object.keys(ROOM_PEOPLE_DEFAULTS));
 const VIEWS = Object.freeze(['A', 'B', 'C', 'D', 'E']);
-const PLACES = Object.freeze(['B1', 'B2', 'B3', 'B4', 'B5']);
+const ROOMS = Object.freeze(['room-b', 'room-a']);
+const PLACES_OF = Object.freeze({ 'room-b': Object.freeze(['B1', 'B2', 'B3', 'B4', 'B5']), 'room-a': Object.freeze(['A1', 'A2', 'A3', 'A4', 'A5']) });
 const HEALTH = Object.freeze(['Healthy', 'Injured', 'Eliminated']);
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const { CREW } = crew;
@@ -112,6 +118,9 @@ const FADE_MS = 80;
 /** The accepted cast by place: whose station each place is (views.mjs gives each its place as the view letter). */
 const PLACE_OF_LETTER = Object.freeze({ A: 'B1', B: 'B2', C: 'B3', D: 'B4', E: 'B5' });
 export const ROOM_PEOPLE_CAST = Object.freeze(Object.fromEntries(Object.entries(ROOM_B_CREW).map(([id, c]) => [PLACE_OF_LETTER[c.place], id])));
+/** Room A's cast by place (0.2.0): Vega at A1, Mira at A2, Echo at A3, Atlas at A4 and Lyra at A5. */
+const ROOM_A_PLACE_OF_LETTER = Object.freeze({ A: 'A1', B: 'A2', C: 'A3', D: 'A4', E: 'A5' });
+export const ROOM_A_PEOPLE_CAST = Object.freeze(Object.fromEntries(Object.entries(ROOM_A_CREW).map(([id, c]) => [ROOM_A_PLACE_OF_LETTER[c.place], id])));
 
 /**
  * The turned heads the accepted code draws at a station, by the band of angles each covers (room-b-people/heads.mjs):
@@ -129,7 +138,13 @@ const bandOf = angle => (Math.abs(angle) > 118 ? 'back' : Math.abs(angle) >= 40 
  * Returns { kind: 'traced' | 'turned', view, band, replaced, pose } (pose: the pose to draw, the place's own unless
  * replaced), or null where the view has no station at the place.
  */
-export function roomPeopleHead(view, place, character) {
+export function roomPeopleHead(view, place, character, room = 'room-b') {
+  if (room === 'room-a') {
+    // Every head of Room A's stations is a traced one, the crew's own approved drawing: every character's.
+    const station = ROOM_A_VIEWS[view]?.stations[ROOM_A_PEOPLE_CAST[place]];
+    if (!station) return null;
+    return { kind: 'traced', view: station.pose.head?.view ?? 'front', band: null, replaced: false, pose: station.pose };
+  }
   const station = ROOM_VIEWS[view]?.stations[ROOM_PEOPLE_CAST[place]];
   if (!station) return null;
   const head = station.pose.head ?? {};
@@ -145,7 +160,7 @@ const isPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFini
 const isLayer = node => !!node && typeof node === 'object' && typeof node.append === 'function';
 const isOptionalLayer = node => node === undefined || node === null || isLayer(node);
 
-function checkSlots(slots) {
+function checkSlots(slots, PLACES) {
   if (slots === null) return null;
   if (!(slots instanceof Map)) throw new TypeError('slots is the scene\'s Map of place to { body, front, floor }, or null');
   const copy = new Map();
@@ -166,7 +181,7 @@ function checkFrame(frame) {
   return Object.freeze({ k, tx, ty });
 }
 
-function checkPlaces(places) {
+function checkPlaces(places, PLACES) {
   if (places === null) return null;
   if (!places || typeof places !== 'object' || Array.isArray(places)) throw new TypeError('places is the view\'s places by id, or null');
   const copy = {};
@@ -183,7 +198,7 @@ function checkPlaces(places) {
 }
 
 /** One person: only the four public fields the drawing uses are read, whatever else the entry carries. */
-function checkPerson(person, i) {
+function checkPerson(person, i, PLACES) {
   if (!person || typeof person !== 'object') throw new TypeError(`people[${i}] is { seat, character, place, health }`);
   const seat = person.seat, character = person.character, place = person.place, health = person.health;
   if (!isSeat(seat)) throw new TypeError(`people[${i}].seat is a seat`);
@@ -204,18 +219,24 @@ export function nextRoomPeopleInput(previous, next = {}) {
   if (unknown.length) throw new TypeError(`Room people take no ${unknown.map(key => JSON.stringify(key)).join(', ')}`);
   const state = { ...previous };
   const has = key => Object.hasOwn(next, key);
-  if (has('slots')) state.slots = checkSlots(next.slots ?? null);
+  if (has('room')) {
+    if (!ROOMS.includes(next.room)) throw new TypeError(`room is ${ROOMS.map(r => JSON.stringify(r)).join(' or ')}`);
+    // Another room keeps nothing of the last one's slots, places or people: the update brings the new room's.
+    if (next.room !== state.room) Object.assign(state, { room: next.room, slots: null, places: null, people: Object.freeze([]), standIns: Object.freeze([]), brace: null });
+  }
+  const PLACES = PLACES_OF[state.room];
+  if (has('slots')) state.slots = checkSlots(next.slots ?? null, PLACES);
   if (has('frame')) state.frame = checkFrame(next.frame ?? null);
   if (has('view')) {
     const view = next.view ?? null;
     if (view !== null && !VIEWS.includes(view)) throw new TypeError(`view is one of ${VIEWS.join(', ')}, or null`);
     state.view = view;
   }
-  if (has('places')) state.places = checkPlaces(next.places ?? null);
+  if (has('places')) state.places = checkPlaces(next.places ?? null, PLACES);
   if (has('people')) {
     const people = next.people ?? [];
     if (!Array.isArray(people)) throw new TypeError('people is a list');
-    state.people = Object.freeze(people.map(checkPerson));
+    state.people = Object.freeze(people.map((person, i) => checkPerson(person, i, PLACES)));
   }
   if (has('standIns')) {
     const standIns = next.standIns ?? [];
@@ -332,14 +353,19 @@ export function mountRoomPeople(input = {}) {
 
   /** Mounts one person at a place, as the accepted page mounts them, or null where the view has no station there. */
   function mountAt(person) {
-    const slot = state.slots.get(person.place), p = state.places[person.place], own = ROOM_PEOPLE_CAST[person.place];
-    const station = ROOM_VIEWS[state.view]?.stations[own];
+    const roomA = state.room === 'room-a', cast = roomA ? ROOM_A_PEOPLE_CAST : ROOM_PEOPLE_CAST;
+    const slot = state.slots.get(person.place), p = state.places[person.place], own = cast[person.place];
+    const station = (roomA ? ROOM_A_VIEWS : ROOM_VIEWS)[state.view]?.stations[own];
     if (!slot || !p || !station) return null;
     const { k, tx, ty } = state.frame;
     const feet = [tx + p.feet[0] * k, ty + p.feet[1] * k], unit = p.unit * k;
     const doc = slot.body.ownerDocument ?? globalThis.document;
     let handle;
-    if (person.character === own) {
+    if (roomA) {
+      // Room A: the accepted page's own station, or any other character at it with their own figure and head.
+      const who = person.character === own ? station : { ...station, id: person.character, name: CREW[person.character].sign };
+      handle = mountRoomAStation({ who, feet, unit, document: doc });
+    } else if (person.character === own) {
       handle = state.view === 'A' ? mountRoomBPerson({ id: own, feet, unit, document: doc }) : mountStation({ who: station, feet, unit, document: doc });
     } else {
       const head = roomPeopleHead(state.view, person.place, person.character);

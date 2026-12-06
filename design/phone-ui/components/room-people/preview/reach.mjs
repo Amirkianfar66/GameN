@@ -1,7 +1,7 @@
 // The room people's reach, measured in a browser (design/tools/room-people-reach.mjs runs it). For each painted view
 // and phone, the module is mounted in plain slots with the scene's own frame for that phone (painted.mjs's
-// paintedFrame), every character is put at every place in turn, and the idle cycle is sampled at the ship-clock
-// moments below. Each layer the module makes is drawn again on a canvas at that phone's own pixels (3 a CSS pixel),
+// paintedFrame for Room B; Room A's scene files' places and frames, from the tool, for Room A), every character is
+// put at every place in turn, and the idle cycle and the work are sampled at the ship-clock moments below. Each layer the module makes is drawn again on a canvas at that phone's own pixels (3 a CSS pixel),
 // over a window wider than the layer's box on every side, so nothing it paints past its box is lost; the canvas's
 // painted pixels are taken back to the plate's pixels through the same frame. A pixel that reaches the window's edge
 // is reported, never cut.
@@ -20,6 +20,13 @@ export const REACH_DPR = 3;
 export const REACH_CHARACTERS = Object.freeze(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9']);
 /** Ship-clock moments, in ms after an hour past the sky's epoch: the breath, the blinks and the idle sway between. */
 export const REACH_TIMES = Object.freeze([0, 350, 700, 1100, 1500, 2150, 2900, 3600, 4300, 5200, 6100, 7400, 8800, 10400, 12100, 15000]);
+/**
+ * Room A's moments (0.2.0): every 100 ms through its longest work cycle (Mira's, 11.2 s). Its people work in views A
+ * and D with moments as short as 250 ms (Mira's arms on the way down, Echo's wire coming out), which the moments
+ * above can miss. Room B keeps the moments it was measured with.
+ */
+export const REACH_TIMES_ROOM_A = Object.freeze(Array.from({ length: 113 }, (_, i) => i * 100));
+const TIMES = Object.freeze({ 'room-b': REACH_TIMES, 'room-a': REACH_TIMES_ROOM_A });
 /** How far past a layer's own viewBox each side is drawn again, in the layer's units (the floor shadow falls below). */
 const PAST = Object.freeze({ left: 30, top: 30, right: 30, bottom: 110 });
 
@@ -61,18 +68,24 @@ async function paintedBox(svg, slot) {
 }
 
 /**
- * Measures room B: { module, sizes, dpr, characters, times, layers, edges, injuredAsHealthy, views: { [view]:
+ * Measures a room: { module, sizes, dpr, characters, times, layers, edges, injuredAsHealthy, views: { [view]:
  * { [place]: { [size]: box, union: box } } } }, boxes in the plate's pixels (not clipped to the plate).
+ * Room B's places and frames are the room scene's (painted.mjs). Room A's (0.2.0) come in `scenes`, from Room A's
+ * scene files: { [view]: { [size]: { frame: { k, tx, ty }, places } } }.
  */
-export async function measureRoomPeopleReach(stage, { room = 'room-b', views = ['A', 'B', 'C', 'D', 'E'], sizes = Object.keys(REACH_SIZES), onProgress = () => {} } = {}) {
-  const out = { module: ROOM_PEOPLE_VERSION, room, sizes: {}, dpr: REACH_DPR, characters: REACH_CHARACTERS.length, times: REACH_TIMES.length, layers: 0, edges: [], injuredAsHealthy: true, views: {} };
+export async function measureRoomPeopleReach(stage, { room = 'room-b', views = ['A', 'B', 'C', 'D', 'E'], sizes = Object.keys(REACH_SIZES), scenes = null, onProgress = () => {} } = {}) {
+  const times = TIMES[room];
+  const out = { module: ROOM_PEOPLE_VERSION, room, sizes: {}, dpr: REACH_DPR, characters: REACH_CHARACTERS.length, times: times.length, timesMs: [times[0], times[times.length - 1]], layers: 0, edges: [], injuredAsHealthy: true, views: {} };
+  if (room === 'room-a' && !scenes) throw new Error('Room A is measured with its scene files\' places and frames');
   for (const size of sizes) {
     const [width, height] = REACH_SIZES[size], stageSize = { width, height: height - BAR_TOP - BAR_BOTTOM };
     out.sizes[size] = stageSize;
     Object.assign(stage.style, { position: 'relative', width: `${stageSize.width}px`, height: `${stageSize.height}px`, overflow: 'visible' });
     for (const view of views) {
-      const painted = paintedView(room, ROOM_VIEWS_RELEASE, view), places = painted.places, names = Object.keys(places).sort();
-      const frame = paintedFrame(painted, stageSize), toPlate = b => [(b[0] - frame.tx) / frame.k, (b[1] - frame.ty) / frame.k, (b[2] - frame.tx) / frame.k, (b[3] - frame.ty) / frame.k];
+      const painted = room === 'room-a' ? null : paintedView(room, ROOM_VIEWS_RELEASE, view);
+      const places = painted ? painted.places : scenes[view][size].places, names = Object.keys(places).sort();
+      const frame = painted ? paintedFrame(painted, stageSize) : scenes[view][size].frame;
+      const toPlate = b => [(b[0] - frame.tx) / frame.k, (b[1] - frame.ty) / frame.k, (b[2] - frame.tx) / frame.k, (b[3] - frame.ty) / frame.k];
       stage.replaceChildren();
       const slots = new Map(names.map(place => {
         const slot = {};
@@ -84,7 +97,7 @@ export async function measureRoomPeopleReach(stage, { room = 'room-b', views = [
         return [place, slot];
       }));
       let T = SKY_EPOCH + 3600e3;
-      const people = mountRoomPeople({ slots, frame, view, places, people: [], clock: { now: () => T }, status: 'live' });
+      const people = mountRoomPeople({ room, slots, frame, view, places, people: [], clock: { now: () => T }, status: 'live' });
       out.views[view] ??= {};
       for (let i = 0; i < REACH_CHARACTERS.length; i++) {
         const cast = names.map((place, j) => ({ seat: j + 1, character: REACH_CHARACTERS[(i + j) % REACH_CHARACTERS.length], place, health: 'Healthy' }));
@@ -92,7 +105,7 @@ export async function measureRoomPeopleReach(stage, { room = 'room-b', views = [
         await frames();
         await Promise.all([...stage.querySelectorAll('svg')].flatMap(svg => svg.getAnimations()).map(a => a.finished.catch(() => {})));
         await frames();
-        for (const t of REACH_TIMES) {
+        for (const t of times) {
           T = SKY_EPOCH + 3600e3 + t; people.suspend(); people.update({ clock: { now: () => T } }); people.resume(); people.suspend();
           await frames();
           for (const [j, place] of names.entries()) {
