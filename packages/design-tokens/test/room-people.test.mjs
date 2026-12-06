@@ -9,7 +9,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOM_VIEWS_ROOM_B } from '../../../design/phone-ui/components/room-scene/room-views-room-b.mjs';
-import { ROOM_PEOPLE_CAST, ROOM_PEOPLE_DEFAULTS, ROOM_PEOPLE_VERSION, mountRoomPeople, nextRoomPeopleInput, roomPeopleHead } from '../../../design/phone-ui/components/room-people/room-people.mjs';
+import { paintedView } from '../../../design/phone-ui/components/room-scene/painted.mjs';
+import { ROOM_VIEWS_RELEASE } from '../../../design/phone-ui/components/room-scene/room-views-room-b.mjs';
+import { ROOM_PEOPLE_CAST, ROOM_PEOPLE_DEFAULTS, ROOM_PEOPLE_VERSION, mountRoomPeople, nextRoomPeopleInput, roomPeopleHead, roomPeopleReach } from '../../../design/phone-ui/components/room-people/room-people.mjs';
 import { VISITS } from '../../../design/phone-ui/components/room-people/room-b-views/cameras-data.mjs';
 import { ROOM_VIEWS } from '../../../design/phone-ui/components/room-people/room-b-views/views.mjs';
 
@@ -39,7 +41,7 @@ function graph(entry) {
 }
 
 test('the version and the inputs', () => {
-  assert.equal(ROOM_PEOPLE_VERSION, 'room-people-0.1.0');
+  assert.equal(ROOM_PEOPLE_VERSION, 'room-people-0.2.0');
   assert.equal(SOURCES.component, ROOM_PEOPLE_VERSION);
   assert.deepEqual(Object.keys(ROOM_PEOPLE_DEFAULTS), ['slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
   assert.ok(Object.isFrozen(ROOM_PEOPLE_DEFAULTS));
@@ -213,4 +215,65 @@ test('with no slots nothing is drawn, and the lifecycle calls are safe in any or
   people.dispose(); people.dispose(); people.update({ view: 'B' }); people.resume();
   assert.ok(Object.isFrozen(people));
   assert.deepEqual(Object.keys(people).sort(), ['dispose', 'resume', 'suspend', 'update']);
+});
+
+// The reach (0.2.0): where the module can paint for each place of a painted view, in the view's plate pixels.
+const REACH = JSON.parse(readFileSync(join(COMPONENT, 'review/reach.json'), 'utf8'));
+const PLATE = [0, 0, 1024, 1536];
+const VIEWS = ['A', 'B', 'C', 'D', 'E'];
+const clip = b => [Math.max(PLATE[0], b[0]), Math.max(PLATE[1], b[1]), Math.min(PLATE[2], b[2]), Math.min(PLATE[3], b[3])];
+const inside = (m, b) => m[0] >= b[0] && m[1] >= b[1] && m[2] <= b[2] && m[3] <= b[3];
+// Room A's bound until the module draws it: the layer square (300 units across, 273 above the feet), 110 units below.
+const rule = (feet, unit) => clip([Math.floor(feet[0] - 150 * unit), Math.floor(feet[1] - 273 * unit), Math.ceil(feet[0] + 150 * unit), Math.ceil(feet[1] + 110 * unit)]);
+
+test('the reach: a box in the plate where the view draws the place, null anywhere else', () => {
+  const rooms = { 'room-a': ['A1', 'A2', 'A3', 'A4', 'A5'], 'room-b': PLACES };
+  for (const [room, places] of Object.entries(rooms)) for (const [i, view] of VIEWS.entries()) {
+    const drawn = room === 'room-b' ? Object.keys(paintedView('room-b', ROOM_VIEWS_RELEASE, view).places) : Object.keys(REACH.roomA.views[view]);
+    assert.ok(!drawn.includes(places[i]), `${room} ${view}: the viewer's own place is not drawn`);
+    assert.equal(drawn.length, 3, `${room} ${view}: three places, one out of view`);
+    for (const place of places) {
+      const reach = roomPeopleReach(room, view, place);
+      if (!drawn.includes(place)) { assert.equal(reach, null, `${room} ${view} ${place}`); continue; }
+      assert.deepEqual(Object.keys(reach), ['version', 'box']);
+      assert.equal(reach.version, 'room-people-0.2.0');
+      assert.ok(Object.isFrozen(reach) && Object.isFrozen(reach.box));
+      const [x0, y0, x1, y1] = reach.box;
+      assert.ok(reach.box.every(Number.isInteger) && x0 < x1 && y0 < y1, `${room} ${view} ${place}: whole pixels, in order`);
+      assert.deepEqual(clip(reach.box), reach.box, `${room} ${view} ${place}: inside the plate`);
+    }
+  }
+  for (const args of [['room-c', 'A', 'B2'], ['room-b', 'F', 'B2'], ['room-b', 'A', 'B9'], ['room-b', 'a', 'B2'], ['__proto__', 'A', 'B2'], ['room-b', 'constructor', 'B2'], ['room-b', 'A', 'toString'], [null, null, null], []]) {
+    assert.equal(roomPeopleReach(...args), null, JSON.stringify(args));
+  }
+});
+
+test('the reach: Room B\'s boxes hold every pixel measured at the three phones; Room A\'s follow the rule from the scene\'s places', () => {
+  assert.equal(REACH.module, ROOM_PEOPLE_VERSION);
+  assert.equal(REACH.moduleFile.sha256, sha256(readFileSync(join(COMPONENT, 'room-people.mjs'))), 'measured on this module file');
+  assert.deepEqual(REACH.checks.failed, []);
+  assert.deepEqual(Object.keys(REACH.measure.sizes).sort(), ['390x844', '402x742', '430x932']);
+  assert.equal(REACH.measure.characters, 9);
+  assert.equal(REACH.measure.edges, 0);
+  assert.equal(REACH.measure.injuredAsHealthy, true);
+  for (const view of VIEWS) {
+    const places = paintedView('room-b', ROOM_VIEWS_RELEASE, view).places;
+    assert.deepEqual(Object.keys(REACH.roomB[view]).sort(), Object.keys(places).sort());
+    for (const [place, sizes] of Object.entries(REACH.roomB[view])) {
+      assert.deepEqual(Object.keys(sizes).sort(), ['390x844', '402x742', '430x932', 'union']);
+      const box = roomPeopleReach('room-b', view, place).box;
+      for (const [size, measured] of Object.entries(sizes)) assert.ok(inside(clip(measured), box), `room-b ${view} ${place} ${size}`);
+      // The rule Room A's boxes follow holds where the module draws.
+      assert.ok(inside(clip(sizes.union), rule(places[place].feet, places[place].unit)), `room-b ${view} ${place}: the rule holds`);
+    }
+    for (const [place, entry] of Object.entries(REACH.roomA.views[view])) {
+      let bound = null;
+      for (const { feet, unit, sceneBox } of Object.values(entry.at)) {
+        const b = rule(feet, unit);
+        bound = bound ? [Math.min(bound[0], b[0]), Math.min(bound[1], b[1]), Math.max(bound[2], b[2]), Math.max(bound[3], b[3])] : b;
+        assert.ok(inside(clip(sceneBox), roomPeopleReach('room-a', view, place).box), `room-a ${view} ${place}: the scene's own box inside`);
+      }
+      assert.deepEqual(roomPeopleReach('room-a', view, place).box, bound, `room-a ${view} ${place}: the rule's box`);
+    }
+  }
 });

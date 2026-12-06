@@ -29,7 +29,48 @@ import { mountRoomBPerson } from './room-b-people/mount.mjs';
 import { mountStation } from './room-b-views/station.mjs';
 import { ROOM_VIEWS, ROOM_B_CREW } from './room-b-views/views.mjs';
 
-export const ROOM_PEOPLE_VERSION = 'room-people-0.1.0';
+export const ROOM_PEOPLE_VERSION = 'room-people-0.2.0';
+
+/**
+ * Where the module can paint, for each place a painted view draws, in that view's plate pixels (1024 × 1536):
+ * [x0, y0, x1, y1], clipped to the plate. Room B's are measured (design/tools/room-people-reach.mjs; its record is
+ * review/reach.json). Room A's, until the module draws Room A, are each place's layer square from the scene's place,
+ * with room below the feet for the floor shadow; Room A's drawing must stay inside them.
+ */
+const freezeAll = o => Object.freeze(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? Object.freeze(v) : freezeAll(v)])));
+const REACH = freezeAll({
+  // Room A: the bound from the scene's places (the Rooms builder's Room A scene files at #335's 670c6f12).
+  'room-a': {
+    A: { A2: [601, 636, 1024, 1230], A3: [271, 636, 734, 1228], A5: [0, 582, 620, 1536] },
+    B: { A1: [303, 638, 754, 1214], A4: [0, 586, 661, 1536], A5: [596, 632, 1024, 1257] },
+    C: { A1: [605, 638, 1024, 1219], A2: [0, 587, 609, 1536], A4: [268, 636, 734, 1230] },
+    D: { A1: [0, 577, 652, 1536], A3: [589, 630, 1024, 1269], A5: [267, 636, 733, 1230] },
+    E: { A2: [243, 639, 689, 1208], A3: [0, 596, 589, 1499], A4: [575, 638, 1024, 1220] },
+  },
+  // Room B: measured at the three phones.
+  'room-b': {
+    A: { B2: [708, 741, 916, 1050], B3: [404, 675, 607, 1160], B5: [2, 668, 584, 1496] },
+    B: { B1: [435, 692, 592, 1038], B4: [0, 703, 355, 1346], B5: [615, 687, 919, 1123] },
+    C: { B1: [748, 690, 1013, 1033], B2: [123, 821, 539, 1432], B4: [436, 718, 659, 1066] },
+    D: { B1: [66, 675, 600, 1473], B3: [755, 673, 965, 1223], B5: [405, 687, 660, 1148] },
+    E: { B2: [289, 742, 473, 1065], B3: [47, 646, 530, 1536], B4: [739, 734, 968, 1126] },
+  },
+});
+const own = (o, k) => (o !== null && typeof o === 'object' && Object.hasOwn(o, k) ? o[k] : null);
+
+/**
+ * The reach (0.2.0, agreed with Rooms and the Lead on 6 December 2026): where this module can paint for a place of a
+ * painted view, so the scene keeps the columns of a front layer wherever a person can be drawn. Returns null where
+ * the view does not draw the place (the viewer's own place and the place out of view among them); otherwise
+ * { version, box: [x0, y0, x1, y1] } in the view's plate pixels. The box is the union, over all nine characters at the
+ * place, of every pixel the module paints there: the figure through its idle cycle, its floor shadow, and each drawn
+ * health state (Injured stands as Healthy; someone eliminated is not drawn), at 390 × 844, 402 × 742 and 430 × 932.
+ * There is no brace in it: a braced figure's { dx, dy } is the scene's to add.
+ */
+export function roomPeopleReach(room, view, place) {
+  const box = own(own(own(REACH, room), view), place);
+  return box ? Object.freeze({ version: ROOM_PEOPLE_VERSION, box }) : null;
+}
 
 /** Every input, with its default. */
 export const ROOM_PEOPLE_DEFAULTS = Object.freeze({
