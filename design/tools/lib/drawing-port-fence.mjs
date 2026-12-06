@@ -62,6 +62,8 @@ export const FOOD_PAINT_TOOLING = 'docs/integration/staging-food-input-paint-too
 const FOOD_PAINT_TOOLING_SHA256 = 'ce65298461de3a9f3e6ecc1b5fa87d3f5ec5b89f93ffa1539f63476bf482cd9f';
 export const CARD_FOOD_TOOLING = 'docs/integration/staging-card-food-actions-tooling.json';
 const CARD_FOOD_TOOLING_SHA256 = '6bb6865dc9f345fc45e3ddb89be0438c526eb0ba130caa7b4f764638978108d8';
+export const CARD_ACTIONS_COMPONENTS_TOOLING = 'docs/integration/staging-card-actions-components-tooling.json';
+const CARD_ACTIONS_COMPONENTS_TOOLING_SHA256 = 'dba5d67bc397475f49a07c550de6c4a343df3ceedd6295ce935c5af044247ff7';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -340,6 +342,9 @@ export function readDrawingPolicy(root) {
         sourceRegistration:'docs/integration/staging-card-food-actions-source.json'};
     }
   }
+  const cardActions = applyToolingSupplement(root, policy, CARD_ACTIONS_COMPONENTS_TOOLING, CARD_ACTIONS_COMPONENTS_TOOLING_SHA256,
+    CARD_FOOD_TOOLING_SHA256, 'mothership.staging-card-actions-components-tooling/1');
+  if (cardActions && !cardFood) throw Error('The reviewed Card and Actions components require the registered Card and Food navigation');
   return policy;
 }
 
