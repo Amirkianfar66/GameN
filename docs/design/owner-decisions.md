@@ -6,6 +6,22 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: Bars & Icons' hold ends
+
+**Recorded by the Lead Designer from the Bars & Icons builder's report** (15:43 UTC). The owner wrote in that builder's own chat, and the builder gave the Lead the words exactly. The Lead hasn't seen that chat.
+
+The owner, word for word:
+
+> You can continue your work
+
+**What it decides, as the Lead reads it:**
+- **Bars & Icons' hold ends,** a day before the 7 December set on [30 November](#30-november-2026-the-painted-rooms-go-into-the-game-and-the-test-game-waits-for-everything-agreed). The builder took it the same way.
+- **The builder then pushed the bottom bar** as #336: shell 0.3.8, with 0.3.7 from #337. The Lead accepted it at 390 × 844 with Standard text.
+- **What stays the same:**
+  - Bars & Icons' work stays out of this test game, as the owner decided on [2 December](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold). Adding it to a test is the owner's call, and nothing reaches staging without the owner's go-ahead.
+  - Motion & Cinematics' films stay on hold until 7 December. Its room work resumed today ([below](#6-december-2026-the-room-work-resumes-with-motion--cinematics-part-of-it)).
+  - Reviews use one iPhone at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
+
 ## 6 December 2026: the Lead gives the builders the word to commit and push
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 15:12 UTC). The Lead had asked the owner to tell the Gameplay UI and Rooms builders, in their own chats, to commit and push their finished work.
@@ -22,7 +38,7 @@ The owner, word for word:
   - So the owner tells each builder once, in its own chat, that the Lead's word counts. Until a builder has that, it still needs the owner's word in its chat.
 - **What stays the same:**
   - Integration admits the builders' work and merges it. Nothing reaches staging without the owner's go-ahead.
-  - The holds stand until 7 December: Bars & Icons, and Motion & Cinematics' films.
+  - The holds stood until 7 December: Bars & Icons, and Motion & Cinematics' films. The owner ended Bars & Icons' hold later that afternoon ([above](#6-december-2026-bars--icons-hold-ends)).
   - Reviews use one iPhone at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
 
 **Then the owner sent the line to the builders** (about 15:23 UTC). The Lead had proposed one line for the owner to send once in each builder's chat:
@@ -37,7 +53,7 @@ The owner, word for word:
   - The Bars & Icons builder repeated it to the Lead word for word.
   - The Gameplay UI and Rooms builders pushed on the Lead's word that afternoon.
   - At 15:38 UTC, the Motion & Cinematics builder had not found it in its chat. The Lead asked the owner to send it there. Until then, that builder commits nothing.
-- **From now on, the Lead's word is enough** for a builder with the line in its chat to commit, push and open a draft pull request. The holds still stand, so Bars & Icons pushes nothing before 7 December.
+- **From now on, the Lead's word is enough** for a builder with the line in its chat to commit, push and open a draft pull request. The holds still stood at that time. The owner ended Bars & Icons' hold soon after ([above](#6-december-2026-bars--icons-hold-ends)).
 - **The same afternoon, the Lead told two builders to push:**
   - Gameplay UI: the Card and the Food Task for #390 (#395), and the room scene's connection.
   - Rooms: room scene 0.6.1 (#394), then painted Room B (room scene 0.7.0) as a draft.
