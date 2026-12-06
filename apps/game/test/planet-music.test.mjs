@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import {setImmediate as flush} from 'node:timers/promises';
 import test from 'node:test';
 import {mountLobbyMusic} from '../hosted/planet/lobby-music.mjs';
+import {BOARDING_SOUND_URL} from '../../../design/boarding-night-passage/cinematic/runtime/media-spec.mjs';
 
 const song = '/lobby-music/cold-wake.mp3';
 const preference = 'mothership:playtest:lobby-music';
 
-function fixture(initialPreference) {
+function fixture(initialPreference, windowOptions = {}) {
   class Target {
     events = new Map();
     addEventListener(type, fn) { this.events.set(type, fn); }
@@ -15,7 +16,7 @@ function fixture(initialPreference) {
   }
   class Element extends Target {
     attrs = new Map(); dataset = {}; children = []; currentTime = 0; readyState = 0;
-    duration = 179; paused = true; muted = false; playCount = 0; loadCount = 0; error = null;
+    duration = 179; paused = true; muted = false; playbackRate = 1; playCount = 0; loadCount = 0; error = null;
     contains(child) { return this === child || this.children.includes(child); }
     setAttribute(k,v) { this.attrs.set(k,v); }
     removeAttribute(k) { this.attrs.delete(k); }
@@ -36,6 +37,7 @@ function fixture(initialPreference) {
     closest() { return null; }
   }
   const win = new Target(), storage = new Map([[preference, initialPreference]]);
+  Object.assign(win, windowOptions);
   win.performance = {now: () => 1000};
   win.localStorage = {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v)};
   const doc = new Target(), body = new Element(), audio = new Element(), button = new Element(), root = new Element();
@@ -228,9 +230,11 @@ test('the brand hold is silent and the first menu picture reuses the already loa
   root.nextElementSibling = {matches:() => true};
   music.frame('title', 0);
   await flush();
+  audio.currentTime = .6;
   music.frame('title', null);
   music.sync();
   assert.equal(audio.paused, true);
+  assert.equal(audio.currentTime, 0);
   assert.deepEqual(body.children, []);
   assert.equal(audio.getAttribute('src'), song);
   const loads = audio.loadCount;
@@ -293,6 +297,120 @@ test('Last Light uses one original non-looping mix and seeks to the visible fram
   music.frame('last-light',6570,original);await flush();assert.equal(audio.currentTime,6.57);
   music.frame('last-light',null);await flush();assert.deepEqual(body.children,[]);
   model.status='running';music.frame('last-light',8000,original);await flush();assert.deepEqual(body.children,[]);
+  music.dispose();
+});
+
+test('the boarding media fallback runs at the recorded tempo and seeks on a real change of film time', async () => {
+  const {music, model, audio, win} = fixture();
+  const source = '/boarding.m4a';
+  Object.assign(model, {matchId:'room', status:'boarding'});
+  let at = 0;
+  win.performance.now = () => at;
+  music.frame('last-light', 0, source);
+  await flush();
+  at = 600;
+  audio.currentTime = .42;
+  music.frame('last-light', 600, source);
+  assert.equal(audio.currentTime, .42);
+  assert.equal(audio.playbackRate, 1);
+  at = 1200;
+  audio.currentTime = 1.18;
+  music.frame('last-light', 1200, source);
+  assert.equal(audio.playbackRate, 1);
+  music.frame('last-light', 5500, source);
+  assert.equal(audio.currentTime, 5.5);
+  music.frame('last-light', null);
+  assert.equal(audio.paused, true);
+  assert.equal(audio.playbackRate, 1);
+  music.dispose();
+});
+
+test('the warmed boarding score uses the film clock, respects Skip, mute and concealment, and stops on lost authority', async () => {
+  const starts = [], stops = [], requests = [], decoded = {duration:10};
+  class Context {
+    state = 'suspended'; currentTime = 8; outputLatency = .025;
+    async resume() { this.state = 'running'; }
+    async close() { this.state = 'closed'; }
+    async decodeAudioData() { return decoded; }
+    createBufferSource() {
+      return {connect() {}, disconnect() {}, start(at,offset) { starts.push({at,offset,buffer:this.buffer}); }, stop() { stops.push(this); }};
+    }
+  }
+  const {win, doc, model, music, audio, button} = fixture(undefined, {AudioContext:Context});
+  win.URL = {createObjectURL:() => 'blob:score',revokeObjectURL() {}};
+  win.fetch = async url => { requests.push(url); return {ok:true, blob:async () => new Blob(['mix'])}; };
+  Object.assign(model,{matchId:'room',status:'reading',selfSeatId:'seat-1'});
+  const source = BOARDING_SOUND_URL;
+  doc.send('click',{isTrusted:true});
+  await flush();
+  music.prepareBoarding(source);
+  await flush();
+  assert.deepEqual(starts,[]);
+  assert.equal(requests.length,1);
+  assert.match(requests[0],/\/boarding-last-light\.flac$/);
+  model.status = 'boarding';
+  music.sync();
+  const attempts = audio.playCount;
+  music.frame('last-light', 1500, source);
+  music.frame('last-light', 1560, source);
+  assert.deepEqual(starts,[{at:8,offset:1.525,buffer:decoded}]);
+  assert.equal(audio.playCount,attempts);
+  audio.send('pause'); // A queued event from the previous element cannot cancel the mix.
+  assert.equal(stops.length,0);
+  music.frame('last-light', 5000, source);
+  assert.equal(stops.length,1);
+  assert.equal(starts.at(-1).offset,5.025);
+  music.frame('last-light', null);
+  assert.equal(stops.length,2);
+  model.status = 'reading';
+  music.sync();
+  model.status = 'boarding';
+  music.frame('last-light', 5500, source);
+  model.connection = 'error';
+  music.sync();
+  assert.equal(stops.length,3);
+  for (const exit of ['visibility','mute']) {
+    Object.assign(model,{connection:'live',status:'reading'});
+    doc.visibilityState = 'visible';
+    doc.send('visibilitychange');
+    music.prepareBoarding(source);
+    doc.send('click',{isTrusted:true});
+    await flush();
+    model.status = 'boarding';
+    music.sync();
+    music.frame('last-light', 6000, source);
+    assert.equal(starts.length,stops.length+1);
+    if (exit === 'mute') button.send('click');
+    else { doc.visibilityState = 'hidden'; doc.send('visibilitychange'); }
+    assert.equal(starts.length,stops.length);
+  }
+  music.dispose();
+});
+
+test('decoding late never layers a second source over the playing boarding element', async () => {
+  let finishDecode, starts = 0;
+  class Context {
+    state = 'running';
+    async close() {}
+    decodeAudioData() { return new Promise(resolve => {finishDecode=resolve;}); }
+    createBufferSource() { ++starts; throw Error('Unexpected second player'); }
+  }
+  const {win, model, music, audio} = fixture(undefined, {AudioContext:Context});
+  win.URL = {createObjectURL:() => 'blob:delayed',revokeObjectURL() {}};
+  win.fetch = async () => ({ok:true,blob:async () => new Blob(['mix'])});
+  Object.assign(model,{matchId:'room',status:'reading',selfSeatId:'seat-1'});
+  const source = '/public-boarding.m4a';
+  music.prepareBoarding(source);
+  await flush();
+  model.status = 'boarding';
+  music.frame('last-light', 2000, source);
+  await flush();
+  assert.equal(audio.playCount,1);
+  finishDecode({duration:10});
+  await flush();
+  music.frame('last-light', 2050, source);
+  assert.equal(audio.playCount,1);
+  assert.equal(starts,0);
   music.dispose();
 });
 
