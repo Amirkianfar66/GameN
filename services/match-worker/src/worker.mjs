@@ -7,6 +7,7 @@ import { errorEnvelope, requestMatchId, roomOf } from './routing.mjs';
 
 const TICKET_TTL_MS = 30_000;
 const MAX_SOCKETS = 96;
+const ROOM_RETURN_TIMING = 'room-return-1';
 const hashTicket = ticket => createHash('sha256').update(ticket).digest('hex');
 const isCallId = id => typeof id === 'string' && /^q-[0-9]{1,14}$/.test(id);
 const exact = (object, fields) => object !== null && typeof object === 'object' && !Array.isArray(object)
@@ -23,6 +24,8 @@ export class MatchSession extends DurableObject {
     this.viewEpoch = 0;
     this.dirty = false;
     this.push = null;
+    this.roomReturnTimingEnabled = env.FIREBASE_PROJECT_ID === 'gamen-mothership-staging'
+      && env.APP_ORIGIN === 'https://gamen-mothership-staging.web.app';
     this.ready = ctx.blockConcurrencyWhile(async () => {
       ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS socket_ticket (
         digest TEXT PRIMARY KEY, uid TEXT NOT NULL, match_id TEXT NOT NULL,
@@ -119,12 +122,19 @@ export class MatchSession extends DurableObject {
       out(socket,{type:'ready'});
       return;
     }
-    if (frame?.type === 'observe' && exact(frame,['type','matchId']) && frame.matchId === auth.matchId) {
-      auth.observing = true;
-      auth.signature = null;
-      socket.serializeAttachment(auth);
-      this.scheduleViews();
-      return;
+    if (frame?.type === 'observe' && frame.matchId === auth.matchId) {
+      const timing = this.roomReturnTimingEnabled && auth.observing && frame.timing === ROOM_RETURN_TIMING
+        && exact(frame,['type','matchId','timing']);
+      if (timing || exact(frame,['type','matchId'])) {
+        auth.observing = true;
+        auth.signature = null;
+        // The socket keeps its own opt-in through hibernation.
+        if (timing) auth.roomReturnTiming = true;
+        else delete auth.roomReturnTiming;
+        socket.serializeAttachment(auth);
+        this.scheduleViews();
+        return;
+      }
     }
     if (frame?.type === 'clock' && exact(frame,['type','id']) && isCallId(frame.id)) {
       const receivedAt = Date.now();
@@ -168,8 +178,18 @@ export class MatchSession extends DurableObject {
     auth.signature = signature;
     auth.revision++;
     socket.serializeAttachment(auth);
-    out(socket,{type:'view',revision:auth.revision,
-      serverTimeMs:snapshot.foodPlayerView?.serverNowMs ?? snapshot.foodPublicView?.serverNowMs ?? Date.now(),snapshot});
+    const view = {type:'view',revision:auth.revision,
+      serverTimeMs:snapshot.foodPlayerView?.serverNowMs ?? snapshot.foodPublicView?.serverNowMs ?? Date.now(),snapshot};
+    if (!this.roomReturnTimingEnabled || auth.roomReturnTiming !== true) {
+      out(socket,view);
+      return;
+    }
+    const bytes = JSON.stringify(view);
+    const sentAtMs = Date.now();
+    socket.send(bytes);
+    // Delivery diagnostics are best effort after the ordinary packet was enqueued.
+    try { out(socket,{type:'viewTiming',revision:view.revision,sentAtMs}); }
+    catch { /* The socket can close between the two sends. */ }
   }
 
   async alarm() { await this.ready; await this.actor.alarm(); }
