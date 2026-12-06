@@ -52,11 +52,26 @@ The owner, word for word:
 - **Where the line arrived:**
   - The Bars & Icons builder repeated it to the Lead word for word.
   - The Gameplay UI and Rooms builders pushed on the Lead's word that afternoon.
-  - At 15:38 UTC, the Motion & Cinematics builder had not found it in its chat. The Lead asked the owner to send it there. Until then, that builder commits nothing.
+  - At 15:38 UTC, the Motion & Cinematics builder had not found it in its chat. The Lead asked the owner to send it there. Until then, that builder committed nothing. The owner sent it at 16:33 UTC ([below](#then-the-line-reached-motion--cinematics)).
 - **From now on, the Lead's word is enough** for a builder with the line in its chat to commit, push and open a draft pull request. The holds still stood at that time. The owner ended Bars & Icons' hold soon after ([above](#6-december-2026-bars--icons-hold-ends)).
 - **The same afternoon, the Lead told two builders to push:**
   - Gameplay UI: the Card and the Food Task for #390 (#395), and the room scene's connection.
   - Rooms: room scene 0.6.1 (#394), then painted Room B (room scene 0.7.0) as a draft.
+
+### Then the line reached Motion & Cinematics
+
+**Recorded by the Lead Designer from that builder's own chat** (16:33 UTC), read in the session's record. That builder publishes its review sheets as private pages, so the Lead had asked the owner for one sentence that covers those pages too.
+
+The owner, word for word:
+
+> From now on, commit, push and open a draft pull request, and publish private review pages for the Lead Designer, when the Lead Designer tells you to. You don't need my word in this chat for that
+
+**What it decides, as the Lead reads it:**
+- **All four builders now take the Lead's word** to commit, push and open a draft pull request. Motion & Cinematics also publishes private review pages for the Lead on the Lead's word.
+- **That afternoon, on the Lead's word,** it pushed Room B's people (`room-people-0.1.0`) as the draft #398 and published its sheet of all nine at Room B's places for the Lead's review.
+- **What stays the same:**
+  - Its films stay on hold until 7 December. Its room work resumed today ([below](#6-december-2026-the-room-work-resumes-with-motion--cinematics-part-of-it)).
+  - Its work stays out of this test game ([2 December](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold)). Integration admits and merges it, and nothing reaches staging without the owner's go-ahead.
 
 ## 6 December 2026: the room work resumes, with Motion & Cinematics' part of it
 
