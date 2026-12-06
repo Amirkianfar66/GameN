@@ -1,6 +1,6 @@
 # Room scene: Designer's runtime component
 
-**Version:** `room-scene-0.8.0`. **Status (6 December 2026):** 0.8.0 adds Room A to the painted path, from one release with Room B, `room-views-1.1.0`, for the next test deploy with both rooms (the owner, 6 December, about 18:22 UTC). It is stacked on 0.7.1 (#401). Room A's people come with the people module's 0.2.0, and Room A's front parts are cut again by that module's reach; until then Room A's painted views give the people module nothing. 0.7.1, its base, wires the people's own module into the painted view: the scene imports the Motion & Cinematics builder's `room-people` and drives it, with a floor slot for each person's shadow. It runs on that module's own commit, `room-people-0.1.0` at `e51ee70a` (#398, stacked on #397), shown with it on one joint page for the Lead (6 December). 0.7.0, its base (#397), is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. 0.7.0 is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room, on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
+**Version:** `room-scene-0.8.0`. **Status (6 December 2026):** 0.8.0 adds Room A to the painted path, from one release with Room B, `room-views-1.1.0`, for the next test deploy with both rooms (the owner, 6 December, about 18:22 UTC). It is stacked on 0.7.1 (#401), with the people module's 0.2.0 (#405) merged in: 0.2.0 adds the reach Room A's front parts are cut by. Room A's people come with that module's Room A drawing; until then Room A's painted views give the people module nothing. 0.7.1, its base, wires the people's own module into the painted view: the scene imports the Motion & Cinematics builder's `room-people` and drives it, with a floor slot for each person's shadow. It runs on that module's own commit, `room-people-0.1.0` at `e51ee70a` (#398, stacked on #397), shown with it on one joint page for the Lead (6 December). 0.7.0, its base (#397), is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. 0.7.0 is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room, on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
 
 0.5.1 answered two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). Integration admits its module graph to the hosted build and registers the room art's version. It is not a release.
 
@@ -37,8 +37,8 @@ The owner, 6 December 2026, about 18:22 UTC: "Lets finish Room A today then we u
   - 79 rays move, by at most 4.02 px, and the opening goes from 32,353 to 32,443 px.
   - The guards: no pixel centre at lightness 0.25 or more under the sky, and the two end rays unmoved.
   - The window file (#335) is unchanged.
-- **The people (`PEOPLE_ROOMS`).** The people module draws Room B's people (`room-people-0.1.0`). Room A's come with its 0.2.0 (the Motion & Cinematics builder).
-  - Until then the scene gives the module nothing in Room A: no slots, view, places or people. 0.1.0 refuses any place outside B1 to B5.
+- **The people (`PEOPLE_ROOMS`).** The people module draws Room B's people (`room-people-0.2.0`, merged from #405; it adds `roomPeopleReach`). Room A's come with its Room A drawing (the Motion & Cinematics builder).
+  - Until then the scene gives the module nothing in Room A: no slots, view, places or people. The module refuses any place outside B1 to B5 until then.
   - The tags, chips and press squares in Room A are the scene's own, as in every room.
 - **Lights out, concealment, reduced motion and the remount** follow Room B's painted path.
   - In the dark, the night rule darkens every picture and the window's sky is dimmed.
@@ -495,7 +495,7 @@ The first three report intent only, and only while `interactive` and `status: 'l
    Room A's and Room B's own `room-drawing-1.0.0` pictures and extension pictures are not drawn on `room-views-1.1.0`. Nothing new is needed for any other room.
 3. **Register:**
    - the room graph from 0.6.1 to 0.8.0: `room-scene.mjs`, `painted.mjs`, `room-extension.mjs`, `room-views-room-a.mjs` and `room-views-room-b.mjs`, and the other files on #394, #397 and #401;
-   - the people module (`room-people/`, #398);
+   - the people module (`room-people/`, #398, with 0.2.0 from #405);
    - `room-views-1.1.0`'s admission to `design/releases/`, with each view's bytes against the 700 KB budget (in its manifest).
 4. **Unchanged:** a match on `room-drawing-1.0.0` or older art draws exactly as today. The painted path runs only when `roomArt` is `room-views-1.1.0`.
 
@@ -522,14 +522,14 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.1.0` (#398),** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `786263ef` with the source clean; the build and the tests on the commit that records it:
+- **0.8.0, stacked on 0.7.1 (#401 at `26ae1247`), with the people module's `room-people-0.2.0` (#405 at `ac9f620e`) merged in at `ffa2c458`,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the merge `ffa2c458` with the source clean; the build and the tests on the commit that records it. Before the merge, on `786263ef`, the check gave the same counts (80 of 80, 50 of 50):
 
   | Check | Result |
   | --- | --- |
   | `packages/design-tokens/test/room-scene.test.mjs` | 19 of 19 |
-  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own) | 13 of 13 |
+  | `packages/design-tokens/test/room-people.test.mjs` (the people module's own, 0.2.0) | 15 of 15 |
   | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
-  | `npm run build`, then `npm run test:design` | The build passes. 539 of 564: the new test passes. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.8.0 also changes `room-scene.mjs`, `painted.mjs`, `room-extension.mjs` and `room-views-room-b.mjs`, and adds `room-views-room-a.mjs` to the room graph |
+  | `npm run build`, then `npm run test:design` | The build passes. 541 of 566: the new test passes. All 25 failures stop at the registration 0.7.0 already needs, `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. 0.8.0 also changes `room-scene.mjs`, `painted.mjs`, `room-extension.mjs` and `room-views-room-b.mjs`, and adds `room-views-room-a.mjs` to the room graph |
   | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads |
   | `node design/tools/room-scene-check.mjs` | 80 of 80 captures (twenty states at 402 × 742, 390 × 844, 430 × 932 and 412 × 915), and 50 of 50 probe checks |
   | `node design/tools/room-people-check.mjs` (the people module's own check, on this tree; its record left as committed) | 30 of 30 captures, and 50 of 50 probe checks |
@@ -551,12 +551,13 @@ These are listed, not omitted:
     - view D asked for shows its round window's sky, stretched, with slots for A1, A3 and A5; a viewer with no place in Room A sees view A, which has no window;
     - with Reduce motion, Room A's window sky stands still at the clock's moment, through an update.
   - **The captures** add six Room A states at each phone: `painted-a` (the player at A2, view B), `painted-a-d` (view D asked for), `painted-a-set` (no place: view A), `painted-a-dark`, `painted-a-concealed` and `painted-a-offer`. The record's test asks for each view's plate first, the window's sky in B and D only, the slots, tags and chip, only the held view in the dark, nothing at all concealed and no picture loaded, and the chip as a button when offered.
-  - **0.7.1's fourteen states:** 32 of their 56 captures are unchanged byte for byte, among them all twelve of Room B's painted ones, now drawn from `room-views-1.1.0`. The other 24, with today's pictures, differ only in the crew's idle motion: at most 239 pixels by more than 32 of 255 (three in none). The largest is on the crew's heads and shoulders.
+  - **The merge with the people module's 0.2.0:** all 36 painted captures (Room B's twelve and Room A's twenty-four) are byte-identical to those recorded on `786263ef`. Of the other 44, 20 are unchanged and 24 differ only in the crew's idle motion, at most 198 pixels by more than 32 of 255 (seven in none).
+  - **0.7.1's fourteen states,** on `786263ef`: 32 of their 56 captures are unchanged byte for byte, among them all twelve of Room B's painted ones, now drawn from `room-views-1.1.0`. The other 24, with today's pictures, differ only in the crew's idle motion: at most 239 pixels by more than 32 of 255 (three in none). The largest is on the crew's heads and shoulders.
   - **Run beside the checks, not committed:**
     - the release tool, without the earlier fill, remakes `room-views-1.0.0` byte for byte;
     - with view D's rule as first previewed, without its ramps, the make stops: the end rays would move 0.27 and 0.33 px;
     - with view D's recorded departure changed (its rays moved, its centres' count, or its plate's hash), the check fails.
-  - **The record** (`review/check.json`) and the captures were recorded on `786263ef` (0.8.0), with the source clean; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
+  - **The record** (`review/check.json`) and the captures were recorded on `ffa2c458` (0.8.0 with the people module's 0.2.0), with the source clean; first on `786263ef`; 0.7.1's on `a66293fe`. The headers' SHA-256 is unchanged.
 
 - **0.7.1, on the people module's commit `e51ee70a` (#398, `room-people-0.1.0`), stacked on 0.7.0,** with the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `a66293fe` with the source clean; the build and the tests on the commit that records it:
 

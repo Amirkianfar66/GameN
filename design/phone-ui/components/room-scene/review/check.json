@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/room-scene-check.mjs",
   "component": "design/phone-ui/components/room-scene",
-  "sourceCommit": "786263ef8efad3d45024b603e0dbd4122779df92",
+  "sourceCommit": "ffa2c4580603526ffa65613459bfc08d3e8681b1",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -39,13 +39,13 @@
   "captures": {
     "402x742/lit": {
       "file": "design/phone-ui/components/room-scene/review/402x742-lit.jpg",
-      "sha256": "6313e994c31cf9e5987c162eec5c68591a05146c1c65dfa8e3b842be3a8ec034",
+      "sha256": "f3aad6caf512020fce8e4dc2489c40b4d89fbec90e8e5f455c2f348ddfef9022",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -100,13 +100,13 @@
     },
     "402x742/own": {
       "file": "design/phone-ui/components/room-scene/review/402x742-own.jpg",
-      "sha256": "5f3321b88b23a55af02238307e169bbf9ae64157f5523699da251e19848c6281",
+      "sha256": "98e19217f18a4ffd343adb161e7691a90f5e739941a97fa57a59b6a1dca204a6",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -161,13 +161,13 @@
     },
     "402x742/targets": {
       "file": "design/phone-ui/components/room-scene/review/402x742-targets.jpg",
-      "sha256": "10d6ff40864242724e4ad574b0a93439d51921089d9aab80ebeb0cfdfa9039fc",
+      "sha256": "565e3fe6e156849855fed10893b3a73e75070b8aa93e396599914a29e23a35bc",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -222,13 +222,13 @@
     },
     "402x742/moves": {
       "file": "design/phone-ui/components/room-scene/review/402x742-moves.jpg",
-      "sha256": "24ba8b2908db196b252f41bcdc6ca78873f1f8a9630aa7f9f4e18c7a420a37fa",
+      "sha256": "3555dfb0293d2b7052b43e7f41923623975ff2f996afed382d96ce86a933f8b3",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -289,7 +289,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -353,7 +353,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -410,13 +410,13 @@
     },
     "402x742/stale": {
       "file": "design/phone-ui/components/room-scene/review/402x742-stale.jpg",
-      "sha256": "916746d7bcb2d2881eed03f855e262022bc4bc2db47630cb4d70da244c67ac69",
+      "sha256": "8098f6289157bb84c9be5710871560592894fc4214e6cafc62d4e0457cd86303",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -477,7 +477,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -525,7 +525,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -586,7 +586,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -638,13 +638,13 @@
     },
     "402x742/today": {
       "file": "design/phone-ui/components/room-scene/review/402x742-today.jpg",
-      "sha256": "085963c7ec16fcdac892c65f8fd61e280b00651c35107a24b8829f0f63cefd8e",
+      "sha256": "d90d586322824f35cc2788058984963c481b92e2257abc41025a46cd4feb78c3",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -703,7 +703,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -772,7 +772,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -836,7 +836,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -905,7 +905,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -972,7 +972,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1037,7 +1037,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1099,7 +1099,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1161,7 +1161,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1209,7 +1209,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1270,13 +1270,13 @@
     },
     "390x844/lit": {
       "file": "design/phone-ui/components/room-scene/review/390x844-lit.jpg",
-      "sha256": "8f2955218a0d305cc16330d2d208a412a10a493e5dadf77ae2b59898f4591903",
+      "sha256": "6982002412619a74004958d3b1e9a7e877281fcc38938d2e42a6dfff51878de3",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1331,13 +1331,13 @@
     },
     "390x844/own": {
       "file": "design/phone-ui/components/room-scene/review/390x844-own.jpg",
-      "sha256": "bef1fcd9f362d954e1d68319bf83ce796dc10829a34d474c05ca62cfe3b10de2",
+      "sha256": "b683ef7f390110c4d283e29352ce07eea7a134e9207952bf7ad5d3f6df906cd8",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1392,13 +1392,13 @@
     },
     "390x844/targets": {
       "file": "design/phone-ui/components/room-scene/review/390x844-targets.jpg",
-      "sha256": "94a2fef5325cd9934b398099a34191de42abc65bcab699a64b4543d4f3c146da",
+      "sha256": "d8b0a08244dfb18c8681a47c8b7f8646f5c8b19fc336c3f33cedd09a54f63dde",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1453,13 +1453,13 @@
     },
     "390x844/moves": {
       "file": "design/phone-ui/components/room-scene/review/390x844-moves.jpg",
-      "sha256": "6ba7814e7eac70ba396bba40a6ed7a89faac78e1d1d7f5b1d5023e21ef8d172a",
+      "sha256": "4a659837bb07e61312b3f74d534e2a4a2b06287e40cbe700d083c62113cc8d4f",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1520,7 +1520,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1584,7 +1584,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1641,13 +1641,13 @@
     },
     "390x844/stale": {
       "file": "design/phone-ui/components/room-scene/review/390x844-stale.jpg",
-      "sha256": "a69df2ceb9489cd65b6b68eeae0a995f2179f34d05795434ebaf2f38be3e48b2",
+      "sha256": "abec4aac9d74d787ac7235d8085e8cefc54fb74bf35b5596f50621c91ef127cf",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1708,7 +1708,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1756,7 +1756,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1817,7 +1817,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1869,13 +1869,13 @@
     },
     "390x844/today": {
       "file": "design/phone-ui/components/room-scene/review/390x844-today.jpg",
-      "sha256": "5c5dcbe53dda6b0e666807f7e4388cb4193e2fccf397bfed4acbfe927c539974",
+      "sha256": "c2e750031832a3fdb4d0d1abd65989c1cda581b370f40ab75ca15e6de22fb4e5",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1934,7 +1934,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2003,7 +2003,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2067,7 +2067,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2136,7 +2136,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2203,7 +2203,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2268,7 +2268,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2330,7 +2330,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2392,7 +2392,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2440,7 +2440,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2501,13 +2501,13 @@
     },
     "430x932/lit": {
       "file": "design/phone-ui/components/room-scene/review/430x932-lit.jpg",
-      "sha256": "961370248a49939592f4888f0a644d0dbb94f423e8deb7a1964159b9450d07ad",
+      "sha256": "e5fdedcd9e24bf3d55c50bf6f0d0656776d22948953996301ad9f38ff8ac8fab",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2562,13 +2562,13 @@
     },
     "430x932/own": {
       "file": "design/phone-ui/components/room-scene/review/430x932-own.jpg",
-      "sha256": "d0781f09203d598415f8c66765fb290ec1013e2db877b7b35e64341e612b3f23",
+      "sha256": "8ff2cc104de58fd94dfd5c0a66c665ee234267430aa12500b40750de072ada55",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2623,13 +2623,13 @@
     },
     "430x932/targets": {
       "file": "design/phone-ui/components/room-scene/review/430x932-targets.jpg",
-      "sha256": "fca0c347acc1abf0ad0786b9ccaf7d44095e8e64a2b904d58d68438bbace9313",
+      "sha256": "aad44ec580b9f3d45258b4708e909928c1502e3ee9f7b65f3ad89c81a629e35d",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2684,13 +2684,13 @@
     },
     "430x932/moves": {
       "file": "design/phone-ui/components/room-scene/review/430x932-moves.jpg",
-      "sha256": "2abb019d75ab804eea08cecfc4c9078ecce0b3566639aa45dbd4dadbcf7275ce",
+      "sha256": "2691bd5514056fe5ef3ff2a903c0408a62854fef08be003ebdb6e4fe6dd3280c",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2751,7 +2751,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2815,7 +2815,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2872,13 +2872,13 @@
     },
     "430x932/stale": {
       "file": "design/phone-ui/components/room-scene/review/430x932-stale.jpg",
-      "sha256": "6037085e8a1ae97974a8450020204e18a4e1f36bd67ba2844deb48790adfe754",
+      "sha256": "3251ba17bfa88022ab1bda04f2299576dc275065076a6472e80dec1792171d61",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2939,7 +2939,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2987,7 +2987,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3048,7 +3048,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3100,13 +3100,13 @@
     },
     "430x932/today": {
       "file": "design/phone-ui/components/room-scene/review/430x932-today.jpg",
-      "sha256": "ea25a269bb6ae80e6341b57c65fa06eb06f2bd791ae423a98a431cec4420cc49",
+      "sha256": "9045f0fee3d4611ac2ab4763501e1272f2b14ee8fb74477c03169abc2aa354f0",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3165,7 +3165,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3234,7 +3234,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3298,7 +3298,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3367,7 +3367,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3434,7 +3434,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3499,7 +3499,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3561,7 +3561,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3623,7 +3623,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3671,7 +3671,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3732,13 +3732,13 @@
     },
     "412x915/lit": {
       "file": "design/phone-ui/components/room-scene/review/412x915-lit.jpg",
-      "sha256": "5a9fc45696a297ee0d83092f69a540f345f90c935cf168f5d32e67149a7db5e5",
+      "sha256": "6872c87944ff610da2d6267a01e107549a364843b81bfdab7f80e95cc23b567b",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3793,13 +3793,13 @@
     },
     "412x915/own": {
       "file": "design/phone-ui/components/room-scene/review/412x915-own.jpg",
-      "sha256": "4326967335bc27c6f7ae698420a5e10d0965a21b9ee86d5e06fd87d387669573",
+      "sha256": "c429355b7442b0ac6e0b9b9666a6edcee73dce2799f7161c24a3861e27682592",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3854,13 +3854,13 @@
     },
     "412x915/targets": {
       "file": "design/phone-ui/components/room-scene/review/412x915-targets.jpg",
-      "sha256": "c5dda4c5ff88e903bac0f31b379c00232aec7c2d8ed9258527ea1a6d4764773c",
+      "sha256": "1d8699a81f049f15263418e6017d2feb18f206971967fb4ef5c5977d9b30eac0",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3915,13 +3915,13 @@
     },
     "412x915/moves": {
       "file": "design/phone-ui/components/room-scene/review/412x915-moves.jpg",
-      "sha256": "e2c3688d33ef0fc063bd2568dbcdd71823c5e7b095ec1b4adfe0d6f6d646b79e",
+      "sha256": "830bd24bdcb0417941a2f865fd3382f50e7c6f4eb8a4a7eb3dfe5711e47d48e8",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3982,7 +3982,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4046,7 +4046,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4103,13 +4103,13 @@
     },
     "412x915/stale": {
       "file": "design/phone-ui/components/room-scene/review/412x915-stale.jpg",
-      "sha256": "43a0a9c441584fc9fe23859559bcbfca7e835967f4e9081332d308c3389cb6b2",
+      "sha256": "0ea4a98b0b4d579050dfe2716fb01b26c539fa295d5c54937cb4789197acba4b",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4170,7 +4170,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4218,7 +4218,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4279,7 +4279,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4331,13 +4331,13 @@
     },
     "412x915/today": {
       "file": "design/phone-ui/components/room-scene/review/412x915-today.jpg",
-      "sha256": "827d69d35197764b1fdc6b668880dbfacad5700df60be3caa4dfad077b6ab26a",
+      "sha256": "584bdcfe19c679bb4b4391c1acc256cbc46ca07913b34074ab2faf08d23edec5",
       "ok": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4396,7 +4396,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4470,7 +4470,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4539,7 +4539,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4613,7 +4613,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4684,7 +4684,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4753,7 +4753,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4819,7 +4819,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4885,7 +4885,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4933,7 +4933,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5188,15 +5188,15 @@
             "resumedAt": 13000,
             "clock": 13000,
             "startedAfterFrames": 3,
-            "aFrameLater": 13049.917000000181
+            "aFrameLater": 13050.019000000093
           }
         },
         {
           "id": "time: suspended, it stands where it was, through clock and updates",
           "ok": true,
           "detail": {
-            "suspendedAt": 13049.917000000181,
-            "afterUpdates": 13049.917000000181,
+            "suspendedAt": 13050.019000000093,
+            "afterUpdates": 13050.019000000093,
             "clock": 31500
           }
         },
@@ -5227,41 +5227,41 @@
           "id": "time: the clock withdrawn and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12033.294999999956,
-            "after": 12033.294999999956,
+            "stood": 12049.92899999984,
+            "after": 12049.92899999984,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12033.294999999956
+            "afterUpdates": 12049.92899999984
           }
         },
         {
           "id": "time: reconnecting and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12050.001000000077,
-            "after": 12050.001000000077,
+            "stood": 12033.368999999975,
+            "after": 12033.368999999975,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12050.001000000077
+            "afterUpdates": 12033.368999999975
           }
         },
         {
           "id": "time: Reduce motion and a resize in one update: still where it stood, not 0 s or the clock",
           "ok": true,
           "detail": {
-            "stood": 12033.30900000024,
-            "after": 12033.30900000024,
+            "stood": 12033.309000000108,
+            "after": 12033.309000000108,
             "clock": 40000,
             "rebuilt": true,
-            "afterUpdates": 12033.30900000024
+            "afterUpdates": 12033.309000000108
           }
         },
         {
           "id": "time: concealed while running, then shown with Reduce motion: where it stood when hidden",
           "ok": true,
           "detail": {
-            "stood": 12050.014999999907,
-            "shown": 12050.014999999907,
+            "stood": 12033.314999999777,
+            "shown": 12033.314999999777,
             "clockWhenHidden": 30000,
             "clockWhenShown": 40000
           }
@@ -5916,7 +5916,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5945,7 +5945,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-CKMQjOOD.js",
+          "source": "assets/index-CPofabNp.js",
           "line": 1,
           "column": 10817,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
