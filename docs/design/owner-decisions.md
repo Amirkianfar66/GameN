@@ -6,6 +6,31 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: Room A is good enough, and this round is its last review
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 19:53 UTC). The Lead had just checked Room A's version 2 front parts (#406) and was waiting for Motion & Cinematics' sheet of Room A's people in views B, C and E.
+
+The owner, word for word:
+
+> I feel like the room A is good enough consider that the last round review for room A
+
+**What it decides, as the Lead reads it:**
+- **Room A's look is final after this round.** The reviews in progress are Room A's last: the front parts (#406) and the people's sheet for views B, C and E. After them, Room A gets no more design rounds.
+- **This round fixes only what is wrong,** and asks for no new polish. Wrong means:
+  - a check that fails;
+  - a person drawn in the wrong place or cut off;
+  - furniture that should stand in front of a person and doesn't.
+- **What is left is building what this round accepts, not reviewing it again:**
+  - the people's module draws Room A's people as accepted (`room-people-0.2.0`);
+  - the room scene draws them (`room-scene-0.8.0`, #404);
+  - the Lead checks that the game draws what was accepted, at 390 × 844 with Standard text, then marks Room A's and Room B's pull requests ready together.
+- **No more owner review round for Room A.** This replaces the 18:40 section's line that the owner sees both rooms together first. The Lead's final page of both rooms now comes to the owner with the one text for Integration, so the owner sees what goes. It is not another review.
+
+**What stays as it is:**
+- Rooms A and B go to Integration together, in one message (the 18:40 section below).
+- "Finished" for Room A is as set in the 18:22 section below.
+- Nothing reaches staging without the owner's go-ahead.
+
 ## 6 December 2026: the Food Task's 3D test, raw before painted
 
 **Recorded by the Lead Designer from the owner's messages to the Lead** (about 18:47 and 19:23 UTC).
