@@ -194,7 +194,8 @@ export function shellBar(model,{lastRound=null}={}){
  const base={round:model.round??null,timer:shellTimer(model),promises,menu};
  if(!model.dark&&kind==='ORDINARY_TURN'&&model.activeSeatId)return {kind:'turn',who:person(model,model.activeSeatId),self:player&&model.activeSeatId===model.ownSeatId,...base};
  if(ownTalk(model))return talkBar({phase:kind==='HACK'?'talk':kind==='HACK_DECLARE'?'declare':'claim',
-  pair:[person(model,model.talk.actorSeatId),person(model,model.talk.targetSeatId)],remainingMs:base.timer?.remainingMs??null,round:base.round,promises,menu});
+  pair:[person(model,model.talk.actorSeatId),person(model,model.talk.targetSeatId)],remainingMs:base.timer?.remainingMs??null,round:base.round,
+  promises:model.phase.expired?{...promises,open:false,enabled:false}:promises,menu});
  if(PHASE_BAR_PHASES.includes(kind)){
   // The pack's words, the clock's amber and ring and the dark tone are the function's; Promises is given on every
   // player's phone, and the function drops it where the pack's bar has none.
@@ -245,7 +246,10 @@ export function ownPersonSeen(seen,model){
  */
 export function shellTabs(model,{view='room',seen=null}={}){
  if(model.surface!=='player')return null;
- if(talkButtons(model))return {variant:'talk',open:model.panel==='promises'?'promises':model.panel==='card'?'my-card':null};
+ if(talkButtons(model)){
+  if(model.phase.expired)return {variant:'talk',open:null,enabled:{promises:false,'my-card':false}};
+  return {variant:'talk',open:model.panel==='promises'?'promises':model.panel==='card'?'my-card':null};
+ }
  const tabs={variant:'game',view:view==='board'?'board':'room',open:PANEL_TAB[model.panel]??null,hero:shellHero(model),
   me:model.ownSeatId?(model.connection!=='live'&&seen&&seen.seat===model.ownSeatId?seen:person(model,model.ownSeatId)):null};
  return ownOut(model)?{...tabs,enabled:{actions:false},reasons:{actions:OUT_ACTIONS_REASON}}:tabs;

@@ -1,0 +1,24 @@
+{
+  "schema": "mothership.staging-private-talk-return-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "dbabf2688f9cc7ed18deabdbe5d73b7837f7e137c28d3620befabecef81f8e0a",
+  "runtimeSource": "c6370c9db29531c2b5518fb1f15c321bf8bbe41d",
+  "requiredFiles": {
+    "apps/game/hosted/board-v2-capsule.mjs": "49f80d4e1558f655fd1897845303a0053395c9db5f283b514fb603b994d4640a",
+    "apps/game/hosted/planet/private-match-input.mjs": "c41bafb9ff1f3c81264d4cc76de8e6739eb20ccfe313c6da01c7ae537c4b7c28",
+    "apps/game/hosted/planet/render.mjs": "f3d0996f8938b30b23b8c213c2259175af60cfaae74b54d1de76b2cf6d6ca4b1",
+    "apps/game/hosted/planet/shell-input.mjs": "ebf2194a8a9df96f81bc7aeb2b9486b32ee12a16fd8665a2f165979b695f30a8",
+    "scripts/match-phone-connection-source.mjs": "78cd71573249568defcb54682d908101b5816024ce619a464be611513016a376",
+    "docs/integration/staging-private-talk-return-source.json": "ac8561d1841c368e5e6a8c983b458be8da5f3b248d4f7c07f5d62ebd2c1d699f"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "78cd71573249568defcb54682d908101b5816024ce619a464be611513016a376"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/private-match-input.mjs": "c41bafb9ff1f3c81264d4cc76de8e6739eb20ccfe313c6da01c7ae537c4b7c28",
+    "apps/game/hosted/planet/render.mjs": "f3d0996f8938b30b23b8c213c2259175af60cfaae74b54d1de76b2cf6d6ca4b1",
+    "apps/game/hosted/planet/shell-input.mjs": "ebf2194a8a9df96f81bc7aeb2b9486b32ee12a16fd8665a2f165979b695f30a8"
+  }
+}

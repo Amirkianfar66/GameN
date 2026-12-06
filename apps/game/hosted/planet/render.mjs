@@ -36,7 +36,7 @@ import {mountOfficeDecisions} from '../../../../design/phone-ui/components/offic
 import {ballotTitle,decisionSeatId,matchDecision,voteResult} from './decisions-input.mjs';
 import '../../../../design/phone-ui/components/vote/vote.css';
 import '../../../../design/phone-ui/components/office-decisions/office-decisions.css';
-import {privateMatchPart,matchPerson,talkPair} from './private-match-input.mjs';
+import {privateMatchPart,matchPerson,talkCapsuleView} from './private-match-input.mjs';
 import {mountCardSheet} from '../../../../design/phone-ui/components/card/card.mjs';
 import {mountCaptainConsole} from '../../../../design/phone-ui/components/captain-console/captain-console.mjs';
 import {mountCodeResult,mountFinalCode,mountScanGuess,mountScanResult} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
@@ -386,15 +386,24 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  }
  function closeSheetPart(){if(!part)return;part.mount.dispose();part=null;}
  function closeTalkStage(){talkStage?.mount.dispose();talkStage=null;}
+ const capsuleVisible=()=>!model.concealed&&!blurred&&document.visibilityState==='visible'&&win.navigator.onLine!==false;
  function syncTalkStage(status){
   const {stage:size,covered}=shell.layout();
-  const pair=status==='live'&&model.surface==='player'&&model.phase?.kind==='HACK'&&!model.phase.expired&&!model.dark?talkPair(model):null;
-  if(!pair?.some(person=>person.seat===model.ownSeatId)||size.width<=0||size.height<=0){closeTalkStage();return;}
+  const view=talkCapsuleView(model,{...size,visible:status==='live'&&capsuleVisible()});
+  if(talkStage&&talkStage.scope!==view?.scope)closeTalkStage();
+  if(!view)return;
+  if(view.expired){
+   // The deadline closes the private controls. Only an already mounted picture of this pair can wait for the room.
+   if(talkStage&&!talkStage.held){talkStage.held=true;talkStage.mount.suspend();}
+   return;
+  }
+  const {pair,scope}=view;
   const key=JSON.stringify([pair,size,covered,model.versions,model.ownSeatId,reduced()]);
-  const input={status,pair,size,covered:covered.bottom,viewer:model.ownSeatId,versions:model.versions,reducedMotion:reduced(),clock:serverClock.current()};
-  if(!talkStage)talkStage={key,mount:mountCapsule(shell.stage,input)};
+  const input={status,pair,size,covered:covered.bottom,viewer:model.ownSeatId,versions:model.versions,reducedMotion:reduced(),clock:serverClock.current(),interactive:false};
+  if(!talkStage)talkStage={scope,key,held:false,mount:mountCapsule(shell.stage,input)};
   else if(talkStage.key!==key){talkStage.key=key;talkStage.mount.update(input);}
-  if(!shellRunning)talkStage.mount.suspend();
+  if(talkStage.held){talkStage.held=false;if(shellRunning)talkStage.mount.resume();}
+  else if(!shellRunning)talkStage.mount.suspend();
  }
  function closeTerminal(){
   if(!terminal)return;
@@ -437,7 +446,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  /** The first tab: Board and Room switch the view on this phone only (today's Board button); it never sends a move. */
  function switchView(){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&!model.action&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;if(model.action)render(controller.getModel());else controller.dismiss();}
  /** The shell's own motion (a toast, a long press) runs only while the page shows and the window has the focus. */
- function syncShellActivity(){const run=shellRuns({visible:document.visibilityState==='visible',blurred});if(run!==shellRunning){shellRunning=run;if(run){shell.resume();part?.mount.resume?.();talkStage?.mount.resume();terminal?.scene.resume();terminal?.roles.resume();}else{shell.suspend();part?.mount.suspend?.();talkStage?.mount.suspend();terminal?.scene.suspend();terminal?.roles.suspend();}}}
+ function syncShellActivity(){const run=shellRuns({visible:document.visibilityState==='visible',blurred});if(run!==shellRunning){shellRunning=run;if(run){shell.resume();part?.mount.resume?.();if(!talkStage?.held)talkStage?.mount.resume();terminal?.scene.resume();terminal?.roles.resume();}else{shell.suspend();part?.mount.suspend?.();if(!talkStage?.held)talkStage?.mount.suspend();terminal?.scene.suspend();terminal?.roles.suspend();}}}
  // The room view on a player's phone is the room scene's (design/phone-ui/components/room-scene; the
  // owner, 15 November 2026, for all five rooms). This renderer gives it the room's inputs, sends its taps
  // to the controller and owns its lifecycle; the board view, the capsule and the display stay on paintBoardV2.
@@ -750,9 +759,11 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   // fixed-slot coordinate moves for it.
   scrollSpace.style.height=`${layout?.contentHeight??0}px`;
   const clock=model.presentation?{current:model.connection==='live'&&!model.phase.expired,kind:model.phase.kind,phaseId:model.phase.id,nowMs:model.presentation.nowMs,startedAt:model.presentation.startedAt,endsAt:model.presentation.endsAt}:null;
-  const talk=model.talk&&clock?{hackId:model.talk.id,actorSeatId:model.talk.actorSeatId,targetSeatId:model.talk.targetSeatId,stage:model.phase.kind,phaseId:model.phase.id,current:clock.current,startedAt:clock.startedAt,endsAt:clock.endsAt,elapsedMs:clock.nowMs-clock.startedAt}:null;
+  const waitingForReturn=clock===null&&model.connection==='live'&&!model.dark&&model.phase?.kind==='HACK'&&model.phase.trusted&&model.phase.expired;
+  const capsuleClock=waitingForReturn?{...model.phase,phaseId:model.phase.id,current:false}:clock;
+  const talk=model.talk&&capsuleClock?{hackId:model.talk.id,actorSeatId:model.talk.actorSeatId,targetSeatId:model.talk.targetSeatId,stage:model.phase.kind,phaseId:model.phase.id,current:capsuleClock.current,startedAt:capsuleClock.startedAt,endsAt:capsuleClock.endsAt,elapsedMs:capsuleClock.nowMs-capsuleClock.startedAt}:null;
   blackout.update(clock,model.presentation?.blackout?{...model.presentation.blackout,snapshotId:model.presentation.blackout.windowId}:null,{visible:!model.concealed&&document.visibilityState==='visible',reducedMotion:reduced()});
-  capsule.update(talk,clock,{visible:!model.concealed&&document.visibilityState==='visible',reducedMotion:reduced()});
+  capsule.update(talk,capsuleClock,{visible:capsuleVisible(),reducedMotion:reduced(),waitingForReturn});
   if(planetOutcomeTakesPrecedence(model))capsule.settle();
   motion.update(model,{reducedMotion:reduced(),visible:completeArt()&&document.visibilityState==='visible',focused:document.hasFocus()});
   const text=voteCoverInput?resultWords(voteCoverInput.input).announce:(model.presentation?.events??[]).filter(e=>e.expiresAt>model.presentation.nowMs).map(planetOutcomeWords).join(' ');if(words.textContent!==text)words.textContent=text;

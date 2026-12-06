@@ -49,6 +49,8 @@ export const CARD_ACTIONS_COMPONENTS_SOURCE = 'docs/integration/staging-card-act
 const CARD_ACTIONS_COMPONENTS_SHA256 = '31320a739d07ec9d7df781b59efa93c9a5d14602012d4a83c4f07ffe8d1416f5';
 export const CARD_ACTIONS_ADAPTER_SOURCE = 'docs/integration/staging-card-actions-adapter-source.json';
 const CARD_ACTIONS_ADAPTER_SHA256 = 'aa68b07dba111bbd8db1af7874d8a510636ce8f6406e48761a55fff430f67374';
+export const PRIVATE_TALK_RETURN_SOURCE = 'docs/integration/staging-private-talk-return-source.json';
+const PRIVATE_TALK_RETURN_SHA256 = 'ac8561d1841c368e5e6a8c983b458be8da5f3b248d4f7c07f5d62ebd2c1d699f';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -230,6 +232,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, CARD_ACTIONS_COMPONENTS_SOURCE), 'The integrated Card and Actions adapter requires the reviewed components');
       applySourceSupplement(root, record, CARD_ACTIONS_ADAPTER_SOURCE, CARD_ACTIONS_ADAPTER_SHA256,
         'mothership.staging-card-actions-adapter-source/1', CARD_ACTIONS_COMPONENTS_SHA256);
+    }
+    if (exists(root, PRIVATE_TALK_RETURN_SOURCE)) {
+      check(exists(root, CARD_ACTIONS_ADAPTER_SOURCE), 'Private Talk return requires the integrated Card and Actions adapter');
+      applySourceSupplement(root, record, PRIVATE_TALK_RETURN_SOURCE, PRIVATE_TALK_RETURN_SHA256,
+        'mothership.staging-private-talk-return-source/1', CARD_ACTIONS_ADAPTER_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {
