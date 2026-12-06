@@ -3,6 +3,7 @@
 // presentation model to the scene's inputs. They read the public board and this viewer's own offers only;
 // nothing here decides who may act. The scene's callbacks report a tap, and the controller checks the
 // current offer before it sends anything.
+import {resolvePlanetReleaseCapabilities} from '@mothership/contracts';
 import {BOARD_ROOMS,LOCATION_OF,slotsOf} from '../board-v2-drawing/slots-four.mjs';
 
 /** The rooms the scene draws; the capsule and the board view stay on the board renderer. */
@@ -10,12 +11,8 @@ export const ROOM_SCENE_ROOMS=Object.freeze([...BOARD_ROOMS]);
 /** The scene's bundles: the room pictures and their lights-out pictures (room-scene/room-art.mjs). */
 export const ROOM_SCENE_ART=Object.freeze(['scene-art','board-v2-motion-art','board-v2-films-art']);
 
-/**
- * The room-art release a match's bundles carry, from its pinned versions. Integration fills this when it
- * registers room-drawing-1.0.0 in the art bundles (DSN-REQ-18): the art version that selects the release
- * maps to 'room-drawing-1.0.0'. Until then every match keeps today's pictures in the pack's framing.
- */
-export function roomArtFor(_versions){return null;}
+/** The room-art release the shared registry admits for this match's complete tuple. */
+export function roomArtFor(versions){return resolvePlanetReleaseCapabilities(versions)?.roomDrawing??null;}
 
 /** Whether this phone's room view is drawn by the scene: a player's phone, the room view, one of the five rooms. */
 export const wantsRoomScene=({surface,view,room})=>surface==='player'&&view==='room'&&ROOM_SCENE_ROOMS.includes(room);
@@ -56,7 +53,7 @@ export function roomSceneHandlers({choose,openPanel,focusNext}){
  return {
   onSeat:seat=>choose(String(seat)),
   onSlot:slot=>choose(String(slot)),
-  onControl:id=>{if(id==='windows')openPanel('windows');},
+  onControl:id=>{if(id==='windows'||id==='captain'||id==='hospital')openPanel(id);},
   onFocusReturn:()=>focusNext?.(),
  };
 }
@@ -119,7 +116,8 @@ export function roomSceneTargets(model,room,flow=null){
   }
   return flow.seats.length?{seats:[...flow.seats],picked:[...flow.seats]}:null;
  }
- if(!action?.choices?.length)return null;
+ if(action?.type==='SCAN'&&action.step!=='targets')return action.selected[0]?{seats:[action.selected[0]],picked:[action.selected[0]]}:null;
+ if(!action?.choices?.length||['VOTE','SUBMIT_CODE','PANEL_CODE','APPOINT_OFFICER','BLOCK_MOVE'].includes(action.type))return null;
  const picked=[...(action.selected??[])];
  if(['MOVE','SELECT_BLACKOUT_SLOT'].includes(action.type)&&!(action.type==='MOVE'&&action.step==='targets')){
   const slots=action.choices.map(choice=>choice.value).filter(value=>here().has(value));
@@ -131,14 +129,19 @@ export function roomSceneTargets(model,room,flow=null){
 
 /**
  * The room's own control. Room B's opens the Windows panel (the pack's sheet 34), in the viewer's own room
- * while it is lit and current, and not while an action is open (as the pack's targeting states). It carries
- * no number: the windows that panel lists are in the model only while it is open. No other room has one
- * here: the Jail's status pill states a rule, which the phone never works out for itself.
+ * while it is lit and current. The Captain console belongs to the Captain's ordinary turn. The Hospital
+ * panel belongs to the patient. The controls clear while an action or receipt recovery is open.
  */
 export function roomSceneControl(model,room,{lit,status}){
- if(model.surface!=='player'||status!=='live'||!lit||room!=='room-b'||model.action)return null;
+ if(model.surface!=='player'||status!=='live'||!lit||model.action||model.recovery)return null;
  const own=model.board?.seats.find(seat=>seat.seatId===model.ownSeatId);
- return own?.location===LOCATION_OF[room]?{id:'windows',label:'Windows',icon:'window',enabled:true,kind:'button'}:null;
+ if(!own||own.location!==LOCATION_OF[room])return null;
+ if(room==='hospital'&&model.phase?.expired===false&&own.health!=='Eliminated')
+  return {id:'hospital',label:'Hospital panel',icon:'panel',enabled:true,kind:'button'};
+ if(room==='command-room'&&model.canOpenCaptain&&model.phase?.kind==='ORDINARY_TURN'&&
+    !model.phase.expired&&model.activeSeatId===model.ownSeatId)
+  return {id:'captain',label:'Captain console',icon:'captain',enabled:true,kind:'button'};
+ return room==='room-b'?{id:'windows',label:'Windows',icon:'window',enabled:true,kind:'button'}:null;
 }
 
 /** The Blackout window this phone's frame is held for: its id, or true for a window the model does not name. */

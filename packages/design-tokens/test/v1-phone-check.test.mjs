@@ -123,6 +123,12 @@ describe('mistakes the V1 phone check refuses', { concurrency: 6 }, () => {
       /CREW differs from design\/contract\/crew-catalog\.json/, /Officer: device or team differs from comic-shell\.ts/);
   });
 
+  test('the original V1 English source keeps its identity even when every quoted sentence still matches', async () => {
+    const root = scratchCopy();
+    append(root, 'docs/design/v1-phone-source/ef4c2ee449f6b0a5991814e18acf7ab42e73ef02/en.ts', '// changed after the V1 copy refresh');
+    refuses(await check(root), /the V1 English copy differs from its recorded refresh commit/);
+  });
+
   // ---------- the stylesheet ----------
 
   test('colors that are not tokens: hex, functional and named', async () => {

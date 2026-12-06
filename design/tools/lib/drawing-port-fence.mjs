@@ -21,6 +21,10 @@ export const FOOD_SOURCE_DRAWING_POLICY = 'design/releases/food-source-drawing-p
 export const RELEASE_PRESERVATION_DRAWING_POLICY = 'design/releases/release-preservation-tooling-drawing.json';
 export const RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY = 'design/releases/release-preservation-consumer-drawing.json';
 export const FOOD_INPUT_CONSUMER_DRAWING_POLICY = 'design/releases/food-input-consumer-drawing.json';
+export const MATCH_PHONE_CONNECTION_DRAWING_POLICY = 'docs/integration/match-phone-screens-drawing-2026-12-01.json';
+export const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY = 'docs/integration/match-room-lifecycle-drawing-2026-12-03.json';
+const MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256 = '0f6fed8974b66b511b7ab37f8cf911bc45a10935801ae9002641f13431590f79';
+const MATCH_PHONE_CONNECTION_DRAWING_POLICY_SHA256 = '35ac521fc32ed5d26274d7542e4e356039f20dd05ed0f73f4540125e7033b3d2';
 const FOOD_INPUT_CONSUMER_DRAWING_POLICY_SHA256 = '44eea8c37156c2747b2303a19b1202108751085a900c0a9843793e76050f44af';
 const RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY_SHA256 = '0878da29213d86870ce2aed24fe01ae2ee6aaf9cb4675788ee399feb0da2629a';
 const RELEASE_PRESERVATION_DRAWING_POLICY_SHA256 = '47e0fec753a92d9a14776ad2bed4e9c759d727233b78f8f4211b1af2f7311f03';
@@ -129,6 +133,29 @@ export function readDrawingPolicy(root) {
     FOOD_INPUT_CONSUMER_DRAWING_POLICY_SHA256, RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY_SHA256,
     'mothership.food-input-consumer-drawing/1');
   if (foodInputLoaded && !consumerLoaded) throw Error('Food input consumer drawing parent is missing');
+  const connection = applyToolingSupplement(root, policy, MATCH_PHONE_CONNECTION_DRAWING_POLICY,
+    MATCH_PHONE_CONNECTION_DRAWING_POLICY_SHA256, FOOD_INPUT_CONSUMER_DRAWING_POLICY_SHA256,
+    'mothership.match-phone-connection-drawing/1');
+  if (connection) {
+    if (!foodInputLoaded) throw Error('Match phone connection drawing parent is missing');
+    // The exact hosted adapters may import only the named canonical component sources.
+    // The historical drawing ports and their source identities remain independently checked.
+    policy.metadataFiles = { ...policy.metadataFiles, ...connection.metadataFiles };
+    policy.buildFiles = { ...policy.buildFiles, ...connection.buildFiles };
+  }
+  const next = applyToolingSupplement(root, policy, MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY,
+    MATCH_PHONE_NEXT_WAVE_DRAWING_POLICY_SHA256, MATCH_PHONE_CONNECTION_DRAWING_POLICY_SHA256,
+    'mothership.match-phone-next-wave-drawing/1');
+  if (next) {
+    if (!connection) throw Error('Next-wave phone drawing parent is missing');
+    policy.metadataFiles = { ...policy.metadataFiles, ...next.metadataFiles };
+    // A named successor may update a registered builder's bytes while retaining its full dependency fence.
+    for (const [path, digest] of Object.entries(next.buildHashes ?? {})) {
+      if (!Object.hasOwn(policy.buildFiles, path) || !/^[a-f0-9]{64}$/.test(digest))
+        throw Error('A next-wave drawing builder needs an existing registration and an exact hash');
+      policy.buildFiles[path] = {...policy.buildFiles[path], sha256: digest};
+    }
+  }
   return policy;
 }
 
@@ -150,7 +177,7 @@ function applyToolingSupplement(root, policy, path, expected, parent, schema) {
     if (!build) throw Error('Release preservation cannot add a build adapter');
     policy.buildFiles[buildPath] = { ...build, assetHashes: { ...build.assetHashes, ...assetHashes } };
   }
-  return true;
+  return supplement;
 }
 const DRAWING_DIRECTORIES = ['apps/game/hosted/scene-drawing/', 'apps/game/hosted/board-v2-drawing/', 'apps/game/hosted/crew-drawing/', 'apps/game/hosted/pregame-films/'];
 const isFoodDrawingPath = path => /^apps\/game\/hosted\/planet\/food(?:-|\.)/.test(path);

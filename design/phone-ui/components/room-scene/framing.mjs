@@ -128,6 +128,45 @@ export function phoneFrame(scene, { width, height, cap = 44, pad = 6 }, present 
   return { k, tx, ty: within(ty, height - by1 * k, -by0 * k) };
 }
 
+/** How far a press square keeps from the shell's overlays, in CSS pixels (0.6.0). */
+export const OVERLAY_CLEAR = 4;
+
+/**
+ * The shell's overlays, and the press squares (0.6.0). The shell lays its own boxes over the room: a
+ * choice's bar across the top, the "Other rooms · n" chip at the foot. A press square under one could not
+ * be tapped, so it steps clear: the least distance, to OVERLAY_CLEAR from every overlay, still on its own
+ * place (its centre inside the place's painted outline, standing or down) and inside the panel, as
+ * pressRects() keeps it. Where no such step exists the square stays and is marked `covered`, for Frontend
+ * to offer the choice another way (the board's List). A square no overlay meets is the same object.
+ * The frame never moves for an overlay: an overlay comes and goes with a choice, and the room (T1) holds
+ * its frame while the people it shows stay; only the squares under an overlay step, and step back when it
+ * goes. Deterministic: the nearest step, then the higher, then the further left.
+ */
+export function clearOfOverlays(rects, overlays, { room, roster, frame, bounds }) {
+  if (!overlays.length) return rects;
+  const slots = new Map(slotsOf(room, roster).map(slot => [slot.id, slot]));
+  return rects.map(r => {
+    const s = r.side, c = OVERLAY_CLEAR;
+    const meets = (left, top) => overlays.some(o => left < o.left + o.width + c && o.left < left + s + c && top < o.top + o.height + c && o.top < top + s + c);
+    if (!meets(r.left, r.top)) return r;
+    const slot = slots.get(r.id);
+    const outlines = [paintedExtent({ ...slot, eliminated: false }), ...(slot.down ? [paintedExtent({ ...slot, eliminated: true })] : [])];
+    const [x0, y0] = [Math.min(...outlines.map(o => o[0])), Math.min(...outlines.map(o => o[1]))].map((v, i) => (i ? frame.ty : frame.tx) + v * frame.k);
+    const [x1, y1] = [Math.max(...outlines.map(o => o[2])), Math.max(...outlines.map(o => o[3]))].map((v, i) => (i ? frame.ty : frame.tx) + v * frame.k);
+    const tops = [r.top, ...overlays.flatMap(o => [o.top - c - s, o.top + o.height + c])];
+    const lefts = [r.left, ...overlays.flatMap(o => [o.left - c - s, o.left + o.width + c])];
+    let best = null;
+    for (const top of tops) for (const left of lefts) {
+      if (left < bounds.left || top < bounds.top || left + s > bounds.right || top + s > bounds.bottom) continue;
+      const cx = left + s / 2, cy = top + s / 2;
+      if (cx < x0 || cx > x1 || cy < y0 || cy > y1 || meets(left, top)) continue;
+      const d = Math.hypot(left - r.left, top - r.top);
+      if (!best || d < best.d - 1e-9 || (Math.abs(d - best.d) <= 1e-9 && (top < best.top || (top === best.top && left < best.left)))) best = { d, left, top };
+    }
+    return best ? { ...r, left: best.left, top: best.top, stepped: true } : { ...r, covered: true };
+  });
+}
+
 /** Each place's press area in a panel framed by `frame`: fit-four's slotRects(), for any framing. */
 export function pressRects(room, roster, panel, frame) {
   const at = ([x, y]) => [frame.tx + x * frame.k, frame.ty + y * frame.k];

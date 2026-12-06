@@ -1,4 +1,5 @@
-import {pregameProductionFixturePaths,restoreHistoricalPregameFixture,restoreBeforeFoodFixture} from './support/pregame-production-fixture.mjs';
+import {pregameProductionFixturePaths,restoreHistoricalPregameFixture,restoreBeforeFoodFixture,
+  restoreBeforeMatchPhoneConnectionFixture} from './support/pregame-production-fixture.mjs';
 import {PREGAME_PRODUCTION_CONSUMER_APPROVAL,readPregameConsumerApproval} from '../../scripts/pregame-consumer-approval.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -28,6 +29,12 @@ function fixture(t){
 }
 const append=(target,path,value)=>writeFileSync(join(target,path),readFileSync(join(target,path),'utf8')+value);
 const rejects=async(target,pattern)=>assert.match((await productionDrawingProblems(target)).join('\n'),pattern);
+// A file shared with the exact phone source inventory can fail there before the drawing fence reads it.
+function rejectsPinnedFile(problems, path) {
+  assert.ok(problems.includes(path + ': required candidate drawing input differs') ||
+    problems.includes('Food consumer source: content differs: ' + path), problems.join('\n'));
+}
+
 
 test('phone adoption retains every drawing port, source pin and style while admitting exact native files only', async t=>{
   const target=fixture(t);restoreBeforeFoodFixture(root,target);const current=readDrawingPolicy(target);
@@ -56,7 +63,7 @@ test('Food release-selection tooling stays pinned and predecessor fixtures resto
   for(const path of ['scripts/hosted-art-releases.mjs','scripts/food-consumer-approval.mjs']){
     assert.equal(policy.requiredFiles[path],digest(path),path);
     append(target,path,'\n// unreviewed release selection change\n');
-    assert.ok((await productionDrawingProblems(target)).includes(`${path}: required candidate drawing input differs`),path);
+    rejectsPinnedFile(await productionDrawingProblems(target), path);
     cpSync(join(root,path),join(target,path));
   }
   const source=JSON.parse(readFileSync(join(root,'docs/integration/food-consumer-source-2026-11-13.json')));
@@ -66,7 +73,9 @@ test('Food release-selection tooling stays pinned and predecessor fixtures resto
 });
 
 test('release preservation admits only exact tooling and retains all artwork pins', async t=>{
-  const target=fixture(t), current=readDrawingPolicy(target);
+  const target=fixture(t);
+  restoreBeforeMatchPhoneConnectionFixture(root,target);
+  const current=readDrawingPolicy(target);
   rmSync(join(target,FOOD_INPUT_CONSUMER_DRAWING_POLICY));
   rmSync(join(target,RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY));
   rmSync(join(target,RELEASE_PRESERVATION_DRAWING_POLICY));
@@ -94,6 +103,7 @@ test('release preservation admits only exact tooling and retains all artwork pin
 
 test('a film-consumer drawing supplement requires its verified tooling parent', async t=>{
   const target=fixture(t);
+  restoreBeforeMatchPhoneConnectionFixture(root,target);
   rmSync(join(target,RELEASE_PRESERVATION_DRAWING_POLICY));
   assert.throws(()=>readDrawingPolicy(target),/consumer drawing parent is missing/);
   await rejects(target,/consumer drawing parent is missing/);
@@ -108,7 +118,9 @@ test('a film-consumer drawing supplement requires its verified tooling parent', 
 });
 
 test('Food input tooling requires its parent and retains every drawing source and port', async t=>{
-  const target=fixture(t), current=readDrawingPolicy(target);
+  const target=fixture(t);
+  restoreBeforeMatchPhoneConnectionFixture(root,target);
+  const current=readDrawingPolicy(target);
   rmSync(join(target,FOOD_INPUT_CONSUMER_DRAWING_POLICY));
   const previous=readDrawingPolicy(target);
   for(const key of ['ports','sourceHashes','styles','metadataFiles','buildFiles']) assert.deepEqual(current[key],previous[key],key);
@@ -116,9 +128,10 @@ test('Food input tooling requires its parent and retains every drawing source an
   cpSync(join(root,FOOD_INPUT_CONSUMER_DRAWING_POLICY),join(target,FOOD_INPUT_CONSUMER_DRAWING_POLICY));
   assert.deepEqual(await productionDrawingProblems(target),[]);
   for(const path of ['scripts/food-consumer-source.mjs','scripts/food-input-consumer-approval.mjs']) {
+    const original=readFileSync(join(target,path));
     append(target,path,'\n// unreviewed input admission\n');
     assert.ok((await productionDrawingProblems(target)).some(message=>message.includes(path)),path);
-    cpSync(join(root,path),join(target,path));
+    writeFileSync(join(target,path),original);
   }
   rmSync(join(target,RELEASE_PRESERVATION_CONSUMER_DRAWING_POLICY));
   assert.throws(()=>readDrawingPolicy(target),/Food input consumer drawing parent is missing/);
@@ -213,7 +226,7 @@ test('registration manifest and verification code remain exact approved inputs',
     append(target,path,'\n');
     const problems=await productionDrawingProblems(target);
     if(production&&path==='design/releases/design-0.8.0.json')assert.match(problems.join('\n'),/^Pregame consumer candidate: art manifest binding differs$/);
-    else assert.ok(problems.some(problem=>problem===path+': required candidate drawing input differs'),path);
+    else rejectsPinnedFile(problems, path);
     cpSync(join(root,path),join(target,path));
   }
 });

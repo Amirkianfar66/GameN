@@ -1,0 +1,106 @@
+{
+  "schema": "mothership.match-phone-next-wave-drawing/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "35ac521fc32ed5d26274d7542e4e356039f20dd05ed0f73f4540125e7033b3d2",
+  "requiredFiles": {
+    "docs/integration/match-next-wave-source-2026-12-01.json": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
+    "docs/integration/match-phone-predecessors/592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6": "592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6",
+    "docs/integration/match-phone-predecessors/d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3": "d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3",
+    "scripts/food-consumer-source.mjs": "12aa8a6c01798735b4c4e36f45cc7c12038676da2acc16e3c7d479ba9b5278e9",
+    "scripts/food-input-consumer-approval.mjs": "5aa81ef03a4eb8664cc8d9588971d556191e8e83639bd0f49568ca6d9f203dfd",
+    "scripts/match-phone-connection-source.mjs": "6a4d15d6204f2206d6105c008b6d5091e505ed1bb90ea6e56a2cb2fcf68d12f8"
+  },
+  "metadataFiles": {
+    "apps/game/hosted/planet/actions-input.mjs": {
+      "sha256": "72317a7f49086cfe984dd867009b08e695d56d866abcdf5619085b59887dea9b",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "70dba12149422ab72c1b104416ebfefcd5946a2ce479e01607e3c7a3275b328a",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.css",
+        "../../../../design/phone-ui/components/panels/panels.css",
+        "../../../../design/phone-ui/components/phone-shell/phone-shell.css",
+        "../../../../design/phone-ui/components/promises/promises.css",
+        "../../../../design/phone-ui/components/room-scene/room-scene.css",
+        "../../../../design/phone-ui/components/windows/windows.css"
+      ]
+    },
+    "apps/game/hosted/planet/decisions-input.mjs": {
+      "sha256": "9eae299b8f5700011aa4b10854b047ab04ba8fe7dcd221f06e07106e5c963a9c",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/vote/vote.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/private-match-input.mjs": {
+      "sha256": "1fe376aaaacdef5e58c360d2d44d8410204bbda03f622ac7be1b41f96c390c17",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "sha256": "2c6d9c7208d51d3b3c5e238b0265ed9490fb82f3209419040bcedb5e4a92c979",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/actions/actions.mjs",
+        "../../../../design/phone-ui/components/captain-console/captain-console.css",
+        "../../../../design/phone-ui/components/captain-console/captain-console.mjs",
+        "../../../../design/phone-ui/components/card/card.css",
+        "../../../../design/phone-ui/components/card/card.mjs",
+        "../../../../design/phone-ui/components/end-roles/end-roles.css",
+        "../../../../design/phone-ui/components/end-roles/end-roles.mjs",
+        "../../../../design/phone-ui/components/end-scene/end-scene.css",
+        "../../../../design/phone-ui/components/end-scene/end-scene.mjs",
+        "../../../../design/phone-ui/components/hacker/hacker.css",
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.css",
+        "../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.css",
+        "../../../../design/phone-ui/components/office-decisions/office-decisions.mjs",
+        "../../../../design/phone-ui/components/panels/panels.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phone-shell.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.css",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs",
+        "../../../../design/phone-ui/components/promises/promises.mjs",
+        "../../../../design/phone-ui/components/role-stage/role-card.css",
+        "../../../../design/phone-ui/components/room-scene/room-scene.mjs",
+        "../../../../design/phone-ui/components/vote/vote.css",
+        "../../../../design/phone-ui/components/vote/vote.mjs",
+        "../../../../design/phone-ui/components/windows/windows.mjs",
+        "board-v2"
+      ]
+    },
+    "apps/game/hosted/planet/shell-input.mjs": {
+      "sha256": "363e39ec12466f1537c5c765f554af1a93160d71e1d9317d5b46366629546414",
+      "permittedLiterals": [
+        "../../../../design/phone-ui/components/hacker/hacker.mjs",
+        "../../../../design/phone-ui/components/phone-shell/phase-bars.mjs",
+        "../../../../design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    }
+  },
+  "predecessorTooling": {
+    "scripts/food-consumer-source.mjs": {
+      "sha256": "d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3",
+      "blob": "docs/integration/match-phone-predecessors/d62fc6b89421fd3ae7d168231a4a1b3de75ce36a06e452f8e47ac1307b29a0e3"
+    },
+    "scripts/food-input-consumer-approval.mjs": {
+      "sha256": "592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6",
+      "blob": "docs/integration/match-phone-predecessors/592b18d29121dd2611a9ce8563f2db4f2439aa734333a49b1ed8056d351bfac6"
+    }
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "docs/integration/match-next-wave-source-2026-12-01.json": "07014a4035210f9248c93fa97a2a79cc7650691d6878c181efa5418d7e16d9ad",
+      "scripts/food-consumer-source.mjs": "12aa8a6c01798735b4c4e36f45cc7c12038676da2acc16e3c7d479ba9b5278e9",
+      "scripts/food-input-consumer-approval.mjs": "5aa81ef03a4eb8664cc8d9588971d556191e8e83639bd0f49568ca6d9f203dfd",
+      "scripts/match-phone-connection-source.mjs": "6a4d15d6204f2206d6105c008b6d5091e505ed1bb90ea6e56a2cb2fcf68d12f8"
+    }
+  }
+}

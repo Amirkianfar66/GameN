@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneRemount,
+import {PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
+import {roomArtFor,roomSceneArtReady,roomSceneHandlers,roomSceneControl,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneRemount,
  roomSceneStatus,roomSceneTargets,trustedClock,wantsRoomScene,ROOM_SCENE_ROOMS} from '../hosted/planet/room-scene-input.mjs';
 
 // The room view on a player's phone is drawn by the room scene (the owner, 15 November 2026). These cover
@@ -27,12 +28,25 @@ test('the scene is given this room\'s public board, its offices, the turn and th
  ]);
  assert.equal(input.active,'seat-5');assert.equal(input.self,'seat-4');assert.equal(input.lighting,'lit');assert.equal(input.hold,null);
  assert.equal(input.status,'live');assert.equal(input.interactive,true);assert.deepEqual(input.versions,model().versions);
- // Today's pictures until Integration registers room-drawing-1.0.0 for a match's art version.
  assert.equal(input.roomArt,null);assert.equal(roomArtFor(model().versions),null);
  for(const room of ROOM_SCENE_ROOMS)assert.ok(roomSceneInput(model(),{...view,room}).people.every(p=>seats.find(s=>s.seatId===p.seat).location!==null));
  assert.deepEqual(roomSceneInput(model(),{...view,room:'jail'}).people.map(p=>p.seat),['seat-8']);
  // The turn mark is the ordinary turn's only.
  assert.equal(roomSceneInput(model({phase:{id:'v',kind:'JAIL_VOTE',trusted:true,expired:false}}),view).active,null);
+});
+
+test('only the exact room-drawing release selects the widened room framing',()=>{
+ const versions={...PLANET_FOOD_TASK_PINS,assetManifestVersion:'design-0.10.0'};
+ assert.equal(roomArtFor(versions),'room-drawing-1.0.0');
+ for(const room of ROOM_SCENE_ROOMS){
+  assert.equal(roomSceneInput(model({versions}),{...view,room}).roomArt,'room-drawing-1.0.0');
+ }
+ for(const other of [null,{assetManifestVersion:versions.assetManifestVersion},
+  {...PLANET_BLACKOUT_PINS,assetManifestVersion:'design-0.8.0'},
+  {...PLANET_BLACKOUT_PINS,assetManifestVersion:versions.assetManifestVersion},
+  {...versions,assetManifestVersion:'design-0.9.0'},
+  {...versions,assetManifestVersion:'unregistered-room-release'},
+  {...versions,rulesetHash:'0'.repeat(64)}])assert.equal(roomArtFor(other),null);
 });
 
 test('people away on the Food Supply Task are not drawn; the model keeps every seat',()=>{
@@ -43,7 +57,8 @@ test('people away on the Food Supply Task are not drawn; the model keeps every s
 
 test('offers come from this viewer\'s own action only: people, a move\'s positions or the Blackout\'s fixed positions',()=>{
  assert.equal(roomSceneTargets(model(),'room-b'),null);
- assert.deepEqual(roomSceneTargets(model({action:action('BLOCK_MOVE','targets',['seat-1','seat-5'],['seat-5'])}),'room-b'),{seats:['seat-1','seat-5'],picked:['seat-5']});
+ assert.deepEqual(roomSceneTargets(model({action:action('SCAN','targets',['seat-1','seat-5'],[])}),'room-b'),{seats:['seat-1','seat-5'],picked:[]});
+ assert.equal(roomSceneTargets(model({action:action('BLOCK_MOVE','targets',['seat-5'],['seat-5'])}),'room-b'),null);
  // A move offers its destination's empty positions in that room only; choosing the room offers none here.
  assert.deepEqual(roomSceneTargets(model({action:action('MOVE','slots',['B4','B5'])}),'room-b'),{slots:['B4','B5'],picked:[],icon:'move'});
  assert.equal(roomSceneTargets(model({action:action('MOVE','slots',['B4','B5'])}),'room-a'),null);
@@ -52,7 +67,7 @@ test('offers come from this viewer\'s own action only: people, a move\'s positio
 });
 
 test('privacy: a shared display and a hidden phone get no viewer, offers or control; the dark passes nobody',()=>{
- const offered={action:action('BLOCK_MOVE','targets',['seat-5'])};
+ const offered={action:action('SCAN','targets',['seat-5'])};
  const display=roomSceneInput(model({surface:'display',ownSeatId:null,...offered}),view);
  assert.equal(display.self,null);assert.equal(display.targets,null);assert.equal(display.control,null);assert.equal(display.interactive,false);
  const hidden=roomSceneInput(model({concealed:true,...offered}),view);
@@ -126,4 +141,19 @@ test('lifecycle: a player\'s room view in the five rooms; kept through a hidden 
  assert.equal(roomSceneRemount(key,viewless),false);
  for(const changed of [model({matchId:'match-2'}),model({ownSeatId:'seat-5'}),model({versions:{assetManifestVersion:'design-0.9.0'}})])assert.equal(roomSceneLifecycle(mounted,changed,place),'remount');
  assert.equal(roomSceneLifecycle(mounted,model({matchId:'match-2',playerCount:null,versions:null}),{...place,fits:false}),'remount');
+});
+
+test('room controls use the Captain’s current ordinary turn and the patient’s own Hospital',()=>{
+ const opts={lit:true,status:'live'};
+ const model={surface:'player',ownSeatId:'seat-1',activeSeatId:'seat-1',canOpenCaptain:true,
+  phase:{kind:'ORDINARY_TURN',expired:false},board:{seats:[{seatId:'seat-1',location:'Command Room',health:'Healthy'}]}};
+ assert.equal(roomSceneControl(model,'command-room',opts).id,'captain');
+ for(const phase of [{kind:'HACK',expired:false},{kind:'ORDINARY_TURN',expired:true}]){
+  assert.equal(roomSceneControl({...model,phase},'command-room',opts),null);
+ }
+ const patient={...model,board:{seats:[{seatId:'seat-1',location:'Hospital',health:'Injured'}]}};
+ assert.equal(roomSceneControl(patient,'hospital',opts).id,'hospital');
+ assert.equal(roomSceneControl({...patient,phase:{...patient.phase,expired:true}},'hospital',opts),null);
+ assert.equal(roomSceneControl({...patient,action:{type:'PANEL_CODE'}},'hospital',opts),null);
+ assert.equal(roomSceneControl({...patient,surface:'display'},'hospital',opts),null);
 });

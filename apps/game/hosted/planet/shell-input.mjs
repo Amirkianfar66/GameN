@@ -5,6 +5,8 @@
 // Actions, the public board, as the presentation offers that seat nothing); where it gives none the shell
 // keeps its default. Nothing here works out who may act from the rules; the controller checks the current
 // offer before it sends anything.
+import {scanBar} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
+import {talkBar} from '../../../../design/phone-ui/components/private-talk/private-talk.mjs';
 import {LOCATION_OF} from '../board-v2-drawing/slots-four.mjs';
 import {PHASE_BAR_PHASES,loadingBar,phaseBar,phaseClosedToast,reconnectingBar} from '../../../../design/phone-ui/components/phone-shell/phase-bars.mjs';
 import {actionsChip,actionsFrame,actionsTarget,actionsToast} from './actions-input.mjs';
@@ -27,7 +29,7 @@ export const SHELL_ACTION_ICONS=Object.freeze({PASS_TURN:'pass',MOVE:'move',REGI
 export const SHELL_RING_PHASES=Object.freeze(['VOTE_RESULT','BLACKHOLE_PRESENTATION']);
 const BALLOTS=['JAIL_VOTE','CAPTAIN_ELECTION'],TALK=['HACK_DECLARE','HACK_RESULT','HACK'];
 /** The tab each panel belongs to: Panels' own pages keep the Panels tab open (sheet 27.5). */
-const PANEL_TAB=Object.freeze({actions:'actions',card:'card',panels:'panels',windows:'panels',navigation:'panels',hospital:'panels',players:'panels','round-order':'panels'});
+const PANEL_TAB=Object.freeze({actions:'actions',captain:'actions',card:'card',panels:'panels',windows:'panels',navigation:'panels',hospital:'panels',players:'panels','round-order':'panels'});
 /** The pages reached from Panels, whose sheet has Back to Panels (sheet 27.5: "‹ returns to Panels"). */
 const PANEL_PAGES=Object.freeze(['windows','navigation','hospital','players','round-order']);
 
@@ -62,7 +64,8 @@ export const talkButtons=model=>ownTalk(model)&&model.phase.kind==='HACK';
 /** Today's rule for choosing on the scene or the board, where the target bar replaces the sheet. */
 export function shellPicking(action){
  if(!action)return false;
- return !['PANEL_CODE','SUBMIT_CODE','VOTE'].includes(action.type)&&action.choices.some(choice=>isSeat(choice.value))
+ if(action.type==='SCAN')return action.step==='targets';
+ return !['PANEL_CODE','SUBMIT_CODE','VOTE','APPOINT_OFFICER','BLOCK_MOVE'].includes(action.type)&&action.choices.some(choice=>isSeat(choice.value))
   ||action.type==='MOVE'&&['targets','slots'].includes(action.step)||action.type==='SELECT_BLACKOUT_SLOT'&&action.step==='slots';
 }
 
@@ -103,11 +106,9 @@ export function createServerClock({monotonic}){
 /** A choice in progress on this phone: begun and not yet sent (the presentation model's steps before `sending`). */
 export const SHELL_CHOOSING=Object.freeze(['targets','slots','faction','direction','number','promise','confirm']);
 /**
- * The phases whose own surface says they closed, so phaseClosed() stays silent for them. None today. When #267's
- * ballot is connected and keeps "Voting closed" itself (sheet 35), the change that connects it names the two votes
- * here, in the same change.
+ * The ballot keeps its closed state until the server supplies the next phase.
  */
-export const SHELL_CLOSES_ITSELF=Object.freeze([]);
+export const SHELL_CLOSES_ITSELF=Object.freeze(['JAIL_VOTE','CAPTAIN_ELECTION']);
 /**
  * A phase that closed under this phone's open choice (sheet 45's stale frame, "That phase closed · choices
  * cleared"): the model painted just before had a choice in progress, and in this one that phase's time is up or
@@ -192,7 +193,8 @@ export function shellBar(model,{lastRound=null}={}){
  const promises=player&&!SHELL_RING_PHASES.includes(kind)?{count:model.promiseOfferCount??0,open:model.panel==='promises'}:null;
  const base={round:model.round??null,timer:shellTimer(model),promises,menu};
  if(!model.dark&&kind==='ORDINARY_TURN'&&model.activeSeatId)return {kind:'turn',who:person(model,model.activeSeatId),self:player&&model.activeSeatId===model.ownSeatId,...base};
- if(ownTalk(model))return {kind:'pair',pair:[person(model,model.talk.actorSeatId),person(model,model.talk.targetSeatId)],sub:SHELL_PHASE_NAMES[kind],...base};
+ if(ownTalk(model))return talkBar({phase:kind==='HACK'?'talk':kind==='HACK_DECLARE'?'declare':'claim',
+  pair:[person(model,model.talk.actorSeatId),person(model,model.talk.targetSeatId)],remainingMs:base.timer?.remainingMs??null,round:base.round,promises,menu});
  if(PHASE_BAR_PHASES.includes(kind)){
   // The pack's words, the clock's amber and ring and the dark tone are the function's; Promises is given on every
   // player's phone, and the function drops it where the pack's bar has none.
@@ -215,7 +217,7 @@ export function shellHero(model){
  if(model.phase?.kind==='VOTE_RESULT')return {mode:'vote',enabled:false};
  if(BALLOTS.includes(model.phase?.kind)){
   if(model.ownBallot&&model.ownBallot.phaseId===model.phase.id)return {mode:'voted',enabled:true};
-  return {mode:'vote',enabled:!!model.canVote||sending('VOTE'),busy:sending('VOTE')};
+  return {mode:'vote',enabled:!!model.canVote||sending('VOTE')||!!model.ballot&&model.phase.trusted&&!model.phase.expired,busy:sending('VOTE')};
  }
  return {mode:'pass',enabled:!!model.canPass||sending('PASS_TURN'),busy:sending('PASS_TURN')};
 }
@@ -255,6 +257,7 @@ export function shellTabs(model,{view='room',seen=null}={}){
  */
 export function shellTarget(model,{view='room'}={}){
  if(model.surface!=='player'||model.concealed)return null;
+ if(model.action?.type==='SCAN'&&model.action.step==='targets')return scanBar();
  const own=actionsTarget(model,{view});
  if(own!==undefined)return own;
  // Promises choose in their own sheet (promises-input.mjs, release 3): no target bar while it is open.
@@ -313,10 +316,11 @@ const frame=(id,kind,title,more={})=>({id,kind,title,sub:null,back:false,close:t
  * check, After Register, "Outcome unknown" and "Pass your turn?". The other bodies are the game's own until their
  * components come. `listOpen`: the board's List is showing; `flow`: this phone's own pick in its action.
  */
-export function shellSheet(model,{listOpen=false,flow=null,promises=null,windows=null}={}){
+export function shellSheet(model,{listOpen=false,flow=null,promises=null,windows=null,decision=null}={}){
  if(model.concealed)return null;
  // A shared display opens Settings only (the controller's rule): its preferences, and the host's controls when it hosts.
  if(model.surface!=='player')return model.panel==='settings'?frame('settings','settings','Settings'):null;
+ if(decision)return decision;
  const own=actionsFrame(model,{listOpen,flow});
  if(own!==undefined)return own;
  // Promises (the panel, or its three commands under way) are the promises component's one sheet (promises-input.mjs,
@@ -358,7 +362,7 @@ export function shellSheet(model,{listOpen=false,flow=null,promises=null,windows
  * bars keep their shape and the stage its size. A shared display takes taps: it has no tabs, Promises, target bar
  * or chip, so its only controls are ⋮, the Settings sheet's Close and Retry.
  */
-export function shellInput(model,{view='room',room=null,food=null,reducedMotion=false,lastRound=null,listOpen=false,closed=null,flow=null,promises=null,windows=null,seen=null,seenVersions=null}={}){
+export function shellInput(model,{view='room',room=null,food=null,reducedMotion=false,lastRound=null,listOpen=false,closed=null,flow=null,promises=null,windows=null,decision=null,seen=null,seenVersions=null}={}){
  const display=model.surface!=='player',status=shellStatus(model,{food}),hidden=status==='concealed';
  return {
   // Without a current state the model has no versions either. The person kept as last seen is drawn with the versions
@@ -366,7 +370,7 @@ export function shellInput(model,{view='room',room=null,food=null,reducedMotion=
   status,interactive:true,reducedMotion:!!reducedMotion,viewer:display?null:model.ownSeatId??null,versions:model.versions??(model.connection!=='live'?seenVersions:null)??null,
   bar:shellBar(model,{lastRound}),tabs:display?null:shellTabs(model,{view,seen}),
   target:hidden?null:shellTarget(model,{view}),chip:hidden?null:shellChip(model,{view,room}),banner:hidden?null:shellBanner(model,{lastRound}),
-  toast:hidden?null:shellToast(model,{closed,flow}),sheet:hidden?null:shellSheet(model,{listOpen,flow,promises,windows}),
+  toast:hidden?null:shellToast(model,{closed,flow}),sheet:hidden?null:shellSheet(model,{listOpen,flow,promises,windows,decision}),
  };
 }
 
@@ -391,13 +395,13 @@ export function shellHostSheet(sheet,hostFrame){
  * promises-input.mjs promisesHandlers); its Close closes it, as every sheet's. The Windows sheet's footer, Show and
  * Done, is its own (`windows`, release 3: windows-input.mjs windowsHandlers); its Back returns to Panels.
  */
-export function shellHandlers({openPanel,begin,confirm,dismiss,toggleView,showBoard,openList,closeList,retry=null,checkReceipt=null,cancelTarget=null,cancelCheck=null,reconnect=null,layout=null,focusReturn=null,opened=null,live=()=>true,host=null,promises=null,windows=null}){
+export function shellHandlers({openPanel,begin,confirm,dismiss,toggleView,showBoard,openList,closeList,retry=null,checkReceipt=null,cancelTarget=null,cancelCheck=null,reconnect=null,layout=null,focusReturn=null,opened=null,live=()=>true,host=null,promises=null,windows=null,decisions=null}){
  const when=run=>(...args)=>{if(live())run(...args);};
  const from=(intent,value=null)=>opened?.({intent,value});
  return {
   onTab:when(key=>{from('tab',key);if(key==='switch')toggleView();else if(key==='my-card')openPanel('card');else if(['actions','card','panels','promises'].includes(key))openPanel(key);}),
-  // Pass opens "Pass your turn?" (the controller's own PASS_TURN draft); Vote opens the ballot; Voted shows Actions, where the registered ballot is.
-  onHero:when(mode=>{from('hero',mode);if(mode==='pass')begin('PASS_TURN');else if(mode==='vote')begin('VOTE');else if(mode==='voted')openPanel('actions');}),
+  // Vote and Voted both open the ballot. The controller supplies whether it can be edited.
+  onHero:when(mode=>{from('hero',mode);if(mode==='pass')begin('PASS_TURN');else if(mode==='vote'||mode==='voted')openPanel('vote');}),
   onPromises:when(()=>{from('promises');openPanel('promises');}),
   onMenu:when(()=>{from('menu');openPanel('settings');}),
   onCancelTarget:when(()=>(cancelTarget??dismiss)()),
@@ -406,6 +410,7 @@ export function shellHandlers({openPanel,begin,confirm,dismiss,toggleView,showBo
   // While the host sheet is open (`host.open()`), its footer, Back and Close are its own; Close also closes Settings.
   onSheetAction:when((id,sheetId)=>{
    if(host?.open())host.action(id);
+   else if(decisions?.action(id,sheetId))return;
    else if(sheetId===PROMISES_SHEET_ID&&promises)promises.action(id);
    else if(sheetId===WINDOWS_SHEET_ID&&windows)windows.action(id);
    else if(['confirm','register','pass'].includes(id))confirm();

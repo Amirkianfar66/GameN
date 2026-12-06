@@ -8,6 +8,18 @@ import test from 'node:test';
 import hosted from '../../apps/game/hosted/vite.config.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+
+test('Hosting admits named room sources and excludes neighbouring review files', () => {
+  const boundary = hosted.plugins.find(plugin => plugin.name === 'hosted-preview-source-boundary');
+  const room = resolve(root, 'design/phone-ui/components/room-scene');
+  for (const file of ['room-scene.mjs', 'ambient.css']) {
+    assert.doesNotThrow(() => boundary.transform('', resolve(room, file)));
+  }
+  for (const file of ['room-scene.mjs.copy', 'future.mjs', 'preview/index.mjs', 'review/check.json']) {
+    assert.throws(() => boundary.transform('', resolve(room, file)), /Non-hosted source/);
+  }
+});
+
 const require = createRequire(resolve(root, 'apps/game/package.json'));
 const { build } = await import(pathToFileURL(require.resolve('vite')).href);
 const clientRequire = createRequire(require.resolve('firebase/package.json'));

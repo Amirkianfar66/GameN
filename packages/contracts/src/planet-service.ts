@@ -7,6 +7,8 @@ import {PlanetCommandRequestSchema,PlanetPublicViewSchema,PlanetPlayerViewSchema
 const requestId={requestId:IdentifierSchema};
 const match={matchId:IdentifierSchema};
 const name=CrewDisplayNameSchema;
+/** Explicit read capability. Older clients omit it and continue receiving the original view shape. */
+export const PLANET_MATCH_SCREEN_PROJECTION = 'match-screens-1' as const;
 export const PlanetServiceRequestSchema=z.discriminatedUnion('operation',[
   z.strictObject({operation:z.literal('create'),...requestId,playerCount:z.union([z.literal(7),z.literal(8),z.literal(9)])}),
   z.strictObject({operation:z.literal('requestAdmission'),...requestId,roomCode:z.string().regex(/^[A-Z0-9]{6}$/),kind:z.enum(['player','display']),displayName:name}),
@@ -15,7 +17,7 @@ export const PlanetServiceRequestSchema=z.discriminatedUnion('operation',[
   z.strictObject({operation:z.literal('beginSetup'),...match,...requestId}),
   z.strictObject({operation:z.literal('chooseCharacter'),...match,...requestId,characterId:CrewCharacterIdSchema}),
   z.strictObject({operation:z.literal('ready'),...match,...requestId}),
-  z.strictObject({operation:z.literal('read'),...match}),
+  z.strictObject({operation:z.literal('read'),...match,projection:z.literal(PLANET_MATCH_SCREEN_PROJECTION).optional()}),
   z.strictObject({operation:z.literal('command'),request:PlanetCommandRequestSchema}),
   z.strictObject({operation:z.literal('foodCommand'),request:FoodTaskCommandRequestSchema}),
   z.strictObject({operation:z.literal('foodReceipt'),...match,commandId:IdentifierSchema}),

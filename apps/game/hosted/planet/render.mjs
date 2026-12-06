@@ -1,5 +1,5 @@
-import {crewPortraitVariable,disposeCrewMounts,setCrewMountActivity,setCrewPictureSurface} from '../crew-runtime.mjs';
-import {PLANET_ACTION_LABELS,planetBlackholePresentation,planetTerminalArrival,planetPanelRequestText,planetHasPrivateFeedback} from '@mothership/presentation';
+import {disposeCrewMounts,setCrewMountActivity,setCrewPictureSurface} from '../crew-runtime.mjs';
+import {PLANET_ACTION_LABELS,planetBlackholePresentation,planetPanelRequestText,planetHasPrivateFeedback} from '@mothership/presentation';
 import {slotRects} from '../board-v2-drawing/fit-four.mjs';
 import {BOARD_ROOMS,sceneOf,slotsOf,LOCATION_OF} from '../board-v2-drawing/slots-four.mjs';
 import {boardV2SceneFrame,paintBoardV2} from '../board-v2-scene.mjs';
@@ -19,18 +19,49 @@ import {FRAME} from '../scene-drawing/body.mjs';
 import {INJURED} from '../scene-drawing/gestures.mjs';
 import {outfitFor} from '../scene-drawing/wardrobe.mjs';
 import {mountRoomScene,roomSceneFrame,roomScenePlaces,ROOM_SCENE_DEFAULTS} from '../../../../design/phone-ui/components/room-scene/room-scene.mjs';
-import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomScenePeople,roomSceneStatus} from './room-scene-input.mjs';
+import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
-import {connectShellLifecycle,createServerClock,ownPersonSeen,phaseClosed,shellFocusOrder,shellHandlers,shellHostSheet,shellInput,shellHeldEnter,shellOpenerKeeps,shellRuns,shellSheetEntered,shellSheetFocus,SHELL_SHEET_TITLE} from './shell-input.mjs';
+import {connectShellLifecycle,createServerClock,ownPersonSeen,phaseClosed,shellFocusOrder,shellHandlers,shellHostSheet,shellInput,shellHeldEnter,shellOpenerKeeps,shellRuns,shellSheetEntered,shellSheetFocus,shellStatus,SHELL_SHEET_TITLE} from './shell-input.mjs';
 import {mountActionCheck,mountActions,mountAfterRegister,mountOutcomeUnknown,mountPassNote,mountTargetList} from '../../../../design/phone-ui/components/actions/actions.mjs';
-import {EVERY_ROLE_TILES,ROLE_TILES,actionsCancel,actionsFlow,actionsHandlers,actionsHeard,actionsPart,actionsRefusal,holdActionsPick} from './actions-input.mjs';
+import {actionsCancel,actionsFlow,actionsHandlers,actionsHeard,actionsPart,actionsRefusal,holdActionsPick} from './actions-input.mjs';
 import {mountPanels} from '../../../../design/phone-ui/components/panels/panels.mjs';
 import {panelsHandlers,panelsPart,panelsView} from './panels-input.mjs';
 import {mountPromises} from '../../../../design/phone-ui/components/promises/promises.mjs';
 import {PROMISE_COMMANDS,promisesDrafting,promisesFlow,promisesHandlers,promisesPart,promisesRefusal,withoutRefusal} from './promises-input.mjs';
-import {refusalStatus} from './refusal-words.mjs';
+import {PHASE_CLOSED_WORDS,refusalStatus} from './refusal-words.mjs';
 import {mountWindows} from '../../../../design/phone-ui/components/windows/windows.mjs';
 import {windowsFlow,windowsHandlers,windowsPart} from './windows-input.mjs';
+import {mountBallot,mountVoteResult,resultWords} from '../../../../design/phone-ui/components/vote/vote.mjs';
+import {mountOfficeDecisions} from '../../../../design/phone-ui/components/office-decisions/office-decisions.mjs';
+import {ballotTitle,decisionSeatId,matchDecision,voteResult} from './decisions-input.mjs';
+import '../../../../design/phone-ui/components/vote/vote.css';
+import '../../../../design/phone-ui/components/office-decisions/office-decisions.css';
+import {privateMatchPart,matchPerson,talkPair} from './private-match-input.mjs';
+import {mountCardSheet} from '../../../../design/phone-ui/components/card/card.mjs';
+import {mountCaptainConsole} from '../../../../design/phone-ui/components/captain-console/captain-console.mjs';
+import {mountCodeResult,mountFinalCode,mountScanGuess,mountScanResult} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
+import {mountPanelKeypad,mountPanelStatus} from '../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs';
+import {mountCapsule,mountClaim,mountDeclare,mountTalkWait} from '../../../../design/phone-ui/components/private-talk/private-talk.mjs';
+import {END_BEATS,mountEndScene} from '../../../../design/phone-ui/components/end-scene/end-scene.mjs';
+import {mountEndRoles} from '../../../../design/phone-ui/components/end-roles/end-roles.mjs';
+import '../../../../design/phone-ui/components/role-stage/role-card.css';
+import '../../../../design/phone-ui/components/card/card.css';
+import '../../../../design/phone-ui/components/captain-console/captain-console.css';
+import '../../../../design/phone-ui/components/hacker/hacker.css';
+import '../../../../design/phone-ui/components/hospital-panel/hospital-panel.css';
+import '../../../../design/phone-ui/components/private-talk/private-talk.css';
+import '../../../../design/phone-ui/components/end-scene/end-scene.css';
+import '../../../../design/phone-ui/components/end-roles/end-roles.css';
+
+// BEGIN round stamp, the pre-game connection's part 9 (release 4 of the owner's plan of 16 November 2026): Designer's
+// round stamp (#288, "ROUND 1" over the room as Round 1 begins) on the shell's cover, with the shell connection's
+// moment and clock (G18: roundStart, serverClock). Mounted while Round 1's Before turns shows the room; disposed when
+// the window ends, the room view leaves, or the renderer is disposed. It takes no taps and draws nothing private.
+import {mountRoundStamp} from '../../../../design/phone-ui/components/round-stamp/round-stamp.mjs';
+import '../../../../design/phone-ui/components/round-stamp/round-stamp.css';
+import {roundStampInput} from './pregame-input.mjs';
+import {roundStart} from './shell-input.mjs';
+// END round stamp
 
 const number=id=>id?`Player ${id.slice(5)}`:'—';
 const putBox=(node,r)=>{if(!r)return;for(const k of ['left','top','width','height'])if(Number.isFinite(r[k]))node.style[k]=`${r[k]}px`;};
@@ -39,10 +70,13 @@ const [rigX,rigY,rigSide]=FRAME.box,[rigAnchorX,rigAnchorY]=FRAME.anchor;
 /** Actions' parts by name (actions-input.mjs actionsPart), the sheets that are theirs alone, and the actions its tiles show. */
 const ACTIONS_PARTS=Object.freeze({tiles:mountActions,list:mountTargetList,check:mountActionCheck,after:mountAfterRegister,unknown:mountOutcomeUnknown,pass:mountPassNote});
 const ACTIONS_KINDS=new Set(['action-check','action-after','action-unknown','action-list','pass']);
-const TILE_TYPES=new Set([...ROLE_TILES,...EVERY_ROLE_TILES]);
+const PRIVATE_PARTS=Object.freeze({card:mountCardSheet,'captain-console':mountCaptainConsole,
+ 'code-pick':mountFinalCode,'code-result':mountCodeResult,'scan-guess':mountScanGuess,'scan-result':mountScanResult,
+ 'panel-keypad':mountPanelKeypad,'panel-status':mountPanelStatus,'talk-declare':mountDeclare,'talk-wait':mountTalkWait,'talk-claim':mountClaim});
+const SHEET_ONLY=new Set(['VOTE','SUBMIT_CODE','PANEL_CODE','APPOINT_OFFICER','BLOCK_MOVE',...PROMISE_COMMANDS]);
 
 /** Native consumer renderer: public scene DTOs feed approved pure drawings, never legacy wire views. */
-export function mountPlanetRenderer(root,controller,{cinematics=[],terminalAction=null,settings=null,food=null,reconnect=null,hostSheet=null}={}){
+export function mountPlanetRenderer(root,controller,{cinematics=[],returnToLobby=null,settings=null,food=null,reconnect=null,hostSheet=null}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const library=createPlanetLibrary(document);
  const el=(tag,text=null,cls=null)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -67,7 +101,6 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  const status=el('p',null,'planet-status');status.setAttribute('role','status');
  const words=el('p',null,'ms-visually-hidden');words.setAttribute('aria-live','polite');
  const rosterText=el('ul',null,'ms-visually-hidden');rosterText.setAttribute('aria-label','Authorized board facts');
- const resultPanel=el('section',null,'planet-result');resultPanel.setAttribute('aria-label','Authoritative result');
  const scrollSpace=el('div',null,'planet-scroll-space');scrollSpace.setAttribute('aria-hidden','true');
  const shellHost=el('div',null,'planet-shell-host');
  // The frozen Food port's shared display places its banner under `.planet-header` (food-app.mjs mountFoodPublic):
@@ -83,7 +116,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  // The shell's state here: its last input, the frame of its open sheet, the board's List, the round last seen
  // live (the reconnecting bar names it), a toast (kept, so it shows its whole time once), its layout, and the
  // model painted before this one (a phase that closed under an open choice is told from the two: phaseClosed()).
- let shellKey=null,shellFrame=null,listOpen=false,listKey=null,lastRound=null,ownSeen=null,seenVersions=null,toast=null,shellRunning=true,shellLayout=null,choosing=false,opener=null,before=null,sheetWas=null,sheetNow=null,sheetEntered=false,confirmWas=false,pressed=null;
+ let shellKey=null,shellFrame=null,listOpen=false,listKey=null,lastRound=null,ownSeen=null,seenVersions=null,toast=null,shellRunning=true,shellStage=null,choosing=false,opener=null,before=null,sheetWas=null,sheetNow=null,sheetEntered=false,confirmWas=false,pressed=null;
  // The match's trusted server time (G18), observed on each model: the round stamp's clock, with shell-input.mjs roundStart().
  const serverClock=createServerClock({monotonic:()=>win.performance.now()});
  // Actions (release 3): this phone's own pick in its action (actions-input.mjs actionsFlow), and the part mounted
@@ -94,6 +127,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  // Windows (release 3): this phone's own drawing, Show and the drawing just shown, in the windows component's sheet
  // (windows-input.mjs windowsFlow). Dropped when hidden, put away or concealed, as the game's own local drawings were.
  let windows=null;
+ let decision=null,privatePart=null,skippedBlock=null,voteCover=null,talkStage=null,terminal=null;
+ let cardView='card',cardHidden=false,hospitalFromPanels=false;
  // A refused command's words in the open sheet (R2 with A3): they go at the player's next intent, any tap in the sheet
  // or out of it (`calm`); `said` is the last words shown there, which the status line then doesn't repeat
  // (refusal-words.mjs refusalStatus).
@@ -105,8 +140,12 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  // (renderUI). While the shell holds the focus on its root, a control of its own has just ended and the shell's hand-back
  // follows this render: it goes first. No drawn state reaches this wait under #307's title rule (the match check's
  // mutations); it is kept for the order (the Lead Designer, 19 November 2026).
- const focusConfirm=()=>{if(document.activeElement===shell.element)return;
-  shell.element?.querySelector('[data-intent="sheet-action"]:is([data-value="register"],[data-value="confirm"])')?.focus({preventScroll:true});};
+ const focusConfirm=id=>{
+  if(document.activeElement===shell.element)return;
+  const selector=id?'[data-value="'+id+'"]':':is([data-value="register"],[data-value="confirm"])';
+  const action=shell.element?.querySelector('[data-intent="sheet-action"]'+selector);
+  if(action&&!action.disabled&&action.getAttribute('aria-disabled')!=='true')action.focus({preventScroll:true});
+ };
  // Where the focus goes (the Lead Designer, 18 November 2026; shell-input.mjs shellSheetEntered() and shellSheetFocus()).
  // Another sheet opened or took the place of the one before: its title (`focusTitle`, at the shell's change, below),
  // unless a tab, the round button, Promises or the menu opened it and has the focus: that control keeps it. The same
@@ -114,15 +153,18 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  // `sheetWas` and `sheetNow` are the open sheet's id before and after the shell's last change.
  const focusTitle=()=>shell.element?.querySelector(SHELL_SHEET_TITLE)?.focus({preventScroll:true});
  const focusBack=ended=>{const pick=shellFocusOrder(opener,{choosing,sheet:shellSheetFocus(ended,sheetWas,sheetNow)}).map(css=>shell.element?.querySelector(css)).find(Boolean);pick?.focus({preventScroll:true});};
- const openPanel=panel=>{more=false;calm();controller.openPanel(panel);};
- const begin=type=>{more=false;calm();controller.begin(type);};
+ const openPanel=(panel,fromPanels=false)=>{
+  hospitalFromPanels=panel==='hospital'&&fromPanels;
+  more=false;calm();controller.openPanel(panel);
+ };
+ const begin=type=>{more=false;calm();controller.begin(type,{manualCode:type==='SUBMIT_CODE'});};
  const dismiss=()=>{more=false;listOpen=false;calm();controller.dismiss();};
  // Every tap that chooses goes through Actions' handlers: they keep this phone's pick (the model has none at the
  // check, A2) and replay a move's room and position (actions-input.mjs actionsHandlers).
  const actions=actionsHandlers({model:()=>controller.getModel(),begin,choose:value=>controller.choose(value),confirm:()=>controller.confirm(),dismiss,openPanel,
   hold:pick=>{flow=holdActionsPick(flow,controller.getModel(),pick);},focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  // The Panels tab's rows open the game's own panels, as its buttons did (panels-input.mjs panelsHandlers).
- const panelTaps=panelsHandlers({openPanel,focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
+ const panelTaps=panelsHandlers({openPanel:panel=>openPanel(panel,true),focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  // The Promises sheet's taps change this phone's view and draft, then paint; Offer, Accept and Decline make the
  // controller's own draft and confirm it (promises-input.mjs promisesHandlers).
  const promiseTaps=promisesHandlers({model:()=>controller.getModel(),flow:()=>promises,setFlow:next=>{promises=next;render(controller.getModel());},
@@ -132,9 +174,62 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  const windowTaps=windowsHandlers({model:()=>controller.getModel(),flow:()=>windows,setFlow:next=>{windows=next;render(controller.getModel());},
   showDrawing:(windowId,drawing)=>controller.showDrawing(windowId,drawing),confirm:()=>controller.confirm(),focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  const choose=value=>actions.choose(value);
+ function chooseDecision(type,value){
+  if(controller.getModel().action?.type!==type)begin(type);
+  if(controller.getModel().action?.type===type)controller.choose(value);
+ }
+ function chooseAndFocus(type,value,button){
+  chooseDecision(type,value);
+  const action=controller.getModel().action;
+  if(action?.type===type&&action.canConfirm&&action.selected.includes(value))focusConfirm(button);
+ }
+ function confirmDecision(type){if(controller.getModel().action?.type===type)void controller.confirm();}
+ const paintCurrent=()=>render(controller.getModel());
+ const privateTaps={
+  onView:view=>{cardView=view;paintCurrent();},
+  onShow:()=>{cardHidden=false;paintCurrent();},
+  onGuess:side=>controller.choose(side),
+  onSide:side=>chooseDecision('DECLARE_HACK_SIDE',side),
+  onPick:seat=>{const type=privatePart?.name==='panel-keypad'?'PANEL_CODE':'SUBMIT_CODE';chooseDecision(type,typeof seat==='number'?decisionSeatId(seat):seat);},
+  onPlate:plate=>begin(plate==='release'?'CAPTAIN_RELEASE':'CAPTAIN_EJECT'),
+  onFocusReturn:()=>focusBack(),
+  action(id,sheetId){
+   if(privatePart?.frame.id!==sheetId)return false;
+   switch(privatePart.name){
+    case 'card':if(id==='hide'){cardHidden=true;paintCurrent();}break;
+    case 'scan-guess':if(id==='scan')confirmDecision('SCAN');else if(id==='cancel')begin('SCAN');break;
+    case 'code-pick':if(id==='next'||id==='back')controller.reviewCode(id==='next');else if(id==='submit')confirmDecision('SUBMIT_CODE');break;
+    case 'panel-keypad':if(id==='submit')confirmDecision('PANEL_CODE');break;
+    case 'talk-declare':if(id==='declare'&&privatePart.input.selected){chooseDecision('DECLARE_HACK_SIDE',privatePart.input.selected);confirmDecision('DECLARE_HACK_SIDE');}break;
+    case 'captain-console':if(id==='cancel')openPanel('captain');else if(id==='release'||id==='eject')confirmDecision(id==='release'?'CAPTAIN_RELEASE':'CAPTAIN_EJECT');break;
+    default:if(id==='done')dismiss();
+   }
+   return true;
+  },
+ };
+ const decisionTaps={
+  onSelect:seat=>chooseAndFocus('VOTE',decisionSeatId(seat),'vote'),
+  onChoose:seat=>{
+   const type=model.privateArea?.office?.type;
+   if(type==='APPOINT_OFFICER'||type==='BLOCK_MOVE')chooseAndFocus(type,decisionSeatId(seat),type==='APPOINT_OFFICER'?'appoint':'block');
+  },
+  onDirection:direction=>{chooseDecision('CHOOSE_NAV_DIRECTION',direction);confirmDecision('CHOOSE_NAV_DIRECTION');},
+  onFocusReturn:()=>focusBack(),
+  action(id,sheetId){
+   if(decision?.frame.id!==sheetId||privatePart)return privateTaps.action(id,sheetId);
+   if(sheetId==='ballot'){
+    const picked=decision.input.selected;
+    if(id==='abstain'||id==='vote'&&picked){chooseDecision('VOTE',id==='abstain'?'abstain':decisionSeatId(picked));confirmDecision('VOTE');}
+   }else if(id==='appoint')confirmDecision('APPOINT_OFFICER');
+   else if(id==='acknowledge'){begin('CONFIRM_NAVIGATION');confirmDecision('CONFIRM_NAVIGATION');}
+   else if(id==='block')confirmDecision('BLOCK_MOVE');
+   else if(id==='skip'&&decision.input.view==='block'&&model.action?.step!=='sending'){skippedBlock=model.phase.id;dismiss();}
+   return true;
+  },
+ };
  // Cancel: back to the tiles (a refused Register's held check too, R2), a move back to choosing, or only closed
  // (actionsCancel); the rest as before.
- const cancel=where=>{const next=actionsCancel(controller.getModel(),{where,flow});if(next==='tiles'){flow=null;openPanel('actions');}else if(next==='restart')actions.onTile('MOVE');else dismiss();};
+ const cancel=where=>{if(model.action?.type==='SCAN'){openPanel('actions');return;}const next=actionsCancel(controller.getModel(),{where,flow});if(next==='tiles'){flow=null;openPanel('actions');}else if(next==='restart')actions.onTile('MOVE');else dismiss();};
  const shell=mountPhoneShell(shellHost,{},shellHandlers({
   live:()=>!disposed&&!!model,
   openPanel,begin,
@@ -149,7 +244,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   openList:()=>{calm();listOpen=true;render(controller.getModel());},
   closeList:()=>{calm();listOpen=false;render(controller.getModel());},
   reconnect:()=>reconnect?.(),
-  layout:next=>{shellLayout=next;render(controller.getModel());},
+  layout:()=>render(controller.getModel()),
   // `pressed` is the shell control pressed in this task: it is gone again before anything else can open a sheet.
   opened:detail=>{opener=detail;pressed=detail;queueMicrotask(()=>{if(pressed===detail)pressed=null;});},
   focusReturn:ended=>focusBack(ended),
@@ -160,12 +255,23 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   promises:{action:id=>promiseTaps.action(id),back:()=>promiseTaps.back()},
   // The Windows sheet's footer (Show, Done); its Back returns to Panels, as every panel page's (release 3).
   windows:{action:id=>windowTaps.action(id)},
+  decisions:decisionTaps,
  }));
  shell.stage.append(stage);
- // The game's own result window and status line lie over the room in the shell's cover: under its bars, target
- // bar, banner, toast and sheet, as the pack layers them (the handoff: "a result window over the room"). Until
- // the result window's component (#267) they are today's, between the bars as before.
- shell.slot('cover').append(resultPanel,status);
+ // The status line and first-round stamp use the shell's cover below its controls.
+ shell.slot('cover').append(status);
+ // BEGIN round stamp (part 9): one stamp at most, keyed on what it draws; it runs while the shell runs.
+ let roundStamp=null,roundStampKey=null,roundStampRunning=true;
+ function syncRoundStamp(status){
+  const next=roundStampInput(roundStart(model),{clock:serverClock.current(),status,reducedMotion:reduced(),room:sceneMode==='room'});
+  if(!next){disposeRoundStamp();return;}
+  const key=JSON.stringify({...next,clock:next.clock!==null});
+  if(!roundStamp){roundStamp=mountRoundStamp(shell.slot('cover'),next);roundStampKey=key;roundStampRunning=true;}
+  else if(key!==roundStampKey){roundStampKey=key;roundStamp.update(next);}
+  if(shellRunning!==roundStampRunning){roundStampRunning=shellRunning;if(shellRunning)roundStamp.resume();else roundStamp.suspend();}
+ }
+ function disposeRoundStamp(){if(!roundStamp)return;roundStamp.dispose();roundStamp=null;roundStampKey=null;}
+ // END round stamp
  const rects=(room,count,panel)=>sceneMode==='room'?allLayouts.roomPresses[room]:allLayouts.boardPresses[room];
  const reduced=()=>model?.motion==='reduced'||document.documentElement.dataset.motion==='reduced'||media.matches;
  const completeArt=()=>{const loaded=new Set((document.documentElement.dataset.art??'').split(' '));return ['public-board','player-ui','roles','scene-art','abilities','board-v2-art','board-v2-motion-art','board-v2-films-art'].every(name=>loaded.has(name));};
@@ -174,47 +280,6 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   [{id:'back',cssVar:`--bm-scene-${room}-back`,sceneDepth:-1000},...Object.entries(sceneOf(room,model.playerCount).layers).map(([id,layer])=>({id,cssVar:`--bm-scene-${room}-${id.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}`,sceneDepth:layer.depth}))];
  const addText=(text,tag='p')=>sheetBody.append(el(tag,text));
  const beginButton=type=>{const b=labelPhoneControl(button(PLANET_ACTION_LABELS[type],'begin',type),PLANET_ACTION_LABELS[type],phoneActionIcon(type));b.id=`planet-action-${type}`;b.classList.add('planet-action-tile');return b;};
- function rosterGrid({choices=[],selected=[],counts=null,result=false}={}){
-  const wrap=el('div',null,'planet-roster');
-  const grid=el('div',null,'planet-roster-grid');grid.setAttribute('aria-label',result?'Vote totals by player':'Choose a player');
-  for(let n=1;n<=9;n++){
-   if(n>model.playerCount){const empty=el('span',null,'planet-roster-empty');empty.setAttribute('aria-hidden','true');grid.append(empty);continue;}
-   const id=`seat-${n}`,who=model.identities.find(i=>i.seatId===id),choice=choices.find(c=>c.value===id);
-   const cell=result?el('div',null,'planet-roster-cell'):button('', 'choose',id);cell.classList.add('planet-roster-cell');cell.dataset.seat=id;
-   const image=el('span',null,'planet-roster-portrait');image.setAttribute('aria-hidden','true');if(who?.characterId)image.style.backgroundImage=crewPortraitVariable(who.characterId,model.versions);
-   const seat=el('b',String(n),'planet-roster-seat'),name=el('span',who?.displayName??number(id),'planet-roster-name');seat.setAttribute('aria-hidden','true');cell.append(seat,image,name);cell.dataset.result=String(result);
-   if(id===model.ownSeatId){const you=el('small','You','planet-roster-you');you.setAttribute('aria-hidden','true');cell.append(you);}
-   if(result){const published=Object.hasOwn(counts,id),count=el('strong',published?String(counts[id]):'—','planet-vote-count');count.setAttribute('aria-hidden','true');name.setAttribute('aria-hidden','true');cell.append(count);cell.dataset.winner=String(model.lastTally.selectedSeatId===id);cell.setAttribute('role','group');cell.setAttribute('aria-label',`Player ${n}, ${who?.displayName??number(id)}, ${published?`${counts[id]} votes`:'count not published'}${id===model.ownSeatId?', You':''}`);}
-   else{cell.id=`planet-choice-${id}`;cell.disabled=!choice;cell.setAttribute('aria-pressed',String(selected.includes(id)));cell.setAttribute('aria-label',`Player ${n}, ${who?.displayName??number(id)}${id===model.ownSeatId?', You':''}${choice?'':', unavailable'}`);if(!choice)cell.append(el('small','Unavailable','planet-roster-note'));}
-   grid.append(cell);
-  }wrap.append(grid);return wrap;
- }
- function renderCard(p){
-  if(!p?.role)return;
-  const identity=model.identities.find(i=>i.seatId===model.ownSeatId),role=p.role;
-  const card=el('div',null,'ms-role-card ms-role-card--full');card.dataset.team=role.faction.toLowerCase();if(role.device)card.dataset.device=role.device;
-  if(/^c[1-9]$/.test(identity?.characterId??'')){card.dataset.character=identity.characterId;card.style.setProperty('--ms-role-person',crewPortraitVariable(identity.characterId,model.versions));}
-  if(role.device)card.style.setProperty('--ms-role-device',`var(--ms-asset-device-${role.device}-held)`);
-  else if(role.name==='Engineer'&&(document.documentElement.dataset.art??'').split(' ').includes('successor')){card.dataset.device='engineer';card.style.setProperty('--ms-role-device','var(--sw-asset-sw-device-engineer)');}
-  const art=el('span',null,'ms-role-card__art');art.setAttribute('aria-hidden','true');
-  const text=el('div',null,'ms-role-card__text');text.append(el('h2',role.name,'ms-role-card__name'),el('p',`${role.faction} team`,'ms-role-card__team'));card.append(art,text);sheetBody.append(card);
-  for(const offer of p.offers??[])sheetBody.append(beginButton(offer.type));
-  addText(role.guide);
-  if(p.resources)addText(`Weapons ${p.resources.ordinaryWeapons} · Role Action ${p.resources.roleActionSpent?'spent':'available'} · Movement ${p.resources.movementSpent?'spent':'available'}`);
-  const a=p.abilities,k=p.knowledge;
-  if(k?.insiderSeatIds.length)addText(`Unmapped trio: ${k.insiderSeatIds.map(number).join(', ')}.`);
-  if(k?.knownUndercoverSeatId)addText(`Undercover: ${number(k.knownUndercoverSeatId)}.`);
-  for(const scan of k?.scanResults??[])addText(`Round ${scan.round}: ${number(scan.targetSeatId)}, ${scan.guess} guess ${scan.matched?'matched':'did not match'}${scan.inCode===null?'':`; ${scan.inCode?'in':'outside'} Code`}.`);
-  if(role.name==='Hacker'){
-   addText(`Final Code ${a.codeAttempted?'spent':'not submitted'} · Spaceship hack ${a.shipHackSpent?'spent':a.shipHackUnlocked?'unlocked':'locked'}.`);
-   if(a.scanBlockedThroughRound!==null&&model.round<=a.scanBlockedThroughRound)addText(`Scan unavailable through Round ${a.scanBlockedThroughRound}.`);
-  }
-  if(a&&a.injectionsRemaining!==null)addText(`Shared injections remaining: ${a.injectionsRemaining}.`);
-  if(role.name==='Engineer')addText(`Suppression ${a.engineerSpent?'spent':'unused'}.`);
-  if(role.name==='Alien')addText(`Blackhole ${a.blackholeSpent?'spent':'unused'}.`);
-  for(const grant of a?.protectionGrants??[])addText(`Protection for ${number(grant.targetSeatId)} from Round ${grant.activeFromRound}: ${grant.consumed?'consumed':'registered'}.`);
-  const file=library.roleFile(model,p);if(file)sheetBody.append(file);
- }
  // An action's body. Its name is the sheet's title and its Pass, Vote or Register is the sheet's footer action
  // (shell-input.mjs shellSheet); choosing on the scene or the board shows the target bar instead.
  function renderAction(){
@@ -222,10 +287,6 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   if(!action.confirmation)addText(action.prompt);
   if(action.confirmation)addText(action.confirmation);
   if(action.type==='PANEL_CODE')sheetBody.append(library.panelConsole(model,model.privateArea));
-  if(action.type==='VOTE'&&action.step==='targets'){
-   sheetBody.append(rosterGrid({choices:action.choices,selected:action.selected}));
-   const abstain=action.choices.find(c=>c.value==='abstain');if(abstain)sheetBody.append(button('Abstain','choose','abstain'));return;
-  }
   const choices=el('div',null,['PANEL_CODE','SUBMIT_CODE'].includes(action.type)?'planet-number-grid':'planet-choice-grid');
   const visibleChoices=action.type==='DECLARE_HACK_SIDE'&&action.step==='faction'?['Blue','Red','Alien'].map(value=>({value,label:value})):action.choices;
   for(const choice of visibleChoices){const b=button(choice.label,'choose',choice.value);b.id=`planet-choice-${choice.value}`;b.disabled=!action.choices.some(c=>c.value===choice.value);library.decorateChoice(b,action,choice);choices.append(b);}sheetBody.append(choices);
@@ -241,6 +302,22 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   if(ACTIONS_KINDS.has(sheetFrame.kind)){/* Nothing of the game's. */}
   // The board's List (sheet 29) for the other actions: the same choice as text, which the old target bar carried as "Target list".
   else if(sheetFrame.kind==='target-list'){for(const choice of model.action.choices)if(/^seat-[1-9]$/.test(choice.value)){const who=model.identities.find(i=>i.seatId===choice.value),b=button(`${who?.displayName??choice.label} · ${number(choice.value)}`,'choose',choice.value);b.id=`planet-list-${choice.value}`;sheetBody.append(b);}}
+  else if(sheetFrame.kind==='private-match'){
+   if(privatePart?.name==='card'&&!cardHidden&&p?.role){
+    const abilities=p.abilities;
+    if(cardView==='knowledge'&&p.role.name==='Engineer'&&abilities?.engineerCapture){
+     const capture=abilities.engineerCapture;
+     addText(`Captured in Round ${capture.round}: ${capture.seatIds.map(number).join(', ') || 'no players'}.`);
+    }
+    if(cardView==='resources'){
+     if(p.role.name==='Hacker'&&abilities?.scanBlockedThroughRound!=null&&model.round<=abilities.scanBlockedThroughRound)
+      addText('Scan blocked through Round '+abilities.scanBlockedThroughRound+'.');
+     for(const grant of abilities?.protectionGrants??[])
+      addText('Protection for '+number(grant.targetSeatId)+' from Round '+grant.activeFromRound+': '+(grant.consumed?'consumed':'registered')+'.');
+     const file=library.roleFile(model,p);if(file)sheetBody.append(file);
+    }
+   }
+  }
   else if(sheetFrame.kind==='action')renderAction();
   else if(sheetFrame.kind==='settings')settings?.(sheetBody);
   else if(sheetFrame.kind==='host')hostSheet?.mount(sheetBody);
@@ -253,7 +330,6 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
    if(view==='list'&&food&&model.food)sheetBody.append(button('Tasks','food-tasks'));
    if(view==='players'&&model.food?.step?.kind==='AWAY')for(const seat of model.board?.seats??[]){const who=model.identities.find(i=>i.seatId===seat.seatId);addText(`${number(seat.seatId)} · ${who?.displayName??''} · ${model.food.step.awaySeatIds.includes(seat.seatId)?'Away on the Food Supply Task':`${seat.location??'Off board'} · ${seat.health}${seat.jailed?' · Detained':''}`}`);}
   }
-  else if(sheetFrame.kind==='card')renderCard(p);
   // Promises are the promises component's alone (syncSheetPart): the list, the six kinds, Jail Vote's player, the terms and an incoming offer.
   else if(sheetFrame.kind==='promises'){/* Nothing of the game's. */}
   // Windows are the windows component's alone (syncSheetPart): this room's windows, the drawing box and the shown drawing.
@@ -267,15 +343,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
    const requestText=planetPanelRequestText(p?.panelRequest);if(requestText)addText(requestText);
    if(p?.panelAttemptSpent){if(!requestText)addText('Your panel attempt is spent.');}else if(p?.offers?.some(o=>o.type==='PANEL_CODE'))sheetBody.append(beginButton('PANEL_CODE'));else addText('The panel is not currently available.');
   }else if(sheetFrame.kind==='actions'){
-   // The tiles are Actions' part (sheet 28). What follows them stays the game's until its component: Food's
-   // Tasks, the registered ballot (Vote), the Captain's plates (the Captain console), the private claim (the
-   // private talk) and the offers that are no tile of Actions' (the Officer's, the ballot, the declaration).
    if(food&&model.food)sheetBody.append(button('Tasks','food-tasks'));
-   if(p?.ownBallot?.phaseId===model.phase.id)addText(`Your registered ballot: ${p.ownBallot.targetSeatId?number(p.ownBallot.targetSeatId):'Abstain'}.`);
-   if(p?.captainCommands)for(const [type,used]of [['CAPTAIN_RELEASE',p.captainCommands.releaseUsed],['CAPTAIN_EJECT',p.captainCommands.ejectUsed]]){const b=beginButton(type),available=p.offers?.some(o=>o.type===type);b.disabled=used||!available;labelPhoneControl(b,`${PLANET_ACTION_LABELS[type]} · ${used?'USED':available?'AVAILABLE':'UNAVAILABLE'}`,phoneActionIcon(type));b.dataset.captainPlate=used?'used':available?'available':'unavailable';b.style.backgroundImage=`var(--board-v2-film-captain-plate-${type==='CAPTAIN_RELEASE'?'release':'eject'}-${b.dataset.captainPlate})`;sheetBody.append(b);}
-   if(p?.hackFeedback)addText(p.hackFeedback.status==='DECLARED'?`Claim: ${p.hackFeedback.declaredSide}. Unverified.`:p.hackFeedback.status==='NO_DECLARATION'?'No side was declared.':'Waiting for the private claim.');
-   const offers=p?.offers?.filter(o=>!TILE_TYPES.has(o.type)&&!['PASS_TURN','SHOW_WINDOW','ACCEPT_PROMISE','DECLINE_PROMISE','OFFER_PROMISE','CHOOSE_NAV_DIRECTION','CONFIRM_NAVIGATION','PANEL_CODE','CAPTAIN_RELEASE','CAPTAIN_EJECT'].includes(o.type))??[];
-   for(const offer of offers)sheetBody.append(beginButton(offer.type));
   }
   mountSheetBody();
   // A choice made inside a sheet that stays the same sheet (a name in the ballot) moves on to its confirm action, as
@@ -296,7 +364,9 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   * does when concealed or reconnecting, since the model then withholds the panel and the action.
   */
  function syncSheetPart(status){
-  const want=actionsPart(model,{frame:shellFrame,flow,reducedMotion:reduced()})??panelsPart(model,{frame:shellFrame,status,reducedMotion:reduced()})
+  const selected=privatePart??decision;
+  const decided=selected?.frame.id===shellFrame?.id?selected:null;
+  const want=decided??actionsPart(model,{frame:shellFrame,flow,reducedMotion:reduced()})??panelsPart(model,{frame:shellFrame,status,reducedMotion:reduced()})
    ??promisesPart(model,{frame:shellFrame,flow:promises,status,reducedMotion:reduced()})
    ??windowsPart(model,{frame:shellFrame,flow:windows,status,reducedMotion:reduced()}),host=shell.sheetBody;
   if(part&&(!want||!host||part.name!==want.name||part.key!==want.key||part.host!==host))closeSheetPart();
@@ -304,16 +374,68 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   const key=JSON.stringify(want.input);
   if(!part){
    const mount=want.name==='panels'?mountPanels(host,want.input,panelTaps):want.name==='promises'?mountPromises(host,want.input,promiseTaps)
-    :want.name==='windows'?mountWindows(host,want.input,windowTaps):ACTIONS_PARTS[want.name](host,want.input,actions);
+    :want.name==='windows'?mountWindows(host,want.input,windowTaps)
+    :want.name==='ballot'?mountBallot(host,want.input,decisionTaps)
+    :want.name==='office'?mountOfficeDecisions(host,want.input,decisionTaps)
+    :PRIVATE_PARTS[want.name]?PRIVATE_PARTS[want.name](host,want.input,privateTaps):ACTIONS_PARTS[want.name](host,want.input,actions);
    part={name:want.name,key:want.key,host,input:key,mount};
    host.prepend(part.mount.element);if(!shellRunning)part.mount.suspend?.();
   }else if(key!==part.input){part.input=key;part.mount.update(want.input);}
  }
  function closeSheetPart(){if(!part)return;part.mount.dispose();part=null;}
+ function closeTalkStage(){talkStage?.mount.dispose();talkStage=null;}
+ function syncTalkStage(status){
+  const {stage:size,covered}=shell.layout();
+  const pair=status==='live'&&model.surface==='player'&&model.phase?.kind==='HACK'&&!model.phase.expired&&!model.dark?talkPair(model):null;
+  if(!pair?.some(person=>person.seat===model.ownSeatId)||size.width<=0||size.height<=0){closeTalkStage();return;}
+  const key=JSON.stringify([pair,size,covered,model.versions,model.ownSeatId,reduced()]);
+  const input={status,pair,size,covered:covered.bottom,viewer:model.ownSeatId,versions:model.versions,reducedMotion:reduced(),clock:serverClock.current()};
+  if(!talkStage)talkStage={key,mount:mountCapsule(shell.stage,input)};
+  else if(talkStage.key!==key){talkStage.key=key;talkStage.mount.update(input);}
+  if(!shellRunning)talkStage.mount.suspend();
+ }
+ function closeTerminal(){
+  if(!terminal)return;
+  terminal.observer?.disconnect();terminal.roles.dispose();terminal.scene.dispose();terminal=null;
+ }
+ function syncTerminal(active,status){
+  if(!active){closeTerminal();return;}
+  const {stage:size,safe}=shell.layout();
+  if(size.width<=0||size.height<=0)return;
+  const clock=serverClock.current(),window={id:model.phase.id,startedAt:model.phase.startedAt};
+  const sceneInput={window,clock,result:model.result,round:model.round,size,safe:{top:safe.top},status,reducedMotion:reduced()};
+  const reveal=model.endReveal;
+  const roster=reveal?.roles.map(({seatId})=>matchPerson(model,seatId))??[];
+  const teams=Object.fromEntries((model.board?.seats??[]).filter(seat=>seat.revealedFaction&&roster.some(person=>person.seat===seat.seatId))
+   .map(seat=>[seat.seatId,seat.revealedFaction]));
+  const rolesInput={window,clock,reveal,roster,teams,viewer:model.ownSeatId,versions:model.versions,status,
+   safe:{bottom:safe.bottom},interactive:!!returnToLobby?.enabled(),reducedMotion:reduced(),
+   showAt:model.result.reason==='ARRIVAL'?END_BEATS.arrival.words:END_BEATS.none.words};
+  if(!terminal){
+   const scene=mountEndScene(shell.stage,sceneInput);
+   const roles=mountEndRoles(shell.slot('cover'),{...rolesInput,clear:{top:scene.layout()?.titleBottom??null}},
+    {onReturnToLobby:()=>returnToLobby?.activate(),onFocusReturn:()=>focusBack()});
+   const observer=win.ResizeObserver?new win.ResizeObserver(()=>roles.update({clear:{top:scene.layout()?.titleBottom??null}})):null;
+   const title=scene.element.querySelector('.ms-es-title');if(title)observer?.observe(title);
+   terminal={scene,roles,observer};
+  }else{
+   terminal.scene.update(sceneInput);
+   terminal.roles.update({...rolesInput,clear:{top:terminal.scene.layout()?.titleBottom??null}});
+  }
+  if(!shellRunning){terminal.scene.suspend();terminal.roles.suspend();}
+ }
+ function closeVoteCover(){voteCover?.mount.dispose();voteCover=null;}
+ function syncVoteCover(result){
+  if(voteCover&&voteCover.key!==result?.key)closeVoteCover();
+  if(!result)return;
+  const key=JSON.stringify(result.input);
+  if(!voteCover)voteCover={key:result.key,input:key,mount:mountVoteResult(shell.slot('cover'),result.input)};
+  else if(key!==voteCover.input){voteCover.input=key;voteCover.mount.update(result.input);}
+ }
  /** The first tab: Board and Room switch the view on this phone only (today's Board button); it never sends a move. */
  function switchView(){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&!model.action&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;if(model.action)render(controller.getModel());else controller.dismiss();}
  /** The shell's own motion (a toast, a long press) runs only while the page shows and the window has the focus. */
- function syncShellActivity(){const run=shellRuns({visible:document.visibilityState==='visible',blurred});if(run!==shellRunning){shellRunning=run;if(run){shell.resume();part?.mount.resume?.();}else{shell.suspend();part?.mount.suspend?.();}}}
+ function syncShellActivity(){const run=shellRuns({visible:document.visibilityState==='visible',blurred});if(run!==shellRunning){shellRunning=run;if(run){shell.resume();part?.mount.resume?.();talkStage?.mount.resume();terminal?.scene.resume();terminal?.roles.resume();}else{shell.suspend();part?.mount.suspend?.();talkStage?.mount.suspend();terminal?.scene.suspend();terminal?.roles.suspend();}}}
  // The room view on a player's phone is the room scene's (design/phone-ui/components/room-scene; the
  // owner, 15 November 2026, for all five rooms). This renderer gives it the room's inputs, sends its taps
  // to the controller and owns its lifecycle; the board view, the capsule and the display stay on paintBoardV2.
@@ -321,8 +443,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  function closeScene(){if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
  function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else scene.suspend();}}
  function paintScene(){
-  // The room area is the shell's stage (layout().stage, kept current by onLayout).
-  const shown=shellLayout?.stage??shell.layout()?.stage,size={width:shown?.width??allLayouts.width,height:shown?.height??allLayouts.stageHeight};
+  const size=shellStage??{width:allLayouts.width,height:allLayouts.stageHeight};
   const input=roomSceneInput(model,{room:currentRoom,size,dark:blackout.sample()?.dark===true,reducedMotion:reduced(),interactive:!foodSurface.active,artReady:roomSceneArtReady(document.documentElement.dataset),monotonic:()=>win.performance.now(),flow});
   // The pack hides the room's own control under a docked sheet (the shell's handoff, "A sheet").
   if(shellFrame)input.control=null;
@@ -394,12 +515,13 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  }
  function paint(){
   if(disposed||!model)return;raf=null;
+  if(stage.hidden)return;
   const sample=motion.sample();films.beforePaint();clearBlocks();
   const view=frame&&layout?.fits&&sceneOn?paintScene():null,shown=view?.frame??frame,where=view?.layout??layout,presses=view?view.rects:rects;
   if(frame&&layout?.fits){
    if(!view){
-    const choosing=model.action?.choices??[],choices=choosing.filter(c=>/^seat-[1-9]$/.test(c.value)).map(c=>({...c,label:`${model.identities.find(i=>i.seatId===c.value)?.displayName??number(c.value)} · ${number(c.value)}`,id:`planet-seat-${c.value}`}));
-    paintBoardV2(holder,frame,layout.board.boxes,{artForRoom,choices,marks:model.action?{picked:model.action.selected,numbered:['SUPPLY','SUBMIT_CODE'].includes(model.action.type)}:null,capsule:model.dark?null:capsule.sample(),canMove:model.surface==='player'&&sceneMode==='board',blackout:blackout.sample(),versions:model.versions,reducedMotion:reduced()});
+    const choosing=SHEET_ONLY.has(model.action?.type)?[]:model.action?.choices??[],choices=choosing.filter(c=>/^seat-[1-9]$/.test(c.value)).map(c=>({...c,label:`${model.identities.find(i=>i.seatId===c.value)?.displayName??number(c.value)} · ${number(c.value)}`,id:`planet-seat-${c.value}`}));
+    paintBoardV2(holder,frame,layout.board.boxes,{artForRoom,choices,marks:model.action&&!SHEET_ONLY.has(model.action.type)?{picked:model.action.selected,numbered:['SUPPLY','SUBMIT_CODE'].includes(model.action.type)}:null,capsule:model.dark?null:capsule.sample(),canMove:model.surface==='player'&&sceneMode==='board',blackout:blackout.sample(),versions:model.versions,reducedMotion:reduced()});
     for(const [id,node]of holder._boardV2Paint?.rooms??[])node.hidden=sceneMode==='room'&&id!==currentRoom;
     if(holder._boardV2Paint?.capsule)holder._boardV2Paint.capsule.hidden=sceneMode==='room'&&currentRoom!=='capsule';
     paintNight();
@@ -426,8 +548,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   }
   if(!frame||!layout?.fits)rescue.clear();
   const cinematicAnimating=cinematic.paint({model:{matchId:model.matchId,connection:model.connection,concealed:model.concealed||!document.hasFocus(),dark:model.dark,phase:model.phase,navigation:model.navigation,result:model.result},sample:{nowMs:sample.nowMs,special:sample.special.filter(e=>e.kind==='transit'&&e.occurrence?.audience.kind==='public').map(e=>({kind:e.kind,t:e.t}))},frame:shown,layout:where,reduced:reduced()});
-  const stage=planetBlackholePresentation(model),synced=stage!==null||!model.concealed&&!model.dark&&sample.special.some(effect=>effect.kind==='blackhole');
-  root.dataset.syncCue=String(synced);checkpoint.textContent=checkpointText+(stage?(stage.status==='presenting'?' · Ship synchronized':' · Waiting for server'):synced?' · BLACKHOLE synced':'');
+  const blackhole=planetBlackholePresentation(model),synced=blackhole!==null||!model.concealed&&!model.dark&&sample.special.some(effect=>effect.kind==='blackhole');
+  root.dataset.syncCue=String(synced);checkpoint.textContent=checkpointText+(blackhole?(blackhole.status==='presenting'?' · Ship synchronized':' · Waiting for server'):synced?' · BLACKHOLE synced':'');
   for(const effect of sample.special)if(effect.kind==='blocked')paintBlock(effect,shown);
   if(view)sceneFilmMarks();
   setCrewMountActivity(holder,model.connection==='live'&&!model.concealed&&!model.dark&&!model.phase?.expired);
@@ -500,19 +622,14 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   checkpointText=checkpoint.textContent;
   instruction.textContent=model.action?.prompt??(model.dark?'Blackout':model.result?`${model.result.winner??'No team'} · ${model.result.reason.replaceAll('_',' ')}${model.result.alienCoWinner?' · Alien co-victory':''}`:'');
   rosterText.replaceChildren();for(const seat of model.board?.seats??[]){const identity=model.identities.find(i=>i.seatId===seat.seatId);rosterText.append(el('li',`${number(seat.seatId)}${identity?.displayName?`, ${identity.displayName}`:''}: ${seat.health}, ${seat.location??'off board'}${seat.slotId?`, ${seat.slotId}`:''}${seat.jailed?', detained':''}${model.food?.step?.kind==='AWAY'&&model.food.step.awaySeatIds.includes(seat.seatId)?', away on the Food Supply Task':''}${model.offices?.captainSeatId===seat.seatId?', Captain':''}${model.offices?.officerSeatId===seat.seatId?', Officer':''}${seat.health==='Injured'&&seat.medical&&seat.medical.rescueOpportunity!=='CLOSED'&&seat.rescueDueAfterRound!==null?`, Rescue possible through Round ${seat.rescueDueAfterRound}`:''}.`));}
-  resultPanel.replaceChildren();resultPanel.hidden=true;
-  if(model.phase?.kind==='VOTE_RESULT'&&model.lastTally&&!model.phase.expired){const outcome={CAPTAIN_ELECTED:'Captain elected',RUNOFF_REQUIRED:'Runoff next',NO_CAPTAIN_ELECTED:'No Captain elected',PLAYER_JAILED:'Player detained',JAIL_FULL:'Jail full · no transfer',NO_JAIL_SELECTION:'No player selected'}[model.lastTally.outcome];resultPanel.hidden=false;resultPanel.append(el('h2',model.lastTally.kind==='JAIL_VOTE'?'Jail vote result':'Captain election result'),el('p',outcome),el('p',`${model.lastTally.eligibleVoterCount} eligible voters`),rosterGrid({counts:model.lastTally.counts,result:true}));}
-  if(model.result){resultPanel.hidden=false;const side=planetTerminalArrival(model),banner=el('h2',model.result.winner?`${model.result.winner} reached its planet`:'No winner','planet-end-banner');banner.prepend(library.art(`en-banner-${side?side.toLowerCase():'none'}`,'planet-library-fill'));resultPanel.append(banner,el('p',model.result.reason.replaceAll('_',' ')));if(model.result.alienCoWinner)resultPanel.append(el('p','Alien co-victory'));for(const reveal of model.endReveal?.roles??[])resultPanel.append(el('p',`${number(reveal.seatId)} · ${reveal.role}`));if(model.endReveal){const code=el('p',`Original Code: ${model.endReveal.code.map(number).join(', ')}`,'planet-end-code');code.prepend(library.art('en-code'));resultPanel.append(code);}}
-  if(model.result&&terminalAction)resultPanel.append(terminalAction);
-  if(model.concealed||model.dark)resultPanel.hidden=true;
-  if(lastPanel!==model.panel){more=false;lastPanel=model.panel;}
+  if(lastPanel!==model.panel){more=false;lastPanel=model.panel;if(model.panel!=='card'){cardView='card';cardHidden=false;}if(model.panel!=='hospital')hospitalFromPanels=false;}
   const ownRoom=phoneRoom(model.board?.seats.find(s=>s.seatId===model.ownSeatId)?.location);
   if(ownRoom&&ownRoom!==lastOwnRoom){currentRoom=ownRoom;lastOwnRoom=ownRoom;}
-  const ownTalk=!model.dark&&['HACK_DECLARE','HACK_RESULT','HACK'].includes(model.phase?.kind)&&model.ownSeatId&&[model.talk?.actorSeatId,model.talk?.targetSeatId].includes(model.ownSeatId)?model.talk.id:null;
+  const ownTalk=!model.dark&&model.phase?.kind==='HACK'&&model.ownSeatId&&[model.talk?.actorSeatId,model.talk?.targetSeatId].includes(model.ownSeatId)?model.talk.id:null;
   if(ownTalk!==lastOwnTalk){currentRoom=ownTalk?'capsule':ownRoom??lastOwnRoom??currentRoom;if(ownTalk)sceneMode='room';lastOwnTalk=ownTalk;}
   if(model.surface==='display')sceneMode='board';
   // Promises choose in their own sheet (release 3): their commands never choose on the scene or the board.
-  const targeting=model.action&&['targets','slots'].includes(model.action.step)&&!['VOTE','SUBMIT_CODE','PANEL_CODE',...PROMISE_COMMANDS].includes(model.action.type);
+  const targeting=model.action&&['targets','slots'].includes(model.action.step)&&!SHEET_ONLY.has(model.action.type);
   const nextTargetKey=targeting?`${model.phase.id}:${model.action.type}:${model.action.step}:${model.action.selected.join(',')}`:null;
   if(nextTargetKey&&targetKey!==nextTargetKey){
    // A move: the viewer's own room's positions in the room view (sheet 20; Actions' Move tile chooses it), or the
@@ -528,7 +645,18 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   // Task over the whole screen) the shell is concealed under it: its bars keep their shape as empty material,
   // with no name, time or control, as today's header and nav were hidden and inert.
   flow=actionsFlow(flow,model);promises=promisesFlow(promises,model);windows=windowsFlow(windows,model);
-  const input=shellInput(model,{view:sceneMode,room:currentRoom,food:foodSurface,reducedMotion:reduced(),lastRound,listOpen,closed,flow,promises,windows,seen:ownSeen,seenVersions});
+  const decisionOpts={status:blurred?'concealed':shellStatus(model,{food:foodSurface}),reducedMotion:reduced(),skippedBlock};
+  if(skippedBlock&&model.phase&&model.phase.id!==skippedBlock)skippedBlock=null;
+  if(model.concealed||blurred){cardView='card';cardHidden=false;}
+  const successorArt=(document.documentElement.dataset.art??'').split(' ').includes('successor');
+  decision=matchDecision(model,decisionOpts);
+  privatePart=privateMatchPart(model,{...decisionOpts,cardView,cardHidden,successorArt,hospitalBack:hospitalFromPanels});
+  const isTerminal=decisionOpts.status==='live'&&!!model.result&&['FINISHED','ABORTED'].includes(model.phase?.kind);
+  const voteCoverInput=voteResult(model,decisionOpts);
+  const input=shellInput(model,{view:sceneMode,room:currentRoom,food:foodSurface,reducedMotion:reduced(),lastRound,listOpen,closed,flow,promises,windows,decision:privatePart?.frame??decision?.frame,seen:ownSeen,seenVersions});
+  const ballotBar=voteCoverInput?.bar??ballotTitle(model,decisionOpts);
+  if(ballotBar)input.bar={...input.bar,...ballotBar};
+  if(isTerminal){input.edge=true;input.bar=null;input.tabs=null;input.target=null;input.chip=null;}
   input.sheet=shellHostSheet(input.sheet,hostSheet?.frame()??null);
   // The host sheet's own toast (Copied, a receipt), once, when the game gives none.
   const nextToast=input.toast??hostSheet?.toast?.()??null;if(nextToast)toast=nextToast;
@@ -538,9 +666,12 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   // Concealed, it hides itself, as everything of this viewer's in the shell does. While Actions' "Outcome unknown"
   // is open, its notice says it, with the command named: one message, not two (the Lead, 17 November). A refused
   // command's words in the open sheet (R2) say it there, and once they go, the line doesn't say them again (`said`).
-  const noted=input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null;
+  const ownError=privatePart?.input.error?.text??(privatePart?.name==='panel-status'&&model.refusal?.code==='NO_INJECTION'?model.refusal.text:null);
+  const decisionError=decision&&input.sheet?.kind===decision.frame.kind?decision.input.error:null;
+  const noted=decisionError??ownError??(input.sheet?.kind==='action-check'?actionsRefusal(flow):input.sheet?.kind==='promises'?promisesRefusal(promises):null);
   const quieted=refusalStatus(said,model,noted);said=quieted.said;
-  status.textContent=model.dark?'':model.message??'';status.hidden=!status.textContent||model.action?.prompt===model.message||input.banner?.kind==='reconnecting'||input.status==='concealed'||input.sheet?.kind==='action-unknown'||quieted.quiet;
+  const ballotAnnouncesClosure=input.sheet?.kind==='ballot'&&decision?.input.mode==='closed'&&model.message===PHASE_CLOSED_WORDS;
+  status.textContent=model.dark?'':model.message??'';status.hidden=!status.textContent||model.action?.prompt===model.message||input.banner?.kind==='reconnecting'||input.status==='concealed'||input.sheet?.kind==='action-unknown'||quieted.quiet||ballotAnnouncesClosure;
   const nextShellKey=JSON.stringify(input);sheetEntered=false;
   if(nextShellKey!==shellKey){shellKey=nextShellKey;sheetWas=sheetNow;sheetNow=input.sheet?.id??null;
    const at=document.activeElement?.closest?.('[data-intent]'),held=at&&shell.element?.contains(at)&&!at.closest('.ms-ps-sheet')?{intent:at.dataset.intent,value:at.dataset.value??null}:null;
@@ -548,26 +679,32 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
    // Another sheet opened, or took the place of the one before: the focus goes to its title. The tab, round button,
    // Promises or menu that was pressed for it keeps the focus when it has it.
    if(shellSheetEntered(sheetWas,sheetNow)){sheetEntered=true;if(!(at?.isConnected&&shellOpenerKeeps(pressed,held)))focusTitle();}}
-  syncShellActivity();syncSheetPart(input.status);mountSheetBody();
+  syncShellActivity();syncSheetPart(input.status);syncVoteCover(voteCoverInput);mountSheetBody();
+  syncTalkStage(decisionOpts.status);syncTerminal(isTerminal,decisionOpts.status);
+  stage.hidden=isTerminal||!!talkStage;
   // At Actions' After Register the unseen step and checkpoint say its headline, as drawn (A16, the Lead, 17 November).
   const heard=actionsHeard(model,{frame:shellFrame,flow});if(heard){checkpointText=heard;checkpoint.textContent=heard;instruction.textContent=heard;}
+  syncRoundStamp(input.status);
   // The bars' heights and the stage come from the shell: its layout() is measured after the update above. The
   // private talk's two buttons cover the stage's foot, which the board's layout keeps clear.
   const shellBars=shell.layout()??{size:{width:win.innerWidth,height:win.innerHeight},bars:{top:0,bottom:0},covered:{bottom:0}};
+  shellStage=shellBars.stage??null;
+  // A collapsed stage can report zero through onLayout. Preserve the room mount and its held frame until it has a box.
+  const roomWaitingForLayout=shellStage!==null&&!(shellStage.width>0&&shellStage.height>0)&&wantsRoomScene({surface:model.surface,view:sceneMode,room:currentRoom});
   const top=shellBars.bars.top,bottom=Math.max(shellBars.bars.bottom,shellBars.covered.bottom);
   root.style.setProperty('--phone-top',`${top}px`);
   // Keep this coordinate-only cache through conceal/reconnect. Fresh phase data or
   // disposal retires it; no people, names, identities or private selections enter it.
-  allLayouts=model.playerCount?blackoutGeometry.read(model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId:null,()=>phoneLayouts({width:shellBars.size.width,height:shellBars.size.height,top,nav:bottom},model.playerCount)):null;
+  allLayouts=model.playerCount&&!roomWaitingForLayout?blackoutGeometry.read(model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId:null,()=>phoneLayouts({width:shellBars.size.width,height:shellBars.size.height,top,nav:bottom},model.playerCount)):null;
   if(allLayouts)root.style.setProperty('--phone-top',`${allLayouts.top}px`);
   layout=allLayouts?.[sceneMode]??null;
   // While the model withholds the room (hidden, or reconnecting) a mounted scene stays and takes only its
   // status: its frame, held through a Blackout window, survives, as the board's coordinate cache does.
-  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits}),nextScene=!['none','dispose'].includes(step);
+  const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||(roomWaitingForLayout&&!!scene)}),nextScene=!['none','dispose'].includes(step);
   if(nextScene!==sceneOn){sceneOn=nextScene;retireBoardPaint();if(!sceneOn)closeScene();}
   if(step==='remount'){closeScene();retireBoardPaint();}
   if(step==='status'){const status=roomSceneStatus(model);if(sceneInput!==`viewless:${status}`){sceneInput=`viewless:${status}`;scene.update({status});}}
-  sceneHost.hidden=!sceneOn||foodSurface.exclusive;holder.style.pointerEvents=sceneOn?'none':'';syncSceneActivity();
+  sceneHost.hidden=!sceneOn||foodSurface.exclusive||roomWaitingForLayout;holder.style.pointerEvents=sceneOn?'none':'';syncSceneActivity();
   holder.hidden=model.concealed||foodSurface.exclusive||!layout?.fits;stage.inert=foodSurface.exclusive;
   if(layout?.fits){
    holder.style.height=`${layout.contentHeight}px`;holder.style.width=`${allLayouts.width}px`;targets.style.width=`${allLayouts.width}px`;targets.style.height=`${layout.contentHeight}px`;stage.dataset.view=sceneMode;
@@ -578,9 +715,9 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
    frame=boardV2SceneFrame(model.playerCount,seats,{panels:layout.board.panels,pressAreas:presses,geometry:{sceneOf,slotsOf,frameScene:(_scene,_panel,room)=>frames[room]}});
    if(frame.problems.length){frame=null;if(sceneOn){closeScene();retireBoardPaint();}holder.replaceChildren(el('p','The authorized board placement could not be drawn.'));}
   }else {frame=null;holder.replaceChildren();}
-  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen]);
+  const key=JSON.stringify([model.versions,model.panel,more,model.action,model.privateArea,model.recovery,model.concealed,model.phase?.expired,model.phase?.id,model.round,model.result,model.dark,model.identities,sceneMode,currentRoom,model.canMove,shellFrame?.id??null,listOpen,cardView,cardHidden]);
   if(key!==uiKey){uiKey=key;renderUI(shellFrame);}renderTargets();
-  rosterText.hidden=foodSurface.exclusive;
+  rosterText.hidden=foodSurface.exclusive||isTerminal;facts.hidden=isTerminal;
   // The board scrolls between the shell's bars when it is taller than the stage; no room, figure or
   // fixed-slot coordinate moves for it.
   scrollSpace.style.height=`${layout?.contentHeight??0}px`;
@@ -590,7 +727,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
   capsule.update(talk,clock,{visible:!model.concealed&&document.visibilityState==='visible',reducedMotion:reduced()});
   if(planetOutcomeTakesPrecedence(model))capsule.settle();
   motion.update(model,{reducedMotion:reduced(),visible:completeArt()&&document.visibilityState==='visible',focused:document.hasFocus()});
-  const text=(model.presentation?.events??[]).filter(e=>e.expiresAt>model.presentation.nowMs).map(planetOutcomeWords).join(' ');if(words.textContent!==text)words.textContent=text;
+  const text=voteCoverInput?resultWords(voteCoverInput.input).announce:(model.presentation?.events??[]).filter(e=>e.expiresAt>model.presentation.nowMs).map(planetOutcomeWords).join(' ');if(words.textContent!==text)words.textContent=text;
   if(raf!==null)win.cancelAnimationFrame(raf);paint();
  }
  const onClick=e=>{
@@ -623,5 +760,10 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],terminalActio
  return {get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
   foodSurface(next){if(JSON.stringify(next)===JSON.stringify(foodSurface))return;foodSurface=next;uiKey=null;if(model)render(controller.getModel());},
   navigate(next){calm();if(next==='switch'){sceneMode=sceneMode==='room'?'board':'room';if(sceneMode==='room'&&lastOwnRoom)currentRoom=lastOwnTalk?'capsule':lastOwnRoom;uiKey=null;controller.dismiss();}else controller.openPanel(next);},
-  settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},dispose(){if(disposed)return;disposed=true;stop();closeScene();closeSheetPart();disconnect();blackoutGeometry.clear();if(raf!==null)win.cancelAnimationFrame(raf);disposeCrewMounts(holder);motion.dispose();capsule.dispose();blackout.dispose();films.dispose();rescue.dispose();cinematic.dispose();windows=null;shell.dispose();delete root.dataset.crewArt;root.replaceChildren();}};
+  terminalChanged:paintCurrent,
+  settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},
+  dispose(){
+   if(disposed)return;disposed=true;stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();disposeRoundStamp();disconnect();
+   blackoutGeometry.clear();if(raf!==null)win.cancelAnimationFrame(raf);disposeCrewMounts(holder);motion.dispose();capsule.dispose();blackout.dispose();films.dispose();rescue.dispose();cinematic.dispose();windows=null;shell.dispose();delete root.dataset.crewArt;root.replaceChildren();
+  }};
 }

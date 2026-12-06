@@ -11,7 +11,7 @@
 //   stages/NN-<stage>.jpg      one picture per stage, with --stage-sheets
 //
 //   node design/tools/phone-ui-native-compare.mjs --build <built harness folder> --out <folder>
-//        [--only id,id] [--stage id] [--findings file.json] [--stage-sheets] [--count 9] [--list]
+//        [--only id,id] [--stage id] [--findings file.json] [--stage-sheets] [--count 9] [--size 430x932] [--list]
 //
 // Build the harness first, with its own Vite config, from the commit under review:
 // docs/design/phone-ui-native-compare.md says how. Needs a Chromium-based browser (CHROME_PATH).
@@ -20,6 +20,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
+import { applyHostedPreviewHeaders, createHostedPreviewHeaders } from '../../scripts/hosted-preview-policy.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
@@ -30,6 +31,7 @@ import { SIZES } from '../phone-ui/sheets/catalog.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const SCALE = 1.5;
+const PROJECT = 'gamen-mothership-staging';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const LABEL = { same: 'Same', close: 'Close', differs: 'Differs' };
 
@@ -38,9 +40,10 @@ export function parseArgs(argv) {
   const options = {
     build: value('--build'), out: value('--out'), findings: value('--findings'), stage: value('--stage'),
     only: value('--only')?.split(',').map(id => id.trim()).filter(Boolean) ?? null,
-    count: Number(value('--count') ?? 9), stageSheets: argv.includes('--stage-sheets'), list: argv.includes('--list'),
+    count: Number(value('--count') ?? 9), size: value('--size') ?? null, stageSheets: argv.includes('--stage-sheets'), list: argv.includes('--list'),
   };
   if (![7, 8, 9].includes(options.count)) throw new Error('--count is 7, 8 or 9');
+  if (argv.includes('--size') && !Object.hasOwn(SIZES, options.size)) throw new Error('Choose a known phone size: ' + Object.keys(SIZES).join(', '));
   return options;
 }
 
@@ -49,7 +52,8 @@ export function selectParts(options, parts = PARTS) {
   const known = new Set(parts.map(p => p.id));
   for (const id of options.only ?? []) if (!known.has(id)) throw new Error(`No part ${id}. --list shows them`);
   if (options.stage && !STAGES.some(s => s.id === options.stage)) throw new Error(`No stage ${options.stage}`);
-  return parts.filter(p => (!options.only || options.only.includes(p.id)) && (!options.stage || p.stage === options.stage));
+  const selected = parts.filter(p => (!options.only || options.only.includes(p.id)) && (!options.stage || p.stage === options.stage));
+  return options.size ? selected.map(part => ({ ...part, view: { ...part.view, size: options.size } })) : selected;
 }
 
 /** The pack's prototype address for a part, with the review frames' safe areas for its phone size. */
@@ -172,11 +176,12 @@ function git(args) {
 function serveFolder(folder) {
   const root = resolve(folder);
   const server = createServer(async (request, response) => {
+    applyHostedPreviewHeaders(response, PROJECT);
     try {
       const path = decodeURIComponent(new URL(request.url, 'http://x').pathname);
       const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
       if (!file.startsWith(root + sep) || !(await stat(file)).isFile()) throw new Error('not found');
-      response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+      response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
       response.end(await readFile(file));
     } catch {
       response.writeHead(404);
@@ -184,6 +189,24 @@ function serveFolder(folder) {
     }
   });
   return new Promise(done => server.listen(0, '127.0.0.1', () => done({ origin: `http://127.0.0.1:${server.address().port}`, close: () => new Promise(end => server.close(end)) })));
+}
+
+/** Check the headers Chromium received, including subresources, before accepting a native screenshot. */
+export function verifyNativeResponses(events, origin) {
+  const local = events.filter(({ response }) => response.url.startsWith(origin + '/'));
+  const document = local.find(event => event.type === 'Document');
+  if (!document || !local.some(event => event.type === 'Script')) throw new Error('Missing native document or script response');
+  const required = createHostedPreviewHeaders(PROJECT);
+  const observed = {};
+  for (const event of local) {
+    const { response } = event;
+    const headers = new Headers(response.headers);
+    for (const { key, value } of required) {
+      if (headers.get(key) !== value) throw new Error(`Hosting header ${key} differs on ${new URL(response.url).pathname}`);
+      if (event === document) observed[key] = headers.get(key);
+    }
+  }
+  return { documentUrl: document.response.url, verifiedResponses: local.length, headers: observed };
 }
 
 /** One tab that is a device of its own (own storage), with touch input, sized like the phone. */
@@ -214,6 +237,7 @@ async function openTab(browser, { width, height, scale }) {
   }
   return {
     send, evaluate, waitFor,
+    receivedPolicy: origin => verifyNativeResponses(own('Network.responseReceived').map(event => event.params), origin),
     async goto(url, ready) {
       await send('Page.navigate', { url });
       await waitFor(ready, `the page at ${url}`);
@@ -324,8 +348,9 @@ async function drawBuild(browser, part, origin, folder, count) {
     }
     await sleep(part.build.settle ?? 1800);
     for (const step of part.build.steps ?? []) await runStep(tab, step, log);
+    const policy = tab.receivedPolicy(origin);
     const size = await tab.capture(file);
-    return { address, steps: part.build.steps ?? [], image: `img/${part.id}-build.jpg`, ...size, log, problems: tab.problems() };
+    return { address, steps: part.build.steps ?? [], policy, image: `img/${part.id}-build.jpg`, ...size, log, problems: tab.problems() };
   } catch (error) {
     const size = await tab.capture(file).catch(() => null);
     return { address, steps: part.build.steps ?? [], image: size ? `img/${part.id}-build.jpg` : null, ...(size ?? {}), reason: 'Not drawn', error: error.message, controls: error.controls ?? [], log, problems: tab.problems() };
@@ -405,7 +430,7 @@ async function main() {
     await designServer.close();
     await buildServer.close();
   }
-  const failed = report.parts.filter(p => p.build.error || !p.pack.image);
+  const failed = report.parts.filter(p => p.build.error || p.build.problems?.length || !p.pack.image);
   console.log(`${report.parts.length} parts drawn into ${out}${failed.length ? `; ${failed.length} could not be drawn` : ''}`);
   if (failed.length) process.exitCode = 1;
 }

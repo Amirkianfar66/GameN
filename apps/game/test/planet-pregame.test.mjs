@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
+import {PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS,PLANET_ROOM_DRAWING_ART_VERSION} from '@mothership/contracts';
 import {createPlanetPregame,publicFilmRoster,PREGAME_ROLE_IDS} from '../dist/index.js';
 
 function memory(initial=null){let value=initial;return {load:()=>value,save:next=>{value=next},clear:()=>{value=null},get value(){return value}};}
@@ -86,8 +86,9 @@ test('flow3 boarding is the independent full10s interval and timed expiry never 
  const r=rig();r.update(timed(31000));assert.equal(r.controller.sample(),null);r.update({...boarding(),setupFlowVersion:3});assert.equal(r.controller.sample().kind,'boarding');r.advance(10000);assert.equal(r.controller.sample(),null);
 });
 
-test('saved 0.8 tuples keep both films and mixed or forged tuples keep neither',()=>{
- const supported=[historical,{...PLANET_PHONE_OFFER_PINS,assetManifestVersion:'design-0.8.0'},{...PLANET_BLACKOUT_PINS,assetManifestVersion:'design-0.8.0'}];
+test('registered pregame and Food tuples keep both films and mixed or forged tuples keep neither',()=>{
+ const supported=[historical,{...PLANET_PHONE_OFFER_PINS,assetManifestVersion:'design-0.8.0'},{...PLANET_BLACKOUT_PINS,assetManifestVersion:'design-0.8.0'},
+  food,{...food,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION}];
  for(const versions of supported){
   const r=rig();
   r.update({...timed(24000),versions});assert.equal(r.controller.sample()?.kind,'role');
@@ -99,7 +100,8 @@ test('saved 0.8 tuples keep both films and mixed or forged tuples keep neither',
   {...food,rulesetHash:historical.rulesetHash},
   {...historical,protocolVersion:2},
   {assetManifestVersion:historical.assetManifestVersion},
-  {...food,assetManifestVersion:'design-0.10.0'},
+  {...historical,assetManifestVersion:PLANET_ROOM_DRAWING_ART_VERSION},
+  {...food,assetManifestVersion:'design-0.10.1'},
  ]){
   const r=rig();
   r.update({...state(),versions});assert.equal(r.controller.sample(),null);

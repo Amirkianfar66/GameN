@@ -50,7 +50,7 @@ test('the bar: another player\'s turn, your turn, a phase, the pair, the Blackou
  const talk={id:'talk-1',actorSeatId:'seat-4',targetSeatId:'seat-1'};
  const pair=shellBar(model({phase:phase('HACK'),activeSeatId:null,talk}));
  assert.equal(pair.kind,'pair');assert.deepEqual(pair.pair.map(p=>p.name),['Crew 4','Crew 1']);assert.equal(pair.sub,'Private talk');assert.equal(checkBar(pair).pair.length,2);
- assert.equal(shellBar(model({phase:phase('HACK_DECLARE'),activeSeatId:null,talk})).sub,'Declare side');
+ assert.equal(shellBar(model({phase:phase('HACK_DECLARE'),activeSeatId:null,talk})).sub,'Private talk · declare');
  assert.equal(shellBar(model({phase:phase('HACK'),activeSeatId:null,talk,ownSeatId:'seat-6'})).kind,'phase');
  // Reconnecting: the phase bar the pack draws (sheet 45), naming the round this phone last saw.
  const stale=shellBar(model({connection:'stale',phase:null,round:null,board:null,identities:[]}),{lastRound:3});
@@ -260,8 +260,11 @@ test('the tabs: the view, the open tab and the round button\'s modes, usable onl
 test('the target bar and the chip, from this viewer\'s own action only',()=>{
  assert.equal(shellTarget(model()),null);
  const block=action('BLOCK_MOVE','targets',['seat-1','seat-5'],{label:'Block movement'});
- assert.ok(shellPicking(block));
- assert.deepEqual(shellTarget(model({action:block})),{icon:'block',title:'Block movement',sub:'Choose an offered character on the board.'});
+ assert.equal(shellPicking(block),false);
+ assert.equal(shellTarget(model({action:block})),null);
+ const scan=action('SCAN','targets',['seat-1','seat-5'],{label:'Scan'});
+ assert.equal(shellPicking(scan),true);
+ assert.equal(shellTarget(model({action:scan})).icon,'scan');
  // A move's room or position, and the Blackout's fixed position in the dark (sheet 30), are chosen on the scene too:
  // their bars are Actions' (release 3; planet-actions.test.mjs), from the viewer's room and the model's moveRooms.
  assert.deepEqual(shellTarget(model({moveRooms:['Room B'],action:action('MOVE','slots',['B5'],{label:'Move',prompt:'Choose an empty position in Room B.'})})),{icon:'move',title:'Move within Room B',sub:'Choose an empty position'});
@@ -273,15 +276,15 @@ test('the target bar and the chip, from this viewer\'s own action only',()=>{
  // At the check, the target bar gives way to the sheet.
  assert.equal(shellTarget(model({action:action('BLOCK_MOVE','confirm',[])})),null);
  // The chip: people offered in other rooms, counted on the public board; on the board, the same choice as a list.
- assert.deepEqual(shellChip(model({action:block}),{view:'room',room:'room-b'}),{id:'board',label:'Other rooms · 1',icon:'board',tone:'paper'});
- assert.equal(shellChip(model({action:action('BLOCK_MOVE','targets',['seat-5','seat-6'])}),{view:'room',room:'room-b'}),null);
- assert.deepEqual(shellChip(model({action:block}),{view:'board',room:'room-b'}),{id:'list',label:'List',icon:'players',tone:'paper'});
+ assert.deepEqual(shellChip(model({action:scan}),{view:'room',room:'room-b'}),{id:'board',label:'Other rooms · 1',icon:'board',tone:'paper'});
+ assert.equal(shellChip(model({action:action('SCAN','targets',['seat-5','seat-6'])}),{view:'room',room:'room-b'}),null);
+ assert.deepEqual(shellChip(model({action:scan}),{view:'board',room:'room-b'}),{id:'list',label:'List',icon:'players',tone:'paper'});
  assert.deepEqual(shellChip(model({moveRooms:['Room A','Room B'],action:action('MOVE','slots',['B5'])}),{view:'room',room:'room-b'}),{id:'move-board',label:'Other rooms on the Board',icon:'board',tone:'paper'});
  assert.equal(shellChip(model({moveRooms:['Room B'],action:action('MOVE','slots',['B5'])}),{view:'room',room:'room-b'}),null);
  assert.equal(shellChip(model({moveRooms:['Room A','Room B'],action:action('MOVE','slots',['B5'])}),{view:'board'}),null);
  assert.equal(shellChip(model({dark:true,action:action('SELECT_BLACKOUT_SLOT','slots',['A1'])}),{view:'room',room:'room-a'}),null);
  // Someone off the board is offered in the stage's own list (Off board), not counted in another room.
- assert.equal(shellChip(model({action:action('BLOCK_MOVE','targets',['seat-5','seat-9'])}),{view:'room',room:'room-b'}),null);
+ assert.equal(shellChip(model({action:action('SCAN','targets',['seat-5','seat-9'])}),{view:'room',room:'room-b'}),null);
 });
 
 test('banners: reconnecting, the phone\'s (busy while a receipt is checked); an eliminated player\'s own',()=>{
@@ -365,9 +368,9 @@ test('the sheet\'s frame for each open panel and action; the body stays the game
  assert.equal(shellSheet(model({phase:phase('CAPTAIN_ELECTION'),action:action('VOTE','targets',['seat-1'],{label:'Vote'})})).title,'Captain vote');
  assert.equal(shellSheet(model({action:action('VOTE','confirm',[],{label:'Vote',canConfirm:true})})).actions[0].label,'Vote');
  // Choosing on the scene shows no sheet, unless the board's List is open.
- const blocking=action('BLOCK_MOVE','targets',['seat-1'],{label:'Block movement'});
- assert.equal(shellSheet(model({action:blocking})),null);
- assert.deepEqual((({id,kind,title})=>({id,kind,title}))(shellSheet(model({action:blocking}),{listOpen:true})),{id:'target-list',kind:'target-list',title:'Block movement'});
+ const targeting=action('SCAN','targets',['seat-1'],{label:'Scan'});
+ assert.equal(shellSheet(model({action:targeting})),null);
+ assert.deepEqual((({id,kind,title})=>({id,kind,title}))(shellSheet(model({action:targeting}),{listOpen:true})),{id:'target-list',kind:'target-list',title:'Scan'});
 });
 
 test('concealed, and under the Food surface: the shell keeps its shape and drops this viewer\'s inputs',()=>{
@@ -376,7 +379,7 @@ test('concealed, and under the Food surface: the shell keeps its shape and drops
  assert.equal(shellStatus(model({concealed:true,connection:'stale'})),'concealed');
  assert.equal(shellStatus(model(),{food:{active:true,exclusive:false}}),'concealed');
  assert.equal(shellStatus(model(),{food:{active:false,exclusive:true}}),'concealed');
- const open=model({activeSeatId:'seat-4',canPass:true,promiseOfferCount:2,panel:'actions',action:action('BLOCK_MOVE','targets',['seat-1'])});
+ const open=model({activeSeatId:'seat-4',canPass:true,promiseOfferCount:2,panel:'actions',action:action('SCAN','targets',['seat-1'])});
  const live=shellInput(open,{view:'room',room:'room-b'});
  assert.ok(live.target&&live.tabs&&live.bar.promises.count===2);
  for(const food of [null,{active:true,exclusive:false},{active:true,exclusive:true}]){
@@ -423,7 +426,7 @@ test('every intent reaches the call the game already makes, and nothing after di
  handlers.onSheetBack('windows');handlers.onSheetClose('actions');handlers.onSheetClose('target-list');
  handlers.onLayout({stage:{width:390,height:653}});handlers.onFocusReturn({intent:'sheet-close',value:null});
  assert.deepEqual(calls,[['toggleView'],['openPanel','actions'],['openPanel','card'],['openPanel','panels'],['openPanel','promises'],['openPanel','card'],
-  ['begin','PASS_TURN'],['begin','VOTE'],['openPanel','actions'],
+  ['begin','PASS_TURN'],['openPanel','vote'],['openPanel','vote'],
   ['openPanel','promises'],['openPanel','settings'],['dismiss'],['showBoard'],['openList'],['reconnect'],
   ['confirm'],['dismiss'],['openPanel','panels'],['dismiss'],['closeList'],['layout',653],['focusReturn','sheet-close']]);
  // No intent sends a command by itself: Pass and Vote open the controller's own draft, which checks the offer.
@@ -634,9 +637,10 @@ test('a phase that closed under an open choice: the pack\'s toast once, told fro
  }
  assert.equal(phaseClosed({...open,matchId:'match-2'},next),null);assert.equal(phaseClosed({...open,ownSeatId:'seat-1'},next),null);
  assert.equal(phaseClosed(null,next),null);assert.equal(phaseClosed(open,null),null);assert.equal(phaseClosed(open,open),null);
- // One rule for every phase, the votes and the Blackout too. No phase says it closed by itself yet: #267's ballot will.
- assert.deepEqual(SHELL_CLOSES_ITSELF,[]);
- for(const kind of ['CAPTAIN_ELECTION','JAIL_VOTE','BLACKOUT','OFFICER_APPOINTMENT','NAV_OFFICER_CONFIRM','PRE_TURN']){
+ // The ballot shows its own closed state. Other phases still use the toast.
+ assert.deepEqual(SHELL_CLOSES_ITSELF,['JAIL_VOTE','CAPTAIN_ELECTION']);
+ for(const kind of SHELL_CLOSES_ITSELF)assert.equal(phaseClosed(model({phase:phase(kind),action:action('VOTE','targets',['seat-1'])}),model({phase:phase('ORDINARY_TURN')})),null);
+ for(const kind of ['BLACKOUT','OFFICER_APPOINTMENT','NAV_OFFICER_CONFIRM','PRE_TURN']){
   assert.deepEqual(phaseClosed(model({phase:phase(kind),action:action('VOTE','targets',['seat-1'])}),model({phase:phase('ORDINARY_TURN')})),{id:`p-${kind}`},kind);
  }
  // The toast: Designer's words and icon (phase-bars.mjs), under an id of its own, once for the phase.
