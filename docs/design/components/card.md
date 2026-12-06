@@ -203,7 +203,7 @@ Listed, not omitted:
 
 ## Checks run on this version
 
-**0.2.0 (6 December 2026), before its commit,** on the staged `c2e6d415`:
+**0.2.0 (6 December 2026),** on the staged `c2e6d415`: committed as `a8967392`, and recorded on `c42df972` (that commit with the Actions commit after it), with the source clean:
 - **`node design/tools/card-check.mjs`:** 40 of 40 captures, probe 13 of 13, agreement 6 of 6, under the production headers (SHA-256 `424e5dec…`).
   - **Captures:** every state but the larger-text ones at 390 × 844 and 430 × 932, the Standard text: the two standard iPhone sizes this playtest's review asks for (#390), otherwise the profile of #357. The larger-text states stay in the preview and are not captured.
   - **The nine new states** draw what their fixtures ask, word for word: the trio in seat order with its accessible name; the history's subs, pills and terms in both directions; "not proof" under an outcome only; the resources' amounts, periods and availability in and out of phase.
@@ -211,8 +211,8 @@ Listed, not omitted:
   - **The history's end:** the Hacker's outcomes are captured at rest and scrolled to the end (the Lead, 6 December 2026). At rest, the "not proof" line lies past the sheet's foot, under the tab bar: by 92 px at 390 × 844 and 4 px at 430 × 932. Scrolled to the end (122 px and 34 px), the last entry and the line are whole in the sheet's view, 30 px above the tab bar (the body's own bottom padding) and 11 px above its raised centre button, which rises 19 px over the bar.
   - **The probe's two new checks:** `history` (the trio in seat order with no role word and no control; the history in the order given; "No Promises." and nothing; dropped while concealed and for a new viewer) and `amounts` (the turn, the vote, and Frontend's reason in place of "Not available now").
   - **The agreement:** the six sheet-31 frames still agree, as in 0.1.1. The pack draws no history or trio portraits, so those stand on the captures and the probe.
-- **`packages/design-tokens/test/card.test.mjs`:** 11 of 12 before the commit, the twelfth being the record's clean-source check; with that one assertion lifted once, 12 of 12. New for 0.2.0: the trio's order, words and refusals; the history's checks, rows, words and refusals; the resources' forms, words and refusals; the history's privacy; and the words shared with the Promises sheet.
-- **The record** is taken again on the commit, with the source clean.
+- **`packages/design-tokens/test/card.test.mjs`:** 12 of 12 on the record. Before it, 11 of 12, the twelfth being the record's clean-source check; with that one assertion lifted once, 12 of 12. New for 0.2.0: the trio's order, words and refusals; the history's checks, rows, words and refusals; the resources' forms, words and refusals; the history's privacy; and the words shared with the Promises sheet.
+- **The record** (`review/check.json`): `sourceCommit` `c42df972`, `sourceClean` true.
 
 **0.1.1:**
 - **Tests:**

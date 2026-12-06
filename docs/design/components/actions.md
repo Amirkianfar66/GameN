@@ -439,7 +439,9 @@ For the Lead. Nothing here changes the agreed interface:
 
 ## Checks run on this version
 
-**0.3.0 (6 December 2026), before its commit,** on the staged `c2e6d415`: see the record's line below once it is taken on the commit.
+**0.3.0 (6 December 2026),** on the staged `c2e6d415`: committed as `c42df972` and recorded on it, with the source clean (`review/check.json`: `sourceCommit` `c42df972`, `sourceClean` true):
+- **`node design/tools/actions-check.mjs`:** 127 of 127 captures, probe 18 of 18, agreement 31 of 31, under the production headers (SHA-256 `424e5dec…`).
+- **`packages/design-tokens/test/actions.test.mjs`:** 11 of 11 on the record. Before it, 10 of 11, the eleventh being the record's clean-source check; with that one assertion lifted once, 11 of 11.
 - **New:** five states (`tiles-food`, `tiles-food-other`, `tiles-food-off`, `tiles-food-t3`, `tiles-supplier-food`) at 390 × 844 and 430 × 932; the probe's `food` check (the tap, the refusal and its words, the same element and focus as it opens and closes, none when not given, dropped while concealed and for a new viewer, and Supply's icon apart); and the unit test's Food Task test.
 - **The staged base, first:** 0.2.6's component files are unchanged there, but it runs them on `component-kit-0.9.0` and `phone-shell-0.3.6`, where 0.2.6 was recorded on kit 0.8.2 and shell 0.2.12 (`185bfa9d`). So, before any Food Task line:
   - the check tool's expectations are 0.2.6's own again (the base carries the tool's 0.2.5 copy, whose refusal and reload words predate 0.2.6's);
