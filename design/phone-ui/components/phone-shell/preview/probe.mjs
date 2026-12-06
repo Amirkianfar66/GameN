@@ -888,7 +888,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
           hidden: p?.getAttribute('aria-hidden') ?? null, icon: tab().querySelector('.ms-ps-tab-icon').dataset.icon.split(':')[0], drawnIcon: !!tab().querySelector('svg'),
           tile: !!tab().querySelector('.ms-ps-tab-pt[data-tile] > svg'),
           // The picture's foot is an icon's foot, it stays inside the bar, and the bar keeps the height it has without it.
-          labelLevel: Math.abs(lb.top - other.top), pictureLevel: r ? Math.abs(r.bottom - icon.bottom) : null, insideBar: r ? r.top >= bar.top : null, barHeight: bar.height,
+          labelLevel: Math.abs(lb.top - other.top), pictureLevel: r ? Math.abs((r.top + r.bottom) / 2 - (icon.top + icon.bottom) / 2) : null, /* 0.3.8: by their middles, a 32 px portrait beside 38 px drawings */ insideBar: r ? r.top >= bar.top : null, barHeight: bar.height,
           inside: lb.right <= s.root.getBoundingClientRect().right + 0.5 && lb.left >= s.root.getBoundingClientRect().left - 0.5,
           whole: label.scrollWidth <= label.clientWidth + 1, name: tab().getAttribute('aria-label'), words: label.textContent, expanded: tab().getAttribute('aria-expanded') };
       };
@@ -965,7 +965,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         order, rest, open, tapped, off, none, absent, unknown, noneOpen, sized, hud, concealed, shownAgain, givenAgain, newViewer, talk };
     });
 
-    await check('tiles: every game tab\'s icon is a painted tile in the portrait\'s frame and 32 px box, at the portrait\'s place, the same for every viewer; only the open tab has the amber ring and label; an unavailable tab fades to 38 %; the round button\'s icon is painted, grey when unavailable; with no person given the bar draws no portrait and the same tiles; the private talk keeps its line icons', async () => {
+    await check('tiles: every game tab\'s icon is the family\'s line drawing painted with no ground (0.3.8), 38 px, centred where the portrait is, the same for every viewer; only the open tab has the amber glow and label, and no ring; an unavailable tab is greyed with its label dimmed, not faded whole; the round button\'s icon is painted, grey when unavailable; with no person given the bar draws no portrait and the same tiles; the private talk keeps its line icons', async () => {
       const me = person(SELF);
       const game = (extra = {}) => ({ ...own().tabs, me, ...extra });
       const s = mount({ ...own(), tabs: game() });
@@ -980,7 +980,10 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         const after = pt ? getComputedStyle(pt, '::after') : null, label = t.querySelector('.ms-ps-tab-label');
         return { form: holder.dataset.icon, tile: !!pt?.hasAttribute('data-tile'), drawn: !!svg, hidden: pt?.getAttribute('aria-hidden') ?? null, box: r ? [r.width, r.height] : null, top: r ? r.top : null,
           viewBox: svg?.getAttribute('viewBox') ?? null, frame: svg?.querySelector('clipPath path')?.getAttribute('d') === TILE_FRAME_PATH,
-          ground: [...(svg?.querySelectorAll('radialGradient stop') ?? [])].map(n => n.getAttribute('stop-color')).join(),
+          ground: [...(svg?.querySelectorAll('radialGradient stop') ?? [])].map(n => n.getAttribute('stop-color')).join(), clips: svg?.querySelectorAll('clipPath').length ?? 0,
+          // 0.3.8: nothing is filled but a dot, so no icon is a plate; the open tab's glow and the unavailable tab's grey are the drawing's own filter.
+          lines: [...(svg?.querySelectorAll('path') ?? [])].every(n => n.getAttribute('fill') === 'none'), filter: svg ? getComputedStyle(svg).filter : null, paintOpacity: svg ? getComputedStyle(svg).opacity : null,
+          shadow: pt ? getComputedStyle(pt).boxShadow : null, mid: r ? r.top + r.height / 2 : null, labelOpacity: getComputedStyle(label).opacity,
           // The ring: none, or the colour of the inset shadow laid over the tile.
           ring: after && after.boxShadow !== 'none' ? /rgba?\([^)]+\)/.exec(after.boxShadow)?.[0] ?? 'other' : null,
           opacity: getComputedStyle(t).opacity, ink: getComputedStyle(label).color, words: label.textContent, line: !!t.querySelector('.ms-ps-ic'), drawing: svg ? drawing(svg) : null };
@@ -988,7 +991,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
       const KEYS = ['switch', 'actions', 'panels'];
       const all = () => Object.fromEntries(KEYS.map(key => [key, tile(key)]));
       const strip = t => ({ ...t, drawing: undefined });
-      const portrait = () => { const pt = tab('card').querySelector('.ms-ps-tab-pt:not([data-tile])'), r = pt?.getBoundingClientRect() ?? null; return r ? { box: [r.width, r.height], top: r.top } : null; };
+      const portrait = () => { const pt = tab('card').querySelector('.ms-ps-tab-pt:not([data-tile])'), r = pt?.getBoundingClientRect() ?? null; return r ? { box: [r.width, r.height], top: r.top, mid: r.top + r.height / 2 } : null; };
       const rest = all(), restPortrait = portrait();
       // Every drawing carries its own ids: none leans on another's gradient or clip.
       const ids = s.qa('.ms-ps-tabs svg [id]').map(n => n.id);
@@ -1023,16 +1026,15 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
       s.shell.update({ status: 'live', tabs: { variant: 'talk', me } });
       const talk = { tiles: s.qa('.ms-ps-tab-pt').length, buttons: s.qa('.ms-ps-talk button').length, line: s.qa('.ms-ps-talk .ms-k-btn-icon svg').length };
       s.shell.dispose();
-      const GROUND = '#F19E5A,#EE8B3A,#82522F';
-      const isTile = (t, icon) => t.tile && t.drawn && t.form === `${icon}:tile` && t.hidden === 'true' && t.box.join() === '32,32' && t.viewBox === '-64 -64 128 128' && t.frame && t.ground === GROUND && !t.line;
+      const isTile = (t, icon) => t.tile && t.drawn && t.form === `${icon}:tile` && t.hidden === 'true' && t.box.join() === '38,38' && t.viewBox === '-1.5 -1.5 27 27' && !t.frame && t.clips === 0 && t.ground === '' && t.lines && t.shadow === 'none' && !t.line;
       const same = (a, b) => KEYS.every(key => a[key].drawing === b[key].drawing);
       return { ok: isTile(rest.switch, 'board') && isTile(rest.actions, 'actions') && isTile(rest.panels, 'panels')
-        && restPortrait !== null && KEYS.every(key => Math.abs(rest[key].top - restPortrait.top) < 0.5 && rest[key].box.join() === restPortrait.box.join())
-        && KEYS.every(key => rest[key].ring === null && rest[key].opacity === '1' && rest[key].ink !== accent)
-        && new Set(ids).size === ids.length && ids.length >= 9
-        && openActions.actions.ring === accent && openActions.actions.ink === accent && openActions.switch.ring === null && openActions.panels.ring === null && openActions.panels.ink !== accent
-        && openPanels.panels.ring === accent && openPanels.panels.ink === accent && openPanels.actions.ring === null && same(rest, openActions) && same(rest, openPanels)
-        && off.opacity === '0.38' && isTile(off, 'actions') && off.ring === null
+        && restPortrait !== null && restPortrait.box.join() === '32,32' && KEYS.every(key => Math.abs(rest[key].mid - restPortrait.mid) < 0.5)
+        && KEYS.every(key => rest[key].ring === null && rest[key].opacity === '1' && rest[key].ink !== accent && rest[key].filter === 'none' && rest[key].labelOpacity === '1')
+        && new Set(ids).size === ids.length && ids.length >= 3
+        && openActions.actions.ring === null && /drop-shadow/.test(openActions.actions.filter) && openActions.actions.ink === accent && openActions.switch.filter === 'none' && openActions.panels.filter === 'none' && openActions.panels.ink !== accent
+        && openPanels.panels.ring === null && /drop-shadow/.test(openPanels.panels.filter) && openPanels.panels.ink === accent && openPanels.actions.filter === 'none' && same(rest, openActions) && same(rest, openPanels)
+        && off.opacity === '1' && isTile(off, 'actions') && off.ring === null && /grayscale\(1\)/.test(off.filter) && off.paintOpacity === '0.85' && off.labelOpacity === '0.75'
         && isTile(room, 'room') && room.words === 'Room'
         && heroReady.form === 'pass:painted' && heroReady.painted && heroReady.box.join() === '29,29' && heroReady.filter === 'none' && !heroReady.off
         && heroOff.form === 'pass:painted' && heroOff.off && /grayscale/.test(heroOff.filter)
@@ -1041,8 +1043,8 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         && same(rest, dark.tiles) && dark.portraits === 0 && isTile(dark.card, 'card')
         && concealed === 0 && talk.tiles === 0 && talk.buttons === 2 && talk.line === 2,
         accent, rest: Object.fromEntries(KEYS.map(key => [key, strip(rest[key])])), restPortrait, ids: ids.length,
-        openActions: Object.fromEntries(KEYS.map(key => [key, { ring: openActions[key].ring, ink: openActions[key].ink }])),
-        openPanels: Object.fromEntries(KEYS.map(key => [key, { ring: openPanels[key].ring, ink: openPanels[key].ink }])),
+        openActions: Object.fromEntries(KEYS.map(key => [key, { ring: openActions[key].ring, glow: openActions[key].filter, ink: openActions[key].ink }])),
+        openPanels: Object.fromEntries(KEYS.map(key => [key, { ring: openPanels[key].ring, glow: openPanels[key].filter, ink: openPanels[key].ink }])),
         off: strip(off), room: strip(room), heroReady, heroOff, heroVote, sameForAnotherViewer: same(rest, other), sameWithNoPerson: same(rest, dark.tiles),
         dark: { portraits: dark.portraits, card: strip(dark.card) }, concealed, talk };
     });

@@ -140,7 +140,7 @@ test('its words are the pack\'s: the hero, the tabs, the bar and the two banners
   assert.deepEqual(GAME_TABS, ['switch', 'actions', 'hero', 'panels', 'card'], 'the owner\'s tab order: Card last');
   assert.match(read('design/phone-ui/prototype/ui.mjs'), /tab\('card', 'card', 'Card'\),\s*tab\('panels', 'panels', 'Panels'\)/, 'the pack draws Card before Panels');
   assert.deepEqual(TALK_BUTTONS, ['promises', 'my-card']);
-  assert.equal(PHONE_SHELL_VERSION, 'phone-shell-0.3.7');
+  assert.equal(PHONE_SHELL_VERSION, 'phone-shell-0.3.8');
   assert.ok(TOAST_MS > 0);
 });
 
@@ -489,4 +489,16 @@ test('a banner\'s words are balanced over their lines, so no word is left alone 
   // The words themselves are sheet 45's still: new words are the owner's to decide.
   const source = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.mjs'), 'utf8');
   assert.match(source, /RECONNECTING = Object\.freeze\(\{ title: 'Connection lost', sub: 'Controls return when the match is current', action: 'Retry' \}\)/);
+});
+
+// 0.3.8: the owner, 29 November 2026, "Without tiles background".
+test('the bottom bar\'s icons are painted with no ground; open glows, not now is greyed with a readable label (0.3.8)', () => {
+  const css = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.css'), 'utf8');
+  const source = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.mjs'), 'utf8');
+  assert.match(source, /node\.append\(painted\(iconPaintedSvg\(name, \{ className: 'ms-ps-tile', open: true \}\)\)\);/);
+  assert.doesNotMatch(source, /iconTileSvg/, 'no tile is drawn in the bar');
+  assert.match(css, /\.ms-ps-tab-pt\[data-tile\] \{ width: 38px; height: 38px; margin: -9px 0 -3px; border-radius: 0; \}/);
+  assert.match(css, /\.ms-ps-tab\[aria-expanded="true"\] \.ms-ps-tab-pt\[data-tile\] > svg \{ filter: drop-shadow\(0 0 3px var\(--ms-ps-accent\)\); \}/);
+  assert.match(css, /\.ms-ps-tab\[data-off\] \.ms-ps-tab-pt\[data-tile\] > svg \{ filter: grayscale\(1\) brightness\(1\.25\); opacity: 0\.85; \}/);
+  assert.match(css, /> :not\(:has\(\.ms-ps-tab-pt\)\):not\(\.ms-ps-tab-pt\) \{ opacity: 0\.75; \}/, 'the dimmed label stands above 4.5 : 1');
 });

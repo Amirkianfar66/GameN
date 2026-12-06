@@ -48,11 +48,11 @@
 // sheet's controls.
 
 import { crewPortraitVariable } from '../../../../apps/game/hosted/crew-runtime.mjs';
-import { iconPaintedSvg, iconTileSvg } from '../icon-paint.mjs';
+import { iconPaintedSvg } from '../icon-paint.mjs';
 import { iconSvg } from '../icons.mjs';
 import { createControlPolicy, createKit, followTextSize } from '../kit/kit.mjs';
 
-export const PHONE_SHELL_VERSION = 'phone-shell-0.3.7';
+export const PHONE_SHELL_VERSION = 'phone-shell-0.3.8';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const KINDS = Object.freeze(['turn', 'phase', 'pair']);
 const HERO_MODES = Object.freeze(['pass', 'vote', 'voted']);
@@ -310,7 +310,7 @@ export function mountPhoneShell(host, input = {}, handlers = {}) {
     const key = `${name}:tile`;
     if (holder.dataset.icon === key) return;
     const node = el('span', 'ms-ps-tab-pt', { 'aria-hidden': 'true', 'data-tile': '' });
-    node.append(painted(iconPaintedSvg(name, { className: 'ms-ps-tile', open: true }))); // DRAFT, not approved: the tab's icon painted with no ground, as the panels' icons are
+    node.append(painted(iconPaintedSvg(name, { className: 'ms-ps-tile', open: true }))); // 0.3.8: the tab's icon painted with no ground, as the panels' icons are
     holder.replaceChildren(node);
     holder.dataset.icon = key;
   };
