@@ -318,15 +318,14 @@ export function createPlanetSession(connection:PlanetServiceConnection,ports:Pla
    }
    flight=readFlight;
   }
-  // The host releases a physical contact before it conceals the surface. Send the
-  // exact UP on the still-open socket before concealment tears down its scope.
-  let release:Promise<unknown>|null=null;
-  if(pushed&&input.operation==='foodCommand'&&input.request.command.type==='TASK_PRESS'&&
-   input.request.command.input.kind==='HOLD'&&input.request.command.input.edge==='UP'){
-   try{release=connection.request(input);}catch{return null;}
+  // Dispatch each saved operator input on the open socket in the input handler.
+  // This also puts the final UP on the wire before the host conceals the surface.
+  let taskPress:Promise<unknown>|null=null;
+  if(pushed&&input.operation==='foodCommand'&&input.request.command.type==='TASK_PRESS'){
+   try{taskPress=connection.request(input);}catch{return null;}
   }
   const raw=scoped&&input.operation==='foodHeartbeat'?await foodPresenceRequest(input):
-   await bounded(()=>release??(flight?flight.promise:scoped&&input.operation==='foodReceipt'?foodReceiptRequest(input):connection.request(input)));
+   await bounded(()=>taskPress??(flight?flight.promise:scoped&&input.operation==='foodReceipt'?foodReceiptRequest(input):connection.request(input)));
   if(disposed||!auth())return null;
   if(flight&&!matchesReadScope(flight))return null;
   const result=readPlanetServiceAnswer(raw);

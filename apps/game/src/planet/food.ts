@@ -211,8 +211,11 @@ export function createFoodTaskController(transport:FoodTaskTransport,ports:FoodT
  }
  async function send(e:Entry){
   if(!auth()||e.request===null)return;
-  e.status='sending';announce(e,'sending');emit();
-  const answer=await bounded(()=>transport.command(structuredClone(e.request!)));
+  e.status='sending';announce(e,'sending');
+  // The original has already been saved. Start transport before notifying the UI.
+  const pending=bounded(()=>transport.command(structuredClone(e.request!)));
+  emit();
+  const answer=await pending;
   if(!auth()||!entries.includes(e))return;
   if(!answer||!Number.isFinite(answer.serverTimeMs)){e.status='unknown';announce(e,'unknown');save();emit();return;}
   settle(e,answer.receipt,answer.serverTimeMs);

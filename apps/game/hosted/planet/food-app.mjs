@@ -2,23 +2,27 @@ import {createFoodTaskController,readPlanetView,readPlanetFood} from '@mothershi
 import {foodPackageCount,foodPackagesText} from '@mothership/presentation';
 import {mountFoodRenderer} from './food-render.mjs';
 import {createFoodUi} from './food-ui.mjs';
+import {createFoodTiming} from './food-timing.mjs';
 
 /** Bind both Food surfaces to the existing session feed, never a second poller. */
 export function mountFoodApp(root,{session,game,transport,binding,ports,recovery,assets,preferences,renderer,musicControl}){
- const controller=createFoodTaskController(session.foodTransport(),{...ports,recovery},{binding,readClock:()=>transport.readClock?.()??{status:'unsynced'}});
+ const readClock=()=>transport.readClock?.()??{status:'unsynced'};
+ const timing=createFoodTiming(root.ownerDocument.defaultView,readClock),wire=session.foodTransport();
+ const controller=createFoodTaskController(timing?timing.transport(wire):wire,{...ports,recovery},{binding,readClock});
  let identities=transport.identities?.()??[],view=null,disposed=false;
  const foodRoot=root.ownerDocument.createElement('div');root.append(foodRoot);
- view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,
+ view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,timing,
   navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
  const stop=transport.listen({matchId:binding.matchId,seatId:binding.seatId},{snapshot:s=>{
   const ordinary=readPlanetView(s.value,binding.matchId,binding.seatId),food=ordinary&&readPlanetFood(s,ordinary,binding.seatId);
-  if(!ordinary||!food?.playerView){controller.disconnect('authorization');return;}
+  if(!ordinary||!food?.playerView){timing?.view(null);controller.disconnect('authorization');return;}
   identities=transport.identities?.()??identities;
+  timing?.view(s.fresh?food.playerView.participantTask:null);
   if(controller.observe(food.playerView,{matchId:ordinary.matchId,versions:food.playerView.versions,phaseId:ordinary.phase.id,round:ordinary.round,serverNowMs:food.serverTimeMs},s.fresh)){
    if(controller.getModel().canCheck)void controller.checkReceipts();
   }
- },error:kind=>controller.disconnect(kind??'network')});
- return {controller,recovery,setVisible(value){if(!value)view?.release();controller.setVisible(value);},
+ },error:kind=>{timing?.view(null);controller.disconnect(kind??'network');}});
+ return {controller,recovery,setVisible(value){if(!value){view?.release();timing?.view(null);}controller.setVisible(value);},
   openTasks(){view?.openTasks();},refresh(){view?.refresh();},
   detach(){view?.dispose();view=null;foodRoot.remove();},
   dispose(){if(disposed)return;disposed=true;view?.dispose();view=null;stop();controller.dispose();foodRoot.remove();}};

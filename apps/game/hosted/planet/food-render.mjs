@@ -4,7 +4,7 @@ import {foodPackageCount,foodPackagesText} from '@mothership/presentation';
 import {crewPortraitVariable} from '../crew-runtime.mjs';
 import {createFoodUi} from './food-ui.mjs';
 import {foodDisplay,foodControlSub} from './food-display.mjs';
-import {foodSceneSvg} from './food-scene.mjs';
+import {mountFoodScene} from './food-scene.mjs';
 import {foodPoseAt,FOOD_CUES} from './food-pose.mjs';
 import {TAGS,BOXES,VIEW} from './food-geometry.mjs';
 import {withFoodGauge} from './food-gauge.mjs';
@@ -15,7 +15,7 @@ import './food-host.css';
 
 /** The native Food surface. It consumes one own-seat controller, public identity
  * and the same-response ordinary board. No review navigation or Task simulator. */
-export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},musicControl=null,exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
+export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},musicControl=null,timing=null,exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0})}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const ui=createFoodUi(document,{portrait:(character,{size=36,alt=''})=>{
   const node=document.createElement('span');node.className='pt food-portrait';node.style.width=`${size}px`;node.style.height=`${size}px`;
@@ -31,7 +31,9 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
  let closedRequests=new Set(),activeRequest=null,lastFoodStock=null,stockToast=null,stockToastIcon='supply',hadTask=null;
  let lastFlowKey=null,feedbackSeen=null,feedbackShownAt=null,lastStepId=undefined;
  const panelKeys=new Set();
- const hold=createFoodHoldInput({down:()=>controller.holdDown(),up:()=>controller.holdUp(),held:()=>controller.getModel().physicalHolding||controller.getModel().needsContactOff});
+ const intent=(name,run)=>timing?timing.intent(name,run):run();
+ const hold=createFoodHoldInput({down:()=>intent('HOLD_DOWN',()=>controller.holdDown()),up:()=>intent('HOLD_UP',()=>controller.holdUp()),held:()=>controller.getModel().physicalHolding||controller.getModel().needsContactOff});
+ const pressPanel=act=>{const input=({release:'PANEL_RELEASE',lock:'PANEL_LOCK',key:'KEY'})[act];return intent(input,()=>controller.press(input));};
  const put=(node,text)=>{if(node.textContent!==String(text))node.textContent=String(text);};
  const attr=(node,key,value)=>{if(value===null||value===false||value===undefined)node.removeAttribute(key);else node.setAttribute(key,value===true?'':String(value));};
  function replace(parent,...nodes){const focus=document.activeElement?.id;parent.replaceChildren(...nodes.flat().filter(Boolean));if(focus)parent.querySelector(`#${win.CSS.escape(focus)}`)?.focus({preventScroll:true});}
@@ -64,7 +66,8 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   const controls=h('div.fs-controls',{role:'group','aria-label':`${task.selfControl==='WINCH'?'Winch':'Panel'} controls`});
   const role=h('div.fs-role'),instrument=h('div.food-instrument'),dock=h('div.fs-dock',instrument,controls),panel=h('section.fs-panel',{'aria-label':'Your controls'},role,hint,dock);
   const body=h('div.fs-screen',view,panel),cards=h('div.food-cards'),notices=h('div.food-notices');frame.append(body,cards,notices);
-  taskNodes={art,view,role,hint,hintIcon,hintText,controls,instrument,body,cards,notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null,musicSlot:musicControl?h('span.ms-kit'):null};
+  taskNodes={art,view,role,hint,hintIcon,hintText,controls,instrument,body,cards,notices,buttons:new Map(),cardKey:null,roleKey:null,instrumentKey:null,
+   paint:mountFoodScene(art,{assets,crop:VIEW}),tagsKey:null,tagSize:null,musicSlot:musicControl?h('span.ms-kit'):null};
  }
  function control(b,v){
   const id=b.act==='release'||b.act==='lock'?'food-panel-main':`food-control-${b.act}`;
@@ -84,12 +87,13 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   for(const [key,value]of Object.entries({'data-next':enabled&&b.next,'data-hazard':enabled&&b.hazard,'data-key':b.act==='key'&&!b.turned,'data-turned':b.turned,'data-holding':b.act==='hold'&&b.holding,'data-pressed':pressed,'data-pending':b.act==='hold'&&b.pending,'data-sending':sending}))attr(node,key,value?true:null);
   attr(node,'data-zone',b.act==='hold'&&b.holding?b.zone:null);return id;
  }
+ const meterPosition=x=>Math.max(0,Math.min(1,(x-3.2)/3))*100;
  function instrument(v){
   if(v.crate.state==='landed'||v.phase==='ended')return null;
   if(v.role==='panel')return h('div.fs-strip',{'aria-hidden':'true','data-locked':v.panel.locked?'':null},
    ...Array.from({length:7},(_,s)=>h('span',{'data-goal':s===v.goal?'':null,'data-cut':s===6?'':null,'data-you':s===4?'':null,'data-at':v.panel.locked&&v.panel.stop===s?'':null,'data-now':!v.panel.locked&&v.panel.stop===s?'':null},s===4?ic('self',{filled:true}):h('b',String(s+1)))),
    h('i.fs-marker',{style:{left:`${(v.panel.at+.5)/7*100}%`}}));
-  const f=x=>Math.max(0,Math.min(1,(x-3.2)/3))*100,band=(centre,half)=>({left:`${f(centre-half)}%`,width:`${f(centre+half)-f(centre-half)}%`});
+  const f=meterPosition,band=(centre,half)=>({left:`${f(centre-half)}%`,width:`${f(centre+half)-f(centre-half)}%`});
   return h('div.fs-meter-wrap',{'aria-hidden':'true'},h('div.fs-meter',{'data-live':v.crate.state==='hanging'&&v.crate.holder==='winch'&&v.panel.locked?'':null},
    h('span.fs-zone',{'data-zone':'console',style:band(4,.42)}),h('span.fs-zone',{'data-zone':'platform',style:band(5,.3)}),h('i.fs-crate',{style:{left:`${f(v.crate.x)}%`},'data-out':v.crate.x<3.2||v.crate.x>6.2?'':null})),
    h('p.fs-legend',h('span',{'data-zone':'console'}),`Over ${name(v.task.panelSeatId)}`,h('span',{'data-zone':'platform'}),'Over the platform'));
@@ -113,6 +117,37 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   }else return null;
   return {key:JSON.stringify([title,stamp,body.map(n=>n.textContent)]),node:h('section.fs-card',{role:'alertdialog','aria-label':title,style:{top:'calc(var(--top) + 24px)',maxHeight:'calc(100% - var(--top) - 36px)'}},h('span.stamp.fs-stamp',{'data-tone':tone},stamp),h('h2',title),body)};
  }
+ function updateInstrument(nodes,v){
+  const visible=v.crate.state!=='landed'&&v.phase!=='ended';
+  const key=visible?JSON.stringify([v.role,v.goal,v.panel.locked,v.panel.stop,v.crate.state,v.crate.holder,name(v.task.panelSeatId)]):'hidden';
+  if(key!==nodes.instrumentKey){
+   replace(nodes.instrument,instrument(v));nodes.instrumentKey=key;
+   nodes.marker=nodes.instrument.querySelector('.fs-marker,.fs-crate');
+  }
+  if(!nodes.marker)return;
+  const panel=v.role==='panel',left=panel?(v.panel.at+.5)/7*100:meterPosition(v.crate.x);
+  if(left!==nodes.markerLeft){nodes.marker.style.left=`${left}%`;nodes.markerLeft=left;}
+  const outside=v.crate.x<3.2||v.crate.x>6.2;
+  if(!panel&&nodes.marker.hasAttribute('data-out')!==outside)attr(nodes.marker,'data-out',outside);
+ }
+ function updateTags(nodes,v){
+  const people=['winch','panel'].map(role=>{
+   const who=person(role==='winch'?v.task.winchSeatId:v.task.panelSeatId);
+   return {role,who,status:v.task.people.find(p=>p.seatId===who.seatId)};
+  });
+  const key=JSON.stringify([v.role,...people.map(({who,status})=>[who.seat,who.name,status.alive,status.online])]);
+  if(nodes.tagsKey!==key){
+   nodes.tagsKey=key;nodes.tagSize=null;
+   for(const tag of nodes.art.querySelectorAll('.tag'))tag.remove();
+   for(const {role,who,status} of people){
+    const [tx,ty]=TAGS[role],x=role==='winch'?BOXES.cab[0]+BOXES.cab[2]-6:tx;
+    nodes.art.append(h('span.tag',{'data-self':role===v.role?'':null,'data-anchor':role==='winch'?'end':null,style:{left:`${(x-VIEW[0])/VIEW[2]*100}%`,top:`min(${(ty-14-VIEW[1])/VIEW[3]*100}%, calc(100% - 30px))`}},
+     h('b.num',String(who.seat)),h('span',role===v.role?'You':who.name),!status.alive?h('span.status','· Out'):role!==v.role&&!status.online?h('span.status','· Offline'):null));
+   }
+  }
+  const size=`${nodes.view.clientWidth}x${nodes.view.clientHeight}/${nodes.art.clientWidth}x${nodes.art.clientHeight}`;
+  if(size!==nodes.tagSize){fitFoodTags(nodes.art,nodes.view);nodes.tagSize=size;}
+ }
  function updateTask(v,now,reduced){
   if(taskId!==v.task.taskId||!taskNodes)taskSkeleton(v.task);frame.dataset.screen='food-task';updateHeader(v,now);
   const nodes=taskNodes,top=frame.querySelector('.tb').offsetHeight;nodes.body.style.top=`${top}px`;nodes.view.style.flexBasis=`${Math.round(frame.clientWidth*VIEW[3]/VIEW[2])}px`;
@@ -122,13 +157,10 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   nodes.controls.dataset.role=v.role;attr(nodes.controls,'data-landed',v.crate.state==='landed'?'':null);
   put(nodes.hintText,v.hint.text);if(nodes.hint.dataset.icon!==v.hint.icon){const icon=ic(v.hint.icon,{filled:true});nodes.hintIcon.replaceWith(icon);nodes.hintIcon=icon;nodes.hint.dataset.icon=v.hint.icon;}nodes.hint.dataset.tone=v.hint.tone;
   const liveIds=new Set(v.buttons.map(b=>control(b,v)));for(const [id,node]of nodes.buttons)node.hidden=!liveIds.has(id);
-  replace(nodes.instrument,instrument(v));
-  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=h('span',{html:foodSceneSvg(pose,{assets,characters:{winch:person(v.task.winchSeatId).character,panel:person(v.task.panelSeatId).character},prefix:'food-native'})});
-  replace(nodes.art,...art.childNodes);attr(nodes.view,'data-dim',pose.dim>.5?'':null);
-  for(const role of ['winch','panel']){const seatId=role==='winch'?v.task.winchSeatId:v.task.panelSeatId,who=person(seatId),status=v.task.people.find(x=>x.seatId===seatId),[tx,ty]=TAGS[role],x=role==='winch'?BOXES.cab[0]+BOXES.cab[2]-6:tx;
-   nodes.art.append(h('span.tag',{'data-self':role===v.role?'':null,'data-anchor':role==='winch'?'end':null,style:{left:`${(x-VIEW[0])/VIEW[2]*100}%`,top:`min(${(ty-14-VIEW[1])/VIEW[3]*100}%, calc(100% - 30px))`}},
-    h('b.num',String(who.seat)),h('span',role===v.role?'You':who.name),!status.alive?h('span.status','· Out'):role!==v.role&&!status.online?h('span.status','· Offline'):null));}
-  fitFoodTags(nodes.art,nodes.view);
+  updateInstrument(nodes,v);
+  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide});
+  nodes.paint(pose,{winch:person(v.task.winchSeatId).character,panel:person(v.task.panelSeatId).character});
+  attr(nodes.view,'data-dim',pose.dim>.5?'':null);updateTags(nodes,v);
   const panelDescription=v.panel.locked?`The panel is locked at stop ${v.panel.stop+1}.`:`The panel is clicking along the rail, now at stop ${v.panel.stop+1}.`;
   nodes.view.setAttribute('aria-label',`The Supply Room. ${panelDescription} ${v.crate.state==='intake'?'A crate waits in the intake.':v.crate.state==='landed'?'The crate is on the platform.':v.crate.state==='sent'?'The crate has gone down.':`${v.crate.holder==='winch'?'The Winch':'The brake'} holds the crate up, now over stop ${Math.round(v.crate.x)+1}.`}${v.broken?` ${v.broken} crates have broken.`:''}${v.warnings.length?' Warning shown.':''}`);
   const card=taskCard(v,now),cardChanged=(card?.key??null)!==nodes.cardKey;
@@ -147,7 +179,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
    if(f.status==='rejected'&&!f.recovered)notices.push(banner({icon:'info',title:`Your ${f.name} was not done`,sub:'The crane had moved on.'}));
    if(f.recovered&&feedbackShownAt!==null&&now-feedbackShownAt<1500&&['accepted','rejected'].includes(f.status))notices.push(toast(`Your ${f.name} ${f.status==='accepted'?'went through':'did not go through'}.`,f.status==='accepted'?'check':'info'));
   }
-  replace(nodes.notices,notices.length?h('div.fs-banner',{style:{top:`${top+12}px`}},notices):null);
+  if(notices.length||nodes.notices.firstChild)replace(nodes.notices,notices.length?h('div.fs-banner',{style:{top:`${top+12}px`}},notices):null);
  }
 
  // Outside-Task sheets are built only on a changed state, preserving focused rows
@@ -203,21 +235,21 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   if(node.dataset.act==='hold'){
    if(node.getAttribute('aria-disabled')==='true'&&!controller.getModel().physicalHolding&&!controller.getModel().needsContactOff)return;
    e.preventDefault();hold.pointerDown(e.pointerId);try{node.setPointerCapture(e.pointerId);}catch{}
-  }else if(node.getAttribute('aria-disabled')!=='true'){e.preventDefault();void controller.press(({release:'PANEL_RELEASE',lock:'PANEL_LOCK',key:'KEY'})[node.dataset.act]);}
+  }else if(node.getAttribute('aria-disabled')!=='true'){e.preventDefault();void pressPanel(node.dataset.act);}
  }
  const pointerUp=e=>hold.pointerUp(e.pointerId);
  function keyDown(e){
   if(e.key==='Escape'){if(screen!==null){e.preventDefault();e.stopPropagation();close();}else if(taskNodes||model.view?.invitation){e.preventDefault();e.stopPropagation();}return;}
   const node=e.target.closest?.('.fs-ctl');if(!node||![' ','Enter'].includes(e.key))return;e.preventDefault();
   if(node.dataset.act==='hold'){if(node.getAttribute('aria-disabled')!=='true'||controller.getModel().physicalHolding||controller.getModel().needsContactOff)hold.keyDown(e.key,e.repeat);}
-  else if(!e.repeat&&!panelKeys.has(e.key)&&node.getAttribute('aria-disabled')!=='true'){panelKeys.add(e.key);void controller.press(({release:'PANEL_RELEASE',lock:'PANEL_LOCK',key:'KEY'})[node.dataset.act]);}
+  else if(!e.repeat&&!panelKeys.has(e.key)&&node.getAttribute('aria-disabled')!=='true'){panelKeys.add(e.key);void pressPanel(node.dataset.act);}
  }
  const keyUp=e=>{hold.keyUp(e.key);panelKeys.delete(e.key);};
  function activate(e){
   const node=e.target.closest?.('button');if(!node)return;
   if(node.classList.contains('fs-ctl')){if(e.detail!==0)return;e.preventDefault();if(node.dataset.act==='hold'){
    if(node.getAttribute('aria-disabled')!=='true'||controller.getModel().physicalHolding||controller.getModel().needsContactOff)hold.assistiveClick();
-  }else if(node.getAttribute('aria-disabled')!=='true')void controller.press(({release:'PANEL_RELEASE',lock:'PANEL_LOCK',key:'KEY'})[node.dataset.act]);return;}
+  }else if(node.getAttribute('aria-disabled')!=='true')void pressPanel(node.dataset.act);return;}
   if(node.getAttribute('aria-disabled')==='true')return;
   const action=node.dataset.food??node.dataset.go;
   if(node.dataset.partner){selected=node.dataset.partner;lastStructure=null;render();return;}
@@ -235,18 +267,36 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
  const blur=event=>{if(event?.target!==win)return;release();controller.setVisible(false);};
  const visibility=()=>{if(document.visibilityState==='hidden'){release();controller.setVisible(false);}else resume();};
  const resume=()=>controller.setVisible(document.visibilityState!=='hidden');
- const preferencesChanged=()=>{lastStructure=null;lastHeader=null;render();};
+ const preferencesChanged=()=>{lastStructure=null;lastHeader=null;if(taskNodes)taskNodes.tagSize=null;render();};
  frame.addEventListener('pointerdown',pointerDown);frame.addEventListener('keydown',keyDown);frame.addEventListener('click',activate);
  win.addEventListener('pointerup',pointerUp,true);win.addEventListener('pointercancel',pointerUp,true);win.addEventListener('keyup',keyUp,true);
  win.addEventListener('blur',blur,true);win.addEventListener('focus',resume);document.addEventListener('visibilitychange',visibility,true);document.addEventListener('mothership:preferences-change',preferencesChanged);
- const unsubscribe=controller.subscribe(render),unart=assets?.subscribe?.(()=>{if(taskNodes)taskNodes.artKey=null;render();});
- function tick(stamp){if(disposed)return;raf=win.requestAnimationFrame(tick);if(stamp-lastFrame<1000/60)return;lastFrame=stamp;if(document.visibilityState!=='hidden')render();}
+ document.fonts?.addEventListener('loadingdone',preferencesChanged);
+ const unsubscribe=controller.subscribe(next=>{
+  // Apply pressed/busy/disabled feedback immediately. The next frame paints
+  // motion; authoritative view changes and privacy/disconnects still render now.
+  if(taskNodes&&!frame.hidden&&next.visible&&next.fresh&&next.view===model.view&&next.clock.status==='synced'
+   &&next.clock.serverNowMs<next.view?.participantTask?.returnsAt&&next.feedback?.status==='sending'){
+   model=next;
+   const v=foodDisplay(next,next.clock.serverNowMs,{reduced:!!preferences().reduced,names:name});
+   for(const b of v.buttons)control(b,v);
+   return;
+  }
+  render();
+ }),unart=assets?.subscribe?.(render);
+ function tick(stamp){
+  if(disposed)return;raf=win.requestAnimationFrame(tick);
+  if(document.visibilityState==='hidden')return;
+  if(stamp-lastFrame>=1000/60){lastFrame=stamp;render();}
+  const task=model.view?.participantTask;
+  if(timing&&taskNodes&&task&&!frame.hidden)timing.frame(task,taskNodes);
+ }
  raf=win.requestAnimationFrame(tick);
  return {openTasks(){screen='tasks';lastStructure=null;render();},close,refresh:render,release,
   dispose(){if(disposed)return;release();disposed=true;if(raf!==null)win.cancelAnimationFrame(raf);unsubscribe();unart?.();hold.dispose();
    frame.removeEventListener('pointerdown',pointerDown);frame.removeEventListener('keydown',keyDown);frame.removeEventListener('click',activate);
    win.removeEventListener('pointerup',pointerUp,true);win.removeEventListener('pointercancel',pointerUp,true);win.removeEventListener('keyup',keyUp,true);
-   win.removeEventListener('blur',blur,true);win.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',visibility,true);document.removeEventListener('mothership:preferences-change',preferencesChanged);frame.remove();exclusive(false);surface({active:false,exclusive:false,top:null,bottom:null});}};
+   win.removeEventListener('blur',blur,true);win.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',visibility,true);document.removeEventListener('mothership:preferences-change',preferencesChanged);document.fonts?.removeEventListener('loadingdone',preferencesChanged);frame.remove();exclusive(false);surface({active:false,exclusive:false,top:null,bottom:null});}};
 }
 
 function buildFoodFlow({ui,h,model,person,name,room,screen,selected,closedRequests,activeRequest,setActive,actButton,locationOf,top,tight}){
