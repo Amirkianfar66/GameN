@@ -43,15 +43,16 @@ function cardPart(model, own, common, {cardView, cardHidden, successorArt}) {
     knowledge:capture && !hasOtherKnowledge ? null : knowledge ?? null,resources:lines,
     card:{role:role.name, team:role.faction, facts:[], character:person.character,
       device:role.device ?? (role.name === 'Engineer' && successorArt ? 'engineer' : null), art:'ok'}};
-  if (Object.hasOwn(CARD_SHEET_DEFAULTS, 'promiseHistory') && own.promises) {
-    if (cardView === 'knowledge' && !cardHidden) {
-      input.promiseHistory = cardPromiseHistory(model);
+  if (Object.hasOwn(CARD_SHEET_DEFAULTS, 'promises')) {
+    // Replace both private inputs on every view switch, including Hide and a missing own-seat ledger.
+    const showKnowledge = cardView === 'knowledge' && !cardHidden;
+    if (!showKnowledge) input.knowledge = null;
+    input.promises = showKnowledge && own.promises ? cardPromiseHistory(model) : null;
+    if (showKnowledge && own.promises) {
       const trio = cardTrio(model);
-      if (trio) input.knowledge = {...input.knowledge, insiderTrio:trio};
-    } else {
-      input.promiseHistory = [];
+      if (trio) input.knowledge = {...input.knowledge, trio};
     }
-    if (cardView === 'resources' && !cardHidden) input.resources = cardResourceDetails(model) ?? lines;
+    input.resources = cardView === 'resources' && !cardHidden ? cardResourceDetails(model) ?? lines : null;
   }
   return sheet(model, 'card', input, cardSheet(input));
 }

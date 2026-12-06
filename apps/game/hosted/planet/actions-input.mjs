@@ -371,7 +371,7 @@ export function actionsPart(model,{frame=null,flow=null,reducedMotion=false,food
  const common={viewer:model.ownSeatId??null,status:actionsStatus(model),interactive:true,reducedMotion:!!reducedMotion,versions:model.versions??null};
  const action=model.action;
  switch(frame.kind){
-  case 'actions':return {name:'tiles',key:'tiles',input:{...common,turn:!model.dark&&!!model.ownSeatId&&model.activeSeatId===model.ownSeatId?'own':'other',round:Number.isSafeInteger(model.round)?model.round:null,tiles:actionsTiles(model),note:null,...(foodTask?{foodTask}:{})}};
+  case 'actions':return {name:'tiles',key:'tiles',input:{...common,turn:!model.dark&&!!model.ownSeatId&&model.activeSeatId===model.ownSeatId?'own':'other',round:Number.isSafeInteger(model.round)?model.round:null,tiles:actionsTiles(model),note:null,...(supportsFoodTaskTile?{foodTask}:{})}};
   case 'action-list':return action?{name:'list',key:`list:${action.type}`,input:{...common,type:action.type,groups:actionsListGroups(model),picked:action.selected.filter(isSeat)}}:null;
   case 'action-check':{
    // A refused Register (R2 with A3): the check as it showed, kept by its key as while it sent, with the model's words.
