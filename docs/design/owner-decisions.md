@@ -6,6 +6,89 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: the owner's playtest changes to the Card, Actions and Panels
+
+**Relayed by Integration on [#390](https://github.com/Amirkianfar66/GameN/issues/390)** (about 12:50 UTC), from the owner's phone playtest on regular staging (`c2e6d415`). The issue gives the changes in Integration's words. It doesn't quote the owner's message.
+
+**What it changes, in Integration's words, shortened:**
+- **Knowledge:**
+  - Keep "Unmapped trio". Show the three chosen characters' portraits in one row, with each seat number below, and no mapping to the three roles.
+  - Beneath it, show a read-only Promise history for every role, including players with no starting knowledge. Each entry gives the direction from the viewer, the partner, the promise's terms and its current outcome.
+  - Offering and accepting stay in Private Talk.
+- **Resources:**
+  - Usage, period and availability each get their own field.
+  - A round's usage stays readable during voting.
+  - Accepted Promise quotas show as given and received per match.
+  - Held weapons and remaining injections are labelled as quantities.
+- **Actions:**
+  - Add a "Food Task" tile to the existing three-column grid, distinct from the Supplier's "Supply".
+  - It opens the existing Food flow, even outside the player's turn where that is allowed.
+  - The two Tasks rows added at the end go.
+- **Panels → Players** still shows who is away.
+
+**Who does what:**
+- The Gameplay UI builder draws the Card and Actions parts. The Lead routed the changes to it [on #390](https://github.com/Amirkianfar66/GameN/issues/390#issuecomment-7458394195).
+- Frontend connects them, Backend supplies any missing private count, and Integration releases them.
+- The role and Food rules don't change.
+
+**Next:** the Lead reviews the game's captures, pinned to a revision, in the adoption PR ([#392](https://github.com/Amirkianfar66/GameN/pull/392)).
+
+## 5 December 2026: Boarding at Last Light for new rooms, Bots above Seats, and no wait for the Lead on staging
+
+**Relayed by Integration** on [#375](https://github.com/Amirkianfar66/GameN/issues/375), [#379](https://github.com/Amirkianfar66/GameN/issues/379) and [#380](https://github.com/Amirkianfar66/GameN/pull/380). Integration gives the owner's decisions in its own words. It doesn't quote the owner's messages.
+
+- **The boarding film: Boarding at Last Light.**
+  - The owner rejected the rain-puddle ending of the revised Boarding at Dusk cut (`145c623a`, about 17:29 UTC). That cut stays out of staging releases.
+  - The owner then chose the ten-second Boarding at Last Light cut (about 20:08 UTC; screening source `e7c9ae82`), in which the ship departs into orbit.
+  - Since 21:53 UTC, new rooms on regular staging play it (Hosting `f0f64022`, `design-0.10.2`). Rooms saved on `design-0.10.1` keep Boarding at Dusk, with its cabin ending.
+  - The film is the Codex Animator's, chosen by the owner at screening. The Lead hasn't seen it, because the screening examples are private. On #376 the Lead offered to review it if Integration publishes a comparison.
+- **The host's Bots come before Seats.**
+  - The owner found that the host had to scroll past the seat list to add bots.
+  - The host lobby now has this order, on screen and for the keyboard: room code, pending requests if any, Bots, Seats, Start.
+  - The Pre-game Screen Designer owns the component.
+- **No wait for the Lead's approval on staging.** Integration's words, in #379 and #380 (#382 says the same of the approval step):
+
+  > The owner waived the Lead Designer approval wait for this staging phase.
+
+  - **As the Lead reads it:**
+    - Integration deploys to regular staging without waiting for the Lead's verdict.
+    - The Lead still reviews what Integration asks for. What it finds goes into a later build.
+  - It covers this staging phase only. Production adoption is outside it.
+
+## 3 December 2026: one iPhone for every test, until production preparation
+
+**Relayed by Integration [on #222](https://github.com/Amirkianfar66/GameN/issues/222#issuecomment-7377002508)** (about 11:39 UTC). [#357](https://github.com/Amirkianfar66/GameN/pull/357) writes it into the standing instructions. Integration's words:
+
+> the owner has set the testing scope for every future GameN development build, staging deployment and playtest. Use one regular iPhone with default display size and Standard text. Use 390 × 844 in the harness.
+>
+> This applies across the entire game until the owner explicitly approves preparation for production deployment. Broader device and text-size testing starts after that approval.
+
+**What it decides:**
+- **Designer reviews at one profile: 390 × 844, with Standard text.** It narrows the three sizes recorded on 2 December ([below](#2-december-2026-the-beta-is-for-recent-iphones-and-small-phones-come-after-it)) to one, for builds, staging and playtests.
+- **Other sizes and larger text wait for production preparation,** once the owner approves it.
+  - The Lead keeps findings at other sizes for that pass and doesn't have them fixed now.
+  - For example, #344 has two captions that clip at 320 × 568 with 200 % text.
+- Evidence at this profile can be reused while it shows the current build.
+- **What stays the same:** what's already built for other sizes and text stays.
+
+## 3 December 2026: the main menu's film fills the screen
+
+**Relayed by Integration [on #352](https://github.com/Amirkianfar66/GameN/pull/352#issuecomment-7375256517)** (about 10:27 UTC). The owner had seen the live menu film play. Until then, the film's frame ended at 58 % of the menu's height, above the buttons.
+
+The owner, word for word, as Integration quoted it:
+
+> Tge background of the Main menu should be full screen not it cut in middle above the button . I want it to continue to full screen
+
+**What it decides:**
+- **The Night Passage film fills the whole menu,** down to the bottom edge, behind Join, Host and Recover. So does its poster under Reduce Motion.
+- **It departs from sheet 10's framing.** The Lead confirmed the exception [on #352](https://github.com/Amirkianfar66/GameN/pull/352#issuecomment-7458649306) on 6 December.
+- The controls keep their places, sizes and taps. The two-second title and the match screens don't change.
+- The Codex Pre-game Screen Designer owns the screen. The Lead accepted the full-screen menu [on #355](https://github.com/Amirkianfar66/GameN/pull/355#issuecomment-7458649518) at `c1bd3fd0`.
+
+**Still open:**
+- The full-screen crop is closer, so the ship's nose and its left engine run past the screen's edges. It reads as a close shot, with the camera following the ship.
+- The Lead asked the owner on 6 December whether to keep it or show the whole ship.
+
 ## 2 December 2026: the test game goes ahead without the work on hold
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 17:25 UTC). The owner had asked what is left. The Lead's answer listed the work of Bars & Icons and Motion & Cinematics, on hold until 7 December. Under the rule of 30 November ([below](#30-november-2026-the-painted-rooms-go-into-the-game-and-the-test-game-waits-for-everything-agreed)), the test game waits for that work. The Lead added that the owner could test without it.
