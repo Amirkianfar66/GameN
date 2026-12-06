@@ -48,7 +48,7 @@ const CARD_FOOD_SHA256 = '24652b82cc0e834f9fdfae4d1469d2a831b01519ba2eac6f6e4cfc
 export const CARD_ACTIONS_COMPONENTS_SOURCE = 'docs/integration/staging-card-actions-components-source.json';
 const CARD_ACTIONS_COMPONENTS_SHA256 = '31320a739d07ec9d7df781b59efa93c9a5d14602012d4a83c4f07ffe8d1416f5';
 export const CARD_ACTIONS_ADAPTER_SOURCE = 'docs/integration/staging-card-actions-adapter-source.json';
-const CARD_ACTIONS_ADAPTER_SHA256 = '9268f9b1180802106a5a8d945bce8d1b6a24a13a0cb0248418eeedb9dec6c698';
+const CARD_ACTIONS_ADAPTER_SHA256 = 'aa68b07dba111bbd8db1af7874d8a510636ce8f6406e48761a55fff430f67374';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
