@@ -27,6 +27,7 @@
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
 
 import { DRAWING_LIMITS, INKS, PEN_WIDTH, WINDOWS_WORDS, checkStrokes, drawingSvg, windowsSheet } from '../windows.mjs';
+import { RECONNECTING_REASON } from '../../kit/kit.mjs';
 
 const frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
 
@@ -350,7 +351,7 @@ export async function runWindowsProbe({ sizes, mountState, disposeState, inputOf
       tap(s.footer()[0]);
       const got = [...drafts(s.calls).map(d => `${d.ink}:${d.strokes.length}`), ...named(s.calls, 'onSheetAction').map(c => c[1])];
       disposeState(s.m);
-      const waits = 'Controls return when the match is current';
+      const waits = RECONNECTING_REASON; // the banner's own sentence, the kit's one copy
       // While not interactive, nothing is taken.
       const t = mount(drawing({ interactive: false }));
       pointer(t.pad(), line([0.2, 0.2], [0.5, 0.3], 3)); tap(t.swatch('pink')); tap(t.undo()); key(t.pad(), ' ');

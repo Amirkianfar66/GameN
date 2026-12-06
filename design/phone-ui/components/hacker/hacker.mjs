@@ -27,9 +27,9 @@
 // growing at 30 px, with tighter spacing, so the scan's answer and the Code's "Scan stays available" are not cut
 // by the footer at 320 × 568 and the Largest text. (An earlier local 0.1.2, the registered note, was dropped.)
 
-import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
+import { RECONNECTING_REASON, createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 
-export const HACKER_VERSION = 'hacker-0.1.2';
+export const HACKER_VERSION = 'hacker-0.1.3';
 /** The sides a guess may take: the contract's PlanetFaction, in the pack's order. */
 export const SIDES = Object.freeze(['Blue', 'Red', 'Alien']);
 /**
@@ -47,7 +47,9 @@ export const HACKER_WORDS = Object.freeze({
   pick: n => `Pick ${n}`, cell: (n, name, note) => `Player ${n}, ${name}${note ? `, ${note}` : ''}`, next: 'Next', back: 'Back', submit: 'Submit Code', submitting: 'Submitting…',
   correct: 'CODE CORRECT', wrong: 'CODE WRONG', unlocked: 'Hack Spaceship is unlocked', separate: 'Using it is a separate action on your turn',
   used: 'Your one attempt is used', scanStays: 'Scan stays available',
-  notAvailable: 'Not available now', stale: 'Controls return when the match is current',
+  notAvailable: 'Not available now',
+  // While reconnecting, the kit's one sentence, the banner's own (the owner, 29 November 2026; 0.1.3).
+  stale: RECONNECTING_REASON,
 });
 
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
