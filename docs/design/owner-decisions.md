@@ -6,6 +6,27 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: the Food Task's 3D test, raw before painted
+
+**Recorded by the Lead Designer from the owner's messages to the Lead** (about 18:47 and 19:23 UTC).
+
+The owner, word for word, at about 18:47 UTC, on the first pages of the Three.js test:
+
+> All of them are same as 2d view of food task but what we want is each player view 3d eye view crane 3d room 3d and painted!
+
+At about 19:23 UTC, after the Lead's report on the first painted stills:
+
+> Before go for painting lets see and test raw version
+
+**What it decides:**
+- **The test:** each player sees the Food Task in 3D from their own eyes. The Winch looks from the crane's cab, and the Panel looks from behind Cleo's console. The crane and the room are 3D.
+- **Raw first:** the owner sees and tests the raw 3D version before any more painting. The painting waits until the owner has tested it and says to go on.
+- **The look stays the goal:** painted, like Rooms A and B.
+
+**What stays as it is:**
+- The test is a page for the owner, not part of the game. Nothing of it is committed, and the game's Food Task doesn't change.
+- Publishing the test page is the owner's call, in the Three.js builder's chat.
+
 ## 6 December 2026: Rooms A and B and the Food Task are the focus, and the other locations wait
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 19:09 UTC).
