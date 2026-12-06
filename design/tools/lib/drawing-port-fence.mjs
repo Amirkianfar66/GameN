@@ -56,6 +56,8 @@ export const BOARDING_LAST_LIGHT_TOOLING = 'docs/integration/boarding-at-last-li
 const BOARDING_LAST_LIGHT_TOOLING_SHA256 = '455a98b7adb136e0224410cc76b7aee5f168686877a8f7167c948351575841b8';
 export const ENTRY_CONNECTION_TOOLING = 'docs/integration/planet-entry-connection-tooling.json';
 const ENTRY_CONNECTION_TOOLING_SHA256 = '89327485ec062f2e973c03877c01431396d28a175a5b2b829764d17fe8f61131';
+export const MUSIC_CONTINUITY_TOOLING = 'docs/integration/staging-music-continuity-tooling.json';
+const MUSIC_CONTINUITY_TOOLING_SHA256 = 'efc5a75d58c58a6f41cff8e7a5c6056a3c7e70115c0b12f17f77e1702ea42180';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -302,6 +304,12 @@ export function readDrawingPolicy(root) {
     policy.metadataFiles[main] = {sha256, permittedLiterals: [
       '../../../../design/phone-ui/components/entry-connection/entry-connection.mjs',
     ]};
+  }
+  const continuity = applyToolingSupplement(root, policy, MUSIC_CONTINUITY_TOOLING, MUSIC_CONTINUITY_TOOLING_SHA256,
+    ENTRY_CONNECTION_TOOLING_SHA256, 'mothership.staging-music-continuity-tooling/1');
+  if (continuity) {
+    if (!entry) throw Error('Continuous playback requires the silent entry screen tooling');
+    applyAdapterMetadata(policy, continuity);
   }
   return policy;
 }

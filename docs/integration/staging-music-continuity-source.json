@@ -1,0 +1,61 @@
+{
+  "schema": "mothership.staging-music-continuity-source/1",
+  "parentSha256": "5287e431c456bbe9e009a99adb9e93d34b11d5d6d44ef20fcf874cd2e1c41366",
+  "stagingCommit": "ee96842e975ab191764085c84aaec34847ae36d4",
+  "playbackCommits": [
+    "f00c316bcd2b9261688c19096a517e12faa00050",
+    "be282120227b789a4e23a37e5dd0749c41490bbb"
+  ],
+  "files": {
+    "apps/game/hosted/planet/lobby-music.mjs": {
+      "sha256": "60ec6b3d9971685ba1aa7b8e20427dd9e8cde5f4589f77fd5fc724978389f921",
+      "bytes": 17951,
+      "previous": {
+        "sha256": "6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a",
+        "bytes": 13374,
+        "path": "docs/integration/match-phone-predecessors/6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/pregame.mjs": {
+      "sha256": "0ecb991c259fc451b2135faf3ed90aa0de240bd30d3a0d79bd2a99c1eb12dd21",
+      "bytes": 11597,
+      "previous": {
+        "sha256": "81db9eb026acd0009f6f16642b774eff6eef1133ed73e3065affc7630ebd4514",
+        "bytes": 11301,
+        "path": "docs/integration/match-phone-predecessors/81db9eb026acd0009f6f16642b774eff6eef1133ed73e3065affc7630ebd4514"
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/lobby-music.mjs": {
+      "sha256": "60ec6b3d9971685ba1aa7b8e20427dd9e8cde5f4589f77fd5fc724978389f921",
+      "bytes": 17951,
+      "previous": {
+        "sha256": "6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a",
+        "bytes": 13374,
+        "path": "docs/integration/match-phone-predecessors/6afea6370e0afb2664c7f045c573811f7d72143f79d46735310c14cfc5392e4a"
+      }
+    },
+    "scripts/check-staging-pregame-release.mjs": {
+      "sha256": "cb0349d4e43cc87bfb549f5718f64de353cc5dfa1c09c74df79aeba2164ca0d9",
+      "bytes": 6752,
+      "previous": {
+        "sha256": "f2f5c4eb2701d28d8c98d2334dd5e1be8def3c59e1b184124a50e98d31956f44",
+        "bytes": 6036,
+        "path": "docs/integration/match-phone-predecessors/f2f5c4eb2701d28d8c98d2334dd5e1be8def3c59e1b184124a50e98d31956f44"
+      }
+    }
+  },
+  "newInputs": {
+    "apps/game/hosted/planet/boarding-last-light.flac": {
+      "sha256": "9126f2687b863dd8c21cb90d0651bea20486386f5fbedcddcd3cdb7c980165a6",
+      "bytes": 535567
+    },
+    "apps/game/hosted/planet/boarding-score.mjs": {
+      "sha256": "7defc5a9b769121233f6a27d9cdbf4892c55f5c75d11f28b781eb734b17fda25",
+      "bytes": 2314
+    }
+  }
+}

@@ -39,6 +39,8 @@ export const BOARDING_LAST_LIGHT_SOURCE = 'docs/integration/boarding-at-last-lig
 const BOARDING_LAST_LIGHT_SHA256 = 'ed384c17f96f96f597cf2362ea0864eeef3f41ef103427d04f77a673a08ed6c7';
 export const ENTRY_CONNECTION_SOURCE = 'docs/integration/planet-entry-connection-source.json';
 const ENTRY_CONNECTION_SHA256 = '5287e431c456bbe9e009a99adb9e93d34b11d5d6d44ef20fcf874cd2e1c41366';
+export const MUSIC_CONTINUITY_SOURCE = 'docs/integration/staging-music-continuity-source.json';
+const MUSIC_CONTINUITY_SHA256 = '883f130e85a641e47f5a23f2f96fe828fca4344480037da38b6f22246ef2decf';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -195,6 +197,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, BOARDING_LAST_LIGHT_SOURCE), 'The entry screen requires the deployed Last Light release');
       applySourceSupplement(root, record, ENTRY_CONNECTION_SOURCE, ENTRY_CONNECTION_SHA256,
         'mothership.planet-entry-connection-source/1', BOARDING_LAST_LIGHT_SHA256);
+    }
+    if (exists(root, MUSIC_CONTINUITY_SOURCE)) {
+      check(exists(root, ENTRY_CONNECTION_SOURCE), 'Continuous playback requires the silent entry screen registration');
+      applySourceSupplement(root, record, MUSIC_CONTINUITY_SOURCE, MUSIC_CONTINUITY_SHA256,
+        'mothership.staging-music-continuity-source/1', ENTRY_CONNECTION_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {
