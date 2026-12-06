@@ -32,6 +32,9 @@ export async function runRoomPeopleProbe() {
   const heads = () => layers().flatMap(svg => [...svg.querySelectorAll('[data-crew-head]')].map(g => g.getAttribute('transform'))).join('|');
   const snapshot = () => layers().map(svg => `${svg.getAttribute('data-rb-person')}:${svg.getAttribute('data-rb-layer')}:${svg.style.left}:${svg.innerHTML.replace(/\b(rbs?)-(c\d)-\d+/g, '$1-$2-#')}`).join('\n');
   const who = () => [...new Set(layers().map(svg => svg.getAttribute('data-rb-person')))].sort().join(',');
+  // A person arriving or leaving fades for 80 ms: wait for the people's own fades to finish (not a set time, which a
+  // busy frame can outrun), then two frames, so whoever left is gone.
+  const fades = async () => { await Promise.all(layers().flatMap(svg => svg.getAnimations()).map(a => a.finished.catch(() => {}))); await frames(); };
   const results = [];
   const check = (group, name, ok, detail = '') => results.push({ group, name, ok: !!ok, detail: String(detail) });
   const systemReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,7 +74,7 @@ export async function runRoomPeopleProbe() {
   check('private', 'concealed: nothing drawn', layers().length === 0);
   p.update({ status: 'live' }); await frames();
   check('private', 'concealed: nothing kept, the status alone brings nobody back', layers().length === 0);
-  p.update({ people: toPeople(CAST) }); await wait(150);
+  p.update({ people: toPeople(CAST) }); await fades();
   check('private', 'a fresh input brings them back', who() === 'c1,c3,c7');
   p.update({ clock: live }); await wait(300);
   p.update({ status: 'stale' }); const st0 = snapshot(); await wait(400);
@@ -89,9 +92,9 @@ export async function runRoomPeopleProbe() {
   p.update({ reducedMotion: false });
 
   p.update({ people: toPeople(CAST).map(q => (q.seat === 3 ? { ...q, health: 'Eliminated' } : q)) });
-  const fading = who(); await wait(150);
+  const fading = who(); await fades();
   check('people', 'eliminated: fades, then is not drawn', fading.includes('c3') && who() === 'c1,c7', `${fading} → ${who()}`);
-  p.update({ people: toPeople(CAST).map(q => (q.seat === 3 ? { ...q, health: 'Injured' } : q)) }); await wait(150);
+  p.update({ people: toPeople(CAST).map(q => (q.seat === 3 ? { ...q, health: 'Injured' } : q)) }); await fades();
   check('people', 'injured: drawn standing', who() === 'c1,c3,c7');
   p.update({ standIns: [5] });
   check('people', 'a stand-in: no figure, at once', who() === 'c3,c7');
@@ -102,11 +105,11 @@ export async function runRoomPeopleProbe() {
   p.update({ brace: { seat: 2, dx: 6, dy: 0 } }); const l1 = leftOf('c7');
   p.update({ brace: null });
   check('people', 'the recoil moves the figure by dx, and back', Math.abs(l1 - l0 - 6) < 0.011 && Math.abs(leftOf('c7') - l0) < 0.011, `${l0} → ${l1}`);
-  p.update({ people: [...toPeople(CAST).filter(q => q.seat !== 2), { seat: 8, character: 'c2', place: 'B2', health: 'Healthy' }] }); await wait(150);
+  p.update({ people: [...toPeople(CAST).filter(q => q.seat !== 2), { seat: 8, character: 'c2', place: 'B2', health: 'Healthy' }] }); await fades();
   check('people', 'another character at a place, in the place\'s pose', who() === 'c1,c2,c3');
-  p.update({ people: [...toPeople(CAST), { seat: 9, character: 'c9', place: 'B2', health: 'Healthy' }] }); await wait(150);
+  p.update({ people: [...toPeople(CAST), { seat: 9, character: 'c9', place: 'B2', health: 'Healthy' }] }); await fades();
   check('people', 'one person a place: the first given', who() === 'c1,c3,c7');
-  p.update({ people: [...toPeople(CAST), { seat: 1, character: 'c8', place: 'B1', health: 'Healthy' }, { seat: 4, character: 'c4', place: 'B4', health: 'Healthy' }] }); await wait(150);
+  p.update({ people: [...toPeople(CAST), { seat: 1, character: 'c8', place: 'B1', health: 'Healthy' }, { seat: 4, character: 'c4', place: 'B4', health: 'Healthy' }] }); await fades();
   check('people', 'only the places the view shows', who() === 'c1,c3,c7');
   p.dispose();
   scene.dispose();
