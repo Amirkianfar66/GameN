@@ -72,7 +72,7 @@ export async function runRoomPeopleProbe() {
   check('down', 'update({ slots: null }): everything taken down', layers().length === 0);
   scene.update({ size: { width: 390, height: 640 } });
   p.update(input()); await frames();
-  check('down', 'new slots: drawn again in them', who() === 'c1,c3,c7' && layers().every(svg => [...scene.slots.values()].some(s => s.body === svg.parentElement || s.front === svg.parentElement)));
+  check('down', 'new slots: drawn again in them', who() === 'c1,c3,c7' && layers().every(svg => [...scene.slots.values()].some(s => s.body === svg.parentElement || s.front === svg.parentElement || s.floor === svg.parentElement)));
   p.update({ status: 'concealed' });
   check('private', 'concealed: nothing drawn', layers().length === 0);
   p.update({ status: 'live' }); await frames();
