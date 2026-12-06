@@ -143,6 +143,11 @@ For the Lead. Nothing here changes the agreed interface:
 
 ## Checks run on this version
 
+- **6 December 2026: 0.1.1, with HP2, on `850e7954`** (the source clean; under the production headers, SHA-256 `424e5dec…`):
+  - `node design/tools/hospital-panel-check.mjs`: 34 of 34 captures, the probe 14 of 14, and the agreement 6 of 6. HP2 is named where the keys are drawn on glass, in enter and entered: each key's edge, and each key's fill but the picked key's, is recorded as its departure (18 and 17), and nothing else differs.
+  - `packages/design-tokens/test/hospital-panel.test.mjs`: 8 of 8. Taking HP2's rule out of `hospital-panel.css`, or a 0.5 fill in it, each fails the styles test; both were tried, then undone.
+  - `npm run test:design`: 534 of 559. The 25 failures all stop at Integration's pins of #336's files ("Food consumer source: content differs"), and `npm run check:sources` stops at the same pins, first at `design/phone-ui/components/actions/actions.mjs`. This page's branch changes no pinned file.
+- **17 November 2026: 0.1.0, on `f9108d0d`** (as recorded then):
 - **Tests:**
 
   | Check | Result |
