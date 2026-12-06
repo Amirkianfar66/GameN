@@ -1,6 +1,7 @@
 import type { ClinicalPresentationAnchor, PlanetCommand, PlanetOffer, PlanetSeatView, PlanetSlotId, SeatId } from '@mothership/contracts';
 import { registerPlanetPanelRequest, resolvePlanetPanelReservation } from './feedback.js';
 import { hungerCandidates } from './food-meals.js';
+import { createPlanetOfferProbe } from './offer-probe.js';
 import { alive, canRoleAction, copyPlanet, freeHealthy, ordinaryStage, ownTurn, planetFaction, planetSeat, planetSeatView, planetWorld, seatIds, storePlanetEvent, planetHasPrivateFeedback, planetHasPhoneOffers, planetHasPreVoteBlackout, planetHasFoodTask } from './model.js';
 import type { PlanetGameState, PlanetPhysicalSeat, PlanetRegisteredAction, PlanetWorld, PlanetBlackoutAttempt, PlanetBlackoutBatch } from './model.js';
 
@@ -178,20 +179,21 @@ export function physicalPlanetCommand(state:PlanetGameState,actorId:SeatId,comma
 export function canPlanetPhysicalCommand(state:PlanetGameState,actorId:SeatId,command:PlanetCommand):boolean {
   return physicalPlanetCommand(copyPlanet(state),actorId,command,'physical-offer');
 }
-export function planetPhysicalOffers(state:PlanetGameState,actorId:SeatId):PlanetOffer[] {
+export function planetPhysicalOffers(state:PlanetGameState,actorId:SeatId,probe=createPlanetOfferProbe(state,actorId)):PlanetOffer[] {
   if(!state.roles[actorId])return [];
+  const canPhysical=(command:PlanetCommand)=>probe(physicalPlanetCommand,command,'physical-offer');
   const out:PlanetOffer[]=[],ids=seatIds(state);
   const add=(type:PlanetOffer['type'],targets:SeatId[]=[])=>out.push({type,targetSeatIds:targets,slotIds:[],windowIds:[],promiseTargetSeatIds:[]});
-  for(const type of ['REGISTER_SHOT','PROTECT','RESCUE'] as const){const targets=ids.filter(targetSeatId=>canPlanetPhysicalCommand(state,actorId,{type,targetSeatId} as PlanetCommand));if(targets.length)add(type,targets);}
-  const supply=new Set<SeatId>();for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++)if(canPlanetPhysicalCommand(state,actorId,{type:'SUPPLY',targetSeatIds:[ids[a]!,ids[b]!]})){supply.add(ids[a]!);supply.add(ids[b]!);}
+  for(const type of ['REGISTER_SHOT','PROTECT','RESCUE'] as const){const targets=ids.filter(targetSeatId=>canPhysical({type,targetSeatId} as PlanetCommand));if(targets.length)add(type,targets);}
+  const supply=new Set<SeatId>();for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++)if(canPhysical({type:'SUPPLY',targetSeatIds:[ids[a]!,ids[b]!]})){supply.add(ids[a]!);supply.add(ids[b]!);}
   if(supply.size)add('SUPPLY',[...supply]);
-  for(const type of ['ACTIVATE_CLONE','REQUEST_BLACKOUT','ENGINEER_SUPPRESS','CAPTAIN_RELEASE','CAPTAIN_EJECT'] as const)if(canPlanetPhysicalCommand(state,actorId,{type}))add(type,[actorId]);
+  for(const type of ['ACTIVATE_CLONE','REQUEST_BLACKOUT','ENGINEER_SUPPRESS','CAPTAIN_RELEASE','CAPTAIN_EJECT'] as const)if(canPhysical({type}))add(type,[actorId]);
   if(planetHasPhoneOffers(state.versions)){
     // Original public numbers are keypad choices, not correctness or stock feedback.
     if(panelEligibleWithoutInventory(state,actorId))add('PANEL_CODE',[...ids].sort((a,b)=>numeric(a)-numeric(b)));
   }else{
     // Preserve historical availability probing and its empty metadata exactly.
-    if(canPlanetPhysicalCommand(state,actorId,{type:'PANEL_CODE',doctorSeatId:ids[0]!}))add('PANEL_CODE');
+    if(canPhysical({type:'PANEL_CODE',doctorSeatId:ids[0]!}))add('PANEL_CODE');
   }
   return out;
 }
