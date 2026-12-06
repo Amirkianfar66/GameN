@@ -66,6 +66,8 @@ export const CARD_ACTIONS_COMPONENTS_TOOLING = 'docs/integration/staging-card-ac
 const CARD_ACTIONS_COMPONENTS_TOOLING_SHA256 = 'dba5d67bc397475f49a07c550de6c4a343df3ceedd6295ce935c5af044247ff7';
 export const CARD_ACTIONS_ADAPTER_TOOLING = 'docs/integration/staging-card-actions-adapter-tooling.json';
 const CARD_ACTIONS_ADAPTER_TOOLING_SHA256 = 'dbabf2688f9cc7ed18deabdbe5d73b7837f7e137c28d3620befabecef81f8e0a';
+export const PRIVATE_TALK_RETURN_TOOLING = 'docs/integration/staging-private-talk-return-tooling.json';
+const PRIVATE_TALK_RETURN_TOOLING_SHA256 = '6417ec2d9d8792b60a99738d4f46b6e9d2f1e101ccaa88495457a2bff9742f99';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -352,6 +354,12 @@ export function readDrawingPolicy(root) {
   if (cardAdapter) {
     if (!cardActions) throw Error('The integrated Card and Actions adapter requires the reviewed components');
     applyAdapterMetadata(policy, cardAdapter);
+  }
+  const talkReturn = applyToolingSupplement(root, policy, PRIVATE_TALK_RETURN_TOOLING, PRIVATE_TALK_RETURN_TOOLING_SHA256,
+    CARD_ACTIONS_ADAPTER_TOOLING_SHA256, 'mothership.staging-private-talk-return-tooling/1');
+  if (talkReturn) {
+    if (!cardAdapter) throw Error('Private Talk return requires the integrated Card and Actions adapter tooling');
+    applyAdapterMetadata(policy, talkReturn);
   }
   return policy;
 }
