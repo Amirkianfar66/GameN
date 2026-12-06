@@ -6,6 +6,17 @@ import {assertBoardingAtDuskExports, assertBoardingExports, boardingSoundHeaders
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
+test('Last Light staging includes exactly one immutable copy of its prepared mix', async () => {
+  const {assertPreparedBoardingScore} = await import('../../scripts/check-staging-pregame-release.mjs');
+  const approved = {bytes: 10, sha256: 'a'.repeat(64)};
+  const file = {...approved, path: 'assets/boarding-last-light-example.flac'};
+  assert.doesNotThrow(() => assertPreparedBoardingScore([file], approved));
+  for (const files of [[], [file, {...file, path: 'assets/boarding-last-light-duplicate.flac'}],
+    [{...file, bytes: 11}], [{...file, sha256: 'b'.repeat(64)}]]) {
+    assert.throws(() => assertPreparedBoardingScore(files, approved), /prepared Boarding/);
+  }
+});
+
 test('boarding release inherits the complete five-room game and admits only the released WebPs', () => {
   const profile = {engineProfile:'food-task-1.4'};
   const old = readHostedArtReleases(root, {...profile, assetManifestVersion:'design-0.10.0'});

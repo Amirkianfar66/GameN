@@ -1,0 +1,25 @@
+{
+  "schema": "mothership.staging-music-continuity-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "89327485ec062f2e973c03877c01431396d28a175a5b2b829764d17fe8f61131",
+  "requiredFiles": {
+    "apps/game/hosted/planet/boarding-last-light.flac": "9126f2687b863dd8c21cb90d0651bea20486386f5fbedcddcd3cdb7c980165a6",
+    "apps/game/hosted/planet/boarding-score.mjs": "7defc5a9b769121233f6a27d9cdbf4892c55f5c75d11f28b781eb734b17fda25",
+    "apps/game/hosted/planet/lobby-music.mjs": "60ec6b3d9971685ba1aa7b8e20427dd9e8cde5f4589f77fd5fc724978389f921",
+    "apps/game/hosted/planet/pregame.mjs": "0ecb991c259fc451b2135faf3ed90aa0de240bd30d3a0d79bd2a99c1eb12dd21",
+    "docs/integration/staging-music-continuity-source.json": "883f130e85a641e47f5a23f2f96fe828fca4344480037da38b6f22246ef2decf",
+    "scripts/check-staging-pregame-release.mjs": "cb0349d4e43cc87bfb549f5718f64de353cc5dfa1c09c74df79aeba2164ca0d9",
+    "scripts/match-phone-connection-source.mjs": "92355fbadec80f9207e41e058987e8383aee0c0c8340d83b009a9ac7b0bdf27f"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "92355fbadec80f9207e41e058987e8383aee0c0c8340d83b009a9ac7b0bdf27f",
+      "apps/game/hosted/planet/boarding-last-light.flac": "9126f2687b863dd8c21cb90d0651bea20486386f5fbedcddcd3cdb7c980165a6",
+      "apps/game/hosted/planet/boarding-score.mjs": "7defc5a9b769121233f6a27d9cdbf4892c55f5c75d11f28b781eb734b17fda25"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/lobby-music.mjs": "60ec6b3d9971685ba1aa7b8e20427dd9e8cde5f4589f77fd5fc724978389f921",
+    "apps/game/hosted/planet/pregame.mjs": "0ecb991c259fc451b2135faf3ed90aa0de240bd30d3a0d79bd2a99c1eb12dd21"
+  }
+}

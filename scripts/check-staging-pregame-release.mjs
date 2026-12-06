@@ -8,12 +8,19 @@ import {assertBoardingExports} from './boarding-dusk-media.mjs';
 import {assertRoleStoryExports, roleStoryRelease} from './role-story-media.mjs';
 import {assertStagingMenuMedia} from './pregame-menu-media.mjs';
 import {assertPlanetEntryDocument} from './planet-entry-document.mjs';
+import {readMatchPhoneConnectionSource} from './match-phone-connection-source.mjs';
 import {readRuntimeArtRelease, BOARDING_ART_VERSIONS} from './runtime-art-release.mjs';
 
 const staging = 'gamen-mothership-staging';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+
+export function assertPreparedBoardingScore(files, approved) {
+  const scores = files.filter(({path}) => /^assets\/boarding-last-light-[\w-]+\.flac$/u.test(path));
+  if (!approved || scores.length !== 1 || scores[0].sha256 !== approved.sha256 || scores[0].bytes !== approved.bytes)
+    throw Error('Staging requires the exact prepared Boarding at Last Light audio file.');
+}
 
 /** Verify the film actually selected for a new room as well as the media retained for existing rooms. */
 export function assertStagingPregameRelease(release, workerVars, boarding, catalogs = [boarding]) {
@@ -71,6 +78,10 @@ async function checkBeforePublishing() {
   const art = readRuntimeArtRelease(root, worker.vars.NEW_MATCH_ART_VERSION);
   const catalogs = BOARDING_ART_VERSIONS.map(version => readRuntimeArtRelease(root, version).boardingMedia);
   assertStagingPregameRelease(release, worker.vars, art.boardingMedia, catalogs);
+  if (release.boardingFilmRelease.film === 'boarding-at-last-light-1.0.0') {
+    const sources = readMatchPhoneConnectionSource(root);
+    assertPreparedBoardingScore(release.files, sources?.inputs['apps/game/hosted/planet/boarding-last-light.flac']);
+  }
   const git = (...args) => execFileSync('git', args, {cwd:root, encoding:'utf8'}).trim();
   if (git('rev-parse', 'HEAD') !== release.sourceCommit || git('status', '--porcelain'))
     throw Error('Rebuild staging from this clean checkout before publishing.');
