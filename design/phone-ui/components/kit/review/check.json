@@ -1,8 +1,8 @@
 {
   "tool": "design/tools/kit-check.mjs",
   "component": "design/phone-ui/components/kit",
-  "version": "component-kit-0.9.0",
-  "sourceCommit": "38e282a84e2653c505b5f90eb0c53de664b7f9f2",
+  "version": "component-kit-0.9.1",
+  "sourceCommit": "2521d2d1f63181d33b85107abac37c8800a91252",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), 390 px wide at 1x pixels; the pages bundled by Vite and served with the production headers below. Not a phone, not Safari.",
   "headers": [
@@ -411,7 +411,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/page-CSdYSsca.js",
+          "source": "assets/page-n6w-xpvT.js",
           "line": 1,
           "column": 3871,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -432,7 +432,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/page-CSdYSsca.js",
+          "source": "assets/page-n6w-xpvT.js",
           "line": 1,
           "column": 3871,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -453,7 +453,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/page-CSdYSsca.js",
+          "source": "assets/page-n6w-xpvT.js",
           "line": 1,
           "column": 3871,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -474,7 +474,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/page-CSdYSsca.js",
+          "source": "assets/page-n6w-xpvT.js",
           "line": 1,
           "column": 3871,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"

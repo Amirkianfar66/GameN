@@ -32,9 +32,9 @@
 //   - A dimmed cell with no note from Frontend still draws none (six of "Not available now" would be noise); its
 //     accessible name says "not available now" (T3), so a screen reader hears why it can't be chosen.
 
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { RECONNECTING_REASON, createControlPolicy, createKit } from '../kit/kit.mjs';
 
-export const OFFICE_DECISIONS_VERSION = 'office-decisions-0.1.1';
+export const OFFICE_DECISIONS_VERSION = 'office-decisions-0.1.2';
 const VIEWS = Object.freeze(['appoint', 'appointing', 'block', 'blocked', 'navigation']);
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 /** The sheet's id, the same for every view, so the shell keeps its body (and this content) through them. */
@@ -42,7 +42,8 @@ export const OFFICE_SHEET_ID = 'office';
 /** The contract's route positions (PlanetRoutePositionSchema), and the two directions. */
 export const ROUTE_POSITIONS = Object.freeze(['Start', 'Junction', 'B1', 'B2', 'Blue Planet', 'R1', 'R2', 'Red Planet']);
 export const DIRECTIONS = Object.freeze(['Blue', 'Red']);
-const RECONNECTING_REASON = 'Controls return when the match is current';
+// While reconnecting, a refused direction says the kit's one sentence, the banner's own (RECONNECTING_REASON, imported
+// above; the owner, 29 November 2026; 0.1.2).
 
 /** The pack's fixed words (screens-more.mjs captain, officer and nav; sheets 40 and 41). Names and moves are Frontend's. */
 export const OFFICE_WORDS = Object.freeze({

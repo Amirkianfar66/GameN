@@ -35,10 +35,10 @@
 // and step is Frontend's, from the projection; a tap only reports intent. Everything here is this viewer's
 // own: concealed, or for a new viewer, it is dropped and removed from the page.
 
-import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
+import { RECONNECTING_REASON, createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 import { TILE_STATES, createPlayParts } from '../play-parts/play-parts.mjs';
 
-export const ACTIONS_VERSION = 'actions-0.2.6';
+export const ACTIONS_VERSION = 'actions-0.2.7';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const TURNS = Object.freeze(['own', 'other']);
 const AFTER_KINDS = Object.freeze(['registered', 'accepted', 'active', 'captured']);
@@ -93,7 +93,8 @@ export const ACTION_WORDS = Object.freeze({
   unknown: 'Outcome unknown', retrySame: 'Retry the same', checkReceipt: 'Check receipt',
   noAnswer: what => `${what} was sent, but no answer came back.`, checkFirst: 'Check before doing anything else.',
   passTitle: 'Pass your turn?', passNext: (name, n) => `The turn goes to ${name}\u00a0· Player\u00a0${n}`, pass: 'Pass', passed: 'Turn passed',
-  stale: 'Controls return when the match is current',
+  // While reconnecting, a refused control says the kit's one sentence, the banner's own (the owner, 29 November 2026).
+  stale: RECONNECTING_REASON,
   // Move (screens-game.mjs room() and board(); the Lead's Q2 and Q3 for the steps the pack leaves undrawn).
   moveWithin: room => `Move within ${room}`, moveTo: slot => `Move to ${slot}`, moved: slot => `Moved to ${slot}`,
   moveChoose: 'Choose an empty position', moveOrBoard: 'Choose an empty position · or another room on the Board',

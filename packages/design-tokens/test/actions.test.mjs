@@ -14,6 +14,7 @@ import {
   targetChip, targetListSheet, tileLine, unknownSheet,
 } from '../../../design/phone-ui/components/actions/actions.mjs';
 import { ICON_NAMES } from '../../../design/phone-ui/components/icons.mjs';
+import { RECONNECTING_REASON } from '../../../design/phone-ui/components/kit/kit.mjs';
 import { ACTIONS_STATES, PACK_FRAMES } from '../../../design/phone-ui/components/actions/preview/states.mjs';
 import { afterRegister } from '../../../design/phone-ui/prototype/screens-game.mjs';
 import { SELF, seatOf as packSeat } from '../../../design/phone-ui/prototype/fixtures.mjs';
@@ -68,7 +69,7 @@ test('the component is a runtime source: its whole graph is runtime-safe and in 
     assert.match(read(`${COMPONENT}/${path}`), /mothership:dev-only/, `${path} is marked development-only`);
   }
   assert.match(read('design/tools/actions-check.mjs'), /^\/\/ mothership:dev-only/);
-  assert.equal(ACTIONS_VERSION, 'actions-0.2.6');
+  assert.equal(ACTIONS_VERSION, 'actions-0.2.7');
 });
 
 test('its styles reach nothing outside the component: every rule is under its root, weighs two classes, and places the kit\'s and the parts\' only inside its own', () => {
@@ -118,7 +119,7 @@ test('its words are the pack\'s (screens-game.mjs, screens-more.mjs, icons.mjs, 
   const W = ACTION_WORDS;
   const words = [W.yourTurn, W.notYourTurn, W.tilesLabel, W.actions, W.list, '· everyone you can reach', W.listButton, W.check, W.onlyYou, W.yourself, W.cancel, W.done,
     W.choosePlayer, W.chooseTwo, 'every room', 'Other rooms · ', W.unknown, W.retrySame, W.checkReceipt, 'was sent, but no answer came back.', W.checkFirst,
-    W.passTitle, 'The turn goes to', W.pass, W.passed, W.stale, W.toast.captured(), ...Object.values(W.stamps),
+    W.passTitle, 'The turn goes to', W.pass, W.passed, W.toast.captured(), ...Object.values(W.stamps),
     // Move (screens-game.mjs room() and board()): the room's bar and chip, the board's bar, the picked words.
     'Move within ', W.moveChoose, W.moveOrBoard, W.moveBoard, W.moveChip, 'Move to ',
     // The Disabler's position during a Blackout (screens-more.mjs blackout(), sheet 30), word for word.
@@ -156,6 +157,11 @@ test('its words are the pack\'s (screens-game.mjs, screens-more.mjs, icons.mjs, 
     assert.ok(!pack.includes(w), `"${w}" is not the pack's`);
     assert.ok(doc.includes(`"${w}"`), `"${w}" is recorded in the interface`);
   }
+  // While reconnecting, the kit's one sentence, the banner's own (the owner's decision of 29 November 2026). The pack stays
+  // frozen as drawn, so this is a named departure from sheet 45's line: the words are not the pack's, and the interface records them.
+  assert.equal(W.stale, RECONNECTING_REASON, 'a control refused while reconnecting says the kit\'s one sentence');
+  assert.ok(!pack.includes(W.stale), `"${W.stale}" is not the pack's (the owner's departure from sheet 45, 29 November)`);
+  assert.ok(doc.includes(`"${W.stale}"`), `"${W.stale}" is recorded in the interface`);
   // The Hospital panel's "Outcome unknown" (the Lead's Q3, 16 November): the request, with no number.
   assert.ok(!pack.includes('Panel request'), '"Panel request" is not the pack\'s');
   assert.ok(doc.includes(`"${W.noAnswer(ACTION_LOOKS.PANEL_CODE.verb)}"`), 'the Hospital panel\'s "Outcome unknown" is recorded in the interface');

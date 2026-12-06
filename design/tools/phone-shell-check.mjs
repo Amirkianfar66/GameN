@@ -65,8 +65,8 @@ const probes = {};
 const steady = {};
 let agreement = null;
 let failed = 0;
-/** 0.3.2: `count` of the game's tabs draw a painted tile, each drawn, in the portrait's 32 px box. */
-const tiled = (s, count) => s.tiles.filter(t => t.tile).length === count && s.tiles.every(t => t.box && t.box.join() === '32,32' && (!t.tile || t.drawn));
+/** 0.3.8: `count` of the game's tabs draw a painted drawing with no ground, each drawn, 38 px; the portrait keeps its 32 px box. */
+const tiled = (s, count) => s.tiles.filter(t => t.tile).length === count && s.tiles.every(t => t.box && t.box.join() === (t.tile ? '38,38' : '32,32') && (!t.tile || t.drawn));
 const tileOf = (s, tab) => s.tiles.find(t => t.tab === tab) ?? {};
 /** 0.3.5: no drawn word of the bar cut, Promises a 36 px pill with no word, the clock's icon only in a bar wider than 25 rem, the bar inside the phone. */
 const whole = s => !!s.fit && s.fit.cut.length === 0 && (!s.fit.pill || (s.fit.pill.width === 36 && s.fit.pill.words === '')) && (s.fit.clockIcon === null || s.ring || s.fit.clockIcon === (s.fit.rem > 25)) && s.bar.right <= s.layout.size.width
@@ -173,7 +173,7 @@ try {
           // over a tile, and whether the tab is faded; and the round button's icon and whether it is greyed.
           tiles: [...root.querySelectorAll('.ms-ps-tabs .ms-ps-tab[data-intent]')].map(tab => { const pt = tab.querySelector('.ms-ps-tab-pt'), r = pt ? pt.getBoundingClientRect() : null, isTile = !!pt && pt.hasAttribute('data-tile');
             return { tab: tab.dataset.value, form: tab.querySelector('.ms-ps-tab-icon').dataset.icon.split(':').slice(0, 2).join(':'), tile: isTile, drawn: isTile ? !!pt.querySelector('svg') : null, box: r ? [r.width, r.height] : null,
-              ring: isTile ? getComputedStyle(pt, '::after').boxShadow !== 'none' : null, faded: getComputedStyle(tab).opacity !== '1' }; }),
+              ring: isTile ? /drop-shadow/.test(getComputedStyle(pt.querySelector('svg')).filter) && getComputedStyle(pt, '::after').boxShadow === 'none' && getComputedStyle(pt).boxShadow === 'none' : null, /* 0.3.8: the open tab's mark is the drawing's amber glow, with no ring */ faded: getComputedStyle(tab).opacity !== '1' || (isTile && /grayscale/.test(getComputedStyle(pt.querySelector('svg')).filter)) /* 0.3.8: a tab not available now is greyed, not faded whole */ }; }),
           heroIcon: q('.ms-ps-hero .ms-ps-hero-icon')?.dataset.icon ?? null, heroGrey: q('.ms-ps-hero .ms-ps-hero-icon svg') ? getComputedStyle(q('.ms-ps-hero .ms-ps-hero-icon svg')).filter !== 'none' : null,
           // 0.3.3: where the toast comes to rest (its place in layout, from the shell's top) against a banner's and a sheet's head's foot;
           // and how a sheet is fitted: its footer following its body or not, its head stacked or not, the room its content gets, and what is cut.
