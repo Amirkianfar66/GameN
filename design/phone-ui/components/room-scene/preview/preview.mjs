@@ -2,11 +2,11 @@
 //
 // The room scene's preview: the runtime component itself (../room-scene.mjs, unchanged) mounted on the
 // phone pack's synthetic fixtures (design/phone-ui/prototype/fixtures.mjs: invented names, seats and
-// places, as the review sheets use), at the owner's phone and the two development sizes, in each state
-// Frontend checks.
+// places, as the review sheets use), at the owner's phone, the two development sizes and a 20:9 Android
+// phone, in each state Frontend checks.
 // The app's bars around it are plain stand-ins: they are Frontend's. The room pictures come from the
 // approved release's own files (room-drawing-1.0.0), set on the CSS properties the game's bundles fill.
-//   index.html                                   every state at 390 × 844, 402 × 742 and 430 × 932
+//   index.html                                   every state at 402 × 742, 390 × 844, 430 × 932 and 412 × 915
 //   index.html?single=1&size=390x844&state=lit   one phone, for the check's captures
 //   …&clock=still                                no trusted clock: the ambient layer still at 0 s
 //   index.html?single=1&probe=1                  the lifecycle probe (probe.mjs), for the check
@@ -16,13 +16,17 @@ import { ROOM_NAMES, mountRoomScene } from '../room-scene.mjs';
 import { SKY_EPOCH } from '../ambient.mjs';
 import { ROOM_ART, ROOM_ART_RELEASE } from '../room-art.mjs';
 import { ROOM_EXTENSION } from '../room-extension.mjs';
+import { ROOM_VIEWS_RELEASE, ROOM_VIEWS_ROOM_B } from '../room-views-room-b.mjs';
 import { FIXTURE_LABEL, ROOM_FIXTURES, SELF, board } from '../../../prototype/fixtures.mjs';
 import { runRoomSceneProbe } from './probe.mjs';
 
-// The owner's phone (402 × 742, 0.6.1) beside the two development sizes.
-export const PREVIEW_SIZES = Object.freeze({ '390x844': [390, 844], '402x742': [402, 742], '430x932': [430, 932] });
-// The pack's review frames: safe areas 47 and 34 px, a 52 px top bar and 58 px tabs (kit.css).
+export const PREVIEW_SIZES = Object.freeze({ '402x742': [402, 742], '390x844': [390, 844], '430x932': [430, 932], '412x915': [412, 915] });
+// The pack's review frames: safe areas 47 and 34 px, a 52 px top bar and 58 px tabs (kit.css). 402 x 742 is the owner's
+// own iPhone, one of the beta's three (the owner's direction, 2 December 2026), framed the same way.
 const BAR_TOP = 47 + 52, BAR_BOTTOM = 34 + 58;
+// 0.7.0: a 20:9 Android phone (the Lead, 30 November 2026): its status bar 24 px and no home bar, so a stage of 412 x 781,
+// taller for its width than a painted plate is.
+const BARS = Object.freeze({ '412x915': [24 + 52, 58] });
 
 // The release's pictures on the properties the game's art bundles define (room-art.mjs).
 for (const art of Object.values(ROOM_ART)) {
@@ -35,6 +39,16 @@ for (const art of Object.values(ROOM_ART)) {
 for (const ext of Object.values(ROOM_EXTENSION)) {
   for (const { property, file } of [ext.lit, ext.dark]) {
     document.documentElement.style.setProperty(property, `url("${new URL(`../assets/${file}`, import.meta.url).href}")`);
+  }
+}
+
+// 0.7.0: the painted rooms' release candidate (room-views-1.0.0), its web copies on the properties its bundle will
+// define (room-views-room-b.mjs). Every picture is AI-generated.
+for (const view of Object.values(ROOM_VIEWS_ROOM_B.views)) {
+  for (const { property, file } of view.pictures) {
+    // One path segment for each part, so the bundler finds every copy (room-b/<view>/<picture>.webp).
+    const [, letter, name] = file.split('/');
+    document.documentElement.style.setProperty(property, `url("${new URL(`../../../../room-views/release/room-views-1.0.0/room-b/${letter}/${name}`, import.meta.url).href}")`);
   }
 }
 
@@ -83,6 +97,11 @@ export const PREVIEW_STATES = Object.freeze({
   reduced: { caption: 'Reduce motion · still', input: { ...base, reducedMotion: true } },
   unavailable: { caption: 'Room picture unavailable', input: { ...base, artReady: false } },
   today: { caption: 'Older room art · the pack’s framing (#229)', input: { ...base, roomArt: null } },
+  // 0.7.0: the painted view from this player's own place; its people are the people module's, not drawn here.
+  painted: { caption: 'Painted view · from your place (people: their own module)', input: { ...base, roomArt: ROOM_VIEWS_RELEASE } },
+  'painted-dark': { caption: 'Painted view · lights out, held', input: { ...base, roomArt: ROOM_VIEWS_RELEASE }, then: { lighting: 'dark', hold: 'blackout-1', control: null } },
+  // 0.7.0: someone out of view offered and picked: the chip on the right edge is how they are picked.
+  'painted-offer': { caption: 'Painted view · targets offered, the one out of view picked', input: { ...base, roomArt: ROOM_VIEWS_RELEASE, active: SELF, control: null, targets: { seats: [3, 6, 8], picked: [6] } } },
 });
 
 const intents = [];
@@ -95,19 +114,20 @@ const handlers = {
 /** A phone at a development size: the stand-in bars, and the host between them that the scene fills. */
 function shell(sizeKey) {
   const [width, height] = PREVIEW_SIZES[sizeKey];
+  const [barTop, barBottom] = BARS[sizeKey] ?? [BAR_TOP, BAR_BOTTOM];
   const frame = document.createElement('div');
   frame.className = 'pv-phone';
   frame.style.width = `${width}px`;
   frame.style.height = `${height}px`;
   const top = document.createElement('div');
-  top.className = 'pv-bar'; top.dataset.at = 'top'; top.style.height = `${BAR_TOP}px`; top.textContent = 'App top bar (Frontend’s)';
+  top.className = 'pv-bar'; top.dataset.at = 'top'; top.style.height = `${barTop}px`; top.textContent = 'App top bar (Frontend’s)';
   const bottom = document.createElement('div');
-  bottom.className = 'pv-bar'; bottom.dataset.at = 'bottom'; bottom.style.height = `${BAR_BOTTOM}px`; bottom.textContent = 'App tabs (Frontend’s)';
+  bottom.className = 'pv-bar'; bottom.dataset.at = 'bottom'; bottom.style.height = `${barBottom}px`; bottom.textContent = 'App tabs (Frontend’s)';
   const host = document.createElement('div');
   host.className = 'pv-host';
-  host.style.top = `${BAR_TOP}px`;
+  host.style.top = `${barTop}px`;
   frame.append(top, host, bottom);
-  return { frame, host, size: { width, height: height - BAR_TOP - BAR_BOTTOM } };
+  return { frame, host, size: { width, height: height - barTop - barBottom } };
 }
 
 function phone(sizeKey, stateKey) {

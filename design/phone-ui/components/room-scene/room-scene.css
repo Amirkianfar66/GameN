@@ -37,6 +37,11 @@
 /* The room's pictures, placed with the frame, and the people. */
 .ms-room-scene .ms-rs-art { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
 .ms-room-scene .ms-rs-fig { position: absolute; pointer-events: none; }
+/* The painted path (0.7.0): an opening's sky, cut to its glass and the plate's black; each place's slots for its person,
+   in the order's depth; the night rule's filter, defined once and drawing nothing. */
+.ms-room-scene .ms-rs-sky { position: absolute; overflow: hidden; pointer-events: none; }
+.ms-room-scene .ms-rs-place { position: absolute; inset: 0; pointer-events: none; }
+.ms-room-scene .ms-rs-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ms-room-scene .ms-rs-fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ms-room-scene .ms-rs-fig[data-dim] { opacity: 0.5; filter: saturate(0.4); }
 .ms-room-scene .ms-rs-fig[data-elim] { filter: grayscale(1) brightness(0.7); }
@@ -78,8 +83,8 @@
 .ms-room-scene .ms-rs-slot { position: absolute; z-index: 3050; margin: 0; padding: 0; border-radius: 12px; border: 2.5px dashed rgba(244, 235, 221, 0.75); background: rgba(16, 20, 28, 0.35); display: grid; place-items: center; color: var(--ms-rs-paper); pointer-events: auto; cursor: pointer; }
 .ms-room-scene .ms-rs-slot .ms-rs-ic { width: 20px; height: 20px; }
 .ms-room-scene .ms-rs-slot[data-picked] { border: 3px solid var(--ms-rs-accent); background: rgba(241, 184, 75, 0.25); color: var(--ms-rs-accent); }
-.ms-room-scene :is(.ms-rs-press, .ms-rs-slot, .ms-rs-control, .ms-rs-card):focus-visible { outline: 3px solid var(--ms-rs-paper); outline-offset: 3px; }
-.ms-room-scene :is(.ms-rs-press, .ms-rs-slot, .ms-rs-card)[aria-disabled="true"] { cursor: default; }
+.ms-room-scene :is(.ms-rs-press, .ms-rs-slot, .ms-rs-control, .ms-rs-card, .ms-rs-away):focus-visible { outline: 3px solid var(--ms-rs-paper); outline-offset: 3px; }
+.ms-room-scene :is(.ms-rs-press, .ms-rs-slot, .ms-rs-card, .ms-rs-away)[aria-disabled="true"] { cursor: default; }
 
 /* The room's name: the comic caption, top left. */
 .ms-room-scene .ms-rs-label { position: absolute; z-index: 3200; left: 12px; top: 10px; display: inline-block; padding: 4px 10px 3px; background: var(--ms-rs-caption); color: var(--ms-rs-ink); border: 2px solid var(--ms-rs-ink); font: 800 0.9375rem/1 var(--ms-rs-letter); letter-spacing: 0.06em; text-transform: uppercase; transform: skewX(-9deg) rotate(-1.4deg); box-shadow: 3px 3px 0 #05070B; }
@@ -110,3 +115,14 @@
 .ms-room-scene .ms-rs-card__face { width: 64px; height: 64px; border-radius: 16px; background: #2A3346 no-repeat center / cover; }
 .ms-room-scene .ms-rs-card__name { display: inline-flex; align-items: center; gap: 5px; font: 600 0.875rem/1 var(--ms-rs-font); white-space: nowrap; }
 .ms-room-scene .ms-rs-card__place { font: 500 0.75rem/1 var(--ms-rs-font); color: var(--ms-rs-text-2); }
+/* 0.7.0: the out-of-view chip, the owner's rule of 17 November: someone in the room but outside this view, on the right
+   edge with the way they are ("Juno · out of view ›"). A tag's look; offered, a press square's ring, at least 44 px
+   tall and never shorter than the plain chip at the same text size. */
+.ms-room-scene .ms-rs-away { position: absolute; z-index: 3150; display: inline-flex; align-items: center; gap: calc(5em / 13); min-height: calc(26em / 13); padding: 0 calc(4em / 13) 0 calc(3em / 13); margin: 0; border: 0; border-radius: 999px; background: rgba(12, 15, 22, 0.86); box-shadow: inset 0 0 0 1.5px rgba(244, 235, 221, 0.28); font: 600 0.8125rem/1 var(--ms-rs-font); white-space: nowrap; color: var(--ms-rs-text); pointer-events: none; }
+.ms-room-scene .ms-rs-away__where { font-weight: 500; color: #C9CFDA; }
+.ms-room-scene .ms-rs-away__way { display: inline-grid; place-items: center; }
+.ms-room-scene .ms-rs-away__way .ms-rs-ic { width: calc(16em / 13); height: calc(16em / 13); }
+.ms-room-scene button.ms-rs-away { min-height: max(44px, calc(26em / 13)); padding: 0 calc(8em / 13) 0 calc(8em / 13); pointer-events: auto; cursor: pointer; box-shadow: 0 0 0 3px var(--ms-rs-accent), 0 0 0 7px rgba(241, 184, 75, 0.25); }
+.ms-room-scene button.ms-rs-away[data-picked] { box-shadow: 0 0 0 4px var(--ms-rs-accent), 0 0 0 10px rgba(241, 184, 75, 0.35); background: rgba(52, 40, 14, 0.94); }
+.ms-room-scene .ms-rs-away[data-dim] { background: rgba(12, 15, 22, 0.94); color: #B3BDCB; box-shadow: inset 0 0 0 1px rgba(244, 235, 221, 0.12); }
+.ms-room-scene .ms-rs-away[data-dim] .ms-rs-tag__num { background: #9AA5B5; color: var(--ms-rs-ink); }

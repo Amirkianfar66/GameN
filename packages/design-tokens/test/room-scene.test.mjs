@@ -167,7 +167,8 @@ test('the frame: whole people, held through the dark, every place framed when op
 test('a fifth wider (the owner, 11 November 2026): with the approved pictures, everyone whole and the view covered', async () => {
   const { roomSceneFrame } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
   const { REACH, WIDER, zoomFor } = await import('../../../design/phone-ui/components/room-scene/room-extension.mjs');
-  assert.deepEqual({ ...WIDER }, { [ROOM_ART_RELEASE]: 0.8 }, 'only the approved pictures are framed wider');
+  // 0.7.0: a match on the painted rooms' release draws its other rooms from the approved pictures, framed the same.
+  assert.deepEqual({ ...WIDER }, { [ROOM_ART_RELEASE]: 0.8, 'room-views-1.0.0': 0.8 }, 'only the approved pictures are framed wider');
   assert.equal(zoomFor(null), 1);
   assert.equal(zoomFor('design-0.9.0'), 1, 'older art keeps the pack\'s framing');
   for (const room of ROOMS) {
@@ -280,7 +281,7 @@ test('a Blackout window holds one frame, lit and dark, through any resize, until
 
 test('0.4.0: stand-ins and the recoil are plain inputs, checked on the way in', async () => {
   const { nextRoomSceneInput, ROOM_SCENE_DEFAULTS, ROOM_SCENE_VERSION } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
-  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.6.1');
+  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.7.0');
   assert.deepEqual([ROOM_SCENE_DEFAULTS.standIns, ROOM_SCENE_DEFAULTS.brace], [[], null]);
   const next = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, { standIns: ['seat-4', 6], brace: { seat: 'seat-4', dx: 6, dy: -3, extra: true } });
   assert.deepEqual(next.standIns, ['seat-4', 6]);
@@ -550,6 +551,88 @@ test('0.6.0: the windows option draws the voyage in a painted view\'s windows al
   }
 });
 
+test('0.7.0: the painted view: its data and web copies, one frame for any stage, the view by place, held through the dark and a remount', async () => {
+  const m = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
+  const { ROOM_VIEWS_ROOM_B } = await import('../../../design/phone-ui/components/room-scene/room-views-room-b.mjs');
+  const { PAINTED_RELEASE, VIEW_OF_PLACE, SET_VIEW, paintedPlaces } = await import('../../../design/phone-ui/components/room-scene/painted.mjs');
+  assert.equal(PAINTED_RELEASE, 'room-views-1.0.0');
+  // The data: five views, each drawn from one place, its pictures the release candidate's copies, byte for byte.
+  const release = 'design/room-views/release/room-views-1.0.0';
+  const manifest = JSON.parse(read(`${release}/manifest.json`));
+  const check = JSON.parse(read(`${release}/check.json`));
+  assert.equal(check.ok, true, 'the candidate passed its pixel check');
+  assert.deepEqual(Object.keys(ROOM_VIEWS_ROOM_B.views), ['A', 'B', 'C', 'D', 'E']);
+  const properties = new Set();
+  for (const [V, view] of Object.entries(ROOM_VIEWS_ROOM_B.views)) {
+    assert.equal(VIEW_OF_PLACE['room-b'][view.from], V, `${V}: drawn from ${view.from}'s place`);
+    assert.ok(!view.places[view.from], `${V}: the viewer is not in their own view`);
+    const files = manifest.rooms['room-b'][V].files.filter(f => !f.empty);
+    assert.deepEqual(view.pictures.map(p => p.sha256), files.map(f => f.sha256), `${V}: the candidate's copies`);
+    assert.ok(manifest.rooms['room-b'][V].bytes <= manifest.budgetBytesPerView, `${V}: within the budget`);
+    for (const p of view.pictures) {
+      assert.ok(!properties.has(p.property), p.property); properties.add(p.property);
+      // The plate is the cut, the plate's full height; its bands and masks lie inside it; past its top and foot, only
+      // the extension bands (the cut's width, 200 rows) and a window mask's continuation where its glass meets the edge.
+      const [x0, y0, x1, y1] = p.box;
+      assert.ok(x0 >= 84 && x1 <= 940 && x0 < x1 && y0 < y1, `${V} ${p.id}: across the cut`);
+      if (p.kind === 'plate') assert.deepEqual(p.box, [84, 0, 940, 1536], `${V}: the plate is the cut`);
+      else if (p.kind === 'extend') assert.ok(p.box.join() === '84,-200,940,0' || p.box.join() === '84,1536,940,1736', `${V} ${p.id}: past the top or foot`);
+      else if (p.kind === 'mask-extend') {
+        assert.ok((y0 === -200 && y1 === 0) || (y0 === 1536 && y1 === 1736), `${V} ${p.id}: past the top or foot`);
+        assert.ok(view.pictures.some(q => q.kind === 'mask' && p.id === `${q.id}-${y0 < 0 ? 'top' : 'bottom'}`), `${V} ${p.id}: its own mask's continuation`);
+      } else assert.ok(y0 >= 0 && y1 <= 1536 && ['band', 'mask'].includes(p.kind), `${V} ${p.id}: inside the plate`);
+      assert.ok(existsSync(join(REPO, release, p.file)), `${V} ${p.id}: ${p.file}`);
+    }
+    // Every view's skylight meets the plate's top, so its sky goes on into the top band.
+    assert.ok(view.pictures.some(p => p.id === 'mask-skylight-top'), `${V}: the skylight's sky goes on past the top`);
+    // Every band the order draws has its picture; every person's slots are named for a place the view shows.
+    for (const entry of view.order) {
+      const person = /^(B\d)( front)?$/.exec(entry);
+      if (person) assert.ok(view.places[person[1]], `${V} ${entry}: a place the view shows`);
+      else assert.ok(view.pictures.some(p => p.id === entry), `${V} ${entry}: its picture`);
+    }
+    assert.deepEqual(view.camera, { across: 854.49, middle: 767.4 });
+  }
+  // One frame for any stage: the same plate pixels across, centred on the same row.
+  const people = ['B1', 'B2', 'B3', 'B4'].map((slot, i) => ({ seat: i + 1, slot, character: `c${i + 1}`, name: `P${i + 1}`, health: 'Healthy' }));
+  const at = (size, more = {}) => m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'room-b', roster: 9, roomArt: PAINTED_RELEASE, size, people, self: 3, ...more });
+  for (const [width, height] of [[390, 653], [430, 741], [402, 551], [320, 438], [390, 609], [412, 781]]) {
+    const frame = m.roomSceneFrame(at({ width, height }));
+    assert.equal(m.viewOfFrame(frame), 'C', 'seat 3 stands at B3: Lyra\'s view');
+    assert.ok(Math.abs(frame.k - width / 854.49) < 1e-9);
+    assert.ok(Math.abs((width / 2 - frame.tx) / frame.k - 512) < 1e-6, 'the plate centred across');
+    assert.ok(Math.abs((height / 2 - frame.ty) / frame.k - 767.4) < 1e-6, 'the stage\'s middle on the camera\'s row');
+    // Whatever the stage shows past the plate's top or foot (a 20:9 phone), the 200-row extension bands cover.
+    assert.ok(frame.ty <= 200 * frame.k && height - (frame.ty + 1536 * frame.k) <= 200 * frame.k, `${width}x${height}: the bands cover the stage`);
+    assert.equal(frame.ty > 0, width === 412, `${width}x${height}: only the 20:9 phone shows past the plate`);
+    const places = m.roomScenePlaces(at({ width, height }), frame);
+    assert.deepEqual(places.map(p => p.id).sort(), ['B1', 'B2', 'B4'], 'the places view C shows');
+    for (const p of places) assert.ok(p.side >= 44 && p.left >= 0 && p.left + p.side <= width && p.top >= 46 && p.top + p.side <= height - 8, `${width}x${height} ${p.id}`);
+  }
+  const lit = m.roomSceneFrame(at({ width: 390, height: 653 }));
+  // The view asked for wins; with no place in the room, the set view.
+  assert.equal(m.viewOfFrame(m.roomSceneFrame(at({ width: 390, height: 653 }, { view: 'E' }))), 'E');
+  assert.equal(m.viewOfFrame(m.roomSceneFrame(at({ width: 390, height: 653 }, { self: null }))), SET_VIEW['room-b']);
+  assert.throws(() => at({ width: 390, height: 653 }, { view: 'F' }), TypeError);
+  // Held through the dark, where nobody's place is known, and across a remount in the same window: the same view and frame.
+  const dark = m.roomSceneFrame(at({ width: 430, height: 741 }, { lighting: 'dark', people: [], hold: 'w1' }), lit);
+  assert.deepEqual([m.viewOfFrame(dark), dark.k, dark.tx, dark.ty, dark.held], ['C', lit.k, lit.tx, lit.ty, true]);
+  const held = { context: dark.context, window: 'w1', k: dark.k, tx: dark.tx, ty: dark.ty, zoom: dark.zoom, panel: dark.panel, cold: false };
+  const again = m.roomSceneFrame(at({ width: 430, height: 741 }, { lighting: 'dark', people: [], self: null, hold: 'w1', heldFrame: held }));
+  assert.deepEqual([m.viewOfFrame(again), again.k, again.held], ['C', lit.k, true]);
+  // The other rooms of a painted match: today's approved pictures, a fifth wider.
+  const roomA = m.roomSceneFrame(at({ width: 390, height: 653 }, { room: 'room-a', people: [] }));
+  assert.deepEqual([m.viewOfFrame(roomA), roomA.zoom], [null, 0.8]);
+  // A painted place's square steps clear of an overlay too, inside its own place's box.
+  const view = ROOM_VIEWS_ROOM_B.views.C, frame = m.roomSceneFrame(at({ width: 390, height: 653 }));
+  const own = paintedPlaces(view, frame, frame.panel).find(p => p.id === 'B2');
+  const chip = { left: own.left - 10, top: own.top + own.side / 2 - 22, width: own.side + 20, height: 44 };
+  const stepped = m.roomScenePlaces(at({ width: 390, height: 653 }, { overlays: [chip] }), frame).find(p => p.id === 'B2');
+  assert.ok(stepped.stepped && !(stepped.top < chip.top + chip.height + 4 && chip.top < stepped.top + stepped.side + 4 && stepped.left < chip.left + chip.width + 4 && chip.left < stepped.left + stepped.side + 4));
+  const [x0, y0, x1, y1] = own.outline;
+  assert.ok(stepped.left + stepped.side / 2 >= x0 && stepped.left + stepped.side / 2 <= x1 && stepped.top + stepped.side / 2 >= y0 && stepped.top + stepped.side / 2 <= y1, 'still on its place');
+});
+
 test('inputs: unknown rooms, rosters, lights and states are refused; seat numbers read from seat ids', async () => {
   const { seatNumber, ROOM_NAMES, ROOM_SCENE_DEFAULTS } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
   assert.deepEqual(Object.keys(ROOM_NAMES).sort(), [...ROOMS].sort());
@@ -565,21 +648,23 @@ test('inputs: unknown rooms, rosters, lights and states are refused; seat number
   }
 });
 
-test('the check\'s record: every capture passed under the production headers, at the three phone sizes', () => {
+test('the check\'s record: every capture passed under the production headers, at each phone size', () => {
   const record = JSON.parse(read('design/phone-ui/components/room-scene/review/check.json'));
   const csp = record.headers.find(h => h.key === 'Content-Security-Policy')?.value ?? '';
   assert.match(csp, /default-src 'none'/);
   assert.match(csp, /img-src 'self' data:/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  assert.equal(captures.length, 33);
+  // Fourteen states at each of four phones: the owner's own iPhone (402 x 742), the two development presets and, from
+  // 0.7.0, a 20:9 Android phone (412 x 915).
+  assert.equal(captures.length, 56);
   for (const [key, c] of captures) {
     assert.ok(c.ok, `${key} passed`);
     assert.deepEqual(c.problems, [], `${key}: no page error or failed request`);
     assert.ok(c.violations.every(v => v.kind.startsWith('known:')), `${key}: no unexpected policy report`);
     assert.ok(existsSync(join(REPO, c.file)), `${key}: ${c.file}`);
   }
-  for (const size of Object.keys(SIZES)) {
+  for (const size of ['402x742', ...Object.keys(SIZES), '412x915']) {
     assert.ok(record.captures[`${size}/lit`].figures > 0 && record.captures[`${size}/lit`].tags === 4, `${size}: Room B's four people`);
     assert.equal(record.captures[`${size}/dark`].tags, 0, `${size}: nobody shown in the dark`);
     assert.ok(record.captures[`${size}/dark`].layout.held, `${size}: the lit frame held in the dark`);
@@ -592,6 +677,24 @@ test('the check\'s record: every capture passed under the production headers, at
     assert.ok(record.captures[`${size}/dark`].layers.includes('extend-dark'), `${size}: dark, the lights-out extension`);
     assert.equal(record.captures[`${size}/today`].layout.zoom, 1, `${size}: older art, the pack's framing`);
     assert.ok(!record.captures[`${size}/today`].layers.some(l => l.startsWith('extend')), `${size}: older art, no extension`);
+    // 0.7.0: the painted view from this player's place, with its sky and its people's slots; lights out, held, nobody.
+    const painted = record.captures[`${size}/painted`], dark = record.captures[`${size}/painted-dark`];
+    assert.ok(/^[A-E]$/.test(painted.layout.view) && painted.layers[0].startsWith('PV6-'), `${size}: a painted view, its plate first`);
+    assert.ok(painted.places > 0 && painted.skies > 0 && painted.tags > 0 && painted.figures === 0, `${size}: slots, sky and tags; the people are their module's`);
+    assert.ok(painted.art.every(a => a.endsWith('.webp')) && painted.art.length > 0, `${size}: the release candidate's web copies`);
+    assert.ok(dark.layout.held && dark.layout.view === painted.layout.view && dark.tags === 0, `${size}: lights out, the view held, nobody shown`);
+    // The owner's rule of 17 November: the one out of view is a chip on the right edge, none in the dark; offered, a button.
+    const offer = record.captures[`${size}/painted-offer`];
+    assert.ok(painted.away > 0 && /· out of view/.test(painted.awayText) && painted.awayOffered === 0, `${size}: the out-of-view chip`);
+    assert.ok(painted.awayBox[0] + painted.awayBox[2] <= painted.layout.panel.width - 4, `${size}: the chip inside the right edge`);
+    assert.equal(painted.awayBox[1], painted.labelBox[1], `${size}: the chip level with the room's name`);
+    assert.equal(offer.awayBox[1], offer.labelBox[1], `${size}: the offered chip level with the room's name`);
+    assert.equal(dark.away, 0, `${size}: no chip in the dark`);
+    assert.ok(offer.awayOffered > 0 && offer.ok, `${size}: offered, the chip is a button`);
+    // The extension bands only where the stage shows past the plate: the 20:9 phone, above and below.
+    for (const c of [painted, dark]) {
+      assert.equal(c.layers.includes('extend-top') && c.layers.includes('extend-bottom'), size === '412x915', `${size}: the extension bands where the stage shows past the plate`);
+    }
   }
   // The lifecycle probe (preview/probe.mjs), in the same bundle under the same headers: as the page
   // comes, and with the device's Reduce motion emulated. Every check passed, and none is missing.
@@ -604,7 +707,7 @@ test('the check\'s record: every capture passed under the production headers, at
     for (const c of run.checks) assert.ok(c.ok, `probe ${mode}: ${c.id}`);
   }
   const groups = probe.full.checks.map(c => c.id.split(':')[0]);
-  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 4 })) {
+  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 4, painted: 5 })) {
     assert.equal(groups.filter(g => g === group).length, count, `probe: the ${group} checks`);
   }
   assert.deepEqual(probe['device-reduced'].checks.map(c => c.id.split(':')[0]), ['device-reduced']);

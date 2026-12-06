@@ -25,6 +25,8 @@
 //             tags, the room's name and control and the overlays; none in the dark or once concealed;
 //             (0.6.1) in a crowded room at the Largest text, under a choice's bar and the chip, at each
 //             phone, still 8 px over its own tag
+//   painted   (0.7.0) Room B's painted view from the player's place: plate, sky, bands and slots in order,
+//             tags only for the places it shows; the view held through a Blackout window; the set view
 // With the device's Reduce motion (the check emulates it), it checks that setting instead.
 // design/tools/room-scene-check.mjs runs it under the production headers and records each result.
 // Desktop Chromium: not a phone, not Safari, not a screen reader.
@@ -44,6 +46,23 @@ function voyage(scene) {
   const times = all.map(a => Number(a.currentTime));
   return { count: all.length, time: times[0], same: times.every(t => t === times[0]), paused: all.every(a => a.playState === 'paused'),
     running: all.every(a => a.playState === 'running') };
+}
+/**
+ * Waits on the voyage itself: until every one of its animations has started (its `ready` promise), up to `limit`
+ * frames. A play() is pending until the browser starts the animation in a committed frame, and until then its time
+ * holds where it was set. Measured on 0.7.0 (30 November 2026), that took 2 to 4 frames, so a fixed wait of four
+ * frames could read the voyage before it started. Returns the frames it took, or null when it did not start.
+ */
+async function voyageStarts(scene, limit = 120) {
+  const all = [...scene.element.querySelectorAll('svg.amb')].flatMap(svg => svg.getAnimations({ subtree: true }));
+  let started = false;
+  Promise.all(all.map(a => a.ready)).then(() => { started = true; }, () => {});
+  for (let n = 0; n <= limit; n += 1) {
+    await settled();
+    if (started) return n;
+    await frames(1);
+  }
+  return null;
 }
 const geometry = scene => { const { frame, places } = scene.layout(); return JSON.stringify([frame.k, frame.tx, frame.ty, frame.panel, places]); };
 const boxOf = node => node && JSON.stringify([node.style.left, node.style.top, node.style.width, node.style.height]);
@@ -187,9 +206,12 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     const live = t;
     scene.update({ status: 'live', reducedMotion: false });
     const d = voyage(scene);
-    await frames(4);
+    // Read once it has started, and a frame on: not after a fixed count of frames (see voyageStarts).
+    const startedAfter = await voyageStarts(scene);
+    await frames(1);
     const e = voyage(scene);
-    check('time: back in motion, on the clock again', d.running && near(d.time, live, 1) && e.running && e.time > d.time, { resumedAt: d.time, clock: live, afterFrames: e.time });
+    check('time: back in motion, on the clock again', d.running && near(d.time, live, 1) && startedAfter !== null && e.running && e.time > d.time,
+      { resumedAt: d.time, clock: live, startedAfterFrames: startedAfter, aFrameLater: e.time });
     scene.suspend();
     const f = voyage(scene);
     t = 30000;
@@ -610,6 +632,105 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     scene.dispose();
     check('blocked: none in the dark; concealed drops the block; it follows a new seat and goes with null', inDark && lit && hidden && woke && follows && gone,
       { inDark, lit, hidden, woke, follows, gone });
+  });
+  // 9 · painted (0.7.0): Room B's painted view, from the player's own place.
+  await guarded('painted', async () => {
+    const art = 'room-views-1.0.0';
+    const scene = mount({ roomArt: art, targets: { seats: base.people.map(p => p.seat), picked: [] }, control: null });
+    const root = scene.element, laid = scene.layout(), view = laid.frame.view;
+    const own = base.people.find(p => String(p.seat) === String(base.self));
+    const order = [...root.querySelectorAll('.ms-rs-layers > *')].map(n => n.dataset.layer ?? (n.dataset.place ? `${n.dataset.place}${n.dataset.part === 'front' ? ' front' : ''}` : n.dataset.opening ? `sky:${n.dataset.opening}` : n.className));
+    const slots = scene.slots;
+    const inView = laid.people.map(p => String(p.seat)).sort();
+    const tagged = [...root.querySelectorAll('.ms-rs-person')].map(n => n.dataset.seat).sort();
+    const pressed = [...root.querySelectorAll('.ms-rs-press')].map(n => n.dataset.value).sort();
+    const first = order[0]?.startsWith('PV6-') && order.includes('sky:skylight');
+    // A slot for each place the view shows, whether or not someone stands there now.
+    const slotsOk = slots instanceof Map && slots.size >= laid.people.length && [...slots.values()].every(v => v.body instanceof Element);
+    const viewOk = /^[A-E]$/.test(view) && !laid.people.some(p => String(p.seat) === String(base.self)) && laid.offView.some(p => String(p.seat) === String(base.self));
+    check('painted: the view from the player\'s own place: its plate, sky and bands, a slot for each place it shows, tags and press squares for those people only, the rest off view',
+      first && slotsOk && viewOk && JSON.stringify(inView) === JSON.stringify(tagged) && JSON.stringify(inView) === JSON.stringify(pressed) && root.querySelectorAll('.ms-rs-fig').length === 0,
+      { view, order, slots: slots && [...slots.keys()], inView, tagged, pressed, offView: laid.offView, ownPlace: own?.slot });
+
+    // A Blackout window: the view and frame held through the dark and a resize; no slots in the dark; back lit, slots again.
+    scene.update({ hold: 'probe-painted' });
+    const before = scene.layout().frame;
+    scene.update({ lighting: 'dark', people: [], targets: null, size: large });
+    const darkFrame = scene.layout().frame, darkSlots = scene.slots;
+    const nobody = root.querySelectorAll('.ms-rs-tag, .ms-rs-press').length === 0;
+    scene.update({ lighting: 'lit', people: base.people, hold: null });
+    const after = scene.layout().frame;
+    const held = darkFrame.held && darkFrame.view === before.view && darkFrame.k === before.k && darkFrame.tx === before.tx && darkFrame.ty === before.ty;
+    check('painted: a Blackout window holds the view and the frame through the dark and a resize; no slots and nobody in the dark; lit again, the slots return',
+      held && darkSlots === null && nobody && scene.slots instanceof Map && after.view === before.view, { before, darkFrame, after, nobody });
+    scene.dispose();
+
+    // The view asked for wins; a viewer with no place sees the room's set view; a wall window's sky runs ahead of the skylight's.
+    const asked = mount({ roomArt: art, view: 'C', targets: null });
+    const viewC = asked.layout().frame.view;
+    const skies = [...asked.element.querySelectorAll('.ms-rs-sky')].map(n => ({ opening: n.dataset.opening, ahead: Number(n.querySelector('svg.amb')?.dataset.ahead) }));
+    asked.dispose();
+    const display = mount({ roomArt: art, self: null, targets: null, control: null });
+    const setView = display.layout().frame.view;
+    display.dispose();
+    const ahead = skies.find(x => x.opening === 'window')?.ahead > 0 && skies.find(x => x.opening === 'skylight')?.ahead === 0;
+    check('painted: the view asked for wins; a viewer with no place sees the set view; the wall window\'s sky runs ahead of the skylight\'s',
+      viewC === 'C' && setView === 'A' && ahead, { viewC, setView, skies });
+
+    // The owner's rule of 17 November: whoever is in the room but out of this view, other than the viewer, is a chip on
+    // the right edge, "Name · out of view"; offered, the chip is a 44 px button that picks them; none in the dark or
+    // concealed.
+    const outOf = mount({ roomArt: art, targets: null, control: null });
+    const oroot = outOf.element, oview = outOf.layout();
+    const awaySeats = oview.offView.filter(p => String(p.seat) !== String(base.self)).map(p => String(p.seat)).sort();
+    const chips = () => [...oroot.querySelectorAll('.ms-rs-away')];
+    const plain = chips();
+    const plainSeats = plain.map(n => n.dataset.seat).sort();
+    const labelTop = oroot.querySelector('.ms-rs-label')?.offsetTop;
+    const onEdge = plain.every(n => { const right = n.offsetLeft + n.offsetWidth; return right <= size.width - 4 && right >= size.width - 16; });
+    const level = plain[0]?.offsetTop === labelTop;
+    const worded = plain.every(n => n.textContent.includes('· out of view'));
+    const quiet = plain.every(n => n.tagName === 'SPAN' && !n.dataset.intent);
+    const sent = intents.length;
+    outOf.update({ active: base.self, targets: { seats: base.people.filter(p => awaySeats.includes(String(p.seat))).map(p => p.seat), picked: [] } });
+    const offered = chips();
+    const buttons = offered.length === plain.length && offered.every(n => n.tagName === 'BUTTON' && n.dataset.intent === 'seat' && n.offsetHeight >= 44);
+    const levelOffered = offered[0]?.offsetTop === labelTop;
+    offered[0]?.click();
+    const picked = intents.slice(sent);
+    const pickedOk = picked.length === 1 && picked[0][0] === 'seat' && String(picked[0][1]) === awaySeats[0];
+    outOf.update({ lighting: 'dark', hold: 'probe-away', targets: null });
+    const darkNone = chips().length === 0;
+    outOf.update({ lighting: 'lit', hold: null, status: 'concealed' });
+    const hiddenNone = chips().length === 0;
+    outOf.dispose();
+    check('painted: whoever is in the room but out of view, other than the viewer, is a chip on the right edge, level with the room\'s name, "· out of view"; offered, a 44 px button there that picks them; none in the dark or concealed',
+      awaySeats.length > 0 && JSON.stringify(plainSeats) === JSON.stringify(awaySeats) && onEdge && level && levelOffered && worded && quiet && buttons && pickedOk && darkNone && hiddenNone,
+      { awaySeats, plainSeats, onEdge, labelTop, level, levelOffered, worded, quiet, buttons, picked, darkNone, hiddenNone, boxes: plain.map(n => [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight]) });
+
+    // At the Largest text the room's name and a chip no longer fit side by side: the chip goes under the name, 6 px clear
+    // of its box (12 px while offered, so the ring is clear too), 8 px inside the right edge and inside the scene;
+    // offered, no shorter than the plain chip.
+    const html = document.documentElement, wasSize = html.style.fontSize;
+    try {
+      html.style.fontSize = '200%';
+      const big = mount({ roomArt: art, targets: null, control: null });
+      const broot = big.element, w = broot.clientWidth, h = broot.clientHeight;
+      const name = broot.querySelector('.ms-rs-label'), nameBottom = name.offsetTop + name.offsetHeight;
+      const look = () => [...broot.querySelectorAll('.ms-rs-away')]
+        .map(n => ({ left: n.offsetLeft, top: n.offsetTop, right: n.offsetLeft + n.offsetWidth, bottom: n.offsetTop + n.offsetHeight }));
+      const plainBig = look();
+      big.update({ active: base.self, targets: { seats: base.people.filter(p => awaySeats.includes(String(p.seat))).map(p => p.seat), picked: [] } });
+      const offeredBig = look();
+      big.dispose();
+      const under = (list, space) => list.length === awaySeats.length && list.every(c => c.top >= nameBottom + space
+        && c.left >= 8 && Math.abs(c.right - (w - 8)) <= 0.5 && c.bottom <= h);
+      const taller = offeredBig.every((c, i) => c.bottom - c.top >= plainBig[i].bottom - plainBig[i].top);
+      check('painted: at the Largest text the chip goes under the room\'s name, clear of it and inside the scene; offered, its ring clear and no shorter than the plain chip',
+        under(plainBig, 6) && under(offeredBig, 12) && taller, { w, h, nameBottom, plainBig, offeredBig, taller });
+    } finally {
+      html.style.fontSize = wasSize;
+    }
   });
   return { mode: 'full', ok: checks.every(c => c.ok), checks };
 }

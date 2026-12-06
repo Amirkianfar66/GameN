@@ -31,10 +31,11 @@ import { iconSvg } from '../icons.mjs';
 import { layoutTags } from '../tag-layout.mjs';
 import { SKY_EPOCH, ambientLayer } from './ambient.mjs';
 import { clearOfOverlays, phoneFrame, pressRects } from './framing.mjs';
+import { PAINTED_ROOMS, PAINTED_RELEASE, SET_VIEW, VIEW_OF_PLACE, mountPainted, paintedFrame, paintedPlaces, paintedView } from './painted.mjs';
 import { roomLayers } from './room-art.mjs';
 import { REACH, extensionLayer, zoomFor } from './room-extension.mjs';
 
-export const ROOM_SCENE_VERSION = 'room-scene-0.6.1';
+export const ROOM_SCENE_VERSION = 'room-scene-0.7.0';
 export const ROOM_NAMES = Object.freeze({ 'command-room': 'Command Room', 'room-a': 'Room A', 'room-b': 'Room B', hospital: 'Hospital', jail: 'Jail' });
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const [bx, by, box] = FRAME.box;
@@ -71,7 +72,12 @@ export const ROOM_SCENE_DEFAULTS = Object.freeze({
   // 0.6.0: the seat the Officer has blocked, a public fact: sheet 21's "Blocked" pill over that person's tag.
   // null for none. Seats, as in `people`.
   blocked: null,
+  // 0.7.0: which painted view of the room to draw ('A' to 'E'), on a match whose room art is the painted rooms'
+  // (room-views-1.0.0). null: the view from this viewer's own place in the room, or the room's set view (a shared
+  // display, a viewer elsewhere). The view is geometry and art only; who is drawn in it is `people`'s.
+  view: null,
 });
+const VIEWS = Object.freeze(['A', 'B', 'C', 'D', 'E']);
 
 /** One shell overlay, checked and copied: a box in CSS pixels, of no negative size. */
 function overlayBox(o, i) {
@@ -115,6 +121,8 @@ export function nextRoomSceneInput(previous, input) {
   if (next.clock !== null && typeof next.clock?.now !== 'function') throw new TypeError('A clock is null or has now()');
   if (next.hold !== null && next.hold !== false && next.hold !== true && typeof next.hold !== 'string') throw new TypeError('hold is a Blackout window\'s id, true, or null');
   if (next.roomArt !== null && typeof next.roomArt !== 'string') throw new TypeError('roomArt is a room-art release, or null');
+  if (next.view !== null && next.view !== undefined && !VIEWS.includes(next.view)) throw new TypeError(`view is one of ${VIEWS.join(', ')}, or null`);
+  next.view = next.view ?? null;
   const standIns = next.standIns ?? [];
   if (!Array.isArray(standIns)) throw new TypeError('standIns is a list of seats');
   const brace = next.brace ?? null;
@@ -175,22 +183,31 @@ const heldFrom = held => (held ? { ...held, panel: { ...held.panel }, holding: t
  */
 export function roomSceneFrame(state, previous = null) {
   const panel = { width: state.size.width, height: state.size.height, cap: state.insets.top, pad: state.insets.bottom };
-  // The owner's "a fifth wider" with the approved room pictures; the pack's framing with older art.
-  const zoom = zoomFor(state.roomArt);
-  const context = JSON.stringify([state.room, state.roster, zoom]);
   const window = holdWindow(state.hold);
   const dark = state.lighting === 'dark';
   const holding = window !== null || dark;
   // With no frame of its own yet, a scene starts from the held frame it was given (0.5.1).
   const from = previous ?? heldFrom(state.heldFrame ?? null);
+  const concealed = state.status === 'concealed';
+  // 0.7.0: a painted view frames by its camera alone. Its view is the one asked for, or this viewer's own place's; a
+  // hold, or concealment, keeps the view it had, since whose place it is may not be known in the dark.
+  const painted = state.roomArt === PAINTED_RELEASE && !!PAINTED_ROOMS[state.room];
+  const kept = painted ? viewOfFrame(from, state) : null;
+  const letter = painted ? state.view ?? ((holding || concealed) && kept ? kept : roomSceneView(state)) : null;
+  // The owner's "a fifth wider" with the approved room pictures; the pack's framing with older art.
+  const zoom = painted ? 1 : zoomFor(state.roomArt);
+  const context = JSON.stringify(painted ? [state.room, state.roster, PAINTED_RELEASE, letter] : [state.room, state.roster, zoom]);
   const prev = from?.context === context ? from : null;
   if (holding && prev && (prev.holding ? sameWindow(prev.window, window) : dark)) {
     return { ...prev, holding: true, held: true, window: typeof window === 'string' ? window : prev.window ?? window };
   }
   // Concealed, the room keeps the frame it had (0.5.1): it is geometry only, and the people it was made for
   // are no longer in the input.
-  const concealed = state.status === 'concealed';
   if (concealed && prev) return prev;
+  if (painted) {
+    const view = paintedView(state.room, state.roomArt, letter);
+    return { ...paintedFrame(view, panel), panel, context, zoom, holding, window, held: false, cold: dark && !state.people.length };
+  }
   const scene = sceneOf(state.room, state.roster);
   const people = placed(state).map(({ person, slot }) => ({ ...slot, eliminated: person.health === 'Eliminated' }));
   const cold = dark && !people.length;
@@ -206,7 +223,34 @@ export function roomSceneFrame(state, previous = null) {
 export function roomScenePlaces(state, frame) {
   const { width, height, cap, pad } = frame.panel;
   const bounds = { left: 0, top: cap, right: Math.min(width, state.size.width), bottom: Math.min(height - pad, state.size.height - state.insets.bottom) };
-  return clearOfOverlays(pressRects(state.room, state.roster, frame.panel, frame), state.overlays ?? [], { room: state.room, roster: state.roster, frame, bounds });
+  return clearOfOverlays(ownPlaces(state, frame), state.overlays ?? [], { room: state.room, roster: state.roster, frame, bounds });
+}
+
+/**
+ * 0.7.0: the painted view a frame draws ('A' to 'E'), read from its context, or null for a frame of today's pictures.
+ * A frame carries its view in its context, so a held frame keeps it across a remount (hold(), 0.5.1).
+ */
+export function viewOfFrame(frame, state = null) {
+  let context = null;
+  try { context = JSON.parse(frame?.context ?? 'null'); } catch { return null; }
+  if (!Array.isArray(context) || context[2] !== PAINTED_RELEASE) return null;
+  if (state && (context[0] !== state.room || context[1] !== state.roster)) return null;
+  return VIEWS.includes(context[3]) ? context[3] : null;
+}
+
+/** 0.7.0: the painted view for this input when nothing holds one: the one asked for, the viewer's own place's, or the room's set view. */
+export function roomSceneView(state) {
+  if (state.roomArt !== PAINTED_RELEASE || !PAINTED_ROOMS[state.room]) return null;
+  if (state.view) return state.view;
+  const own = state.people.find(p => sameSeat(state.self, p.seat))?.slot;
+  return VIEW_OF_PLACE[state.room]?.[own] ?? SET_VIEW[state.room];
+}
+
+/** Each place's own press square in a frame, before any overlay: the room's places, or a painted view's (0.7.0). */
+function ownPlaces(state, frame) {
+  const letter = viewOfFrame(frame);
+  if (letter) return paintedPlaces(paintedView(state.room, PAINTED_RELEASE, letter), frame, frame.panel);
+  return pressRects(state.room, state.roster, frame.panel, frame);
 }
 
 /**
@@ -242,11 +286,13 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
 
   let state = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, input);
   let frame = null, layersKey = null, suspended = false, disposed = false, seq = 0;
+  // 0.7.0: a painted view's slots for its people, by place: { body, front }, in the view's depth order. null otherwise.
+  let placeSlots = null;
   // The ambient layer's time: running on the ship's clock, or held still at one sampled moment.
   let ambientLive = false, heldMs = null;
   const people = new Map();
   // The overlay's controls, kept by identity so a focused one survives every ordinary update.
-  const overlay = { cover: null, label: null, notice: null, cards: null, cardsBySeat: new Map(), slots: new Map(), control: null, veil: null };
+  const overlay = { cover: null, label: null, notice: null, cards: null, cardsBySeat: new Map(), slots: new Map(), control: null, veil: null, away: new Map() };
   const on = { onSeat: handlers.onSeat ?? null, onSlot: handlers.onSlot ?? null, onControl: handlers.onControl ?? null,
     onFocusReturn: handlers.onFocusReturn ?? null };
 
@@ -285,8 +331,9 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     for (const node of [entry.body, entry.front]) if (node) releaseCrewFigure(root, node);
     remove(entry.group);
   }
-  // The boxes the room's art keeps clear, in its own units: none for today's pictures (0.6.0; 0.7.0, each painted view's).
-  const artKeepClear = () => [];
+  // The boxes the room's art keeps clear, in its own units: none for today's pictures (0.6.0); a painted view's own
+  // (0.7.0): its wall screen, its food capsule's hatch and its wall window, in the plate's pixels.
+  const artKeepClear = () => { const letter = viewOfFrame(frame); return letter ? paintedView(state.room, PAINTED_RELEASE, letter).keepClear : []; };
   function clearPeople() {
     for (const entry of people.values()) release(entry);
     people.clear();
@@ -294,12 +341,20 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
 
   /** Builds the room's pictures and ambient layer when the room, the lights or the frame change; true if rebuilt. */
   function paintLayers() {
-    const key = JSON.stringify([state.room, state.lighting, frame.k, frame.tx, frame.ty, frame.zoom, state.artReady]);
+    const letter = viewOfFrame(frame);
+    const key = JSON.stringify([state.room, state.lighting, frame.k, frame.tx, frame.ty, frame.zoom, state.artReady, letter, state.size.width, state.size.height]);
     if (key === layersKey) return false;
     layersKey = key;
     layers.replaceChildren();
+    placeSlots = null;
     if (!state.artReady) return true;
     const dark = state.lighting === 'dark';
+    if (letter) {
+      // 0.7.0: the painted view: its plate, the sky in its openings, its bands and its people's slots, far to near.
+      const view = paintedView(state.room, PAINTED_RELEASE, letter);
+      placeSlots = mountPainted(doc, layers, { room: state.room, view, frame, size: state.size, dark, id: `rs${++seq}` }).slots;
+      return true;
+    }
     for (const layer of roomLayers(state.room, { dark })) {
       const art = el('span', 'ms-rs-art');
       art.dataset.layer = layer.id;
@@ -321,12 +376,17 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     return true;
   }
 
-  const ambientAnimations = () => [...layers.querySelectorAll('svg.amb')].flatMap(svg => svg.getAnimations?.({ subtree: true }) ?? []);
+  // Each ambient animation with how far its opening's clock runs ahead of the ship's (0.7.0: a painted view's wall
+  // window, so nothing the ship passes is in two openings at once), in ms; 0 elsewhere.
+  const ambientAnimations = () => [...layers.querySelectorAll('svg.amb')].flatMap(svg => {
+    const ahead = 1000 * (Number(svg.dataset.ahead) || 0);
+    return (svg.getAnimations?.({ subtree: true }) ?? []).map(animation => ({ animation, ahead }));
+  });
   /**
-   * Where the running voyage stands now (NaN when it is not running). Read before an update changes
-   * anything, so the moment survives an update that also rebuilds the pictures (a new size, the lights).
+   * Where the running voyage stands now on the ship's clock (NaN when it is not running). Read before an update
+   * changes anything, so the moment survives an update that also rebuilds the pictures (a new size, the lights).
    */
-  const standingNow = () => (ambientLive ? Number(ambientAnimations()[0]?.currentTime) : NaN);
+  const standingNow = () => { const [first] = ambientAnimations(); return ambientLive && first ? Number(first.animation.currentTime) - first.ahead : NaN; };
 
   /**
    * The ambient layer runs on the ship's one clock while the scene is current, in motion and has a trusted
@@ -344,7 +404,7 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     if (live) {
       if (!ambientLive || rebuilt) {
         const ms = state.clock.now() - SKY_EPOCH;
-        for (const animation of animations) { animation.currentTime = ms; animation.play(); }
+        for (const { animation, ahead } of animations) { animation.currentTime = ms + ahead; animation.play(); }
       }
       heldMs = null;
     } else {
@@ -352,8 +412,8 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
       if (heldMs === null) {
         heldMs = Number.isFinite(standing) ? standing : state.clock ? state.clock.now() - SKY_EPOCH : 0;
       }
-      if (stopping || rebuilt || animations.some(a => a.currentTime !== heldMs || a.playState !== 'paused')) {
-        for (const animation of animations) { animation.currentTime = heldMs; animation.pause(); }
+      if (stopping || rebuilt || animations.some(({ animation, ahead }) => animation.currentTime !== heldMs + ahead || animation.playState !== 'paused')) {
+        for (const { animation, ahead } of animations) { animation.currentTime = heldMs + ahead; animation.pause(); }
       }
     }
     ambientLive = live;
@@ -454,6 +514,90 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
   }
 
   /**
+   * 0.7.0, the owner's rule of 17 November: whoever is in the room but outside this painted view, other than the
+   * viewer, shows as a chip on the right edge, "Juno · out of view". Presence is public. Offered, the chip is how they
+   * are picked (a seat intent, as a press square's); otherwise it takes no taps. None in the dark or concealed, and
+   * none with today's pictures, which show everyone.
+   */
+  function paintAway() {
+    const letter = frame ? viewOfFrame(frame) : null;
+    const view = letter ? paintedView(state.room, PAINTED_RELEASE, letter) : null;
+    const lit = !!view && state.status !== 'concealed' && state.lighting !== 'dark' && state.artReady;
+    const away = lit ? placed(state).filter(({ person, slot }) => !view.places[slot.id] && !sameSeat(state.self, person.seat)) : [];
+    const seats = state.targets?.seats ?? null;
+    const wanted = new Set(away.map(({ person }) => String(person.seat)));
+    for (const [seat, node] of overlay.away) if (!wanted.has(seat)) { remove(node); overlay.away.delete(seat); }
+    for (const { person } of away) {
+      const id = String(person.seat);
+      const offered = !!seats?.some(seat => sameSeat(seat, person.seat));
+      let node = overlay.away.get(id);
+      if (node && node.dataset.kind !== (offered ? 'offer' : 'chip')) { remove(node); overlay.away.delete(id); node = null; }
+      if (!node) {
+        node = el(offered ? 'button' : 'span', 'ms-rs-away', offered ? { type: 'button' } : {});
+        node.dataset.kind = offered ? 'offer' : 'chip';
+        if (offered) node.dataset.intent = 'seat';
+        over.append(node);
+        overlay.away.set(id, node);
+      }
+      node.dataset.seat = id;
+      const content = JSON.stringify([seatNumber(person), person.name]);
+      if (node.dataset.content !== content) {
+        const num = el('b', 'ms-rs-tag__num');
+        num.textContent = String(seatNumber(person));
+        const name = el('span', 'ms-rs-away__name');
+        name.textContent = person.name;
+        const where = el('span', 'ms-rs-away__where');
+        where.textContent = '· out of view';
+        const way = el('span', 'ms-rs-away__way', { 'aria-hidden': 'true' });
+        way.innerHTML = iconSvg('chevronRight', { className: 'ms-rs-ic' });
+        node.replaceChildren(num, name, where, way);
+        node.dataset.content = content;
+      }
+      if (offered) {
+        node.dataset.value = String(person.seat);
+        node.setAttribute('aria-label', `${person.name}, player ${seatNumber(person)}, out of view`);
+        node.toggleAttribute('data-picked', !!state.targets?.picked?.some(seat => sameSeat(seat, person.seat)));
+        unavailable(node, !accepting());
+      }
+      node.toggleAttribute('data-dim', !!seats?.length && !offered);
+    }
+  }
+
+  /**
+   * The out-of-view chips on the right edge, 8 px inside it, level with the room's name and one under another: the
+   * ceiling's corner, where nobody stands in any view, so a chip stays put whether or not anyone is offered. Where the
+   * text is too large for the name and a chip side by side, the chip goes under the name. Clear of the room's name and
+   * control, the shell's overlays (a choice's bar moves them down), what the art keeps clear and every offered square:
+   * 6 px clear, or 12 px while offered, so an offered chip's ring stays clear too. Their boxes join `keepClear`, so the
+   * tags keep clear of them.
+   */
+  function placeAway(keepClear) {
+    const chips = [...overlay.away.values()];
+    if (!chips.length) return;
+    const { width, height, pad: bottom } = frame.panel;
+    const space = chips.some(node => node.tagName === 'BUTTON') ? 12 : 6;
+    const offers = [...people.values()].filter(entry => entry.press?.offsetWidth)
+      .map(({ press }) => ({ left: press.offsetLeft, top: press.offsetTop, width: press.offsetWidth, height: press.offsetHeight }));
+    // layoutTags keeps a tag clear of a kept box with no space: the chips' space is added to the boxes here.
+    const clear = [...keepClear, ...offers].map(b => ({ left: b.left - space, top: b.top - space, width: b.width + 2 * space, height: b.height + 2 * space }));
+    let y = overlay.label?.offsetTop ?? 10;
+    const measured = chips.map(node => {
+      const w = node.offsetWidth || 150, h = node.offsetHeight || 26;
+      // layoutTags puts a tag's top `lift` above `at.bottom`: with no lift, `at.bottom` is where the chip's top goes.
+      const item = { seat: `away-${node.dataset.seat}`, at: { x: width - 8 - w / 2, bottom: y }, width: w, height: h, self: false };
+      y += h + space;
+      return item;
+    });
+    const { places } = layoutTags({ panel: { width, height }, pad: 8, gap: space, lift: 0, footClear: bottom + 8, keepClear: clear, tags: measured });
+    const spot = new Map(places.map(p => [String(p.seat), p]));
+    chips.forEach((node, i) => {
+      const { left, top } = spot.get(measured[i].seat);
+      Object.assign(node.style, { left: `${left}px`, top: `${top}px` });
+      keepClear.push({ left, top, width: measured[i].width, height: measured[i].height });
+    });
+  }
+
+  /**
    * The tags whole on screen and apart (#222 item 34), by tag-layout.mjs's rules with the pack's room
    * numbers: centred on the press square and 2 px above its foot, 4 px inside the scene and no lower
    * than the bottom inset and a standard tag's height above its foot, clear of the room's name and its
@@ -466,16 +610,17 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
    */
   function placeTags() {
     const { width, height, pad: bottom } = frame.panel;
-    const shown = [...people.values()].filter(entry => entry.tag && entry.at);
-    if (!shown.length) return;
-    const measure = entry => ({ seat: entry.group.dataset.seat, at: entry.at, self: entry.self,
-      width: entry.tag.offsetWidth || 72, height: entry.tag.offsetHeight || 26 });
     const keepClear = roomSceneKeepClear(state, frame, artKeepClear());
     const label = overlay.label;
     if (label?.offsetWidth) keepClear.push({ left: label.offsetLeft, top: label.offsetTop, width: label.offsetWidth, height: label.offsetHeight });
     const control = overlay.control;
     // The control is centred by a translateX(-50%): its box starts half its width left of its offset.
     if (control?.offsetWidth) keepClear.push({ left: control.offsetLeft - control.offsetWidth / 2, top: control.offsetTop, width: control.offsetWidth, height: control.offsetHeight });
+    placeAway(keepClear);
+    const shown = [...people.values()].filter(entry => entry.tag && entry.at);
+    if (!shown.length) return;
+    const measure = entry => ({ seat: entry.group.dataset.seat, at: entry.at, self: entry.self,
+      width: entry.tag.offsetWidth || 72, height: entry.tag.offsetHeight || 26 });
     const rules = { panel: { width, height }, pad: 4, gap: 2, lift: 2, footClear: bottom + 26 };
     // The Blocked pill and its person's tag, as one: the pill's height and 8 px ride on the tag's top, the
     // two centred on the tag's press point. Placed first, so the other tags keep 2 px clear of both.
@@ -507,7 +652,8 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     const active = sameSeat(state.active, person.seat);
     if (active) {
       if (!entry.turn) { entry.turn = el('span', 'ms-rs-turn', { 'aria-hidden': 'true' }); entry.turn.innerHTML = iconSvg('turn', { filled: true, className: 'ms-rs-ic' }); entry.group.append(entry.turn); }
-      const headTop = frame.ty + (slot.at[1] - 250 * slot.scale) * frame.k;
+      // Over the head: the room's drawing's, or a painted view's place's (0.7.0), with room for the mark.
+      const headTop = slot.painted ? frame.ty + (slot.painted.head[1] - slot.painted.headR) * frame.k - 26 : frame.ty + (slot.at[1] - 250 * slot.scale) * frame.k;
       Object.assign(entry.turn.style, { left: `${rect.left + rect.side / 2}px`, top: `${Math.max(frame.panel.cap + 2, Math.min(rect.top - 30, headTop))}px` });
     } else if (entry.turn) { entry.turn.remove(); entry.turn = null; }
     rect = press;
@@ -530,7 +676,11 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
 
   /** `base`: each place's own square, where its tag and turn mark go; `rects`: where its press square goes (0.6.0). */
   function paintPeople(rects, base = rects) {
-    const shown = state.status === 'concealed' || state.lighting === 'dark' || !state.artReady ? [] : placed(state);
+    // 0.7.0: in a painted view, those at the places it shows; the people's own module draws them in the slots.
+    const letter = viewOfFrame(frame);
+    const view = letter ? paintedView(state.room, PAINTED_RELEASE, letter) : null;
+    const all = state.status === 'concealed' || state.lighting === 'dark' || !state.artReady ? [] : placed(state);
+    const shown = view ? all.filter(({ slot }) => view.places[slot.id]).map(({ person, slot }) => ({ person, slot: { ...slot, painted: view.places[slot.id] } })) : all;
     const keep = new Set(shown.map(({ person }) => String(person.seat)));
     for (const [seat, entry] of people) if (!keep.has(seat)) { release(entry); people.delete(seat); }
     const seats = state.targets?.seats ?? null;
@@ -545,7 +695,7 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
       entry.group.dataset.seat = id;
       const rect = base.get(slot.id);
       const dim = !!seats?.length && !seats.some(seat => sameSeat(seat, person.seat));
-      figure(entry, person, slot);
+      if (!view) figure(entry, person, slot);
       for (const node of [entry.body, entry.front]) node?.toggleAttribute('data-dim', dim);
       tag(entry, person, rect, dim);
       marks(entry, person, slot, rect, rects.get(slot.id));
@@ -683,14 +833,16 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
       layers.replaceChildren();
       layersKey = null;
       clearPeople();
+      paintAway();
       paintOver(new Map());
       settle(true, standing);
       return;
     }
     const rects = new Map(roomScenePlaces(state, frame).map(r => [r.id, r]));
-    const base = new Map(pressRects(state.room, state.roster, frame.panel, frame).map(r => [r.id, r]));
+    const base = new Map(ownPlaces(state, frame).map(r => [r.id, r]));
     const rebuilt = paintLayers();
     paintPeople(rects, base);
+    paintAway();
     figureMarks();
     paintOver(rects);
     placeTags();
@@ -738,11 +890,17 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
     const places = rects.map(({ id, left, top, side }) => ({ slot: id, left, top, side }));
     const bySlot = new Map(places.map(p => [p.slot, p]));
     const showsPeople = state.status !== 'concealed' && state.lighting === 'lit';
+    const view = viewOfFrame(frame);
+    const present = showsPeople ? placed(state) : [];
     return {
+      // 0.7.0: `view` is the painted view drawn ('A' to 'E'), or null; its k is CSS pixels per plate pixel.
       frame: { k: frame.k, tx: frame.tx, ty: frame.ty, zoom: frame.zoom, panel: { width: frame.panel.width, height: frame.panel.height },
-        held: frame.held, window: frame.window, cold: frame.cold },
+        held: frame.held, window: frame.window, cold: frame.cold, view },
       places,
-      people: showsPeople ? placed(state).map(({ person, slot }) => ({ seat: person.seat, ...bySlot.get(slot.id) })) : [],
+      people: present.filter(({ slot }) => bySlot.has(slot.id)).map(({ person, slot }) => ({ seat: person.seat, ...bySlot.get(slot.id) })),
+      // 0.7.0: who is in the room but not in this painted view: the viewer, whose eyes it is, and whoever stands out of
+      // its slice. Frontend's text alternative lists them; the room's chip for them is the next step.
+      offView: present.filter(({ slot }) => !bySlot.has(slot.id)).map(({ person, slot }) => ({ seat: person.seat, slot: slot.id })),
       // 0.6.0: the places whose press square an overlay covers and could not step clear of: offer them another way.
       covered: rects.filter(r => r.covered).map(r => r.id),
     };
@@ -760,5 +918,13 @@ export function mountRoomScene(host, input = {}, handlers = {}) {
      * scene never touches what the game puts in it.
      */
     get films() { return disposed ? null : films; },
+    /**
+     * 0.7.0: a painted view's slots for its people, by place ('B1'): { body, front }, each an element in the scene's
+     * stacking context at its depth in the view's order, between the bands that hide the person and the ones they stand
+     * in front of. The people's own module draws each person there, in the plate's pixels placed by layout().frame
+     * (k, tx, ty). null for today's pictures, in the dark, concealed, and after dispose(). The scene empties them on
+     * each rebuild of its pictures (a new size, the lights), so the module mounts again then.
+     */
+    get slots() { return disposed || !placeSlots || state.status === 'concealed' || state.lighting === 'dark' ? null : placeSlots; },
   });
 }

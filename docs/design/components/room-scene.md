@@ -1,6 +1,6 @@
 # Room scene: Designer's runtime component
 
-**Version:** `room-scene-0.6.1`. **Status (3 December 2026):** 0.6.1 keeps the Officer's "Blocked" pill on its own person's tag in a crowded room. Gameplay UI's comparison for connecting 0.6.0's inputs found it on another person's tag, or far above its own, at the Largest text under a choice's bar. 0.6.0 is the first step of the painted rooms' path into the room view (the owner's approval is recorded on #280). It adds three things, all code with no new art: offered people and positions step clear of the shell's overlays, the tags keep clear of the boxes they are given, and the ambient layer can draw the voyage in a painted view's own windows. It also draws the Officer's "Blocked" pill of sheet 21. Without the new inputs it draws what 0.5.1 drew. 0.6.1's base is main at `51f2d67d`.
+**Version:** `room-scene-0.7.0`. **Status (6 December 2026):** 0.7.0 is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. It is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room. Its base is 0.6.1 (#394), on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
 
 0.5.1 answered two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). Integration admits its module graph to the hosted build and registers the room art's version. It is not a release.
 
@@ -15,6 +15,52 @@
 - the approved room pictures, `room-drawing-1.0.0` (DSN-REQ-18), through the art bundles;
 - the owner's "a fifth wider" framing, with the rooms' extension above and below the pictures (11 November);
 - the Officer's "Blocked" pill on sheet 21 (0.6.0).
+
+## What changed in 0.7.0
+
+The owner approved the painted rooms for the game's room view on 30 November 2026 (recorded on #280). The Lead set the order: Room B first, alone; `room-views-1.0.0` its own release, prepared as a candidate outside `design/releases/`; `room-drawing-1.0.0` unchanged for pinned matches and as the fallback.
+
+- **The painted path (`painted.mjs`).** With `roomArt: 'room-views-1.0.0'`, Room B is drawn from its painted view:
+  - its plate;
+  - the sky in its openings;
+  - its bands, far to near, as `room-views-room-b.mjs` orders them;
+  - between the bands, two slots for each place the view shows: the person's body, and what is drawn in front of the bands that cover them.
+- **The view (`view`, new input).** Each of Room B's five places sees its own view: B1 to B5 are views A to E.
+  - `view: null` draws the view from this viewer's own place. A viewer with no place in the room, such as a shared display, gets the room's set view: A, until the owner chooses the display's view.
+  - The view is held with the frame: through a Blackout window, while concealed and across a remount (`hold()` keeps it in its context), since whose place it is may not be known in the dark.
+- **The frame.** On every stage, a painted view shows the same 854.49 plate pixels across, centred, with the stage's middle on plate row 767.4. A phone only scales and moves the plate, so the frame depends on nothing but the stage's size. `layout().frame.k` is CSS pixels per plate pixel, and `layout().frame.view` names the view.
+  - Every person stays in view across the full width, and the sides are never cropped.
+  - A stage taller for its width than the plate, such as a 20:9 Android phone (412 × 915, a stage of 412 × 781), shows the plate's full height and about 20 px more above and below. Extension bands fill that from the plate's edge, falling into the room's shadow, as 0.3.0's extension did (the Lead, 30 November).
+  - Where the skylight's glass meets the plate's top, the sky goes on into the band, under a veil of the same fall, so it darkens as the walls do rather than stopping at a black strip.
+  - Only the bands a stage shows are drawn, so the other phones load none.
+- **The sky.** It is the room scene's own voyage, in the openings, placed as the page the owner accepted on 18 November placed it (the people's `skylight.mjs`, ported here):
+  - the glass is cut to the stage;
+  - Room B's cream world rises low in the skylight;
+  - a wall window shows no home world, and its clock runs ahead of the skylight's, so nothing the ship passes is in both at once;
+  - each opening is cut to the plate's own black by its mask.
+
+  It runs on the ship's one clock, as every window does.
+- **Lights out (my design, for the owner's approval).** The whole room by the game's night rule (`lighting.mjs`), applied to each pixel by an SVG filter: the ink-to-steel ramp by the root of the luminance, with a trace of the colour's hue. The voyage is dimmed by the night rule's space mix, and nobody is drawn.
+- **The people.** The scene draws no crew figure in a painted view.
+  - `scene.slots` gives each place's slots, `{ body, front }`, for the people's own module to draw in. It is `null` in the dark, while concealed and with today's pictures.
+  - The scene draws the tags, the turn mark and the offered press squares, for the places the view shows. A press square is the place's own, at least 44 px, and steps clear of the shell's overlays as 0.6.0's squares do.
+  - `layout().offView` lists who is in the room but not in the view: the viewer, whose eyes it is, and whoever stands out of its slice.
+- **The out-of-view chip (the owner's rule of 17 November, recorded on #280).** "Presence is public: the person in a player's blind place shows as a chip on the right edge, for example 'Juno · out of view'. That chip is also how they are targeted where the rules allow it."
+  - Whoever is in the room but outside this view, other than the viewer, has a chip on the right edge, 8 px inside it: their number, their name, "· out of view" and a chevron pointing out. A viewer with no place in the room also sees a chip for the person at the view's own place.
+  - It looks like a name tag. It sits level with the room's name, in the ceiling's corner where nobody stands in any view, so it stays put whether or not anyone is offered. Further chips go one under another. Where the text is too large for the name and a chip side by side, as at the Largest text, the chip goes under the name.
+  - It keeps 6 px clear of the room's name and control, the shell's overlays (a choice's bar moves it down), what the art keeps clear, and every offered square. While offered it keeps 12 px clear, so its ring is clear too. The tags keep clear of it.
+  - Offered (`targets.seats`), it is a button at least 44 px tall, and never shorter than the plain chip, with a press square's ring. A tap gives `onSeat` that seat, as a press square's does. Picked, its ring is the press square's picked ring. Otherwise it takes no taps.
+  - None in the dark, while concealed, or with today's pictures, which show everyone.
+- **The pictures and their budget.** `design/room-views/release/room-views-1.0.0/` holds the candidate. `design/tools/room-views-release.py` writes it and checks it, by the Lead's budget of 30 November:
+  - The cut is the part every supported stage shows: x 84 to 940, the plate's full height.
+  - The plate is WebP at quality 92. The bands and masks are WebP lossless, with their alpha.
+  - Each view's two extension bands are drawn by code from the plate's edge, WebP at quality 92 with lossless alpha. Where a window's mask meets the edge, a lossless continuation of the mask lets the sky go on.
+  - 56 copies, 3,028,056 bytes for the five views, each under the 700 KB budget: A 650,280, B 565,484, C 660,346, D 606,066 and E 545,880.
+  - Plates: SSIM mean 0.9873–0.9882, 1st percentile 0.9594–0.9632. Extension bands, against the bands drawn again: SSIM mean 0.9952 or more, 1st percentile 0.9874 or more, alpha exact. Bands, masks and the masks' continuations: exact.
+  - Each copy is pinned beside its master's sha256. The copies carry no content credentials (the masters keep theirs), and the manifest marks each one AI-generated.
+- **The data.** `design/tools/room-views-data.mjs` writes `room-views-room-b.mjs` from the room views' files (#335) and the candidate's manifest: 61,499 bytes, 11,780 gzipped. Writing it again, and checking the candidate against its masters, need #335's files: 0.7.0 depends on #335.
+
+Not in 0.7.0 yet, and listed: the wall screen's atom diagram (views B and C; the painted screen stays black), the food capsule's moving parts (a game part, through a hook like the fixed rooms'), the "You" pill, and the people's module fitted to the slots (the Motion & Cinematics builder's, after the hold).
 
 ## What changed in 0.6.1
 
@@ -134,7 +180,9 @@ Designer's, runtime-safe, in `design/phone-ui/components/`:
 
 | Path | What |
 | --- | --- |
-| `room-scene/room-scene.mjs` | `mountRoomScene()`, `nextRoomSceneInput()`, `roomSceneFrame()`, `roomScenePlaces()`, `roomSceneKeepClear()` (0.6.0), `seatNumber()`, `ROOM_NAMES`, `ROOM_SCENE_DEFAULTS`, `ROOM_SCENE_VERSION` |
+| `room-scene/room-scene.mjs` | `mountRoomScene()`, `nextRoomSceneInput()`, `roomSceneFrame()`, `roomScenePlaces()`, `roomSceneKeepClear()` (0.6.0), `viewOfFrame()` and `roomSceneView()` (0.7.0), `seatNumber()`, `ROOM_NAMES`, `ROOM_SCENE_DEFAULTS`, `ROOM_SCENE_VERSION` |
+| `room-scene/painted.mjs` | 0.7.0: the painted path. `PAINTED_RELEASE`, `PAINTED_ROOMS`, `VIEW_OF_PLACE`, `SET_VIEW`, `paintedView()`, `paintedFrame()`, `paintedPlaces()`, `paintedSkies()`, `nightFilterMarkup()` and `mountPainted()` |
+| `room-scene/room-views-room-b.mjs` | 0.7.0: Room B's five painted views (pictures, camera, places, glass, order and kept-clear boxes), written by `design/tools/room-views-data.mjs` |
 | `room-scene/room-scene.css` | Every style, scoped under `.ms-room-scene`; it imports `ambient.css` |
 | `room-scene/framing.mjs` | `phoneFrame`, `paintedExtent`, `pressRects`: the pack's framing (T1 as corrected in #229); `clearOfOverlays` and `OVERLAY_CLEAR` (0.6.0): the press squares clear of the shell's overlays |
 | `room-scene/figure-extents.mjs` | The measured outlines the framing needs, written by `design/tools/phone-ui-figure-extents.mjs` |
@@ -146,6 +194,8 @@ Designer's, runtime-safe, in `design/phone-ui/components/`:
 | `tag-layout.mjs` | `layoutTags()` and `TAG_RULES` (0.5.0): where the name tags go, whole and apart, shared with the board's tags (#298). Pure: measured boxes in, places out |
 | `room-scene/preview/` | Development only: the preview on the pack's synthetic fixtures, and the lifecycle probe (`probe.mjs`) |
 | `room-scene/review/` | The check's captures and `check.json` |
+
+0.7.0's pictures are a release candidate outside the component and outside `design/releases/`: `design/room-views/release/room-views-1.0.0/` (the web copies, `manifest.json` and `check.json`), written and checked by `design/tools/room-views-release.py`. Integration admits it with the budget.
 
 **Used unchanged**, already in the hosted graph:
 - `apps/game/hosted/board-v2-drawing/slots-four.mjs`, `fit-four.mjs` and `lighting.mjs`;
@@ -234,6 +284,7 @@ scene.dispose();               // removes the element, its listener and the crew
 | The room's name and its control | 3200 |
 
 - **Coordinates:** CSS pixels from the scene's top left, as in `layout()`. `layout().frame` (`k`, `tx`, `ty`) places the room's 1024 × 768 drawing.
+- **In a painted view (0.7.0)** the room's layers are, from the back: the plate at 1, the sky at 2, the extension bands at 4, then the view's order, its i-th entry (a band, or a person's slot) at 10 + 10 × i. The marks, squares, tags, name and control keep the values above. `layout().frame` places the plate's 1024 × 1536 pixels. The films' place in a painted view is not designed yet.
 - **A film that draws a person itself** names that seat in `standIns`, and the scene leaves the person's figure out. A recoil is `brace`.
 - **The scene never touches** what the game puts in `films`. It hides the container while concealed, and removes it with the scene on `dispose()`.
 
@@ -274,6 +325,7 @@ No input carries a role, a team or any other private fact.
 | `roomArt` | Public | `null` | The room-art release the match's bundles carry. `'room-drawing-1.0.0'` frames a fifth wider, with the extension; anything else, or `null`, keeps the pack's framing. A change frames afresh, even within a hold |
 | `overlays` | Phone | `[]` | 0.6.0: the boxes the shell lays over the scene, `{ left, top, width, height }` in CSS pixels from its top left: a choice's bar, the "Other rooms · n" chip. Offered people and positions step clear of them, on their own place; the tags and the Blocked pill keep clear; the frame never moves for them. Kept while concealed: they are the shell's geometry |
 | `blocked` | Public | `null` | 0.6.0: the seat the Officer has blocked: sheet 21's "Blocked" pill over that person's tag, while the lit room shows them, placed with the tag as one (0.6.1). Dropped when concealed |
+| `view` | Public | `null` | 0.7.0: the painted view to draw, `'A'` to `'E'`, on a match whose `roomArt` is `'room-views-1.0.0'`. `null`: the view from `self`'s place, or the room's set view. Held with the frame through a Blackout window |
 
 ## Callbacks
 
@@ -387,7 +439,40 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.6.1, on main at `51f2d67d`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `8b4e3d9d` with the source clean; the build and the tests on the commit that records it:
+- **0.7.0, on main at `51f2d67d` with 0.6.1,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4), run on the files before the commit:
+
+  | Check | Result |
+  | --- | --- |
+  | `packages/design-tokens/test/room-scene.test.mjs` | 17 of 17 |
+  | `apps/game/test/planet-room-scene.test.mjs` (the connection) | 12 of 12 |
+  | `npm run build`, then `npm run test:design` | The build passes. 524 of 549: the new test passes. All 25 failures stop at `Food consumer source: content differs: design/phone-ui/components/room-scene/framing.mjs`. Main's registration (`docs/integration/room-scene-060-source-2026-12-02.json`) pins 0.6.0's room graph, and 0.7.0 changes `framing.mjs`, `room-extension.mjs`, `room-scene.css` and `room-scene.mjs`, and adds `painted.mjs` and `room-views-room-b.mjs`. Main alone, with its own install and the same build: 548 of 548 |
+  | `npm run test:tooling` | 289 of 360. All 71 failures stop at the same registration: 70 tests, and 1 file that fails as it loads. Main alone: 364 of 364 |
+  | `node design/tools/room-scene-check.mjs` | 56 of 56 captures (fourteen states at 402 × 742, 390 × 844, 430 × 932 and 412 × 915), and 44 of 44 probe checks |
+  | `python3 -I design/tools/room-views-release.py check`, against #335's `design/room-views/` at `670c6f12` | Passed: 56 copies, 3,028,056 bytes, each view under its budget |
+  | `node design/tools/room-views-data.mjs … --check`, against the same | Current |
+
+
+  - **The new test** checks the data against the candidate's manifest, copy for copy, and where each picture lies: the plate is the cut, the bands and masks lie inside it, and only the extension bands and the skylight's continuation lie past it. It then checks:
+    - one frame on six stages, among them 412 × 781, where only the 20:9 phone shows past the plate and the bands cover what it shows;
+    - the view from the viewer's place, the view asked for, and the set view for a viewer with no place;
+    - the view held through the dark and across a remount;
+    - the other rooms a fifth wider;
+    - a painted square stepping clear of an overlay, still on its place.
+  - **The probe's five new checks** (`painted`):
+    - the view from the player's own place, with its plate, sky, bands and slots, and tags and squares for the people it shows;
+    - a Blackout window holding the view and the frame through the dark and a resize, with no slots and nobody;
+    - the view asked for, the set view, and the wall window's sky running ahead of the skylight's;
+    - the out-of-view chips: one for each person out of the view other than the viewer, on the right edge and level with the room's name; offered, a 44 px button that picks them; none in the dark or concealed;
+    - at the Largest text, the chip under the room's name and clear of it (6 px, and 12 px while offered), inside the scene, and offered no shorter than the plain chip.
+  - **The captures** add `painted`, `painted-dark` and `painted-offer` at each phone, and the owner's phone (402 × 742) and the 20:9 phone in every state. The record's test also asks for a chip in `painted`, level with the room's name, none in `painted-dark`, and a button in `painted-offer`, level too.
+    - **The clock check's one-off, and its cause.** The 0.5.0 time check "back in motion, on the clock again" failed once in 0.7.0's first run, as it had once against 0.5.1: the voyage had not moved four frames after going live. The voyage was right; the check read it too soon.
+      - When the scene goes live it sets each of the voyage's 63 animations to the clock and plays it. A played animation is pending until the browser starts it in a committed frame, and until then its time holds where it was set.
+      - Measured in 160 trials, at one, four, eight and sixteen times slower CPU: they started on the 2nd to 4th frame, mostly the 3rd. The check read them after a fixed four, so one slow frame was enough to read them unstarted.
+      - The check now waits on the voyage itself: every animation started (its `ready`), up to 120 frames, then one frame more. It records how many frames that took. In each of the three runs: started after 3 frames, and a frame later 33 to 50 ms past the clock's 13 s.
+    - In the first 412 × 915 capture, the top band was a flat black strip over the skylight: it continued the plate's own black glass. Now the sky goes on into the band.
+  - **The captures and the record** (`review/`) are recorded on this commit in the next one, as 0.6.0's and 0.6.1's were.
+
+- **0.6.1, as recorded on main at `51f2d67d`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `8b4e3d9d` with the source clean; the build and the tests on the commit that records it:
 
   | Check | Result |
   | --- | --- |

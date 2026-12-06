@@ -1,0 +1,262 @@
+{
+ "release": "room-views-1.0.0",
+ "ok": true,
+ "problems": [],
+ "totalBytes": 3028056,
+ "files": {
+  "room-b/A/PV6-A-2.png": {
+   "ssimMean": 0.9876,
+   "ssimP1": 0.9605,
+   "psnr": 34.56,
+   "ok": true
+  },
+  "room-b/A/band-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/A/band-1.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/A/band-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/A/mask-skylight.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/A/extend-top.png": {
+   "alphaExact": true,
+   "ssimMean": 0.9973,
+   "ssimP1": 0.9895,
+   "ok": true
+  },
+  "room-b/A/extend-bottom.png": {
+   "ssimMean": 0.9959,
+   "ssimP1": 0.9897,
+   "psnr": 48.81,
+   "ok": true
+  },
+  "room-b/A/mask-skylight-top.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/PV6-B-1.png": {
+   "ssimMean": 0.9876,
+   "ssimP1": 0.9614,
+   "psnr": 35.67,
+   "ok": true
+  },
+  "room-b/B/band-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/band-1.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/band-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/capsule-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/band-3.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/mask-skylight.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/mask-screen.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/B/extend-top.png": {
+   "alphaExact": true,
+   "ssimMean": 0.9977,
+   "ssimP1": 0.9874,
+   "ok": true
+  },
+  "room-b/B/extend-bottom.png": {
+   "ssimMean": 0.9952,
+   "ssimP1": 0.9874,
+   "psnr": 48.46,
+   "ok": true
+  },
+  "room-b/B/mask-skylight-top.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/PV6-C-2.png": {
+   "ssimMean": 0.9873,
+   "ssimP1": 0.9632,
+   "psnr": 35.89,
+   "ok": true
+  },
+  "room-b/C/wall-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/band-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/band-1.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/band-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/stool-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/capsule-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/fix-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/band-3.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/stool-3.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/fix-3.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/mask-skylight.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/mask-window.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/mask-screen.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/C/extend-top.png": {
+   "alphaExact": true,
+   "ssimMean": 0.9981,
+   "ssimP1": 0.9888,
+   "ok": true
+  },
+  "room-b/C/extend-bottom.png": {
+   "ssimMean": 0.9957,
+   "ssimP1": 0.9888,
+   "psnr": 48.74,
+   "ok": true
+  },
+  "room-b/C/mask-skylight-top.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/D/PV6-D-3.png": {
+   "ssimMean": 0.988,
+   "ssimP1": 0.9594,
+   "psnr": 34.81,
+   "ok": true
+  },
+  "room-b/D/band-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/D/band-1.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/D/band-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/D/mask-skylight.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/D/extend-top.png": {
+   "alphaExact": true,
+   "ssimMean": 0.9975,
+   "ssimP1": 0.9892,
+   "ok": true
+  },
+  "room-b/D/extend-bottom.png": {
+   "ssimMean": 0.9958,
+   "ssimP1": 0.9894,
+   "psnr": 48.5,
+   "ok": true
+  },
+  "room-b/D/mask-skylight-top.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/PV6-E-1.png": {
+   "ssimMean": 0.9882,
+   "ssimP1": 0.9622,
+   "psnr": 35.75,
+   "ok": true
+  },
+  "room-b/E/band-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/stool-0.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/band-1.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/band-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/stool-2.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/band-3.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/mask-skylight.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/mask-window.png": {
+   "exact": true,
+   "ok": true
+  },
+  "room-b/E/extend-top.png": {
+   "alphaExact": true,
+   "ssimMean": 0.9976,
+   "ssimP1": 0.9886,
+   "ok": true
+  },
+  "room-b/E/extend-bottom.png": {
+   "ssimMean": 0.996,
+   "ssimP1": 0.9899,
+   "psnr": 48.78,
+   "ok": true
+  },
+  "room-b/E/mask-skylight-top.png": {
+   "exact": true,
+   "ok": true
+  }
+ }
+}
