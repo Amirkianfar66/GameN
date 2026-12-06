@@ -168,8 +168,9 @@ test('the frame: whole people, held through the dark, every place framed when op
 test('a fifth wider (the owner, 11 November 2026): with the approved pictures, everyone whole and the view covered', async () => {
   const { roomSceneFrame } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
   const { REACH, WIDER, zoomFor } = await import('../../../design/phone-ui/components/room-scene/room-extension.mjs');
-  // 0.7.0: a match on the painted rooms' release draws its other rooms from the approved pictures, framed the same.
-  assert.deepEqual({ ...WIDER }, { [ROOM_ART_RELEASE]: 0.8, 'room-views-1.0.0': 0.8 }, 'only the approved pictures are framed wider');
+  // 0.7.0: a match on the painted rooms' release (0.8.0: room-views-1.1.0) draws its other rooms from the approved
+  // pictures, framed the same.
+  assert.deepEqual({ ...WIDER }, { [ROOM_ART_RELEASE]: 0.8, 'room-views-1.1.0': 0.8 }, 'only the approved pictures are framed wider');
   assert.equal(zoomFor(null), 1);
   assert.equal(zoomFor('design-0.9.0'), 1, 'older art keeps the pack\'s framing');
   for (const room of ROOMS) {
@@ -282,7 +283,7 @@ test('a Blackout window holds one frame, lit and dark, through any resize, until
 
 test('0.4.0: stand-ins and the recoil are plain inputs, checked on the way in', async () => {
   const { nextRoomSceneInput, ROOM_SCENE_DEFAULTS, ROOM_SCENE_VERSION, BRACE_LIMIT } = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
-  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.7.1');
+  assert.equal(ROOM_SCENE_VERSION, 'room-scene-0.8.0');
   assert.deepEqual([ROOM_SCENE_DEFAULTS.standIns, ROOM_SCENE_DEFAULTS.brace], [[], null]);
   const next = nextRoomSceneInput(ROOM_SCENE_DEFAULTS, { standIns: ['seat-4', 6], brace: { seat: 'seat-4', dx: 6, dy: -3, extra: true } });
   assert.deepEqual(next.standIns, ['seat-4', 6]);
@@ -562,12 +563,17 @@ test('0.7.0: the painted view: its data and web copies, one frame for any stage,
   const m = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
   const { ROOM_VIEWS_ROOM_B } = await import('../../../design/phone-ui/components/room-scene/room-views-room-b.mjs');
   const { PAINTED_RELEASE, VIEW_OF_PLACE, SET_VIEW, paintedPlaces } = await import('../../../design/phone-ui/components/room-scene/painted.mjs');
-  assert.equal(PAINTED_RELEASE, 'room-views-1.0.0');
+  assert.equal(PAINTED_RELEASE, 'room-views-1.1.0');
   // The data: five views, each drawn from one place, its pictures the release candidate's copies, byte for byte.
-  const release = 'design/room-views/release/room-views-1.0.0';
+  const release = 'design/room-views/release/room-views-1.1.0';
   const manifest = JSON.parse(read(`${release}/manifest.json`));
   const check = JSON.parse(read(`${release}/check.json`));
   assert.equal(check.ok, true, 'the candidate passed its pixel check');
+  // 0.8.0: Room B's copies in room-views-1.1.0 are room-views-1.0.0's, byte for byte.
+  const old = JSON.parse(read('design/room-views/release/room-views-1.0.0/manifest.json'));
+  for (const V of 'ABCDE') {
+    assert.deepEqual(manifest.rooms['room-b'][V].files.map(f => [f.name, f.copy ?? null, f.sha256 ?? null]), old.rooms['room-b'][V].files.map(f => [f.name, f.copy ?? null, f.sha256 ?? null]), `${V}: 1.0.0's copies`);
+  }
   assert.deepEqual(Object.keys(ROOM_VIEWS_ROOM_B.views), ['A', 'B', 'C', 'D', 'E']);
   const properties = new Set();
   for (const [V, view] of Object.entries(ROOM_VIEWS_ROOM_B.views)) {
@@ -627,9 +633,9 @@ test('0.7.0: the painted view: its data and web copies, one frame for any stage,
   const held = { context: dark.context, window: 'w1', k: dark.k, tx: dark.tx, ty: dark.ty, zoom: dark.zoom, panel: dark.panel, cold: false };
   const again = m.roomSceneFrame(at({ width: 430, height: 741 }, { lighting: 'dark', people: [], self: null, hold: 'w1', heldFrame: held }));
   assert.deepEqual([m.viewOfFrame(again), again.k, again.held], ['C', lit.k, true]);
-  // The other rooms of a painted match: today's approved pictures, a fifth wider.
-  const roomA = m.roomSceneFrame(at({ width: 390, height: 653 }, { room: 'room-a', people: [] }));
-  assert.deepEqual([m.viewOfFrame(roomA), roomA.zoom], [null, 0.8]);
+  // The other rooms of a painted match: today's approved pictures, a fifth wider (0.8.0: Room A is painted too).
+  const command = m.roomSceneFrame(at({ width: 390, height: 653 }, { room: 'command-room', people: [] }));
+  assert.deepEqual([m.viewOfFrame(command), command.zoom], [null, 0.8]);
   // A painted place's square steps clear of an overlay too, inside its own place's box.
   const view = ROOM_VIEWS_ROOM_B.views.C, frame = m.roomSceneFrame(at({ width: 390, height: 653 }));
   const own = paintedPlaces(view, frame, frame.panel).find(p => p.id === 'B2');
@@ -638,6 +644,105 @@ test('0.7.0: the painted view: its data and web copies, one frame for any stage,
   assert.ok(stepped.stepped && !(stepped.top < chip.top + chip.height + 4 && chip.top < stepped.top + stepped.side + 4 && stepped.left < chip.left + chip.width + 4 && chip.left < stepped.left + stepped.side + 4));
   const [x0, y0, x1, y1] = own.outline;
   assert.ok(stepped.left + stepped.side / 2 >= x0 && stepped.left + stepped.side / 2 <= x1 && stepped.top + stepped.side / 2 >= y0 && stepped.top + stepped.side / 2 <= y1, 'still on its place');
+});
+
+test('0.8.0: Room A painted from the same release: its data and copies, the view by place and the set view, its round window as the owner\'s page drew it, and nobody given to the people\'s module yet', async () => {
+  const m = await import('../../../design/phone-ui/components/room-scene/room-scene.mjs');
+  const { ROOM_VIEWS_ROOM_A } = await import('../../../design/phone-ui/components/room-scene/room-views-room-a.mjs');
+  const { PAINTED_RELEASE, PAINTED_ROOMS, VIEW_OF_PLACE, SET_VIEW, paintedFrame, paintedSkies, slotOf } = await import('../../../design/phone-ui/components/room-scene/painted.mjs');
+  const { AMBIENT_ROOMS } = await import('../../../design/phone-ui/components/room-scene/ambient.mjs');
+  assert.equal(ROOM_VIEWS_ROOM_A.release, PAINTED_RELEASE);
+  assert.equal(PAINTED_ROOMS['room-a'], ROOM_VIEWS_ROOM_A);
+  const release = `design/room-views/release/${PAINTED_RELEASE}`;
+  const manifest = JSON.parse(read(`${release}/manifest.json`)), check = JSON.parse(read(`${release}/check.json`));
+  assert.equal(check.ok, true, 'the release passed its pixel check');
+  assert.deepEqual(Object.keys(ROOM_VIEWS_ROOM_A.views), ['A', 'B', 'C', 'D', 'E']);
+  assert.deepEqual({ ...VIEW_OF_PLACE['room-a'] }, { A1: 'A', A2: 'B', A3: 'C', A4: 'D', A5: 'E' });
+  assert.equal(SET_VIEW['room-a'], 'A', 'a viewer with no place in Room A sees view A: the owner\'s rule (6 December 2026)');
+  const properties = new Set();
+  for (const [V, view] of Object.entries(ROOM_VIEWS_ROOM_A.views)) {
+    assert.ok(!view.places[view.from], `${V}: the viewer is not in their own view`);
+    assert.equal(Object.keys(view.places).length, 3, `${V}: three of the other four places`);
+    const files = manifest.rooms['room-a'][V].files.filter(f => !f.empty);
+    assert.deepEqual(view.pictures.map(p => p.sha256), files.map(f => f.sha256), `${V}: the release's copies`);
+    assert.ok(manifest.rooms['room-a'][V].bytes <= manifest.budgetBytesPerView, `${V}: within the budget`);
+    for (const p of view.pictures) {
+      assert.ok(p.property.startsWith('--rv-room-a-') && !properties.has(p.property), p.property); properties.add(p.property);
+      assert.ok(existsSync(join(REPO, release, p.file)), `${V} ${p.id}: ${p.file}`);
+    }
+    // The order: each place the view shows once, as a body slot; each front part by its picture, drawn as a band.
+    for (const entry of view.order) {
+      const slot = slotOf(entry);
+      if (slot) assert.ok(view.places[slot.place] && slot.part === 'body', `${V} ${entry}: a place the view shows`);
+      else assert.ok(view.pictures.some(p => p.id === entry && p.kind === 'band'), `${V} ${entry}: its front part's picture`);
+    }
+    assert.deepEqual(view.order.filter(e => slotOf(e)).sort(), Object.keys(view.places).sort(), `${V}: every place it shows, once`);
+    // The round window, in views B and D: Room A's own window layer, its glass circle stretched along the opening's
+    // ellipse onto it and grown; drawn in the mask's box on the stage; no clock ahead of another opening's.
+    const win = view.glass.window;
+    assert.equal(!!win, V === 'B' || V === 'D', `${V}: the round window`);
+    if (!win) continue;
+    assert.ok(win.grow > 1 && win.grow < 1.05, `${V}: grown a little`);
+    const size = { width: 390, height: 703 }, frame = paintedFrame(view, size);
+    const [o] = paintedSkies(view, frame, size).openings;
+    const mask = view.pictures.find(p => p.id === win.mask), at = ([x, y]) => [frame.tx + x * frame.k, frame.ty + y * frame.k];
+    assert.deepEqual(o.box, [...at([mask.box[0], mask.box[1]]).map(Math.floor), ...at([mask.box[2], mask.box[3]]).map(Math.ceil)], `${V}: the mask's box`);
+    const glass = AMBIENT_ROOMS['room-a'].windows[0], [a, b, c, d, e, f] = o.stretch;
+    const map = ([x, y]) => [a * x + c * y + e + o.box[0], b * x + d * y + f + o.box[1]];
+    const centre = map([glass.cx, glass.cy]), want = at(win.ellipse.centre);
+    assert.ok(Math.hypot(centre[0] - want[0], centre[1] - want[1]) < 1e-6, `${V}: the glass's centre on the ellipse's`);
+    const th = (win.ellipse.rotationDeg * Math.PI) / 180;
+    for (const [axis, semi] of [[[Math.cos(th), Math.sin(th)], win.ellipse.semiAxes[0]], [[-Math.sin(th), Math.cos(th)], win.ellipse.semiAxes[1]]]) {
+      const p = map([glass.cx + glass.r * axis[0], glass.cy + glass.r * axis[1]]);
+      assert.ok(Math.abs(Math.hypot(p[0] - centre[0], p[1] - centre[1]) - semi * win.grow * frame.k) < 1e-6, `${V}: stretched along the ellipse's axes`);
+    }
+    assert.equal(o.ahead, 0);
+  }
+  assert.equal(ROOM_VIEWS_ROOM_A.views.B.glass.window.grow, 1.0171, 'view B grown as the owner\'s page grew it');
+  // View D's mask is drawn from its recorded departure (the Lead, 6 December 2026), with the Lead's guards.
+  const dMask = manifest.rooms['room-a'].D.files.find(f => f.name === 'mask-window.png');
+  const dep = dMask.departure;
+  assert.deepEqual([dep.raysMoved, dep.maxMovePx, dep.endRaysMovePx, dep.openingPx, dep.centresUnderSky['lightness0.25OrMore'], dMask.sampling.centresInside],
+    [79, 4.02, [0, 0], { windowFile: 32353, release: 32443 }, 0, 32443]);
+  assert.equal(check.files['room-a/D/mask-window.png'].departureRemade, true);
+  // The front parts, version 2 (the Lead, 6 December 2026): each place's parts are cut to the columns anyone there can draw
+  // in, the people module's reach widened by the brace and 16 px. The module's reach must stay inside them: if it ever grows
+  // past them, the parts would no longer cover everyone who can stand there.
+  const { roomPeopleReach } = await import('../../../design/phone-ui/components/room-people/room-people.mjs');
+  for (const [V, view] of Object.entries(ROOM_VIEWS_ROOM_A.views)) {
+    const f = view.fronts, brace = Math.ceil((2 * view.camera.across) / 390);
+    assert.ok(f && f.version === 2 && f.bracePx === brace && f.padPx === 16, `${V}: version 2's columns, the brace ${brace} px and 16 px`);
+    assert.deepEqual(Object.keys(f.columns).sort(), Object.keys(view.places).sort(), `${V}: columns for the places the view draws`);
+    for (const place of Object.keys(view.places)) {
+      const reach = roomPeopleReach('room-a', V, place), [c0, c1] = f.columns[place];
+      assert.ok(reach, `${V} ${place}: the module gives a reach`);
+      assert.ok(c0 <= Math.max(0, reach.box[0] - brace - 16) && c1 >= Math.min(1024, reach.box[2] + brace + 16),
+        `${V} ${place}: the reach [${reach.box[0]}, ${reach.box[2]}] with the brace and 16 px lies inside the columns [${c0}, ${c1}]`);
+      for (const p of view.pictures.filter(q => q.id.startsWith(`front-${place}-`))) {
+        assert.ok(p.box[0] >= c0 && p.box[2] <= c1, `${V} ${p.id}: inside its place's columns`);
+        const at = view.order.indexOf(p.id), body = view.order.indexOf(place);
+        const next = view.order.findIndex((e, i) => i > body && slotOf(e)?.part === 'body');
+        assert.ok(at > body && (next < 0 || at < next), `${V} ${p.id}: drawn after ${place}'s person and before any nearer person`);
+      }
+    }
+  }
+  // The frame: the view by place on every phone, three places shown, the set view, the asked view, held in the dark.
+  const people = ['A1', 'A2', 'A3', 'A4'].map((slot, i) => ({ seat: [1, 4, 7, 9][i], slot, character: `c${i + 1}`, name: `P${i + 1}`, health: 'Healthy' }));
+  const atSize = (size, more = {}) => m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'room-a', roster: 9, roomArt: PAINTED_RELEASE, size, people, self: 4, ...more });
+  for (const [width, height] of [[390, 653], [430, 741], [402, 551], [412, 781]]) {
+    const frame = m.roomSceneFrame(atSize({ width, height }));
+    assert.deepEqual([m.viewOfFrame(frame), frame.zoom], ['B', 1], 'seat 4 at A2 sees view B, unwidened');
+    const places = m.roomScenePlaces(atSize({ width, height }), frame);
+    assert.deepEqual(places.map(p => p.id).sort(), ['A1', 'A4', 'A5'], 'the places view B shows');
+    for (const p of places) assert.ok(p.side >= 44 && p.left >= 0 && p.left + p.side <= width && p.top >= 46 && p.top + p.side <= height - 8, `${width}x${height} ${p.id}`);
+  }
+  assert.equal(m.viewOfFrame(m.roomSceneFrame(atSize({ width: 390, height: 653 }, { self: null }))), 'A', 'no place in Room A: view A');
+  assert.equal(m.viewOfFrame(m.roomSceneFrame(atSize({ width: 390, height: 653 }, { view: 'D' }))), 'D', 'the view asked for');
+  const lit = m.roomSceneFrame(atSize({ width: 430, height: 741 }));
+  const dark = m.roomSceneFrame(atSize({ width: 430, height: 741 }, { lighting: 'dark', people: [], hold: 'w1' }), lit);
+  assert.deepEqual([m.viewOfFrame(dark), dark.k, dark.tx, dark.ty, dark.held], ['B', lit.k, lit.tx, lit.ty, true]);
+  // The people's module draws Room A's and Room B's people (0.2.0).
+  assert.deepEqual([...m.PEOPLE_ROOMS], ['room-a', 'room-b']);
 });
 
 test('0.7.1: the people\'s own module is given public facts and geometry alone, by the agreed keys, only what changed; nobody in the dark or concealed', async () => {
@@ -655,7 +760,8 @@ test('0.7.1: the people\'s own module is given public facts and geometry alone, 
   // Lit, in the viewer's own view (B3 sees C): the people at the view's places, by the agreed keys alone; never the viewer.
   const input = given(lit);
   assert.equal(letter, 'C');
-  assert.deepEqual(Object.keys(input), ['slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
+  assert.deepEqual(Object.keys(input), ['room', 'slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
+  assert.equal(input.room, 'room-b');
   assert.deepEqual(m.ROOM_PEOPLE_KEYS, ['seat', 'character', 'place', 'health']);
   assert.deepEqual(input.people.map(p => p.place).sort(), people.map(p => p.slot).filter(place => view.places[place]).sort(), 'the people at the view\'s places, nobody else');
   // View C shows B1, B2 and B4: the viewer stands at B3, and seat 5 at B5 is out of view. Neither is passed.
@@ -681,6 +787,30 @@ test('0.7.1: the people\'s own module is given public facts and geometry alone, 
   assert.deepEqual(given(trapped, input.slots).people, input.people);
   // The module takes the scene's input as it is, and every person in it.
   assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, input));
+  // 0.8.0: Room A's people too (room-people 0.2.0). The room is named, the people at the view's places are passed by the
+  // same keys, and the module takes them.
+  const peopleA = ['A1', 'A2', 'A3', 'A4', 'A5'].map((slot, i) => ({ seat: i + 1, slot, character: `c${i + 1}`, name: `P${i + 1}`, health: i === 3 ? 'Injured' : 'Healthy' }));
+  const litA = m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'room-a', roster: 9, roomArt: PAINTED_RELEASE, size: { width: 390, height: 653 }, people: peopleA, self: 3 });
+  const frameRA = m.roomSceneFrame(litA), letterRA = m.viewOfFrame(frameRA), viewRA = paintedView('room-a', PAINTED_RELEASE, letterRA);
+  const inRoomA = m.roomPeopleInput(litA, { slots: slotsFor(viewRA), frame: frameRA, view: letterRA, places: viewRA.places });
+  assert.equal(inRoomA.room, 'room-a');
+  assert.ok(inRoomA.people.length > 0 && !inRoomA.people.some(p => p.seat === 3), 'the people at the view\'s places, never the viewer');
+  assert.deepEqual(inRoomA.people.map(p => p.place).sort(), Object.keys(viewRA.places).sort(), 'everyone standing at the view\'s places');
+  for (const p of inRoomA.people) assert.deepEqual(Object.keys(p), [...m.ROOM_PEOPLE_KEYS], 'exactly the agreed keys');
+  assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, inRoomA));
+  // From Room B to Room A: one update names the new room, with its slots, places and people.
+  const toA = m.roomPeopleUpdate(input, inRoomA);
+  assert.equal(toA.room, 'room-a'); assert.ok(toA.slots instanceof Map); assert.equal(toA.places, viewRA.places); assert.deepEqual(toA.people, inRoomA.people);
+  assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, input), toA));
+  // A room the module doesn't draw: no room is named and nobody is passed, and the update sends no room, so the module
+  // keeps its last; it is given no slots and draws nothing.
+  const elsewhere = m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'hospital', roster: 9, size: { width: 390, height: 653 } });
+  const inElsewhere = m.roomPeopleInput(elsewhere, { slots: null, frame: m.roomSceneFrame(elsewhere), view: null, places: null });
+  assert.equal(inElsewhere.room, null); assert.equal(inElsewhere.slots, null); assert.deepEqual(inElsewhere.people, []);
+  const away = m.roomPeopleUpdate(inRoomA, inElsewhere);
+  assert.ok(!('room' in away), 'no room is sent'); assert.equal(away.slots, null); assert.deepEqual(away.people, []);
+  assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, inRoomA), away));
+  assert.equal(m.roomPeopleUpdate(inRoomA, m.roomPeopleInput(litA, { slots: inRoomA.slots, frame: frameRA, view: letterRA, places: viewRA.places })), null, 'Room A again sends nothing');
   // Nobody in the dark, concealed, or with today's pictures: no slots, and nobody passed.
   const dark = given(at({ lighting: 'dark' }), input.slots);
   const hidden = given(at({ status: 'concealed' }), input.slots);
@@ -730,9 +860,9 @@ test('the check\'s record: every capture passed under the production headers, at
   assert.match(csp, /img-src 'self' data:/);
   assert.deepEqual(record.headers.map(h => h.key), ['Cache-Control', 'Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'X-Robots-Tag', 'Permissions-Policy']);
   const captures = Object.entries(record.captures);
-  // Fourteen states at each of four phones: the owner's own iPhone (402 x 742), the two development presets and, from
-  // 0.7.0, a 20:9 Android phone (412 x 915).
-  assert.equal(captures.length, 56);
+  // Twenty states at each of four phones: the owner's own iPhone (402 x 742), the two development presets and, from
+  // 0.7.0, a 20:9 Android phone (412 x 915). 0.8.0 adds Room A's six.
+  assert.equal(captures.length, 80);
   for (const [key, c] of captures) {
     assert.ok(c.ok, `${key} passed`);
     assert.deepEqual(c.problems, [], `${key}: no page error or failed request`);
@@ -770,6 +900,21 @@ test('the check\'s record: every capture passed under the production headers, at
     for (const c of [painted, dark]) {
       assert.equal(c.layers.includes('extend-top') && c.layers.includes('extend-bottom'), size === '412x915', `${size}: the extension bands where the stage shows past the plate`);
     }
+    // 0.8.0: Room A painted, from the same release. The player at A2 sees view B; view D asked for; a viewer with no
+    // place sees view A. Views B and D show the round window's sky; the people are their module's, which draws Room A's
+    // with its 0.2.0. Lights out, the view held and nobody shown; concealed, nothing shown and no picture loaded;
+    // offered, the one out of view is a button.
+    const a = record.captures[`${size}/painted-a`], aD = record.captures[`${size}/painted-a-d`], aSet = record.captures[`${size}/painted-a-set`];
+    const aDark = record.captures[`${size}/painted-a-dark`], aHidden = record.captures[`${size}/painted-a-concealed`], aOffer = record.captures[`${size}/painted-a-offer`];
+    assert.deepEqual([a.layout.view, aD.layout.view, aSet.layout.view], ['B', 'D', 'A'], `${size}: Room A's views`);
+    assert.ok(a.layers[0] === 'ra-B-3c' && aD.layers[0] === 'ra-D-4c' && aSet.layers[0] === 'ra-A-4-frame', `${size}: each view's plate first`);
+    assert.deepEqual([a.skies, aD.skies, aSet.skies], [1, 1, 0], `${size}: the round window's sky in views B and D`);
+    for (const c of [a, aD, aSet]) {
+      assert.ok(c.places > 0 && c.tags > 0 && c.figures === 0 && c.away > 0 && c.art.every(u => u.endsWith('.webp')), `${size}: Room A's slots, tags and chip, its copies`);
+    }
+    assert.ok(aDark.layout.held && aDark.layout.view === 'B' && aDark.tags === 0 && aDark.away === 0, `${size}: Room A lights out, the view held, nobody shown`);
+    assert.equal(aHidden.figures + aHidden.tags + aHidden.places + aHidden.art.length, 0, `${size}: Room A concealed, nothing shown and no picture loaded`);
+    assert.ok(aOffer.awayOffered > 0 && aOffer.ok, `${size}: Room A offered, the chip is a button`);
   }
   // The lifecycle probe (preview/probe.mjs), in the same bundle under the same headers: as the page
   // comes, and with the device's Reduce motion emulated. Every check passed, and none is missing.
@@ -782,7 +927,7 @@ test('the check\'s record: every capture passed under the production headers, at
     for (const c of run.checks) assert.ok(c.ok, `probe ${mode}: ${c.id}`);
   }
   const groups = probe.full.checks.map(c => c.id.split(':')[0]);
-  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 4, painted: 5, people: 2 })) {
+  for (const [group, count] of Object.entries({ held: 3, private: 7, time: 11, focus: 3, films: 3, tags: 3, overlays: 4, blocked: 4, painted: 5, people: 2, 'painted-a': 4 })) {
     assert.equal(groups.filter(g => g === group).length, count, `probe: the ${group} checks`);
   }
   assert.deepEqual(probe['device-reduced'].checks.map(c => c.id.split(':')[0]), ['device-reduced']);

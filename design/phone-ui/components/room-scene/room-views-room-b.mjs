@@ -1,5 +1,5 @@
 // Written by design/tools/room-views-data.mjs from the room views' files (design/room-views/, PR #335) and the release
-// candidate's manifest (room-views-1.0.0): do not edit by hand.
+// candidate's manifest (room-views-1.1.0): do not edit by hand.
 //
 // Room B's five painted views, for the room scene's painted path (0.7.0). Every number is in the plate's pixels
 // (1024 x 1536): a phone shows the same `camera.across` pixels across, centred on the row `camera.middle`, so it only
@@ -9,10 +9,10 @@
 // this view (everyone but the viewer, whose eyes the view is), with the boxes measured from the accepted drawing where
 // they were measured (views B to E), and `order` how the room's bands and the people are drawn, far to near.
 
-export const ROOM_VIEWS_RELEASE = "room-views-1.0.0";
+export const ROOM_VIEWS_RELEASE = "room-views-1.1.0";
 export const ROOM_VIEWS_ROOM_B = Object.freeze({
  "room": "room-b",
- "release": "room-views-1.0.0",
+ "release": "room-views-1.1.0",
  "plateSize": [
   1024,
   1536

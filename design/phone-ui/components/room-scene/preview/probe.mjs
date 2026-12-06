@@ -34,6 +34,7 @@
 // Desktop Chromium: not a phone, not Safari, not a screen reader.
 
 import { mountRoomScene } from '../room-scene.mjs';
+import { PAINTED_RELEASE, PAINTED_ROOMS } from '../painted.mjs';
 import { SKY_EPOCH } from '../ambient.mjs';
 import { paintedExtent } from '../framing.mjs';
 import { slotsOf } from '../../../../../apps/game/hosted/board-v2-drawing/slots-four.mjs';
@@ -638,7 +639,7 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
   });
   // 9 · painted (0.7.0): Room B's painted view, from the player's own place.
   await guarded('painted', async () => {
-    const art = 'room-views-1.0.0';
+    const art = PAINTED_RELEASE;
     const scene = mount({ roomArt: art, targets: { seats: base.people.map(p => p.seat), picked: [] }, control: null });
     const root = scene.element, laid = scene.layout(), view = laid.frame.view;
     const own = base.people.find(p => String(p.seat) === String(base.self));
@@ -761,6 +762,73 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     } finally {
       html.style.fontSize = wasSize;
     }
+  });
+  // 10 · painted Room A (0.8.0), from the same release: from the player's own place, its round window's sky as Room A's
+  // own window layer, stretched; view D and the set view; a Blackout window held; concealed; Reduce motion; a remount.
+  // Room A's people are the people's module's (0.2.0), drawn in the scene's slots.
+  await guarded('painted-a', async () => {
+    const art = PAINTED_RELEASE, plateOf = letter => PAINTED_ROOMS['room-a'].views[letter].pictures.find(p => p.kind === 'plate').id;
+    const inA = { room: 'room-a', people: crowd.people, self: crowd.self, active: crowd.active, control: null, roomArt: art, targets: null };
+    const firstMount = mount(inA), f1 = firstMount.layout().frame;
+    firstMount.dispose();
+    const scene = mount(inA);
+    const root = scene.element, laid = scene.layout(), view = laid.frame.view;
+    const remount = view === f1.view && laid.frame.k === f1.k && laid.frame.tx === f1.tx && laid.frame.ty === f1.ty;
+    const order = [...root.querySelectorAll('.ms-rs-layers > *')].map(n => n.dataset.layer ?? (n.dataset.place ? `${n.dataset.place}${n.dataset.part === 'body' ? '' : ` ${n.dataset.part}`}` : n.dataset.opening ? `sky:${n.dataset.opening}` : n.className));
+    const sky = root.querySelector('.ms-rs-sky[data-opening="window"] svg.amb');
+    const kept = sky ? [...sky.children].map(n => n.localName) : [];
+    const stretched = !!sky && /^matrix\(/.test(sky.style.transform);
+    const slots = scene.slots;
+    const inView = laid.people.map(p => String(p.seat)).sort();
+    const tagged = [...root.querySelectorAll('.ms-rs-person')].map(n => n.dataset.seat).sort();
+    // 0.8.0: the people's module (0.2.0) draws Room A's people in their slots: a body for everyone at a place the view shows.
+    const occupied = new Set(inA.people.map(p => p.slot));
+    const drawn = slots instanceof Map ? [...slots.entries()].map(([place, v]) => ({ place, occupied: occupied.has(place), body: v.body.childElementCount })) : [];
+    const drawnOk = drawn.length > 0 && drawn.some(d => d.occupied) && drawn.every(d => !d.occupied || d.body > 0);
+    check('painted-a: Room A from the player\'s own place (A2, view B): its plate, its round window\'s sky (Room A\'s own window layer, stretched: defs, keyframes and glass only), a slot for each place it shows, the people\'s module drawing everyone standing there, tags for those people only; a remount draws the same view and frame',
+      view === 'B' && order[0] === plateOf('B') && order.includes('sky:window') && stretched && JSON.stringify(kept) === JSON.stringify(['defs', 'style', 'g'])
+        && slots instanceof Map && JSON.stringify([...slots.keys()].sort()) === JSON.stringify(['A1', 'A4', 'A5']) && drawnOk
+        && JSON.stringify(inView) === JSON.stringify(tagged) && root.querySelectorAll('.ms-rs-fig').length === 0 && remount,
+      { view, order, kept, stretched, slots: slots && [...slots.keys()], drawn, inView, tagged, remount });
+
+    // A Blackout window: the view and frame held through the dark and a resize; no slots and nobody in the dark, the
+    // window's sky dimmed; lit again, the slots return. Then concealed: no slots, nobody shown.
+    scene.update({ hold: 'probe-painted-a' });
+    const before = scene.layout().frame;
+    scene.update({ lighting: 'dark', people: [], size: large });
+    const darkFrame = scene.layout().frame, darkSlots = scene.slots;
+    const nobody = root.querySelectorAll('.ms-rs-tag, .ms-rs-press, .ms-rs-away').length === 0;
+    const dimmed = root.querySelector('.ms-rs-sky svg.amb')?.dataset.lights === 'out';
+    scene.update({ lighting: 'lit', people: crowd.people, hold: null });
+    const after = scene.layout().frame, litAgain = scene.slots instanceof Map;
+    const held = darkFrame.held && darkFrame.view === before.view && darkFrame.k === before.k && darkFrame.tx === before.tx && darkFrame.ty === before.ty;
+    scene.update({ status: 'concealed' });
+    const hidden = { slots: scene.slots, shown: root.querySelectorAll('.ms-rs-tag, .ms-rs-press, .ms-rs-away').length };
+    scene.dispose();
+    check('painted-a: a Blackout window holds Room A\'s view and frame through the dark and a resize; no slots and nobody in the dark, the window\'s sky dimmed; lit again, the slots return; concealed, no slots and nobody shown',
+      held && darkSlots === null && nobody && dimmed && litAgain && after.view === before.view && hidden.slots === null && hidden.shown === 0,
+      { before, darkFrame, after, nobody, dimmed, litAgain, hidden: { ...hidden, slots: hidden.slots && 'kept' } });
+
+    // The view asked for (D: the other view of the round window) and the set view (A, for a viewer with no place in the room).
+    const asked = mount({ ...inA, view: 'D' });
+    const dSky = asked.element.querySelector('.ms-rs-sky[data-opening="window"] svg.amb');
+    const dOk = asked.layout().frame.view === 'D' && !!dSky && /^matrix\(/.test(dSky.style.transform) && JSON.stringify([...asked.slots.keys()].sort()) === JSON.stringify(['A1', 'A3', 'A5']);
+    asked.dispose();
+    const display = mount({ ...inA, self: null });
+    const setOk = display.layout().frame.view === 'A' && display.element.querySelectorAll('.ms-rs-sky').length === 0;
+    display.dispose();
+    check('painted-a: view D asked for shows its round window\'s sky, stretched, with slots for A1, A3 and A5; a viewer with no place in Room A sees view A, which has no window',
+      dOk && setOk, { dOk, setOk });
+
+    // Reduce motion: the window's sky stands still at the clock's moment, through an update.
+    t = 3000;
+    const still = mount({ ...inA, reducedMotion: true });
+    const a = voyage(still);
+    t = 7000;
+    still.update({ active: crowd.self });
+    const b = voyage(still);
+    still.dispose();
+    check('painted-a: Reduce motion: Room A\'s window sky stands still at the clock\'s moment, through an update', a.count > 0 && a.paused && a.time === 3000 && b.paused && b.time === 3000, { a, b });
   });
   return { mode: 'full', ok: checks.every(c => c.ok), checks };
 }
