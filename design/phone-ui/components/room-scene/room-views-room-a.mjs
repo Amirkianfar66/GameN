@@ -289,8 +289,8 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
       940,
       1210
      ],
-     "bytes": 36000,
-     "sha256": "34c031358b2d08e88705e67fa33c734563961fd03470ed54392013cccc802113"
+     "bytes": 36002,
+     "sha256": "6de5784542f5ce69a00763ca9172fcde42623c5d225fee1528534ee2115a5628"
     },
     {
      "id": "front-A5-toolbox",
@@ -305,20 +305,6 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      ],
      "bytes": 31566,
      "sha256": "bf780489f801a8dca4736b26e0c0684562c6250f5ecc2b862bed931443b0ce6d"
-    },
-    {
-     "id": "front-A4-crates",
-     "kind": "band",
-     "property": "--rv-room-a-b-front-A4-crates",
-     "file": "room-a/b/front-A4-crates.webp",
-     "box": [
-      84,
-      930,
-      182,
-      1404
-     ],
-     "bytes": 60974,
-     "sha256": "8c5abab71eb2d0ad16eadee31fc7f65efec66a6d79fb87a28f273bf30d8cc907"
     },
     {
      "id": "mask-window",
@@ -369,8 +355,7 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
     "A5",
     "front-A5-floor-hatch",
     "front-A5-toolbox",
-    "A4",
-    "front-A4-crates"
+    "A4"
    ],
    "places": {
     "A1": {
@@ -1217,12 +1202,12 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      "file": "room-a/d/front-A1-pc-workstation.webp",
      "box": [
       84,
-      1340,
-      94,
+      1093,
+      183,
       1356
      ],
-     "bytes": 352,
-     "sha256": "a498a6f2ce6612b1868845a213e1a5a09b91cd75c4b4b02fde7cf077524bf08a"
+     "bytes": 1464,
+     "sha256": "5fa3a37563f35e98f2d331af304c929586c71ac4bf91c3595be4853eac7855c7"
     },
     {
      "id": "mask-window",
@@ -1862,8 +1847,8 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
       98,
       1007
      ],
-     "bytes": 3202,
-     "sha256": "c27e2e248cdf36edb19c16c5bf38f82d38638b2820d2c9569438ab0c33d2d17a"
+     "bytes": 2676,
+     "sha256": "721ab6448cc730f4628c2ec94586402408ff857da0f2daf1872947695aa119e1"
     },
     {
      "id": "extend-top",

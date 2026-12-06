@@ -1,6 +1,6 @@
 # Room scene: Designer's runtime component
 
-**Version:** `room-scene-0.8.0`. **Status (6 December 2026):** 0.8.0 adds Room A to the painted path, from one release with Room B, `room-views-1.1.0`, for the next test deploy with both rooms (the owner, 6 December, about 18:22 UTC). It is stacked on 0.7.1 (#401), with the people module's 0.2.0 (#405) merged in: 0.2.0 adds the reach Room A's front parts are cut by. Room A's people come with that module's Room A drawing; until then Room A's painted views give the people module nothing. 0.7.1, its base, wires the people's own module into the painted view: the scene imports the Motion & Cinematics builder's `room-people` and drives it, with a floor slot for each person's shadow. It runs on that module's own commit, `room-people-0.1.0` at `e51ee70a` (#398, stacked on #397), shown with it on one joint page for the Lead (6 December). 0.7.0, its base (#397), is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. 0.7.0 is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room, on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
+**Version:** `room-scene-0.8.0`. **Status (6 December 2026):** 0.8.0 adds Room A to the painted path, from one release with Room B, `room-views-1.1.0`, for the next test deploy with both rooms (the owner, 6 December, about 18:22 UTC). It is stacked on 0.7.1 (#401), with the people module's 0.2.0 (#405) merged in: 0.2.0 adds the reach Room A's front parts are cut by, and draws Room A's people as well as Room B's. 0.7.1, its base, wires the people's own module into the painted view: the scene imports the Motion & Cinematics builder's `room-people` and drives it, with a floor slot for each person's shadow. It runs on that module's own commit, `room-people-0.1.0` at `e51ee70a` (#398, stacked on #397), shown with it on one joint page for the Lead (6 December). 0.7.0, its base (#397), is the second step of the painted rooms' path, with Room B alone (the Lead's call). A match whose room art is `room-views-1.0.0` draws Room B as the painted view from the player's own place. The scene draws the plate, the sky in its openings, the bands and a slot for each person in their depth; the people's own module draws the people in those slots. The match's other rooms keep today's approved pictures, a fifth wider. 0.7.0 is built on 0.6.1, which keeps the Officer's "Blocked" pill on its own person's tag in a crowded room, on main at `51f2d67d`. Reviewed at one iPhone, 390 × 844, with the Standard text (the owner's profile of 3 December, recorded on #280); what is built for the other sizes stays.
 
 0.5.1 answered two of Integration's source findings on #4 for the room redesign's first slice (#309): concealment drops the people and the films' marks too, and a Blackout window's held frame survives the Board view. The component was revised earlier for Frontend's source review of `03029b34` and its re-review of `ee691846` on #261, with the owner's "a fifth wider" framing added. 0.5.0 keeps the name tags whole and apart at the game's Large and Largest text (#222 item 34). Integration admits its module graph to the hosted build and registers the room art's version. It is not a release.
 
@@ -32,6 +32,11 @@ The owner, 6 December 2026, about 18:22 UTC: "Lets finish Room A today then we u
   - For anyone who can stand at a place, not only the accepted cast: each piece's pixels nearer than the place, in the columns of the people module's reach there (`roomPeopleReach`, `room-people-0.2.0`), widened by the 5 px brace and 16 px, in every row.
   - De-duplicated: a pixel held by several places' parts stays only in the nearest place's part, drawn right after that person and before any nearer one.
   - `fronts` in `room-views-room-a.mjs` records each place's columns and the module they came from. The test checks the module's reach, with the brace and 16 px, stays inside them.
+  - One named exception and three named adjustments, from the Motion & Cinematics builder's measurements (the Lead, 20:09 and 20:48):
+    - view B's crates part at A4 is left out: whoever stands there leans back on the crates and is nearer than them;
+    - view E's A3 cabinet loses the hands and forearms of whoever leans in at the breakers;
+    - view D's A1 workstation gains the desk's front edge before the seated waist and thigh;
+    - view B's A5 floor hatch leaves the wrench in sight.
   - Room A's views are 505,688 to 644,738 bytes, under the 700,000 budget.
 - **The round window (views B and D), as the owner's page of 28 November drew it.**
   - The sky is Room A's own window layer of the voyage: its glass circle (512, 210, r 89.8), the planet's limb and Room A's clock, 6 s behind the Command Room's.
@@ -42,8 +47,9 @@ The owner, 6 December 2026, about 18:22 UTC: "Lets finish Room A today then we u
   - 79 rays move, by at most 4.02 px, and the opening goes from 32,353 to 32,443 px.
   - The guards: no pixel centre at lightness 0.25 or more under the sky, and the two end rays unmoved.
   - The window file (#335) is unchanged.
-- **The people (`PEOPLE_ROOMS`).** The people module draws Room B's people (`room-people-0.2.0`, merged from #405; it adds `roomPeopleReach`). Room A's come with its Room A drawing (the Motion & Cinematics builder).
-  - Until then the scene gives the module nothing in Room A: no slots, view, places or people. The module refuses any place outside B1 to B5 until then.
+- **The people (`PEOPLE_ROOMS`).** The people module draws Room A's and Room B's people (`room-people-0.2.0`, merged from #405; it adds `roomPeopleReach` and Room A's drawing).
+  - Room A's cast stands at their places: Vega at A1, Mira at A2, Echo at A3, Atlas at A4 and Lyra at A5. Any of the nine takes a place's station with their own figure and head. Views A and D work as the Lead accepted them on #403; in views B, C and E the people are held, breathing and blinking.
+  - The scene names the room to the module (`room`, new in the module's input). In a room the module doesn't draw, the scene sends no room, so the module keeps its last and is given no slots.
   - The tags, chips and press squares in Room A are the scene's own, as in every room.
 - **Lights out, concealment, reduced motion and the remount** follow Room B's painted path.
   - In the dark, the night rule darkens every picture and the window's sky is dimmed.
@@ -494,7 +500,7 @@ The first three report intent only, and only while `interactive` and `status: 'l
 
 1. **The value.** A match's release must carry `roomDrawing: 'room-views-1.1.0'` for the painted path. `packages/contracts/src/planet-release-capabilities.ts` accepts only `room-drawing-1.0.0` today and must accept it. `roomArtFor()` needs no change: it returns the registered capability.
 2. **The bundles a match on `room-views-1.1.0` must carry:**
-   - `room-views-1.1.0`'s 92 copies, under the properties in `room-views-room-a.mjs` and `room-views-room-b.mjs` (`--rv-room-a-*`, `--rv-room-b-*`);
+   - `room-views-1.1.0`'s 91 copies, under the properties in `room-views-room-a.mjs` and `room-views-room-b.mjs` (`--rv-room-a-*`, `--rv-room-b-*`);
    - for the Command Room, the Hospital and the Jail, `room-drawing-1.0.0`'s back, layer and dark pictures under today's properties (`--bm-scene-*`), and their extension pictures (6 of the 10, under `room-extension.mjs`'s properties), as today;
    - the crew portraits for the picture-unavailable card and the crew release's pins, as today.
 
@@ -522,7 +528,6 @@ These are listed, not omitted:
 | The top bar, the tabs and Pass | In the shell component ([phone-shell](phone-shell.md), #265), which hosts this scene in its stage |
 | Captures of the other rooms | Not taken yet; the component draws all five rooms |
 | The tags fitted to the drawn people: under the feet, over the head when the feet are hidden, never more than 30 px from the drawn box | The scene's next step, by the people's builder's rules (the Lead, 6 December) |
-| Room A's people | The people module's 0.2.0 (the Motion & Cinematics builder) |
 | Room A's keep-clear boxes for its windows, from the release's outline (they would grow by 1 to 4 px) | The version with the walks (the Lead, 6 December, 18:36) |
 
 ## Checks run on this version

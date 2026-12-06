@@ -765,7 +765,7 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
   });
   // 10 · painted Room A (0.8.0), from the same release: from the player's own place, its round window's sky as Room A's
   // own window layer, stretched; view D and the set view; a Blackout window held; concealed; Reduce motion; a remount.
-  // Room A's people come with the people's module 0.2.0: until then its slots stay empty.
+  // Room A's people are the people's module's (0.2.0), drawn in the scene's slots.
   await guarded('painted-a', async () => {
     const art = PAINTED_RELEASE, plateOf = letter => PAINTED_ROOMS['room-a'].views[letter].pictures.find(p => p.kind === 'plate').id;
     const inA = { room: 'room-a', people: crowd.people, self: crowd.self, active: crowd.active, control: null, roomArt: art, targets: null };
@@ -781,12 +781,15 @@ export async function runRoomSceneProbe({ host, base, size, large, phones, crowd
     const slots = scene.slots;
     const inView = laid.people.map(p => String(p.seat)).sort();
     const tagged = [...root.querySelectorAll('.ms-rs-person')].map(n => n.dataset.seat).sort();
-    const empty = slots instanceof Map && [...slots.values()].every(v => [v.body, v.front, v.floor].every(n => n.childElementCount === 0));
-    check('painted-a: Room A from the player\'s own place (A2, view B): its plate, its round window\'s sky (Room A\'s own window layer, stretched: defs, keyframes and glass only), a slot for each place it shows, empty until the people\'s module draws Room A, tags for those people only; a remount draws the same view and frame',
+    // 0.8.0: the people's module (0.2.0) draws Room A's people in their slots: a body for everyone at a place the view shows.
+    const occupied = new Set(inA.people.map(p => p.slot));
+    const drawn = slots instanceof Map ? [...slots.entries()].map(([place, v]) => ({ place, occupied: occupied.has(place), body: v.body.childElementCount })) : [];
+    const drawnOk = drawn.length > 0 && drawn.some(d => d.occupied) && drawn.every(d => !d.occupied || d.body > 0);
+    check('painted-a: Room A from the player\'s own place (A2, view B): its plate, its round window\'s sky (Room A\'s own window layer, stretched: defs, keyframes and glass only), a slot for each place it shows, the people\'s module drawing everyone standing there, tags for those people only; a remount draws the same view and frame',
       view === 'B' && order[0] === plateOf('B') && order.includes('sky:window') && stretched && JSON.stringify(kept) === JSON.stringify(['defs', 'style', 'g'])
-        && slots instanceof Map && JSON.stringify([...slots.keys()].sort()) === JSON.stringify(['A1', 'A4', 'A5']) && empty
+        && slots instanceof Map && JSON.stringify([...slots.keys()].sort()) === JSON.stringify(['A1', 'A4', 'A5']) && drawnOk
         && JSON.stringify(inView) === JSON.stringify(tagged) && root.querySelectorAll('.ms-rs-fig').length === 0 && remount,
-      { view, order, kept, stretched, slots: slots && [...slots.keys()], inView, tagged, remount });
+      { view, order, kept, stretched, slots: slots && [...slots.keys()], drawn, inView, tagged, remount });
 
     // A Blackout window: the view and frame held through the dark and a resize; no slots and nobody in the dark, the
     // window's sky dimmed; lit again, the slots return. Then concealed: no slots, nobody shown.

@@ -108,7 +108,7 @@ export const PREVIEW_STATES = Object.freeze({
   // 0.7.0: someone out of view offered and picked: the chip on the right edge is how they are picked.
   'painted-offer': { caption: 'Painted view · targets offered, the one out of view picked', input: { ...base, roomArt: ROOM_VIEWS_RELEASE, active: SELF, control: null, targets: { seats: [3, 6, 8], picked: [6] } } },
   // 0.8.0: Room A painted. Its fixtures' four are players 1, 4, 7 and 9 at A1 to A4; this player (4) is at A2 and sees
-  // view B, the round window's. Its people come with the people's module 0.2.0: until then its slots stay empty.
+  // view B, the round window's. Its people are drawn by the people's module (0.2.0).
   'painted-a': { caption: 'Room A painted · from your place, A2 (view B)', input: baseA },
   'painted-a-d': { caption: 'Room A painted · view D asked for', input: { ...baseA, view: 'D' } },
   'painted-a-set': { caption: 'Room A painted · a viewer with no place in the room (view A)', input: { ...baseA, self: null } },

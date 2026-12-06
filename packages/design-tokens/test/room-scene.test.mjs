@@ -741,8 +741,8 @@ test('0.8.0: Room A painted from the same release: its data and copies, the view
   const lit = m.roomSceneFrame(atSize({ width: 430, height: 741 }));
   const dark = m.roomSceneFrame(atSize({ width: 430, height: 741 }, { lighting: 'dark', people: [], hold: 'w1' }), lit);
   assert.deepEqual([m.viewOfFrame(dark), dark.k, dark.tx, dark.ty, dark.held], ['B', lit.k, lit.tx, lit.ty, true]);
-  // The people's module draws Room B's people (0.1.0); Room A's come with its 0.2.0, and until then it is given nothing there.
-  assert.deepEqual([...m.PEOPLE_ROOMS], ['room-b']);
+  // The people's module draws Room A's and Room B's people (0.2.0).
+  assert.deepEqual([...m.PEOPLE_ROOMS], ['room-a', 'room-b']);
 });
 
 test('0.7.1: the people\'s own module is given public facts and geometry alone, by the agreed keys, only what changed; nobody in the dark or concealed', async () => {
@@ -760,7 +760,8 @@ test('0.7.1: the people\'s own module is given public facts and geometry alone, 
   // Lit, in the viewer's own view (B3 sees C): the people at the view's places, by the agreed keys alone; never the viewer.
   const input = given(lit);
   assert.equal(letter, 'C');
-  assert.deepEqual(Object.keys(input), ['slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
+  assert.deepEqual(Object.keys(input), ['room', 'slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
+  assert.equal(input.room, 'room-b');
   assert.deepEqual(m.ROOM_PEOPLE_KEYS, ['seat', 'character', 'place', 'health']);
   assert.deepEqual(input.people.map(p => p.place).sort(), people.map(p => p.slot).filter(place => view.places[place]).sort(), 'the people at the view\'s places, nobody else');
   // View C shows B1, B2 and B4: the viewer stands at B3, and seat 5 at B5 is out of view. Neither is passed.
@@ -786,6 +787,30 @@ test('0.7.1: the people\'s own module is given public facts and geometry alone, 
   assert.deepEqual(given(trapped, input.slots).people, input.people);
   // The module takes the scene's input as it is, and every person in it.
   assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, input));
+  // 0.8.0: Room A's people too (room-people 0.2.0). The room is named, the people at the view's places are passed by the
+  // same keys, and the module takes them.
+  const peopleA = ['A1', 'A2', 'A3', 'A4', 'A5'].map((slot, i) => ({ seat: i + 1, slot, character: `c${i + 1}`, name: `P${i + 1}`, health: i === 3 ? 'Injured' : 'Healthy' }));
+  const litA = m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'room-a', roster: 9, roomArt: PAINTED_RELEASE, size: { width: 390, height: 653 }, people: peopleA, self: 3 });
+  const frameRA = m.roomSceneFrame(litA), letterRA = m.viewOfFrame(frameRA), viewRA = paintedView('room-a', PAINTED_RELEASE, letterRA);
+  const inRoomA = m.roomPeopleInput(litA, { slots: slotsFor(viewRA), frame: frameRA, view: letterRA, places: viewRA.places });
+  assert.equal(inRoomA.room, 'room-a');
+  assert.ok(inRoomA.people.length > 0 && !inRoomA.people.some(p => p.seat === 3), 'the people at the view\'s places, never the viewer');
+  assert.deepEqual(inRoomA.people.map(p => p.place).sort(), Object.keys(viewRA.places).sort(), 'everyone standing at the view\'s places');
+  for (const p of inRoomA.people) assert.deepEqual(Object.keys(p), [...m.ROOM_PEOPLE_KEYS], 'exactly the agreed keys');
+  assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, inRoomA));
+  // From Room B to Room A: one update names the new room, with its slots, places and people.
+  const toA = m.roomPeopleUpdate(input, inRoomA);
+  assert.equal(toA.room, 'room-a'); assert.ok(toA.slots instanceof Map); assert.equal(toA.places, viewRA.places); assert.deepEqual(toA.people, inRoomA.people);
+  assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, input), toA));
+  // A room the module doesn't draw: no room is named and nobody is passed, and the update sends no room, so the module
+  // keeps its last; it is given no slots and draws nothing.
+  const elsewhere = m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'hospital', roster: 9, size: { width: 390, height: 653 } });
+  const inElsewhere = m.roomPeopleInput(elsewhere, { slots: null, frame: m.roomSceneFrame(elsewhere), view: null, places: null });
+  assert.equal(inElsewhere.room, null); assert.equal(inElsewhere.slots, null); assert.deepEqual(inElsewhere.people, []);
+  const away = m.roomPeopleUpdate(inRoomA, inElsewhere);
+  assert.ok(!('room' in away), 'no room is sent'); assert.equal(away.slots, null); assert.deepEqual(away.people, []);
+  assert.doesNotThrow(() => roomPeople.nextRoomPeopleInput(roomPeople.nextRoomPeopleInput(roomPeople.ROOM_PEOPLE_DEFAULTS, inRoomA), away));
+  assert.equal(m.roomPeopleUpdate(inRoomA, m.roomPeopleInput(litA, { slots: inRoomA.slots, frame: frameRA, view: letterRA, places: viewRA.places })), null, 'Room A again sends nothing');
   // Nobody in the dark, concealed, or with today's pictures: no slots, and nobody passed.
   const dark = given(at({ lighting: 'dark' }), input.slots);
   const hidden = given(at({ status: 'concealed' }), input.slots);

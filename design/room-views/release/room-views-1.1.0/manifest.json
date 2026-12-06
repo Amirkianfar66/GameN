@@ -214,7 +214,7 @@
       "name": "front-A5-floor-hatch.png",
       "kind": "band",
       "master": "room-a/view-b/front/front-A5-floor-hatch.png",
-      "masterSha256": "4d9ad7ce4e8b92eab94dc0567d36cc158413547dd4b5fa38ca7635ada2f5cf73",
+      "masterSha256": "a887925d8471174eae10c727299980ccf787ff2f12819a52144338d48297d980",
       "box": [
        732,
        1073,
@@ -222,8 +222,8 @@
        1210
       ],
       "copy": "room-a/b/front-A5-floor-hatch.webp",
-      "bytes": 36000,
-      "sha256": "34c031358b2d08e88705e67fa33c734563961fd03470ed54392013cccc802113",
+      "bytes": 36002,
+      "sha256": "6de5784542f5ce69a00763ca9172fcde42623c5d225fee1528534ee2115a5628",
       "aiGenerated": true
      },
      {
@@ -240,22 +240,6 @@
       "copy": "room-a/b/front-A5-toolbox.webp",
       "bytes": 31566,
       "sha256": "bf780489f801a8dca4736b26e0c0684562c6250f5ecc2b862bed931443b0ce6d",
-      "aiGenerated": true
-     },
-     {
-      "name": "front-A4-crates.png",
-      "kind": "band",
-      "master": "room-a/view-b/front/front-A4-crates.png",
-      "masterSha256": "c475f1bfb6cb33def4f77b9a59dd2c049f6168b5c06c1d8ef9ebe7979903f451",
-      "box": [
-       84,
-       930,
-       182,
-       1404
-      ],
-      "copy": "room-a/b/front-A4-crates.webp",
-      "bytes": 60974,
-      "sha256": "8c5abab71eb2d0ad16eadee31fc7f65efec66a6d79fb87a28f273bf30d8cc907",
       "aiGenerated": true
      },
      {
@@ -318,7 +302,7 @@
       "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
      }
     ],
-    "bytes": 584326
+    "bytes": 523354
    },
    "C": {
     "files": [
@@ -511,16 +495,16 @@
       "name": "front-A1-pc-workstation.png",
       "kind": "band",
       "master": "room-a/view-d/front/front-A1-pc-workstation.png",
-      "masterSha256": "9cc290f475a0c9fca1e58fe2b66e7bde0ff6eae94a1c4621e1ea30ceb269bb17",
+      "masterSha256": "fb4af44cb1379bf28f8fa4f6f24e4080a8ccae0f39db5a2f74803f0ea87df9cc",
       "box": [
        84,
-       1340,
-       94,
+       1093,
+       183,
        1356
       ],
       "copy": "room-a/d/front-A1-pc-workstation.webp",
-      "bytes": 352,
-      "sha256": "a498a6f2ce6612b1868845a213e1a5a09b91cd75c4b4b02fde7cf077524bf08a",
+      "bytes": 1464,
+      "sha256": "5fa3a37563f35e98f2d331af304c929586c71ac4bf91c3595be4853eac7855c7",
       "aiGenerated": true
      },
      {
@@ -1026,7 +1010,7 @@
       "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
      }
     ],
-    "bytes": 623794
+    "bytes": 624906
    },
    "E": {
     "files": [
@@ -1067,7 +1051,7 @@
       "name": "front-A3-electrical-cabinet.png",
       "kind": "band",
       "master": "room-a/view-e/front/front-A3-electrical-cabinet.png",
-      "masterSha256": "a9862af9048e283060fb9c855dcdc0ce524f2f4eefef49fa6c2653504d5b8f1d",
+      "masterSha256": "898b1d019c643cfc2acfe43563a6f62a04010847b11c7bdf88dc4dceef0f53c5",
       "box": [
        84,
        588,
@@ -1075,8 +1059,8 @@
        1007
       ],
       "copy": "room-a/e/front-A3-electrical-cabinet.webp",
-      "bytes": 3202,
-      "sha256": "c27e2e248cdf36edb19c16c5bf38f82d38638b2820d2c9569438ab0c33d2d17a",
+      "bytes": 2676,
+      "sha256": "721ab6448cc730f4628c2ec94586402408ff857da0f2daf1872947695aa119e1",
       "aiGenerated": true
      },
      {
@@ -1114,7 +1098,7 @@
       "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
      }
     ],
-    "bytes": 532786
+    "bytes": 532260
    }
   },
   "room-b": {

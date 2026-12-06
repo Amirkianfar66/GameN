@@ -2,7 +2,7 @@
  "release": "room-views-1.1.0",
  "ok": true,
  "problems": [],
- "totalBytes": 5919388,
+ "totalBytes": 5859002,
  "files": {
   "room-a/A/ra-A-4-frame.png": {
    "ssimMean": 0.9865,
@@ -57,10 +57,6 @@
    "ok": true
   },
   "room-a/B/front-A5-toolbox.png": {
-   "exact": true,
-   "ok": true
-  },
-  "room-a/B/front-A4-crates.png": {
    "exact": true,
    "ok": true
   },
