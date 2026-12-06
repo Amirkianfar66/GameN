@@ -387,7 +387,7 @@ These are listed, not omitted:
 
 ## Checks run on this version
 
-- **0.6.1, on main at `51f2d67d`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4), run on the files before the commit:
+- **0.6.1, on main at `51f2d67d`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `8b4e3d9d` with the source clean; the build and the tests on the commit that records it:
 
   | Check | Result |
   | --- | --- |
@@ -399,7 +399,8 @@ These are listed, not omitted:
 
   - **The probe's new `blocked` check:** Room A with five people at the Largest text, under a 172 px choice's bar and a 272 × 52 chip, at each phone, with each person blocked in turn: 15 cases. Against 0.6.0's component the same probe fails 11 of them: in nine the pill is 54 to 159 px above its own tag, in one it is 7 px off its centre, and in one it touches it. With 0.6.1 all 15 pass.
   - **In the game:** Gameplay UI's room check, with its connection of 0.6.0's inputs (uncommitted) and this `room-scene.mjs` under the production headers: 57 of 57 at 402 × 742, 390 × 844 and 430 × 932. In the Hacker's Scan at the Largest text with Player 1 blocked, the pill is 8 px over its own tag at each size, at most 0.01 px off its centre, over no other tag, and nothing meets the bar or the chip. On 0.6.0 the same check put it on Player 2's tag at 402 × 742, and 141 and 156 px above its own tag at 390 × 844 and 430 × 932.
-  - **The captures and the record** (`review/`) are recorded on this commit in the next one, as 0.6.0's were.
+  - **The captures** at 390 × 844 and 430 × 932 differ from main's (0.6.0's) only in the crew's idle motion: 10 of the 22 are unchanged byte for byte, and the other 12 differ in at most 629 pixels by more than 32 of 255 (three in none), all where the crew stand. The 11 at 402 × 742 are new.
+  - **The record** (`review/check.json`) and the captures were recorded on `8b4e3d9d` (0.6.1), with the source clean; 0.6.0's on `ba6c6be8`. The headers' SHA-256 is unchanged.
 
 - **0.6.0, as recorded on main at `273b0e0f`,** with its own `npm ci` and the pinned toolchain (Node 22.21.1, npm 10.9.4). The browser check ran on the code commit `ba6c6be8` with the source clean; the build and the tests on the commit that records it:
 
