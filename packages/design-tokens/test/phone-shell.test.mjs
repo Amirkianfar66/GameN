@@ -284,10 +284,11 @@ test('the check\'s record: every capture, probe check and agreement case passed 
     if (!c.order.length) { assert.deepEqual(c.tiles, [], `${key}: no tabs, no tile`); continue; }
     assert.deepEqual(c.tiles.map(t => t.tab), ['switch', 'actions', 'panels', 'card'], `${key}: the four tabs`);
     for (const t of c.tiles) {
-      assert.deepEqual(t.box, [32, 32], `${key} ${t.tab}: a picture in the portrait's box`);
+      // 0.3.8: a painted drawing with no ground is 38 px; the portrait keeps its 32 px box.
+      assert.deepEqual(t.box, t.tile ? [38, 38] : [32, 32], `${key} ${t.tab}: a 38 px drawing, or the portrait in its 32 px box`);
       if (t.tab !== 'card') assert.ok(t.tile && t.drawn && /^(board|room|actions|panels):tile$/.test(t.form), `${key} ${t.tab}: a painted tile`);
       else assert.equal(t.tile, !c.card.picture, `${key}: the Card tab draws the portrait or the card's tile, never both and never neither`);
-      if (t.tile) assert.equal(t.ring, c.open === t.tab, `${key} ${t.tab}: the ring lies over the open tab's tile and no other`);
+      if (t.tile) assert.equal(t.ring, c.open === t.tab, `${key} ${t.tab}: the amber glow, with no ring, is on the open tab's drawing and no other (0.3.8)`);
     }
     assert.match(c.heroIcon, /^(pass|vote):painted$/, `${key}: the round button's icon is painted`);
     assert.equal(c.heroGrey, c.heroOff, `${key}: grey only while the round button is unavailable`);
@@ -295,7 +296,7 @@ test('the check\'s record: every capture, probe check and agreement case passed 
   for (const size of ['390x844', '430x932']) {
     const dark = record.captures[`${size}/dark`], out = record.captures[`${size}/out`];
     assert.ok(!dark.card.picture && dark.tiles.every(t => t.tile), `${size}: in the dark no portrait, four tiles`);
-    assert.ok(out.tiles.find(t => t.tab === 'actions').faded && !out.tiles.find(t => t.tab === 'panels').faded, `${size}: eliminated, the Actions tile faded with its tab`);
+    assert.ok(out.tiles.find(t => t.tab === 'actions').faded && !out.tiles.find(t => t.tab === 'panels').faded, `${size}: eliminated, the Actions drawing greyed (0.3.8)`);
   }
   // 0.2.9: while reconnecting, the target bar 8 px under the banner with its Cancel in reach; at 200 %, Cancel under
   // the bar's words, the bar inside the phone and the chip's label whole.
@@ -372,15 +373,17 @@ test('the check\'s record: every capture, probe check and agreement case passed 
   // 0.3.2: the tiles' own check, with what it saw.
   const tiles = record.probe.full.checks.find(c => c.id.startsWith('tiles:')).detail;
   for (const key of ['switch', 'actions', 'panels']) {
-    assert.ok(tiles.rest[key].tile && tiles.rest[key].frame, `${key}: a tile in the portrait's own frame`);
-    assert.deepEqual([tiles.rest[key].box, tiles.rest[key].top], [tiles.restPortrait.box, tiles.restPortrait.top], `${key}: the portrait's box and level`);
-    assert.equal(tiles.rest[key].ground, '#F19E5A,#EE8B3A,#82522F', `${key}: the one ground`);
+    // 0.3.8: the drawing alone, with no frame, clip or ground; 38 px, its middle level with the 32 px portrait's.
+    assert.ok(tiles.rest[key].tile && !tiles.rest[key].frame && tiles.rest[key].clips === 0 && tiles.rest[key].lines, `${key}: a painted line drawing, no frame`);
+    assert.deepEqual([tiles.rest[key].box, tiles.rest[key].mid], [[38, 38], tiles.restPortrait.mid], `${key}: 38 px, level with the portrait by its middle`);
+    assert.equal(tiles.rest[key].ground, '', `${key}: no ground`);
     assert.equal(tiles.rest[key].ring, null, `${key}: no ring at rest`);
   }
-  assert.deepEqual([tiles.openActions.actions.ring, tiles.openActions.panels.ring, tiles.openPanels.panels.ring, tiles.openPanels.actions.ring], [tiles.accent, null, tiles.accent, null], 'the ring follows the open tab');
+  assert.deepEqual([tiles.openActions.actions.ring, tiles.openActions.panels.ring, tiles.openPanels.panels.ring, tiles.openPanels.actions.ring], [null, null, null, null], 'no ring on any tab (0.3.8)');
+  assert.ok(/drop-shadow/.test(tiles.openActions.actions.glow) && tiles.openActions.panels.glow === 'none' && /drop-shadow/.test(tiles.openPanels.panels.glow) && tiles.openPanels.actions.glow === 'none', 'the amber glow follows the open tab');
   assert.ok(tiles.sameForAnotherViewer && tiles.sameWithNoPerson, 'a tile is the same drawing for another viewer and with no person given');
   assert.deepEqual([tiles.dark.portraits, tiles.dark.card.form], [0, 'card:tile'], 'with no person (the Blackout\'s dark): no portrait, the card\'s tile');
-  assert.equal(tiles.off.opacity, '0.38', 'an unavailable tab at the pack\'s 38 %');
+  assert.equal(tiles.off.opacity, '1', 'an unavailable tab is not faded whole (0.3.8): its drawing is greyed and its label dimmed');
   assert.deepEqual([tiles.heroReady.form, tiles.heroOff.filter, tiles.heroVote.form], ['pass:painted', 'grayscale(1)', 'vote:painted'], 'the round button\'s icon painted, grey when unavailable');
   assert.deepEqual([tiles.concealed, tiles.talk.tiles, tiles.talk.line], [0, 0, 2], 'concealed, nothing; the private talk keeps its line icons');
   // 0.3.3, the Lead Designer's three proposals, approved by the owner on 18 November 2026.
