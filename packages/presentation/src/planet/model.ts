@@ -40,7 +40,12 @@ export interface PlanetScreenModel {
   readonly privateArea: null | {
     readonly role?: { readonly name: PlanetRole; readonly faction: string; readonly guide: string; readonly device: string | null };
     readonly abilities?: PlanetPlayerView['abilities']; readonly knowledge?: PlanetPlayerView['knowledge'];
-    readonly resources?: { readonly ordinaryWeapons: number; readonly roleActionSpent: boolean; readonly roleActionAvailable?: boolean; readonly movementSpent: boolean };
+    readonly resources?: {
+      readonly ordinaryWeapons: number; readonly roleActionSpent: boolean; readonly roleActionAvailable?: boolean; readonly movementSpent: boolean;
+      /** Separate from usage. The final Code has its own one-match allowance. */
+      readonly roundRoleActionAvailable?: boolean;
+      readonly movementAvailable?: boolean;
+    };
     readonly actionContext?: { readonly role: PlanetRole; readonly movementSpent: boolean; readonly standardHackSpent: boolean; readonly injectionsRemaining: number | null };
     readonly scanTargets?: readonly SeatId[];
     readonly scanResult?: PlanetPlayerView['knowledge']['scanResults'][number] & { readonly blockedThroughRound: number | null };

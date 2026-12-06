@@ -23,7 +23,7 @@ import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roo
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
 import {connectShellLifecycle,createServerClock,ownPersonSeen,phaseClosed,shellFocusOrder,shellHandlers,shellHostSheet,shellInput,shellHeldEnter,shellOpenerKeeps,shellRuns,shellSheetEntered,shellSheetFocus,shellStatus,SHELL_SHEET_TITLE} from './shell-input.mjs';
 import {mountActionCheck,mountActions,mountAfterRegister,mountOutcomeUnknown,mountPassNote,mountTargetList} from '../../../../design/phone-ui/components/actions/actions.mjs';
-import {actionsCancel,actionsFlow,actionsHandlers,actionsHeard,actionsPart,actionsRefusal,holdActionsPick} from './actions-input.mjs';
+import {actionsCancel,actionsFlow,actionsHandlers,actionsHeard,actionsPart,actionsRefusal,foodTaskTile,holdActionsPick,supportsFoodTaskTile} from './actions-input.mjs';
 import {mountPanels} from '../../../../design/phone-ui/components/panels/panels.mjs';
 import {panelsHandlers,panelsPart,panelsView} from './panels-input.mjs';
 import {mountPromises} from '../../../../design/phone-ui/components/promises/promises.mjs';
@@ -159,9 +159,11 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  };
  const begin=type=>{more=false;calm();controller.begin(type,{manualCode:type==='SUBMIT_CODE'});};
  const dismiss=()=>{more=false;listOpen=false;calm();controller.dismiss();};
+ const openFoodTasks=()=>{dismiss();food?.openTasks();};
  // Every tap that chooses goes through Actions' handlers: they keep this phone's pick (the model has none at the
  // check, A2) and replay a move's room and position (actions-input.mjs actionsHandlers).
  const actions=actionsHandlers({model:()=>controller.getModel(),begin,choose:value=>controller.choose(value),confirm:()=>controller.confirm(),dismiss,openPanel,
+  openFoodTask:()=>{if(supportsFoodTaskTile&&!blurred&&food?.canOpenTasks())openFoodTasks();},
   hold:pick=>{flow=holdActionsPick(flow,controller.getModel(),pick);},focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
  // The Panels tab's rows open the game's own panels, as its buttons did (panels-input.mjs panelsHandlers).
  const panelTaps=panelsHandlers({openPanel:panel=>openPanel(panel,true),focusReturn:()=>focusBack(),live:()=>!disposed&&!!model});
@@ -323,11 +325,10 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   else if(sheetFrame.kind==='host')hostSheet?.mount(sheetBody);
   else if(sheetFrame.kind==='dark'){addText('People and windows are hidden.');if(model.panel==='actions')for(const o of p?.offers??[])sheetBody.append(beginButton(o.type));}
   else if(sheetFrame.kind==='expired'){/* The title says it: waiting for the server. */}
-  // The Panels tab's three views are the panels component's (syncSheetPart), first in the sheet body. The frozen
-  // Food release keeps its Tasks row after the list, and its own Players words while players are away on its Task.
+  // Keep the Tasks row for the prior Actions component. Players still gets the public away status.
   else if(sheetFrame.kind==='panels'){
    const view=panelsView(model);
-   if(view==='list'&&food&&model.food)sheetBody.append(button('Tasks','food-tasks'));
+   if(view==='list'&&!supportsFoodTaskTile&&food&&model.food)sheetBody.append(button('Tasks','food-tasks'));
    if(view==='players'&&model.food?.step?.kind==='AWAY')for(const seat of model.board?.seats??[]){const who=model.identities.find(i=>i.seatId===seat.seatId);addText(`${number(seat.seatId)} · ${who?.displayName??''} · ${model.food.step.awaySeatIds.includes(seat.seatId)?'Away on the Food Supply Task':`${seat.location??'Off board'} · ${seat.health}${seat.jailed?' · Detained':''}`}`);}
   }
   // Promises are the promises component's alone (syncSheetPart): the list, the six kinds, Jail Vote's player, the terms and an incoming offer.
@@ -343,7 +344,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
    const requestText=planetPanelRequestText(p?.panelRequest);if(requestText)addText(requestText);
    if(p?.panelAttemptSpent){if(!requestText)addText('Your panel attempt is spent.');}else if(p?.offers?.some(o=>o.type==='PANEL_CODE'))sheetBody.append(beginButton('PANEL_CODE'));else addText('The panel is not currently available.');
   }else if(sheetFrame.kind==='actions'){
-   if(food&&model.food)sheetBody.append(button('Tasks','food-tasks'));
+   if(!supportsFoodTaskTile&&food&&model.food)sheetBody.append(button('Tasks','food-tasks'));
   }
   mountSheetBody();
   // A choice made inside a sheet that stays the same sheet (a name in the ballot) moves on to its confirm action, as
@@ -366,7 +367,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  function syncSheetPart(status){
   const selected=privatePart??decision;
   const decided=selected?.frame.id===shellFrame?.id?selected:null;
-  const want=decided??actionsPart(model,{frame:shellFrame,flow,reducedMotion:reduced()})??panelsPart(model,{frame:shellFrame,status,reducedMotion:reduced()})
+  const task=supportsFoodTaskTile?foodTaskTile(model,!!food):null;
+  const want=decided??actionsPart(model,{frame:shellFrame,flow,reducedMotion:reduced(),foodTask:task})??panelsPart(model,{frame:shellFrame,status,reducedMotion:reduced()})
    ??promisesPart(model,{frame:shellFrame,flow:promises,status,reducedMotion:reduced()})
    ??windowsPart(model,{frame:shellFrame,flow:windows,status,reducedMotion:reduced()}),host=shell.sheetBody;
   if(part&&(!want||!host||part.name!==want.name||part.key!==want.key||part.host!==host))closeSheetPart();
@@ -761,7 +763,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   if(target.dataset.moveRoom){if(sceneMode!=='board'||model.dark||!model.canMove||!model.moveRooms.includes(target.dataset.moveRoom))return;calm();controller.begin('MOVE');controller.choose(target.dataset.moveRoom);return;}
   if(target.dataset.intent==='action/choose'){choose(target.dataset.value);return;}
   const action=target.dataset.planetAction,value=target.dataset.value;
-  if(action==='food-tasks'){calm();controller.dismiss();food?.openTasks();return;}
+  if(action==='food-tasks'){if(!supportsFoodTaskTile)openFoodTasks();return;}
   // The game's own buttons go through the closures above, which also clear a refused command's words (calm, R2).
   if(action==='panel'){if(value==='board'){calm();switchView();}else openPanel(value==='more'?'panels':value);}
   if(action==='begin')begin(value);
