@@ -6,6 +6,25 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: the Lead gives the builders the word to commit and push
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 15:12 UTC). The Lead had asked the owner to tell the Gameplay UI and Rooms builders, in their own chats, to commit and push their finished work.
+
+The owner, word for word:
+
+> But you can tell each agent commit and push
+
+**What it decides, as the Lead reads it:**
+- **The Lead may tell each Designer builder to commit, push and open a draft pull request** once the Lead has reviewed its work.
+- **For that to work, the word has to reach each builder from the owner once.**
+  - A builder's session commits or pushes only on a person's word in its own chat.
+  - On 18 November, the Rooms builder's session refused a commit and push that the Lead passed on from the owner.
+  - So the owner tells each builder once, in its own chat, that the Lead's word counts. Until a builder has that, it still needs the owner's word in its chat.
+- **What stays the same:**
+  - Integration admits the builders' work and merges it. Nothing reaches staging without the owner's go-ahead.
+  - The holds stand until 7 December: Bars & Icons, and Motion & Cinematics' films.
+  - Reviews use one iPhone at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
+
 ## 6 December 2026: the room work resumes, with Motion & Cinematics' part of it
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 14:56 UTC). The room work stopped with the hold of 30 November. Painted Room B, approved on 2 December, waits for its people, which are Motion & Cinematics' held work ([below](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold)).
