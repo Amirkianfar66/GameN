@@ -1,0 +1,179 @@
+{
+ "view": "B",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A1": {
+   "name": "Vega",
+   "Z": 2.919,
+   "reach": [
+    303,
+    638,
+    754,
+    1214
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    282,
+    775
+   ]
+  },
+  "A5": {
+   "name": "Lyra",
+   "Z": 2.691,
+   "reach": [
+    596,
+    632,
+    1024,
+    1257
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    575,
+    1024
+   ]
+  },
+  "A4": {
+   "name": "Atlas",
+   "Z": 1.715,
+   "reach": [
+    0,
+    586,
+    661,
+    1536
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    682
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "E toolbox",
+   "layer": "B-toolbox.png",
+   "file": "front-A1-toolbox.png",
+   "px": 640,
+   "perPlacePx": 15754,
+   "box": [
+    668,
+    1024,
+    732,
+    1038
+   ],
+   "pixelsSha256": "c61ab106f55a4eefbd56d88e806dcee8ff7a9feb43069ae3f996387044b76b0a"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E floor hatch",
+   "layer": "B-floor-hatch.png",
+   "file": "front-A5-floor-hatch.png",
+   "px": 28999,
+   "perPlacePx": 28999,
+   "box": [
+    732,
+    1073,
+    1024,
+    1226
+   ],
+   "pixelsSha256": "27951f47ca9d2c56fbda394d2a31d67f652cdc996027a8947256a69dba04896a"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E toolbox",
+   "layer": "B-toolbox.png",
+   "file": "front-A5-toolbox.png",
+   "px": 15114,
+   "perPlacePx": 15114,
+   "box": [
+    589,
+    1027,
+    735,
+    1162
+   ],
+   "pixelsSha256": "ee56b982fcd7a8514a02f252de401ce901afa1855b245b06da7ec020c7b674f8"
+  }
+ ],
+ "exceptions": [
+  {
+   "place": "A4",
+   "name": "Atlas",
+   "piece": "D crates",
+   "part": "front-A4-crates.png",
+   "perPlacePx": 78242,
+   "reason": "whoever stands at A4 leans back on the lower crate's side face, which in view B is about 0.1 m nearer the camera than the place's feet; the rule takes the feet's depth for the place, so it puts the crates over the person, who is nearer than the crates wherever the two overlap",
+   "measured": {
+    "by": "the Motion & Cinematics builder, 6 December 2026, sent through the Lead at 20:09",
+    "cast": "Atlas at A4: the hip, the thigh and the back of the left arm are 0.08 to 0.29 m nearer than the crate there, 2,140 plate px at x 124 to 178, y 930 to 1110",
+    "anyOfNine": "the crates part overlaps each of the nine at A4 by 1,014 to 2,140 px; nowhere in view B is the crate nearer than the person where they overlap"
+   }
+  }
+ ],
+ "adjustments": [
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E floor hatch",
+   "kind": "drop",
+   "mask": "kit/fronts/adjust/B-A5-floor-hatch-drop.png",
+   "maskSha256": "d383f30503d4978f141407b5ea3f5a7bd9d1c7e6e379748ce70b4a5d720398c1",
+   "source": {
+    "file": "kit/fronts/adjust/B-A5-floor-hatch-drop.json",
+    "sha256": "d53abd6f8b156f4ddd8322c82a5369fb2847c5e5b7db9f947165f729cca57956",
+    "bitmapSha256": "b53ccb83b770542929468a618b17d46f0d3d0a9cabcfc4624713ce939b0ac505"
+   },
+   "maskPx": 702,
+   "changedPx": 702,
+   "reason": "whoever crouches at A5 in view B is on the far side of the opening, and the wrench's jaw sits on a pipe collar the camera sees, so the wrench stays in sight (the Lead's ruling of 20:47, in place of the cover asked for at 19:46); view D's wrench stays covered",
+   "measured": {
+    "by": "the Motion & Cinematics builder, 6 December 2026, 21:18 UTC, on the parts at 305366bd",
+    "who": "any of the nine at A5 crouched as Lyra, over the station's cycle: 57 moments, every 200 ms through 11.2 s",
+    "what": "the wrench, handle and jaw, as drawn: the pixels that change when the wrench is left out of the drawing; the fist on the handle's end is above the rim, outside the part",
+    "basis": "the Lead's ruling, not depth; nothing else is in the mask, so the shadow's edge over the opening stays covered",
+    "where": "702 px, x 782 to 806, y 1081 to 1123; the wrench paints 743 px in all, 41 of them outside the part already"
+   }
+  }
+ ],
+ "order": [
+  "the plate (RA-B-3c, every piece painted in it)",
+  "Vega",
+  "E toolbox's part in front of A1 (front-A1-toolbox.png)",
+  "Lyra",
+  "E floor hatch's part in front of A5 (front-A5-floor-hatch.png)",
+  "E toolbox's part in front of A5 (front-A5-toolbox.png)",
+  "Atlas"
+ ],
+ "dedup": {
+  "perPlacePx": 142647,
+  "keptPx": 44753,
+  "exceptedPx": 78242
+ },
+ "version1": {
+  "file": "occlusion-B.json",
+  "sha256": "5f8f64341fa2c9f64fb0d96e0f9e5ffc6ff81825a2ada3282beee49337fd5a4f",
+  "frontParts": [
+   "front-Atlas-crates.png",
+   "front-Lyra-floor-hatch.png"
+  ],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}

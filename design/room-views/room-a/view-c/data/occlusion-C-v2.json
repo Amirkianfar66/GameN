@@ -1,0 +1,135 @@
+{
+ "view": "C",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A1": {
+   "name": "Vega",
+   "Z": 2.893,
+   "reach": [
+    605,
+    638,
+    1024,
+    1219
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    584,
+    1024
+   ]
+  },
+  "A4": {
+   "name": "Atlas",
+   "Z": 2.83,
+   "reach": [
+    268,
+    636,
+    734,
+    1230
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    247,
+    755
+   ]
+  },
+  "A2": {
+   "name": "Mira",
+   "Z": 1.73,
+   "reach": [
+    0,
+    587,
+    609,
+    1536
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    630
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "A PC workstation",
+   "layer": "C-PC-workstation.png",
+   "file": "front-A1-pc-workstation.png",
+   "px": 31588,
+   "perPlacePx": 31588,
+   "box": [
+    886,
+    804,
+    1024,
+    1175
+   ],
+   "pixelsSha256": "8e85416eca311bd8b047ddecf127d045890d7a8021091d2a865ac913146ab5d3"
+  },
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "E floor hatch",
+   "layer": "C-floor-hatch.png",
+   "file": "front-A1-floor-hatch.png",
+   "px": 22295,
+   "perPlacePx": 22295,
+   "box": [
+    874,
+    1320,
+    1024,
+    1536
+   ],
+   "pixelsSha256": "a4c330e21c993324ab196a6c9b9f60d9ade83be050e98aea82da109c03014d98"
+  },
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "E toolbox",
+   "layer": "C-toolbox.png",
+   "file": "front-A1-toolbox.png",
+   "px": 19642,
+   "perPlacePx": 19642,
+   "box": [
+    884,
+    1163,
+    1024,
+    1330
+   ],
+   "pixelsSha256": "8ec8aecc6564644b5ce9a8f747e8400b3b7260c43207244887e7cc8d6ec8b2c9"
+  }
+ ],
+ "order": [
+  "the plate (RA-C-2c, every piece painted in it)",
+  "Vega",
+  "A PC workstation's part in front of A1 (front-A1-pc-workstation.png)",
+  "E floor hatch's part in front of A1 (front-A1-floor-hatch.png)",
+  "E toolbox's part in front of A1 (front-A1-toolbox.png)",
+  "Atlas",
+  "Mira"
+ ],
+ "dedup": {
+  "perPlacePx": 73525,
+  "keptPx": 73525
+ },
+ "version1": {
+  "file": "occlusion-C.json",
+  "sha256": "635934c417469f2f263ec37ba59f73b409b1f9041e54f4e05a55ecf6a72cbffd",
+  "frontParts": [],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}

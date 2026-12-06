@@ -1,0 +1,141 @@
+{
+ "what": "Room A's reach, as the people module gives it: roomPeopleReach('room-a', view, place) for each place a view draws, in the view's plate px, without the brace. The Motion & Cinematics builder's bound for Room A until its Room A drawing: each place's layer square (300 units across centred on the feet, 273 above them and 110 below), from the scene files at 670c6f12.",
+ "module": {
+  "version": "room-people-0.2.0",
+  "file": "design/phone-ui/components/room-people/room-people.mjs",
+  "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+  "pr": "#405",
+  "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+ },
+ "across": {
+  "A": 854.61,
+  "B": 854.61,
+  "C": 854.61,
+  "D": 854.61,
+  "E": 854.61
+ },
+ "views": {
+  "A": {
+   "A2": [
+    601,
+    636,
+    1024,
+    1230
+   ],
+   "A3": [
+    271,
+    636,
+    734,
+    1228
+   ],
+   "A5": [
+    0,
+    582,
+    620,
+    1536
+   ]
+  },
+  "B": {
+   "A1": [
+    303,
+    638,
+    754,
+    1214
+   ],
+   "A4": [
+    0,
+    586,
+    661,
+    1536
+   ],
+   "A5": [
+    596,
+    632,
+    1024,
+    1257
+   ]
+  },
+  "C": {
+   "A1": [
+    605,
+    638,
+    1024,
+    1219
+   ],
+   "A2": [
+    0,
+    587,
+    609,
+    1536
+   ],
+   "A4": [
+    268,
+    636,
+    734,
+    1230
+   ]
+  },
+  "D": {
+   "A1": [
+    0,
+    577,
+    652,
+    1536
+   ],
+   "A3": [
+    589,
+    630,
+    1024,
+    1269
+   ],
+   "A5": [
+    267,
+    636,
+    733,
+    1230
+   ]
+  },
+  "E": {
+   "A2": [
+    243,
+    639,
+    689,
+    1208
+   ],
+   "A3": [
+    0,
+    596,
+    589,
+    1499
+   ],
+   "A4": [
+    575,
+    638,
+    1024,
+    1220
+   ]
+  }
+ },
+ "notDrawn": {
+  "A": [
+   "A1",
+   "A4"
+  ],
+  "B": [
+   "A2",
+   "A3"
+  ],
+  "C": [
+   "A3",
+   "A5"
+  ],
+  "D": [
+   "A2",
+   "A4"
+  ],
+  "E": [
+   "A1",
+   "A5"
+  ]
+ }
+}
