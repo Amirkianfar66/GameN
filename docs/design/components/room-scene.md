@@ -28,6 +28,11 @@ The owner, 6 December 2026, about 18:22 UTC: "Lets finish Room A today then we u
   - A viewer with no place in Room A sees view A: the owner's rule (6 December, about 17:33 UTC, recorded on #280).
   - Each view shows three of the other four places. Someone at the fourth is out of view, and their chip is the scene's, as in Room B.
 - **Room A's order.** People by their places, and each front part by its picture, drawn as a band (`front-*`): the piece of furniture nearer than the person before it. `slotOf` names Room A's places too, and every place has body, front and floor slots, as in 0.7.1.
+- **Room A's front parts, version 2** (#406; the Lead, 6 December 2026: the rule of 16:45, the brace of 17:31, de-duplication at 19:25).
+  - For anyone who can stand at a place, not only the accepted cast: each piece's pixels nearer than the place, in the columns of the people module's reach there (`roomPeopleReach`, `room-people-0.2.0`), widened by the 5 px brace and 16 px, in every row.
+  - De-duplicated: a pixel held by several places' parts stays only in the nearest place's part, drawn right after that person and before any nearer one.
+  - `fronts` in `room-views-room-a.mjs` records each place's columns and the module they came from. The test checks the module's reach, with the brace and 16 px, stays inside them.
+  - Room A's views are 505,688 to 644,738 bytes, under the 700,000 budget.
 - **The round window (views B and D), as the owner's page of 28 November drew it.**
   - The sky is Room A's own window layer of the voyage: its glass circle (512, 210, r 89.8), the planet's limb and Room A's clock, 6 s behind the Command Room's.
   - It is stretched along the opening's fitted ellipse onto that ellipse, a stretch alone, so the sky stays upright. It is grown to cover every point of the opening's drawn outline, 1% over: B ×1.0171, as on the page; D ×1.0368, on the release's outline.
@@ -49,8 +54,9 @@ The owner, 6 December 2026, about 18:22 UTC: "Lets finish Room A today then we u
   - `design/tools/room-views-release.py` makes Room A's copies:
     - the plates at quality 92, or the lowest quality above that which passes, up to 94;
     - the window masks drawn from the window files with a 4 × 4 soft edge;
-    - view D's departure, recorded and guarded.
-  - `design/tools/room-views-data.mjs --room room-a` writes `room-views-room-a.mjs`, with each window's ellipse and growth.
+    - view D's departure, recorded and guarded;
+    - the front parts named by each view's version 2 record where there is one (`occlusion-<X>-v2.json`), else version 1's.
+  - `design/tools/room-views-data.mjs --room room-a` writes `room-views-room-a.mjs`, with each window's ellipse and growth, and version 2's columns (`fronts`).
 
 ## What changed in 0.7.1
 
@@ -488,7 +494,7 @@ The first three report intent only, and only while `interactive` and `status: 'l
 
 1. **The value.** A match's release must carry `roomDrawing: 'room-views-1.1.0'` for the painted path. `packages/contracts/src/planet-release-capabilities.ts` accepts only `room-drawing-1.0.0` today and must accept it. `roomArtFor()` needs no change: it returns the registered capability.
 2. **The bundles a match on `room-views-1.1.0` must carry:**
-   - `room-views-1.1.0`'s 77 copies, under the properties in `room-views-room-a.mjs` and `room-views-room-b.mjs` (`--rv-room-a-*`, `--rv-room-b-*`);
+   - `room-views-1.1.0`'s 92 copies, under the properties in `room-views-room-a.mjs` and `room-views-room-b.mjs` (`--rv-room-a-*`, `--rv-room-b-*`);
    - for the Command Room, the Hospital and the Jail, `room-drawing-1.0.0`'s back, layer and dark pictures under today's properties (`--bm-scene-*`), and their extension pictures (6 of the 10, under `room-extension.mjs`'s properties), as today;
    - the crew portraits for the picture-unavailable card and the crew release's pins, as today.
 
@@ -518,7 +524,6 @@ These are listed, not omitted:
 | The tags fitted to the drawn people: under the feet, over the head when the feet are hidden, never more than 30 px from the drawn box | The scene's next step, by the people's builder's rules (the Lead, 6 December) |
 | Room A's people | The people module's 0.2.0 (the Motion & Cinematics builder) |
 | Room A's keep-clear boxes for its windows, from the release's outline (they would grow by 1 to 4 px) | The version with the walks (the Lead, 6 December, 18:36) |
-| Room A's front parts cut by the reach of everyone at each place (the Lead's rule of 16:45, with the brace of 17:31) | The people module's `roomPeopleReach`, then version 2 of #335's front parts and occlusion files |
 
 ## Checks run on this version
 

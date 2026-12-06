@@ -705,6 +705,27 @@ test('0.8.0: Room A painted from the same release: its data and copies, the view
   assert.deepEqual([dep.raysMoved, dep.maxMovePx, dep.endRaysMovePx, dep.openingPx, dep.centresUnderSky['lightness0.25OrMore'], dMask.sampling.centresInside],
     [79, 4.02, [0, 0], { windowFile: 32353, release: 32443 }, 0, 32443]);
   assert.equal(check.files['room-a/D/mask-window.png'].departureRemade, true);
+  // The front parts, version 2 (the Lead, 6 December 2026): each place's parts are cut to the columns anyone there can draw
+  // in, the people module's reach widened by the brace and 16 px. The module's reach must stay inside them: if it ever grows
+  // past them, the parts would no longer cover everyone who can stand there.
+  const { roomPeopleReach } = await import('../../../design/phone-ui/components/room-people/room-people.mjs');
+  for (const [V, view] of Object.entries(ROOM_VIEWS_ROOM_A.views)) {
+    const f = view.fronts, brace = Math.ceil((2 * view.camera.across) / 390);
+    assert.ok(f && f.version === 2 && f.bracePx === brace && f.padPx === 16, `${V}: version 2's columns, the brace ${brace} px and 16 px`);
+    assert.deepEqual(Object.keys(f.columns).sort(), Object.keys(view.places).sort(), `${V}: columns for the places the view draws`);
+    for (const place of Object.keys(view.places)) {
+      const reach = roomPeopleReach('room-a', V, place), [c0, c1] = f.columns[place];
+      assert.ok(reach, `${V} ${place}: the module gives a reach`);
+      assert.ok(c0 <= Math.max(0, reach.box[0] - brace - 16) && c1 >= Math.min(1024, reach.box[2] + brace + 16),
+        `${V} ${place}: the reach [${reach.box[0]}, ${reach.box[2]}] with the brace and 16 px lies inside the columns [${c0}, ${c1}]`);
+      for (const p of view.pictures.filter(q => q.id.startsWith(`front-${place}-`))) {
+        assert.ok(p.box[0] >= c0 && p.box[2] <= c1, `${V} ${p.id}: inside its place's columns`);
+        const at = view.order.indexOf(p.id), body = view.order.indexOf(place);
+        const next = view.order.findIndex((e, i) => i > body && slotOf(e)?.part === 'body');
+        assert.ok(at > body && (next < 0 || at < next), `${V} ${p.id}: drawn after ${place}'s person and before any nearer person`);
+      }
+    }
+  }
   // The frame: the view by place on every phone, three places shown, the set view, the asked view, held in the dark.
   const people = ['A1', 'A2', 'A3', 'A4'].map((slot, i) => ({ seat: [1, 4, 7, 9][i], slot, character: `c${i + 1}`, name: `P${i + 1}`, health: 'Healthy' }));
   const atSize = (size, more = {}) => m.nextRoomSceneInput(m.ROOM_SCENE_DEFAULTS, { room: 'room-a', roster: 9, roomArt: PAINTED_RELEASE, size, people, self: 4, ...more });

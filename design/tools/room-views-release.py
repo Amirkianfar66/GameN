@@ -6,7 +6,9 @@
 # The masters are the room views' pictures (design/room-views/, PR #335): each view's plate, the bands its occlusion
 # order draws, and its masks. Every one is AI-generated (cut from the image tool's pictures). Room A's views keep their
 # files in another layout: its occlusion files resolve each overlap into a front part (the piece of furniture nearer than
-# one person, drawn just after that person: `front/`), which is drawn as a band is; and its round windows (views B and D)
+# one person, drawn just after that person: `front/`), which is drawn as a band is. The order comes from the version 2
+# record where there is one (`occlusion-<X>-v2.json`: parts cut by the people module's reach, de-duplicated, the Lead,
+# 6 December 2026), else from version 1's; and its round windows (views B and D)
 # are outlines in `window-<X>.json`, from which the mask is drawn here: each pixel's share inside the outline, sampled 4 x 4
 # by the rule the window files measured with and Room A's kit rasterizes (sample centres inside, kitA.py raster()), so the
 # edge is soft as Room B's painted masks' edges are. A phone shows only part of
@@ -94,7 +96,8 @@ def pictures(root, room, view):
         # Room A: view A's files are scene.json and occlusion.json, the others' carry the view's letter.
         data = os.path.join(folder, 'data'); suffix = '' if view == 'A' else f'-{view}'
         plate = os.path.basename(json.load(open(os.path.join(data, f'scene{suffix}.json')))['plate']['file'])
-        order = json.load(open(os.path.join(data, f'occlusion{suffix}.json')))['order']
+        v2 = os.path.join(data, f'occlusion{suffix}-v2.json')
+        order = json.load(open(v2 if os.path.exists(v2) else os.path.join(data, f'occlusion{suffix}.json')))['order']
         fronts = [m.group(1) for m in (re.search(r'\((front-[^)]+\.png)\)', e) for e in order) if m]
         out = [(plate, 'plate', os.path.join(folder, plate))]
         out += [(f, 'band', os.path.join(folder, 'front', f)) for f in fronts]

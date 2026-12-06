@@ -97,8 +97,8 @@ if (flag === '--check') {
 /**
  * Room A's five painted views (design/phone-ui/components/room-scene/room-views-room-a.mjs), from Room A's files in the
  * room views (#335) and a release that has them (room-views-1.1.0). As Room B's, in the plate's pixels: the places from
- * each view's scene at 390 x 844; the order from its occlusion file, far to near, people by their place (A1 to A5) and
- * each front part by its picture; its round window's glass (views B and D) from the window file's outline; its wall
+ * each view's scene at 390 x 844; the order from its occlusion file (version 2's where there is one), far to near, people
+ * by their place (A1 to A5) and each front part by its picture, with version 2's columns for each place (`fronts`); its round window's glass (views B and D) from the window file's outline; its wall
  * screens (views B, C and D) as kept-clear boxes, drawn dark until their diagrams. View A's files carry no letter.
  * Returns the process's exit code.
  */
@@ -111,7 +111,7 @@ function roomA() {
   const viewsA = {};
   for (const V of 'ABCDE') {
     const dir = join(ROOT, 'room-a', `view-${V.toLowerCase()}`, 'data'), sfx = V === 'A' ? '' : `-${V}`;
-    const scene = json(join(dir, `scene${sfx}.json`)), occlusion = json(join(dir, `occlusion${sfx}.json`));
+    const v2 = tryJson(join(dir, `occlusion${sfx}-v2.json`)), scene = json(join(dir, `scene${sfx}.json`)), occlusion = v2 ?? json(join(dir, `occlusion${sfx}.json`));
     const P = scene.phones['390x844'], k = P.k;
     const toPlate = ([x, y]) => [(x - P.plate.left) * k, (y - P.plate.top) * k];
     const across = r2(P.k * P.W), middle = r2((P.slice.y0 + P.slice.y1) / 2);
@@ -153,7 +153,12 @@ function roomA() {
     const screensFile = tryJson(join(dir, `screens-${V}.json`));
     const screens = (screensFile?.screens ?? []).map(s => ({ name: s.name, corners: s.corners.map(pt), box: box(s.corners) }));
     const keepClear = [...screens.map(s => s.box), ...Object.values(glass).map(g => box(g.glass))];
-    viewsA[V] = { from: PLACE_OF_VIEW_A[V], camera: { across, middle }, pictures, order, places, glass, screens, capsule: null, keepClear };
+    // 0.8.0: version 2's front parts are cut to the columns anyone at each place can draw in: the people module's reach,
+    // widened by the brace and 16 px. The scene's test checks the module's reach stays inside them.
+    const fronts = v2 ? { version: 2, reach: { version: v2.reach.module.version, moduleSha256: v2.reach.module.sha256 },
+      columns: Object.fromEntries(Object.entries(v2.places).map(([place, q]) => [place, q.columns])),
+      bracePx: Object.values(v2.places)[0].bracePx, padPx: Object.values(v2.places)[0].padPx } : null;
+    viewsA[V] = { from: PLACE_OF_VIEW_A[V], camera: { across, middle }, pictures, order, places, glass, screens, capsule: null, keepClear, fronts };
   }
   const body = `// Written by design/tools/room-views-data.mjs --room room-a from the room views' files (design/room-views/, PR #335) and
 // the release candidate's manifest (${manifest.release}): do not edit by hand.
@@ -164,7 +169,8 @@ function roomA() {
 // lies on the plate. Every picture is AI-generated: cut from the image tool's room pictures. The people are drawn by
 // code and are not here; \`places\` says where each stands in this view (everyone but the viewer, whose eyes the view is,
 // and whoever stands out of it), and \`order\` how the people and the front parts are drawn, far to near: a front part
-// is the piece of furniture nearer than the person just before it. A viewer with no place in the room sees view A: the
+// is the piece of furniture nearer than the person just before it. \`fronts\` gives the columns each place's parts are
+// cut to (version 2: the people module's reach, widened by the brace and 16 px), and the module they came from. A viewer with no place in the room sees view A: the
 // owner's rule (6 December 2026, about 17:33 UTC, recorded on #280).
 
 export const ROOM_VIEWS_ROOM_A = Object.freeze(${JSON.stringify({ room: 'room-a', release: manifest.release, plateSize: manifest.plateSize, cut: manifest.cut, setView: 'A', views: viewsA }, null, 1)});

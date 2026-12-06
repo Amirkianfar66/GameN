@@ -7,7 +7,8 @@
 // lies on the plate. Every picture is AI-generated: cut from the image tool's room pictures. The people are drawn by
 // code and are not here; `places` says where each stands in this view (everyone but the viewer, whose eyes the view is,
 // and whoever stands out of it), and `order` how the people and the front parts are drawn, far to near: a front part
-// is the piece of furniture nearer than the person just before it. A viewer with no place in the room sees view A: the
+// is the piece of furniture nearer than the person just before it. `fronts` gives the columns each place's parts are
+// cut to (version 2: the people module's reach, widened by the brace and 16 px), and the module they came from. A viewer with no place in the room sees view A: the
 // owner's rule (6 December 2026, about 17:33 UTC, recorded on #280).
 
 export const ROOM_VIEWS_ROOM_A = Object.freeze({
@@ -47,6 +48,76 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      "sha256": "d47eca493d381517302e83943126ea510836f1d66c74881e9a613dd29fcdec99"
     },
     {
+     "id": "front-A3-floor-hatch",
+     "kind": "band",
+     "property": "--rv-room-a-a-front-A3-floor-hatch",
+     "file": "room-a/a/front-A3-floor-hatch.webp",
+     "box": [
+      251,
+      1119,
+      544,
+      1314
+     ],
+     "bytes": 61768,
+     "sha256": "a51cd00546fd1b7e23b7eef6b9571a82dc2ced5e87308583d7132e3ccf210695"
+    },
+    {
+     "id": "front-A3-hatch-lid",
+     "kind": "band",
+     "property": "--rv-room-a-a-front-A3-hatch-lid",
+     "file": "room-a/a/front-A3-hatch-lid.webp",
+     "box": [
+      250,
+      987,
+      399,
+      1178
+     ],
+     "bytes": 36532,
+     "sha256": "468c77d0f2628ec3c73fcdff42e27515a06eb82ffbdf39b24256f941b0616b6e"
+    },
+    {
+     "id": "front-A3-food-capsule",
+     "kind": "band",
+     "property": "--rv-room-a-a-front-A3-food-capsule",
+     "file": "room-a/a/front-A3-food-capsule.webp",
+     "box": [
+      250,
+      723,
+      283,
+      854
+     ],
+     "bytes": 7084,
+     "sha256": "dfe160cd84aff5ebab37f472c964c84e4fce238d2032fe3e26081cbb720e2761"
+    },
+    {
+     "id": "front-A5-floor-hatch",
+     "kind": "band",
+     "property": "--rv-room-a-a-front-A5-floor-hatch",
+     "file": "room-a/a/front-A5-floor-hatch.webp",
+     "box": [
+      301,
+      1299,
+      571,
+      1498
+     ],
+     "bytes": 33998,
+     "sha256": "f04c09e69eb2c0f6a2d91ed6f89b6e10fa257b5731eafc7481003a1e9ce1788c"
+    },
+    {
+     "id": "front-A5-toolbox",
+     "kind": "band",
+     "property": "--rv-room-a-a-front-A5-toolbox",
+     "file": "room-a/a/front-A5-toolbox.webp",
+     "box": [
+      382,
+      1318,
+      597,
+      1536
+     ],
+     "bytes": 62262,
+     "sha256": "0e69e67cf3faee7ba37af4f8a77933c18ddaf003aa1efab54ebd1b4ac167ee21"
+    },
+    {
      "id": "extend-top",
      "kind": "extend",
      "property": "--rv-room-a-a-extend-top",
@@ -77,8 +148,13 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    ],
    "order": [
     "A3",
+    "front-A3-floor-hatch",
+    "front-A3-hatch-lid",
+    "front-A3-food-capsule",
     "A2",
-    "A5"
+    "A5",
+    "front-A5-floor-hatch",
+    "front-A5-toolbox"
    ],
    "places": {
     "A2": {
@@ -142,7 +218,30 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    "glass": {},
    "screens": [],
    "capsule": null,
-   "keepClear": []
+   "keepClear": [],
+   "fronts": {
+    "version": 2,
+    "reach": {
+     "version": "room-people-0.2.0",
+     "moduleSha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac"
+    },
+    "columns": {
+     "A3": [
+      250,
+      755
+     ],
+     "A2": [
+      580,
+      1024
+     ],
+     "A5": [
+      0,
+      641
+     ]
+    },
+    "bracePx": 5,
+    "padPx": 16
+   }
   },
   "B": {
    "from": "A2",
@@ -166,32 +265,60 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      "sha256": "5cbd745d6d41d6791f0ecd0ba72f279831aae56f7341dc6b6f1cef937396255c"
     },
     {
-     "id": "front-Lyra-floor-hatch",
+     "id": "front-A1-toolbox",
      "kind": "band",
-     "property": "--rv-room-a-b-front-Lyra-floor-hatch",
-     "file": "room-a/b/front-Lyra-floor-hatch.webp",
+     "property": "--rv-room-a-b-front-A1-toolbox",
+     "file": "room-a/b/front-A1-toolbox.webp",
      "box": [
-      761,
-      1076,
-      772,
-      1078
+      668,
+      1024,
+      732,
+      1038
      ],
-     "bytes": 104,
-     "sha256": "5364ab6b84dafb0748a711e7617f9bf3aaf0de369b9c58f9b52bcb38b9543543"
+     "bytes": 1594,
+     "sha256": "edd3d63ea3f52dc4b449d1c9b95ca4fde36d6671414f2edc2578f7beb6fa7f9a"
     },
     {
-     "id": "front-Atlas-crates",
+     "id": "front-A5-floor-hatch",
      "kind": "band",
-     "property": "--rv-room-a-b-front-Atlas-crates",
-     "file": "room-a/b/front-Atlas-crates.webp",
+     "property": "--rv-room-a-b-front-A5-floor-hatch",
+     "file": "room-a/b/front-A5-floor-hatch.webp",
      "box": [
-      136,
-      930,
-      178,
-      1284
+      732,
+      1073,
+      940,
+      1210
      ],
-     "bytes": 17310,
-     "sha256": "3f202341ed4f30a314a7d39b09c7358d5221f7d72cda4512bf7558214b09b5d5"
+     "bytes": 36000,
+     "sha256": "34c031358b2d08e88705e67fa33c734563961fd03470ed54392013cccc802113"
+    },
+    {
+     "id": "front-A5-toolbox",
+     "kind": "band",
+     "property": "--rv-room-a-b-front-A5-toolbox",
+     "file": "room-a/b/front-A5-toolbox.webp",
+     "box": [
+      589,
+      1027,
+      735,
+      1162
+     ],
+     "bytes": 31566,
+     "sha256": "bf780489f801a8dca4736b26e0c0684562c6250f5ecc2b862bed931443b0ce6d"
+    },
+    {
+     "id": "front-A4-crates",
+     "kind": "band",
+     "property": "--rv-room-a-b-front-A4-crates",
+     "file": "room-a/b/front-A4-crates.webp",
+     "box": [
+      84,
+      930,
+      182,
+      1404
+     ],
+     "bytes": 60974,
+     "sha256": "8c5abab71eb2d0ad16eadee31fc7f65efec66a6d79fb87a28f273bf30d8cc907"
     },
     {
      "id": "mask-window",
@@ -238,10 +365,12 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    ],
    "order": [
     "A1",
+    "front-A1-toolbox",
     "A5",
-    "front-Lyra-floor-hatch",
+    "front-A5-floor-hatch",
+    "front-A5-toolbox",
     "A4",
-    "front-Atlas-crates"
+    "front-A4-crates"
    ],
    "places": {
     "A1": {
@@ -757,7 +886,30 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      800,
      756
     ]
-   ]
+   ],
+   "fronts": {
+    "version": 2,
+    "reach": {
+     "version": "room-people-0.2.0",
+     "moduleSha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac"
+    },
+    "columns": {
+     "A1": [
+      282,
+      775
+     ],
+     "A5": [
+      575,
+      1024
+     ],
+     "A4": [
+      0,
+      682
+     ]
+    },
+    "bracePx": 5,
+    "padPx": 16
+   }
   },
   "C": {
    "from": "A3",
@@ -779,6 +931,48 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      ],
      "bytes": 457304,
      "sha256": "43d11fc13fe95fbe9b0a5be5a9eb7946133c7ec6d22da67b8e41e1112e9794b7"
+    },
+    {
+     "id": "front-A1-pc-workstation",
+     "kind": "band",
+     "property": "--rv-room-a-c-front-A1-pc-workstation",
+     "file": "room-a/c/front-A1-pc-workstation.webp",
+     "box": [
+      886,
+      897,
+      940,
+      1118
+     ],
+     "bytes": 15062,
+     "sha256": "9c5ccc8caaf814c18e71e7ec87980f1065e31eea578793cb23d17736c9e4e2c0"
+    },
+    {
+     "id": "front-A1-floor-hatch",
+     "kind": "band",
+     "property": "--rv-room-a-c-front-A1-floor-hatch",
+     "file": "room-a/c/front-A1-floor-hatch.webp",
+     "box": [
+      874,
+      1320,
+      940,
+      1471
+     ],
+     "bytes": 12482,
+     "sha256": "91fb242f93a01ef1842d1a9911d5c478cd3fa00865f384192502e8f75d537eb7"
+    },
+    {
+     "id": "front-A1-toolbox",
+     "kind": "band",
+     "property": "--rv-room-a-c-front-A1-toolbox",
+     "file": "room-a/c/front-A1-toolbox.webp",
+     "box": [
+      884,
+      1174,
+      940,
+      1321
+     ],
+     "bytes": 13244,
+     "sha256": "adaae6f5d55a497a1fd5364148586ada24041ec382fea1481bcdcc6c257056f1"
     },
     {
      "id": "extend-top",
@@ -811,6 +1005,9 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    ],
    "order": [
     "A1",
+    "front-A1-pc-workstation",
+    "front-A1-floor-hatch",
+    "front-A1-toolbox",
     "A4",
     "A2"
    ],
@@ -911,7 +1108,30 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      1000,
      850
     ]
-   ]
+   ],
+   "fronts": {
+    "version": 2,
+    "reach": {
+     "version": "room-people-0.2.0",
+     "moduleSha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac"
+    },
+    "columns": {
+     "A1": [
+      584,
+      1024
+     ],
+     "A4": [
+      247,
+      755
+     ],
+     "A2": [
+      0,
+      630
+     ]
+    },
+    "bracePx": 5,
+    "padPx": 16
+   }
   },
   "D": {
    "from": "A4",
@@ -935,18 +1155,74 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      "sha256": "a9b3e5e4a02ab15a6da8a0e932ca2da8abe3928cb53b92e89de2f057bb48fd18"
     },
     {
-     "id": "front-Lyra-floor-hatch",
+     "id": "front-A5-pc-workstation",
      "kind": "band",
-     "property": "--rv-room-a-d-front-Lyra-floor-hatch",
-     "file": "room-a/d/front-Lyra-floor-hatch.webp",
+     "property": "--rv-room-a-d-front-A5-pc-workstation",
+     "file": "room-a/d/front-A5-pc-workstation.webp",
      "box": [
-      533,
-      1055,
-      580,
-      1060
+      246,
+      923,
+      334,
+      1219
      ],
-     "bytes": 362,
-     "sha256": "6a91e905924dfdcee4b7e991177dba545b93c63c7f9a0abdde35915bf8d1b8d3"
+     "bytes": 39444,
+     "sha256": "802acf13c3cc9efd2c2245130168ed8aae93891323adf7b36b6b51ac9f731cb8"
+    },
+    {
+     "id": "front-A5-floor-hatch",
+     "kind": "band",
+     "property": "--rv-room-a-d-front-A5-floor-hatch",
+     "file": "room-a/d/front-A5-floor-hatch.webp",
+     "box": [
+      489,
+      1055,
+      695,
+      1206
+     ],
+     "bytes": 19994,
+     "sha256": "40df3b9a6843f37a75ef0bfd0b280fa715d1f8d1a1ff83c1f50206284341efb4"
+    },
+    {
+     "id": "front-A5-toolbox",
+     "kind": "band",
+     "property": "--rv-room-a-d-front-A5-toolbox",
+     "file": "room-a/d/front-A5-toolbox.webp",
+     "box": [
+      385,
+      1078,
+      542,
+      1218
+     ],
+     "bytes": 32972,
+     "sha256": "b4eadd498d4f524f818c8eaf4ed529c4bdf3e8142f93a615948ff3ab3c298f3f"
+    },
+    {
+     "id": "front-A3-floor-hatch",
+     "kind": "band",
+     "property": "--rv-room-a-d-front-A3-floor-hatch",
+     "file": "room-a/d/front-A3-floor-hatch.webp",
+     "box": [
+      568,
+      1085,
+      672,
+      1208
+     ],
+     "bytes": 14910,
+     "sha256": "b153e01a4cc57778213a81f92ddc41b71b47fb7627c2c9c379116545a7619468"
+    },
+    {
+     "id": "front-A1-pc-workstation",
+     "kind": "band",
+     "property": "--rv-room-a-d-front-A1-pc-workstation",
+     "file": "room-a/d/front-A1-pc-workstation.webp",
+     "box": [
+      84,
+      1340,
+      94,
+      1356
+     ],
+     "bytes": 352,
+     "sha256": "a498a6f2ce6612b1868845a213e1a5a09b91cd75c4b4b02fde7cf077524bf08a"
     },
     {
      "id": "mask-window",
@@ -993,9 +1269,13 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    ],
    "order": [
     "A5",
-    "front-Lyra-floor-hatch",
+    "front-A5-pc-workstation",
+    "front-A5-floor-hatch",
+    "front-A5-toolbox",
     "A3",
-    "A1"
+    "front-A3-floor-hatch",
+    "A1",
+    "front-A1-pc-workstation"
    ],
    "places": {
     "A1": {
@@ -1511,7 +1791,30 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      374,
      753
     ]
-   ]
+   ],
+   "fronts": {
+    "version": 2,
+    "reach": {
+     "version": "room-people-0.2.0",
+     "moduleSha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac"
+    },
+    "columns": {
+     "A5": [
+      246,
+      754
+     ],
+     "A3": [
+      568,
+      1024
+     ],
+     "A1": [
+      0,
+      673
+     ]
+    },
+    "bracePx": 5,
+    "padPx": 16
+   }
   },
   "E": {
    "from": "A5",
@@ -1535,18 +1838,32 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
      "sha256": "46d29020caa907205652a3b896be837b68b5703365622f9e8d1bda69233b6edb"
     },
     {
-     "id": "front-Atlas-crates",
+     "id": "front-A4-crates",
      "kind": "band",
-     "property": "--rv-room-a-e-front-Atlas-crates",
-     "file": "room-a/e/front-Atlas-crates.webp",
+     "property": "--rv-room-a-e-front-A4-crates",
+     "file": "room-a/e/front-A4-crates.webp",
      "box": [
-      863,
+      840,
       842,
-      893,
-      1053
+      940,
+      1134
      ],
-     "bytes": 7850,
-     "sha256": "b3bac0d9ecd6a361df9927a25e9c624c84ec4c85fce49d99dd200b89dd4bc7b1"
+     "bytes": 35772,
+     "sha256": "caee75ab895059667d26b71315ab067062412c2e342b09ebc27132b5a8097fc1"
+    },
+    {
+     "id": "front-A3-electrical-cabinet",
+     "kind": "band",
+     "property": "--rv-room-a-e-front-A3-electrical-cabinet",
+     "file": "room-a/e/front-A3-electrical-cabinet.webp",
+     "box": [
+      84,
+      588,
+      98,
+      1007
+     ],
+     "bytes": 3202,
+     "sha256": "c27e2e248cdf36edb19c16c5bf38f82d38638b2820d2c9569438ab0c33d2d17a"
     },
     {
      "id": "extend-top",
@@ -1580,8 +1897,9 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    "order": [
     "A2",
     "A4",
-    "front-Atlas-crates",
-    "A3"
+    "front-A4-crates",
+    "A3",
+    "front-A3-electrical-cabinet"
    ],
    "places": {
     "A2": {
@@ -1645,7 +1963,30 @@ export const ROOM_VIEWS_ROOM_A = Object.freeze({
    "glass": {},
    "screens": [],
    "capsule": null,
-   "keepClear": []
+   "keepClear": [],
+   "fronts": {
+    "version": 2,
+    "reach": {
+     "version": "room-people-0.2.0",
+     "moduleSha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac"
+    },
+    "columns": {
+     "A2": [
+      222,
+      710
+     ],
+     "A4": [
+      554,
+      1024
+     ],
+     "A3": [
+      0,
+      610
+     ]
+    },
+    "bracePx": 5,
+    "padPx": 16
+   }
   }
  }
 });
