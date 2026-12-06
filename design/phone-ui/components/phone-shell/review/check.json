@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/phone-shell-check.mjs",
   "component": "design/phone-ui/components/phone-shell",
-  "sourceCommit": "0126870676b749421e9993f2752a6c002e96aaea",
+  "sourceCommit": "abd948fe9d705b80782a27f2087ea6f991afbb50",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -39,14 +39,14 @@
   "captures": {
     "390x844/turn": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-turn.jpg",
-      "sha256": "ccd305323da3dfbbb4eb5bcb6a5b9d560c5fe89b0b93ea58ca7687cf5232aee1",
+      "sha256": "2d703d5b45061ef9a72a5d36f3699cc094ca16f4058a6cd63c707b7d7ca99229",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -93,8 +93,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -105,8 +105,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -117,8 +117,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -256,14 +256,14 @@
     },
     "430x932/turn": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-turn.jpg",
-      "sha256": "8bd9e3540b337d0b896caf0ba6e95da48c7afb9b37bc7cdcea912b6ded1a1ba2",
+      "sha256": "96efb0c4eac2c220240996652e22a49a4fbd792b8480090af7e58b26df8ab24d",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -310,8 +310,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -322,8 +322,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -334,8 +334,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -473,14 +473,14 @@
     },
     "390x844/own": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-own.jpg",
-      "sha256": "20267bbc5b9da85cadddb4a7b25bb1a270baa5940fa85c64660c6880829bb006",
+      "sha256": "b70230131903b9f41584c3d0a11599e05ef29afdcddd328c19b5f9c835768911",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -527,8 +527,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -539,8 +539,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -551,8 +551,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -689,14 +689,14 @@
     },
     "430x932/own": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-own.jpg",
-      "sha256": "73fa76af97a3d6804a9bdbc483286ba30090b614b81a7ba1087e8e932ab2b0df",
+      "sha256": "57d357408fe28c354a8b26e586e5060d127533de01733544e9050c39825c2009",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -743,8 +743,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -755,8 +755,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -767,8 +767,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -905,14 +905,14 @@
     },
     "390x844/urgent": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-urgent.jpg",
-      "sha256": "5cb5db58d09aad96bbc1672a59ac872b222337d2311b92fa08d69fb536b8135e",
+      "sha256": "3244d1a0d988e4f3eea0e21d650fd1606ad9c239278406c6e4df651b749d3fb4",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -959,8 +959,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -971,8 +971,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -983,8 +983,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1121,14 +1121,14 @@
     },
     "430x932/urgent": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-urgent.jpg",
-      "sha256": "3cab2d281a2a91c5f998dfe052275e10eb65b3a5f6db3c9eea303df1cdb6e228",
+      "sha256": "2e500b9efe03a807be47c4c1e9239dd02952aa3bb12d45f1f944f99bbeae6a53",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1175,8 +1175,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1187,8 +1187,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1199,8 +1199,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1337,14 +1337,14 @@
     },
     "390x844/vote": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-vote.jpg",
-      "sha256": "eade48965cc3890545ad952a5a1246f24edadbac506d21b7401e472181917cf0",
+      "sha256": "a65bf72fa134eec08af0fe2ea9766bc86ea119a03ba53527e27afbd1b81f995b",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1391,8 +1391,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1403,8 +1403,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1415,8 +1415,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1551,14 +1551,14 @@
     },
     "430x932/vote": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-vote.jpg",
-      "sha256": "61e68909def36f18b6547961bd36eb3414e5e31945d9e13486a310f099844e06",
+      "sha256": "d69c956f679dec07fefe26d14e156609ba36f78255eebaa1522ac87663d63194",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1605,8 +1605,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1617,8 +1617,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1629,8 +1629,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1765,14 +1765,14 @@
     },
     "390x844/voted": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-voted.jpg",
-      "sha256": "568c444be84a99803d8096e0d4a9bf2a5e2d8efc0db5759aa87458f3744a546f",
+      "sha256": "951bdebc8c071198952d695d360124d1abd1495cde21f0c9323d3ce0db97750a",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -1819,8 +1819,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1831,8 +1831,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1843,8 +1843,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -1979,14 +1979,14 @@
     },
     "430x932/voted": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-voted.jpg",
-      "sha256": "f4400a17b0dca05119a69f3f8c256ac8faed54a1a128926335f5626a3beda0b5",
+      "sha256": "4abc20d01bee984147d0ec0749d79dd1c7a28463afabf92a5248077343f62b93",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2033,8 +2033,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2045,8 +2045,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2057,8 +2057,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2193,14 +2193,14 @@
     },
     "390x844/result": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-result.jpg",
-      "sha256": "f525f4a5f06bf35e27a45e185688f1fb83106c27eceac8ad13cb806480035d9f",
+      "sha256": "71986319efba141ae4bc8bb6a1e73097bf4bdfa15e638f785148839d61bf46b5",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2247,8 +2247,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2259,8 +2259,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2271,8 +2271,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2399,14 +2399,14 @@
     },
     "430x932/result": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-result.jpg",
-      "sha256": "46787bb516efc9243ea89848480c96d966847030f25c68b56c7c11783a33d3e5",
+      "sha256": "13d58bbb7bf1a6aab87d89e3215d2dde4e95635da692a669ed016efd348ca48a",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2453,8 +2453,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2465,8 +2465,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2477,8 +2477,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2605,14 +2605,14 @@
     },
     "390x844/dark": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-dark.jpg",
-      "sha256": "b68f005132296a3169c48cab9bd7118057df30fa5972950c896258f745e18621",
+      "sha256": "9fcf460cdab2a9427ef6aada5a9003db71f6ef5e93d2f3b0a7570a88917aba1c",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2656,8 +2656,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2668,8 +2668,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2680,8 +2680,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2692,8 +2692,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2819,14 +2819,14 @@
     },
     "430x932/dark": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-dark.jpg",
-      "sha256": "13cd353b4d31aeb194391cd3ccfc17c3bd54995e16a2a3721d30679d310b558d",
+      "sha256": "15d295fb80d2d7eae0b92f7ccaa764947912605468f32a11dc5c7c642d36936f",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -2870,8 +2870,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2882,8 +2882,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2894,8 +2894,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -2906,8 +2906,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3033,14 +3033,14 @@
     },
     "390x844/target": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-target.jpg",
-      "sha256": "59719e9245ab08661abb641fb663e8df36837602b399cb85d43dfe1c65e6f83d",
+      "sha256": "15bbcaaf27c1d10423b1940c101dae9a93c67f8f63f9be7e99e7dfa4a1d89883",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3087,8 +3087,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3099,8 +3099,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3111,8 +3111,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3249,14 +3249,14 @@
     },
     "430x932/target": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-target.jpg",
-      "sha256": "77292d4c682c7b630a66865a6b88456569d8b2780ea73f0a19f2f90fb8e21d63",
+      "sha256": "68a08fc7efe84483ed3005a590f06535e8602f66742513a9db230231d8a20725",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3303,8 +3303,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3315,8 +3315,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3327,8 +3327,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3465,14 +3465,14 @@
     },
     "390x844/pass": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-pass.jpg",
-      "sha256": "60aa425f7f172bc7a01423acdefdb598cd170a4abde429e8a2da04a18933a692",
+      "sha256": "e71ad5617f0a51ee72bf12a745b74cd96c4c6cfac6da3ac792c83d8f280eff7e",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3519,8 +3519,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3531,8 +3531,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3543,8 +3543,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3688,14 +3688,14 @@
     },
     "430x932/pass": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-pass.jpg",
-      "sha256": "f1df668114787b7eb313dd182ae0db73ca0595cde693509991b9a5cdbafcdb7e",
+      "sha256": "a33dbd146da9490c75c9680b2702af89e25a403852bf35b62e1e664719551cbe",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3742,8 +3742,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3754,8 +3754,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3766,8 +3766,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3911,14 +3911,14 @@
     },
     "390x844/actions": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-actions.jpg",
-      "sha256": "bf26a039208b1a032fc27c66ecc61bcfeee1a4849551bb2201183545c32cab15",
+      "sha256": "42b44d47e50e9e6fe20649e382dd840092e5d21f47a8b4f3703164bd6ae30a8a",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -3965,8 +3965,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -3977,8 +3977,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": true,
           "faded": false
@@ -3989,8 +3989,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4134,14 +4134,14 @@
     },
     "430x932/actions": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-actions.jpg",
-      "sha256": "ce79710cf4d6aa69040ba46ffed77cd9c6c2afc97d36a0308ef178bd21dc3bb1",
+      "sha256": "55df0ac1d59a54171eed0d3e70b657cdda47a2e4b294b9568e45a1b0f1152237",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4188,8 +4188,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4200,8 +4200,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": true,
           "faded": false
@@ -4212,8 +4212,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4357,14 +4357,14 @@
     },
     "390x844/card": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-card.jpg",
-      "sha256": "e9d7c27b08f53514323c7c0e298fbdc1c9010934d5f7877c95f13d26df36e9e1",
+      "sha256": "b3fe4252635fadcd0c229cc764eff412da14da50d1fdb116ca8311ce4de86459",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4411,8 +4411,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4423,8 +4423,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4435,8 +4435,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4580,14 +4580,14 @@
     },
     "430x932/card": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-card.jpg",
-      "sha256": "9f32a54a15aeeff673e9d5701c9164877ab8d227b5fa12d4a3c65402ac1df863",
+      "sha256": "f12b54570e4d602a91b5ab79a951ea8fd1b06f0736462602c62b94a64073ad40",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4634,8 +4634,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4646,8 +4646,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4658,8 +4658,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4803,14 +4803,14 @@
     },
     "390x844/card-icon": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-card-icon.jpg",
-      "sha256": "4371c6cc2221972de1e03cf659ad797f3c61d5f31d47cdebc822b95fbed1147f",
+      "sha256": "5196c37dea21555578b87852c4f21c2608a5257cb98231f5f8a6ef1134e72802",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -4854,8 +4854,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4866,8 +4866,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4878,8 +4878,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -4890,8 +4890,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5016,14 +5016,14 @@
     },
     "430x932/card-icon": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-card-icon.jpg",
-      "sha256": "2ae10fdc1140880a669580cc2c19520e37d84d020477342470aac0d9a65bbee2",
+      "sha256": "9a2ac7e83b503e48a503baebb2a5027ae9336394b884d560986c2357fdc0f2e4",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5067,8 +5067,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5079,8 +5079,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5091,8 +5091,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5103,8 +5103,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5236,7 +5236,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5380,7 +5380,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5517,14 +5517,14 @@
     },
     "390x844/stale": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-stale.jpg",
-      "sha256": "2048d7a890fd6f1a512a9c8686685be163ba3d08cfc209cb2da6f9a52d313ee9",
+      "sha256": "e2dd43cef67251ba4bda878cf0d0463eb301795803d6100a3321656bbbd4d3d2",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5571,8 +5571,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5583,8 +5583,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5595,8 +5595,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5726,14 +5726,14 @@
     },
     "430x932/stale": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-stale.jpg",
-      "sha256": "7a3ee93a1bac3dd1140ede0efc1eeb2381256fb3b92982f750a2aeeff9def8d7",
+      "sha256": "ad4179eb71a2685b8cba102a02a0ad35aadc5ec69f9e14a087cd4c2804a0106f",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5780,8 +5780,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5792,8 +5792,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5804,8 +5804,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -5935,14 +5935,14 @@
     },
     "390x844/out": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-out.jpg",
-      "sha256": "9fa7a20b55a6fb30439bfc95f06cb71dcdd01288aa017c8cb454359ac23588ca",
+      "sha256": "edf41c27829774369ceed4dccbe301680881748ce5a697b4f8f95fe2691444a9",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -5989,8 +5989,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -6001,8 +6001,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": true
@@ -6013,8 +6013,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -6152,14 +6152,14 @@
     },
     "430x932/out": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-out.jpg",
-      "sha256": "3538b3929738ac9b65045c76be6df94acf82a8c49518510f10f9ce3aed5d9011",
+      "sha256": "963c600a5df278ba72ec532c5690d45c12514d38de6cb0ba2ae10c9eb7c438d6",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -6206,8 +6206,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -6218,8 +6218,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": true
@@ -6230,8 +6230,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -6376,7 +6376,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -6481,7 +6481,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -6586,7 +6586,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -6686,7 +6686,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -6786,7 +6786,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -6927,7 +6927,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -7061,14 +7061,14 @@
     },
     "320x568/large": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-large.jpg",
-      "sha256": "548f6f5f376b03abd8e22ca892cabd27ab36b643cb1530f675415fb8fcecb161",
+      "sha256": "4a6c2b9c41f31542f8232bce387e729d0424f3a36e6a2ad20f1a54f870f64cb9",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -7115,8 +7115,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7127,8 +7127,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7139,8 +7139,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7272,14 +7272,14 @@
     },
     "390x844/target-stale": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-target-stale.jpg",
-      "sha256": "7c9a94a9df39f0107b48914acebb0685431e63f4f981b0a15715c18a9406b029",
+      "sha256": "b6467c9739e18d13991f2f43e35c2128310db2d227ce6b2b74430eaf3e289e2b",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -7326,8 +7326,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7338,8 +7338,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7350,8 +7350,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7481,14 +7481,14 @@
     },
     "430x932/target-stale": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-target-stale.jpg",
-      "sha256": "802b16198acd7564e39b3785f9dea433131a085fd92106c2007c389ff884deab",
+      "sha256": "1339668a7671bb6a9a56bcb9986443fd17f0e359f23162a9ac0ae3e79dd64ceb",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -7535,8 +7535,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7547,8 +7547,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7559,8 +7559,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7690,14 +7690,14 @@
     },
     "390x844/target-large": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-target-large.jpg",
-      "sha256": "61c928901cdf719d164ccceafd3897bd9da73882ab4243702a7c91a411a37c0c",
+      "sha256": "fb1bd184268b45b222b0da3bbed27c49317986f155d32cd0085f1132acfaacb8",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -7744,8 +7744,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7756,8 +7756,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7768,8 +7768,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7901,14 +7901,14 @@
     },
     "430x932/target-large": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-target-large.jpg",
-      "sha256": "41193956eb0031fcb15bb75d8e54869d2b7ae5bda471dbc2ceb67cb9c7e93a9a",
+      "sha256": "46b1117d5dfb98240cf8bca6aa4d1a684851149f4be669556a94804518c45911",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -7955,8 +7955,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7967,8 +7967,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -7979,8 +7979,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8112,14 +8112,14 @@
     },
     "390x844/before": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-before.jpg",
-      "sha256": "5fd91637af6ed4ec65efb132cd360a6d3256d92676faeed67caead5e12b3dc78",
+      "sha256": "c2c2d3a29956750e7756b07a7b3068501cb39faa7bc5aaef8814d71e6c914721",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -8166,8 +8166,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8178,8 +8178,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8190,8 +8190,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8328,14 +8328,14 @@
     },
     "430x932/before": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-before.jpg",
-      "sha256": "6c2f306f80d2d07ca2330c612333ead209d77ed7678beec99009e5f6a2ae3df5",
+      "sha256": "74c79755972a45c83e7b8f71f3a10a6a81d26c7b6a9618fe4c31fd9cdbef928f",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -8382,8 +8382,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8394,8 +8394,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8406,8 +8406,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8544,14 +8544,14 @@
     },
     "390x844/before-start": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-before-start.jpg",
-      "sha256": "83f0e2539bbdb2ba2476efb6fbcf498980e6482df1bc890248df17414b970350",
+      "sha256": "5250216992dd02d45fa18e43d91d09caf9a34a28cd7aaa09f2dbccb1208c567b",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -8598,8 +8598,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8610,8 +8610,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8622,8 +8622,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8758,14 +8758,14 @@
     },
     "430x932/before-start": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-before-start.jpg",
-      "sha256": "11e9cb1bfc330f9fa82d64d948340bdac8395bbaae458f15340d247fff360780",
+      "sha256": "6da7d5eb69625f009c2e728c0fd999a6712d54e03d621ce2f265c78df74bc8f8",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -8812,8 +8812,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8824,8 +8824,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8836,8 +8836,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -8972,14 +8972,14 @@
     },
     "390x844/block": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-block.jpg",
-      "sha256": "4730d9e87000aae4c314a8fd62be726133c7d3922fe605a27ac1f040d8705334",
+      "sha256": "cb2f367705f123397b5f87011377d8883e92462b31c3452da6d76936c163a689",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -9026,8 +9026,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9038,8 +9038,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9050,8 +9050,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9195,14 +9195,14 @@
     },
     "430x932/block": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-block.jpg",
-      "sha256": "5a62306cfb82d4c1935db8034630ccc09b5a29d1ac593869e502ab20a73ff7b1",
+      "sha256": "46fac2e52ac09c8ebdb5c2cbf355432f2ad45b9d3a9482884dedc747b333fd7c",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -9249,8 +9249,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9261,8 +9261,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9273,8 +9273,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9418,14 +9418,14 @@
     },
     "390x844/appointment": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-appointment.jpg",
-      "sha256": "8b6aa05459462da0b16866b660279a80f1e95cd3270b371ae00e697568d299b8",
+      "sha256": "88c3d177c17c4a43dfb9f54fdce96109df3f018d14875829918e7f4fad888f57",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -9472,8 +9472,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9484,8 +9484,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9496,8 +9496,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9632,14 +9632,14 @@
     },
     "430x932/appointment": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-appointment.jpg",
-      "sha256": "3f8e181dcb549d10d019b6e0cf765a5904aa1fbf9135a78e3341d1587af09aff",
+      "sha256": "557c6910bc1c3948c82a607fc62c53afd50890e989f9f96f8b834e1877e47b78",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -9686,8 +9686,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9698,8 +9698,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9710,8 +9710,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9846,14 +9846,14 @@
     },
     "390x844/appoint": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-appoint.jpg",
-      "sha256": "f6d2aa57fa37509e86e44f6752ab54ba2ab92a32cb267d826869e647820672b9",
+      "sha256": "f12d6988e7274d02e1937679445ac13e81b6c2928fe4c1a21a9a8783b1748d06",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -9900,8 +9900,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9912,8 +9912,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -9924,8 +9924,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10067,14 +10067,14 @@
     },
     "430x932/appoint": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-appoint.jpg",
-      "sha256": "6ff31f4ff5e2972478c387c2689d59a9b3941d510b5630a1b49fc1315b5465ae",
+      "sha256": "4ae49fec9389514d4a84e4f78081678026663cf73fa85b1ab0fd5ffc6a931114",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -10121,8 +10121,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10133,8 +10133,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10145,8 +10145,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10288,14 +10288,14 @@
     },
     "390x844/lit": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-lit.jpg",
-      "sha256": "76bccb9f006cd0e23df9a820fb40eb2b5465665f6a2ec8ddd1c6b6f83e689a9e",
+      "sha256": "437bc45c574254f07de235bfb2f35115da749430272d658301a7d5f20f5f5d72",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -10342,8 +10342,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10354,8 +10354,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10366,8 +10366,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10502,14 +10502,14 @@
     },
     "430x932/lit": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-lit.jpg",
-      "sha256": "221a663f76724cf5ea2bceb40d50363b6ca88c4abd9803576771cc21c8e3be58",
+      "sha256": "41e07d6fa436b05202e8c948ad4b34eabe2714950b7872e24cb84f586a889f78",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -10556,8 +10556,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10568,8 +10568,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10580,8 +10580,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10716,14 +10716,14 @@
     },
     "390x844/lit-next": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-lit-next.jpg",
-      "sha256": "1fde5b91ad82aec53a4184f280c14d930c7d12e772fe864f7663a29358e702d1",
+      "sha256": "646cd456da3226b058fc766eb5917dec4bb92b1fa5d74d91d8417bee296737f6",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -10770,8 +10770,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10782,8 +10782,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10794,8 +10794,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10930,14 +10930,14 @@
     },
     "430x932/lit-next": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-lit-next.jpg",
-      "sha256": "2a2fa2dcdcc98f6e7440dd26eacf5a621a6d1f2382308f810c8c289765d8f1ae",
+      "sha256": "f77abce77cfa967f419cee30e712d343ad2f99fa89c889262e834d7ab727f6af",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -10984,8 +10984,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -10996,8 +10996,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11008,8 +11008,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11151,7 +11151,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -11284,7 +11284,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -11410,14 +11410,14 @@
     },
     "390x844/course-own": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-course-own.jpg",
-      "sha256": "0e0cb3789df88582f4962ab60731e687244bbf90c6eff1be7ebec3a58f7f255d",
+      "sha256": "decbbbd0b2b7acd0134a9c618cbc6cd9a3ef126a769849631040719209f71db3",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -11464,8 +11464,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11476,8 +11476,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11488,8 +11488,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11633,14 +11633,14 @@
     },
     "430x932/course-own": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-course-own.jpg",
-      "sha256": "49ee61140cf9c29d2d8163d0906a1a9d2bceeea6ade5388475125b9886a14feb",
+      "sha256": "9e2eead088b7c51ede0d785f65da1d48046aa401ff4ea4da1076574b204e5e37",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -11687,8 +11687,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11699,8 +11699,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11711,8 +11711,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -11863,7 +11863,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -11999,7 +11999,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -12135,7 +12135,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -12253,7 +12253,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -12364,14 +12364,14 @@
     },
     "390x844/closed": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-closed.jpg",
-      "sha256": "4b91ac83f7413b0169f2171af75490ccfa944e00c8a0b32bba4384a50ac23b07",
+      "sha256": "a93ff36ce90dd64e74a9ad98a227f933db6b38faabe1ee0cfbaa24474c65a676",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -12418,8 +12418,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12430,8 +12430,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12442,8 +12442,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12580,14 +12580,14 @@
     },
     "430x932/closed": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-closed.jpg",
-      "sha256": "358d60763e19220bfedee8a1dfb3fad77345db8b2b42d1dca6751a88403bf710",
+      "sha256": "9e42a7a3e323f3a2ab04412b53c36cc8320a2b82e45d2605620a53b89df1b7cb",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -12634,8 +12634,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12646,8 +12646,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12658,8 +12658,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12796,14 +12796,14 @@
     },
     "320x568/phase-large": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-phase-large.jpg",
-      "sha256": "cc33dc5ae78a0c831ee20723b134a815580e2e53ea491df3820fb82e3c9b3dc0",
+      "sha256": "ae563ef9c27c6a254f540d13d84d3cd9bed878fb31d3e30af40d3b9853564672",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -12850,8 +12850,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12862,8 +12862,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -12874,8 +12874,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13005,14 +13005,14 @@
     },
     "390x844/toast-sheet": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-toast-sheet.jpg",
-      "sha256": "9313a30be15b69908d27f1a2ceb1a5a9947f6f4be8effb4abc2a8103e834e3bf",
+      "sha256": "051cae62613dc510f580ca5ed9ecb990f57609e8342eff61c9a943b7e92f5b59",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -13059,8 +13059,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13071,8 +13071,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13083,8 +13083,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13228,14 +13228,14 @@
     },
     "430x932/toast-sheet": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-toast-sheet.jpg",
-      "sha256": "64bf8bd03a301b44fed626e8b7ff9628a63f76f2581cc121a2a54b9ff482d546",
+      "sha256": "f3f7e208220111525c5f9bbaa0fc2a145c963f3c4b61bc081b1ba2f377d5a0f4",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -13282,8 +13282,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13294,8 +13294,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13306,8 +13306,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13451,14 +13451,14 @@
     },
     "390x844/toast-banner": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-toast-banner.jpg",
-      "sha256": "feaa35334f1918c8fef5e3f5cf99b4362f4475eea7a9c7f785228bf159234c37",
+      "sha256": "7c7aae1a308f937475fd45feb50bee266cb8b1c395eaebfbea6933da6a984c40",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -13505,8 +13505,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13517,8 +13517,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13529,8 +13529,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13660,14 +13660,14 @@
     },
     "430x932/toast-banner": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-toast-banner.jpg",
-      "sha256": "db533f2d140f78a23077e9924fb2e3247962b6866789a8673217cc267cbe7718",
+      "sha256": "fe51cd635b56ce1674709a09945d8ffe36b2a27170975fcad23716ad0a5801c9",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -13714,8 +13714,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13726,8 +13726,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13738,8 +13738,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13869,14 +13869,14 @@
     },
     "390x844/offer": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-offer.jpg",
-      "sha256": "6dee2c3d52db9077b69ccd83151ef5938ab19b99c2e9e75f4e2e0f060add4360",
+      "sha256": "05ec304aa36f178a345862231b2e3c82f5cad6e2749c68c5f0f5d7ec049cb7a7",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -13923,8 +13923,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13935,8 +13935,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -13947,8 +13947,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14092,14 +14092,14 @@
     },
     "430x932/offer": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-offer.jpg",
-      "sha256": "399d9bc95d92badc1198e83c0c2d9996ff694918dd4573d749fbad49c8b1d3f7",
+      "sha256": "d0dbbd27582226dca4ee0a8a25d1a3672f83db8fc42436e264449f0b2d2db961",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -14146,8 +14146,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14158,8 +14158,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14170,8 +14170,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14315,14 +14315,14 @@
     },
     "320x568/offer-large": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-offer-large.jpg",
-      "sha256": "fa272878ea1386c268d82f9f867c38058ccf55331de37a9bf8d4d5f9d929eeca",
+      "sha256": "1782dfe73d520668d75ab04332ff66dea632f27cc0f0af16888768f6ece540c0",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -14369,8 +14369,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14381,8 +14381,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14393,8 +14393,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -14540,7 +14540,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -14684,7 +14684,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -14828,7 +14828,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -14972,7 +14972,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15116,7 +15116,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15260,7 +15260,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15404,7 +15404,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15548,7 +15548,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15685,14 +15685,14 @@
     },
     "320x568/fit-own-crew": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-fit-own-crew.jpg",
-      "sha256": "347382b38b2c822bac64874ce10e85f1ebae0cbb82a66f82efb39a34c98fbf7a",
+      "sha256": "a9b93fdf903c25f6b533e71c52777b08aad791ca197048b6204df5559b1a9473",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15739,8 +15739,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -15751,8 +15751,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -15763,8 +15763,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -15902,14 +15902,14 @@
     },
     "390x844/fit-own-crew": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-fit-own-crew.jpg",
-      "sha256": "d47646ceb229ffb9863a4b0ade4719840ea749cbfb83bde7748c08fa353f9199",
+      "sha256": "955237132a972d9e1c92a2c0765bed7d8c25dfefe9a2ae161f6ef8355a9d90de",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -15956,8 +15956,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -15968,8 +15968,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -15980,8 +15980,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16119,14 +16119,14 @@
     },
     "402x742/fit-own-crew": {
       "file": "design/phone-ui/components/phone-shell/review/402x742-fit-own-crew.jpg",
-      "sha256": "c70e64daae94ca1e9edf1bfc24fd00f84eca9f9526bda04c62a4833959d8ac35",
+      "sha256": "bf5bada8f636c6a6fee89e284790de57bd12d64555e825e1fe31df3d1974e21c",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -16173,8 +16173,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16185,8 +16185,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16197,8 +16197,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16336,14 +16336,14 @@
     },
     "430x932/fit-own-crew": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-fit-own-crew.jpg",
-      "sha256": "dd66c5fd93ce554f1a64ba40aa00a34157193be3b5cdce0d4369677c852ac331",
+      "sha256": "71b56a1685f2a9467f0c86aa30e353db3a5c0e09bee04df552ac6cd92c130fe7",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -16390,8 +16390,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16402,8 +16402,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16414,8 +16414,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16553,14 +16553,14 @@
     },
     "320x568/fit-own-player": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-fit-own-player.jpg",
-      "sha256": "1248df9ee1312411706ad3fe91f9b801d40a4a99456c9472e97e8f56f55c91c4",
+      "sha256": "5e218a2852af5f875d3f943c53894b6a6bc9ec9ec101e01b7f2b445443d83470",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -16607,8 +16607,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16619,8 +16619,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16631,8 +16631,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16770,14 +16770,14 @@
     },
     "390x844/fit-own-player": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-fit-own-player.jpg",
-      "sha256": "6f9b55cfef60c94e28ac1d7e8993cb12fa475460bb26e45e247ae517c9015e66",
+      "sha256": "ba3f1697a34fd9b75b7296a651c2cd7f3db128e1bc59fc7bdb9a6d2964271bf6",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -16824,8 +16824,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16836,8 +16836,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16848,8 +16848,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -16987,14 +16987,14 @@
     },
     "402x742/fit-own-player": {
       "file": "design/phone-ui/components/phone-shell/review/402x742-fit-own-player.jpg",
-      "sha256": "d53f87782450b4c23cafc4895ebb70162e408cf6256d8dfc6c4654fe12f5c2bf",
+      "sha256": "cdc23f7224e5997c9552e512d721bb265a15e66abf64a721af6349125bc12ced",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -17041,8 +17041,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17053,8 +17053,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17065,8 +17065,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17204,14 +17204,14 @@
     },
     "430x932/fit-own-player": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-fit-own-player.jpg",
-      "sha256": "8c35a386c4a6e3322ca41074382b39f0e21bdbe72848cdcaf41cd231f0006fb8",
+      "sha256": "c87466932fd24cf2e6e0d9f664f568752bb7271df622ba835ae093d036e061b0",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -17258,8 +17258,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17270,8 +17270,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17282,8 +17282,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17421,14 +17421,14 @@
     },
     "320x568/fit-turn": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-fit-turn.jpg",
-      "sha256": "fe6395202fc146a3881b8febc55e36d8a0697ebcba5c44d4e6d8f44ffa7ad7fa",
+      "sha256": "e29ca009c66b09daad9dc4b039b1170c2ae2c24557df1c4b7f8cab9ecc82f4e8",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -17475,8 +17475,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17487,8 +17487,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17499,8 +17499,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17638,14 +17638,14 @@
     },
     "390x844/fit-turn": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-fit-turn.jpg",
-      "sha256": "9bd2a9fa9b18b3efccb0c3c94210595509afb67e02168eaa7716d805f53a6fc3",
+      "sha256": "70a720bac05a670ab504f7c5fae79f6c946d7340de8c6249d38a150d60a94e7a",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -17692,8 +17692,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17704,8 +17704,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17716,8 +17716,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17855,14 +17855,14 @@
     },
     "402x742/fit-turn": {
       "file": "design/phone-ui/components/phone-shell/review/402x742-fit-turn.jpg",
-      "sha256": "e4c4de0f61460a705cbf96a6d5af777b9917118fdec50df33eee262df89fe25b",
+      "sha256": "8837654453b6362db7680af743902edf58202837fce9048d8898e17f281f3ddd",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -17909,8 +17909,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17921,8 +17921,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -17933,8 +17933,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18072,14 +18072,14 @@
     },
     "430x932/fit-turn": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-fit-turn.jpg",
-      "sha256": "3e9d7664504610c4aa14529cced16376b26fbf3df14328b02742c7d72fb1b44b",
+      "sha256": "77eac99f545880db72c4a0fc4dbd09c782a402bb7a7ce28a31bb2b27692f16c9",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -18126,8 +18126,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18138,8 +18138,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18150,8 +18150,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18289,14 +18289,14 @@
     },
     "320x568/fit-phase": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-fit-phase.jpg",
-      "sha256": "4e7bdd21efc6ba63b5fd7d70dec9746fcfca14fa0006e8cb3a821abcaa31399f",
+      "sha256": "5b0ebba031307feccc10d90a733d9f142b72dbbb73e18ae5dba6c2ba8c018eda",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -18343,8 +18343,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18355,8 +18355,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18367,8 +18367,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18510,14 +18510,14 @@
     },
     "390x844/fit-phase": {
       "file": "design/phone-ui/components/phone-shell/review/390x844-fit-phase.jpg",
-      "sha256": "0de7f9d79094c683e72241a2b0840e9f6004a11594c0df42847edee91ee56881",
+      "sha256": "d3f4c387eac5cd5f5c64d8e84e8a2bf7fa795ec7b493d5673e34ea4e6e2e7923",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -18564,8 +18564,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18576,8 +18576,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18588,8 +18588,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18731,14 +18731,14 @@
     },
     "402x742/fit-phase": {
       "file": "design/phone-ui/components/phone-shell/review/402x742-fit-phase.jpg",
-      "sha256": "47b3163a5fd579e26a728758699f9d8c69406350dbfd6b4448ea16cd88769efb",
+      "sha256": "b157fb786b7c1e85a23b716302eb2b82ea5cf10109d3a30313c9138ae99da094",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -18785,8 +18785,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18797,8 +18797,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18809,8 +18809,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -18948,14 +18948,14 @@
     },
     "430x932/fit-phase": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-fit-phase.jpg",
-      "sha256": "a42c54bd19bbe6744d89d8f3ea4472eb1ce500e91f61592c9f2bda7be0f00640",
+      "sha256": "1606c00629289b14d105357581d26900111f839cb42c0fdcc0abeb9ad9ed230f",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -19002,8 +19002,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19014,8 +19014,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19026,8 +19026,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19165,14 +19165,14 @@
     },
     "320x568/fit-own-large": {
       "file": "design/phone-ui/components/phone-shell/review/320x568-fit-own-large.jpg",
-      "sha256": "bf7031092731ff721b5e29b92a453c10428adbe3fb5f3b3d99455f568abb28a6",
+      "sha256": "a828934afb860d157477bf207657e5b20c530cb101399d46ad095089ad8ffe39",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -19219,8 +19219,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19231,8 +19231,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19243,8 +19243,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19377,14 +19377,14 @@
     },
     "430x932/fit-phase-large": {
       "file": "design/phone-ui/components/phone-shell/review/430x932-fit-phase-large.jpg",
-      "sha256": "bb099be1f37623f44eba183367b955a2193dba6afda1061f412db808f7da4e5d",
+      "sha256": "8bd4f6181e6aeaf0bb85dc2bf4b8e3d308fac71e12f0c0aa80b2cb05ec69086a",
       "ok": true,
       "drawn": true,
       "violations": [
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -19431,8 +19431,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19443,8 +19443,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -19455,8 +19455,8 @@
           "tile": true,
           "drawn": true,
           "box": [
-            32,
-            32
+            38,
+            38
           ],
           "ring": false,
           "faded": false
@@ -21205,7 +21205,7 @@
             ],
             "rest": {
               "picture": true,
-              "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+              "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
               "box": [
                 32,
                 32
@@ -21225,7 +21225,7 @@
               "name": null,
               "words": "Card",
               "expanded": "false",
-              "barImage": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+              "barImage": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
               "barFit": "contain",
               "barBox": [
                 32,
@@ -21234,7 +21234,7 @@
             },
             "open": {
               "picture": true,
-              "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+              "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
               "box": [
                 32,
                 32
@@ -21350,7 +21350,7 @@
             "sized": {
               "390 standard": {
                 "picture": true,
-                "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+                "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
                 "box": [
                   32,
                   32
@@ -21374,7 +21374,7 @@
               },
               "390 largest": {
                 "picture": true,
-                "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+                "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
                 "box": [
                   32,
                   32
@@ -21398,7 +21398,7 @@
               },
               "430 standard": {
                 "picture": true,
-                "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+                "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
                 "box": [
                   32,
                   32
@@ -21422,7 +21422,7 @@
               },
               "430 largest": {
                 "picture": true,
-                "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+                "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
                 "box": [
                   32,
                   32
@@ -21446,7 +21446,7 @@
               },
               "320 standard": {
                 "picture": true,
-                "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+                "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
                 "box": [
                   32,
                   32
@@ -21470,7 +21470,7 @@
               },
               "320 largest": {
                 "picture": true,
-                "image": "url(\"http://127.0.0.1:46089/assets/portrait-c1-VMeNAzm6.svg\")",
+                "image": "url(\"http://127.0.0.1:34927/assets/portrait-c1-VMeNAzm6.svg\")",
                 "box": [
                   32,
                   32
@@ -21510,7 +21510,7 @@
           }
         },
         {
-          "id": "tiles: every game tab's icon is a painted tile in the portrait's frame and 32 px box, at the portrait's place, the same for every viewer; only the open tab has the amber ring and label; an unavailable tab fades to 38 %; the round button's icon is painted, grey when unavailable; with no person given the bar draws no portrait and the same tiles; the private talk keeps its line icons",
+          "id": "tiles: every game tab's icon is the family's line drawing painted with no ground (0.3.8), 38 px, centred where the portrait is, the same for every viewer; only the open tab has the amber glow and label, and no ring; an unavailable tab is greyed with its label dimmed, not faded whole; the round button's icon is painted, grey when unavailable; with no person given the bar draws no portrait and the same tiles; the private talk keeps its line icons",
           "ok": true,
           "detail": {
             "ok": true,
@@ -21522,13 +21522,20 @@
                 "drawn": true,
                 "hidden": "true",
                 "box": [
-                  32,
-                  32
+                  38,
+                  38
                 ],
-                "top": 754,
-                "viewBox": "-64 -64 128 128",
-                "frame": true,
-                "ground": "#F19E5A,#EE8B3A,#82522F",
+                "top": 751,
+                "viewBox": "-1.5 -1.5 27 27",
+                "frame": false,
+                "ground": "",
+                "clips": 0,
+                "lines": true,
+                "filter": "none",
+                "paintOpacity": "1",
+                "shadow": "none",
+                "mid": 770,
+                "labelOpacity": "1",
                 "ring": null,
                 "opacity": "1",
                 "ink": "rgb(185, 196, 211)",
@@ -21541,13 +21548,20 @@
                 "drawn": true,
                 "hidden": "true",
                 "box": [
-                  32,
-                  32
+                  38,
+                  38
                 ],
-                "top": 754,
-                "viewBox": "-64 -64 128 128",
-                "frame": true,
-                "ground": "#F19E5A,#EE8B3A,#82522F",
+                "top": 751,
+                "viewBox": "-1.5 -1.5 27 27",
+                "frame": false,
+                "ground": "",
+                "clips": 0,
+                "lines": true,
+                "filter": "none",
+                "paintOpacity": "1",
+                "shadow": "none",
+                "mid": 770,
+                "labelOpacity": "1",
                 "ring": null,
                 "opacity": "1",
                 "ink": "rgb(185, 196, 211)",
@@ -21560,13 +21574,20 @@
                 "drawn": true,
                 "hidden": "true",
                 "box": [
-                  32,
-                  32
+                  38,
+                  38
                 ],
-                "top": 754,
-                "viewBox": "-64 -64 128 128",
-                "frame": true,
-                "ground": "#F19E5A,#EE8B3A,#82522F",
+                "top": 751,
+                "viewBox": "-1.5 -1.5 27 27",
+                "frame": false,
+                "ground": "",
+                "clips": 0,
+                "lines": true,
+                "filter": "none",
+                "paintOpacity": "1",
+                "shadow": "none",
+                "mid": 770,
+                "labelOpacity": "1",
                 "ring": null,
                 "opacity": "1",
                 "ink": "rgb(185, 196, 211)",
@@ -21579,34 +21600,41 @@
                 32,
                 32
               ],
-              "top": 754
+              "top": 754,
+              "mid": 770
             },
-            "ids": 10,
+            "ids": 4,
             "openActions": {
               "switch": {
                 "ring": null,
+                "glow": "none",
                 "ink": "rgb(185, 196, 211)"
               },
               "actions": {
-                "ring": "rgb(241, 184, 75)",
+                "ring": null,
+                "glow": "drop-shadow(rgb(241, 184, 75) 0px 0px 3px)",
                 "ink": "rgb(241, 184, 75)"
               },
               "panels": {
                 "ring": null,
+                "glow": "none",
                 "ink": "rgb(185, 196, 211)"
               }
             },
             "openPanels": {
               "switch": {
                 "ring": null,
+                "glow": "none",
                 "ink": "rgb(185, 196, 211)"
               },
               "actions": {
                 "ring": null,
+                "glow": "none",
                 "ink": "rgb(185, 196, 211)"
               },
               "panels": {
-                "ring": "rgb(241, 184, 75)",
+                "ring": null,
+                "glow": "drop-shadow(rgb(241, 184, 75) 0px 0px 3px)",
                 "ink": "rgb(241, 184, 75)"
               }
             },
@@ -21616,15 +21644,22 @@
               "drawn": true,
               "hidden": "true",
               "box": [
-                32,
-                32
+                38,
+                38
               ],
-              "top": 754,
-              "viewBox": "-64 -64 128 128",
-              "frame": true,
-              "ground": "#F19E5A,#EE8B3A,#82522F",
+              "top": 751,
+              "viewBox": "-1.5 -1.5 27 27",
+              "frame": false,
+              "ground": "",
+              "clips": 0,
+              "lines": true,
+              "filter": "grayscale(1) brightness(1.25)",
+              "paintOpacity": "0.85",
+              "shadow": "none",
+              "mid": 770,
+              "labelOpacity": "0.75",
               "ring": null,
-              "opacity": "0.38",
+              "opacity": "1",
               "ink": "rgb(185, 196, 211)",
               "words": "Actions",
               "line": false
@@ -21635,13 +21670,20 @@
               "drawn": true,
               "hidden": "true",
               "box": [
-                32,
-                32
+                38,
+                38
               ],
-              "top": 754,
-              "viewBox": "-64 -64 128 128",
-              "frame": true,
-              "ground": "#F19E5A,#EE8B3A,#82522F",
+              "top": 751,
+              "viewBox": "-1.5 -1.5 27 27",
+              "frame": false,
+              "ground": "",
+              "clips": 0,
+              "lines": true,
+              "filter": "none",
+              "paintOpacity": "1",
+              "shadow": "none",
+              "mid": 770,
+              "labelOpacity": "1",
               "ring": null,
               "opacity": "1",
               "ink": "rgb(185, 196, 211)",
@@ -21688,13 +21730,20 @@
                 "drawn": true,
                 "hidden": "true",
                 "box": [
-                  32,
-                  32
+                  38,
+                  38
                 ],
-                "top": 754,
-                "viewBox": "-64 -64 128 128",
-                "frame": true,
-                "ground": "#F19E5A,#EE8B3A,#82522F",
+                "top": 751,
+                "viewBox": "-1.5 -1.5 27 27",
+                "frame": false,
+                "ground": "",
+                "clips": 0,
+                "lines": true,
+                "filter": "none",
+                "paintOpacity": "1",
+                "shadow": "none",
+                "mid": 770,
+                "labelOpacity": "1",
                 "ring": null,
                 "opacity": "1",
                 "ink": "rgb(185, 196, 211)",
@@ -22508,7 +22557,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -22551,7 +22600,7 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-BK5DOX4s.js",
+          "source": "assets/index-B_CoWQI0.js",
           "line": 1,
           "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
@@ -32072,7 +32121,7 @@
       {
         "directive": "script-src",
         "blocked": "eval",
-        "source": "assets/index-BK5DOX4s.js",
+        "source": "assets/index-B_CoWQI0.js",
         "line": 1,
         "column": 6047,
         "kind": "known: zod eval probe, caught; the live game bundle has it too"
