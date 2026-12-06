@@ -86,15 +86,40 @@
    "piece": "C electrical cabinet",
    "layer": "E-electrical-cabinet.png",
    "file": "front-A3-electrical-cabinet.png",
-   "px": 42053,
-   "perPlacePx": 42053,
+   "px": 40895,
+   "perPlacePx": 40895,
    "box": [
     0,
     548,
     98,
     1086
    ],
-   "pixelsSha256": "609a3ef56d1f10fe0cf249b18fea97e9dc30c1cbcce8aabbf09cd7eb4544ce30"
+   "pixelsSha256": "5436f4b28bf9a0c7adbc0eb6f798febdde80c55b780bd694f3bedd8665dbfb1d"
+  }
+ ],
+ "adjustments": [
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "C electrical cabinet",
+   "kind": "drop",
+   "mask": "kit/fronts/adjust/E-A3-electrical-cabinet-drop.png",
+   "maskSha256": "925fdb2c6755a10ec07f4b8b166dc78019c96403639ae9479f1c9c99aac94d2e",
+   "source": {
+    "file": "kit/fronts/adjust/E-A3-electrical-cabinet-drop.json",
+    "sha256": "3b1b664e0890c9fb34aebfdfe991aaf48eb31eb0e839d23830e04a99235e3c0a",
+    "bitmapSha256": "21367c83c68747b6e647f50b0dc10b1e53146b89c637884123783bca8781dc31"
+   },
+   "maskPx": 1158,
+   "changedPx": 1158,
+   "reason": "whoever stands at A3 leans in at the cabinet, both hands and forearms on the breaker row and the junction box; leaning in brings them nearer the camera than the place's feet, whose depth the rule takes, so the rule put the cabinet over them",
+   "measured": {
+    "by": "the Motion & Cinematics builder, 6 December 2026, 21:18 UTC, on the parts at 305366bd",
+    "who": "any of the nine at A3 in Echo's pose, over the station's cycle: 57 moments, every 200 ms through 11.2 s",
+    "what": "both hands and forearms on the breaker row and the junction box; for Echo at the first moment, 689 px of the far (right) arm and 244 of the near (left) one",
+    "depth": "the person nearer than the cabinet by more than 2 cm, up to 24.5 cm (672 px by more than 5 cm); at no moment is the cabinet nearer by more than 2 cm in these pixels",
+    "where": "1,158 px, x 58 to 85, y 835 to 949, every one the part's own"
+   }
   }
  ],
  "order": [
@@ -107,7 +132,7 @@
  ],
  "dedup": {
   "perPlacePx": 87731,
-  "keptPx": 87731
+  "keptPx": 86573
  },
  "version1": {
   "file": "occlusion-E.json",

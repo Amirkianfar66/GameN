@@ -134,15 +134,41 @@
    "piece": "A PC workstation",
    "layer": "D-PC-workstation.png",
    "file": "front-A1-pc-workstation.png",
-   "px": 26112,
-   "perPlacePx": 26112,
+   "px": 26717,
+   "perPlacePx": 26717,
    "box": [
     0,
     1046,
-    94,
+    183,
     1402
    ],
-   "pixelsSha256": "14e8b7d72c69a25840273a745ceefe7a2bdf95a9c756ff32816b963504a979ad"
+   "pixelsSha256": "bc4cc636936982ff3796fe598470680631472277818b4f269e182adb05ada27d"
+  }
+ ],
+ "adjustments": [
+  {
+   "place": "A1",
+   "name": "Vega",
+   "piece": "A PC workstation",
+   "kind": "add",
+   "mask": "kit/fronts/adjust/D-A1-pc-workstation-add.png",
+   "maskSha256": "451328f3e53ac777a08f12ccdc710901ddec094068e4f20471dc0b940585f96e",
+   "source": {
+    "file": "kit/fronts/adjust/D-A1-pc-workstation-add.json",
+    "sha256": "d685b36db7bf8f5c90edd24748e519613268000c0aaa0ce052bf4e3b90da9663",
+    "bitmapSha256": "cf8b9b7c5753a4171395c5f9533f2fed6a9abef6bbbc1d4543b5959c7135f325"
+   },
+   "maskPx": 605,
+   "changedPx": 605,
+   "reason": "whoever sits at A1 is seated behind the desk; seated, the waist and thigh are farther from the camera than the place's feet, whose depth the rule takes, so the rule left the desk's front edge off them",
+   "measured": {
+    "by": "the Motion & Cinematics builder, 6 December 2026, 21:18 UTC, on the parts at 305366bd",
+    "who": "any of the nine at A1 seated as Vega, over the station's cycle: 113 moments, every 100 ms through 11.2 s (typing, a reach, and the chair rolling up to 8.75 px)",
+    "what": "the far thigh, seen through the gap under the near forearm: 450 px (at most 231 for five of the nine, 176 for three, all 450 for Atlas); the near knee by the drawer's handle: 155 px, Atlas only",
+    "depth": "the desk nearer than the body by up to 5.8 cm (152 px by more than 5 cm); in these pixels none of the nine, at any moment, is nearer than the desk by more than 2 cm",
+    "leftOut": "317 of the 922 px where the desk is nearer at some moment, because someone is nearer than the desk there at another: 108 px where the body moves in as the chair rolls during the reach, and 209 px along the near forearm's lower edge, which moves with the typing and the reach",
+    "where": "605 px, x 93 to 182, y 1093 to 1151, every one on the layer, inside A1's columns and under no part drawn after A1"
+   }
   }
  ],
  "order": [
@@ -158,7 +184,7 @@
  ],
  "dedup": {
   "perPlacePx": 88544,
-  "keptPx": 80781
+  "keptPx": 81386
  },
  "version1": {
   "file": "occlusion-D.json",

@@ -45,7 +45,12 @@ Each view's `data/`:
 - **`geo-<X>.json`:** the room's geometry in the picture.
 - **`scene-<X>.json`:** the plate and where each person stands on each phone.
 - **`occlusion-<X>.json`:** which pieces are drawn in front of whom (version 1, for the accepted cast).
-- **`occlusion-<X>-v2.json`** (view A: `occlusion-v2.json`): version 2 of the front parts, for anyone who can stand at each place. Each is cut to the columns the people module's reach gives the place, with the brace and 16 px, and de-duplicated: a pixel held by several places' parts stays only in the nearest place's (the Lead, 6 December 2026). One part the rule makes is left out as a named exception in `kit/fronts/frontsV2.py`, with its reason and measurement in view B's record: A4's crates in view B. Whoever stands at A4 leans back on them and is nearer than them wherever the two overlap, as the Motion & Cinematics builder measured. The release reads the record where there is one. Version 1's records and front files stay as they were; the Motion & Cinematics builder's people sets name some of them.
+- **`occlusion-<X>-v2.json`** (view A: `occlusion-v2.json`): version 2 of the front parts, for anyone who can stand at each place. Each is cut to the columns the people module's reach gives the place, with the brace and 16 px, and de-duplicated: a pixel held by several places' parts stays only in the nearest place's (the Lead, 6 December 2026). One part the rule makes is left out as a named exception in `kit/fronts/frontsV2.py`, with its reason and measurement in view B's record: A4's crates in view B. Whoever stands at A4 leans back on them and is nearer than them wherever the two overlap, as the Motion & Cinematics builder measured. Three named adjustments, in the same file and in their views' records, drop or add pixels for one place before the de-duplication, each by a mask in `kit/fronts/adjust/` (the Motion & Cinematics builder's runs, and the PNG made from them) with its sha256, reason and measurement:
+  - view E: the hands and forearms of whoever leans in at A3's cabinet (dropped);
+  - view D: the desk's front edge in front of the waist and thigh of whoever sits at A1 (added);
+  - view B: the wrench of whoever crouches at A5, which stays in sight (dropped).
+
+  The release reads the record where there is one. Version 1's records and front files stay as they were; the Motion & Cinematics builder's people sets name some of them.
 - **`lift-<X>.json`:** how the layers were lifted from the plate.
 - **Where in view:**
   - `screens-<X>.json`: the screens' corners (B, C, D);
@@ -174,7 +179,7 @@ mkdir -p "$WORK" && cp -R design/room-views/room-a/kit "$WORK/rooma" && cp -R de
 | `checkV/` | Views B to E's data and check pages: `exportV.mjs`, `occludeV.py`, `standinsV.cjs`, `buildCheckV.mjs`, `captureCheckV.cjs`, `labelCheckV.py` |
 | `data/`, `owner/` | View A's data and its owner page. The cabinet's frame is drawn by `sheet/frameA.py` |
 | `ownerRA/` | The five-view owner page. `windowB.py` fits view B's round window |
-| `fronts/` | Version 2 of the front parts: `frontsV2.py make` or `check` (the cut, the de-duplication and their checks), the reach it is cut by (`reach-room-people-0.2.0.json`, from the people module's 0.2.0), and `proofV2.py`, the stand-in proof for views A and D |
+| `fronts/` | Version 2 of the front parts: `frontsV2.py make` or `check` (the cut, the de-duplication, the named exceptions and adjustments, and their checks), the reach it is cut by (`reach-room-people-0.2.0.json`, from the people module's 0.2.0), `adjust/` (the adjustments' masks, from the Motion & Cinematics builder), and `proofV2.py`, the stand-in proof for views A and D |
 | `*.mjs`, `*.json` at the top | Room A's plan: the staging, the places, the camera reports, the plan page and its stand-ins |
 
 | Fixed rooms kit | What it is |
