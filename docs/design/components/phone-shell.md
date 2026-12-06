@@ -22,7 +22,7 @@
 - **Over the stage:**
   - the target bar with its Cancel (sheet 29; the owner's T2);
   - the floating chip ("Other rooms · n", "List");
-  - the reconnecting banner, "Connection lost · Controls return when the match is current · Retry" (sheet 45, #222 item 33);
+  - the reconnecting banner, "Connection lost · Controls return when you are back online · Retry" (0.3.9, the owner's words of 29 November 2026; sheet 45, #222 item 33, is the pack's drawing of it and keeps the pack's line, "Controls return when the match is current"); on the shared display (`surface: 'display'`), "Connection lost · Updates when the connection is back" with no Retry;
   - an eliminated player's banner, "You're out · You can watch. Your role stays private.", words only (sheet 44's Eliminated frame, 0.2.8);
   - a toast, the kit's (0.2.8), which takes no tap.
 - **The docked sheet's frame:** clear glass over the room (the owner's 56 %), solid under Reduce transparency, with its title, back, close, scrolling body and footer actions. "Pass your turn?" (27.3) is one.
@@ -361,7 +361,7 @@ Each reports a tap, and only that.
 - **Dimmed:** only an unavailable control, as the pack draws it.
 - **Reconnecting** (`status: 'stale'`):
   - only Retry, ⋮, the target bar's Cancel (0.2.7) and a sheet's back, close and head actions, and its footer's local actions, take taps;
-  - the rest are refused, described by "Controls return when the match is current";
+  - the rest are refused, described by the kit's `RECONNECTING_REASON`, "Controls return when you are back online";
   - they keep their look, as on sheet 45.
 - **If Integration records the appearance/function split** ([6886927938](https://github.com/Amirkianfar66/GameN/issues/4#issuecomment-6886927938)), these controls move into Frontend's shared functional module, with the same markup and classes, and the shell and its preview import that module.
 

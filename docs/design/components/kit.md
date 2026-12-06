@@ -48,7 +48,7 @@ Designer's, runtime-safe, in `design/phone-ui/components/kit/`:
 ## Using it in a component
 
 ```js
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 // the component's own CSS starts with: @import url("../kit/kit.css");
 
 const root = doc.createElement('div');
@@ -57,7 +57,7 @@ const kit = createKit(doc);
 const policy = createControlPolicy({
   root,
   accepts: intent => live && interactive,      // what the component takes now
-  defaultReason: intent => (stale ? 'Controls return when the match is current' : null),
+  defaultReason: intent => (stale ? RECONNECTING_REASON : null), // from kit.mjs: "Controls return when you are back online"
   onFocusReturn: detail => handlers.onFocusReturn?.(detail),
 });
 
