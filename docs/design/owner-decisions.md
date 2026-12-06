@@ -6,6 +6,27 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: the room work resumes, with Motion & Cinematics' part of it
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 14:56 UTC). The room work stopped with the hold of 30 November. Painted Room B, approved on 2 December, waits for its people, which are Motion & Cinematics' held work ([below](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold)).
+
+The owner, word for word:
+
+> Also continue the past days job of Rome development we stopped, let's continue the work
+
+**What it decides, as the Lead reads it:**
+- **"Rome" means the rooms. The painted rooms' work resumes now,** in the order recorded on [30 November](#30-november-2026-the-painted-rooms-go-into-the-game-and-the-test-game-waits-for-everything-agreed): Room B, then Room A once its people are done, then the four fixed rooms.
+- **Motion & Cinematics' hold lifts today for its room work,** a day before 7 December. That work is:
+  - Room B's accepted people, fitted to the room scene's slots so that the game can draw them;
+  - the people in Room A's views;
+  - the people and moving parts in the four fixed rooms: the drone, the food visits and the console's screen.
+- **Its film work, and Bars & Icons, stay on hold until 7 December,** as set on 30 November. The owner's message is about the rooms only.
+- **The Rooms builder carries on** with the room scene's 0.7.0 (painted Room B, with the out-of-view chip) and its art release, `room-views-1.0.0`.
+- **What stays the same:**
+  - Builders commit and push only on the owner's word in their own chats. Integration admits `room-views-1.0.0` and merges.
+  - Reviews use one iPhone at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
+  - Staging deploys stay on hold while the playtest edits are made ([below](#6-december-2026-the-owners-playtest-changes-to-the-card-actions-and-panels)). The painted rooms reach staging only on the owner's go-ahead.
+
 ## 6 December 2026: the Food Task approved for now
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 14:24 UTC). The Lead had just reported that canonical Food's adoption ([#347](https://github.com/Amirkianfar66/GameN/pull/347)) was waiting on one correction: the Panel button's tint.
