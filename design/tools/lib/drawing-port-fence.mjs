@@ -64,6 +64,8 @@ export const CARD_FOOD_TOOLING = 'docs/integration/staging-card-food-actions-too
 const CARD_FOOD_TOOLING_SHA256 = '6bb6865dc9f345fc45e3ddb89be0438c526eb0ba130caa7b4f764638978108d8';
 export const CARD_ACTIONS_COMPONENTS_TOOLING = 'docs/integration/staging-card-actions-components-tooling.json';
 const CARD_ACTIONS_COMPONENTS_TOOLING_SHA256 = 'dba5d67bc397475f49a07c550de6c4a343df3ceedd6295ce935c5af044247ff7';
+export const CARD_ACTIONS_ADAPTER_TOOLING = 'docs/integration/staging-card-actions-adapter-tooling.json';
+const CARD_ACTIONS_ADAPTER_TOOLING_SHA256 = '421a7f468152152ac9af7dc80099b095e8db71f0cbea0ed6455791413a95e876';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -345,6 +347,12 @@ export function readDrawingPolicy(root) {
   const cardActions = applyToolingSupplement(root, policy, CARD_ACTIONS_COMPONENTS_TOOLING, CARD_ACTIONS_COMPONENTS_TOOLING_SHA256,
     CARD_FOOD_TOOLING_SHA256, 'mothership.staging-card-actions-components-tooling/1');
   if (cardActions && !cardFood) throw Error('The reviewed Card and Actions components require the registered Card and Food navigation');
+  const cardAdapter = applyToolingSupplement(root, policy, CARD_ACTIONS_ADAPTER_TOOLING, CARD_ACTIONS_ADAPTER_TOOLING_SHA256,
+    CARD_ACTIONS_COMPONENTS_TOOLING_SHA256, 'mothership.staging-card-actions-adapter-tooling/1');
+  if (cardAdapter) {
+    if (!cardActions) throw Error('The integrated Card and Actions adapter requires the reviewed components');
+    applyAdapterMetadata(policy, cardAdapter);
+  }
   return policy;
 }
 

@@ -1,0 +1,22 @@
+{
+  "schema": "mothership.staging-card-actions-adapter-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "dba5d67bc397475f49a07c550de6c4a343df3ceedd6295ce935c5af044247ff7",
+  "runtimeSource": "8f3e99a2ca8b344faf7f40267d495bc4318f821e",
+  "requiredFiles": {
+    "apps/game/hosted/planet/actions-input.mjs": "f385b8748521dc24f2d1106ad15595dd3d252da14b134180ea96cc46a91351a7",
+    "apps/game/hosted/planet/card-details.mjs": "d5b992e0712c14d12fd98ea356da0c9b4e1edf3fe66e8381dadf0835fdef01db",
+    "apps/game/hosted/planet/private-match-input.mjs": "b5bdbc6ff900b5697246c9d399d047c85006a9b161ef09a5563b684b1c57c506",
+    "scripts/match-phone-connection-source.mjs": "bb8c13d231b782bd4d3981d261c0821d6de25b9cc96e619cadd56f5a3cb3e91f",
+    "docs/integration/staging-card-actions-adapter-source.json": "9268f9b1180802106a5a8d945bce8d1b6a24a13a0cb0248418eeedb9dec6c698"
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "bb8c13d231b782bd4d3981d261c0821d6de25b9cc96e619cadd56f5a3cb3e91f"
+    }
+  },
+  "metadataHashes": {
+    "apps/game/hosted/planet/actions-input.mjs": "f385b8748521dc24f2d1106ad15595dd3d252da14b134180ea96cc46a91351a7",
+    "apps/game/hosted/planet/private-match-input.mjs": "b5bdbc6ff900b5697246c9d399d047c85006a9b161ef09a5563b684b1c57c506"
+  }
+}

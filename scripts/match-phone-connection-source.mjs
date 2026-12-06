@@ -47,6 +47,8 @@ export const CARD_FOOD_SOURCE = 'docs/integration/staging-card-food-actions-sour
 const CARD_FOOD_SHA256 = '24652b82cc0e834f9fdfae4d1469d2a831b01519ba2eac6f6e4cfc4bf2dd770f';
 export const CARD_ACTIONS_COMPONENTS_SOURCE = 'docs/integration/staging-card-actions-components-source.json';
 const CARD_ACTIONS_COMPONENTS_SHA256 = '31320a739d07ec9d7df781b59efa93c9a5d14602012d4a83c4f07ffe8d1416f5';
+export const CARD_ACTIONS_ADAPTER_SOURCE = 'docs/integration/staging-card-actions-adapter-source.json';
+const CARD_ACTIONS_ADAPTER_SHA256 = '9268f9b1180802106a5a8d945bce8d1b6a24a13a0cb0248418eeedb9dec6c698';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -223,6 +225,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, CARD_FOOD_SOURCE), 'The reviewed Card and Actions components require the registered Card and Food navigation');
       applySourceSupplement(root, record, CARD_ACTIONS_COMPONENTS_SOURCE, CARD_ACTIONS_COMPONENTS_SHA256,
         'mothership.staging-card-actions-components-source/1', CARD_FOOD_SHA256);
+    }
+    if (exists(root, CARD_ACTIONS_ADAPTER_SOURCE)) {
+      check(exists(root, CARD_ACTIONS_COMPONENTS_SOURCE), 'The integrated Card and Actions adapter requires the reviewed components');
+      applySourceSupplement(root, record, CARD_ACTIONS_ADAPTER_SOURCE, CARD_ACTIONS_ADAPTER_SHA256,
+        'mothership.staging-card-actions-adapter-source/1', CARD_ACTIONS_COMPONENTS_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {
