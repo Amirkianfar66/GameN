@@ -1,6 +1,6 @@
 # Room connection: the room view on the room scene
 
-**Status (3 December 2026):** the connection takes [room scene 0.6.0](room-scene.md)'s two new inputs on main at `51f2d67d`, locally, with no commit yet (see [Room scene 0.6.0's inputs](#room-scene-060s-inputs)). A commit and push wait for the owner's word. It is not in tonight's test build; it goes into the next one. Integration registers the two changed Planet files when it admits them (see [The gates](#the-gates)).
+**Status (6 December 2026):** the connection takes [room scene 0.6.0](room-scene.md)'s two new inputs (see [Room scene 0.6.0's inputs](#room-scene-060s-inputs)), committed as `35e6213a` on main `51f2d67d` and proposed in its own draft pull request on the Lead Designer's go-ahead of 6 December. It lands with Rooms' room scene 0.6.1, and Integration registers both in the same build, with the two changed Planet files (see [The gates](#the-gates)).
 
 **Earlier status (17 November 2026):** a draft for the Lead Designer's review, then Frontend's. It is not in the game yet. On room scene 0.5.1 (#261 at `4955301a`) since 17 November: concealment drops the people too, and a Blackout window's held frame can survive a remount. Before, on 0.5.0 (#261 at `bdfe90ee`) since 16 November: its name tags stay whole and apart at the Large and Largest text, laid out by the shared `tag-layout.mjs`.
 - Integration first approves the source fence's marked hunk and the frozen releases' consumer pins, which refuse the changed Planet files (see [The gates](#the-gates)).
@@ -211,7 +211,7 @@ Eight mutations of the two new parts each fail a test. A ninth, dropping the gua
 - It serves the harness with the hosted game's production headers (`createHostedPreviewHeaders`, headers SHA-256 `424e5dec…`, the same as the room scene's check).
 - It drives the app at 402 × 742 (the owner's phone), 390 × 844 and 430 × 932 (3 December; before, at the last two). Each page starts with no stored preferences, and each capture checks the text size it was drawn at.
 
-**Result (3 December):** 57 of 57 captures pass on main at `51f2d67d` with the change uncommitted (the record names the four changed files), the art from `51f2d67d`. The record is made again with the source clean once the change is committed.
+**Result (6 December):** 57 of 57 captures pass, recorded on `35e6213a` with the source clean and the art from main `51f2d67d` (on 3 December, with the change uncommitted on `51f2d67d`, the same 57 of 57).
 - On unmodified main, the old 32 captures were 26 of 32: `seats`, `expired` and `blackout-slots` had fallen behind the game. The Officer's block now chooses in its own sheet, so `seats` and `expired` use the Hacker's Scan; a Blackout position now registers on the tap, with no check. Their states follow that now.
 - The new states on unmodified main: 1 of 9 (`move-largest` at 430 × 932, where A5 is clear of the bar anyway). See [Room scene 0.6.0's inputs](#room-scene-060s-inputs).
 
