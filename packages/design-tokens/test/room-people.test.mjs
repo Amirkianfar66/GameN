@@ -9,9 +9,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOM_VIEWS_ROOM_B } from '../../../design/phone-ui/components/room-scene/room-views-room-b.mjs';
-import { ROOM_PEOPLE_CAST, ROOM_PEOPLE_DEFAULTS, ROOM_PEOPLE_VERSION, mountRoomPeople, nextRoomPeopleInput, roomPeopleHead } from '../../../design/phone-ui/components/room-people/room-people.mjs';
+import { paintedView } from '../../../design/phone-ui/components/room-scene/painted.mjs';
+import { ROOM_VIEWS_RELEASE } from '../../../design/phone-ui/components/room-scene/room-views-room-b.mjs';
+import { ROOM_A_PEOPLE_CAST, ROOM_PEOPLE_CAST, ROOM_PEOPLE_DEFAULTS, ROOM_PEOPLE_VERSION, mountRoomPeople, nextRoomPeopleInput, roomPeopleHead, roomPeopleReach } from '../../../design/phone-ui/components/room-people/room-people.mjs';
 import { VISITS } from '../../../design/phone-ui/components/room-people/room-b-views/cameras-data.mjs';
 import { ROOM_VIEWS } from '../../../design/phone-ui/components/room-people/room-b-views/views.mjs';
+import { VISITS as VISITS_A } from '../../../design/phone-ui/components/room-people/room-a-views/cameras-a.mjs';
+import { ROOM_A_VIEWS } from '../../../design/phone-ui/components/room-people/room-a-views/views.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const COMPONENT = join(REPO, 'design/phone-ui/components/room-people');
@@ -39,11 +43,30 @@ function graph(entry) {
 }
 
 test('the version and the inputs', () => {
-  assert.equal(ROOM_PEOPLE_VERSION, 'room-people-0.1.0');
+  assert.equal(ROOM_PEOPLE_VERSION, 'room-people-0.2.0');
   assert.equal(SOURCES.component, ROOM_PEOPLE_VERSION);
-  assert.deepEqual(Object.keys(ROOM_PEOPLE_DEFAULTS), ['slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
+  assert.deepEqual(Object.keys(ROOM_PEOPLE_DEFAULTS), ['room', 'slots', 'frame', 'view', 'places', 'people', 'standIns', 'brace', 'clock', 'reducedMotion', 'status']);
+  assert.equal(ROOM_PEOPLE_DEFAULTS.room, 'room-b');
   assert.ok(Object.isFrozen(ROOM_PEOPLE_DEFAULTS));
 });
+
+/** Undoes each listed change of a ported file, in the source's order, and checks the rebuilt text is the source's. */
+function rebuilt(entry) {
+  const ported = readFileSync(join(COMPONENT, entry.file), 'utf8');
+  let source = '', at = 0, from = 0;
+  for (const change of entry.changes) {
+    assert.ok(change.why, `${entry.file}: every change says why`);
+    const same = change.at - from;
+    assert.ok(same >= 0, `${entry.file}: changes in order`);
+    source += ported.slice(at, at + same);
+    at += same;
+    assert.equal(ported.slice(at, at + change.now.length), change.now, `${entry.file}: line ${change.line} is the listed new text`);
+    at += change.now.length;
+    source += change.was;
+    from = change.at + change.was.length;
+  }
+  return source + ported.slice(at);
+}
 
 test('every ported file is #335\'s byte for byte, but for the lines sources.json lists', () => {
   assert.equal(SOURCES.from.pr, 335);
@@ -96,8 +119,51 @@ test('the two excerpts are their sources\' text: finishAt from the walker, the c
   for (const view of Object.values(VISITS.views)) assert.deepEqual(Object.keys(view), ['camera']);
 });
 
+test('Room A (0.2.0): every ported file is #403\'s byte for byte, but for the lines sources.json lists', () => {
+  const roomA = SOURCES.roomA;
+  assert.equal(roomA.from.pr, 403);
+  assert.equal(roomA.from.commit, 'd38d8d729b090ed46328c17ba6aded5f6f024690');
+  assert.equal(roomA.from.set, 'room-a-view-d');
+  assert.equal(roomA.files.length, 12);
+  for (const entry of roomA.files) {
+    assert.ok(entry.file.startsWith('room-a-views/'), `${entry.file}: in Room A's folder`);
+    const source = rebuilt(entry);
+    assert.equal(Buffer.byteLength(source), entry.bytes, `${entry.file}: the source's size`);
+    assert.equal(sha256(source), entry.sha256, `${entry.file}: rebuilt, it is #403's file`);
+  }
+});
+
+test('Room A\'s listed changes: the header lines, the imports, the walks cut from the camera, and the B, C and E sheet', () => {
+  const kinds = SOURCES.roomA.files.flatMap(entry => entry.changes.map(change => ({ file: entry.file, kind: change.why.split(':')[0], change })));
+  assert.deepEqual([...new Set(kinds.map(k => k.kind))].sort(), ['cut', 'header', 'imports', 'sheet']);
+  const sheet = ['room-a-views/measured.mjs', 'room-a-views/people-views.mjs', 'room-a-views/stations-a.mjs', 'room-a-views/views.mjs'];
+  for (const { file, kind, change } of kinds) {
+    if (kind === 'imports') assert.ok(change.now.split('\n').filter(Boolean).every(line => /^import \{[^}]+\} from '[^']+';$/.test(line)), `${file}: import lines`);
+    if (kind === 'header') assert.ok(change.now.split('\n').filter(Boolean).every(line => line.startsWith('//')), `${file}: a comment`);
+    if (kind === 'cut') {
+      assert.equal(file, 'room-a-views/camera.mjs');
+      assert.equal(change.now, '');
+      for (const name of ['pathOf', 'walkOf', 'lampsAt']) assert.match(change.was, new RegExp(`export function ${name}\\(`));
+    }
+    if (kind === 'sheet') assert.ok(sheet.includes(file), `${file}: the sheet's drawing is in the views' files only`);
+  }
+});
+
+test('Room A\'s three excerpts are their sources\' text: placeInFrame, offAxis, and the cameras from the visits\' data', () => {
+  const [capsule, walk, cameras] = SOURCES.roomA.excerpts;
+  for (const excerpt of [capsule, walk]) {
+    const text = readFileSync(join(COMPONENT, excerpt.file), 'utf8');
+    assert.equal(sha256(text.slice(text.indexOf('\n\n') + 2).replace(/\n$/, '')), excerpt.taken, `${excerpt.file}: the lines taken`);
+  }
+  assert.deepEqual([capsule.file, walk.file, cameras.file], ['room-a-views/at-capsule.mjs', 'room-a-views/walk.mjs', 'room-a-views/cameras-a.mjs']);
+  assert.equal(sha256(JSON.stringify(VISITS_A)), cameras.taken);
+  assert.equal(VISITS_A.room, 'room-a');
+  assert.deepEqual(Object.keys(VISITS_A.views), ['A', 'B', 'C', 'D', 'E']);
+  for (const view of Object.values(VISITS_A.views)) assert.deepEqual(Object.keys(view), ['camera', 'people']);
+});
+
 test('the folder holds the ported files, the excerpts, the component and its record, its preview and its review', () => {
-  const listed = new Set([...SOURCES.files.map(f => f.file), ...SOURCES.excerpts.map(f => f.file), 'room-people.mjs', 'sources.json']);
+  const listed = new Set([...SOURCES.files.map(f => f.file), ...SOURCES.excerpts.map(f => f.file), ...SOURCES.roomA.files.map(f => f.file), ...SOURCES.roomA.excerpts.map(f => f.file), 'room-people.mjs', 'sources.json']);
   const runtime = filesUnder(COMPONENT).map(f => relative(COMPONENT, f).split('\\').join('/')).filter(f => !f.startsWith('preview/') && !f.startsWith('review/'));
   assert.deepEqual(runtime.sort(), [...listed].sort());
 });
@@ -164,6 +230,36 @@ test('the head rule: 135 pairs, 34 take the character\'s own approved head, the 
   assert.deepEqual([...new Set(flagged.map(f => f.slice(0, 4)))].sort(), ['A-B2', 'E-B3']);
 });
 
+test('Room A (0.2.0): the cast by place, three stations a view, and every head the character\'s own traced drawing', () => {
+  assert.deepEqual(ROOM_A_PEOPLE_CAST, { A1: 'c1', A2: 'c8', A3: 'c9', A4: 'c4', A5: 'c3' });
+  let pairs = 0;
+  for (const view of ['A', 'B', 'C', 'D', 'E']) {
+    const stations = Object.keys(ROOM_A_VIEWS[view].stations).filter(id => ROOM_A_VIEWS[view].stations[id]);
+    assert.equal(stations.length, 3, `${view}: three stations`);
+    for (const place of ['A1', 'A2', 'A3', 'A4', 'A5']) for (const character of CREW) {
+      const head = roomPeopleHead(view, place, character, 'room-a');
+      if (!stations.includes(ROOM_A_PEOPLE_CAST[place])) { assert.equal(head, null, `${view} ${place}: no station`); continue; }
+      pairs += 1;
+      assert.equal(head.kind, 'traced', `${view} ${place} ${character}`);
+      assert.equal(head.replaced, false, `${view} ${place} ${character}`);
+      assert.equal(head.pose, ROOM_A_VIEWS[view].stations[ROOM_A_PEOPLE_CAST[place]].pose, `${view} ${place}: the place's own pose`);
+    }
+  }
+  assert.equal(pairs, 135);
+});
+
+test('the room: Room A takes A1 to A5, and a change of room keeps nothing of the last one', () => {
+  const layer = { append() {} };
+  const b = nextRoomPeopleInput(ROOM_PEOPLE_DEFAULTS, { view: 'B', slots: new Map([['B2', { body: layer }]]), people: [{ seat: 1, character: 'c2', place: 'B2', health: 'Healthy' }], standIns: [1] });
+  const a = nextRoomPeopleInput(b, { room: 'room-a' });
+  assert.deepEqual([a.room, a.slots, a.places, a.people, a.standIns, a.brace, a.view], ['room-a', null, null, [], [], null, 'B']);
+  assert.throws(() => nextRoomPeopleInput(a, { people: [{ seat: 1, character: 'c2', place: 'B2', health: 'Healthy' }] }), /place is one of/);
+  const atA4 = nextRoomPeopleInput(a, { people: [{ seat: 1, character: 'c2', place: 'A4', health: 'Healthy' }] });
+  assert.equal(atA4.people[0].place, 'A4');
+  assert.equal(nextRoomPeopleInput(atA4, { room: 'room-a' }).people.length, 1, 'the same room again keeps its people');
+  assert.throws(() => nextRoomPeopleInput(ROOM_PEOPLE_DEFAULTS, { room: 'room-c' }), /room is/);
+});
+
 /** An object whose listed keys throw when read, to show they never are. */
 function trap(base, keys) {
   const object = { ...base };
@@ -213,4 +309,76 @@ test('with no slots nothing is drawn, and the lifecycle calls are safe in any or
   people.dispose(); people.dispose(); people.update({ view: 'B' }); people.resume();
   assert.ok(Object.isFrozen(people));
   assert.deepEqual(Object.keys(people).sort(), ['dispose', 'resume', 'suspend', 'update']);
+});
+
+// The reach (0.2.0): where the module can paint for each place of a painted view, in the view's plate pixels.
+const REACH = JSON.parse(readFileSync(join(COMPONENT, 'review/reach.json'), 'utf8'));
+const PLATE = [0, 0, 1024, 1536];
+const VIEWS = ['A', 'B', 'C', 'D', 'E'];
+const clip = b => [Math.max(PLATE[0], b[0]), Math.max(PLATE[1], b[1]), Math.min(PLATE[2], b[2]), Math.min(PLATE[3], b[3])];
+const inside = (m, b) => m[0] >= b[0] && m[1] >= b[1] && m[2] <= b[2] && m[3] <= b[3];
+// The bound Room A's measured boxes replace (0.2.0): the layer square (300 units across, 273 above the feet), 110 below.
+const rule = (feet, unit) => clip([Math.floor(feet[0] - 150 * unit), Math.floor(feet[1] - 273 * unit), Math.ceil(feet[0] + 150 * unit), Math.ceil(feet[1] + 110 * unit)]);
+
+test('the reach: a box in the plate where the view draws the place, null anywhere else', () => {
+  const rooms = { 'room-a': ['A1', 'A2', 'A3', 'A4', 'A5'], 'room-b': PLACES };
+  for (const [room, places] of Object.entries(rooms)) for (const [i, view] of VIEWS.entries()) {
+    const drawn = room === 'room-b' ? Object.keys(paintedView('room-b', ROOM_VIEWS_RELEASE, view).places) : Object.keys(REACH.roomA.views[view]);
+    assert.ok(!drawn.includes(places[i]), `${room} ${view}: the viewer's own place is not drawn`);
+    assert.equal(drawn.length, 3, `${room} ${view}: three places, one out of view`);
+    for (const place of places) {
+      const reach = roomPeopleReach(room, view, place);
+      if (!drawn.includes(place)) { assert.equal(reach, null, `${room} ${view} ${place}`); continue; }
+      assert.deepEqual(Object.keys(reach), ['version', 'box']);
+      assert.equal(reach.version, 'room-people-0.2.0');
+      assert.ok(Object.isFrozen(reach) && Object.isFrozen(reach.box));
+      const [x0, y0, x1, y1] = reach.box;
+      assert.ok(reach.box.every(Number.isInteger) && x0 < x1 && y0 < y1, `${room} ${view} ${place}: whole pixels, in order`);
+      assert.deepEqual(clip(reach.box), reach.box, `${room} ${view} ${place}: inside the plate`);
+    }
+  }
+  for (const args of [['room-c', 'A', 'B2'], ['room-b', 'F', 'B2'], ['room-b', 'A', 'B9'], ['room-b', 'a', 'B2'], ['__proto__', 'A', 'B2'], ['room-b', 'constructor', 'B2'], ['room-b', 'A', 'toString'], [null, null, null], []]) {
+    assert.equal(roomPeopleReach(...args), null, JSON.stringify(args));
+  }
+});
+
+test('the reach: each room\'s boxes hold every pixel measured at the three phones, inside the bound they replace', () => {
+  assert.equal(REACH.module, ROOM_PEOPLE_VERSION);
+  assert.equal(REACH.moduleFile.sha256, sha256(readFileSync(join(COMPONENT, 'room-people.mjs'))), 'measured on this module file');
+  assert.deepEqual(REACH.checks.failed, []);
+  assert.deepEqual(REACH.measure.rooms, ['room-b', 'room-a']);
+  assert.deepEqual(Object.keys(REACH.measure.sizes).sort(), ['390x844', '402x742', '430x932']);
+  assert.equal(REACH.measure.characters, 9);
+  assert.equal(REACH.measure.edges, 0);
+  assert.equal(REACH.measure.injuredAsHealthy, true);
+  for (const view of VIEWS) {
+    const places = paintedView('room-b', ROOM_VIEWS_RELEASE, view).places;
+    assert.deepEqual(Object.keys(REACH.roomB[view]).sort(), Object.keys(places).sort());
+    for (const [place, sizes] of Object.entries(REACH.roomB[view])) {
+      assert.deepEqual(Object.keys(sizes).sort(), ['390x844', '402x742', '430x932', 'union']);
+      const box = roomPeopleReach('room-b', view, place).box;
+      for (const [size, measured] of Object.entries(sizes)) assert.ok(inside(clip(measured), box), `room-b ${view} ${place} ${size}`);
+      // The rule Room A's boxes follow holds where the module draws.
+      assert.ok(inside(clip(sizes.union), rule(places[place].feet, places[place].unit)), `room-b ${view} ${place}: the rule holds`);
+    }
+    for (const [place, entry] of Object.entries(REACH.roomA.views[view])) {
+      let bound = null;
+      for (const { feet, unit } of Object.values(entry.at)) {
+        const b = rule(feet, unit);
+        bound = bound ? [Math.min(bound[0], b[0]), Math.min(bound[1], b[1]), Math.max(bound[2], b[2]), Math.max(bound[3], b[3])] : b;
+      }
+      const box = roomPeopleReach('room-a', view, place).box;
+      assert.deepEqual(Object.keys(entry.measured).sort(), ['390x844', '402x742', '430x932', 'union']);
+      for (const [size, measured] of Object.entries(entry.measured)) assert.ok(inside(clip(measured), box), `room-a ${view} ${place} ${size}`);
+      // The measured union, outward to whole pixels and 2 px more. The record keeps it to 0.01 px, so an edge within
+      // 0.005 px of a whole pixel may have been on either side of it when the box was made.
+      const u = clip(entry.measured.union);
+      const low = v => [Math.floor(v - 0.005) - 2, Math.floor(v + 0.005) - 2].map(e => Math.max(0, e));
+      const high = (v, end) => [Math.ceil(v - 0.005) + 2, Math.ceil(v + 0.005) + 2].map(e => Math.min(end, e));
+      const want = [low(u[0]), low(u[1]), high(u[2], PLATE[2]), high(u[3], PLATE[3])];
+      assert.ok(box.every((b, i) => want[i].includes(b)), `room-a ${view} ${place}: the measured union, outward and 2 px more: ${box} for ${u}`);
+      // Inside the bound it replaces, which the Rooms builder's front parts, version 2, were cut by.
+      assert.ok(inside(box, bound), `room-a ${view} ${place}: inside the bound it replaces`);
+    }
+  }
 });
