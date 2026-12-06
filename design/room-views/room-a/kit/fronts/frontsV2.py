@@ -10,6 +10,9 @@
 #   3. De-duplicated: a pixel of a piece held by several places' parts is kept only in the part of the nearest of them. The people are
 #      drawn far to near and each part right after its own place's person, so that part is drawn last of the parts holding the pixel and
 #      over every farther person: the piece is on top exactly where the per-place parts put it, and is laid once at its soft edges.
+#   4. Named exceptions (EXCEPTIONS, below; the Lead, 20:09): a part the rule makes that is left out, with its reason and the measurement
+#      behind it. The rule takes one depth for each place, its feet's, and a person who leans reaches nearer than that. The excepted
+#      place must be the piece's only holder of those pixels, so no other part changes.
 # Every part keeps the lifted layer's own colour and alpha. Writes each view's front/front-<place>-<piece>.png and its version 2 record
 # beside version 1's: data/occlusion-v2.json (view A) or data/occlusion-<X>-v2.json, with the order, the places with their reach and
 # columns, and the parts. Version 1 stays as it was, its records and front files byte for byte: the Motion & Cinematics builder's
@@ -18,7 +21,9 @@
 # Usage: python3 -I frontsV2.py make | check
 #   check remakes every part and record in memory and fails on any difference; it also checks what de-duplication must keep: no pixel
 #   in two parts of the view, every kept pixel in its nearest holder's part, the parts' union equal to the per-place rule's pixel for
-#   pixel, every part's pixels the layer's own, and the order: each part after its place's person and before any nearer person.
+#   pixel, every part's pixels the layer's own, and the order: each part after its place's person and before any nearer person. Each
+#   named exception is checked by name: in the record with its reason and measurement, its part not made, its place the piece's only
+#   holder of those pixels, the parts' union the per-place rule's minus exactly that part, and every other part as it is without it.
 import hashlib, json, math, os, re, sys
 import numpy as np
 from PIL import Image
@@ -29,6 +34,18 @@ TOL, PAD = 0.02, 16
 RULE = ("version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, "
         "in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, "
         "in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person")
+# A part the rule makes that is left out (the Lead, 6 December 2026, 20:09), each with its reason and the measurement behind it.
+EXCEPTIONS = [
+    {'view': 'B', 'place': 'A4', 'piece': 'D crates', 'part': 'front-A4-crates.png',
+     'reason': ("whoever stands at A4 leans back on the lower crate's side face, which in view B is about 0.1 m nearer the camera than "
+                "the place's feet; the rule takes the feet's depth for the place, so it puts the crates over the person, who is nearer than "
+                "the crates wherever the two overlap"),
+     'measured': {'by': 'the Motion & Cinematics builder, 6 December 2026, sent through the Lead at 20:09',
+                  'cast': ("Atlas at A4: the hip, the thigh and the back of the left arm are 0.08 to 0.29 m nearer than the crate there, "
+                           "2,140 plate px at x 124 to 178, y 930 to 1110"),
+                  'anyOfNine': ("the crates part overlaps each of the nine at A4 by 1,014 to 2,140 px; nowhere in view B is the crate nearer "
+                                "than the person where they overlap")}},
+]
 
 
 def slug(s):
@@ -96,10 +113,20 @@ def make_view(V, R):
             cols = np.zeros(m.shape, bool); cols[:, c0:c1] = True
             per_place[(p['id'], key)] = m & cols & (dm < p['Z'] - TOL)
     # de-duplication: nearest place first; a pixel already kept by a nearer place's part leaves the farther one's
-    kept, taken = {}, {key: np.zeros(layers[key][2].shape, bool) for key in layers}
-    for p in reversed(people):
-        for key in layers:
-            k = per_place[(p['id'], key)] & ~taken[key]; taken[key] |= per_place[(p['id'], key)]; kept[(p['id'], key)] = k
+    def dedup(pp):
+        kept, taken = {}, {key: np.zeros(layers[key][2].shape, bool) for key in layers}
+        for p in reversed(people):
+            for key in layers:
+                k = pp[(p['id'], key)] & ~taken[key]; taken[key] |= pp[(p['id'], key)]; kept[(p['id'], key)] = k
+        return kept
+    full = {'perPlace': per_place, 'kept': dedup(per_place)}   # the rule without its named exceptions, for check
+    exceptions = [e for e in EXCEPTIONS if e['view'] == V]; per_place = dict(per_place)
+    for e in exceptions:
+        P, K = e['place'], e['piece']
+        if (P, K) not in per_place or not full['kept'][(P, K)].any(): sys.exit(f"STOP: view {V}: the exception names {P}'s {K}, a part the rule doesn't make")
+        if f"front-{P}-{slug(G['stations'][K]['name'])}.png" != e['part']: sys.exit(f"STOP: view {V}: the exception's file is not the part's name")
+        per_place[(P, K)] = np.zeros_like(per_place[(P, K)])
+    kept = dedup(per_place)
     parts, images = [], {}
     for p in people:
         for key, (fname, rgba, m, dm) in layers.items():
@@ -116,15 +143,21 @@ def make_view(V, R):
         order.append(p['name']); order += [f"{q['piece']}'s part in front of {p['id']} ({q['file']})" for q in parts if q['place'] == p['id']]
     rec = {'view': V, 'version': 2, 'rule': RULE, 'toleranceM': TOL,
            'reach': {'file': os.path.relpath(REACH_FILE, ROOM), 'module': R['module']},
-           'places': places, 'parts': parts, 'order': order,
-           'dedup': {'perPlacePx': sum(int(v.sum()) for v in per_place.values()), 'keptPx': sum(q['px'] for q in parts)},
-           'version1': {'file': os.path.basename(occ_path), 'sha256': hashlib.sha256(v1_bytes).hexdigest(),
-                        'frontParts': [q['file'] for q in v1.get('frontParts', [])], 'kept': 'as it was: its record and front files, unchanged'}}
-    return rec, images, (people, layers, per_place, kept)
+           'places': places, 'parts': parts}
+    if exceptions:   # only a view with an exception carries the key, so the others' records stay as they were
+        rec['exceptions'] = [{'place': e['place'], 'name': places[e['place']]['name'], 'piece': e['piece'], 'part': e['part'],
+                              'perPlacePx': int(full['perPlace'][(e['place'], e['piece'])].sum()), 'reason': e['reason'], 'measured': e['measured']}
+                             for e in exceptions]
+    rec['order'] = order
+    rec['dedup'] = {'perPlacePx': sum(int(v.sum()) for v in full['perPlace'].values()), 'keptPx': sum(q['px'] for q in parts)}
+    if exceptions: rec['dedup']['exceptedPx'] = sum(x['perPlacePx'] for x in rec['exceptions'])
+    rec['version1'] = {'file': os.path.basename(occ_path), 'sha256': hashlib.sha256(v1_bytes).hexdigest(),
+                       'frontParts': [q['file'] for q in v1.get('frontParts', [])], 'kept': 'as it was: its record and front files, unchanged'}
+    return rec, images, (people, layers, per_place, kept, full)
 
 
 def checks(V, rec, images, state):
-    people, layers, per_place, kept = state; problems = []
+    people, layers, per_place, kept, full = state; problems = []
     rank = {p['id']: i for i, p in enumerate(people)}   # larger is nearer
     for key, (fname, rgba, m, dm) in layers.items():
         holders = [p['id'] for p in people]
@@ -149,11 +182,28 @@ def checks(V, rec, images, state):
     for e in rec['order'][1:]:
         f = re.search(r'\((front-[^)]+\.png)\)', e)
         if f:
-            q = next(q for q in rec['parts'] if q['file'] == f.group(1))
-            if q['place'] != last: problems.append(f'{V}: {q["file"]} is not right after {q["place"]}')
+            q = next((q for q in rec['parts'] if q['file'] == f.group(1)), None)
+            if q is None: problems.append(f'{V}: the order names {f.group(1)}, which is not a part')
+            elif q['place'] != last: problems.append(f'{V}: {q["file"]} is not right after {q["place"]}')
         else:
             last = names[e]; seen.append(last)
     if seen != [p['id'] for p in people]: problems.append(f'{V}: the people are not drawn far to near')
+    # each named exception, by name
+    exceptions = [e for e in EXCEPTIONS if e['view'] == V]
+    if len(rec.get('exceptions', [])) != len(exceptions): problems.append(f'{V}: the record\'s exceptions are not the named ones')
+    for e in exceptions:
+        P, K, part = e['place'], e['piece'], e['part']; ex = full['kept'][(P, K)]
+        on = [x for x in rec.get('exceptions', []) if (x['place'], x['piece'], x['part']) == (P, K, part)]
+        if len(on) != 1 or on[0]['reason'] != e['reason'] or on[0]['measured'] != e['measured']: problems.append(f'{V}: {part}: the exception is not in the record by name, with its reason and measurement')
+        if part in images or any(q['file'] == part for q in rec['parts']) or any(f'({part})' in o for o in rec['order']): problems.append(f'{V}: {part} is excepted but still made')
+        if not np.array_equal(ex, full['perPlace'][(P, K)]): problems.append(f'{V}: {part}: a nearer place holds some of its pixels')
+        for p in people:
+            if p['id'] != P and (full['perPlace'][(p['id'], K)] & full['perPlace'][(P, K)]).any(): problems.append(f"{V}: {part}: {p['id']} holds some of its pixels too")
+        union_rule = np.zeros(ex.shape, bool); union_k = np.zeros(ex.shape, bool)
+        for p in people: union_rule |= full['perPlace'][(p['id'], K)]; union_k |= kept[(p['id'], K)]
+        if not np.array_equal(union_k, union_rule & ~ex): problems.append(f"{V}: {K}: the parts' union is not the per-place rule's minus exactly {part}")
+        for pk in kept:
+            if pk != (P, K) and not np.array_equal(kept[pk], full['kept'][pk]): problems.append(f'{V}: {pk[0]}\'s {pk[1]} changes with the exception')
     return problems
 
 
@@ -168,6 +218,8 @@ def main():
             if problems: sys.exit('STOP: ' + '; '.join(problems))
             os.makedirs(front, exist_ok=True)
             for name, img in images.items(): Image.fromarray(img, 'RGBA').save(os.path.join(front, name), optimize=True)
+            for e in EXCEPTIONS:   # the one file make removes: an excepted part it made before
+                if e['view'] == V and os.path.exists(os.path.join(front, e['part'])): os.remove(os.path.join(front, e['part']))
             json.dump(rec, open(v2_path, 'w'), indent=1); open(v2_path, 'a').write('\n')
         else:
             on_disk = json.load(open(v2_path))
@@ -180,7 +232,8 @@ def main():
                 if os.path.exists(p) and not np.array_equal(np.array(Image.open(p).convert('RGBA')), img): problems.append(f'{V}: {name} differs from the remade part')
         failed += problems
         print(V, f"{len(rec['parts'])} parts, kept {rec['dedup']['keptPx']} of {rec['dedup']['perPlacePx']} per-place px:",
-              ', '.join(f"{q['file']} {q['px']}" for q in rec['parts']) or 'none', '| problems:', len(problems))
+              ', '.join(f"{q['file']} {q['px']}" for q in rec['parts']) or 'none',
+              ''.join(f"| left out by exception: {x['part']} {x['perPlacePx']} " for x in rec.get('exceptions', [])) + '| problems:', len(problems))
     if failed:
         print('\n'.join(failed)); sys.exit(1)
     print('passed' if mode == 'check' else 'made')

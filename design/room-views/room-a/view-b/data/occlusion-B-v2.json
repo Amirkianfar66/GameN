@@ -111,22 +111,21 @@
     1162
    ],
    "pixelsSha256": "ee56b982fcd7a8514a02f252de401ce901afa1855b245b06da7ec020c7b674f8"
-  },
+  }
+ ],
+ "exceptions": [
   {
    "place": "A4",
    "name": "Atlas",
    "piece": "D crates",
-   "layer": "B-crates.png",
-   "file": "front-A4-crates.png",
-   "px": 78242,
+   "part": "front-A4-crates.png",
    "perPlacePx": 78242,
-   "box": [
-    0,
-    930,
-    182,
-    1489
-   ],
-   "pixelsSha256": "0ca8e79d311e0eb86b87a91cc45a0b0749f9f298041f678d6973e27ebe563546"
+   "reason": "whoever stands at A4 leans back on the lower crate's side face, which in view B is about 0.1 m nearer the camera than the place's feet; the rule takes the feet's depth for the place, so it puts the crates over the person, who is nearer than the crates wherever the two overlap",
+   "measured": {
+    "by": "the Motion & Cinematics builder, 6 December 2026, sent through the Lead at 20:09",
+    "cast": "Atlas at A4: the hip, the thigh and the back of the left arm are 0.08 to 0.29 m nearer than the crate there, 2,140 plate px at x 124 to 178, y 930 to 1110",
+    "anyOfNine": "the crates part overlaps each of the nine at A4 by 1,014 to 2,140 px; nowhere in view B is the crate nearer than the person where they overlap"
+   }
   }
  ],
  "order": [
@@ -136,12 +135,12 @@
   "Lyra",
   "E floor hatch's part in front of A5 (front-A5-floor-hatch.png)",
   "E toolbox's part in front of A5 (front-A5-toolbox.png)",
-  "Atlas",
-  "D crates's part in front of A4 (front-A4-crates.png)"
+  "Atlas"
  ],
  "dedup": {
   "perPlacePx": 142647,
-  "keptPx": 123697
+  "keptPx": 45455,
+  "exceptedPx": 78242
  },
  "version1": {
   "file": "occlusion-B.json",

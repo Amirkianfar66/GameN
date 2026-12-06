@@ -33,7 +33,7 @@ def main():
     out_dir, views = sys.argv[1], sys.argv[2:] or ['A', 'D']
     os.makedirs(out_dir, exist_ok=True); R = json.load(open(REACH_FILE)); report = {}
     for V in views:
-        rec, images, (people, layers, per_place, kept) = make_view(V, R)
+        rec, images, (people, layers, per_place, kept, _rule_without_exceptions) = make_view(V, R)
         folder, data, geo_path, occ_path, v2_path = view_paths(V)
         scene = json.load(open(os.path.join(data, 'scene.json' if V == 'A' else f'scene-{V}.json')))
         plate = np.array(Image.open(os.path.join(folder, os.path.basename(scene['plate']['file']))).convert('RGB'))

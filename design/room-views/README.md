@@ -45,7 +45,7 @@ Each view's `data/`:
 - **`geo-<X>.json`:** the room's geometry in the picture.
 - **`scene-<X>.json`:** the plate and where each person stands on each phone.
 - **`occlusion-<X>.json`:** which pieces are drawn in front of whom (version 1, for the accepted cast).
-- **`occlusion-<X>-v2.json`** (view A: `occlusion-v2.json`): version 2 of the front parts, for anyone who can stand at each place. Each is cut to the columns the people module's reach gives the place, with the brace and 16 px, and de-duplicated: a pixel held by several places' parts stays only in the nearest place's (the Lead, 6 December 2026). The release reads it where there is one. Version 1's records and front files stay as they were; the Motion & Cinematics builder's people sets name some of them.
+- **`occlusion-<X>-v2.json`** (view A: `occlusion-v2.json`): version 2 of the front parts, for anyone who can stand at each place. Each is cut to the columns the people module's reach gives the place, with the brace and 16 px, and de-duplicated: a pixel held by several places' parts stays only in the nearest place's (the Lead, 6 December 2026). One part the rule makes is left out as a named exception in `kit/fronts/frontsV2.py`, with its reason and measurement in view B's record: A4's crates in view B. Whoever stands at A4 leans back on them and is nearer than them wherever the two overlap, as the Motion & Cinematics builder measured. The release reads the record where there is one. Version 1's records and front files stay as they were; the Motion & Cinematics builder's people sets name some of them.
 - **`lift-<X>.json`:** how the layers were lifted from the plate.
 - **Where in view:**
   - `screens-<X>.json`: the screens' corners (B, C, D);
