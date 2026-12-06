@@ -171,10 +171,13 @@ export const slotOf = entry => { const m = /^(B\d)( front)?$/.exec(entry); retur
 
 /** The z-index of the order's i-th entry: 10 apart, over the plate (1), the sky (2), the screen (3) and the extension bands (4). */
 export const ORDER_Z = i => 10 + 10 * i;
+/** 0.7.1: the z-index of every place's floor slot (a person's shadow): over the plate, the sky and the extension bands, under every band. */
+export const FLOOR_Z = 5;
 
 /**
  * The painted view's pictures, sky and slots, built in `layers` (the scene's own container) for a frame and a stage.
- * Returns { slots: Map<place, { body, front }>, skies: [svg] } for the scene to keep. `id` makes the filter's id unique.
+ * Returns { slots: Map<place, { body, front, floor }>, skies: [svg] } for the scene to keep. `id` makes the filter's id
+ * unique. Each place's floor slot (0.7.1) lies under every band, for the shadow the people's module draws there.
  */
 export function mountPainted(doc, layers, { room, view, frame, size, dark, id }) {
   const el = (tag, cls) => { const n = doc.createElement(tag); if (cls) n.className = cls; return n; };
@@ -248,5 +251,20 @@ export function mountPainted(doc, layers, { room, view, frame, size, dark, id })
     layers.append(node);
     slots.set(slot.place, { ...(slots.get(slot.place) ?? {}), [slot.part]: node });
   });
+  // 0.7.1: every place has the same three slots. Where no band covers a person, the order names no front for their
+  // place (views A and D have such places): their front lies just over their body, under the order's next entry. And
+  // each place's floor, under every band, for its person's shadow.
+  const part = (place, name, z) => {
+    const node = el('div', 'ms-rs-place');
+    node.dataset.place = place;
+    node.dataset.part = name;
+    node.style.zIndex = String(z);
+    layers.append(node);
+    return node;
+  };
+  for (const [place, parts] of slots) {
+    const front = parts.front ?? part(place, 'front', Number(parts.body.style.zIndex) + 1);
+    slots.set(place, { body: parts.body, front, floor: part(place, 'floor', FLOOR_Z) });
+  }
   return { slots, skies };
 }
