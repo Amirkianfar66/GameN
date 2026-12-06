@@ -6,7 +6,7 @@
 // out who may act, what an action costs or whether it was accepted. The controller checks the current offer
 // before it sends anything.
 import {en} from '@mothership/presentation';
-import {ACTION_LOOKS,actionsSheet,afterSheet,afterWords,blackoutBar,checkSheet,moveBar,moveChip,movedToast,passSheet,passedToast,registeredToast,targetBar,targetChip,targetListSheet,unknownSheet} from '../../../../design/phone-ui/components/actions/actions.mjs';
+import {ACTIONS_DEFAULTS,ACTION_LOOKS,actionsSheet,afterSheet,afterWords,blackoutBar,checkSheet,moveBar,moveChip,movedToast,passSheet,passedToast,registeredToast,targetBar,targetChip,targetListSheet,unknownSheet} from '../../../../design/phone-ui/components/actions/actions.mjs';
 import {BOARD_ROOMS,LOCATION_OF,slotsOf} from '../board-v2-drawing/slots-four.mjs';
 import {refusalHeld,refusalWords} from './refusal-words.mjs';
 
@@ -48,6 +48,21 @@ const OFF_BOARD='Off board';
 
 const isSeat=value=>/^seat-[1-9]$/.test(String(value));
 const player=model=>model.surface==='player'&&!model.concealed;
+export const supportsFoodTaskTile=Object.hasOwn(ACTIONS_DEFAULTS,'foodTask');
+
+export function foodTaskViewReady(model,food) {
+ const view=food.view;
+ return food.visible&&food.fresh&&!!view&&!view.participantTask&&view.matchId===model.matchId
+  &&view.seatId===model.ownSeatId&&view.round===model.round&&view.phaseId===model.phase?.id;
+}
+
+/** Navigation into the own-seat Food view. Its controller checks each Food offer separately. */
+export function foodTaskTile(model,connected,ready) {
+ if(!connected||!player(model)||!model.ownSeatId||!model.food||model.result)return null;
+ const enabled=ready&&model.connection==='live'&&model.phase?.trusted===true&&!model.phase.expired&&!model.dark
+  &&!model.recovery&&!model.action;
+ return {enabled,reason:enabled?null:'Not available now'};
+}
 /** The room a position is in, as the board's geometry has it ('Room A' for A3), or null. */
 export const slotLocation=slot=>{const room=BOARD_ROOMS.find(id=>slotsOf(id,9).some(s=>s.id===slot));return room?LOCATION_OF[room]:null;};
 /** Where the viewer stands on the public board ("Room B"), or null off the board. */
@@ -351,12 +366,12 @@ function afterInput(model,flow){
  * pass), its key (a new key is a new part) and its input, every key of which is the model's or this phone's own
  * pick. While its command sends, the check is given its status only: it keeps the person and the facts it showed.
  */
-export function actionsPart(model,{frame=null,flow=null,reducedMotion=false}={}){
+export function actionsPart(model,{frame=null,flow=null,reducedMotion=false,foodTask=null}={}){
  if(!frame?.kind||model.surface!=='player')return null;
  const common={viewer:model.ownSeatId??null,status:actionsStatus(model),interactive:true,reducedMotion:!!reducedMotion,versions:model.versions??null};
  const action=model.action;
  switch(frame.kind){
-  case 'actions':return {name:'tiles',key:'tiles',input:{...common,turn:!model.dark&&!!model.ownSeatId&&model.activeSeatId===model.ownSeatId?'own':'other',round:Number.isSafeInteger(model.round)?model.round:null,tiles:actionsTiles(model),note:null}};
+  case 'actions':return {name:'tiles',key:'tiles',input:{...common,turn:!model.dark&&!!model.ownSeatId&&model.activeSeatId===model.ownSeatId?'own':'other',round:Number.isSafeInteger(model.round)?model.round:null,tiles:actionsTiles(model),note:null,...(foodTask?{foodTask}:{})}};
   case 'action-list':return action?{name:'list',key:`list:${action.type}`,input:{...common,type:action.type,groups:actionsListGroups(model),picked:action.selected.filter(isSeat)}}:null;
   case 'action-check':{
    // A refused Register (R2 with A3): the check as it showed, kept by its key as while it sent, with the model's words.
@@ -398,7 +413,7 @@ export function actionsHeard(model,{frame=null,flow=null}={}){
  * other than the one chosen starts the move again from the rooms. The Disabler's position is fixed with one tap,
  * as sheet 30 draws it: choose, then confirm, which checks the offer before it sends.
  */
-export function actionsHandlers({model,begin,choose,confirm,dismiss,openPanel,hold,focusReturn=null,live=()=>true}){
+export function actionsHandlers({model,begin,choose,confirm,dismiss,openPanel,hold,openFoodTask=null,foodTaskFor=()=>null,focusReturn=null,live=()=>true}){
  const when=run=>(...args)=>{if(live())run(...args);};
  const pick=value=>{
   const action=model().action;
@@ -423,6 +438,7 @@ export function actionsHandlers({model,begin,choose,confirm,dismiss,openPanel,ho
    if(action?.type!=='MOVE'){openPanel('actions');return;}
    if(action.step==='targets'&&action.choices.some(choice=>choice.value===own))choose(own);
   }),
+  onFoodTask:when(()=>{const current=model();if(current.panel==='actions'&&foodTaskFor(current)?.enabled)openFoodTask?.();}),
   onPick:when(seat=>pick(String(seat))),
   onFocusReturn:when(detail=>focusReturn?.(detail)),
   choose:when(value=>pick(String(value))),

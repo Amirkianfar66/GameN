@@ -3,6 +3,7 @@ import {foodPackageCount,foodPackagesText} from '@mothership/presentation';
 import {mountFoodRenderer} from './food-render.mjs';
 import {createFoodUi} from './food-ui.mjs';
 import {createFoodTiming} from './food-timing.mjs';
+import {foodTaskViewReady,supportsFoodTaskTile} from './actions-input.mjs';
 
 /** Bind both Food surfaces to the existing session feed, never a second poller. */
 export function mountFoodApp(root,{session,game,transport,binding,ports,recovery,assets,preferences,renderer,musicControl}){
@@ -11,8 +12,10 @@ export function mountFoodApp(root,{session,game,transport,binding,ports,recovery
  const controller=createFoodTaskController(timing?timing.transport(wire):wire,{...ports,recovery},{binding,readClock});
  let identities=transport.identities?.()??[],view=null,disposed=false;
  const foodRoot=root.ownerDocument.createElement('div');root.append(foodRoot);
- view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,timing,
+ const canOpenTasks=ordinary=>!!view&&foodTaskViewReady(ordinary,controller.getModel());
+ view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,timing,showGameActions:supportsFoodTaskTile,
   navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
+ const stopEntry=supportsFoodTaskTile?controller.subscribe(()=>renderer.foodTaskChanged?.()):null;
  const stop=transport.listen({matchId:binding.matchId,seatId:binding.seatId},{snapshot:s=>{
   const ordinary=readPlanetView(s.value,binding.matchId,binding.seatId),food=ordinary&&readPlanetFood(s,ordinary,binding.seatId);
   if(!ordinary||!food?.playerView){timing?.view(null);controller.disconnect('authorization');return;}
@@ -23,9 +26,10 @@ export function mountFoodApp(root,{session,game,transport,binding,ports,recovery
   }
  },error:kind=>{timing?.view(null);controller.disconnect(kind??'network');}});
  return {controller,recovery,setVisible(value){if(!value){view?.release();timing?.view(null);}controller.setVisible(value);},
+  canOpenTasks,
   openTasks(){view?.openTasks();},refresh(){view?.refresh();},
   detach(){view?.dispose();view=null;foodRoot.remove();},
-  dispose(){if(disposed)return;disposed=true;view?.dispose();view=null;stop();controller.dispose();foodRoot.remove();}};
+  dispose(){if(disposed)return;disposed=true;stopEntry?.();view?.dispose();view=null;stop();controller.dispose();foodRoot.remove();}};
 }
 
 /** A display receives only neutral Food facts. No own-seat controller or cards. */

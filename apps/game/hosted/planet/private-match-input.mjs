@@ -1,8 +1,9 @@
-import {cardSheet} from '../../../../design/phone-ui/components/card/card.mjs';
+import {CARD_SHEET_DEFAULTS,cardSheet} from '../../../../design/phone-ui/components/card/card.mjs';
 import {captainConsoleSheet} from '../../../../design/phone-ui/components/captain-console/captain-console.mjs';
 import {codeSheet,scanSheet} from '../../../../design/phone-ui/components/hacker/hacker.mjs';
 import {panelSheet} from '../../../../design/phone-ui/components/hospital-panel/hospital-panel.mjs';
 import {claimSheet,declareSheet,waitSheet} from '../../../../design/phone-ui/components/private-talk/private-talk.mjs';
+import {cardPromiseHistory,cardResourceDetails,cardTrio} from './card-details.mjs';
 
 const CAPTAIN_TYPES = {release:'CAPTAIN_RELEASE', eject:'CAPTAIN_EJECT'};
 function seatNumber(id) { return Number(id.slice(5)); }
@@ -42,6 +43,16 @@ function cardPart(model, own, common, {cardView, cardHidden, successorArt}) {
     knowledge:capture && !hasOtherKnowledge ? null : knowledge ?? null,resources:lines,
     card:{role:role.name, team:role.faction, facts:[], character:person.character,
       device:role.device ?? (role.name === 'Engineer' && successorArt ? 'engineer' : null), art:'ok'}};
+  if (Object.hasOwn(CARD_SHEET_DEFAULTS, 'promiseHistory') && own.promises) {
+    if (cardView === 'knowledge' && !cardHidden) {
+      input.promiseHistory = cardPromiseHistory(model);
+      const trio = cardTrio(model);
+      if (trio) input.knowledge = {...input.knowledge, insiderTrio:trio};
+    } else {
+      input.promiseHistory = [];
+    }
+    if (cardView === 'resources' && !cardHidden) input.resources = cardResourceDetails(model) ?? lines;
+  }
   return sheet(model, 'card', input, cardSheet(input));
 }
 
@@ -125,7 +136,7 @@ function talkPart(model, own, common, action) {
 }
 
 export function privateMatchPart(model, opts) {
-  if (opts.status !== 'live' || model.surface !== 'player' || !model.ownSeatId || !model.phase || model.phase.expired || model.recovery || model.action?.retrying) return null;
+  if (opts.status !== 'live' || model.concealed || model.surface !== 'player' || !model.ownSeatId || !model.phase || model.phase.expired || model.recovery || model.action?.retrying) return null;
   const own = model.privateArea, action = model.action;
   const common = {status:opts.status, viewer:seatNumber(model.ownSeatId), versions:model.versions, reducedMotion:opts.reducedMotion,
     interactive:action?.step !== 'sending'};
