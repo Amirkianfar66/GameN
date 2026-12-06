@@ -1,10 +1,13 @@
 # Room people: Designer's runtime component
 
-`room-people-0.1.0` draws the crew at a painted room's places, inside the room scene's own slots. It is the accepted Room B people: the page "Room B · all five views", version `1795033977-0ba3`, which the owner accepted on 18 November 2026. That page is kept on #335 under `design/room-views/people/room-b/`. The room scene imports this component and drives it, so Frontend passes nothing new.
+`room-people-0.2.0` draws the crew at a painted room's places, inside the room scene's own slots. It is the accepted Room B people: the page "Room B · all five views", version `1795033977-0ba3`, which the owner accepted on 18 November 2026. That page is kept on #335 under `design/room-views/people/room-b/`. The room scene imports this component and drives it, so Frontend passes nothing new.
+
+0.2.0 adds the reach, `roomPeopleReach`, for Rooms A and B. Room A's people at their places come in this version's next commits. Room B's drawing is 0.1.0's, unchanged.
 
 - Source: [`design/phone-ui/components/room-people/`](../../../design/phone-ui/components/room-people/)
 - Its test: [`packages/design-tokens/test/room-people.test.mjs`](../../../packages/design-tokens/test/room-people.test.mjs)
 - Its check, in a browser under the production headers: [`design/tools/room-people-check.mjs`](../../../design/tools/room-people-check.mjs)
+- Its reach, measured in a browser: [`design/tools/room-people-reach.mjs`](../../../design/tools/room-people-reach.mjs)
 
 ## Agreed on 6 December 2026
 
@@ -15,6 +18,43 @@ The Lead accepted the plan at 15:35, with the head rule, the first version's sco
 - **The head rule.** Where the place's pose asks for a turned head and the character has none for the angle, the character wears its own approved head for the angle: the three-quarter face (looking down where the pose's head looks down) up to 118°, and the back view beyond. No new head is drawn.
 - **Health.** Someone eliminated is not drawn, and the scene's tag reads "· Out". Someone injured keeps the standing pose, and the tag reads "· Injured". Painted down and injured poses come right after this version.
 - **Not in this version:** the visits and the walkers (they need the public turn ends and the capsule's state, a contract change), the capsule's moving parts, and anything only for larger text. Reviews are at 390 × 844 with Standard text.
+
+## The reach (0.2.0)
+
+Agreed with the Rooms builder and the Lead on 6 December 2026 (the Lead at 18:31 and 18:36 UTC). The room scene keeps the columns of a front layer wherever a person can be drawn, and this says where.
+
+- **The call.** `roomPeopleReach(room, view, place)`. The room is `'room-a'` or `'room-b'`, the view `'A'` to `'E'`, and the place `'A1'` to `'A5'` or `'B1'` to `'B5'`.
+- **It returns `null` where the view does not draw the place:** the viewer's own place, the place out of view, and anything it does not know.
+- **Otherwise it returns `{ version: 'room-people-0.2.0', box: [x0, y0, x1, y1] }`,** frozen, in the view's plate pixels (1024 × 1536): whole pixels, clipped to the plate.
+- **What the box holds.** The union, over all nine characters at the place, of every pixel the module paints there: the figure through its idle cycle, its floor shadow, and each drawn health state. Injured stands as Healthy, and someone eliminated is not drawn. It covers 390 × 844, 402 × 742 and 430 × 932.
+- **There is no brace in it.** A braced figure moves by the scene's `{ dx, dy }`. The scene adds its own allowance for that, `ceil(2 × camera.across ÷ 390)` plate pixels a side, then its 16 px.
+- **Room B's boxes are measured.** The reach tool mounts the module in a browser at the three phones, with the scene's own frame for each (`paintedFrame`). It puts each of the nine at each place in turn and samples the idle cycle at 16 moments of the ship's clock. Each layer is drawn again at 3 device pixels a CSS pixel, over a window wider than the layer, and every painted pixel is counted. A box is the measured union, outward to whole pixels and 2 px more, clipped to the plate.
+- **Room A's boxes are a bound until the module draws Room A.** Each is the place's layer square, with room below the feet for the floor shadow: 300 units across centred on the feet, 273 units above them and 110 below. Every figure is drawn in that square. The places are the Rooms builder's Room A scene files at #335's `670c6f12`, at each phone. Room A's drawing must stay inside these boxes.
+- **The same rule holds where the module draws Room B:** every measured Room B box is inside it.
+- **The record** is [`review/reach.json`](../../../design/phone-ui/components/room-people/review/reach.json): 163 of 163 checks, over 15,984 layers measured at the three phones, with no painted pixel at the edge of the window drawn. Injured's markup is Healthy's in every layer, and every measured box is inside its place's box at every phone.
+- **The test** pins the boxes to the record and the record to this module file's sha256. Any change to the module needs the reach measured again, and the Rooms builder's guard fails if a box grows.
+
+The boxes, `x0, y0, x1, y1` in each view's plate pixels; — where the view does not draw the place:
+
+**Room B** (measured)
+
+| View | B1 | B2 | B3 | B4 | B5 |
+| --- | --- | --- | --- | --- | --- |
+| A | — | 708, 741, 916, 1050 | 404, 675, 607, 1160 | — | 2, 668, 584, 1496 |
+| B | 435, 692, 592, 1038 | — | — | 0, 703, 355, 1346 | 615, 687, 919, 1123 |
+| C | 748, 690, 1013, 1033 | 123, 821, 539, 1432 | — | 436, 718, 659, 1066 | — |
+| D | 66, 675, 600, 1473 | — | 755, 673, 965, 1223 | — | 405, 687, 660, 1148 |
+| E | — | 289, 742, 473, 1065 | 47, 646, 530, 1536 | 739, 734, 968, 1126 | — |
+
+**Room A** (the bound, until the module draws Room A)
+
+| View | A1 | A2 | A3 | A4 | A5 |
+| --- | --- | --- | --- | --- | --- |
+| A | — | 601, 636, 1024, 1230 | 271, 636, 734, 1228 | — | 0, 582, 620, 1536 |
+| B | 303, 638, 754, 1214 | — | — | 0, 586, 661, 1536 | 596, 632, 1024, 1257 |
+| C | 605, 638, 1024, 1219 | 0, 587, 609, 1536 | — | 268, 636, 734, 1230 | — |
+| D | 0, 577, 652, 1536 | — | 589, 630, 1024, 1269 | — | 267, 636, 733, 1230 |
+| E | — | 243, 639, 689, 1208 | 0, 596, 589, 1499 | 575, 638, 1024, 1220 | — |
 
 ## Inputs
 
@@ -72,5 +112,5 @@ Measured on 6 December 2026, in desktop Chromium at 390 × 844 (the 390 × 653 s
 
 - **The head rule's twelve.** At view A's B2 (96°) and view E's B3 (98°), the head rule puts a three-quarter face on a body seen side-on. These twelve are on the sheet, accepted by the Lead, 6 December, 17:12 UTC.
 - **An empty place keeps nothing.** With nobody at a place, nothing of its station is drawn. Juno's laptop on the cart is the station's own drawing, so it goes with Juno.
-- **Room A** has no painted path yet. Its places will be A1 to A5.
+- **Room A** is not drawn in this commit. Its reach is the bound above, and its people at their places come in this version's next commits; the walks come later.
 - Desktop Chromium is not a phone, not Safari and not a performance measure.
