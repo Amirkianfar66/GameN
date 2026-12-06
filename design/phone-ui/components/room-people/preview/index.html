@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- mothership:dev-only · The room people's preview: the runtime component (../room-people.mjs) mounted in the room scene's own slots, Room B's five painted views on synthetic fixtures, at the two development phones. Not the game, not a release. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room people · preview</title>
+<!-- Unbundled, the preview resolves the game's two package imports here (the room scene's crew runtime needs them); a bundled check needs none. -->
+<script type="importmap">{ "imports": { "@mothership/contracts": "../../../../../packages/contracts/dist/index.js", "zod": "../../../../../node_modules/zod/index.js" } }</script>
+<link rel="stylesheet" href="../../room-scene/room-scene.css">
+<link rel="stylesheet" href="./preview.css">
+<script type="module" src="./preview.mjs"></script>
+</head>
+<body></body>
+</html>
