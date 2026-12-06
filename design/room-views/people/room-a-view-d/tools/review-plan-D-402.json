@@ -1,0 +1,39 @@
+{
+ "moments": [
+  {
+   "name": "rest",
+   "choices": [
+    "all",
+    "monitors",
+    "unit",
+    "but:c1",
+    "but:c3",
+    "but:c9"
+   ]
+  },
+  {
+   "name": "vega-4",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 4
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-14",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 14
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  }
+ ]
+}

@@ -1,12 +1,13 @@
 # The people of Rooms A and B
 
-The crew in the painted rooms, drawn by code: at their stations, walking to the food capsule and back, with their name tags. This folder keeps the Motion & Cinematics builder's working files for three pages, with the tools that checked them and the records those tools left.
+The crew in the painted rooms, drawn by code: at their stations, walking to the food capsule and back, with their name tags. This folder keeps the Motion & Cinematics builder's working files for four pages, with the tools that checked them and the records those tools left.
 
 | Set | What it is | Where it stands |
 | --- | --- | --- |
 | `room-b/` | Room B's people in all five views: the page "Room B · all five views", version `1795033977-0ba3` | **Accepted by the owner on 18 November 2026.** These are the files that version was built and published from, byte for byte |
 | `room-a-groundwork/` | Room A's groundwork, version 4: Lyra crouched at the floor hatch and Vega seated at the workstation, with a visit to the food unit, on stand-in boxes, before the painted room existed | Built and checked on 19 November 2026. The Lead accepted it on its numbers. Its page is not published |
 | `room-a-view-a/` | Room A's view A, from Vega's place: Lyra at the floor hatch, Echo at the electrical cabinet, Mira on the open deck, their visits to the food unit (Atlas's too, in by the right edge), and the walkers' name tags | **Built and checked on 30 November 2026; accepted by the Lead on 6 December 2026** on its review file at 390 × 844 with Standard text. Not yet reviewed by the owner. Its page is not published |
+| `room-a-view-d/` | Room A's view D, from Atlas's place: Vega seated at the workstation, Lyra at the floor hatch, Echo at the electrical cabinet seen from behind, the two monitors, their visits to the food unit in view, Mira's in by the right edge, and the walkers' name tags | **Built and checked on 30 November 2026; accepted by the Lead for its commit that day**, and its numbers again on 6 December 2026 in view A's review file. Not yet reviewed by the owner. Its page is not published |
 
 **Development material.** The game loads none of this. It changes no game rule and nothing the game draws today. The people here are drawn at run time by these modules; no picture of a person is kept.
 
@@ -36,7 +37,7 @@ git fetch origin pull/284/head
 node design/room-views/people/assemble.mjs "$WORK"
 ```
 
-A set laid out is its page's working folder: `page/` (with `page/people` linked to `module/`), `module/`, `tools/` and `records/`. Room A's two sets are laid over Room B's files: what they do not change, they take from `room-b/`.
+A set laid out is its page's working folder: `page/` (with `page/people` linked to `module/`), `module/`, `tools/` and `records/`. Room A's sets are laid over Room B's files: what they do not change, they take from `room-b/`. View D's is laid over view A's as well, and takes from `room-a-view-a/` first.
 
 **The files are kept byte for byte.** Many of them say in their first lines that "nothing here is in the repository" and that these are test pages only. That was so when they ran. The lines stay, so that the files remain the ones that were checked and, for Room B, the ones the owner accepted.
 
@@ -45,6 +46,7 @@ A set laid out is its page's working folder: `page/` (with `page/people` linked 
 | `room-b` | 261 | 181 | | 77 | 3 |
 | `room-a-groundwork` | 92 | 29 | 39 | 21 | 3 |
 | `room-a-view-a` | 120 | 75 | 16 | 28 | 1 |
+| `room-a-view-d` | 198 | 88 | 16, and 59 from `room-a-view-a/` | 33 | 2 |
 
 ## Room B: the accepted page
 
@@ -165,13 +167,43 @@ So the whole run was made again on 29 November 2026 from the laid-out copy of th
 
 `tools/take-room-a.mjs` and `tools/make-room-a.mjs` took the room's files in from the Rooms builder's pages. Those files are now in `room-a/view-a/`, so the two tools are kept as a record and have nothing to read here.
 
+## Room A's view D
+
+**Built and checked on 30 November 2026; accepted by the Lead for its commit on 30 November 2026 at 06:17 UTC**, and its numbers at 390 × 844 with Standard text again on 6 December 2026, in view A's review file. Not yet reviewed by the owner. Its page is not published: these sources and records build it again.
+
+It is from Atlas's place. Vega sits at the workstation on the chair that code draws, Lyra is at the floor hatch, and Echo is at the electrical cabinet, seen from behind. The food unit is in view, painted at the back of the room, so each visit is drawn at it: the hatch, the portion, the two bites or the empty reaction. Mira, who is out of view, walks in by the right edge, close to the camera. Only approved heads are drawn.
+
+The two monitors on the desk are decoration (`module/room-a-views/monitors.mjs`): the room scene's own monitor marks, laid on each painted black screen and cut to its fitted shape. They have no readable mark and show no game fact.
+
+It stands on the Rooms builder's view D: the plate `ra-D-4c.png`, its data and its lifted layers, all in [`room-a/view-d/`](../room-a/view-d/). The plate is AI-generated. `page/rooms/D/room.json` is the index of those files that the stage reads, made by `tools/index-room.py`; it adds nothing of its own.
+
+It is laid over view A's set and Room B's, and keeps only what it adds or changes:
+- `module/room-a-views/`: Echo at the cabinet as views B to E draw a standing person (`people-views.mjs`), the views' list (`views.mjs`), the monitors, and view D's measured boxes, heads and outlines.
+- `page/`: the stage for views B to E (`stage-views.mjs`), its app and its page (`views.html?view=D`).
+- `records/`: run 4's records, as view A's, with the walks (`walks.json`), the feet's clearance and the monitors' three checks.
+- `tools/`: 98 files, which views B to E share. `run-view.sh D <n>` freezes the code and runs every record and check.
+
+The save keeps run 4's frozen code and records as they ran, with six tools of the working folder left out: the builders of view D's review files of 29 and 30 November, two tools that cut those files into messages, and a tool that checked sent messages. None of them is a people file, and no run reads them.
+
+**Two files the code's hash does not cover.** The stage reads a view's measured heads and outlines by the view's letter, `measured-heads-d.mjs` and `measured-outlines-d.mjs`, with a dynamic import. The code's hash, as `tools/files-view.mjs` works it out, follows static imports only, so it leaves these two out. Without them the stage still runs, but the name tags lose view D's own measure. The save lays both out from run 4's frozen copy, and the check below holds them to the run's records.
+
+**The rulings.** The Lead ruled on view D on 30 November 2026 at 00:46, 03:12, 03:36, 06:17 and 08:18 UTC. Its fits, its visits and its lifecycle were accepted at the first review. Its name tag rules are rules 6 to 9 in `page/overlay.mjs`, which view A shares; view A's section above lists them. The code's hash is `6df956bcd28ee2345ea6b35456993435a5653d39021ea2308bbbd6d9fd07d746`.
+
+**Ruling 6 at this size.** On 6 December 2026, view D's check also ran on a copy of its frozen code with the overlay from before ruling 6 (`78221236…`). It found no issue and no problem on all 48 walks. At 390 × 653 with Standard text, the rulings of 06:17 and 08:18 change no tag, chip or station tag in view D against the file accepted at 06:17.
+
+**The cost, as this machine's ratios,** measured as view A's, against the three at their stations and the two monitors, live: Vega's visit 1.03, Echo's 1.23, Lyra's 1.01, Echo at the food unit 1.28, and Mira coming in 1.28 (`records/cost.json`). The phone's own measure belongs to the production pass.
+
+**How it's checked:** as view A, in the laid-out `room-a-view-d`: `node tools/guard-test.mjs page`; `bash tools/run-view.sh D <n>` for the whole run; and `node tools/review-tags.mjs . <out> D <plan> 390x844 100` for the tags.
+
+**For this save**, the set was laid out from this folder by `assemble.mjs` and checked there on 6 December 2026. The code's hash is run 4's. The guard test's text is run 4's record, byte for byte. Over all 756 drawings of view D's walks at 390 × 844 with Standard text, both visits, the tags are the same as the review file's record, byte for byte. (A first layout without the two measured files above differed from that record in 588 drawings. That is how they were found.)
+
 ## What a run needs
 
 Node 22, Playwright with its Chromium, and Python 3 with NumPy and Pillow for the mask and measure tools. Nothing here calls an image tool or any service.
 
 ## What is not here
 
-- **The built pages and their pictures.** Room B's page stays on its published page. Room A's two pages are not published; these sources and records build them again.
+- **The built pages and their pictures.** Room B's page stays on its published page. Room A's three pages are not published; these sources and records build them again.
 - **The tools' outputs:** the frozen copies, the captures and the looks.
 - **Three skylight masks** that `tools/sky-mask.py` cut for Room B's views B, D and E before the rooms' own masks came. The accepted page reads the rooms' own masks and was not published with these three.
 - **The sketch sheets and the earlier pages.** They stay on their published pages:
@@ -186,4 +218,5 @@ Node 22, Playwright with its Chromium, and Python 3 with NumPy and Pillow for th
 - **Room B, all five views:** accepted by the owner on 18 November 2026, on "Room B · all five views".
 - **Room A's groundwork:** accepted on its numbers by the Lead on 19 November 2026.
 - **Room A's view A:** the Lead's rulings of 19 November 2026 on the fits, the light and the name tags, and of 30 November 2026 (03:12, 03:36, 06:17 and 08:18 UTC) on the name tags. Accepted by the Lead on 6 December 2026 at 18:19 UTC, on its review file at 390 × 844 with Standard text, with two more rulings that day: the foot limit and Lyra's 3.37 px. Not yet reviewed by the owner.
+- **Room A's view D:** the Lead's rulings of 30 November 2026 (00:46, 03:12, 03:36, 06:17 and 08:18 UTC). Accepted for its commit by the Lead on 30 November 2026 at 06:17 UTC; its numbers at 390 × 844 with Standard text accepted again on 6 December 2026 with view A's review file. Not yet reviewed by the owner.
 - **Saving Rooms A and B together:** the owner's decisions of 19 and 28 November 2026.

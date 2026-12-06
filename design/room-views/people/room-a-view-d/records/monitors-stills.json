@@ -1,0 +1,229 @@
+{
+ "what": "Room A view D: the monitors as still drawings on the 390x844 phone. The module's own markup, each moving mark numbered (data-m), and for each moment the value the room scene's stylesheet gives each mark with its motion held at that many seconds (0: the held picture): a line's stroke-dashoffset (px; 0 is whole), a cursor's opacity, a trace's move along its screen (px)",
+ "view": "D",
+ "phone": "390x844",
+ "ok": true,
+ "stage": [
+  390,
+  653
+ ],
+ "screens": [
+  {
+   "name": "left screen",
+   "corners": [
+    [
+     -36.7,
+     382.6
+    ],
+    [
+     9.4,
+     376.9
+    ],
+    [
+     10.1,
+     412.7
+    ],
+    [
+     -35.9,
+     422.4
+    ]
+   ]
+  },
+  {
+   "name": "right screen",
+   "corners": [
+    [
+     19.6,
+     375.8
+    ],
+    [
+     63.2,
+     370.7
+    ],
+    [
+     63.4,
+     402.5
+    ],
+    [
+     20.6,
+     410.7
+    ]
+   ]
+  }
+ ],
+ "heldAtStart": true,
+ "marks": [
+  {
+   "kind": "type",
+   "monitor": "left screen",
+   "length": 24.96,
+   "outOfStepS": 0
+  },
+  {
+   "kind": "type",
+   "monitor": "left screen",
+   "length": 19.11,
+   "outOfStepS": 0.45
+  },
+  {
+   "kind": "type",
+   "monitor": "left screen",
+   "length": 15.38,
+   "outOfStepS": 0.9
+  },
+  {
+   "kind": "cursor",
+   "monitor": "left screen",
+   "outOfStepS": 0
+  },
+  {
+   "kind": "trace",
+   "monitor": "left screen",
+   "period": 24.32,
+   "outOfStepS": 0
+  },
+  {
+   "kind": "type",
+   "monitor": "right screen",
+   "length": 23.47,
+   "outOfStepS": 2.7
+  },
+  {
+   "kind": "type",
+   "monitor": "right screen",
+   "length": 17.87,
+   "outOfStepS": 3.15
+  },
+  {
+   "kind": "type",
+   "monitor": "right screen",
+   "length": 14.31,
+   "outOfStepS": 3.6
+  },
+  {
+   "kind": "cursor",
+   "monitor": "right screen",
+   "outOfStepS": 2.7
+  },
+  {
+   "kind": "trace",
+   "monitor": "right screen",
+   "period": 22.62,
+   "outOfStepS": 2.7
+  }
+ ],
+ "periodsS": {
+  "type": 6.4,
+  "cursor": 1.1,
+  "trace": 2.8
+ },
+ "markup": "<g data-ra-monitor=\"left screen\"><clipPath id=\"MON-0\"><polygon points=\"-36.7,382.6 9.4,376.9 10.1,412.7 -35.9,422.4\"></polygon></clipPath><clipPath id=\"MON-0-chart\"><polygon points=\"-8.89,391.65 4.52,389.6 4.95,411.75 -8.43,414.5\"></polygon></clipPath><g clip-path=\"url(#MON-0)\"><path d=\"M-31.36 392.91L-6.67 389.26\" stroke=\"#A9CAEB\" stroke-width=\"3.15\" stroke-linecap=\"round\" stroke-dasharray=\"24.96 24.96\" data-m=\"0\"></path><path d=\"M-31.14 403.85L-12.31 400.61\" stroke=\"#A9CAEB\" stroke-width=\"3.15\" stroke-linecap=\"round\" stroke-dasharray=\"19.11 19.11\" data-m=\"1\"></path><path d=\"M-30.93 414.75L-15.83 411.79\" stroke=\"#A9CAEB\" stroke-width=\"3.15\" stroke-linecap=\"round\" stroke-dasharray=\"15.38 15.38\" data-m=\"2\"></path><polygon points=\"-12.51,406.93 -9.1,406.29 -8.94,414.61 -12.34,415.31\" fill=\"#A9CAEB\" data-m=\"3\"></polygon><g clip-path=\"url(#MON-0-chart)\"><g transform=\"matrix(0.9812799999999999 -0.1926 -0.019780000000000002 -0.9997999999999999 -8.52 410.35)\"><g data-m=\"4\"><path d=\"M0 3.12L6.08 11.43L12.16 6.24L18.24 9.35L24.32 3.12L30.39 11.43L36.47 6.24L42.55 9.35L48.63 3.12L54.71 11.43L60.79 6.24L66.87 9.35L72.95 3.12\" fill=\"none\" stroke=\"#5C92CC\" stroke-width=\"2.63\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></g></g><polygon points=\"-36.7,382.6 -18.17,380.31 -36.19,407.79\" fill=\"#F4EBDD\" opacity=\"0.18\"></polygon></g></g><g data-ra-monitor=\"right screen\"><clipPath id=\"MON-1\"><polygon points=\"19.6,375.8 63.2,370.7 63.4,402.5 20.6,410.7\"></polygon></clipPath><clipPath id=\"MON-1-chart\"><polygon points=\"45.85,383.75 58.46,381.97 58.63,401.61 46.17,403.95\"></polygon></clipPath><g clip-path=\"url(#MON-1)\"><path d=\"M24.69 384.84L47.94 381.64\" stroke=\"#A9CAEB\" stroke-width=\"2.78\" stroke-linecap=\"round\" stroke-dasharray=\"23.47 23.47\" data-m=\"5\"></path><path d=\"M24.95 394.45L42.6 391.66\" stroke=\"#A9CAEB\" stroke-width=\"2.78\" stroke-linecap=\"round\" stroke-dasharray=\"17.87 17.87\" data-m=\"6\"></path><path d=\"M25.2 404.02L39.28 401.5\" stroke=\"#A9CAEB\" stroke-width=\"2.78\" stroke-linecap=\"round\" stroke-dasharray=\"14.31 14.31\" data-m=\"7\"></path><polygon points=\"42.39,397.23 45.58,396.69 45.69,404.03 42.52,404.63\" fill=\"#A9CAEB\" data-m=\"8\"></polygon><g clip-path=\"url(#MON-1-chart)\"><g transform=\"matrix(0.98437 -0.17614 -0.01578 -0.99988 46.11 400.28)\"><g data-m=\"9\"><path d=\"M0 2.75L5.65 10.1L11.31 5.51L16.96 8.26L22.62 2.75L28.27 10.1L33.92 5.51L39.58 8.26L45.23 2.75L50.88 10.1L56.54 5.51L62.19 8.26L67.85 2.75\" fill=\"none\" stroke=\"#5C92CC\" stroke-width=\"2.32\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></g></g><polygon points=\"19.6,375.8 37.13,373.75 20.23,397.89\" fill=\"#F4EBDD\" opacity=\"0.18\"></polygon></g></g>",
+ "stills": [
+  {
+   "seconds": 0,
+   "values": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -21.81
+   ],
+   "reads": {
+    "left screen": {
+     "lines": [
+      100,
+      100,
+      100
+     ],
+     "cursor": 1,
+     "trace": 0
+    },
+    "right screen": {
+     "lines": [
+      100,
+      100,
+      100
+     ],
+     "cursor": 1,
+     "trace": 96
+    }
+   }
+  },
+  {
+   "seconds": 1.6,
+   "values": [
+    0,
+    0,
+    0,
+    1,
+    -13.9,
+    21.39,
+    12.8,
+    7.45,
+    0,
+    -12.12
+   ],
+   "reads": {
+    "left screen": {
+     "lines": [
+      100,
+      100,
+      100
+     ],
+     "cursor": 1,
+     "trace": 57
+    },
+    "right screen": {
+     "lines": [
+      9,
+      28,
+      48
+     ],
+     "cursor": 0,
+     "trace": 54
+    }
+   }
+  },
+  {
+   "seconds": 3,
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    -1.74,
+    7.13,
+    1.94,
+    0,
+    1,
+    -0.81
+   ],
+   "reads": {
+    "left screen": {
+     "lines": [
+      100,
+      100,
+      100
+     ],
+     "cursor": 0,
+     "trace": 7
+    },
+    "right screen": {
+     "lines": [
+      70,
+      89,
+      100
+     ],
+     "cursor": 1,
+     "trace": 4
+    }
+   }
+  }
+ ],
+ "problems": []
+}

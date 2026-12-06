@@ -1,0 +1,1505 @@
+{
+ "what": "Room A view D: a visitor drawn over a person at their station, every drawing of every stocked visit, from the pixels (stage px, squared; drawings numbered from 0)",
+ "view": "D",
+ "kind": "stocked",
+ "rows": [
+  {
+   "id": "c1",
+   "name": "Vega",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 117,
+   "shown": 114,
+   "over": {
+    "c3": {
+     "name": "Lyra",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 11,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 12,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.002
+      },
+      {
+       "drawing": 13,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 66,
+       "headShare": 0.046,
+       "figureShare": 0.282
+      },
+      {
+       "drawing": 14,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 913.5,
+       "headShare": 0.635,
+       "figureShare": 0.665
+      },
+      {
+       "drawing": 15,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 1234.3,
+       "headShare": 0.858,
+       "figureShare": 0.837
+      },
+      {
+       "drawing": 16,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 552.8,
+       "headShare": 0.384,
+       "figureShare": 0.409
+      },
+      {
+       "drawing": 17,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 379.3,
+       "headShare": 0.264,
+       "figureShare": 0.202
+      },
+      {
+       "drawing": 18,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 183,
+       "headShare": 0.127,
+       "figureShare": 0.155
+      },
+      {
+       "drawing": 19,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 12.5,
+       "headShare": 0.009,
+       "figureShare": 0.069
+      },
+      {
+       "drawing": 20,
+       "part": "there",
+       "headPx": 1438.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 101,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.01
+      },
+      {
+       "drawing": 102,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 42.5,
+       "headShare": 0.03,
+       "figureShare": 0.075
+      },
+      {
+       "drawing": 103,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 174.3,
+       "headShare": 0.121,
+       "figureShare": 0.178
+      },
+      {
+       "drawing": 104,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 374.5,
+       "headShare": 0.26,
+       "figureShare": 0.265
+      },
+      {
+       "drawing": 105,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 725.8,
+       "headShare": 0.505,
+       "figureShare": 0.396
+      },
+      {
+       "drawing": 106,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 1056,
+       "headShare": 0.734,
+       "figureShare": 0.6
+      },
+      {
+       "drawing": 107,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 1161.5,
+       "headShare": 0.808,
+       "figureShare": 0.81
+      },
+      {
+       "drawing": 108,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 414.5,
+       "headShare": 0.288,
+       "figureShare": 0.416
+      },
+      {
+       "drawing": 109,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 15,
+       "headShare": 0.01,
+       "figureShare": 0.068
+      },
+      {
+       "drawing": 110,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 111,
+       "part": "back",
+       "headPx": 1438.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 17,
+     "figureMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1438.3,
+      "headCoveredPx": 1234.3,
+      "headShare": 0.858,
+      "figureShare": 0.837
+     },
+     "headCoveredIn": 15,
+     "headMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1438.3,
+      "headCoveredPx": 1234.3,
+      "headShare": 0.858,
+      "figureShare": 0.837
+     }
+    },
+    "c9": {
+     "name": "Echo",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 22,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 23,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 24,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 25,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 26,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.008
+      },
+      {
+       "drawing": 97,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.001
+      },
+      {
+       "drawing": 98,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 2,
+     "figureMost": {
+      "drawing": 26,
+      "part": "there",
+      "headPx": 1459.3,
+      "headCoveredPx": 0,
+      "headShare": 0,
+      "figureShare": 0.008
+     },
+     "headCoveredIn": 0,
+     "headMost": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "name": "Echo",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 88,
+   "shown": 85,
+   "over": {}
+  },
+  {
+   "id": "c3",
+   "name": "Lyra",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 82,
+   "shown": 79,
+   "over": {}
+  },
+  {
+   "id": "c8",
+   "name": "Mira",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 104,
+   "shown": 89,
+   "over": {
+    "c9": {
+     "name": "Echo",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 10,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.001
+      },
+      {
+       "drawing": 11,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.091
+      },
+      {
+       "drawing": 12,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 136.8,
+       "headShare": 0.094,
+       "figureShare": 0.218
+      },
+      {
+       "drawing": 13,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 737.8,
+       "headShare": 0.506,
+       "figureShare": 0.48
+      },
+      {
+       "drawing": 14,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 1269.8,
+       "headShare": 0.87,
+       "figureShare": 0.728
+      },
+      {
+       "drawing": 15,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 1459.3,
+       "headShare": 1,
+       "figureShare": 0.889
+      },
+      {
+       "drawing": 16,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 1193,
+       "headShare": 0.818,
+       "figureShare": 0.721
+      },
+      {
+       "drawing": 17,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 757.5,
+       "headShare": 0.519,
+       "figureShare": 0.586
+      },
+      {
+       "drawing": 18,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 227,
+       "headShare": 0.156,
+       "figureShare": 0.309
+      },
+      {
+       "drawing": 19,
+       "part": "there",
+       "headPx": 1459.3,
+       "headCoveredPx": 31.8,
+       "headShare": 0.022,
+       "figureShare": 0.16
+      },
+      {
+       "drawing": 88,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 29.3,
+       "headShare": 0.02,
+       "figureShare": 0.139
+      },
+      {
+       "drawing": 89,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 150.3,
+       "headShare": 0.103,
+       "figureShare": 0.289
+      },
+      {
+       "drawing": 90,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 680.5,
+       "headShare": 0.466,
+       "figureShare": 0.59
+      },
+      {
+       "drawing": 91,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 1256,
+       "headShare": 0.861,
+       "figureShare": 0.804
+      },
+      {
+       "drawing": 92,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 1442.8,
+       "headShare": 0.989,
+       "figureShare": 0.904
+      },
+      {
+       "drawing": 93,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 1459.3,
+       "headShare": 1,
+       "figureShare": 0.704
+      },
+      {
+       "drawing": 94,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 1066,
+       "headShare": 0.731,
+       "figureShare": 0.45
+      },
+      {
+       "drawing": 95,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 378.8,
+       "headShare": 0.26,
+       "figureShare": 0.179
+      },
+      {
+       "drawing": 96,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.044
+      },
+      {
+       "drawing": 97,
+       "part": "back",
+       "headPx": 1459.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 19,
+     "figureMost": {
+      "drawing": 92,
+      "part": "back",
+      "headPx": 1459.3,
+      "headCoveredPx": 1442.8,
+      "headShare": 0.989,
+      "figureShare": 0.904
+     },
+     "headCoveredIn": 16,
+     "headMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1459.3,
+      "headCoveredPx": 1459.3,
+      "headShare": 1,
+      "figureShare": 0.889
+     }
+    }
+   }
+  },
+  {
+   "id": "c1",
+   "name": "Vega",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 117,
+   "shown": 114,
+   "over": {
+    "c3": {
+     "name": "Lyra",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 11,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 12,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.003
+      },
+      {
+       "drawing": 13,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 81.8,
+       "headShare": 0.053,
+       "figureShare": 0.289
+      },
+      {
+       "drawing": 14,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 1011.5,
+       "headShare": 0.658,
+       "figureShare": 0.68
+      },
+      {
+       "drawing": 15,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 1318.5,
+       "headShare": 0.858,
+       "figureShare": 0.835
+      },
+      {
+       "drawing": 16,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 573.3,
+       "headShare": 0.373,
+       "figureShare": 0.4
+      },
+      {
+       "drawing": 17,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 382.8,
+       "headShare": 0.249,
+       "figureShare": 0.191
+      },
+      {
+       "drawing": 18,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 191.3,
+       "headShare": 0.124,
+       "figureShare": 0.152
+      },
+      {
+       "drawing": 19,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 6.8,
+       "headShare": 0.004,
+       "figureShare": 0.062
+      },
+      {
+       "drawing": 20,
+       "part": "there",
+       "headPx": 1537.5,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 101,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.007
+      },
+      {
+       "drawing": 102,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 43.8,
+       "headShare": 0.028,
+       "figureShare": 0.073
+      },
+      {
+       "drawing": 103,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 161,
+       "headShare": 0.105,
+       "figureShare": 0.166
+      },
+      {
+       "drawing": 104,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 348.8,
+       "headShare": 0.227,
+       "figureShare": 0.238
+      },
+      {
+       "drawing": 105,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 784,
+       "headShare": 0.51,
+       "figureShare": 0.4
+      },
+      {
+       "drawing": 106,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 1104.5,
+       "headShare": 0.718,
+       "figureShare": 0.587
+      },
+      {
+       "drawing": 107,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 1290.5,
+       "headShare": 0.839,
+       "figureShare": 0.831
+      },
+      {
+       "drawing": 108,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 467.8,
+       "headShare": 0.304,
+       "figureShare": 0.432
+      },
+      {
+       "drawing": 109,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 27.3,
+       "headShare": 0.018,
+       "figureShare": 0.074
+      },
+      {
+       "drawing": 110,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 111,
+       "part": "back",
+       "headPx": 1537.5,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 17,
+     "figureMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1537.5,
+      "headCoveredPx": 1318.5,
+      "headShare": 0.858,
+      "figureShare": 0.835
+     },
+     "headCoveredIn": 15,
+     "headMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1537.5,
+      "headCoveredPx": 1318.5,
+      "headShare": 0.858,
+      "figureShare": 0.835
+     }
+    },
+    "c9": {
+     "name": "Echo",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 22,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 23,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 24,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 25,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 26,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.009
+      },
+      {
+       "drawing": 97,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.001
+      },
+      {
+       "drawing": 98,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 2,
+     "figureMost": {
+      "drawing": 26,
+      "part": "there",
+      "headPx": 1544.3,
+      "headCoveredPx": 0,
+      "headShare": 0,
+      "figureShare": 0.009
+     },
+     "headCoveredIn": 0,
+     "headMost": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "name": "Echo",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 88,
+   "shown": 85,
+   "over": {}
+  },
+  {
+   "id": "c3",
+   "name": "Lyra",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 82,
+   "shown": 79,
+   "over": {}
+  },
+  {
+   "id": "c8",
+   "name": "Mira",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 104,
+   "shown": 89,
+   "over": {
+    "c9": {
+     "name": "Echo",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 10,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.001
+      },
+      {
+       "drawing": 11,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.091
+      },
+      {
+       "drawing": 12,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 142.5,
+       "headShare": 0.092,
+       "figureShare": 0.219
+      },
+      {
+       "drawing": 13,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 764,
+       "headShare": 0.495,
+       "figureShare": 0.476
+      },
+      {
+       "drawing": 14,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 1366,
+       "headShare": 0.885,
+       "figureShare": 0.743
+      },
+      {
+       "drawing": 15,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 1544.3,
+       "headShare": 1,
+       "figureShare": 0.887
+      },
+      {
+       "drawing": 16,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 1302.5,
+       "headShare": 0.843,
+       "figureShare": 0.737
+      },
+      {
+       "drawing": 17,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 792.3,
+       "headShare": 0.513,
+       "figureShare": 0.579
+      },
+      {
+       "drawing": 18,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 236.5,
+       "headShare": 0.153,
+       "figureShare": 0.307
+      },
+      {
+       "drawing": 19,
+       "part": "there",
+       "headPx": 1544.3,
+       "headCoveredPx": 45.8,
+       "headShare": 0.03,
+       "figureShare": 0.181
+      },
+      {
+       "drawing": 88,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 30.8,
+       "headShare": 0.02,
+       "figureShare": 0.144
+      },
+      {
+       "drawing": 89,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 167.3,
+       "headShare": 0.108,
+       "figureShare": 0.295
+      },
+      {
+       "drawing": 90,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 722,
+       "headShare": 0.468,
+       "figureShare": 0.592
+      },
+      {
+       "drawing": 91,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 1331,
+       "headShare": 0.862,
+       "figureShare": 0.802
+      },
+      {
+       "drawing": 92,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 1528.5,
+       "headShare": 0.99,
+       "figureShare": 0.898
+      },
+      {
+       "drawing": 93,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 1544.3,
+       "headShare": 1,
+       "figureShare": 0.694
+      },
+      {
+       "drawing": 94,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 1095,
+       "headShare": 0.709,
+       "figureShare": 0.438
+      },
+      {
+       "drawing": 95,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 382.8,
+       "headShare": 0.248,
+       "figureShare": 0.175
+      },
+      {
+       "drawing": 96,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.043
+      },
+      {
+       "drawing": 97,
+       "part": "back",
+       "headPx": 1544.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 19,
+     "figureMost": {
+      "drawing": 92,
+      "part": "back",
+      "headPx": 1544.3,
+      "headCoveredPx": 1528.5,
+      "headShare": 0.99,
+      "figureShare": 0.898
+     },
+     "headCoveredIn": 16,
+     "headMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1544.3,
+      "headCoveredPx": 1544.3,
+      "headShare": 1,
+      "figureShare": 0.887
+     }
+    }
+   }
+  },
+  {
+   "id": "c1",
+   "name": "Vega",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 117,
+   "shown": 114,
+   "over": {
+    "c3": {
+     "name": "Lyra",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 11,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 12,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.002
+      },
+      {
+       "drawing": 13,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 82.5,
+       "headShare": 0.047,
+       "figureShare": 0.285
+      },
+      {
+       "drawing": 14,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 1167.8,
+       "headShare": 0.666,
+       "figureShare": 0.685
+      },
+      {
+       "drawing": 15,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 1510.3,
+       "headShare": 0.862,
+       "figureShare": 0.838
+      },
+      {
+       "drawing": 16,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 646.8,
+       "headShare": 0.369,
+       "figureShare": 0.396
+      },
+      {
+       "drawing": 17,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 457.5,
+       "headShare": 0.261,
+       "figureShare": 0.2
+      },
+      {
+       "drawing": 18,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 212.8,
+       "headShare": 0.121,
+       "figureShare": 0.15
+      },
+      {
+       "drawing": 19,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 8.8,
+       "headShare": 0.005,
+       "figureShare": 0.06
+      },
+      {
+       "drawing": 20,
+       "part": "there",
+       "headPx": 1753,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 101,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.008
+      },
+      {
+       "drawing": 102,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 45.5,
+       "headShare": 0.026,
+       "figureShare": 0.071
+      },
+      {
+       "drawing": 103,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 177.3,
+       "headShare": 0.101,
+       "figureShare": 0.162
+      },
+      {
+       "drawing": 104,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 422,
+       "headShare": 0.241,
+       "figureShare": 0.25
+      },
+      {
+       "drawing": 105,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 850.8,
+       "headShare": 0.485,
+       "figureShare": 0.382
+      },
+      {
+       "drawing": 106,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 1252.5,
+       "headShare": 0.714,
+       "figureShare": 0.581
+      },
+      {
+       "drawing": 107,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 1469.3,
+       "headShare": 0.838,
+       "figureShare": 0.83
+      },
+      {
+       "drawing": 108,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 550,
+       "headShare": 0.314,
+       "figureShare": 0.441
+      },
+      {
+       "drawing": 109,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 33.3,
+       "headShare": 0.019,
+       "figureShare": 0.084
+      },
+      {
+       "drawing": 110,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 111,
+       "part": "back",
+       "headPx": 1753,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 17,
+     "figureMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1753,
+      "headCoveredPx": 1510.3,
+      "headShare": 0.862,
+      "figureShare": 0.838
+     },
+     "headCoveredIn": 15,
+     "headMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1753,
+      "headCoveredPx": 1510.3,
+      "headShare": 0.862,
+      "figureShare": 0.838
+     }
+    },
+    "c9": {
+     "name": "Echo",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 22,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 23,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 24,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 25,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.002
+      },
+      {
+       "drawing": 26,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.009
+      },
+      {
+       "drawing": 97,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.001
+      },
+      {
+       "drawing": 98,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 3,
+     "figureMost": {
+      "drawing": 26,
+      "part": "there",
+      "headPx": 1739.3,
+      "headCoveredPx": 0,
+      "headShare": 0,
+      "figureShare": 0.009
+     },
+     "headCoveredIn": 0,
+     "headMost": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "name": "Echo",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 88,
+   "shown": 85,
+   "over": {}
+  },
+  {
+   "id": "c3",
+   "name": "Lyra",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 82,
+   "shown": 79,
+   "over": {}
+  },
+  {
+   "id": "c8",
+   "name": "Mira",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 104,
+   "shown": 89,
+   "over": {
+    "c9": {
+     "name": "Echo",
+     "headIs": "head",
+     "drawings": [
+      {
+       "drawing": 10,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      },
+      {
+       "drawing": 11,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.088
+      },
+      {
+       "drawing": 12,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 124.5,
+       "headShare": 0.072,
+       "figureShare": 0.197
+      },
+      {
+       "drawing": 13,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 843,
+       "headShare": 0.485,
+       "figureShare": 0.464
+      },
+      {
+       "drawing": 14,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 1510,
+       "headShare": 0.868,
+       "figureShare": 0.721
+      },
+      {
+       "drawing": 15,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 1739.3,
+       "headShare": 1,
+       "figureShare": 0.889
+      },
+      {
+       "drawing": 16,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 1438.5,
+       "headShare": 0.827,
+       "figureShare": 0.729
+      },
+      {
+       "drawing": 17,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 927.3,
+       "headShare": 0.533,
+       "figureShare": 0.6
+      },
+      {
+       "drawing": 18,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 310.3,
+       "headShare": 0.178,
+       "figureShare": 0.336
+      },
+      {
+       "drawing": 19,
+       "part": "there",
+       "headPx": 1739.3,
+       "headCoveredPx": 43.3,
+       "headShare": 0.025,
+       "figureShare": 0.185
+      },
+      {
+       "drawing": 88,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 33.5,
+       "headShare": 0.019,
+       "figureShare": 0.145
+      },
+      {
+       "drawing": 89,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 219.8,
+       "headShare": 0.126,
+       "figureShare": 0.317
+      },
+      {
+       "drawing": 90,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 834.8,
+       "headShare": 0.48,
+       "figureShare": 0.602
+      },
+      {
+       "drawing": 91,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 1510.3,
+       "headShare": 0.868,
+       "figureShare": 0.807
+      },
+      {
+       "drawing": 92,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 1721.8,
+       "headShare": 0.99,
+       "figureShare": 0.898
+      },
+      {
+       "drawing": 93,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 1739.3,
+       "headShare": 1,
+       "figureShare": 0.687
+      },
+      {
+       "drawing": 94,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 1195.3,
+       "headShare": 0.687,
+       "figureShare": 0.41
+      },
+      {
+       "drawing": 95,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 410.8,
+       "headShare": 0.236,
+       "figureShare": 0.169
+      },
+      {
+       "drawing": 96,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0.042
+      },
+      {
+       "drawing": 97,
+       "part": "back",
+       "headPx": 1739.3,
+       "headCoveredPx": 0,
+       "headShare": 0,
+       "figureShare": 0
+      }
+     ],
+     "figureCoveredIn": 18,
+     "figureMost": {
+      "drawing": 92,
+      "part": "back",
+      "headPx": 1739.3,
+      "headCoveredPx": 1721.8,
+      "headShare": 0.99,
+      "figureShare": 0.898
+     },
+     "headCoveredIn": 16,
+     "headMost": {
+      "drawing": 15,
+      "part": "there",
+      "headPx": 1739.3,
+      "headCoveredPx": 1739.3,
+      "headShare": 1,
+      "figureShare": 0.889
+     }
+    }
+   }
+  }
+ ],
+ "problems": []
+}

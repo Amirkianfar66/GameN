@@ -1,0 +1,304 @@
+{
+ "phone": "430x932",
+ "moments": [
+  {
+   "name": "rest",
+   "choices": [
+    "all",
+    "monitors",
+    "unit",
+    "but:c1",
+    "but:c3",
+    "but:c9"
+   ]
+  },
+  {
+   "name": "mira-12",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 11
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-13",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 12
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-14",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 13
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-15",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 14
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-16",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 15
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-17",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 16
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-18",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 17
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-19",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 18
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-20",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 19
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-21",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 20
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "mira-40",
+   "visit": {
+    "id": "c8",
+    "kind": "stocked",
+    "frame": 39
+   },
+   "choices": [
+    "all",
+    "base:c8"
+   ]
+  },
+  {
+   "name": "echo-10",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 9
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-40",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 39
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "vega-12",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 11
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-13",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 12
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-14",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 13
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-15",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 14
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-16",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 15
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-17",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 16
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-18",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 17
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-19",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 18
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-20",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 19
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-21",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 20
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-22",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 21
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  }
+ ]
+}

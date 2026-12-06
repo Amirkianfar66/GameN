@@ -1,0 +1,169 @@
+{
+ "view": "D",
+ "what": "the view on the page’s stage at 390 by 653 and three times the pixels, the frame limit off, 180 frames of the same 3 seconds, the median of the runs; ratios on this machine only",
+ "page": "views.html?view=D",
+ "runs": 3,
+ "rows": [
+  {
+   "key": "stations",
+   "label": "The three at their stations, live, and the two monitors",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "ratio": 1,
+   "lowest": 0.99,
+   "highest": 1.04,
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "vega",
+   "label": "… and Vega’s visit from its start: Vega gets up from the chair and walks past, close to the camera",
+   "short": "Vega’s visit from its start",
+   "who": "c1",
+   "from": 0,
+   "own": true,
+   "ratio": 1.03,
+   "lowest": 1.02,
+   "highest": 1.09,
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 0
+  },
+  {
+   "key": "echo",
+   "label": "… and Echo’s visit from its start: Echo turns from the cabinet and walks to the food unit",
+   "short": "Echo’s visit from its start",
+   "who": "c9",
+   "from": 0,
+   "own": true,
+   "ratio": 1.23,
+   "lowest": 1.23,
+   "highest": 1.33,
+   "drawingsHeld": 7,
+   "frames": 88,
+   "fromMs": 0
+  },
+  {
+   "key": "lyra",
+   "label": "… and Lyra’s visit from its start: Lyra gets up from the hatch and walks to the food unit",
+   "short": "Lyra’s visit from its start",
+   "who": "c3",
+   "from": 0,
+   "own": true,
+   "ratio": 1.01,
+   "lowest": 1,
+   "highest": 1.14,
+   "drawingsHeld": 7,
+   "frames": 82,
+   "fromMs": 0
+  },
+  {
+   "key": "at",
+   "label": "… and Echo at the food unit: the hatch opens, a portion is taken and eaten",
+   "short": "Echo at the food unit",
+   "who": "c9",
+   "from": "reach",
+   "own": true,
+   "ratio": 1.28,
+   "lowest": 1.25,
+   "highest": 1.32,
+   "drawingsHeld": 7,
+   "frames": 88,
+   "fromMs": 1500
+  },
+  {
+   "key": "mira",
+   "label": "… and Mira’s visit from where Mira comes into the frame: Mira walks in by the right edge, close to the camera",
+   "short": "Mira coming in",
+   "who": "c8",
+   "from": 750,
+   "own": true,
+   "ratio": 1.28,
+   "lowest": 1.26,
+   "highest": 1.36,
+   "drawingsHeld": 7,
+   "frames": 104,
+   "fromMs": 750
+  },
+  {
+   "key": "vegaOne",
+   "pairOf": "vega",
+   "who": "c1",
+   "from": 0,
+   "own": false,
+   "ratio": 1.25,
+   "lowest": 1.21,
+   "highest": 1.5,
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 0
+  },
+  {
+   "key": "atOne",
+   "pairOf": "at",
+   "who": "c9",
+   "from": "reach",
+   "own": false,
+   "ratio": 1.81,
+   "lowest": 1.71,
+   "highest": 1.87,
+   "drawingsHeld": 7,
+   "frames": 88,
+   "fromMs": 1500
+  }
+ ],
+ "makings": {
+  "people": {
+   "c1": {
+    "name": "Vega",
+    "drawings": 60,
+    "all": 60,
+    "eachAgainstStation": 0.48,
+    "eachAgainstFrame": 0.44,
+    "totalAgainstFrame": 32.24,
+    "eachKb": 102,
+    "kbAgainstStations": 13.87,
+    "heldAgainstStations": 1.63
+   },
+   "c9": {
+    "name": "Echo",
+    "drawings": 24,
+    "all": 24,
+    "eachAgainstStation": 0.52,
+    "eachAgainstFrame": 0.47,
+    "totalAgainstFrame": 11.89,
+    "eachKb": 113,
+    "kbAgainstStations": 6.15,
+    "heldAgainstStations": 1.8
+   },
+   "c3": {
+    "name": "Lyra",
+    "drawings": 18,
+    "all": 18,
+    "eachAgainstStation": 0.5,
+    "eachAgainstFrame": 0.45,
+    "totalAgainstFrame": 9.12,
+    "eachKb": 111,
+    "kbAgainstStations": 4.55,
+    "heldAgainstStations": 1.77
+   },
+   "c8": {
+    "name": "Mira",
+    "drawings": 42,
+    "all": 54,
+    "eachAgainstStation": 0.45,
+    "eachAgainstFrame": 0.41,
+    "totalAgainstFrame": 18.62,
+    "eachKb": 103,
+    "kbAgainstStations": 9.82,
+    "heldAgainstStations": 1.64
+   }
+  },
+  "stationsKb": 439,
+  "stationAgainstFrame": 0.91,
+  "mostHeld": 7
+ },
+ "problems": []
+}
