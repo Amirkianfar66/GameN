@@ -6,6 +6,33 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 6 December 2026: Room A finished today, then both painted rooms in the next test deploy
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 18:22 UTC). The Lead had asked whether painted Room B, with Motion & Cinematics' people, goes into the next test game, and had recommended yes.
+
+The owner, word for word:
+
+> Lets finish Room A today then we use both rooms for the next test deploy stage
+
+**What it decides, as the Lead reads it:**
+- **Room A is to be finished today.** For the test, the Lead sets "finished" at the scope Room B has in the game:
+  - Room A's five painted views;
+  - its people at their places in every view, both the cast as accepted and any of the nine at any place;
+  - health as for Room B: someone eliminated isn't drawn and the tag reads "· Out"; someone injured stands and the tag reads "· Injured";
+  - the same scene behaviour: lights out, concealment, reduced motion and a remount.
+
+  The walks and the food unit's visits are accepted for Room A's views A and D. They come in a later version of the people's module, for both rooms together, as Room B's do.
+- **The next test deploy carries both painted rooms, Room A and Room B, with their people.** For these two rooms, this replaces the [2 December](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold) rule that the test goes without Motion & Cinematics' work.
+- **The owner's message is about the two rooms. The rest stays as it was:**
+  - Motion & Cinematics' films and Bars & Icons' work stay out of the test, unless the owner says otherwise.
+  - The four fixed rooms keep today's drawn rooms until their own people and moving parts are done.
+- **Who does what:**
+  - The Rooms builder finishes Room A's art release, with view D's window fix, and the room scene's painted Room A.
+  - Motion & Cinematics draws Room A's people at their places in views B, C and E. Then it makes the people's module's next version, with Room A and the reach that Room A's front layers need.
+  - The Lead reviews each at 390 × 844 with Standard text ([3 December](#3-december-2026-one-iphone-for-every-test-until-production-preparation)).
+  - Room B's chain leaves draft now, so that Integration can register and merge it while Room A is finished: #394, #396, #397, #398 and #401.
+- **What stays the same:** Integration registers, merges, admits the art releases and deploys. When the next test deploy happens is the owner's go-ahead to Integration.
+
 ## 6 December 2026: the menu and pre-game as approved, and the rest as the Lead recommended
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 17:33 UTC). The Lead's messages that afternoon had left three questions open, each with the Lead's recommendation:
