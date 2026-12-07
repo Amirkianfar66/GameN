@@ -6,6 +6,33 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 7 December 2026: the films outside the game are the owner's with Codex, and the Lead reviews the animation inside it
+
+**Recorded by the Lead Designer from the owner's message to the Lead** (about 03:10 UTC).
+
+The owner, word for word:
+
+> All animation films regarding outside game like for roles , boarding, .. I am following with Codex, so you can ignore them however animations and motion graphics inside game you should review if you or Codex builds
+
+**What it decides, as the Lead reads it:**
+- **Films outside the game are between the owner and Codex.** These are the films around the match, such as the role films and boarding. Designer doesn't review them or build them. The Lead drops them from its watch list, for example the settled capture it was waiting for on #373.
+- **Animation and motion graphics inside the game are the Lead's to review, whoever builds them.** That holds for a Designer builder and for Codex alike. Inside the game means from the match's first turn to its end scene, for example:
+  - the rooms' ambient motion and the people in them;
+  - the Food Task, including its 3D test;
+  - ship travel;
+  - the round stamp and the vote's result window arriving;
+  - the private talk, Hospital, Jail and capsule films;
+  - the changes between turns.
+- **The review covers the look and the motion.** Integration still owns merge and publication, and Backend still owns the rules.
+
+**What stays as it is:**
+- The menu and pre-game decisions the owner approved stay approved (the 6 December section on the menu and pre-game, below).
+- Music stays out of scope. The owner's words: "Music for now dont touch or comment on it is the future concern".
+- Designer's own earlier drafts of films outside the game, for example #285 and #305, stay open as they are. Closing them is not part of this decision.
+
+**What it leaves open:**
+- When Motion & Cinematics' held in-game film work resumes, chiefly ship travel (#269). The Lead's question on that is still with the owner.
+
 ## 6 December 2026: Room A is good enough, and this round is its last review
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 19:53 UTC). The Lead had just checked Room A's version 2 front parts (#406) and was waiting for Motion & Cinematics' sheet of Room A's people in views B, C and E.
