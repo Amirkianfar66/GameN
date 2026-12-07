@@ -3,8 +3,9 @@
 // hips face, in drawing units (239.7 units are 1.72 m). Any of the nine takes either place: one skeleton serves all
 // nine, and a character's build changes how thick the figure is drawn, not where its joints are (room-b-visit/stand.mjs).
 //
-//   panel: the Panel player stands beside the console in the bay, the console at the right hand. The near hand
-//     rests on the console's top and taps it for Release and for Lock.
+//   panel: the Panel player stands beside the console in the bay, clear of it, the console at the right hand and a
+//     little ahead (the Food page's default layout: world.mjs). For Release and for Lock the near (right) hand reaches
+//     to the console's top: the same reach for both, as the other phone sees it (the outcome shows the rest).
 //   winch: the Winch player sits in the cab with a lever under each hand. Hold pushes the levers; letting go brings
 //     them back.
 //
@@ -17,6 +18,7 @@
 // them. Where they stand comes from the Food builder's page (CONSOLE and LEVERS are to be checked against it).
 
 import {STAND, BONES, reach3, UNITS_PER_METRE as U} from './rig.mjs';
+import {consoleReach} from './world.mjs';
 
 const m = metres => metres * U;
 const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -26,13 +28,12 @@ const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 
 export const LARGER = Object.freeze({panel: 1.7, winch: 1.6});
 
 /**
- * The console beside the Panel player, against a person drawn LARGER.panel times true size: its top 1.1 m up, so
- * 1.1 / 1.7 of a person's metres, at the right hand and a little ahead. The two buttons the hand taps on it.
+ * Where the Panel player's near hand meets the console's top, from the Food page's default layout (world.mjs), in the
+ * player's own frame at true size. The wrist sits a little above and behind the fingers on the top.
  */
 export const CONSOLE = Object.freeze({
-  top: m(1.1 / LARGER.panel),
-  release: Object.freeze([29, m(1.1 / LARGER.panel) + 4, 9]),
-  lock: Object.freeze([31, m(1.1 / LARGER.panel) + 4, 15]),
+  touch: Object.freeze(consoleReach(U)),
+  wrist: Object.freeze(add3(consoleReach(U), [0, 6, -4])),
 });
 
 /** The Winch player's seat and levers in the cab: the seat 0.5 m up, a lever grip under each hand at the lap, ahead of the hips. */
@@ -48,11 +49,15 @@ const armTo = (shoulder, wrist, side, bend = null) => reach3(shoulder, wrist, BO
 
 // ---------- The Panel player, standing ----------
 
-/** Standing beside the console: the weight a little toward it, the near (right) hand on its top, the other hanging. */
-function standing({right = null, left = null, lean = 0} = {}) {
+/**
+ * Standing beside the console. lean: the upper body toward the console (to the right); bow: forward and a little
+ * down, as a reach to the low console needs; shrug: the shoulders up (the flinch and the brace). right and left:
+ * {wrist, hand, bend} for an arm that does not hang.
+ */
+function standing({right = null, left = null, lean = 0, bow = 0, shrug = 0} = {}) {
   const p = structuredClone(STAND);
-  // The weight toward the console: the upper body leans a little to the right.
-  for (const j of ['neck', 'sR', 'sL', 'eR', 'eL', 'wR', 'wL']) p[j] = add3(p[j], [lean, 0, 0]);
+  for (const j of ['neck', 'sR', 'sL', 'eR', 'eL', 'wR', 'wL']) p[j] = add3(p[j], [lean, -0.25 * bow, bow]);
+  for (const j of ['sR', 'sL', 'eR', 'eL', 'wR', 'wL']) p[j] = add3(p[j], [0, shrug, 0]);
   if (right) {
     const a = armTo(p.sR, right.wrist, 1, right.bend ?? [0.7, 0.1, -0.7]);
     Object.assign(p, {eR: a.mid, wR: a.end, handR: right.hand});
@@ -64,18 +69,26 @@ function standing({right = null, left = null, lean = 0} = {}) {
   return p;
 }
 
+/** The shoulders' rise in the flinch and the brace (drawing units). */
+export const SHRUG = 4;
+
 const PANEL_POSES = {
-  /** At rest: the right hand on the console's top beside the buttons, the left hanging. */
-  rest: () => standing({lean: 2.5, right: {wrist: add3(CONSOLE.release, [-1, 10, -4]), hand: {type: 'flat'}}}),
-  /** A tap on Release: the fingers come down on the button. */
-  release: () => standing({lean: 2.5, right: {wrist: add3(CONSOLE.release, [0, 6.5, -2]), hand: {type: 'flat'}}}),
-  /** A tap on Lock, the button nearer the front. */
-  lock: () => standing({lean: 2.5, right: {wrist: add3(CONSOLE.lock, [0, 6.5, -2]), hand: {type: 'flat'}}}),
-  /** The brace: both forearms come up before the face, the elbows down and the hands open, shielding. */
+  /** At rest: clear of the console, the arms hanging. */
+  rest: () => standing(),
+  /** The reach for Release or Lock: the near hand flat on the console's top, the body bowing a little toward it. */
+  reach: () => standing({lean: 2, bow: 8, right: {wrist: CONSOLE.wrist, hand: {type: 'flat'}, bend: [0.8, 0.2, -0.4]}}),
+  /** The shoulders up, the arms hanging (the flinch). */
+  shrug: () => standing({shrug: SHRUG}),
+  /**
+   * The brace (the Lead's ruling of 7 December 2026): the near forearm across the face at nose height, its elbow down
+   * in front of the chest; the far hand up beside the head; the shoulders up. The head goes down and away, eyes shut
+   * (motion.mjs).
+   */
   brace: () => standing({
-    lean: 2.5,
-    right: {wrist: [-2, 190, 24], hand: {type: 'open'}, bend: [0.5, -1, 0.2]},
-    left: {wrist: [2, 186, 22], hand: {type: 'open'}, bend: [-0.5, -1, 0.2]},
+    shrug: SHRUG,
+    // Seen from 40 degrees above, a forearm before the face shows lower than it is: it is raised to cross at the nose.
+    right: {wrist: [-15, 198, 21], hand: {type: 'open'}, bend: [0.25, -1, 0.45]},
+    left: {wrist: [-25, 197, 11], hand: {type: 'open'}, bend: [-0.3, -1, 0.6]},
   }),
 };
 
@@ -91,8 +104,10 @@ function seated({pushed = 0, brace = false, lean = 0} = {}) {
   const grip = side => lerp3(side, add3(side, LEVERS.push), pushed);
   let armR, armL, handR = {type: 'fist'}, handL = {type: 'fist'};
   if (brace) {
-    armR = armTo(sR, [-2, neck[1] + 26, neck[2] + 23], 1, [0.5, -1, 0.2]);
-    armL = armTo(sL, [2, neck[1] + 22, neck[2] + 21], -1, [-0.5, -1, 0.2]);
+    // Both forearms up before the face, the elbows down, the hands open.
+    // Seen from below, a hand before the face shows higher than it is: the wrists sit at the chin, so the forearms cover the face.
+    armR = armTo(sR, [12, neck[1] + 11, neck[2] + 24], 1, [0.3, -1, 0.4]);
+    armL = armTo(sL, [-12, neck[1] + 11, neck[2] + 24], -1, [-0.3, -1, 0.4]);
     handR = {type: 'open'}; handL = {type: 'open'};
   } else {
     armR = armTo(sR, grip(LEVERS.right), 1, [0.75, -0.6, -0.5]);
@@ -109,8 +124,8 @@ const WINCH_POSES = {
   rest: () => seated(),
   /** Hold: the grips pushed forward and down. */
   hold: () => seated({pushed: 1, lean: -2}),
-  /** The brace as the crate or the hook comes into the cab: back in the seat, the forearms up. */
-  brace: () => seated({brace: true, lean: 5}),
+  /** The brace (the Lead's ruling of 7 December 2026): both forearms up, the elbows down, pressed back into the seat. */
+  brace: () => seated({brace: true, lean: 8}),
 };
 
 /**
@@ -122,11 +137,24 @@ export const STATIONS = Object.freeze({
   winch: Object.freeze({place: 'cab', larger: LARGER.winch, anchor: 'seat', poses: Object.freeze(WINCH_POSES), presses: Object.freeze(['hold'])}),
 });
 
-/** A place's pose by name: a fresh copy, so a caller may change it. */
+/** Halfway between two poses: every joint at its midpoint, the hands as the second pose has them (an in-between). */
+function between(from, to, k = 0.5) {
+  const out = structuredClone(to);
+  for (const [j, v] of Object.entries(to)) {
+    const w = from[j];
+    if (Array.isArray(v) && Array.isArray(w) && v.length === 3) out[j] = v.map((x, i) => w[i] + (x - w[i]) * k);
+  }
+  return out;
+}
+
+/**
+ * A place's pose by name: a fresh copy, so a caller may change it. A name ending in '-in' is the in-between on the
+ * way from rest to that pose ('reach-in', 'hold-in', 'brace-in'), drawn so a press or a brace moves in two steps.
+ */
 export function poseOf(station, name) {
   const s = STATIONS[station];
   if (!s) throw new Error(`Not a place of the Food Task: ${station}`);
-  const make = s.poses[name];
-  if (!make) throw new Error(`Not a pose of ${station}: ${name}`);
-  return make();
+  const base = name.endsWith('-in') ? name.slice(0, -3) : name, make = s.poses[base];
+  if (!make || base === 'rest' && name !== 'rest') throw new Error(`Not a pose of ${station}: ${name}`);
+  return base === name ? make() : between(s.poses.rest(), make());
 }
