@@ -80,14 +80,16 @@ const PANEL_POSES = {
   /** The shoulders up, the arms hanging (the flinch). */
   shrug: () => standing({shrug: SHRUG}),
   /**
-   * The brace (the Lead's ruling of 7 December 2026): the near forearm across the face at nose height, its elbow down
-   * in front of the chest; the far hand up beside the head; the shoulders up. The head goes down and away, eyes shut
-   * (motion.mjs).
+   * The brace (the Lead's rulings of 7 December 2026): the near forearm across the face from the nose to the mouth,
+   * its elbow below it before the chest; the far hand up beside the head; the shoulders up. The head goes down and
+   * away, eyes shut (motion.mjs).
    */
   brace: () => standing({
     shrug: SHRUG,
-    // Seen from 40 degrees above, a forearm before the face shows lower than it is: it is raised to cross at the nose.
-    right: {wrist: [-15, 198, 21], hand: {type: 'open'}, bend: [0.25, -1, 0.45]},
+    // Seen from 40 degrees above, a forearm before the face shows lower than it is: it is raised and brought in to
+    // the face, so in the cab's picture it covers from the nose to the mouth and the shut eyes still show (the Lead's
+    // change of 7 December 2026, 20:58 UTC).
+    right: {wrist: [-6, 201, 10], hand: {type: 'open'}, bend: [1, -0.4, 0.5]},
     left: {wrist: [-25, 197, 11], hand: {type: 'open'}, bend: [-0.3, -1, 0.6]},
   }),
 };

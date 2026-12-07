@@ -6,8 +6,9 @@ runtime-safe source: markup only, no document, no network. The Food builder's pa
 moves the people by layer transforms, picture swaps and a step of the person's holder.
 
 **Status (7 December 2026):** under the Lead's review; not integrated. The first cut was reviewed at 20:16 UTC; its
-four points (light, braces, own arms, motion) are built. The light's lightness rule is open (below). The Food builder
-integrates the figures after the Lead accepts them. The scope is the default layout only.
+four points (light, braces, own arms, motion) are built, and the Lead approved them at 20:58 UTC with one change, the
+Panel player's brace, now made. The Food builder integrates the figures after the Food page's endings; the Lead's
+acceptance is a look at the integrated page. The scope is the default layout only.
 
 ## What it draws
 
@@ -81,11 +82,12 @@ built as Room B builds its people's light: the rim and warm edge on the side of 
 the nearest lamps are on the picture's right), the plum on the far side, and the ink thinner with distance and lightest
 toward the strongest light. Heads take the light as Room B's do; their drawings are unchanged.
 
-Room B's rule is that each figure's median lightness (CIE L*/100) is within 0.03 of the scene directly behind it.
-Room B's own Vega, Lyra and Juno measure 0.32 to 0.33. On the Food page, the bay's floor behind the Panel player is
-0.12 and the cab behind the Winch player 0.38. With Room B's values the bay's figures are 0.34 to 0.45 and the cab's
-0.31 to 0.58 (the light-haired characters highest). The light's settings move a figure's median by about 0.01; its
-own colours set it. The bay cannot reach its floor with Room B's values: that is with the Lead for a ruling.
+Measured in CIE L*/100 (Room B's own Vega, Lyra and Juno read 0.32 to 0.33): on the Food page the bay's floor behind
+the Panel player is 0.12 and the cab behind the Winch player 0.38; with Room B's values the bay's figures are 0.34 to
+0.45 and the cab's 0.31 to 0.58 (the light-haired characters highest), each set by its own colours. The Lead ruled on
+7 December 2026: Room B's values stay, the check against what is behind is withdrawn (it was to stop figures looking
+pasted on), there is no exposure setting for each character, and the acceptance is the Lead's look at the integrated
+page.
 
 ## Not in this component
 
@@ -94,6 +96,5 @@ pictures). The Food builder's page owns the scene, the cameras, the data, the co
 
 ## Open
 
-- The lightness rule against Room B's values in the bay, and the light-haired characters in the cab (above).
 - The hands' anchors on the page, which the Food builder passes in at integration.
 - The raised cab (outside the default layout): its seat's edge behind the seated figure, if the hips show.
