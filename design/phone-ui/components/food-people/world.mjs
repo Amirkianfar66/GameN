@@ -44,3 +44,22 @@ export function viewFromWorld(station) {
   const distanceM = Math.hypot(horizontal, toCam[1]) / p.larger;
   return {yawDeg, pitchDeg, distanceM, pivotM: [0, midH / p.larger, 0]};
 }
+
+/** The console beside the Panel player in the default layout: its top's centre and size (metres), as the page builds it. */
+export const CONSOLE_WORLD = Object.freeze({top: Object.freeze([-0.6, 1.12, -9.57]), size: Object.freeze([0.85, 0.09, 0.4])});
+
+/**
+ * Where the Panel player's hand meets the console's top, in the player's own frame (drawing units at true size: X to
+ * their right, Y up from the floor, Z the way they face): the top's corner nearest the player, inset metres in. The
+ * console is true size and the player Larger, so it is smaller and lower against them than against a true-size person.
+ * u: drawing units per metre.
+ */
+export function consoleReach(u, inset = 0.1) {
+  const p = PEOPLE_WORLD.panel, own = CAMERAS_WORLD[p.facesAlong];
+  const face = flat(sub3(own.lookAt, own.eye)), right = [-face[1], face[0]];
+  const [cx, cy, cz] = CONSOLE_WORLD.top, [sx, sy, sz] = CONSOLE_WORLD.size;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const near = [clamp(p.feet[0], cx - sx / 2 + inset, cx + sx / 2 - inset), clamp(p.feet[2], cz - sz / 2 + inset, cz + sz / 2 - inset)];
+  const d = [near[0] - p.feet[0], near[1] - p.feet[2]], k = u / p.larger;
+  return [(d[0] * right[0] + d[1] * right[1]) * k, (cy + sy / 2 - p.feet[1]) * k, (d[0] * face[0] + d[1] * face[1]) * k];
+}
