@@ -19,6 +19,7 @@ import {FRAME} from '../scene-drawing/body.mjs';
 import {INJURED} from '../scene-drawing/gestures.mjs';
 import {outfitFor} from '../scene-drawing/wardrobe.mjs';
 import {mountRoomScene,roomSceneFrame,roomScenePlaces,ROOM_SCENE_DEFAULTS} from '../../../../design/phone-ui/components/room-scene/room-scene.mjs';
+import {mountPainted,paintedView} from '../../../../design/phone-ui/components/room-scene/painted.mjs';
 import {createRoomPictureCheck} from './room-picture-availability.mjs';
 import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneOverlays,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
@@ -75,6 +76,8 @@ const PRIVATE_PARTS=Object.freeze({card:mountCardSheet,'captain-console':mountCa
  'code-pick':mountFinalCode,'code-result':mountCodeResult,'scan-guess':mountScanGuess,'scan-result':mountScanResult,
  'panel-keypad':mountPanelKeypad,'panel-status':mountPanelStatus,'talk-declare':mountDeclare,'talk-wait':mountTalkWait,'talk-claim':mountClaim});
 const SHEET_ONLY=new Set(['VOTE','SUBMIT_CODE','PANEL_CODE','APPOINT_OFFICER','BLOCK_MOVE',...PROMISE_COMMANDS]);
+
+let paintedNightSequence=0;
 
 /** Native consumer renderer: public scene DTOs feed approved pure drawings, never legacy wire views. */
 export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,returnToLobby=null,settings=null,food=null,reconnect=null,hostSheet=null}={}){
@@ -453,7 +456,9 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  // to the controller and owns its lifecycle; the board view, the capsule and the display stay on paintBoardV2.
  function retireBoardPaint(){films.clear();rescue.clear();cinematic.clear();clearBlocks();disposeCrewMounts(holder);holder._boardV2Paint?.board?.remove();holder.replaceChildren();delete holder._boardV2Paint;}
  const roomPictures=createRoomPictureCheck(win);
- function closeScene(){roomPictures.clear();if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
+ let paintedNight=null;
+ function clearPaintedNight(){paintedNight?.layer.remove();paintedNight=null;}
+ function closeScene(){roomPictures.clear();clearPaintedNight();if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
  function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else scene.suspend();}}
  function paintScene(){
   const size=shellStage??{width:allLayouts.width,height:allLayouts.stageHeight};
@@ -512,7 +517,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
    if(!section){section=el('div',null,'planet-scene-room');section.dataset.room=room;section.setAttribute('aria-hidden','true');Object.assign(section.style,{position:'absolute',overflow:'hidden',pointerEvents:'none'});owned.rooms.set(room,section);owned.board.append(section);}
    putBox(section,{left:0,top:0,width:panel.width,height:panel.height});section.hidden=!here;
   }
-  return {input,frame:{rooms,problems:[]},layout:{fits:true,board:{shell:{border:0,top:0},navTop:input.size.height,boxes,panels},contentHeight:input.size.height},rects:room=>presses[room],people:shown.people};
+  return {input,sceneFrame:shown.frame,frame:{rooms,problems:[]},layout:{fits:true,board:{shell:{border:0,top:0},navTop:input.size.height,boxes,panels},contentHeight:input.size.height},rects:room=>presses[room],people:shown.people};
  }
  /** The films' stand-ins and the recoil, read back from the actor stubs, for the scene to draw (room-scene 0.4.0). */
  function sceneFilmMarks(){
@@ -563,7 +568,10 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
    films.paint({sample:{...sample,items:sample.items.filter(entry=>entry.kind!=='medical'||entry.clinical!=='HEALED')},frame:shown,board:{playerCount:model.playerCount},seats,geometry:{sceneOf,slotsOf,slotRects:presses},layout:where,enabled:completeArt()&&model.connection==='live'&&!model.concealed&&!model.phase?.expired,dark:model.dark||blackout.sample()?.dark===true,privateOpen:model.panel==='card',time:performance.now(),versions:model.versions});
    rescue.paint({entries:sample.items,frame:shown,seats,enabled:completeArt()&&model.connection==='live'&&!model.concealed&&!model.phase?.expired,dark:model.dark||blackout.sample()?.dark===true});
    // The Blackout film in the scene (sheet 30): its darkness while the scene is lit, and no markers.
-   if(view)paintNight(shown,presses,view.input.lighting==='lit',false);
+   if(view){
+    paintNight(shown,presses,view.input.lighting==='lit'&&!view.sceneFrame.view,false);
+    paintRoomFlicker(view.input,view.sceneFrame);
+   }
    for(const room of shown.rooms){const parent=holder._boardV2Paint?.rooms.get(room.room);if(!parent)continue;
     for(const slot of presses(room.room,model.playerCount,room.panel).filter(s=>['A1','A2','B1','B2'].includes(s.id))){let mark=parent.querySelector(`[data-library-station="${slot.id}"]`);if(!mark){mark=el('span',null,'planet-window-station');mark.dataset.libraryStation=slot.id;mark.setAttribute('aria-hidden','true');parent.append(mark);}mark.hidden=model.dark;putBox(mark,{left:slot.left+slot.side*.25,top:slot.top+slot.side*.7,width:slot.side*.5,height:slot.side*.3});}
    }
@@ -600,6 +608,34 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   layer('--board-v2-motion-fx-impact-1',f.star.on?1:0,f.star.scale);layer(`--board-v2-motion-fx-shield-${Math.max(1,f.shield.frame)}`,f.shield.opacity,f.shield.scale);layer('--board-v2-motion-fx-block-ring',f.ring.opacity,f.ring.scale);layer(`--board-v2-motion-fx-block-particles-${Math.max(1,f.particles.frame)}`,f.particles.opacity);
   const label=el('strong','ATTACK BLOCKED'),width=Math.min(128,room.panel.width-4),height=32,place=labelBox({rect:{...rect,press:center},panel:room.panel,size:[width,height],caption:{left:0,top:0,width:room.panel.width,height:room.panel.cap}});putBox(label,{...place,width,height});label.style.opacity=String(f.label.opacity);label.style.transform=`scale(${f.label.scale})`;group.append(label);
   for(const node of holder._boardV2Paint.actors.get(effect.subjectId)?.querySelectorAll('.bv2-figure')??[])node.style.translate=`${f.brace[0]}px ${f.brace[1]}px`;
+ }
+ // The two pre-cut dips and the fade back share the film's opacity. Paint its dark
+ // picture from the same authorized camera as the lit one, including the actual windows.
+ function paintRoomFlicker(input,framed){
+  const opacity=blackout.sample()?.film.darkness??0;
+  if(!framed.view||opacity<=0||input.lighting!=='lit'||input.status!=='live'||scene.element.hasAttribute('data-unavailable')){
+   clearPaintedNight();return;
+  }
+  const key=JSON.stringify([input.room,framed.view,framed.k,framed.tx,framed.ty,input.size.width,input.size.height]);
+  if(paintedNight?.key!==key){
+   clearPaintedNight();
+   const layer=el('div',null,'bv2-night-layer');
+   layer.dataset.paintedNight=framed.view;layer.setAttribute('aria-hidden','true');layer.style.inset='0';
+   scene.films.append(layer);
+   const view=paintedView(input.room,input.roomArt,framed.view);
+   const {skies}=mountPainted(document,layer,{room:input.room,view,frame:framed,size:input.size,dark:true,id:'planet-painted-night-'+(++paintedNightSequence)});
+   const litSkies=[...scene.element.querySelectorAll('.ms-rs-layers .ms-rs-sky')];
+   for(const sky of skies){
+    const sameOpening=litSkies.find(n=>n.dataset.opening===sky.parentElement.dataset.opening);
+    const lit=sameOpening?.getAnimations?.({subtree:true})[0];
+    for(const animation of sky.getAnimations?.({subtree:true})??[]){
+     if(lit?.currentTime!=null)animation.currentTime=lit.currentTime;
+     if(lit?.playState!=='running')animation.pause();
+    }
+   }
+   paintedNight={key,layer};
+  }
+  paintedNight.layer.style.opacity=String(opacity);
  }
  // The Blackout film (S1): the rooms' darkness and the position markers. In the room scene (sheet 30) only
  // the darkness is drawn, and only while the scene is lit (the flicker, the lights' return): in the dark the
