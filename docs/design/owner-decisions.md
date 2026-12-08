@@ -99,6 +99,50 @@ The owner's messages and answers that shaped the approved version, word for word
   3. The Lead checks the candidate in the game before the owner's human test.
   4. Integration deploys it to staging.
 
+**The departures from the Food sheets, for the phone visual gate.** AGENTS.md asks for these records. The Food Task's sheet is the approved package's page, `design/food-supply/phone.html`, and its states are the 84 cases of `docs/frontend/food-supply-comparison-map.json`. Designer's builder found the departures by drawing main's Food component and its next version (#408) at every case's own time. 39 cases change and 45 draw as before, including every case before and after the Task. The ids are the ones the next version's `sources.json` uses. The Lead checks this list against that pull request's captures.
+
+| Id | Cases | The departure |
+| --- | --- | --- |
+| `food-no-warnings` | food-winch-01, -02, -09, -10 and -11; food-states-03 and -15; food-large-01, -02 and -15 | The Winch's swing meter under the hint goes. Nothing else changes. |
+| | food-winch-03 and -16 | Holding's second line, "Keep holding: it breaks", goes, and so does the meter. |
+| | food-winch-04 and -05 | The hint "The panel is moving to your cab." or "The panel is over your cab." becomes "Keep holding. Cleo moves it.". Holding has no second line. The picture has no cab lamp, no sign at 7 and no drop line. No meter. |
+| | food-winch-06; food-large-03 | "Don't let go: it falls on Cleo." becomes "Let go over the platform.". Holding is no longer striped, and "Let go: falls on Cleo" goes. No console lamp, no drop line and no meter. |
+| | food-winch-07 | "Keep holding: wait for the swing." becomes "Let go over the platform.". Holding's second line goes. No drop line and no meter. |
+| | food-winch-08 | "Let go now: over the platform." becomes "Let go over the platform.". Holding is no longer lit, and "Let go now: it lands" goes. No drop line and no meter. |
+| | food-states-04 | "Keep holding: wait for the swing." becomes "Let go over the platform.", and "Let go: it lands" goes. No drop line and no meter. |
+| | food-large-07 and -11 | "The panel is over your cab." becomes "Cleo is offline. The Task goes on.". Holding has no second line. No cab lamp, no sign at 7, no drop line and no meter. |
+| | food-panel-03, -09 and -10 | No drop line. |
+| | food-panel-05 | "Too late for 6: LOCK may cut Hana." becomes "Lock it over the platform, at 6.". LOCK is no longer striped, and its second line "Moving on to Hana's cab" becomes "Leaving 6". No cab lamp, no sign at 7 and no drop line. |
+| | food-panel-06; food-large-04 and -12 | "LOCK here cuts Hana." becomes "Lock it over the platform, at 6.". LOCK is no longer striped, and "At 7: Hana's cab" becomes "At 7". No cab lamp, no sign at 7 and no drop line. |
+| | food-panel-07 | "The crate is over you." becomes "Locked at 5. Release and try again.". No console lamp and no drop line. |
+| | food-panel-08 | "The crate is over you." becomes "Locked. Hana lets go over it.". No console lamp and no drop line. |
+| | food-panel-18 | "The crate is over you." becomes "Lock it over the platform, at 6.". No console lamp and no drop line. |
+| `food-crash-at-7` | food-panel-01; food-flow-08 | The briefing's "LOCK at 7 cuts Hana." becomes "LOCK at 7 crushes Hana.". |
+| | food-states-14 | How-to's "At 7 it cuts the Winch's cab." says "crushes" for "cuts". |
+| | food-winch-14 | The blade stops on the cab's roof, with no gash. The glass cracks up from where the crate hit, and the burst and "CRASH!" (for "CHOP!") are where it hit. The end card says "The crate crashed into your cab." ("The hook crashed into your cab." when the hook is empty), not "The panel's blade came down into your cab.". |
+| | food-panel-10 | After a catch, the crate swings against the cab's buffer, with impact lines and "CLANK!". |
+| | food-panel-14 | The empty hook swings back from the cab glass, the blade is on the roof, and the cracks start where the hook hit. |
+| | food-panel-16 and -17; food-large-08 | Long after the kill: the blade is on the roof, with no gash, and the cracks run up from where the load hit. |
+| `food-room-3d` | None | The optional 3D room that the component mounts behind its controls. Nothing changes unless the app gives the component the room's factory. |
+
+`food-no-warnings` takes 9 of the 44 sentences out of the hint line in `design/food-supply/hints.mjs`, and adds one, "Let go over the platform.". The nine:
+- "LOCK here cuts ${partner}."
+- "Too late for 6: LOCK may cut ${partner}."
+- "The panel is over your cab."
+- "The panel is moving to your cab."
+- "Don't let go: it falls on ${partner}."
+- "The crate is over you."
+- "Locked over you. Release it."
+- "Let go now: over the platform."
+- "Keep holding: wait for the swing."
+
+For all three ids:
+- **The reasons:** the owner's choices above. With no warnings, a kill can be a real mistake or done on purpose. The LOCK at 7 crushes Hana with the box, as the owner asked. The 3D room is the approved test.
+- **The owner's approval:** for `food-no-warnings`, the answer of about 14:04 UTC on 7 December ("Timing"). For `food-crash-at-7`, the message of about 10:54 UTC on 7 December. For all three, the approval of about 11:46 UTC on 8 December, sent again at about 12:34 UTC.
+- **Designer's agreement:** "Timing" was the Lead's recommendation, and the Lead accepted the test's twentieth version before the owner tested it.
+- **The scope:** the Food Task's two phones, in the Food component's next version and the 3D room (#408). The game's frozen Food port draws as before until Integration adopts them.
+- **The date:** 7 and 8 December 2026.
+
 **What stays as it is:**
 - Integration owns merge, release and the staging deploy, and Backend owns the rules.
 - Music stays out of scope.
