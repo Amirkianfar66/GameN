@@ -443,6 +443,13 @@ For the Lead. Nothing here changes the agreed interface:
 
 ## Checks run on this version
 
+**0.3.1 (8 December 2026):** #336's head `4fccd5dc` (0.2.7, kit 0.9.1, shell 0.3.9) merged into 0.3.0's `654c960c` as `a11c3eaf`, and recorded on it, with the source clean (`review/check.json`: `sourceCommit` `a11c3eaf`, `sourceClean` true):
+- **`node design/tools/actions-check.mjs`:** 127 of 127 captures, probe 18 of 18, agreement 31 of 31, under the production headers (SHA-256 `424e5dec…`).
+- **Against 0.3.0's record (`654c960c`):** every recorded field of the 127 captures is the same, and so are the agreement's 31 frames. The probe differs only in the sentence: a tile refused while reconnecting (`refused`), and the check's Register, "Outcome unknown"'s two buttons and Pass's Pass (`footer`), now say "Controls return when you are back online", where 0.3.0's said "Controls return when the match is current".
+  - **The pictures:** the bottom bar draws no tiles behind its icons (shell 0.3.9), and in `stale` and `move-stale` the banner's line under "Connection lost" is the kit's sentence. Otherwise they change only inside the room's picture (the crew's idle motion, behind the glass) and in the sending spinner's angle, as between earlier records. `concealed` is byte for byte the same at both sizes.
+- **Against 0.2.7's record (`23d765ce`):** the five Food Task states at both sizes are new. The other 117 captures have every recorded field the same, but for 0.3.0's `food` field and the bundle's name and column in the known Zod report; 13 are byte for byte the same. The probe's 17 checks are the same, with 0.3.0's `food` added, and so are the agreement's 31 frames.
+- **`packages/design-tokens/test/actions.test.mjs`:** 11 of 11 on the record, with 0.3.0's Food Task test and 0.2.7's sentence held to the kit's `RECONNECTING_REASON`.
+
 **0.3.0 (6 December 2026),** on the staged `c2e6d415`: committed as `c42df972` and recorded on it, with the source clean (`review/check.json`: `sourceCommit` `c42df972`, `sourceClean` true):
 - **`node design/tools/actions-check.mjs`:** 127 of 127 captures, probe 18 of 18, agreement 31 of 31, under the production headers (SHA-256 `424e5dec…`).
 - **`packages/design-tokens/test/actions.test.mjs`:** 11 of 11 on the record. Before it, 10 of 11, the eleventh being the record's clean-source check; with that one assertion lifted once, 11 of 11.
