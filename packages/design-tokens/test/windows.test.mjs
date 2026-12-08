@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   DRAWING_BOX, DRAWING_LIMITS, INKS, PEN_WIDTH, WINDOWS_DEFAULTS, WINDOWS_SHEET_ID, WINDOWS_VERSION, WINDOWS_WORDS, checkStrokes, nextWindowsInput, windowsSheet,
 } from '../../../design/phone-ui/components/windows/windows.mjs';
+import { RECONNECTING_REASON } from '../../../design/phone-ui/components/kit/kit.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const COMPONENT = 'design/phone-ui/components/windows';
@@ -236,7 +237,7 @@ test('the check\'s record: every capture, probe check and agreement case passed 
     assert.equal(c.openTab, 'panels', `${key}: the Panels tab open`);
   }
   for (const size of ['390x844', '430x932']) {
-    assert.equal(record.captures[`${size}/stale`].showWaits, 'Controls return when the match is current', `${size}: reconnecting, Show waits with the banner's words`);
+    assert.equal(record.captures[`${size}/stale`].showWaits, RECONNECTING_REASON, `${size}: reconnecting, Show waits with the banner's words`);
     assert.ok(record.captures[`${size}/keyboard`].pen && !record.captures[`${size}/draw`].pen, `${size}: the pen's mark only while the keyboard draws`);
   }
   assert.deepEqual(Object.keys(record.probe).sort(), ['device-reduced', 'full']);

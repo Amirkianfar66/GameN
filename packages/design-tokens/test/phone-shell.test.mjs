@@ -130,7 +130,11 @@ test('its words are the pack\'s: the hero, the tabs, the bar and the two banners
   }
   for (const words of ['Show the whole board', 'Show my room', 'Your turn', 'Private talk', 'Match status', 'Settings', "'Promises'"]) assert.ok(ui.includes(words), words);
   const game = read('design/phone-ui/prototype/screens-game.mjs');
-  for (const words of [RECONNECTING.title, RECONNECTING.sub, `'${RECONNECTING.action}'`]) assert.ok(game.includes(words), `sheet 45: ${words}`);
+  for (const words of [RECONNECTING.title, `'${RECONNECTING.action}'`]) assert.ok(game.includes(words), `sheet 45: ${words}`);
+  // 0.3.9: the banner's line is the owner's of 29 November 2026, not sheet 45's. The pack stays frozen and still draws
+  // its own line, so the departure is exactly this one sentence.
+  assert.ok(game.includes('Controls return when the match is current'), 'sheet 45 as drawn keeps its line');
+  assert.equal(RECONNECTING.sub, 'Controls return when you are back online');
   // An eliminated player's banner (0.2.8): sheet 44's Eliminated frame, with the pack's eliminated icon and no action.
   assert.ok(read('design/phone-ui/prototype/screens-more.mjs').includes(`banner({ icon: 'eliminated', title: '${OUT.title}', sub: '${OUT.sub}' })`), 'sheet 44: the eliminated player\'s banner');
   assert.deepEqual(BANNER_KINDS, ['reconnecting', 'out']);
@@ -140,7 +144,7 @@ test('its words are the pack\'s: the hero, the tabs, the bar and the two banners
   assert.deepEqual(GAME_TABS, ['switch', 'actions', 'hero', 'panels', 'card'], 'the owner\'s tab order: Card last');
   assert.match(read('design/phone-ui/prototype/ui.mjs'), /tab\('card', 'card', 'Card'\),\s*tab\('panels', 'panels', 'Panels'\)/, 'the pack draws Card before Panels');
   assert.deepEqual(TALK_BUTTONS, ['promises', 'my-card']);
-  assert.equal(PHONE_SHELL_VERSION, 'phone-shell-0.3.6');
+  assert.equal(PHONE_SHELL_VERSION, 'phone-shell-0.3.9');
   assert.ok(TOAST_MS > 0);
 });
 
@@ -284,10 +288,11 @@ test('the check\'s record: every capture, probe check and agreement case passed 
     if (!c.order.length) { assert.deepEqual(c.tiles, [], `${key}: no tabs, no tile`); continue; }
     assert.deepEqual(c.tiles.map(t => t.tab), ['switch', 'actions', 'panels', 'card'], `${key}: the four tabs`);
     for (const t of c.tiles) {
-      assert.deepEqual(t.box, [32, 32], `${key} ${t.tab}: a picture in the portrait's box`);
+      // 0.3.8: a painted drawing with no ground is 38 px; the portrait keeps its 32 px box.
+      assert.deepEqual(t.box, t.tile ? [38, 38] : [32, 32], `${key} ${t.tab}: a 38 px drawing, or the portrait in its 32 px box`);
       if (t.tab !== 'card') assert.ok(t.tile && t.drawn && /^(board|room|actions|panels):tile$/.test(t.form), `${key} ${t.tab}: a painted tile`);
       else assert.equal(t.tile, !c.card.picture, `${key}: the Card tab draws the portrait or the card's tile, never both and never neither`);
-      if (t.tile) assert.equal(t.ring, c.open === t.tab, `${key} ${t.tab}: the ring lies over the open tab's tile and no other`);
+      if (t.tile) assert.equal(t.ring, c.open === t.tab, `${key} ${t.tab}: the amber glow, with no ring, is on the open tab's drawing and no other (0.3.8)`);
     }
     assert.match(c.heroIcon, /^(pass|vote):painted$/, `${key}: the round button's icon is painted`);
     assert.equal(c.heroGrey, c.heroOff, `${key}: grey only while the round button is unavailable`);
@@ -295,7 +300,7 @@ test('the check\'s record: every capture, probe check and agreement case passed 
   for (const size of ['390x844', '430x932']) {
     const dark = record.captures[`${size}/dark`], out = record.captures[`${size}/out`];
     assert.ok(!dark.card.picture && dark.tiles.every(t => t.tile), `${size}: in the dark no portrait, four tiles`);
-    assert.ok(out.tiles.find(t => t.tab === 'actions').faded && !out.tiles.find(t => t.tab === 'panels').faded, `${size}: eliminated, the Actions tile faded with its tab`);
+    assert.ok(out.tiles.find(t => t.tab === 'actions').faded && !out.tiles.find(t => t.tab === 'panels').faded, `${size}: eliminated, the Actions drawing greyed (0.3.8)`);
   }
   // 0.2.9: while reconnecting, the target bar 8 px under the banner with its Cancel in reach; at 200 %, Cancel under
   // the bar's words, the bar inside the phone and the chip's label whole.
@@ -372,15 +377,17 @@ test('the check\'s record: every capture, probe check and agreement case passed 
   // 0.3.2: the tiles' own check, with what it saw.
   const tiles = record.probe.full.checks.find(c => c.id.startsWith('tiles:')).detail;
   for (const key of ['switch', 'actions', 'panels']) {
-    assert.ok(tiles.rest[key].tile && tiles.rest[key].frame, `${key}: a tile in the portrait's own frame`);
-    assert.deepEqual([tiles.rest[key].box, tiles.rest[key].top], [tiles.restPortrait.box, tiles.restPortrait.top], `${key}: the portrait's box and level`);
-    assert.equal(tiles.rest[key].ground, '#F19E5A,#EE8B3A,#82522F', `${key}: the one ground`);
+    // 0.3.8: the drawing alone, with no frame, clip or ground; 38 px, its middle level with the 32 px portrait's.
+    assert.ok(tiles.rest[key].tile && !tiles.rest[key].frame && tiles.rest[key].clips === 0 && tiles.rest[key].lines, `${key}: a painted line drawing, no frame`);
+    assert.deepEqual([tiles.rest[key].box, tiles.rest[key].mid], [[38, 38], tiles.restPortrait.mid], `${key}: 38 px, level with the portrait by its middle`);
+    assert.equal(tiles.rest[key].ground, '', `${key}: no ground`);
     assert.equal(tiles.rest[key].ring, null, `${key}: no ring at rest`);
   }
-  assert.deepEqual([tiles.openActions.actions.ring, tiles.openActions.panels.ring, tiles.openPanels.panels.ring, tiles.openPanels.actions.ring], [tiles.accent, null, tiles.accent, null], 'the ring follows the open tab');
+  assert.deepEqual([tiles.openActions.actions.ring, tiles.openActions.panels.ring, tiles.openPanels.panels.ring, tiles.openPanels.actions.ring], [null, null, null, null], 'no ring on any tab (0.3.8)');
+  assert.ok(/drop-shadow/.test(tiles.openActions.actions.glow) && tiles.openActions.panels.glow === 'none' && /drop-shadow/.test(tiles.openPanels.panels.glow) && tiles.openPanels.actions.glow === 'none', 'the amber glow follows the open tab');
   assert.ok(tiles.sameForAnotherViewer && tiles.sameWithNoPerson, 'a tile is the same drawing for another viewer and with no person given');
   assert.deepEqual([tiles.dark.portraits, tiles.dark.card.form], [0, 'card:tile'], 'with no person (the Blackout\'s dark): no portrait, the card\'s tile');
-  assert.equal(tiles.off.opacity, '0.38', 'an unavailable tab at the pack\'s 38 %');
+  assert.equal(tiles.off.opacity, '1', 'an unavailable tab is not faded whole (0.3.8): its drawing is greyed and its label dimmed');
   assert.deepEqual([tiles.heroReady.form, tiles.heroOff.filter, tiles.heroVote.form], ['pass:painted', 'grayscale(1)', 'vote:painted'], 'the round button\'s icon painted, grey when unavailable');
   assert.deepEqual([tiles.concealed, tiles.talk.tiles, tiles.talk.line], [0, 0, 2], 'concealed, nothing; the private talk keeps its line icons');
   // 0.3.3, the Lead Designer's three proposals, approved by the owner on 18 November 2026.
@@ -470,4 +477,36 @@ test('the check\'s record: every capture, probe check and agreement case passed 
   // Its docked sheet too (0.2.5): the head with Back, the title and its line, Close, and the footer's buttons and kinds.
   for (const id of ['sheet-code', 'sheet-abort', 'large-sheet-code']) assert.ok(record.agree.checks.some(c => c.id.startsWith(`agree: ${id}`) && c.ok), `agreement case ${id}`);
   assert.deepEqual(record.agree.problems, [], 'agreement: no page problem');
+});
+
+// 0.3.7: the follow-up to #320. At 390 and 402 px wide the reconnecting banner's line ended "… the match is / current".
+test('a banner\'s words are balanced over their lines, so no word is left alone (0.3.7)', () => {
+  const css = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.css'), 'utf8');
+  assert.match(css, /\.ms-phone-shell \.ms-ps-banner \.ms-ps-text > :is\(b, span\) \{ text-wrap: balance; \}/);
+  // The record's probe measures it in a browser: six cases, and in none does the last line hold one word alone.
+  const record = JSON.parse(readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/review/check.json'), 'utf8'));
+  const runs = Object.values(record.probe ?? {}).filter(run => Array.isArray(run?.checks));
+  const found = runs.flatMap(run => run.checks).filter(c => c.id.startsWith('bannerwrap:'));
+  assert.ok(found.length >= 1, 'the probe has the bannerwrap check');
+  for (const c of found) {
+    assert.ok(c.ok, 'bannerwrap passed');
+    assert.deepEqual(c.detail.cases.map(x => `${x.phone}@${x.text}`), ['390x844@100', '390x844@200', '402x742@100', '402x742@200', '430x932@100', '430x932@200']);
+    for (const x of c.detail.cases) assert.ok(x.lines.length === 1 || x.lines.at(-1).split(' ').length >= 2, `${x.phone} at ${x.text} %: ${x.lines.join(' / ')}`);
+  }
+  const source = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.mjs'), 'utf8');
+  // 0.3.9: the line is the kit's one sentence; the display has its own, and no Retry.
+  assert.match(source, /RECONNECTING = Object\.freeze\(\{ title: 'Connection lost', sub: RECONNECTING_REASON, action: 'Retry' \}\)/);
+  assert.match(source, /RECONNECTING_DISPLAY = Object\.freeze\(\{ title: 'Connection lost', sub: 'Updates when the connection is back', action: null \}\)/);
+});
+
+// 0.3.8: the owner, 29 November 2026, "Without tiles background".
+test('the bottom bar\'s icons are painted with no ground; open glows, not now is greyed with a readable label (0.3.8)', () => {
+  const css = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.css'), 'utf8');
+  const source = readFileSync(join(REPO, 'design/phone-ui/components/phone-shell/phone-shell.mjs'), 'utf8');
+  assert.match(source, /node\.append\(painted\(iconPaintedSvg\(name, \{ className: 'ms-ps-tile', open: true \}\)\)\);/);
+  assert.doesNotMatch(source, /iconTileSvg/, 'no tile is drawn in the bar');
+  assert.match(css, /\.ms-ps-tab-pt\[data-tile\] \{ width: 38px; height: 38px; margin: -9px 0 -3px; border-radius: 0; \}/);
+  assert.match(css, /\.ms-ps-tab\[aria-expanded="true"\] \.ms-ps-tab-pt\[data-tile\] > svg \{ filter: drop-shadow\(0 0 3px var\(--ms-ps-accent\)\); \}/);
+  assert.match(css, /\.ms-ps-tab\[data-off\] \.ms-ps-tab-pt\[data-tile\] > svg \{ filter: grayscale\(1\) brightness\(1\.25\); opacity: 0\.85; \}/);
+  assert.match(css, /> :not\(:has\(\.ms-ps-tab-pt\)\):not\(\.ms-ps-tab-pt\) \{ opacity: 0\.75; \}/, 'the dimmed label stands above 4.5 : 1');
 });

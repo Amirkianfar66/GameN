@@ -22,10 +22,10 @@
 // controls off and the pack's "Not available now" (T3), never "You can't vote", which stays for a seat outside the
 // ballot's voters (`mode: 'cannot'`).
 
-import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
+import { RECONNECTING_REASON, createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 import { RESULT_ART } from '../../../../apps/game/hosted/scene-drawing/phone-kit-art.mjs';
 
-export const VOTE_VERSION = 'vote-0.1.1';
+export const VOTE_VERSION = 'vote-0.1.2';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const KINDS = Object.freeze(['jail', 'captain']);
 const MODES = Object.freeze(['open', 'closed', 'cannot']);
@@ -50,7 +50,8 @@ export const VOTE_WORDS = Object.freeze({
   result: Object.freeze({ jail: 'Jail vote · result', captain: 'Election · result', short: 'Vote result' }),
   resultName: Object.freeze({ jail: 'Jail vote result', captain: 'Captain election result' }), resultRoster: 'Result',
   ballotsPrivate: 'Ballots stay private', round: n => `Round ${n}`,
-  stale: 'Controls return when the match is current',
+  // While reconnecting, the kit's one sentence, the banner's own (the owner, 29 November 2026; 0.1.2).
+  stale: RECONNECTING_REASON,
 });
 
 /** Each outcome's head: its tone, its picture (RESULT_ART), its stamp and its stamp's tone. */

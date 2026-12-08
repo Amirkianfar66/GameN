@@ -22,9 +22,9 @@
 // key's own value is a public player number, the same on every phone: onPick reports a tapped key's seat, and
 // onFocusReturn the key that had the focus by its number, as the control policy reports every control.
 
-import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
+import { RECONNECTING_REASON, createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 
-export const HOSPITAL_PANEL_VERSION = 'hospital-panel-0.1.0';
+export const HOSPITAL_PANEL_VERSION = 'hospital-panel-0.1.1';
 /**
  * The pack's words (screens-more.mjs panel(), sheets 23 and 43), and the undrawn records' (the Lead's Q4, 16
  * November): they state the record and nothing else, never a reason, the pool or the Doctor.
@@ -37,7 +37,8 @@ export const PANEL_WORDS = Object.freeze({
   treated: 'TREATED', treatedLine: 'You were treated',
   noEffect: 'NO EFFECT', noEffectLine: 'Your request had no effect',
   discarded: 'DISCARDED', discardedLine: 'Your request was discarded',
-  stale: 'Controls return when the match is current',
+  // While reconnecting, the kit's one sentence, the banner's own (the owner, 29 November 2026).
+  stale: RECONNECTING_REASON,
 });
 /**
  * What the status part shows: the record's status (abilities.panelRequest.status), 'spent' for an attempt used
