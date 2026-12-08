@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   PROMISES_DEFAULTS, PROMISES_SHEET_ID, PROMISES_VERSION, PROMISE_KINDS, PROMISE_STATUSES, PROMISE_WORDS, nextPromisesInput, promisesSheet,
 } from '../../../design/phone-ui/components/promises/promises.mjs';
+import { RECONNECTING_REASON } from '../../../design/phone-ui/components/kit/kit.mjs';
 import { PlanetPromiseKindSchema, PlanetPromiseStatusSchema } from '../../contracts/dist/index.js';
 
 const REPO = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
@@ -212,7 +213,7 @@ test('the check\'s record: every capture, probe check and agreement case passed 
       const c = record.captures[`${size}/${state}`];
       assert.ok(c.error === words && c.errorRole === 'alert' && c.errorLast && c.errorWhole, `${size}: ${state}, Frontend's words whole in view, last in the body`);
     }
-    assert.equal(record.captures[`${size}/stale`].offerWaits, 'Controls return when the match is current', `${size}: reconnecting, Offer waits with the banner's words`);
+    assert.equal(record.captures[`${size}/stale`].offerWaits, RECONNECTING_REASON, `${size}: reconnecting, Offer waits with the banner's words`);
   }
   assert.deepEqual(Object.keys(record.probe).sort(), ['device-reduced', 'full']);
   for (const [mode, run] of Object.entries(record.probe)) {

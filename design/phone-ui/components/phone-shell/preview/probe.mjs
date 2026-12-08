@@ -888,7 +888,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
           hidden: p?.getAttribute('aria-hidden') ?? null, icon: tab().querySelector('.ms-ps-tab-icon').dataset.icon.split(':')[0], drawnIcon: !!tab().querySelector('svg'),
           tile: !!tab().querySelector('.ms-ps-tab-pt[data-tile] > svg'),
           // The picture's foot is an icon's foot, it stays inside the bar, and the bar keeps the height it has without it.
-          labelLevel: Math.abs(lb.top - other.top), pictureLevel: r ? Math.abs(r.bottom - icon.bottom) : null, insideBar: r ? r.top >= bar.top : null, barHeight: bar.height,
+          labelLevel: Math.abs(lb.top - other.top), pictureLevel: r ? Math.abs((r.top + r.bottom) / 2 - (icon.top + icon.bottom) / 2) : null, /* 0.3.8: by their middles, a 32 px portrait beside 38 px drawings */ insideBar: r ? r.top >= bar.top : null, barHeight: bar.height,
           inside: lb.right <= s.root.getBoundingClientRect().right + 0.5 && lb.left >= s.root.getBoundingClientRect().left - 0.5,
           whole: label.scrollWidth <= label.clientWidth + 1, name: tab().getAttribute('aria-label'), words: label.textContent, expanded: tab().getAttribute('aria-expanded') };
       };
@@ -965,7 +965,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         order, rest, open, tapped, off, none, absent, unknown, noneOpen, sized, hud, concealed, shownAgain, givenAgain, newViewer, talk };
     });
 
-    await check('tiles: every game tab\'s icon is a painted tile in the portrait\'s frame and 32 px box, at the portrait\'s place, the same for every viewer; only the open tab has the amber ring and label; an unavailable tab fades to 38 %; the round button\'s icon is painted, grey when unavailable; with no person given the bar draws no portrait and the same tiles; the private talk keeps its line icons', async () => {
+    await check('tiles: every game tab\'s icon is the family\'s line drawing painted with no ground (0.3.8), 38 px, centred where the portrait is, the same for every viewer; only the open tab has the amber glow and label, and no ring; an unavailable tab is greyed with its label dimmed, not faded whole; the round button\'s icon is painted, grey when unavailable; with no person given the bar draws no portrait and the same tiles; the private talk keeps its line icons', async () => {
       const me = person(SELF);
       const game = (extra = {}) => ({ ...own().tabs, me, ...extra });
       const s = mount({ ...own(), tabs: game() });
@@ -980,7 +980,10 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         const after = pt ? getComputedStyle(pt, '::after') : null, label = t.querySelector('.ms-ps-tab-label');
         return { form: holder.dataset.icon, tile: !!pt?.hasAttribute('data-tile'), drawn: !!svg, hidden: pt?.getAttribute('aria-hidden') ?? null, box: r ? [r.width, r.height] : null, top: r ? r.top : null,
           viewBox: svg?.getAttribute('viewBox') ?? null, frame: svg?.querySelector('clipPath path')?.getAttribute('d') === TILE_FRAME_PATH,
-          ground: [...(svg?.querySelectorAll('radialGradient stop') ?? [])].map(n => n.getAttribute('stop-color')).join(),
+          ground: [...(svg?.querySelectorAll('radialGradient stop') ?? [])].map(n => n.getAttribute('stop-color')).join(), clips: svg?.querySelectorAll('clipPath').length ?? 0,
+          // 0.3.8: nothing is filled but a dot, so no icon is a plate; the open tab's glow and the unavailable tab's grey are the drawing's own filter.
+          lines: [...(svg?.querySelectorAll('path') ?? [])].every(n => n.getAttribute('fill') === 'none'), filter: svg ? getComputedStyle(svg).filter : null, paintOpacity: svg ? getComputedStyle(svg).opacity : null,
+          shadow: pt ? getComputedStyle(pt).boxShadow : null, mid: r ? r.top + r.height / 2 : null, labelOpacity: getComputedStyle(label).opacity,
           // The ring: none, or the colour of the inset shadow laid over the tile.
           ring: after && after.boxShadow !== 'none' ? /rgba?\([^)]+\)/.exec(after.boxShadow)?.[0] ?? 'other' : null,
           opacity: getComputedStyle(t).opacity, ink: getComputedStyle(label).color, words: label.textContent, line: !!t.querySelector('.ms-ps-ic'), drawing: svg ? drawing(svg) : null };
@@ -988,7 +991,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
       const KEYS = ['switch', 'actions', 'panels'];
       const all = () => Object.fromEntries(KEYS.map(key => [key, tile(key)]));
       const strip = t => ({ ...t, drawing: undefined });
-      const portrait = () => { const pt = tab('card').querySelector('.ms-ps-tab-pt:not([data-tile])'), r = pt?.getBoundingClientRect() ?? null; return r ? { box: [r.width, r.height], top: r.top } : null; };
+      const portrait = () => { const pt = tab('card').querySelector('.ms-ps-tab-pt:not([data-tile])'), r = pt?.getBoundingClientRect() ?? null; return r ? { box: [r.width, r.height], top: r.top, mid: r.top + r.height / 2 } : null; };
       const rest = all(), restPortrait = portrait();
       // Every drawing carries its own ids: none leans on another's gradient or clip.
       const ids = s.qa('.ms-ps-tabs svg [id]').map(n => n.id);
@@ -1023,16 +1026,15 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
       s.shell.update({ status: 'live', tabs: { variant: 'talk', me } });
       const talk = { tiles: s.qa('.ms-ps-tab-pt').length, buttons: s.qa('.ms-ps-talk button').length, line: s.qa('.ms-ps-talk .ms-k-btn-icon svg').length };
       s.shell.dispose();
-      const GROUND = '#F19E5A,#EE8B3A,#82522F';
-      const isTile = (t, icon) => t.tile && t.drawn && t.form === `${icon}:tile` && t.hidden === 'true' && t.box.join() === '32,32' && t.viewBox === '-64 -64 128 128' && t.frame && t.ground === GROUND && !t.line;
+      const isTile = (t, icon) => t.tile && t.drawn && t.form === `${icon}:tile` && t.hidden === 'true' && t.box.join() === '38,38' && t.viewBox === '-1.5 -1.5 27 27' && !t.frame && t.clips === 0 && t.ground === '' && t.lines && t.shadow === 'none' && !t.line;
       const same = (a, b) => KEYS.every(key => a[key].drawing === b[key].drawing);
       return { ok: isTile(rest.switch, 'board') && isTile(rest.actions, 'actions') && isTile(rest.panels, 'panels')
-        && restPortrait !== null && KEYS.every(key => Math.abs(rest[key].top - restPortrait.top) < 0.5 && rest[key].box.join() === restPortrait.box.join())
-        && KEYS.every(key => rest[key].ring === null && rest[key].opacity === '1' && rest[key].ink !== accent)
-        && new Set(ids).size === ids.length && ids.length >= 9
-        && openActions.actions.ring === accent && openActions.actions.ink === accent && openActions.switch.ring === null && openActions.panels.ring === null && openActions.panels.ink !== accent
-        && openPanels.panels.ring === accent && openPanels.panels.ink === accent && openPanels.actions.ring === null && same(rest, openActions) && same(rest, openPanels)
-        && off.opacity === '0.38' && isTile(off, 'actions') && off.ring === null
+        && restPortrait !== null && restPortrait.box.join() === '32,32' && KEYS.every(key => Math.abs(rest[key].mid - restPortrait.mid) < 0.5)
+        && KEYS.every(key => rest[key].ring === null && rest[key].opacity === '1' && rest[key].ink !== accent && rest[key].filter === 'none' && rest[key].labelOpacity === '1')
+        && new Set(ids).size === ids.length && ids.length >= 3
+        && openActions.actions.ring === null && /drop-shadow/.test(openActions.actions.filter) && openActions.actions.ink === accent && openActions.switch.filter === 'none' && openActions.panels.filter === 'none' && openActions.panels.ink !== accent
+        && openPanels.panels.ring === null && /drop-shadow/.test(openPanels.panels.filter) && openPanels.panels.ink === accent && openPanels.actions.filter === 'none' && same(rest, openActions) && same(rest, openPanels)
+        && off.opacity === '1' && isTile(off, 'actions') && off.ring === null && /grayscale\(1\)/.test(off.filter) && off.paintOpacity === '0.85' && off.labelOpacity === '0.75'
         && isTile(room, 'room') && room.words === 'Room'
         && heroReady.form === 'pass:painted' && heroReady.painted && heroReady.box.join() === '29,29' && heroReady.filter === 'none' && !heroReady.off
         && heroOff.form === 'pass:painted' && heroOff.off && /grayscale/.test(heroOff.filter)
@@ -1041,8 +1043,8 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         && same(rest, dark.tiles) && dark.portraits === 0 && isTile(dark.card, 'card')
         && concealed === 0 && talk.tiles === 0 && talk.buttons === 2 && talk.line === 2,
         accent, rest: Object.fromEntries(KEYS.map(key => [key, strip(rest[key])])), restPortrait, ids: ids.length,
-        openActions: Object.fromEntries(KEYS.map(key => [key, { ring: openActions[key].ring, ink: openActions[key].ink }])),
-        openPanels: Object.fromEntries(KEYS.map(key => [key, { ring: openPanels[key].ring, ink: openPanels[key].ink }])),
+        openActions: Object.fromEntries(KEYS.map(key => [key, { ring: openActions[key].ring, glow: openActions[key].filter, ink: openActions[key].ink }])),
+        openPanels: Object.fromEntries(KEYS.map(key => [key, { ring: openPanels[key].ring, glow: openPanels[key].filter, ink: openPanels[key].ink }])),
         off: strip(off), room: strip(room), heroReady, heroOff, heroVote, sameForAnotherViewer: same(rest, other), sameWithNoPerson: same(rest, dark.tiles),
         dark: { portraits: dark.portraits, card: strip(dark.card) }, concealed, talk };
     });
@@ -1334,13 +1336,32 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
                 const atBreak = !!before && !!after && after.top > before.top + before.height / 2;
                 return { atBreak, marked: mark.hasAttribute('data-break'), hidden: mark.getBoundingClientRect().height === 0 };
               });
+              // 0.3.9: the sub's lines as drawn, word by word. A sub over two lines must not leave one word alone on the last.
+              const subLines = (() => {
+                if (!sub || sub.offsetWidth <= 1) return [];
+                const rows = new Map(), walker = document.createTreeWalker(sub, NodeFilter.SHOW_TEXT), range = document.createRange();
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  for (const found of node.textContent.matchAll(/\S+/g)) {
+                    range.setStart(node, found.index); range.setEnd(node, found.index + found[0].length);
+                    const r = range.getBoundingClientRect();
+                    if (r.width === 0 || r.height === 0 || found[0] === '·') continue;
+                    const top = Math.round(r.top);
+                    rows.set(top, [...(rows.get(top) ?? []), found[0]]);
+                  }
+                }
+                return [...rows.keys()].sort((x, y) => x - y).map(top => rows.get(top).join(' '));
+              })();
+              // A last line that is a whole piece between dots ("Officer block · Blackhole" breaking at its dot) is not a
+              // word left alone: the line broke where the bar's own separator gives way.
+              const pieces = sub ? sub.textContent.split('·').map(piece => piece.trim().replace(/\s+/g, ' ')) : [];
+              const alone = subLines.length > 1 && subLines.at(-1).split(' ').length < 2 && !pieces.includes(subLines.at(-1));
               const row = { phone: `${width} × ${height}`, text, bar: id, fit: fit || 'as it is', height: px(box.height), inner: px(inner / rem),
                 whole: !cut(name) && !cut(sub), inside: inside && holds && box.right <= phone.right + 0.5 && box.bottom <= phone.bottom,
                 stage: Math.abs(stage.top - box.bottom) <= 0.5,
                 pill: promises ? (pill.textContent === '' && Math.abs(pill.getBoundingClientRect().width - 36) <= 0.5 && /^Promises/.test(promises.getAttribute('aria-label') ?? '') && promises.getBoundingClientRect().width >= 44 && s.qa('.ms-ps-div, .ms-ps-pill-label').length === 0) : true,
                 clock: !mark || ring ? markDrawn === !!mark : markDrawn === (inner / rem > 25),
                 read: said && (!fit.includes('name2') || !sub || (sub.textContent.trim() !== '' && sub.offsetWidth <= 1)),
-                together, numbers, numberParts, dots: dots.every(d => d.atBreak === d.marked && d.marked === d.hidden), breaks: dots.filter(d => d.marked).length };
+                together, numbers, numberParts, dots: dots.every(d => d.atBreak === d.marked && d.marked === d.hidden), breaks: dots.filter(d => d.marked).length, subLines, alone };
               // Without the fit the same bar, where the fit changed it, cuts a word: the check sees a cut, and the fit was needed.
               if (fit) {
                 const height0 = s.root.style.getPropertyValue('--ms-ps-bar-h'), gone = s.qa('.ms-ps-dot[data-break]');
@@ -1352,7 +1373,7 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
                 for (const mark of gone) mark.setAttribute('data-break', '');
                 if (height0) s.root.style.setProperty('--ms-ps-bar-h', height0);
               }
-              row.ok = row.whole && row.inside && row.stage && row.pill && row.clock && row.read && row.together && row.numbers && row.dots && row.needed !== false;
+              row.ok = row.whole && row.inside && row.stage && row.pill && row.clock && row.read && row.together && row.numbers && row.dots && row.needed !== false && !row.alone;
               results.push(row);
               if (!row.ok) failures.push(row);
             } finally { s.shell.dispose(); }
@@ -1368,7 +1389,9 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         fits: { 'as it is': count('as it is'), name2: count('name2'), sub2: count('sub2'), stack: count('stack') },
         tallest: { phone: tallest.phone, text: tallest.text, bar: tallest.bar, height: tallest.height, fit: tallest.fit },
         breaks: results.filter(r => r.breaks > 0).length,
-        grown: results.filter(r => r.fit !== 'as it is').map(r => `${r.phone} at ${r.text}% · ${r.bar} · ${r.fit} · ${r.height} px`), failures };
+        grown: results.filter(r => r.fit !== 'as it is').map(r => `${r.phone} at ${r.text}% · ${r.bar} · ${r.fit} · ${r.height} px`),
+        // 0.3.9: every sub drawn over two lines, as it broke.
+        twoLines: results.filter(r => r.subLines.length > 1).map(r => `${r.phone} at ${r.text}% · ${r.bar} · ${r.height} px · ${r.subLines.join(' / ')}`), failures };
     });
 
     await check('title: a sheet\'s title takes the focus by script, is not in the tab order, draws no ring and moves nothing; a sheet that goes with the focus on its title hands it back', async () => {
@@ -1406,6 +1429,55 @@ export async function runPhoneShellProbe({ sizes, versions, person }) {
         focused, before, after, inOrder, tabbable: tabbable.length, kept, replaced, onNext };
     });
 
+    await check('bannerwrap: a banner\'s words never leave one word alone on their last line, on 390, 402 and 430 px phones at the Standard and the Largest text (0.3.7)', async () => {
+      // The follow-up to #320: at 390 and 402 px the reconnecting line ended "… the match is / current". The words are
+      // whatever the shell's copy gives (sheet 45's today), so the same check holds new words if the owner chooses them.
+      const phones = [[390, 844], [402, 742], [430, 932]], texts = [100, 200];
+      const was = { width: frame.style.width, height: frame.style.height };
+      const linesOf = node => {
+        const words = node.textContent.trim().split(/\s+/), range = document.createRange(), text = node.firstChild, rows = new Map();
+        let at = 0;
+        for (const word of words) {
+          const i = node.textContent.indexOf(word, at);
+          range.setStart(text, i); range.setEnd(text, i + word.length);
+          const top = Math.round(range.getBoundingClientRect().top);
+          rows.set(top, [...(rows.get(top) ?? []), word]);
+          at = i + word.length;
+        }
+        return [...rows.keys()].sort((a, b) => a - b).map(top => rows.get(top).join(' '));
+      };
+      const cases = [];
+      try {
+        for (const [width, height] of phones) for (const text of texts) {
+          document.documentElement.style.fontSize = text === 100 ? '' : `${text}%`;
+          Object.assign(frame.style, { width: `${width}px`, height: `${height}px` });
+          const s = mount({ ...own(), status: 'stale', banner: { kind: 'reconnecting' } });
+          try {
+            await frames();
+            const sub = s.q('.ms-ps-banner .ms-ps-text > span'), banner = s.q('.ms-ps-banner').getBoundingClientRect(), phone = s.root.getBoundingClientRect();
+            cases.push({ phone: `${width}x${height}`, text, lines: linesOf(sub), inside: banner.left >= phone.left - 0.5 && banner.right <= phone.right + 0.5, height: Math.round(banner.height) });
+          } finally { s.shell.dispose(); }
+        }
+      } finally { document.documentElement.style.fontSize = ''; Object.assign(frame.style, was); }
+      // 0.3.9: the shared display's banner, words only: its own line, no Retry, and the same rule for its lines.
+      const display = [];
+      try {
+        for (const [width, height] of phones) for (const text of texts) {
+          document.documentElement.style.fontSize = text === 100 ? '' : `${text}%`;
+          Object.assign(frame.style, { width: `${width}px`, height: `${height}px` });
+          const s = mount({ ...own(), status: 'stale', surface: 'display', banner: { kind: 'reconnecting' } });
+          try {
+            await frames();
+            const sub = s.q('.ms-ps-banner .ms-ps-text > span');
+            display.push({ phone: `${width}x${height}`, text, words: sub.textContent, lines: linesOf(sub), buttons: s.qa('.ms-ps-banner button').length });
+          } finally { s.shell.dispose(); }
+        }
+      } finally { document.documentElement.style.fontSize = ''; Object.assign(frame.style, was); }
+      const last2 = c => c.lines.length === 1 || c.lines.at(-1).split(' ').length >= 2;
+      const ok = cases.length === 6 && cases.every(c => c.inside && c.lines.length >= 1 && last2(c))
+        && display.length === 6 && display.every(c => c.words === 'Updates when the connection is back' && c.buttons === 0 && last2(c));
+      return { ok, cases, display };
+    });
     await check('dispose: twice is safe; layout(), slot() and sheetBody are null; nothing is left and nothing fires', async () => {
       const s = mount({ ...own(), sheet: passSheet });
       const hero = s.q('.ms-ps-hero');

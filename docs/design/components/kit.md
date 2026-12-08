@@ -1,6 +1,6 @@
 # Component kit: the controls every Designer component shares
 
-**Version:** `component-kit-0.9.0` (not the #121 phone kit, `phone-kit-0.1.0`, which the hosted app stamps on its root). **Status (17 November 2026):** built, used by the phone shell (#265), and drawn beside the pinned pack in a browser, where every builder agrees with the pack's. It is not in the game yet: Integration admits its two files with the shell's graph, once for every component that uses it. It is not a release.
+**Version:** `component-kit-0.9.1` (0.9.1: `RECONNECTING_REASON`, "Controls return when you are back online", the one sentence a control refused while reconnecting gives and the phone shell's banner reads, the owner's words of 29 November 2026; the shell and every part read it from here and none keeps a copy; nothing else in the kit changes). Before it: `component-kit-0.9.0` (not the #121 phone kit, `phone-kit-0.1.0`, which the hosted app stamps on its root). **Status (17 November 2026):** built, used by the phone shell (#265), and drawn beside the pinned pack in a browser, where every builder agrees with the pack's. It is not in the game yet: Integration admits its two files with the shell's graph, once for every component that uses it. It is not a release.
 
 **What it is:** one look and one behaviour for the controls in every Designer component: the shell, and the screens the Designer team builds next (the role card and Ready, the ballot and results, the sheets' contents, the lobby).
 - It follows the owner's decisions of 14 and 15 November 2026 ([ownership](../../architecture/visual-component-ownership.md)): Designer builds each visual component once, and Frontend connects it without rebuilding, restyling or copying it.
@@ -48,7 +48,7 @@ Designer's, runtime-safe, in `design/phone-ui/components/kit/`:
 ## Using it in a component
 
 ```js
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 // the component's own CSS starts with: @import url("../kit/kit.css");
 
 const root = doc.createElement('div');
@@ -57,7 +57,7 @@ const kit = createKit(doc);
 const policy = createControlPolicy({
   root,
   accepts: intent => live && interactive,      // what the component takes now
-  defaultReason: intent => (stale ? 'Controls return when the match is current' : null),
+  defaultReason: intent => (stale ? RECONNECTING_REASON : null), // from kit.mjs: "Controls return when you are back online"
   onFocusReturn: detail => handlers.onFocusReturn?.(detail),
 });
 

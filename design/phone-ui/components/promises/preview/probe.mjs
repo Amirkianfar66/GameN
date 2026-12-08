@@ -29,6 +29,7 @@
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
 
 import { promisesSheet, PROMISE_WORDS, PROMISE_KINDS } from '../promises.mjs';
+import { RECONNECTING_REASON } from '../../kit/kit.mjs';
 
 const frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
 
@@ -301,7 +302,7 @@ export async function runPromisesProbe({ sizes, mountState, disposeState, inputO
       const answerWait = [decline, accept].map(b => ({ refused: refused(b), why: describedBy(b) }));
       const got = reports(s.calls).map(c => c.slice(0, 2).join(':'));
       disposeState(s.m);
-      const waits = 'Controls return when the match is current';
+      const waits = RECONNECTING_REASON; // the banner's own sentence, the kit's one copy
       const ok = got.join('|') === 'onOffer|onIncoming|onKind:OFFICER_SELECTION|onSheetAction:next|onSheetAction:back' && offerWait.refused && !offerWait.dimmed && offerWait.why === waits
         && answerWait.every(a => a.refused && a.why === waits);
       return { ok, got, offerWait, answerWait };

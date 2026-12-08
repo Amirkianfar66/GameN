@@ -20,7 +20,7 @@
 // attribute, the console or a callback other than onSide: a card is told apart by its place, and a side's art is
 // drawn hidden from assistive technology, its word being the card's own text.
 
-import { createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
+import { RECONNECTING_REASON, createControlPolicy, createKit, seatNumber } from '../kit/kit.mjs';
 import { createPlayParts } from '../play-parts/play-parts.mjs';
 import { HACK_ART } from '../../../../apps/game/hosted/scene-drawing/phone-kit-art.mjs';
 import { CAPSULE_SEATS, CAPSULE_SIZE, capsuleTargets, frameCapsule } from '../../../../apps/game/hosted/board-v2-drawing/capsule-scene.mjs';
@@ -30,7 +30,7 @@ import { crewFigureSvg, disposeCrewMounts, outfitFor, paintCrewFigure, releaseCr
   from '../../../../apps/game/hosted/crew-runtime.mjs';
 import { SKY_EPOCH, ambientLayer } from '../room-scene/ambient.mjs';
 
-export const PRIVATE_TALK_VERSION = 'private-talk-0.1.0';
+export const PRIVATE_TALK_VERSION = 'private-talk-0.1.1';
 /** The sides, in the order the three cards are drawn (the contract's PlanetFaction). */
 export const SIDES = Object.freeze(['Blue', 'Red', 'Alien']);
 const SIDE_ART = Object.freeze({ Blue: 'hack-side-blue', Red: 'hack-side-red', Alien: 'hack-side-alien' });
@@ -67,7 +67,8 @@ export const TALK_WORDS = Object.freeze({
   noSideYou: 'Only you see this',
   choosing: name => `${name} is choosing a side`,
   you: 'You',
-  stale: 'Controls return when the match is current',
+  // While reconnecting, the kit's one sentence, the banner's own (the owner, 29 November 2026; 0.1.1).
+  stale: RECONNECTING_REASON,
   bar: Object.freeze({ declare: 'Private talk · declare', claim: 'Private talk · claim', talk: 'Private talk' }),
 });
 

@@ -21,6 +21,7 @@
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
 
 import { CAPTAIN_CONSOLE_DEFAULTS, CAPTAIN_CONSOLE_WORDS, captainConsoleSheet, nextCaptainConsoleInput } from '../captain-console.mjs';
+import { RECONNECTING_REASON } from '../../kit/kit.mjs';
 
 const frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
 
@@ -66,7 +67,7 @@ export async function runCaptainConsoleProbe({ sizes, mountState, disposeState, 
   const shown = node => !!node && !node.hidden && node.getClientRects().length > 0 && !node.closest('[hidden]');
   const inPage = text => document.documentElement.outerHTML.includes(text);
   const lineOf = tile => { const n = tile.querySelector('.ms-k-tile-note'); return shown(n) ? n.textContent : null; };
-  const waits = 'Controls return when the match is current';
+  const waits = RECONNECTING_REASON; // the banner's own sentence, the kit's one copy
 
   if (!deviceReduced) {
     await check('plates: an available plate reports its kind; a used or unavailable one is refused; the lines as given, never worked out', async () => {

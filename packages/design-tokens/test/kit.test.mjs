@@ -46,7 +46,7 @@ test('the kit is a runtime source: its graph is runtime-safe and in the hosted g
   }
   assert.deepEqual([...new Set([...files.values()].flat().filter(s => !s.startsWith('.')))], ['@mothership/contracts']);
   assert.ok(local.includes('design/phone-ui/components/icons.mjs'));
-  assert.equal(COMPONENT_KIT_VERSION, 'component-kit-0.9.0', 'not the #121 phone kit (phone-kit-0.1.0)');
+  assert.equal(COMPONENT_KIT_VERSION, 'component-kit-0.9.1', 'not the #121 phone kit (phone-kit-0.1.0)');
 });
 
 test('its styles apply only inside an ms-kit root, to elements with its own classes', () => {
@@ -263,4 +263,12 @@ test('0.9.0: a tile can wait for an answer; the dark button has an edge and the 
   assert.match(css, /:where\(\.ms-k-btn-warn\) \{ background: var\(--ms-k-paper\); color: var\(--ms-k-ink\);/);
   // The glass itself is as the owner set it on 10 November: nothing here changes it.
   assert.doesNotMatch(css.slice(css.indexOf('The panels\' painted icons')), /--ms-k-glass-fill\s*:/);
+});
+
+// 0.9.1: the owner's words of 29 November 2026 for a phone that is reconnecting, pinned here once.
+test('the reconnecting sentence is the kit\'s, one literal for the shell and every part (0.9.1)', async () => {
+  const { RECONNECTING_REASON } = await import('../../../design/phone-ui/components/kit/kit.mjs');
+  assert.equal(RECONNECTING_REASON, 'Controls return when you are back online');
+  const { RECONNECTING } = await import('../../../design/phone-ui/components/phone-shell/phone-shell.mjs');
+  assert.equal(RECONNECTING.sub, RECONNECTING_REASON, 'the banner\'s line is the same sentence');
 });
