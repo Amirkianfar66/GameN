@@ -1,0 +1,1129 @@
+{
+  "schema": "mothership.staging-rooms-food-phone-source/1",
+  "parentSha256": "ac8561d1841c368e5e6a8c983b458be8da5f3b248d4f7c07f5d62ebd2c1d699f",
+  "parentCommit": "9689814ddf750eec1adf674a4968898dddb77dc7",
+  "runtimeSource": "2f5b24af56702c4d480c80467457944eaada1810",
+  "selection": {
+    "issue": 408,
+    "release": "design-0.10.3",
+    "roomDrawing": "room-views-1.1.0",
+    "foodSurface": "food-0.2.0",
+    "three": "0.170.0",
+    "sourceProvenance": {
+      "entryMusic": {
+        "designIssue": 384,
+        "originPullRequest": 385,
+        "adoptionCommit": "cf771acef83c8c6ce3222de9712a76c2d3eef905"
+      },
+      "pregameReconnect": {
+        "originPullRequest": 336,
+        "adoptionCommit": "2088712a96ab2e3654373b4420abff08912f3759"
+      },
+      "retainedCardPullRequest": 395,
+      "joinedActionsPullRequest": 411,
+      "foodDecision": {
+        "pullRequest": 280,
+        "recordedDecision": "46829bdf17ecf73394583316fee104d1fe4452a0",
+        "overlay": "rules/overlays/planet-food-task-presentation-owner-decision-2026-12-08.json"
+      }
+    },
+    "threeDependency": {
+      "version": "0.170.0",
+      "integrity": "sha512-FQK+LEpYc0fBD+J8g6oSEyyNzjp+Q7Ks1C568WWaoMRLW+TkNNWmenWeGgJjV105Gd+p/2ql1ZcjYvNiPZBhuQ=="
+    },
+    "engineOffers": {
+      "pullRequest": 400,
+      "commit": "2efd10a234245a7e10463f6ee4757c6018bbbcd9"
+    },
+    "sourceHeads": {
+      "306": "34ebcf2e1adede06d70a80e9326e10365dfd5975",
+      "335": "670c6f120fa164b9d82805021c4675c60a8977fa",
+      "336": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "392": "fca9aee1efd9999f6f767fee1446874cefbbd136",
+      "394": "90657c9e46860d1664ae4fa338465841c57341de",
+      "395": "654c960c4d283c5a75b0332df29c67fb81a1c572",
+      "396": "24b8f5543154e672f713ee37e38835e78b1a85df",
+      "397": "3dd393735f279966ef76035e6e6de2bcb09b1fbb",
+      "398": "e51ee70a1d041759bfb4f75dc386af9ec930668e",
+      "400": "2efd10a234245a7e10463f6ee4757c6018bbbcd9",
+      "401": "26ae1247e159303a38f44c95e3f1960a181e3a20",
+      "402": "9689814ddf750eec1adf674a4968898dddb77dc7",
+      "403": "d38d8d729b090ed46328c17ba6aded5f6f024690",
+      "404": "985a76e67e6629f1f2df5a7742638b1d111bbac3",
+      "405": "2d29f70fb09fa0c869761d1ad37f2d109fd42f17",
+      "406": "8ca95751af863927e24a08540c6909b904b9f3e7",
+      "407": "fe1365d19b30d9926fbea0f18e45b280cc81a0cf",
+      "409": "fbc9615e54c558339b0b4f090ab4a8a78d687846",
+      "410": "8569ab707356f163647f103380754c928d27be5d",
+      "411": "af780688836cdf8f5392b0348f02eec573d68d41"
+    }
+  },
+  "components": {
+    "actions-0.3.1": {
+      "pullRequest": 411,
+      "sourceCommit": "af780688836cdf8f5392b0348f02eec573d68d41",
+      "files": [
+        "design/phone-ui/components/actions/actions.mjs"
+      ]
+    },
+    "boarding-stage-0.1.0": {
+      "pullRequest": 336,
+      "sourceCommit": "2088712a96ab2e3654373b4420abff08912f3759",
+      "files": [
+        "design/phone-ui/components/boarding-stage/boarding-stage.mjs"
+      ]
+    },
+    "component-kit-0.9.1": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/kit/kit.mjs"
+      ]
+    },
+    "entry-connection": {
+      "pullRequest": 385,
+      "sourceCommit": "cf771acef83c8c6ce3222de9712a76c2d3eef905",
+      "files": [
+        "design/phone-ui/components/entry-connection/entry-connection.mjs"
+      ]
+    },
+    "food-0.2.0": {
+      "pullRequest": 409,
+      "sourceCommit": "fbc9615e54c558339b0b4f090ab4a8a78d687846",
+      "files": [
+        "design/phone-ui/components/food/food-display.mjs",
+        "design/phone-ui/components/food/food-gauge.mjs",
+        "design/phone-ui/components/food/food-geometry.mjs",
+        "design/phone-ui/components/food/food-icons.mjs",
+        "design/phone-ui/components/food/food-ink.mjs",
+        "design/phone-ui/components/food/food-input.mjs",
+        "design/phone-ui/components/food/food-kit.css",
+        "design/phone-ui/components/food/food-machine.mjs",
+        "design/phone-ui/components/food/food-notice.mjs",
+        "design/phone-ui/components/food/food-pose.mjs",
+        "design/phone-ui/components/food/food-render.mjs",
+        "design/phone-ui/components/food/food-scene.mjs",
+        "design/phone-ui/components/food/food-surface.css",
+        "design/phone-ui/components/food/food-tags.mjs",
+        "design/phone-ui/components/food/food-ui.mjs",
+        "design/phone-ui/components/food/food.css",
+        "design/phone-ui/components/food/food.mjs"
+      ]
+    },
+    "food-people": {
+      "pullRequest": 407,
+      "sourceCommit": "fe1365d19b30d9926fbea0f18e45b280cc81a0cf",
+      "files": [
+        "design/phone-ui/components/food-people/arms.mjs",
+        "design/phone-ui/components/food-people/layers.mjs",
+        "design/phone-ui/components/food-people/light.mjs",
+        "design/phone-ui/components/food-people/motion.mjs",
+        "design/phone-ui/components/food-people/rig.mjs",
+        "design/phone-ui/components/food-people/stations.mjs",
+        "design/phone-ui/components/food-people/view.mjs",
+        "design/phone-ui/components/food-people/world.mjs"
+      ]
+    },
+    "food-room3d": {
+      "pullRequest": 410,
+      "sourceCommit": "8569ab707356f163647f103380754c928d27be5d",
+      "files": [
+        "design/phone-ui/components/food-room3d/endings.mjs",
+        "design/phone-ui/components/food-room3d/figures.mjs",
+        "design/phone-ui/components/food-room3d/food-room3d.mjs",
+        "design/phone-ui/components/food-room3d/paint.mjs",
+        "design/phone-ui/components/food-room3d/room.mjs"
+      ]
+    },
+    "hacker-0.1.3": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/hacker/hacker.mjs"
+      ]
+    },
+    "hospital-panel-0.1.1": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/hospital-panel/hospital-panel.mjs"
+      ]
+    },
+    "host-controls-0.1.2": {
+      "pullRequest": 336,
+      "sourceCommit": "2088712a96ab2e3654373b4420abff08912f3759",
+      "files": [
+        "design/phone-ui/components/host-controls/host-controls.mjs"
+      ]
+    },
+    "office-decisions-0.1.2": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/office-decisions/office-decisions.mjs"
+      ]
+    },
+    "phone-shell-0.3.9": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/phone-shell/phone-shell.css",
+        "design/phone-ui/components/phone-shell/phone-shell.mjs"
+      ]
+    },
+    "phone-ui-icons-1.3.0": {
+      "pullRequest": 385,
+      "sourceCommit": "cf771acef83c8c6ce3222de9712a76c2d3eef905",
+      "files": [
+        "design/phone-ui/components/icons.mjs"
+      ]
+    },
+    "private-talk-0.1.1": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/private-talk/private-talk.mjs"
+      ]
+    },
+    "role-stage-0.1.0": {
+      "pullRequest": 336,
+      "sourceCommit": "2088712a96ab2e3654373b4420abff08912f3759",
+      "files": [
+        "design/phone-ui/components/role-stage/role-stage.mjs"
+      ]
+    },
+    "room-people-0.2.0": {
+      "pullRequest": 405,
+      "sourceCommit": "2d29f70fb09fa0c869761d1ad37f2d109fd42f17",
+      "files": [
+        "design/phone-ui/components/room-people/room-a-views/at-capsule.mjs",
+        "design/phone-ui/components/room-people/room-a-views/camera.mjs",
+        "design/phone-ui/components/room-people/room-a-views/cameras-a.mjs",
+        "design/phone-ui/components/room-people/room-a-views/ground.mjs",
+        "design/phone-ui/components/room-people/room-a-views/lighting.mjs",
+        "design/phone-ui/components/room-people/room-a-views/measured-a.mjs",
+        "design/phone-ui/components/room-people/room-a-views/measured.mjs",
+        "design/phone-ui/components/room-people/room-a-views/people-a.mjs",
+        "design/phone-ui/components/room-people/room-a-views/people-views.mjs",
+        "design/phone-ui/components/room-people/room-a-views/station.mjs",
+        "design/phone-ui/components/room-people/room-a-views/stations-a.mjs",
+        "design/phone-ui/components/room-people/room-a-views/tones-a.mjs",
+        "design/phone-ui/components/room-people/room-a-views/views-a.mjs",
+        "design/phone-ui/components/room-people/room-a-views/views.mjs",
+        "design/phone-ui/components/room-people/room-a-views/walk.mjs",
+        "design/phone-ui/components/room-people/room-b-people/draw.mjs",
+        "design/phone-ui/components/room-people/room-b-people/ground.mjs",
+        "design/phone-ui/components/room-people/room-b-people/heads.mjs",
+        "design/phone-ui/components/room-people/room-b-people/lib.mjs",
+        "design/phone-ui/components/room-people/room-b-people/lit.mjs",
+        "design/phone-ui/components/room-people/room-b-people/measured.mjs",
+        "design/phone-ui/components/room-people/room-b-people/mount.mjs",
+        "design/phone-ui/components/room-people/room-b-people/poses.mjs",
+        "design/phone-ui/components/room-people/room-b-people/turn.mjs",
+        "design/phone-ui/components/room-people/room-b-views/camera.mjs",
+        "design/phone-ui/components/room-people/room-b-views/cameras-data.mjs",
+        "design/phone-ui/components/room-people/room-b-views/finish.mjs",
+        "design/phone-ui/components/room-people/room-b-views/lighting.mjs",
+        "design/phone-ui/components/room-people/room-b-views/measured-b.mjs",
+        "design/phone-ui/components/room-people/room-b-views/measured-c.mjs",
+        "design/phone-ui/components/room-people/room-b-views/measured-d.mjs",
+        "design/phone-ui/components/room-people/room-b-views/measured-e.mjs",
+        "design/phone-ui/components/room-people/room-b-views/people-d.mjs",
+        "design/phone-ui/components/room-people/room-b-views/station.mjs",
+        "design/phone-ui/components/room-people/room-b-views/stations-b.mjs",
+        "design/phone-ui/components/room-people/room-b-views/stations-c.mjs",
+        "design/phone-ui/components/room-people/room-b-views/stations-d.mjs",
+        "design/phone-ui/components/room-people/room-b-views/stations-e.mjs",
+        "design/phone-ui/components/room-people/room-b-views/views.mjs",
+        "design/phone-ui/components/room-people/room-b-visit/stand.mjs",
+        "design/phone-ui/components/room-people/room-people.mjs"
+      ]
+    },
+    "room-scene-0.8.0": {
+      "pullRequest": 404,
+      "sourceCommit": "985a76e67e6629f1f2df5a7742638b1d111bbac3",
+      "files": [
+        "design/phone-ui/components/room-scene/ambient.css",
+        "design/phone-ui/components/room-scene/ambient.mjs",
+        "design/phone-ui/components/room-scene/figure-extents.mjs",
+        "design/phone-ui/components/room-scene/framing.mjs",
+        "design/phone-ui/components/room-scene/painted.mjs",
+        "design/phone-ui/components/room-scene/room-art.mjs",
+        "design/phone-ui/components/room-scene/room-extension.mjs",
+        "design/phone-ui/components/room-scene/room-scene.css",
+        "design/phone-ui/components/room-scene/room-scene.mjs",
+        "design/phone-ui/components/room-scene/room-views-room-a.mjs",
+        "design/phone-ui/components/room-scene/room-views-room-b.mjs"
+      ]
+    },
+    "vote-0.1.2": {
+      "pullRequest": 336,
+      "sourceCommit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715",
+      "files": [
+        "design/phone-ui/components/vote/vote.mjs"
+      ]
+    }
+  },
+  "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d",
+      "bytes": 23479,
+      "previous": {
+        "sha256": "e8b335146da6fb6e70cff119e7fda2fde26e2bbff4b11025be3433c2fbc18d2b",
+        "bytes": 23440,
+        "path": "docs/integration/match-phone-predecessors/e8b335146da6fb6e70cff119e7fda2fde26e2bbff4b11025be3433c2fbc18d2b"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/food-app.mjs": {
+      "sha256": "7b75c10f7c8945a45fb6dc2b33d0f3844a61f3b3c200f968f14a4ddad8f06428",
+      "bytes": 4329,
+      "previous": {
+        "sha256": "8ac890ab42b0ecc74756bb5c1105bb39036a21da7070892239682450c35cbbee",
+        "bytes": 3942,
+        "path": "docs/integration/match-phone-predecessors/8ac890ab42b0ecc74756bb5c1105bb39036a21da7070892239682450c35cbbee"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "sha256": "9390c97fe7d7f6b2d1f17c9dff0ffeb6b913ae56b883d70698c681d97b922e09",
+      "bytes": 81491,
+      "previous": {
+        "sha256": "f3d0996f8938b30b23b8c213c2259175af60cfaae74b54d1de76b2cf6d6ca4b1",
+        "bytes": 79484,
+        "path": "docs/integration/match-phone-predecessors/f3d0996f8938b30b23b8c213c2259175af60cfaae74b54d1de76b2cf6d6ca4b1"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/room-scene-input.mjs": {
+      "sha256": "c9a49807555fcb75e894415957b4c2baf92b6a32c5de470d68f1f660554deb68",
+      "bytes": 12327,
+      "previous": {
+        "sha256": "920a40f931b7568ce646f21be0a14de65724bfb6000e5c79a28830092134ccbe",
+        "bytes": 10620,
+        "path": "docs/integration/match-phone-predecessors/920a40f931b7568ce646f21be0a14de65724bfb6000e5c79a28830092134ccbe"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/shell-input.mjs": {
+      "sha256": "3f24922c497e34b28fb942dbcdac8b3b25ba5a124e4da0654a2865985483fa8b",
+      "bytes": 37629,
+      "previous": {
+        "sha256": "ebf2194a8a9df96f81bc7aeb2b9486b32ee12a16fd8665a2f165979b695f30a8",
+        "bytes": 37580,
+        "path": "docs/integration/match-phone-predecessors/ebf2194a8a9df96f81bc7aeb2b9486b32ee12a16fd8665a2f165979b695f30a8"
+      },
+      "earlier": []
+    },
+    "packages/contracts/src/planet-art-capabilities.json": {
+      "sha256": "6ae404aabfa83c609e3158a2b42efb1f199075d018796767b07a182067a75c33",
+      "bytes": 2393,
+      "previous": {
+        "sha256": "dd349f37b6a9a49b71bc42c1c19a2b720f4090427e831a7864858fee443d9f1d",
+        "bytes": 2046,
+        "path": "docs/integration/match-phone-predecessors/dd349f37b6a9a49b71bc42c1c19a2b720f4090427e831a7864858fee443d9f1d"
+      },
+      "earlier": []
+    },
+    "packages/contracts/src/planet-release-capabilities.ts": {
+      "sha256": "6948f5f9187e9fb7057598362eb246d7c2c08593f87aa7294deac582acb25838",
+      "bytes": 5714,
+      "previous": {
+        "sha256": "d83bf08b7965c65e7172ee99b100da848894095368f4d16c5f23def860687fb5",
+        "bytes": 5272,
+        "path": "docs/integration/match-phone-predecessors/d83bf08b7965c65e7172ee99b100da848894095368f4d16c5f23def860687fb5"
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d",
+      "bytes": 23479,
+      "previous": {
+        "sha256": "e8b335146da6fb6e70cff119e7fda2fde26e2bbff4b11025be3433c2fbc18d2b",
+        "bytes": 23440,
+        "path": "docs/integration/match-phone-predecessors/e8b335146da6fb6e70cff119e7fda2fde26e2bbff4b11025be3433c2fbc18d2b"
+      }
+    },
+    "apps/game/hosted/planet/food-app.mjs": {
+      "sha256": "7b75c10f7c8945a45fb6dc2b33d0f3844a61f3b3c200f968f14a4ddad8f06428",
+      "bytes": 4329,
+      "previous": {
+        "sha256": "8ac890ab42b0ecc74756bb5c1105bb39036a21da7070892239682450c35cbbee",
+        "bytes": 3942,
+        "path": "docs/integration/match-phone-predecessors/8ac890ab42b0ecc74756bb5c1105bb39036a21da7070892239682450c35cbbee"
+      }
+    },
+    "apps/game/hosted/planet/pregame-input.mjs": {
+      "sha256": "bb13b9f4aa196188b4e882e21bf0fbb23ed0801740b2e4b1a25ec40bcea6706e",
+      "bytes": 26395,
+      "previous": {
+        "sha256": "0ca2e95a4566a340ed1adba6f7fd5f2d64bdbda3eae4fcdab5b28389612b8046",
+        "bytes": 26322,
+        "path": "docs/integration/match-phone-predecessors/0ca2e95a4566a340ed1adba6f7fd5f2d64bdbda3eae4fcdab5b28389612b8046"
+      }
+    },
+    "apps/game/hosted/planet/render.mjs": {
+      "sha256": "9390c97fe7d7f6b2d1f17c9dff0ffeb6b913ae56b883d70698c681d97b922e09",
+      "bytes": 81491,
+      "previous": {
+        "sha256": "f3d0996f8938b30b23b8c213c2259175af60cfaae74b54d1de76b2cf6d6ca4b1",
+        "bytes": 79484,
+        "path": "docs/integration/match-phone-predecessors/f3d0996f8938b30b23b8c213c2259175af60cfaae74b54d1de76b2cf6d6ca4b1"
+      }
+    },
+    "apps/game/hosted/planet/room-scene-input.mjs": {
+      "sha256": "c9a49807555fcb75e894415957b4c2baf92b6a32c5de470d68f1f660554deb68",
+      "bytes": 12327,
+      "previous": {
+        "sha256": "920a40f931b7568ce646f21be0a14de65724bfb6000e5c79a28830092134ccbe",
+        "bytes": 10620,
+        "path": "docs/integration/match-phone-predecessors/920a40f931b7568ce646f21be0a14de65724bfb6000e5c79a28830092134ccbe"
+      }
+    },
+    "apps/game/hosted/planet/shell-input.mjs": {
+      "sha256": "3f24922c497e34b28fb942dbcdac8b3b25ba5a124e4da0654a2865985483fa8b",
+      "bytes": 37629,
+      "previous": {
+        "sha256": "ebf2194a8a9df96f81bc7aeb2b9486b32ee12a16fd8665a2f165979b695f30a8",
+        "bytes": 37580,
+        "path": "docs/integration/match-phone-predecessors/ebf2194a8a9df96f81bc7aeb2b9486b32ee12a16fd8665a2f165979b695f30a8"
+      }
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "sha256": "ddce694d3d6a4734034fd7fe313c64f643cbcfbfc6def2153e9a3d7a1b295ac1",
+      "bytes": 5509,
+      "previous": {
+        "sha256": "11488de1494fa31de33350a51567d375e16e08598fee4380cd2c14bd64393591",
+        "bytes": 4039,
+        "path": "docs/integration/match-phone-predecessors/11488de1494fa31de33350a51567d375e16e08598fee4380cd2c14bd64393591"
+      }
+    },
+    "design/phone-ui/components/actions/actions.mjs": {
+      "sha256": "0ab2635a223c4c4a7a9534e49fb83c62616df13d4ac0a84bf4223f0dd5d2f87f",
+      "bytes": 61761,
+      "previous": {
+        "sha256": "fc31b7c75ff91789afe312906af1d94169f7646ea49a3b9a0833c1ebb544c250",
+        "bytes": 61644,
+        "path": "docs/integration/match-phone-predecessors/fc31b7c75ff91789afe312906af1d94169f7646ea49a3b9a0833c1ebb544c250"
+      }
+    },
+    "design/phone-ui/components/boarding-stage/boarding-stage.mjs": {
+      "sha256": "3952935897d56c5e3326d38794fa4c607ba1fd37c8ca451cd8bd6db6118a0b1f",
+      "bytes": 12762,
+      "previous": {
+        "sha256": "b0ccf9f44d44578fc1912119eeae28417c2cf55fcc566ce439ba7651365ba9f4",
+        "bytes": 12723,
+        "path": "docs/integration/match-phone-predecessors/b0ccf9f44d44578fc1912119eeae28417c2cf55fcc566ce439ba7651365ba9f4"
+      }
+    },
+    "design/phone-ui/components/entry-connection/entry-connection.mjs": {
+      "sha256": "859158bc8fb8c432832782c7e8172f709fb7ff72dabcc672f79a6ea1b5f0efcd",
+      "bytes": 6102,
+      "previous": {
+        "sha256": "340c89c34abb2202d61e71b2d416e45eb4c7ba369d6cc8b3a2cf8af576f589e1",
+        "bytes": 6355,
+        "path": "docs/integration/match-phone-predecessors/340c89c34abb2202d61e71b2d416e45eb4c7ba369d6cc8b3a2cf8af576f589e1"
+      }
+    },
+    "design/phone-ui/components/food/food-display.mjs": {
+      "sha256": "e14d0cd7442221e1d432c96dad3bb23d2bb5f2da190454dfc88bb15ce6720cca",
+      "bytes": 7580,
+      "previous": {
+        "sha256": "b1f4acbfddf638d9976d47edb4e9de8e50453807597257a4a80aec0fb4f60c2e",
+        "bytes": 9836,
+        "path": "docs/integration/match-phone-predecessors/b1f4acbfddf638d9976d47edb4e9de8e50453807597257a4a80aec0fb4f60c2e"
+      }
+    },
+    "design/phone-ui/components/food/food-input.mjs": {
+      "sha256": "ab837fe693b4cf4319f7cf394de45ca3d53d5080816b02b53cf4e525393b1ca0",
+      "bytes": 17345,
+      "previous": {
+        "sha256": "55f50bb728291f462e3ed25e82ff745177cecb9b01207059d7585f4a0cc4976b",
+        "bytes": 16885,
+        "path": "docs/integration/match-phone-predecessors/55f50bb728291f462e3ed25e82ff745177cecb9b01207059d7585f4a0cc4976b"
+      }
+    },
+    "design/phone-ui/components/food/food-machine.mjs": {
+      "sha256": "4489ce7437837d2ff56520875ecc830d07dcf11d655a122556d92a4ae6f8cc5b",
+      "bytes": 24459,
+      "previous": {
+        "sha256": "c9f66e018ceb88793c7d82ab93e53ae7d8747dc2aaf0d8e8dc21b1be90d0921a",
+        "bytes": 24394,
+        "path": "docs/integration/match-phone-predecessors/c9f66e018ceb88793c7d82ab93e53ae7d8747dc2aaf0d8e8dc21b1be90d0921a"
+      }
+    },
+    "design/phone-ui/components/food/food-pose.mjs": {
+      "sha256": "2deb65ce7cb5336d6125a817131fd702e60dfa7de1850017b800a78edf784595",
+      "bytes": 9150,
+      "previous": {
+        "sha256": "8a18d3ab986be0743e7bf278e9cae6da7e3b2b43c96ddfcaff89f4f31aed28fa",
+        "bytes": 6888,
+        "path": "docs/integration/match-phone-predecessors/8a18d3ab986be0743e7bf278e9cae6da7e3b2b43c96ddfcaff89f4f31aed28fa"
+      }
+    },
+    "design/phone-ui/components/food/food-render.mjs": {
+      "sha256": "6e97ec2f2bbf544995a537dea9dce578ed34c20960d47e65231164a5ac9cc3fc",
+      "bytes": 37838,
+      "previous": {
+        "sha256": "91eb3ddb53458b49264a37a862c73bc304975d50d495ac9a51fc87a05dd3d561",
+        "bytes": 36679,
+        "path": "docs/integration/match-phone-predecessors/91eb3ddb53458b49264a37a862c73bc304975d50d495ac9a51fc87a05dd3d561"
+      }
+    },
+    "design/phone-ui/components/food/food-scene.mjs": {
+      "sha256": "d01ec63645e3ba0361085639729a16ffbe5809abf7e8f2b5d666adf93159e1b6",
+      "bytes": 3725,
+      "previous": {
+        "sha256": "807ee7596c6dd792a6ed6ba907f66ceb5e6570b4d7a3dbb770fca95373b4dba4",
+        "bytes": 3694,
+        "path": "docs/integration/match-phone-predecessors/807ee7596c6dd792a6ed6ba907f66ceb5e6570b4d7a3dbb770fca95373b4dba4"
+      }
+    },
+    "design/phone-ui/components/food/food.css": {
+      "sha256": "8a63ef6f3ce8036f9be181f6dc272cd8f42cbd4c1d70647b772a2aadefae6a71",
+      "bytes": 33961,
+      "previous": {
+        "sha256": "09cc06b932da17c7b23f4a20b4863aed1ab35d313351dd4b851a68bebddb4710",
+        "bytes": 32317,
+        "path": "docs/integration/match-phone-predecessors/09cc06b932da17c7b23f4a20b4863aed1ab35d313351dd4b851a68bebddb4710"
+      }
+    },
+    "design/phone-ui/components/food/food.mjs": {
+      "sha256": "5944e93a7d317272dba40afb5580677b7328301a7a54a43168cb42fa6ec29af0",
+      "bytes": 13098,
+      "previous": {
+        "sha256": "e9ef0d4d0261e3dc2fe4505d22d79e9963cc099b7cf23fafe5df092151f7cac2",
+        "bytes": 12947,
+        "path": "docs/integration/match-phone-predecessors/e9ef0d4d0261e3dc2fe4505d22d79e9963cc099b7cf23fafe5df092151f7cac2"
+      }
+    },
+    "design/phone-ui/components/hacker/hacker.mjs": {
+      "sha256": "bb06fcbe4b7d7e5abd35459ecda504b7fc61bede679e7a5be800dc11995ff901",
+      "bytes": 30056,
+      "previous": {
+        "sha256": "1fa1efb3de5f141981500d7f6936503b3e1dc322debe22a6e2fc571f85e3e816",
+        "bytes": 29953,
+        "path": "docs/integration/match-phone-predecessors/1fa1efb3de5f141981500d7f6936503b3e1dc322debe22a6e2fc571f85e3e816"
+      }
+    },
+    "design/phone-ui/components/hospital-panel/hospital-panel.mjs": {
+      "sha256": "8b76bdd2ba28bfcc9ff1153b2c1bd14fd1310bcab7211e85be9ad09a1f7b3a8a",
+      "bytes": 19514,
+      "previous": {
+        "sha256": "cf8eee40d5dfe27710eb8d38f86fdbba387a2aaa22b25b41fa38c2d50b5eadb0",
+        "bytes": 19420,
+        "path": "docs/integration/match-phone-predecessors/cf8eee40d5dfe27710eb8d38f86fdbba387a2aaa22b25b41fa38c2d50b5eadb0"
+      }
+    },
+    "design/phone-ui/components/host-controls/host-controls.mjs": {
+      "sha256": "86b397f53edc4aaf0fc54de7ea66690684b2140559db1a9586e5e3d31b6b15ce",
+      "bytes": 19973,
+      "previous": {
+        "sha256": "581830c1b0f45539ffb7150ae71c18513fa350efef7a43bb8783bb0d34bf829d",
+        "bytes": 20144,
+        "path": "docs/integration/match-phone-predecessors/581830c1b0f45539ffb7150ae71c18513fa350efef7a43bb8783bb0d34bf829d"
+      }
+    },
+    "design/phone-ui/components/icons.mjs": {
+      "sha256": "cfd0625937ded3a8eca0e36924aab61fa96f875a33d2cf8534cc86592d35026c",
+      "bytes": 19878,
+      "previous": {
+        "sha256": "52dff1581b35c1917850edf78b5a7011e0175a41063901f265dec91c84dc3411",
+        "bytes": 19749,
+        "path": "docs/integration/match-phone-predecessors/52dff1581b35c1917850edf78b5a7011e0175a41063901f265dec91c84dc3411"
+      }
+    },
+    "design/phone-ui/components/kit/kit.mjs": {
+      "sha256": "237b8025dd4e7c1dfe340af798af31facae0c68b362fb8729bc17f8f274cb09f",
+      "bytes": 44921,
+      "previous": {
+        "sha256": "148125f93a6d849e9d027e059883ab028d673ae5ec90e4a0a8c6cafc0ae0e914",
+        "bytes": 44497,
+        "path": "docs/integration/match-phone-predecessors/148125f93a6d849e9d027e059883ab028d673ae5ec90e4a0a8c6cafc0ae0e914"
+      }
+    },
+    "design/phone-ui/components/office-decisions/office-decisions.mjs": {
+      "sha256": "23c44c467f90c5e98d193e2d48654190745a9df3117c32a80130f866e7447774",
+      "bytes": 26387,
+      "previous": {
+        "sha256": "0aa9948a2a9d236bf32a3edab750c9b656eb07d75552d99b81b62c65c7822df9",
+        "bytes": 26272,
+        "path": "docs/integration/match-phone-predecessors/0aa9948a2a9d236bf32a3edab750c9b656eb07d75552d99b81b62c65c7822df9"
+      }
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.css": {
+      "sha256": "842e0dc7b3a5a4702915b50b0b59a7f88dd489780f1f77158e0c40c47ff30ff6",
+      "bytes": 40013,
+      "previous": {
+        "sha256": "fb95d502d485bbd83ff0a81dfb451a23e07f736a03c187a47e4e7e27cb4b7a78",
+        "bytes": 37963,
+        "path": "docs/integration/match-phone-predecessors/fb95d502d485bbd83ff0a81dfb451a23e07f736a03c187a47e4e7e27cb4b7a78"
+      }
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.mjs": {
+      "sha256": "9baafda1021529d4d5dbd87946f41b661181a0d7b295b2b4bc9c079beff7ffd2",
+      "bytes": 69964,
+      "previous": {
+        "sha256": "a744c489e7704f7ec657c280e77e769316f7ff135beb1ed9861ed059ad2e75af",
+        "bytes": 69054,
+        "path": "docs/integration/match-phone-predecessors/a744c489e7704f7ec657c280e77e769316f7ff135beb1ed9861ed059ad2e75af"
+      }
+    },
+    "design/phone-ui/components/private-talk/private-talk.mjs": {
+      "sha256": "441ca0a148447be858f699c05419e4ff8b81e57b89d5a42f6ef767d8de16e3e0",
+      "bytes": 30813,
+      "previous": {
+        "sha256": "58ec30df02a4601b40d33bd9b0cba754b523da8e6a91e51486ab59005b5c3079",
+        "bytes": 30712,
+        "path": "docs/integration/match-phone-predecessors/58ec30df02a4601b40d33bd9b0cba754b523da8e6a91e51486ab59005b5c3079"
+      }
+    },
+    "design/phone-ui/components/role-stage/role-stage.mjs": {
+      "sha256": "52edd44b80391569ee98264a7f249e0afff5d6c2fbdb3eafa17f52abe7e8969a",
+      "bytes": 21554,
+      "previous": {
+        "sha256": "3ce79c933d262924f2f156cd548f88e327079a055c2d761be297439122d98d14",
+        "bytes": 21557,
+        "path": "docs/integration/match-phone-predecessors/3ce79c933d262924f2f156cd548f88e327079a055c2d761be297439122d98d14"
+      }
+    },
+    "design/phone-ui/components/room-scene/framing.mjs": {
+      "sha256": "4945f6edeb1ef656d2b7587cd157f0cfa66e74ab15cbaff0df7f966cd02a8c48",
+      "bytes": 12732,
+      "previous": {
+        "sha256": "af094b1cab1f84213995c82db2996d04898f262a2413a3401699bb8b40fa8a94",
+        "bytes": 12520,
+        "path": "docs/integration/match-phone-predecessors/af094b1cab1f84213995c82db2996d04898f262a2413a3401699bb8b40fa8a94"
+      }
+    },
+    "design/phone-ui/components/room-scene/room-extension.mjs": {
+      "sha256": "a8f1780b276f71260a41c108519f7e412d2cc77e354f7026e41788f1e0e11559",
+      "bytes": 3171,
+      "previous": {
+        "sha256": "043aee6b76dce69081ffbf0e9f565a173db3f7073218f7d0ea19ad25c57aa7a7",
+        "bytes": 2993,
+        "path": "docs/integration/match-phone-predecessors/043aee6b76dce69081ffbf0e9f565a173db3f7073218f7d0ea19ad25c57aa7a7"
+      }
+    },
+    "design/phone-ui/components/room-scene/room-scene.css": {
+      "sha256": "c41d8cbd330adf15ca6bbc221fbe71dcf89be374e3f75e6169882a7957161017",
+      "bytes": 13381,
+      "previous": {
+        "sha256": "faed1b54dd6ff1bd8f5b3f2ca0744246232de2facdd5ed14de0746827146b174",
+        "bytes": 11217,
+        "path": "docs/integration/match-phone-predecessors/faed1b54dd6ff1bd8f5b3f2ca0744246232de2facdd5ed14de0746827146b174"
+      }
+    },
+    "design/phone-ui/components/room-scene/room-scene.mjs": {
+      "sha256": "d29047caba3b6ebe65faf376afb618c977425bc37b424b03ed17f0cee1f198e7",
+      "bytes": 64177,
+      "previous": {
+        "sha256": "fd2691def5e0e8aee31bb3ec35d64c4662738589ac940230f5d716782050c31d",
+        "bytes": 45475,
+        "path": "docs/integration/match-phone-predecessors/fd2691def5e0e8aee31bb3ec35d64c4662738589ac940230f5d716782050c31d"
+      }
+    },
+    "design/phone-ui/components/vote/vote.mjs": {
+      "sha256": "9b359fb4767898e2fa25f857d9fc1ef1ac225fbc0abc2a814c05d2939e89f2ad",
+      "bytes": 31039,
+      "previous": {
+        "sha256": "33ee7dd490f530138046831955a0764ee950693ece0acb55ee1d7f4b21f14538",
+        "bytes": 30938,
+        "path": "docs/integration/match-phone-predecessors/33ee7dd490f530138046831955a0764ee950693ece0acb55ee1d7f4b21f14538"
+      }
+    },
+    "packages/contracts/src/planet-art-capabilities.json": {
+      "sha256": "6ae404aabfa83c609e3158a2b42efb1f199075d018796767b07a182067a75c33",
+      "bytes": 2393,
+      "previous": {
+        "sha256": "dd349f37b6a9a49b71bc42c1c19a2b720f4090427e831a7864858fee443d9f1d",
+        "bytes": 2046,
+        "path": "docs/integration/match-phone-predecessors/dd349f37b6a9a49b71bc42c1c19a2b720f4090427e831a7864858fee443d9f1d"
+      }
+    },
+    "packages/contracts/src/planet-game.ts": {
+      "sha256": "c977e5b090493bcaadb2f2d03c36cfc4fcb4288b8a9be699b237c96943ae4fad",
+      "bytes": 33352,
+      "previous": {
+        "sha256": "d61972186f57c2f58c309bea9632923ee4b7a9c0627f21fbe76cc5f96670152d",
+        "bytes": 33164,
+        "path": "docs/integration/match-phone-predecessors/d61972186f57c2f58c309bea9632923ee4b7a9c0627f21fbe76cc5f96670152d"
+      }
+    },
+    "packages/contracts/src/planet-release-capabilities.ts": {
+      "sha256": "6948f5f9187e9fb7057598362eb246d7c2c08593f87aa7294deac582acb25838",
+      "bytes": 5714,
+      "previous": {
+        "sha256": "d83bf08b7965c65e7172ee99b100da848894095368f4d16c5f23def860687fb5",
+        "bytes": 5272,
+        "path": "docs/integration/match-phone-predecessors/d83bf08b7965c65e7172ee99b100da848894095368f4d16c5f23def860687fb5"
+      }
+    },
+    "scripts/check-staging-pregame-release.mjs": {
+      "sha256": "86d00e8c0f184b1a7d580c06f6a3a3721a0253ae6c33e0bf9ab87a2581285a94",
+      "bytes": 7595,
+      "previous": {
+        "sha256": "cb0349d4e43cc87bfb549f5718f64de353cc5dfa1c09c74df79aeba2164ca0d9",
+        "bytes": 6752,
+        "path": "docs/integration/match-phone-predecessors/cb0349d4e43cc87bfb549f5718f64de353cc5dfa1c09c74df79aeba2164ca0d9"
+      }
+    },
+    "scripts/hosted-art-releases.mjs": {
+      "sha256": "c84c7a02adaea2672101180888302e4ee85c7da88e812c236fbd3dec5348c2f1",
+      "bytes": 4208,
+      "previous": {
+        "sha256": "405d50fd1504ca73f3206d4af1c6b9fe0eec169f3228255f64e82d7334dcc74e",
+        "bytes": 3826,
+        "path": "docs/integration/match-phone-predecessors/405d50fd1504ca73f3206d4af1c6b9fe0eec169f3228255f64e82d7334dcc74e"
+      }
+    },
+    "scripts/runtime-art-release.mjs": {
+      "sha256": "61b762630bc13f2e421292d5bf0f7185886fe89c91a9832ee9498aa8ffe3c552",
+      "bytes": 24605,
+      "previous": {
+        "sha256": "8b97833766150fa3059e4e2aa954f2408d3f1d6d4db6429605f82ef7109e85c2",
+        "bytes": 21301,
+        "path": "docs/integration/match-phone-predecessors/8b97833766150fa3059e4e2aa954f2408d3f1d6d4db6429605f82ef7109e85c2"
+      }
+    },
+    "services/match-worker/src/actor/README.md": {
+      "sha256": "ca42123d262d77813794bd1c9d902f57632dca781f34108a26ec5be9e5eea0dd",
+      "bytes": 3465,
+      "previous": {
+        "sha256": "8c34c59285bb87d1fd91bc54e9577d2a32d490d5cd897d85484c860953eee9cc",
+        "bytes": 3204,
+        "path": "docs/integration/match-phone-predecessors/8c34c59285bb87d1fd91bc54e9577d2a32d490d5cd897d85484c860953eee9cc"
+      }
+    },
+    "services/match-worker/wrangler.jsonc": {
+      "sha256": "c82e001a3acf2f0c2b50172a439f658a52fcb73e5c59eb627fa1e70dc314aa73",
+      "bytes": 732,
+      "previous": {
+        "sha256": "c5ea04343c7669ed568e01d870a5dfe556c54ee8755ca1771e3a98f1da271b26",
+        "bytes": 732,
+        "path": "docs/integration/match-phone-predecessors/c5ea04343c7669ed568e01d870a5dfe556c54ee8755ca1771e3a98f1da271b26"
+      }
+    }
+  },
+  "addedInputs": [
+    "apps/game/hosted/planet/food-app.mjs",
+    "design/phone-ui/components/food/food-display.mjs",
+    "design/phone-ui/components/food/food-input.mjs",
+    "design/phone-ui/components/food/food-machine.mjs",
+    "design/phone-ui/components/food/food-pose.mjs",
+    "design/phone-ui/components/food/food-render.mjs",
+    "design/phone-ui/components/food/food-scene.mjs",
+    "design/phone-ui/components/food/food.css",
+    "design/phone-ui/components/food/food.mjs",
+    "services/match-worker/src/actor/README.md",
+    "services/match-worker/wrangler.jsonc"
+  ],
+  "newInputs": {
+    "apps/game/hosted/planet/food-surface-input.mjs": {
+      "sha256": "66e8161482ad51fb352cd3519c54783457a42c9e8dbc5ae0c12d13b5a74a0775",
+      "bytes": 2783
+    },
+    "apps/game/hosted/planet/food-surface.mjs": {
+      "sha256": "9e3938cad1cb59ee4459cdede5e58594ea0c803ec40e200aa31a9dc6be32a1bf",
+      "bytes": 4415
+    },
+    "apps/game/hosted/planet/room-picture-availability.mjs": {
+      "sha256": "6871b54dfdfd26f4641c7782eb5af8c15320619e63f2155aa8fb7128a9fdce3d",
+      "bytes": 2509
+    },
+    "design/phone-ui/components/food-people/arms.mjs": {
+      "sha256": "4b3811a526c7aada595d6cef29bd44bcd087c246be73b54e520928a590b51ac2",
+      "bytes": 7815
+    },
+    "design/phone-ui/components/food-people/layers.mjs": {
+      "sha256": "0e4922093889be6a7b59a662b69595349e08084589049c085f51d15f9ae80a6b",
+      "bytes": 7959
+    },
+    "design/phone-ui/components/food-people/light.mjs": {
+      "sha256": "469d3a8268b58173f2ae042dcb943d25609e0648a602bd40de3700a64e7e6e8c",
+      "bytes": 5774
+    },
+    "design/phone-ui/components/food-people/motion.mjs": {
+      "sha256": "4be07d8250a31e5bc0b2dca3e246040ab347188857a76d1a263e4c509e4a7064",
+      "bytes": 10964
+    },
+    "design/phone-ui/components/food-people/rig.mjs": {
+      "sha256": "1bc35cbe9af5458a1b10a494dc17eb18ec48ba18f772461717df15dfb73d8c23",
+      "bytes": 1052
+    },
+    "design/phone-ui/components/food-people/stations.mjs": {
+      "sha256": "4bc52386ff557d5745e116cacd5b9a99033cae9a8a98f71c61ad498bbe50e65a",
+      "bytes": 8983
+    },
+    "design/phone-ui/components/food-people/view.mjs": {
+      "sha256": "34f37fbbe0fbefbdc570d3cac6d345e6cd4820adcd3e48c38f7142d5a9114b0e",
+      "bytes": 3383
+    },
+    "design/phone-ui/components/food-people/world.mjs": {
+      "sha256": "4e31ff3d3aaec8fc3404294928af2ec2d82e05c5b686e3590b45654d3f723da8",
+      "bytes": 4618
+    },
+    "design/phone-ui/components/food-room3d/endings.mjs": {
+      "sha256": "d56f2457f08d98cb291ae9e863f43b25f24f6f7bb753bfbe8e8bcd5ababd73d5",
+      "bytes": 7176
+    },
+    "design/phone-ui/components/food-room3d/figures.mjs": {
+      "sha256": "a91626cda1d646caf74cc3712652671c58d0dfd440266f414bd2dac144e4ebb0",
+      "bytes": 17905
+    },
+    "design/phone-ui/components/food-room3d/food-room3d.mjs": {
+      "sha256": "93b102656d9df53fc44d504814845ed8de54ad50cfc1365130478faf59c183a1",
+      "bytes": 5205
+    },
+    "design/phone-ui/components/food-room3d/paint.mjs": {
+      "sha256": "b0108af6ca81fabc10d67052a9d224d2634b8db13c9679c762b015cad0ac5a34",
+      "bytes": 91166
+    },
+    "design/phone-ui/components/food-room3d/room.mjs": {
+      "sha256": "ba3a388fd71595267e51def7dd0fe4a2b4956c5bf25260ab79d88318e0cc4699",
+      "bytes": 90516
+    },
+    "design/phone-ui/components/food/food-gauge.mjs": {
+      "sha256": "ac146ab507f520faa4b59686183927e0be5eeee71efc6becfa631e6e5058797a",
+      "bytes": 1107
+    },
+    "design/phone-ui/components/food/food-geometry.mjs": {
+      "sha256": "2e2fe108ba3337fbeee54a8abcf4715e1a7724a2340b613f8395d9326a67e78c",
+      "bytes": 1443
+    },
+    "design/phone-ui/components/food/food-icons.mjs": {
+      "sha256": "467d7fcfd89d4426e94084f52f5ade73cb351b13df424357de4c6fb2fb01e45a",
+      "bytes": 18628
+    },
+    "design/phone-ui/components/food/food-ink.mjs": {
+      "sha256": "9feddc2b8cdbc83d9ffc7f0b5d9722e72fa8e82c76d34f4d94d591fa6bd42e48",
+      "bytes": 2460
+    },
+    "design/phone-ui/components/food/food-kit.css": {
+      "sha256": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
+      "bytes": 57285
+    },
+    "design/phone-ui/components/food/food-notice.mjs": {
+      "sha256": "cb08ee8739c17dde8a79517be4b909348af4c3efa18ac439f16607d03bcce4d0",
+      "bytes": 1248
+    },
+    "design/phone-ui/components/food/food-surface.css": {
+      "sha256": "0aa89d8121b50ca8c53fc522c753c1467cd8060a33c7ebe3bf4fb47a7a27bd26",
+      "bytes": 1089
+    },
+    "design/phone-ui/components/food/food-tags.mjs": {
+      "sha256": "65ec72fd81f6c8c419bb4083a04e972f2c05150be64927f0c2c68860bdff788e",
+      "bytes": 1024
+    },
+    "design/phone-ui/components/food/food-ui.mjs": {
+      "sha256": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
+      "bytes": 14436
+    },
+    "design/phone-ui/components/room-people/room-a-views/at-capsule.mjs": {
+      "sha256": "0361c5bedf05923d8448aba4a0d0751e99ed2a5dfa8ebc0085cc53137d744fe9",
+      "bytes": 1439
+    },
+    "design/phone-ui/components/room-people/room-a-views/camera.mjs": {
+      "sha256": "3b1515dd0f69b29253104014bc0747a5e53acb602019322ddd051290f1c71902",
+      "bytes": 4046
+    },
+    "design/phone-ui/components/room-people/room-a-views/cameras-a.mjs": {
+      "sha256": "f79052c06379cc3db639a6d4187aee27c93f1030d5a1f3f2b68c7e871d055cdd",
+      "bytes": 10424
+    },
+    "design/phone-ui/components/room-people/room-a-views/ground.mjs": {
+      "sha256": "57a7692405cc1787fd7eac6e38be0586fc850540b4986e16e30fb44023353120",
+      "bytes": 8299
+    },
+    "design/phone-ui/components/room-people/room-a-views/lighting.mjs": {
+      "sha256": "4b47e6e80f869994ccb05213f2279a7aeef1152976049c6cb14a725502056bcd",
+      "bytes": 4053
+    },
+    "design/phone-ui/components/room-people/room-a-views/measured-a.mjs": {
+      "sha256": "40301e8ea8b7816bd594f6ce1a476257a27df7237fcd866a4e17bb9437217f1e",
+      "bytes": 761
+    },
+    "design/phone-ui/components/room-people/room-a-views/measured.mjs": {
+      "sha256": "268fae3b8d4daf68286a8dd6b9008294e0bb07a06b1d715cb41d0c8d8e5b75f5",
+      "bytes": 1402
+    },
+    "design/phone-ui/components/room-people/room-a-views/people-a.mjs": {
+      "sha256": "d8dcc8bd5b8f0ace692e06922762877b3b65fed07d09057dc2e5f2f4cd9f3e3d",
+      "bytes": 22274
+    },
+    "design/phone-ui/components/room-people/room-a-views/people-views.mjs": {
+      "sha256": "090c442602d6709dc36c0afb949436df286d7961acfaa1d0702936a000f44fd3",
+      "bytes": 16808
+    },
+    "design/phone-ui/components/room-people/room-a-views/station.mjs": {
+      "sha256": "6910e62ce1a43adb9819ffcdfd49631fedba8dfd5e4e53109fc823089f07aebe",
+      "bytes": 14244
+    },
+    "design/phone-ui/components/room-people/room-a-views/stations-a.mjs": {
+      "sha256": "158689690d637f15553c9cc78e8d2652417331dceca7ff96f50de1a9a1ea7077",
+      "bytes": 31813
+    },
+    "design/phone-ui/components/room-people/room-a-views/tones-a.mjs": {
+      "sha256": "a0263208b9226076dc659e17ee280938184d5da719ca8b676acfa7fa3ce07312",
+      "bytes": 1545
+    },
+    "design/phone-ui/components/room-people/room-a-views/views-a.mjs": {
+      "sha256": "6d6e404b545611a806b544b56e48dcbc05f87da6093e93f66f679a6c76394a1b",
+      "bytes": 2410
+    },
+    "design/phone-ui/components/room-people/room-a-views/views.mjs": {
+      "sha256": "3198384068a321500a1aeea73519e2c7394db84464b9a50dc9704fb0516692fb",
+      "bytes": 3087
+    },
+    "design/phone-ui/components/room-people/room-a-views/walk.mjs": {
+      "sha256": "1e96a325c757d20ac0d9cfcd77da07e7148c11c7956942c1db72623d814516a4",
+      "bytes": 1771
+    },
+    "design/phone-ui/components/room-people/room-b-people/draw.mjs": {
+      "sha256": "29589b0e8ed5330a20577b37ee8cc609830d1896192ef1ed167eda37b044d69f",
+      "bytes": 14677
+    },
+    "design/phone-ui/components/room-people/room-b-people/ground.mjs": {
+      "sha256": "54626532a2f2c134786634a6762c0916bcf613a4bf7130bf9559572ea4325e7e",
+      "bytes": 8123
+    },
+    "design/phone-ui/components/room-people/room-b-people/heads.mjs": {
+      "sha256": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+      "bytes": 29691
+    },
+    "design/phone-ui/components/room-people/room-b-people/lib.mjs": {
+      "sha256": "ed6d92bcac5d2dd57d4bbf804181c6219b012608adaa2f3f5a0b9429b4887951",
+      "bytes": 751
+    },
+    "design/phone-ui/components/room-people/room-b-people/lit.mjs": {
+      "sha256": "68939cadf04461c21eb85d68a3238be3ccae754c8a89ccbe68c1354c25538464",
+      "bytes": 35108
+    },
+    "design/phone-ui/components/room-people/room-b-people/measured.mjs": {
+      "sha256": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+      "bytes": 909
+    },
+    "design/phone-ui/components/room-people/room-b-people/mount.mjs": {
+      "sha256": "b7e4545e9ce59cf0482cdacd7a1c04491cb4b3ac33d967aa6d8a8fdb0e6d8fff",
+      "bytes": 8179
+    },
+    "design/phone-ui/components/room-people/room-b-people/poses.mjs": {
+      "sha256": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+      "bytes": 11097
+    },
+    "design/phone-ui/components/room-people/room-b-people/turn.mjs": {
+      "sha256": "11ce52a359b6299369d0c2cba093734cefd1aa37959276890ade5eacc6776b11",
+      "bytes": 25234
+    },
+    "design/phone-ui/components/room-people/room-b-views/camera.mjs": {
+      "sha256": "182f9c8e164ea0cfe055383168d990fab491167cbc6a86f44d06d843b87e740f",
+      "bytes": 3747
+    },
+    "design/phone-ui/components/room-people/room-b-views/cameras-data.mjs": {
+      "sha256": "af2bba0ba372c35ee03feab74d5319ce2242b24ba16c47e8f2ba8f07eab6f0b8",
+      "bytes": 1660
+    },
+    "design/phone-ui/components/room-people/room-b-views/finish.mjs": {
+      "sha256": "b5a00d9cdffdc2c50da27fcbc0b955a300c15f8bb0692f395b1aa8ad21526969",
+      "bytes": 719
+    },
+    "design/phone-ui/components/room-people/room-b-views/lighting.mjs": {
+      "sha256": "575a21bd620d8c90905a42edd993330ea8916d12a522f130a5074a76a2bdf0d1",
+      "bytes": 3602
+    },
+    "design/phone-ui/components/room-people/room-b-views/measured-b.mjs": {
+      "sha256": "2bb87fc43db4fa4c556eb116c52c4dcccecb75d1326e81b69bb785d019153c4d",
+      "bytes": 955
+    },
+    "design/phone-ui/components/room-people/room-b-views/measured-c.mjs": {
+      "sha256": "a82e20375df17de32a1dd5cc7e35d8b5a15273785c349888a4521ac24f5f64c7",
+      "bytes": 954
+    },
+    "design/phone-ui/components/room-people/room-b-views/measured-d.mjs": {
+      "sha256": "cf1a09a505c8cf484bacb7659749c19a76888a2a2634ca137141cdead70941f4",
+      "bytes": 923
+    },
+    "design/phone-ui/components/room-people/room-b-views/measured-e.mjs": {
+      "sha256": "464eb400a54237423b964c5be2960b156684b50d27395ca5bed6a197279e6b5d",
+      "bytes": 952
+    },
+    "design/phone-ui/components/room-people/room-b-views/people-d.mjs": {
+      "sha256": "b86deadbf8ff84730b0f1a1c87eed51b37c17167002a7f25c615739c416e194f",
+      "bytes": 13571
+    },
+    "design/phone-ui/components/room-people/room-b-views/station.mjs": {
+      "sha256": "ce349bfcdc38364bd1f719b0a92bc8cde1704cae5fea7b36a2d44d1669144f0e",
+      "bytes": 13563
+    },
+    "design/phone-ui/components/room-people/room-b-views/stations-b.mjs": {
+      "sha256": "dc6fba2747097e3970c3834481bb45da1a37f7e01d277a06f6e709f9137363cb",
+      "bytes": 12400
+    },
+    "design/phone-ui/components/room-people/room-b-views/stations-c.mjs": {
+      "sha256": "ba6a32a0dbf73497342d62321716e6a303d0dfc7142c5916f1a0e550e0259b03",
+      "bytes": 10732
+    },
+    "design/phone-ui/components/room-people/room-b-views/stations-d.mjs": {
+      "sha256": "c0b1d89bd5a22cf2f45a8be521d8eadac5722de30e9a1a70e1ebed7121306af0",
+      "bytes": 5590
+    },
+    "design/phone-ui/components/room-people/room-b-views/stations-e.mjs": {
+      "sha256": "cf8913ce8431cd6711e6e010a28dcc3fa1718f5680f3227020bf6c12888ddb35",
+      "bytes": 11059
+    },
+    "design/phone-ui/components/room-people/room-b-views/views.mjs": {
+      "sha256": "19a5ebe26d60930f469eb2052c8c599a0f74feaa7d5ce6fe4b6a9c41482212bf",
+      "bytes": 7115
+    },
+    "design/phone-ui/components/room-people/room-b-visit/stand.mjs": {
+      "sha256": "625ab2eb2e31e0d022d53fb74c6698ed22b8868c1c1d4319a0adb6a3f9e638aa",
+      "bytes": 6035
+    },
+    "design/phone-ui/components/room-people/room-people.mjs": {
+      "sha256": "58170a3a79910e46c134937a738da01a99b9675e18e4e372c959ec8e771bf682",
+      "bytes": 27391
+    },
+    "design/phone-ui/components/room-scene/painted.mjs": {
+      "sha256": "faeac8dc354ca19d9c19eafeca24494b4193cec81361dd0a173430b4ad005bc5",
+      "bytes": 21630
+    },
+    "design/phone-ui/components/room-scene/room-views-room-a.mjs": {
+      "sha256": "086ffb160e8f190eec7607d0a4f3ac7819ad2eb5d9a2a3e883f58583e64a1b8d",
+      "bytes": 31475
+    },
+    "design/phone-ui/components/room-scene/room-views-room-b.mjs": {
+      "sha256": "e880ab1b68f43d320a697a7b3906fdba73a4c4173ab7ecc4a45dd0c9a88345ec",
+      "bytes": 61499
+    },
+    "design/releases/design-0.10.3.json": {
+      "sha256": "c5e1c4860cfc02705804c2310c30b809bd008197b9bb0724ad1726b11f00c417",
+      "bytes": 4876
+    },
+    "design/releases/room-views-1.1.0.json": {
+      "sha256": "73ceb337479acc27783c18e3d95de1a48758cbdcf11c7852f89b408dbbac7098",
+      "bytes": 1930
+    },
+    "rules/overlays/planet-food-task-presentation-owner-decision-2026-12-08.json": {
+      "sha256": "0cc43a3fb417b231596a10d95ee2632973a0602028ce3905497a44aa3c594e52",
+      "bytes": 2869
+    },
+    "scripts/room-views-release.mjs": {
+      "sha256": "efa4fd15b82ddb27cec1aa829170a7910561ac6fa0b49e393b349bc36883c0a5",
+      "bytes": 6515
+    }
+  },
+  "reviewedVisualInputs": {
+    "design/phone-ui/components/actions/actions.mjs": {
+      "release": "actions-0.3.1",
+      "pullRequest": 411,
+      "commit": "af780688836cdf8f5392b0348f02eec573d68d41"
+    },
+    "design/phone-ui/components/boarding-stage/boarding-stage.mjs": {
+      "release": "boarding-stage-0.1.0",
+      "pullRequest": 336,
+      "commit": "2088712a96ab2e3654373b4420abff08912f3759"
+    },
+    "design/phone-ui/components/entry-connection/entry-connection.mjs": {
+      "release": "entry-connection",
+      "pullRequest": 385,
+      "commit": "cf771acef83c8c6ce3222de9712a76c2d3eef905"
+    },
+    "design/phone-ui/components/hacker/hacker.mjs": {
+      "release": "hacker-0.1.3",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/hospital-panel/hospital-panel.mjs": {
+      "release": "hospital-panel-0.1.1",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/host-controls/host-controls.mjs": {
+      "release": "host-controls-0.1.2",
+      "pullRequest": 336,
+      "commit": "2088712a96ab2e3654373b4420abff08912f3759"
+    },
+    "design/phone-ui/components/icons.mjs": {
+      "release": "phone-ui-icons-1.3.0",
+      "pullRequest": 385,
+      "commit": "cf771acef83c8c6ce3222de9712a76c2d3eef905"
+    },
+    "design/phone-ui/components/kit/kit.mjs": {
+      "release": "component-kit-0.9.1",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/office-decisions/office-decisions.mjs": {
+      "release": "office-decisions-0.1.2",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.css": {
+      "release": "phone-shell-0.3.9",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/phone-shell/phone-shell.mjs": {
+      "release": "phone-shell-0.3.9",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/private-talk/private-talk.mjs": {
+      "release": "private-talk-0.1.1",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    },
+    "design/phone-ui/components/role-stage/role-stage.mjs": {
+      "release": "role-stage-0.1.0",
+      "pullRequest": 336,
+      "commit": "2088712a96ab2e3654373b4420abff08912f3759"
+    },
+    "design/phone-ui/components/room-scene/framing.mjs": {
+      "release": "room-scene-0.8.0",
+      "pullRequest": 404,
+      "commit": "985a76e67e6629f1f2df5a7742638b1d111bbac3"
+    },
+    "design/phone-ui/components/room-scene/room-extension.mjs": {
+      "release": "room-scene-0.8.0",
+      "pullRequest": 404,
+      "commit": "985a76e67e6629f1f2df5a7742638b1d111bbac3"
+    },
+    "design/phone-ui/components/room-scene/room-scene.css": {
+      "release": "room-scene-0.8.0",
+      "pullRequest": 404,
+      "commit": "985a76e67e6629f1f2df5a7742638b1d111bbac3"
+    },
+    "design/phone-ui/components/room-scene/room-scene.mjs": {
+      "release": "room-scene-0.8.0",
+      "pullRequest": 404,
+      "commit": "985a76e67e6629f1f2df5a7742638b1d111bbac3"
+    },
+    "design/phone-ui/components/vote/vote.mjs": {
+      "release": "vote-0.1.2",
+      "pullRequest": 336,
+      "commit": "4fccd5dcd2858a2603ee8c5d48b481a140b65715"
+    }
+  },
+  "evidenceSuccessors": {
+    "design/phone-ui/review/room-connection/check.json": {
+      "sha256": "55201ffa9e9bf00ce186c532280c02b754dea3a924e51549055fd6ce2e5a01b4",
+      "bytes": 243594,
+      "previous": {
+        "sha256": "ca50dc691db7002ffd9b71ad26581baaceb2ce687df566de00810740e9b19bd8",
+        "bytes": 124407,
+        "path": "docs/integration/match-phone-predecessors/ca50dc691db7002ffd9b71ad26581baaceb2ce687df566de00810740e9b19bd8"
+      }
+    },
+    "design/phone-ui/review/room-connection/compare.json": {
+      "sha256": "53494ccccbb8475af9d6cc465d78c802ee258d6f8ab3098d981e4470fe91b21e",
+      "bytes": 9512,
+      "previous": {
+        "sha256": "ef0802976c0034b3de1d821d25d6761171f83c545d11094b581a330da9c08be5",
+        "bytes": 8732,
+        "path": "docs/integration/match-phone-predecessors/ef0802976c0034b3de1d821d25d6761171f83c545d11094b581a330da9c08be5"
+      }
+    }
+  }
+}

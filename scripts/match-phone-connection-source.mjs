@@ -51,6 +51,8 @@ export const CARD_ACTIONS_ADAPTER_SOURCE = 'docs/integration/staging-card-action
 const CARD_ACTIONS_ADAPTER_SHA256 = 'aa68b07dba111bbd8db1af7874d8a510636ce8f6406e48761a55fff430f67374';
 export const PRIVATE_TALK_RETURN_SOURCE = 'docs/integration/staging-private-talk-return-source.json';
 const PRIVATE_TALK_RETURN_SHA256 = 'ac8561d1841c368e5e6a8c983b458be8da5f3b248d4f7c07f5d62ebd2c1d699f';
+export const ROOMS_FOOD_PHONE_SOURCE = 'docs/integration/staging-rooms-food-phone-source.json';
+const ROOMS_FOOD_PHONE_SHA256 = '3c521356dd1fa118bbee25d2ff61c9eb87222ed61e5b2f980267ecdbedbbbb57';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -113,6 +115,16 @@ function applySourceSupplement(root, record, source, digest, schema, parentDiges
   for (const [path, entry] of Object.entries(supplement.newInputs ?? {})) {
     check(!Object.hasOwn(record.inputs, path), `existing source input requires its predecessor: ${path}`);
     record.inputs[path] = entry;
+  }
+  for (const [path, {previous, ...current}] of Object.entries(supplement.evidenceSuccessors ?? {})) {
+    const prior = record.evidence[path];
+    check(source === ROOMS_FOOD_PHONE_SOURCE &&
+      ['design/phone-ui/review/room-connection/check.json', 'design/phone-ui/review/room-connection/compare.json'].includes(path) &&
+      prior?.sha256 === previous.sha256 && prior.bytes === previous.bytes &&
+      previous.path === 'docs/integration/match-phone-predecessors/' + previous.sha256,
+      'Room comparison evidence predecessor differs: ' + path);
+    record.evidence[previous.path] = prior;
+    record.evidence[path] = current;
   }
   record.evidence[source] = {bytes: bytes.length, sha256: digest};
   return true;
@@ -237,6 +249,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, CARD_ACTIONS_ADAPTER_SOURCE), 'Private Talk return requires the integrated Card and Actions adapter');
       applySourceSupplement(root, record, PRIVATE_TALK_RETURN_SOURCE, PRIVATE_TALK_RETURN_SHA256,
         'mothership.staging-private-talk-return-source/1', CARD_ACTIONS_ADAPTER_SHA256);
+    }
+    if (exists(root, ROOMS_FOOD_PHONE_SOURCE)) {
+      check(exists(root, PRIVATE_TALK_RETURN_SOURCE), 'Rooms A and B and the Food Task require the reviewed Private Talk phone');
+      applySourceSupplement(root, record, ROOMS_FOOD_PHONE_SOURCE, ROOMS_FOOD_PHONE_SHA256,
+        'mothership.staging-rooms-food-phone-source/1', PRIVATE_TALK_RETURN_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

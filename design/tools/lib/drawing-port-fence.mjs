@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { readFileSync, lstatSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { posix, resolve } from 'node:path';
 import ts from 'typescript';
 
 export const REVIEWED_DRAWING_PORTS = JSON.parse(readFileSync(new URL('./reviewed-drawing-ports.json', import.meta.url), 'utf8'));
@@ -68,6 +68,8 @@ export const CARD_ACTIONS_ADAPTER_TOOLING = 'docs/integration/staging-card-actio
 const CARD_ACTIONS_ADAPTER_TOOLING_SHA256 = 'dbabf2688f9cc7ed18deabdbe5d73b7837f7e137c28d3620befabecef81f8e0a';
 export const PRIVATE_TALK_RETURN_TOOLING = 'docs/integration/staging-private-talk-return-tooling.json';
 const PRIVATE_TALK_RETURN_TOOLING_SHA256 = '6417ec2d9d8792b60a99738d4f46b6e9d2f1e101ccaa88495457a2bff9742f99';
+export const ROOMS_FOOD_PHONE_TOOLING = 'docs/integration/staging-rooms-food-phone-tooling.json';
+const ROOMS_FOOD_PHONE_TOOLING_SHA256 = '2dc921734fd903972f9c098ceb873ef34d0e768e602de314cd2978d7e7f0846b';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -360,6 +362,28 @@ export function readDrawingPolicy(root) {
   if (talkReturn) {
     if (!cardAdapter) throw Error('Private Talk return requires the integrated Card and Actions adapter tooling');
     applyAdapterMetadata(policy, talkReturn);
+  }
+  const stagedPhone = applyToolingSupplement(root, policy, ROOMS_FOOD_PHONE_TOOLING, ROOMS_FOOD_PHONE_TOOLING_SHA256,
+    PRIVATE_TALK_RETURN_TOOLING_SHA256, 'mothership.staging-rooms-food-phone-tooling/1');
+  if (stagedPhone) {
+    if (!talkReturn) throw Error('Rooms A and B and the Food Task require the reviewed Private Talk phone tooling');
+    if (stagedPhone.hostedBuilderUpdated) applyHostedBuilder(policy, stagedPhone);
+    for (const [area, entries] of [['ports', stagedPhone.ports], ['metadataFiles', stagedPhone.metadata]]) {
+      for (const [path, change] of Object.entries(entries)) {
+        const previous = policy[area][path];
+        if ((previous?.sha256 ?? null) !== change.previousSha256 || stagedPhone.requiredFiles[path] !== change.sha256)
+          throw Error('The staging phone adapter differs from its registered predecessor or successor: ' + path);
+        const imports = change.imports ?? [];
+        for (const specifier of imports) {
+          const target = posix.normalize(posix.join(posix.dirname(path), specifier));
+          if (!specifier.startsWith('.') || !target.startsWith('design/phone-ui/components/') || !stagedPhone.requiredFiles[target])
+            throw Error('The staging phone must reference an exact registered component: ' + path);
+        }
+        policy[area][path] = {...previous, sha256: change.sha256,
+          permittedLiterals: [...new Set([...(previous?.permittedLiterals ?? []), ...imports])],
+          ...(area === 'ports' ? {sourceCommit: stagedPhone.runtimeSource, sourceRegistration: 'docs/integration/staging-rooms-food-phone-source.json'} : {})};
+      }
+    }
   }
   return policy;
 }
