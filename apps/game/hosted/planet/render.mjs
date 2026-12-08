@@ -19,6 +19,7 @@ import {FRAME} from '../scene-drawing/body.mjs';
 import {INJURED} from '../scene-drawing/gestures.mjs';
 import {outfitFor} from '../scene-drawing/wardrobe.mjs';
 import {mountRoomScene,roomSceneFrame,roomScenePlaces,ROOM_SCENE_DEFAULTS} from '../../../../design/phone-ui/components/room-scene/room-scene.mjs';
+import {createRoomPictureCheck} from './room-picture-availability.mjs';
 import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneOverlays,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
 import {connectShellLifecycle,createServerClock,ownPersonSeen,phaseClosed,shellFocusOrder,shellHandlers,shellHostSheet,shellInput,shellHeldEnter,shellOpenerKeeps,shellRuns,shellSheetEntered,shellSheetFocus,shellStatus,SHELL_SHEET_TITLE} from './shell-input.mjs';
@@ -451,7 +452,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  // owner, 15 November 2026, for all five rooms). This renderer gives it the room's inputs, sends its taps
  // to the controller and owns its lifecycle; the board view, the capsule and the display stay on paintBoardV2.
  function retireBoardPaint(){films.clear();rescue.clear();cinematic.clear();clearBlocks();disposeCrewMounts(holder);holder._boardV2Paint?.board?.remove();holder.replaceChildren();delete holder._boardV2Paint;}
- function closeScene(){if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
+ const roomPictures=createRoomPictureCheck(win);
+ function closeScene(){roomPictures.clear();if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
  function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else scene.suspend();}}
  function paintScene(){
   const size=shellStage??{width:allLayouts.width,height:allLayouts.stageHeight};
@@ -469,6 +471,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
    scene=mountRoomScene(sceneHost,input,roomSceneHandlers({choose,openPanel,focusNext:()=>{if(shellFrame)focusTitle();else focusBack();}}));
    sceneKey=roomSceneKey(model);sceneInput=roomSceneInputKey(input);sceneRunning=true;syncSceneActivity();
   }else{const key=roomSceneInputKey(input);if(key!==sceneInput){sceneInput=key;scene.update(input);}}
+  roomPictures.inspect(scene,input);
   return sceneOverlay(input);
  }
  /** Today's films and effects in the scene's own films container (room-scene 0.4.0), which makes no stacking

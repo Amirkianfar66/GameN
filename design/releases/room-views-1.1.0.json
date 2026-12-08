@@ -1,0 +1,45 @@
+{
+  "schema": "mothership.room-views-art/1",
+  "roomDrawing": "room-views-1.1.0",
+  "designerCommit": "985a76e67e6629f1f2df5a7742638b1d111bbac3",
+  "mastersCommit": "8ca95751af863927e24a08540c6909b904b9f3e7",
+  "inventory": {
+    "path": "design/room-views/release/room-views-1.1.0/manifest.json",
+    "sha256": "dac837c5994287cbef45de661fdab3310681eab411bef57d2694cc102fb6bbde"
+  },
+  "check": {
+    "path": "design/room-views/release/room-views-1.1.0/check.json",
+    "sha256": "61934a6f965cf9a4eb1b6b21c61366dea246bb4cbab832775d3819da07eac365"
+  },
+  "budgetBytesPerView": 700000,
+  "fileCount": 91,
+  "totalBytes": 5859002,
+  "perView": {
+    "room-a": {
+      "A": 644738,
+      "B": 523354,
+      "C": 505688,
+      "D": 624906,
+      "E": 532260
+    },
+    "room-b": {
+      "A": 650280,
+      "B": 565484,
+      "C": 660346,
+      "D": 606066,
+      "E": 545880
+    }
+  },
+  "drawingInventory": {
+    "path": "design/room-drawing/assets/manifest.json",
+    "sha256": "9c5257868b8f400ae107e146af6ab4031b05be20005726ef592fb3e837b7815b"
+  },
+  "fixedExtensions": {
+    "design/phone-ui/components/room-scene/assets/command-room.extend-dark.svg": "7ab17ab82bf4e6636339bcdba24a53f4a09b210de28676e23de79acb67423aa3",
+    "design/phone-ui/components/room-scene/assets/command-room.extend.svg": "00e6b1f42b9c25424fe27ed63f242ce8f50e5728ffd508f0a04a57737a3f9c13",
+    "design/phone-ui/components/room-scene/assets/hospital.extend-dark.svg": "66c570b3d23a48dfb065d30ac8f71265bb98ed8f3ab0ed1cbda621cb28df573c",
+    "design/phone-ui/components/room-scene/assets/hospital.extend.svg": "023ba0034fbdc543799d5f41bc846e9f4468be9174d39cddf1ccd84410f47d13",
+    "design/phone-ui/components/room-scene/assets/jail.extend-dark.svg": "642c57180e3906b760ffb4472137f52b60894ebe4c6d24f0a719a367d0037497",
+    "design/phone-ui/components/room-scene/assets/jail.extend.svg": "96e7c24430b476c5f7f4bfe267290de0b2ec214b4376ee837dc8a6f1b58148c1"
+  }
+}
