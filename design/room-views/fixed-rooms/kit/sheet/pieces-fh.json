@@ -1,0 +1,82 @@
+[
+ {
+  "grey": 10,
+  "name": "berth H1 head",
+  "step": 2,
+  "parts": [
+   "berth H1 head unit",
+   "berth H1 pillow end"
+  ],
+  "depthM": 3.09
+ },
+ {
+  "grey": 20,
+  "name": "berth H1 blanket",
+  "step": 2,
+  "parts": [
+   "berth H1 blanket",
+   "berth H1 frame"
+  ],
+  "depthM": 2.04
+ },
+ {
+  "grey": 30,
+  "name": "berth H2 head",
+  "step": 2,
+  "parts": [
+   "berth H2 head unit",
+   "berth H2 pillow end"
+  ],
+  "depthM": 3.09
+ },
+ {
+  "grey": 40,
+  "name": "berth H2 blanket",
+  "step": 2,
+  "parts": [
+   "berth H2 blanket",
+   "berth H2 frame"
+  ],
+  "depthM": 2.04
+ },
+ {
+  "grey": 50,
+  "name": "berth H3 head",
+  "step": 2,
+  "parts": [
+   "berth H3 head unit",
+   "berth H3 pillow end"
+  ],
+  "depthM": 4.82
+ },
+ {
+  "grey": 60,
+  "name": "berth H3 blanket",
+  "step": 2,
+  "parts": [
+   "berth H3 blanket",
+   "berth H3 frame"
+  ],
+  "depthM": 3.77
+ },
+ {
+  "grey": 70,
+  "name": "berth H4 head",
+  "step": 2,
+  "parts": [
+   "berth H4 head unit",
+   "berth H4 pillow end"
+  ],
+  "depthM": 4.82
+ },
+ {
+  "grey": 80,
+  "name": "berth H4 blanket",
+  "step": 2,
+  "parts": [
+   "berth H4 blanket",
+   "berth H4 frame"
+  ],
+  "depthM": 3.77
+ }
+]

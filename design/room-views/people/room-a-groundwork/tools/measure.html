@@ -1,0 +1,135 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Room A groundwork: measure</title>
+<style>html,body{margin:0;background:transparent}#host{position:absolute;left:260px;top:260px}</style>
+<div id="host"></div>
+<script type="module">
+import {mountGround, STATIONS_A, PHONES} from '../page/ground-stage.mjs';
+import {stationView} from '../page/people/room-b-views/station.mjs';
+import {HATCH, roomOf} from '../page/ground-stage.mjs';
+import {VISITS} from '../page/people/room-a-views/visits-a.mjs';
+import {kindFor} from '../page/people/room-b-views/walker.mjs';
+import {add3, mul3, unit3, UNITS_PER_METRE} from '../page/people/room-b-people/turn.mjs';
+let stage = null;
+const headOnly = on => {
+  let s = document.getElementById('head-only');
+  if (!s) { s = document.createElement('style'); s.id = 'head-only'; document.head.append(s); }
+  s.textContent = on ? '[data-rb-layer="figure"]:not([data-rb-walker]) [data-rb-part]:not([data-rb-part="head"]) { visibility: hidden !important; }' : '';
+};
+const only = what0 => {
+  // what: 'figure' (the person's own drawing at the station), 'head' (its head alone), 'kept', 'walker', or 'all'
+  // (the stage as it is shown).
+  headOnly(what0 === 'head');
+  const what = what0 === 'head' ? 'figure' : what0;
+  for (const el of stage.el.children) {
+    const g = el.getAttribute('data-ground'), layer = el.getAttribute('data-rb-layer'), walker = el.hasAttribute('data-rb-walker');
+    let show = true;
+    if (what !== 'all') show = (what === 'figure' && (layer === 'figure' || layer === 'front') && !walker) || (what === 'kept' && layer === 'kept') || (what === 'walker' && walker && layer === 'figure');
+    el.style.visibility = show ? 'visible' : 'hidden';
+  }
+};
+window.measure = {
+  PHONES, OFFSET: 260,
+  mount(view, id, phone) {
+    if (stage) stage.dispose();
+    stage = mountGround(document.getElementById('host'), {view, id, phone});
+    stage.el.style.overflow = 'visible';
+    stage.el.style.contain = 'none';
+    const at = stage.placeOf(), st = stage.cam.stage(phone);
+    return {stage: [st.width, st.height], feet: at.feet, unit: at.unit, depth: at.depth, f: st.f, frames: stage.frames.map(f => ({part: f.part, key: f.entry?.key ?? null})), angle: stage.station.angle, off: stage.station.off, distance: stage.station.distance};
+  },
+  only,
+  home() { stage.showHome(); stage.hold(); },
+  /** The person's work at a moment (ms), held there. */
+  at(t) { stage.showHome(); stage.person.at(t); },
+  away() { stage.showAway(); },
+  frame(i) { const f = stage.showFrame(i); const at = f.entry ? stage.walker.placed : null; return {part: f.part, key: f.entry?.key ?? null, at, feet: f.entry ? f.entry.feet : null, support: f.entry?.support ?? null, kind: f.entry?.kind ?? null, drawing: f.entry?.drawing ?? null}; },
+  get stage() { return stage; },
+  /** Where each foot is on the stage at home (the deck point under the ankle), px. */
+  feetHome() {
+    const st = stage.station, v = stationView(st), at = stage.placeOf(), floor = v.p2([0, 0, 0])[1], out = {};
+    for (const side of ['R', 'L']) { const a = st.pose[`a${side}`], p = v.p2([a[0], 0, a[2]]); out[side] = [at.feet[0] + (62 - p[0]) * at.unit, at.feet[1] + (p[1] - floor) * at.unit]; }
+    return {feet: out, at};
+  },
+  /** Where each foot is on the stage in a drawing of the visit, px; null while the person is at home. */
+  feetAt(i) {
+    const f = stage.showFrame(i), e = f.entry;
+    if (!e) return {part: f.part, key: null};
+    const at = stage.walker.placed, out = {};
+    for (const side of ['R', 'L']) out[side] = [at.feet[0] + (62 - e.feet[side].x) * at.unit, at.feet[1] + e.feet[side].y * at.unit, e.feet[side].up ?? 0];
+    return {part: f.part, key: e.key, kind: e.kind, feet: out, at, seen: e.seen, head: e.head ?? kindFor(stage.id, e.seen), support: e.support ?? null, inFrame: e.inFrame};
+  },
+  /** The plans' own numbers: each walk's length, drawings, how its ends are tied, and what is left of a planted foot's movement (on a stage of focal length 1). */
+  plans() { const out = {}; for (const way of ['there', 'back']) { const p = stage.walker.plans[way]; out[way] = {lengthM: p.length, drawings: p.drawings.length, tied: p.tied, slide: p.slide, first: p.drawings[0].at, last: p.drawings[p.drawings.length - 1].at, heads: p.drawings.map(d => d.head), seen: p.drawings.map(d => Math.round(d.seen))}; } return out; },
+  /** Lyra's wrench in the room: the hand and the end of the jaw as deck points (m), how high each is (m), and the hatch. */
+  wrench() {
+    const st = stage.station, p = st.pose;
+    if (!p.wrench) return null;
+    const tip = add3(p.wR, mul3(unit3(p.wrench.dir), 27.4)), deck = q => roomOf(st, [q[0], q[2]]);
+    return {hand: deck(p.wR), handUpM: p.wR[1] / UNITS_PER_METRE, tip: deck(tip), tipUpM: tip[1] / UNITS_PER_METRE, hatch: HATCH};
+  },
+  /**
+   * How large the drawing is at places of the body, against a standing person at the spot (1 is the same size): at
+   * the hips, at the body's middle (half way from the hips to the neck), at the neck, and the least and most over
+   * every joint. The head and the limbs' thickness are drawn at the standing size whatever these are.
+   */
+  scale() {
+    const st = stage.station, v = stationView(st), p = st.pose, q = P => Math.hypot(v.p2([P[0], P[1] + 1, P[2]])[0] - v.p2(P)[0], v.p2([P[0], P[1] + 1, P[2]])[1] - v.p2(P)[1]);
+    const mid = [(p.pelvis[0] + p.neck[0]) / 2, (p.pelvis[1] + p.neck[1]) / 2, (p.pelvis[2] + p.neck[2]) / 2];
+    const joints = ['pelvis', 'neck', 'hipR', 'hipL', 'kR', 'kL', 'aR', 'aL', 'sR', 'sL', 'eR', 'eL', 'wR', 'wL'].map(j => q(p[j]));
+    return {hips: q(p.pelvis), middle: q(mid), neck: q(p.neck), least: Math.min(...joints), most: Math.max(...joints), spot: q([0, 100, 0])};
+  },
+  /** The tags now, and what the overlay's own checks say. */
+  tagState() { return stage.tagState(); },
+  /** The report's own numbers for this person in this view, and what is worked out here. */
+  seen() { const st = stage.station; return {report: {seen: st.report.seen, depthM: st.report.depthM}, here: {seen: st.angle, depthM: st.depthM}}; },
+  kept(name = 'away') { return stage.keptPoint(name); },
+  path() { return VISITS.views[stage.view].walks[stage.id].points; },
+  /** Reduced motion: an ancestor says so. Returns what play() and visit() then do. */
+  async reduced() {
+    const host = document.getElementById('host');
+    stage.showHome(); stage.hold();
+    const snap = () => [...stage.el.querySelectorAll('[data-rb-layer="figure"] [transform], [data-rb-layer="figure"] [d]')].map(el => (el.getAttribute('transform') ?? '') + (el.getAttribute('opacity') ?? '')).join('|');
+    const held = snap();
+    host.setAttribute('data-motion', 'reduced');
+    stage.play();
+    await new Promise(r => setTimeout(r, 700));
+    const still = snap() === held, visit = stage.visit();
+    await new Promise(r => setTimeout(r, 300));
+    const walkerShown = stage.walker.figure.style.display !== 'none';
+    host.removeAttribute('data-motion');
+    stage.play();
+    await new Promise(r => setTimeout(r, 900));
+    const moves = snap() !== held;
+    stage.hold();
+    return {stillWhenReduced: still, visitStarted: visit, walkerShown, movesWhenNot: moves};
+  },
+  /** Suspend, resume and dispose, as a host would call them. */
+  async lifecycle() {
+    stage.play();
+    await new Promise(r => setTimeout(r, 200));
+    stage.suspend();
+    const snap = () => [...stage.el.querySelectorAll('[data-rb-layer="figure"] [transform]')].map(el => el.getAttribute('transform')).join('|');
+    const a = snap();
+    await new Promise(r => setTimeout(r, 400));
+    const frozen = snap() === a;
+    stage.resume();
+    await new Promise(r => setTimeout(r, 500));
+    const again = snap() !== a;
+    stage.visit();
+    await new Promise(r => setTimeout(r, 500));
+    stage.suspend();
+    const shown = stage.walker.shown?.key ?? null;
+    await new Promise(r => setTimeout(r, 400));
+    const held = (stage.walker.shown?.key ?? null) === shown;
+    stage.resume();
+    await new Promise(r => setTimeout(r, 400));
+    const went = (stage.walker.shown?.key ?? null) !== shown;
+    const el = stage.el;
+    stage.dispose();
+    const gone = !el.isConnected;
+    stage = null;
+    return {suspendHolds: frozen, resumeMoves: again, visitSuspendHolds: held, visitResumes: went, disposeRemoves: gone};
+  },
+};
+</script>

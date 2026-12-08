@@ -1,0 +1,29 @@
+[
+ {
+  "grey": 10,
+  "name": "bench",
+  "step": 2,
+  "parts": [
+   "bench"
+  ],
+  "depthM": 4.15
+ },
+ {
+  "grey": 20,
+  "name": "basin",
+  "step": 2,
+  "parts": [
+   "basin"
+  ],
+  "depthM": 4.8
+ },
+ {
+  "grey": 30,
+  "name": "ration hatch",
+  "step": 3,
+  "kind": "hatch",
+  "parts": [
+   "ration hatch"
+  ]
+ }
+]

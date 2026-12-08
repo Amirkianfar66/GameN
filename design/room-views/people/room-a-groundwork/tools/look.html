@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Room A groundwork: look</title>
+<style>html,body{margin:0;background:#5A4064}#host{position:absolute;left:0;top:0}#solo{position:absolute;left:0;top:0}</style>
+<div id="host"></div><div id="solo"></div>
+<script type="module">
+import {mountGround, STATIONS_A, PHONES} from '../page/ground-stage.mjs';
+import {mountStation} from '../page/people/room-b-views/station.mjs';
+import {skeletonOf} from './ref/gestures.mjs';
+import {ink, figure, crew, head as headDrawing} from '../page/people/room-b-people/lib.mjs';
+let stage = null, solo = null;
+window.look = {
+  PHONES,
+  stage(view, id, phone, {open = false} = {}) { if (stage) stage.dispose(); if (solo) { solo.dispose(); solo = null; } const host = document.getElementById('host'); host.style.left = open ? '120px' : '0'; host.style.top = open ? '60px' : '0'; stage = mountGround(host, {view, id, phone}); if (open) { stage.el.style.overflow = 'visible'; stage.el.style.contain = 'none'; stage.guides(true); } return {width: stage.el.offsetWidth, height: stage.el.offsetHeight, frames: stage.frames.map(f => ({part: f.part, key: f.entry?.key ?? null}))}; },
+  get current() { return stage; },
+  /** The board's own gesture, drawn with the crew's figure code as the game draws it: a reference to match. */
+  board(gesture, id, {feet, unit, mirror = false}) {
+    if (stage) { stage.dispose(); stage = null; }
+    if (solo) { solo.dispose(); solo = null; }
+    const host = document.getElementById('solo'), c = crew.CREW[id], cv = ink.inkCanvas('ref');
+    figure.drawCrewFigure(cv, c, skeletonOf(gesture), {}, {});
+    host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-88 -40 300 300" style="position:absolute;left:${feet[0] - 150 * unit}px;top:${feet[1] - 273 * unit}px;width:${300 * unit}px;height:${300 * unit}px;overflow:visible"><defs>${headDrawing.headArt(id, 'ref-art-' + id)}${cv.defs()}</defs><g transform="${mirror ? 'translate(124 0) scale(-1 1)' : ''}">${cv.layer('body')}</g></svg>`;
+    return true;
+  },
+  clearSolo() { document.getElementById('solo').innerHTML = ''; },
+  solo(view, id, {feet, unit}) {
+    if (stage) { stage.dispose(); stage = null; }
+    if (solo) solo.dispose();
+    solo = mountStation({who: STATIONS_A[view][id], feet, unit, prefix: 'solo'});
+    const host = document.getElementById('solo');
+    host.append(solo.shadow, solo.figure, ...(solo.front ? [solo.front] : []));
+    return true;
+  },
+};
+</script>

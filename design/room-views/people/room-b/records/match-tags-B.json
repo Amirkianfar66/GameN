@@ -1,0 +1,48 @@
+{
+ "what": "name tags while a match plays, read on every frame",
+ "view": "B",
+ "seconds": 95,
+ "runs": [
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "samples": 2649,
+   "mostChips": 1,
+   "mostWalkers": 2,
+   "mostOut": 1,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "samples": 2710,
+   "mostChips": 1,
+   "mostWalkers": 2,
+   "mostOut": 1,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "samples": 2674,
+   "mostChips": 1,
+   "mostWalkers": 2,
+   "mostOut": 1,
+   "rounds": 4,
+   "issues": []
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "samples": 3727,
+   "mostChips": 1,
+   "mostWalkers": 2,
+   "mostOut": 1,
+   "rounds": 4,
+   "issues": []
+  }
+ ],
+ "problems": []
+}

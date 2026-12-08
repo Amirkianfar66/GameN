@@ -1,0 +1,144 @@
+{
+ "piece": "FP",
+ "room": "the Private Room",
+ "pass": "step 2 again under sheet FP version 4, PLACE: the two chairs (one central post each) and the round table (about 0.92 m across), one masked edit of FP-1",
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image and a mask)",
+ "date": "2026-11-29T17:14:17+00:00",
+ "request_id": "req_34c4d597b07e4a77879844cb6893d756",
+ "authority": "the Lead's go of 29 November 2026 (about 17:13 UTC) for FP step 2 under sheet FP version 4, one picture, one re-run at most on a failed check",
+ "sheet": {
+  "page": "Sheet FP Private Room",
+  "version": "1795972347-14ae (version 4)",
+  "manifest": {
+   "file": "sheet-fp.json",
+   "sha256": "f5e535061b6c01b592974d544764f3675ccaa17d64133f07367c8dd4fa36af12"
+  },
+  "prompts": {
+   "file": "fp-prompts.txt",
+   "sha256": "e4382f720dfc85eb3f96ea272f3bda143403d8efebaa938c09a433ecd669790c"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "every file of version 4 downloaded into a fresh folder (extF.py, fitedgesF.py and edges-fp-painted.json among them); the check run alone before the call: exit 0"
+ },
+ "start": {
+  "file": "FP-1.png",
+  "sha256": "c5a02f244b7eff2932fbe9d4a2b68a191f6118e6140814d47c3abfde49ad4025"
+ },
+ "prompt_key": "s2",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep navy shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: quiet, close, cyber, illustrated science fiction, lit and readable: warm yellow lamplight against deep navy shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Private Room, a small cabin for two, in the same illustrated world: dark navy metal, lit by one warm lamp. The whole room is one navy family, the colours of the attached guide: deep navy in the shadows and corners (#0D1733, #1B2A57), navy blue on the walls and the floor (#303F80), turning periwinkle where the light falls (#5763A9, #9C9CD9). The light is warm: the lamp hanging over the middle of the room glows yellow (#F7C52B, #F9E48C), with a warm pool of light on the floor below it. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper navy; nothing is neutral grey, and nothing is red, gold, olive, teal or bright purple. The shadows are deep navy, never black. Labels and paper are blank, in a warm paper white (#F4EBDD). The small light over the door is dark and unlit, and the panel on the right wall is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked area, and leave everything outside it exactly as it is. The masked area holds the cabin's furniture, each piece filling its own part exactly, painted in full detail in the picture's style and light. In the middle: a small round table about 0.92 m across, on a single slim post. On its left and on its right: two simple steel chairs, each on one central post, facing each other across the table, each with a tall back on its outer side.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "d0673d436650b3e7f2cbb4746abc7360206559707ff6c405129fa6fd5893c9e2",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "FP-2v4-S2-input.png",
+   "sha256": "e4c39513cad11b2af1f81fc5d2a39b506a54a3610ab083331eae12cbd56dbf39"
+  }
+ ],
+ "mask": {
+  "file": "FP-2v4-S2-mask.png",
+  "sha256": "2392eaf95af6051772459db1836fe73c7f06c42b595b1a229c3998ec9931ebaa",
+  "convention": "alpha 0 = repaint"
+ },
+ "maskSource": {
+  "file": "img/fp-place.png",
+  "sha256": "ac26cd7bd5d1bc325064418c5a9b9c7dd0e2c8449f39e7030e02ba62f829ea0a",
+  "rawMaskAlpha": "f73c4265178b803e268696832db0253399b322e070d22076409668106c2c690c",
+  "share": 0.0467
+ },
+ "guide": "img/fp-guide-s2.png 3aee149108ec5ba70dd4c6c62f9b4d91c3a21413e5690cff40b301e5cc799b36",
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "raw": {
+   "file": "FP-2v4-raw.png",
+   "sha256": "94cc667cdc740817f7516732cc30017aaeec79fe75d3ae28071362a07d076396"
+  },
+  "kept": {
+   "file": "FP-2v4.png",
+   "sha256": "55504a37d2a9a2e9c06472418afb2c93cf8efab8f7ce3edddd63733e18325631"
+  },
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2174,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 638
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3546
+ },
+ "cost_usd_est": 0.0566,
+ "fourRoomsRunningTotal": {
+  "images": 11,
+  "usd": 0.6314,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "ownerReferencePictures": "none used",
+ "keep": {
+  "moreThan4pxOutsideMask": {
+   "meanAbsDiff": 0.0002,
+   "maxAbsDiff": 2
+  }
+ },
+ "lift": {
+  "left chair": 21826,
+  "round table": 26689,
+  "right chair": 21906
+ },
+ "liftMissing": [],
+ "rebuildMeanAbsDiff": 0.0544,
+ "colour": {
+  "map": "img/fp-regions.png 876c4c05…",
+  "pass": false,
+  "result": {
+   "walls and floor in the base": true,
+   "each wall and the floor in the base": true,
+   "not other rooms' colours": true,
+   "not grey": true,
+   "median lightness": true,
+   "accents only the base, the lamps and the capsule": false,
+   "openings flat black": true
+  },
+  "inBase": 0.9602,
+  "foreignTotal": 0.0135,
+  "grey": 0.0057,
+  "medianL": 0.33,
+  "strayShare": 0.00218,
+  "strayPixels": 3425,
+  "openingsP95L": 0.065,
+  "strayWhere": "2,918 of the 3,425 stray pixels lie inside the PLACE mask: the lamp's warm highlight on the table top and the worn-paint scratches on the chairs' seats and backs, median hue 63.4 and lightness 0.81, just below the lamp band (70-105); FP-1 alone has 512 (5 inside the mask), the old FP-2 841",
+  "note": "stray accents 0.218 %, over the 0.2 % gate by 0.018 points: the lamp's light on the furniture under it; accepted by the Lead, 29 November"
+ },
+ "byEye": "the raw paints both chairs, each on one central post with a round foot plate, and the round pedestal table, in the room's navy steel, lit warm by the lamp; all three sit on their outlines: the kept picture keeps them whole, except the edges of the round foot plates, which spill a few px past the mask's post slots, and the cast shadows on the floor, which fall outside the mask. The table no longer reaches the door frame. No people, words or logos.",
+ "rerun": "not made: the failed gate is the lamp's warm reflection on the furniture, which the prompt asks for (hue about 63, just under the lamp band), missed by 0.018 points; a re-run would most likely fail the same way. The one allowed re-run stays available for the Lead's call.",
+ "review": {
+  "result": "accepted as a raw, the Lead's call (29 November 2026, about 17:17 UTC); the re-run not spent; the plain kept picture (55504a37…) is not used",
+  "why": "both chairs stand on one post with a foot plate and the pedestal table sits on its outline, its top past the door frame on both sides; the stray-accents gate is accepted with a note and stays unchanged",
+  "gateNote": "stray accents 0.218 %, over the 0.2 % gate by 0.018 points: the lamp's light on the furniture under it; accepted by the Lead, 29 November",
+  "next": "Rooms makes FP-2c from the raw (the kept picture clips the foot plates' edges and drops the cast shadows)",
+  "hold": "held by the Image builder on the stray-accents gate; kept as recorded"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FP-2v4.json",
+  "originalSha256": "92bca4a554c389756fc096399a96c5f4cd5b3e765d4565998d35a94a80e98acc",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

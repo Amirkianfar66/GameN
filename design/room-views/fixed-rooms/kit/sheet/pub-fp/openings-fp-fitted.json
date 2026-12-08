@@ -1,0 +1,1001 @@
+{
+ "sheet": "FP",
+ "version": 5,
+ "room": "capsule",
+ "note": "the openings fitted to the painting (fitFP.py): all four step 1's, read on FP-1; FP-2c keeps FP-1's pixels in them but where the round table covers the door's foot",
+ "pictures": {
+  "FP-1": {
+   "file": "img/FP-1.png",
+   "sha256": "c5a02f244b7eff2932fbe9d4a2b68a191f6118e6140814d47c3abfde49ad4025"
+  },
+  "FP-2c": {
+   "pixelsSha256": "51012457f671d9a0b28828c8a8889dbcdfb08669070a557e3332a0a0a9ec7e4b"
+  }
+ },
+ "method": "OKLab lightness L on FP-1; boxes in pixel-corner coordinates (x0, y0, x1, y1), polygons likewise",
+ "gate": "the colour check's: 95% of the opening, eroded 6 px, under L 0.12, for the openings painted black (here the wall panel only)",
+ "openings": [
+  {
+   "name": "door",
+   "kind": "door",
+   "grey": 8,
+   "fitted": true,
+   "polygons": [
+    [
+     [
+      436.0,
+      655.0
+     ],
+     [
+      512.0,
+      655.0
+     ],
+     [
+      512.0,
+      943.0
+     ],
+     [
+      436.0,
+      943.0
+     ]
+    ],
+    [
+     [
+      512.0,
+      655.0
+     ],
+     [
+      587.0,
+      655.0
+     ],
+     [
+      587.0,
+      943.0
+     ],
+     [
+      512.0,
+      943.0
+     ]
+    ],
+    [
+     [
+      460.0,
+      693.0
+     ],
+     [
+      489.0,
+      693.0
+     ],
+     [
+      489.0,
+      771.0
+     ],
+     [
+      460.0,
+      771.0
+     ]
+    ],
+    [
+     [
+      535.0,
+      693.0
+     ],
+     [
+      564.0,
+      693.0
+     ],
+     [
+      564.0,
+      771.0
+     ],
+     [
+      535.0,
+      771.0
+     ]
+    ]
+   ],
+   "box": [
+    436,
+    655,
+    587,
+    943
+   ],
+   "leaves": {
+    "left": [
+     436,
+     655,
+     512,
+     943
+    ],
+    "right": [
+     512,
+     655,
+     587,
+     943
+    ],
+    "seamMiddleX": 512,
+    "what": "each leaf the panel inside its own outline, its ink included; split at the seam's middle"
+   },
+   "inks": {
+    "leftLeaf": [
+     436,
+     438
+    ],
+    "seam": [
+     511,
+     513
+    ],
+    "rightLeaf": [
+     585,
+     587
+    ],
+    "top": [
+     655,
+     658
+    ],
+    "foot": [
+     939,
+     943
+    ],
+    "darkestL": {
+     "leftLeaf": 0.151,
+     "seam": 0.134,
+     "rightLeaf": 0.151,
+     "top": 0.178,
+     "foot": 0.094
+    }
+   },
+   "frameInnerEdge": {
+    "box": [
+     434,
+     652,
+     589,
+     943
+    ],
+    "recess": {
+     "left": [
+      434,
+      435
+     ],
+     "top": [
+      652,
+      654
+     ],
+     "right": [
+      588,
+      589
+     ]
+    },
+    "darkestL": {
+     "left": 0.181,
+     "top": 0.198,
+     "right": 0.211
+    },
+    "what": "where the frame's bevel meets the dark recess round the leaves, at the top and both sides; its foot the leaves' foot ink, which is also the floor line (no sill is painted)"
+   },
+   "windows": {
+    "left": {
+     "fitted": [
+      [
+       460.0,
+       693.0
+      ],
+      [
+       489.0,
+       693.0
+      ],
+      [
+       489.0,
+       771.0
+      ],
+      [
+       460.0,
+       771.0
+      ]
+     ],
+     "box": [
+      460,
+      693,
+      489,
+      771
+     ],
+     "by": "dark: the part where L < 0.25 on the leaf, holes filled, and its box",
+     "seed": [
+      475,
+      730
+     ],
+     "values": {
+      "px": 2249,
+      "p95L": 0.205,
+      "medianL": 0.176,
+      "p5L": 0.156
+     },
+     "fillOfBox": 0.994
+    },
+    "right": {
+     "fitted": [
+      [
+       535.0,
+       693.0
+      ],
+      [
+       564.0,
+       693.0
+      ],
+      [
+       564.0,
+       771.0
+      ],
+      [
+       535.0,
+       771.0
+      ]
+     ],
+     "box": [
+      535,
+      693,
+      564,
+      771
+     ],
+     "by": "dark: the part where L < 0.25 on the leaf, holes filled, and its box",
+     "seed": [
+      549,
+      730
+     ],
+     "values": {
+      "px": 2200,
+      "p95L": 0.21,
+      "medianL": 0.176,
+      "p5L": 0.154
+     },
+     "fillOfBox": 0.973
+    }
+   },
+   "by": "the ink: L's median across the door (rows 660-685 and 790-889) and down it (columns 445-457, 470-494, 530-559 and 568-579), each line the dark run under L 0.35 round its darkest point",
+   "note": "fitted by their ink, not gated: the Motion builder's door film needs the leaves' and windows' shapes; the leaves' states and motion are drawn in code, under the round table's lifted layer",
+   "onFP2c": {
+    "samePx": 37309,
+    "differPx": 6179,
+    "differOutsideTheOutlines": 0,
+    "coveredByOutlines": {
+     "round table": 6180
+    },
+    "behindTheTable": {
+     "piece": "round table",
+     "px": 6180,
+     "shareOfTheDoor": 0.142,
+     "rows": [
+      900,
+      942
+     ],
+     "gated": false,
+     "note": "the plan sets the door behind the round table (approved): code draws the door's film under the table's lifted layer"
+    }
+   },
+   "planned": [
+    [
+     [
+      439.7,
+      936.4
+     ],
+     [
+      584.3,
+      936.4
+     ],
+     [
+      584.3,
+      650.1
+     ],
+     [
+      439.7,
+      650.1
+     ]
+    ],
+    [
+     [
+      461.9,
+      769.6
+     ],
+     [
+      489.7,
+      769.6
+     ],
+     [
+      489.7,
+      693.1
+     ],
+     [
+      461.9,
+      693.1
+     ]
+    ],
+    [
+     [
+      534.3,
+      769.6
+     ],
+     [
+      562.1,
+      769.6
+     ],
+     [
+      562.1,
+      693.1
+     ],
+     [
+      534.3,
+      693.1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "door light",
+   "kind": "lamp",
+   "grey": 16,
+   "fitted": true,
+   "polygons": [
+    [
+     [
+      478.0,
+      616.0
+     ],
+     [
+      546.0,
+      616.0
+     ],
+     [
+      546.0,
+      626.0
+     ],
+     [
+      478.0,
+      626.0
+     ]
+    ]
+   ],
+   "box": [
+    478,
+    616,
+    546,
+    626
+   ],
+   "by": "dark: the part where L < 0.30 inside its light frame, holes filled, and its box",
+   "seed": [
+    512,
+    621
+   ],
+   "values": {
+    "px": 679,
+    "p95L": 0.282,
+    "medianL": 0.25,
+    "p5L": 0.164
+   },
+   "fillOfBox": 0.999,
+   "note": "painted dark and unlit, as the prompt asks: code lights it; reported, not gated",
+   "onFP2c": {
+    "samePx": 680,
+    "differPx": 0,
+    "differOutsideTheOutlines": 0,
+    "coveredByOutlines": {}
+   },
+   "planned": [
+    [
+     [
+      477.3,
+      627.9
+     ],
+     [
+      546.7,
+      627.9
+     ],
+     [
+      546.7,
+      615.4
+     ],
+     [
+      477.3,
+      615.4
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "wall panel",
+   "kind": "screen",
+   "grey": 24,
+   "fitted": true,
+   "polygons": [
+    [
+     [
+      915.0,
+      672.0
+     ],
+     [
+      916.0,
+      672.0
+     ],
+     [
+      916.0,
+      673.0
+     ],
+     [
+      917.0,
+      673.0
+     ],
+     [
+      917.0,
+      733.0
+     ],
+     [
+      916.0,
+      733.0
+     ],
+     [
+      916.0,
+      735.0
+     ],
+     [
+      917.0,
+      735.0
+     ],
+     [
+      917.0,
+      807.0
+     ],
+     [
+      910.0,
+      807.0
+     ],
+     [
+      910.0,
+      806.0
+     ],
+     [
+      903.0,
+      806.0
+     ],
+     [
+      903.0,
+      805.0
+     ],
+     [
+      897.0,
+      805.0
+     ],
+     [
+      897.0,
+      804.0
+     ],
+     [
+      891.0,
+      804.0
+     ],
+     [
+      891.0,
+      803.0
+     ],
+     [
+      885.0,
+      803.0
+     ],
+     [
+      885.0,
+      802.0
+     ],
+     [
+      878.0,
+      802.0
+     ],
+     [
+      878.0,
+      801.0
+     ],
+     [
+      871.0,
+      801.0
+     ],
+     [
+      871.0,
+      800.0
+     ],
+     [
+      865.0,
+      800.0
+     ],
+     [
+      865.0,
+      799.0
+     ],
+     [
+      859.0,
+      799.0
+     ],
+     [
+      859.0,
+      798.0
+     ],
+     [
+      853.0,
+      798.0
+     ],
+     [
+      853.0,
+      797.0
+     ],
+     [
+      846.0,
+      797.0
+     ],
+     [
+      846.0,
+      796.0
+     ],
+     [
+      839.0,
+      796.0
+     ],
+     [
+      839.0,
+      795.0
+     ],
+     [
+      836.0,
+      795.0
+     ],
+     [
+      836.0,
+      794.0
+     ],
+     [
+      837.0,
+      794.0
+     ],
+     [
+      837.0,
+      689.0
+     ],
+     [
+      836.0,
+      689.0
+     ],
+     [
+      836.0,
+      687.0
+     ],
+     [
+      839.0,
+      687.0
+     ],
+     [
+      839.0,
+      686.0
+     ],
+     [
+      845.0,
+      686.0
+     ],
+     [
+      845.0,
+      685.0
+     ],
+     [
+      850.0,
+      685.0
+     ],
+     [
+      850.0,
+      684.0
+     ],
+     [
+      856.0,
+      684.0
+     ],
+     [
+      856.0,
+      683.0
+     ],
+     [
+      861.0,
+      683.0
+     ],
+     [
+      861.0,
+      682.0
+     ],
+     [
+      867.0,
+      682.0
+     ],
+     [
+      867.0,
+      681.0
+     ],
+     [
+      873.0,
+      681.0
+     ],
+     [
+      873.0,
+      680.0
+     ],
+     [
+      878.0,
+      680.0
+     ],
+     [
+      878.0,
+      679.0
+     ],
+     [
+      883.0,
+      679.0
+     ],
+     [
+      883.0,
+      678.0
+     ],
+     [
+      888.0,
+      678.0
+     ],
+     [
+      888.0,
+      677.0
+     ],
+     [
+      894.0,
+      677.0
+     ],
+     [
+      894.0,
+      676.0
+     ],
+     [
+      899.0,
+      676.0
+     ],
+     [
+      899.0,
+      675.0
+     ],
+     [
+      905.0,
+      675.0
+     ],
+     [
+      905.0,
+      674.0
+     ],
+     [
+      909.0,
+      674.0
+     ],
+     [
+      909.0,
+      673.0
+     ],
+     [
+      914.0,
+      673.0
+     ],
+     [
+      914.0,
+      674.0
+     ],
+     [
+      915.0,
+      674.0
+     ]
+    ]
+   ],
+   "box": [
+    836,
+    672,
+    917,
+    807
+   ],
+   "by": "flat black: the part where L < 0.12, holes filled",
+   "seed": [
+    875,
+    740
+   ],
+   "values": {
+    "px": 9739,
+    "p95L": 0.071,
+    "medianL": 0.0,
+    "p5L": 0.0
+   },
+   "gate": {
+    "eroded6": {
+     "px": 7309,
+     "p95L": 0.065,
+     "medianL": 0.0,
+     "p5L": 0.0
+    },
+    "pass": true
+   },
+   "note": "painted flat black, as the prompt asks; code fills it",
+   "onFP2c": {
+    "samePx": 9739,
+    "differPx": 0,
+    "differOutsideTheOutlines": 0,
+    "coveredByOutlines": {}
+   },
+   "planned": [
+    [
+     [
+      909.6,
+      807.9
+     ],
+     [
+      835,
+      790.3
+     ],
+     [
+      835,
+      685.4
+     ],
+     [
+      909.6,
+      678.8
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "lamp",
+   "kind": "lamp",
+   "grey": 32,
+   "fitted": true,
+   "polygons": [
+    [
+     [
+      461.0,
+      581.0
+     ],
+     [
+      569.0,
+      581.0
+     ],
+     [
+      569.0,
+      582.0
+     ],
+     [
+      570.0,
+      582.0
+     ],
+     [
+      570.0,
+      585.0
+     ],
+     [
+      569.0,
+      585.0
+     ],
+     [
+      569.0,
+      586.0
+     ],
+     [
+      568.0,
+      586.0
+     ],
+     [
+      568.0,
+      588.0
+     ],
+     [
+      567.0,
+      588.0
+     ],
+     [
+      567.0,
+      590.0
+     ],
+     [
+      566.0,
+      590.0
+     ],
+     [
+      566.0,
+      591.0
+     ],
+     [
+      565.0,
+      591.0
+     ],
+     [
+      565.0,
+      593.0
+     ],
+     [
+      564.0,
+      593.0
+     ],
+     [
+      564.0,
+      595.0
+     ],
+     [
+      563.0,
+      595.0
+     ],
+     [
+      563.0,
+      596.0
+     ],
+     [
+      562.0,
+      596.0
+     ],
+     [
+      562.0,
+      598.0
+     ],
+     [
+      561.0,
+      598.0
+     ],
+     [
+      561.0,
+      599.0
+     ],
+     [
+      560.0,
+      599.0
+     ],
+     [
+      560.0,
+      600.0
+     ],
+     [
+      466.0,
+      600.0
+     ],
+     [
+      466.0,
+      599.0
+     ],
+     [
+      464.0,
+      599.0
+     ],
+     [
+      464.0,
+      598.0
+     ],
+     [
+      463.0,
+      598.0
+     ],
+     [
+      463.0,
+      597.0
+     ],
+     [
+      462.0,
+      597.0
+     ],
+     [
+      462.0,
+      595.0
+     ],
+     [
+      461.0,
+      595.0
+     ],
+     [
+      461.0,
+      594.0
+     ],
+     [
+      460.0,
+      594.0
+     ],
+     [
+      460.0,
+      592.0
+     ],
+     [
+      459.0,
+      592.0
+     ],
+     [
+      459.0,
+      591.0
+     ],
+     [
+      458.0,
+      591.0
+     ],
+     [
+      458.0,
+      589.0
+     ],
+     [
+      457.0,
+      589.0
+     ],
+     [
+      457.0,
+      588.0
+     ],
+     [
+      456.0,
+      588.0
+     ],
+     [
+      456.0,
+      586.0
+     ],
+     [
+      455.0,
+      586.0
+     ],
+     [
+      455.0,
+      584.0
+     ],
+     [
+      454.0,
+      584.0
+     ],
+     [
+      454.0,
+      582.0
+     ],
+     [
+      461.0,
+      582.0
+     ]
+    ]
+   ],
+   "box": [
+    454,
+    581,
+    570,
+    600
+   ],
+   "by": "bright: the part where L > 0.60, holes filled",
+   "seed": [
+    512,
+    590
+   ],
+   "values": {
+    "px": 2029,
+    "p95L": 0.965,
+    "medianL": 0.858,
+    "p5L": 0.699
+   },
+   "note": "the shade's open bottom, painted glowing: code lights it; reported, not gated",
+   "onFP2c": {
+    "samePx": 2029,
+    "differPx": 0,
+    "differOutsideTheOutlines": 0,
+    "coveredByOutlines": {}
+   },
+   "planned": [
+    [
+     [
+      468.4,
+      583.5
+     ],
+     [
+      555.6,
+      583.5
+     ],
+     [
+      550.1,
+      599.8
+     ],
+     [
+      473.9,
+      599.8
+     ]
+    ]
+   ]
+  }
+ ]
+}

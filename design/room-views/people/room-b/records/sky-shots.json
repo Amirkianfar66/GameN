@@ -1,0 +1,82 @@
+{
+ "A": [
+  {
+   "file": "shots/sky-A-0.webp",
+   "width": 390,
+   "height": 236,
+   "at": 0,
+   "caption": "At rest: the home world low in the glass"
+  },
+  {
+   "file": "shots/sky-A-140.webp",
+   "width": 390,
+   "height": 236,
+   "at": 140,
+   "caption": "At 140 s: a teal world, far off, and a belt of rocks"
+  }
+ ],
+ "B": [
+  {
+   "file": "shots/sky-B-0.webp",
+   "width": 390,
+   "height": 236,
+   "at": 0,
+   "caption": "At rest: the home world low in the glass"
+  },
+  {
+   "file": "shots/sky-B-70.webp",
+   "width": 390,
+   "height": 236,
+   "at": 70,
+   "caption": "At 70 s: a ringed gold giant, behind the painted bar"
+  }
+ ],
+ "C": [
+  {
+   "file": "shots/sky-C-0.webp",
+   "width": 390,
+   "height": 340,
+   "at": 0,
+   "caption": "At rest: the home world low in the skylight; stars and dust in the wall window"
+  },
+  {
+   "file": "shots/sky-C-70.webp",
+   "width": 390,
+   "height": 340,
+   "at": 70,
+   "caption": "At 70 s: a ringed gold giant in the skylight; the wall window, 55 s ahead, already has the teal world"
+  }
+ ],
+ "D": [
+  {
+   "file": "shots/sky-D-0.webp",
+   "width": 390,
+   "height": 236,
+   "at": 0,
+   "caption": "At rest: the home world low in the glass"
+  },
+  {
+   "file": "shots/sky-D-158.webp",
+   "width": 390,
+   "height": 236,
+   "at": 158,
+   "caption": "At 158 s: a ringed cream world"
+  }
+ ],
+ "E": [
+  {
+   "file": "shots/sky-E-0.webp",
+   "width": 390,
+   "height": 330,
+   "at": 0,
+   "caption": "At rest: the home world low in the skylight; stars and dust in the wall window"
+  },
+  {
+   "file": "shots/sky-E-70.webp",
+   "width": 390,
+   "height": 330,
+   "at": 70,
+   "caption": "At 70 s: a ringed gold giant in the skylight; the wall window, 54 s ahead, already has the teal world"
+  }
+ ]
+}

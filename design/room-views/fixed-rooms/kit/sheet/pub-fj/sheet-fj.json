@@ -1,0 +1,1817 @@
+{
+ "sheet": "FJ",
+ "name": "Sheet FJ",
+ "room": "Jail",
+ "roomId": "jail",
+ "version": "1.3",
+ "date": "2026-11-29",
+ "about": "The Jail's one shared view, painted as Rooms A and B's PV6 views were: three pictures, the empty room, the furniture and the food capsule, each step checked before the next. No people are painted: code draws them, their tags and everything the game changes (screens, lamps, the doors' motion) over the picture.",
+ "plan": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "rules": [
+  "No picture is made before the Lead has reviewed this sheet and named its version and hashes.",
+  "Every picture is AI-generated and is labelled so, with its record (the tool, the prompt, the date, the settings and the terms).",
+  "None of the owner's reference pictures is used, as an input or otherwise.",
+  "A step whose check fails is run again at most once; a second failure goes back to the Lead before any more pictures.",
+  "Clearances (the Lead, 28 November, about 21:50 UTC): an opening, anything code fills or lights, stands 15 px or more clear of every other opening and of long painted edges (seams, plates, frames, pieces such as the basin), and 10 px or more clear of small painted details (rivet dots, corner points such as a plate's chamfer). The measure (about 21:56 UTC, confirmed on 29 November): a gap is the whole rows or columns of clear wall between the two ink lines, with the continuous figure reported beside it; on a diagonal, it is the straight gap between the nearest pixels' corners."
+ ],
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the room view's stage between the app's bars: 70 degrees across, 5 down, a centred crop of the painting",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      653
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      52,
+      939.3,
+      1482.8
+     ],
+     "scale": 2.191
+    },
+    "430x932": {
+     "stage": [
+      430,
+      741
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      31.1,
+      939.3,
+      1503.6
+     ],
+     "scale": 1.9872
+    },
+    "402x742": {
+     "stage": [
+      402,
+      551
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      181.8,
+      939.3,
+      1353
+     ],
+     "scale": 2.1256
+    }
+   }
+  },
+  "report": {
+   "file": "camera-report-fj.json",
+   "version": 1,
+   "sha256": "5331ca2cccc27b4de8af2bb72acd62a6c2dda8b17633a0472e345dae06021606"
+  }
+ },
+ "kit": {
+  "views": {
+   "FJ": {
+    "files": {
+     "empty": {
+      "published": "img/fj-empty.png",
+      "sha256": "fb32cb83e71e861934895409ccafbe75580fc991240627b084ee0c7732ec8cc0"
+     },
+     "emptyRegions": {
+      "published": "img/fj-empty-regions.png",
+      "sha256": "5e72bbb9fe2a007d2c1e5a309c961073bbf0a1cbd1c76fe37eb94330d6aade2d"
+     },
+     "emptyAnnotated": {
+      "published": "img/fj-empty-annotated.png",
+      "sha256": "8f67a4e88684208b4517a555c0623398337e696077f86b550b77bbc9a718cfff"
+     },
+     "guideS2": {
+      "published": "img/fj-guide-s2.png",
+      "sha256": "a86492b73c0fb512b8768e2e79a4180f9034c6ff42577d7844da6922f5b4c5d0"
+     },
+     "regions": {
+      "published": "img/fj-regions-fitted.png",
+      "sha256": "28716d525bf0de3195a59d3460824bf605c7b78eee4cb75bc8344bafcfeb93dc"
+     },
+     "place": {
+      "published": "img/fj-place.png",
+      "sha256": "8463b81654c015d56ebd7199e08eb69011b5116d28192f6c625c790331a48e78"
+     },
+     "split": {
+      "published": "img/fj-split.png",
+      "sha256": "64074bade03259819341c1c02b2ace4f9844e6ef912200c4d2ec5a9bcdbf15d1"
+     },
+     "guide": {
+      "published": "img/fj-guide.png",
+      "sha256": "5ad30b5d06c3f923cc46d5d4222ceafb109193d3364f9f1ae90ed7fd244bce1a"
+     },
+     "place3": {
+      "published": "img/fj-place3.png",
+      "sha256": "88718fafb9d43c1a336a0096ea6b8006c8ce7134360b74bc38a3412f72158335"
+     },
+     "split3": {
+      "published": "img/fj-split3.png",
+      "sha256": "60980faf23ac4b5213cf492f75dd0104f6ac9acd855194f6cf7597c4dbcacf44"
+     },
+     "openings": {
+      "published": "img/fj-openings.png",
+      "sha256": "cc85f2ff90850d1e1b430bf1256abbddb041a76e559ef3949307a66dd0d3df37"
+     },
+     "preview": {
+      "published": "img/fj-preview.png",
+      "sha256": "5ce4f92bb76d9a296fd8ff239fdb221c5f39e897b631eb53348435e9ac07cb9c"
+     },
+     "phone402": {
+      "published": "img/fj-phone-402.png",
+      "sha256": "19c5384ead083b106e0034cf07e7779a54b7972d77411644a23ddd72c9c8a0f0"
+     },
+     "phone390": {
+      "published": "img/fj-phone-390.png",
+      "sha256": "8510eb4e2963d837e88a28ecfed03f84e4646fbb1dc1e7d7aad055d28418c26b"
+     },
+     "phone430": {
+      "published": "img/fj-phone-430.png",
+      "sha256": "c02ccd3fc284a7043c3c633956c6ba4590f6885a4e92dd4f5acb08b4bebd2dd2"
+     },
+     "openingsFitted": {
+      "published": "img/fj-openings-fitted.png",
+      "sha256": "c0a988b865c176ce61c10844b3a256dfbbfb1bf807f781288912a3996b05ce26"
+     },
+     "regionsPlan": {
+      "published": "img/fj-regions.png",
+      "sha256": "4a87687bff90b40e0ea6b24aa4af265b9f390c3e1dcd4f6042b055d4a8ce993d"
+     },
+     "placeLift3": {
+      "published": "img/fj-place3-3c.png",
+      "sha256": "68c35a1588351fbe40e84c0d617d8cdff1c86ed62bb8bccfbf7f8d8826be44df"
+     },
+     "splitLift3": {
+      "published": "img/fj-split3-3c.png",
+      "sha256": "3485d7c52a8f52d574f5b6358d89144908944a42e4a50a4b8128213052a034d7"
+     }
+    },
+    "prompts": {
+     "s1": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Jail, the ship's holding cell, in the same illustrated world: red steel, lit pale. The whole room is one red family, the colours of the attached guide: deep oxblood in the shadows and corners (#45100F, #7E1B19), brick red on the walls and the floor (#BE2D26), turning warm coral where the light falls (#E85C44, #F6A78F). The light is pale and hard: the ceiling lamp glows cream along its length (#FCE3A0), with a pale warm glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels, the pipe and the floor plates take their colour from that family; worn edges, rivets and plate seams show darker oxblood; nothing is neutral grey, and nothing is blue, teal, purple, gold or olive. The shadows are deep oxblood, never black-brown or grey. Labels and paper are blank, in a warm paper white (#F4EBDD); the door's diagonal warning stripes are paper white on the door's red. The door's small signal light and the lamp in the cage over the door are dark and unlit; the keypad is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Jail, a holding cell 5.4 m wide and 5.4 m deep with a 3.1 m ceiling, here with no furniture in it. The ceiling is solid steel panels with one long lamp set into it, glowing cream behind a plain diffuser, lighting the ceiling around it and throwing a pool of pale light on the floor below. In the middle of the back wall stands a heavy sliding cell door in a raised steel frame, with diagonal warning stripes across its middle, a small round signal light above the stripes and a narrow inspection slit near its top; above the frame, a small lamp in a wire cage; on the door's right, a keypad. On the left wall, a ventilation grille high up and tally marks scratched into the paint lower down; on the right wall, one plain pipe running from the floor to the ceiling. The walls are steel panels, worn and repaired, darker toward the floor; the floor is metal plates with seams and scuffs, and a small drain. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the cell's open front, in the middle, at standing eye height, looking straight in at the back wall, which faces the viewer square on, a little above the middle, with the door in the middle of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it, while the walls keep their pipe, grille and marks.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "3a50a383c79241ed5d0a0e412c470493bb9f217d0daa27d1a8e64a91272787bf",
+      "chars": 4358
+     },
+     "s2": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Jail, the ship's holding cell, in the same illustrated world: red steel, lit pale. The whole room is one red family, the colours of the attached guide: deep oxblood in the shadows and corners (#45100F, #7E1B19), brick red on the walls and the floor (#BE2D26), turning warm coral where the light falls (#E85C44, #F6A78F). The light is pale and hard: the ceiling lamp glows cream along its length (#FCE3A0), with a pale warm glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels, the pipe and the floor plates take their colour from that family; worn edges, rivets and plate seams show darker oxblood; nothing is neutral grey, and nothing is blue, teal, purple, gold or olive. The shadows are deep oxblood, never black-brown or grey. Labels and paper are blank, in a warm paper white (#F4EBDD); the door's diagonal warning stripes are paper white on the door's red. The door's small signal light and the lamp in the cage over the door are dark and unlit; the keypad is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked areas, and leave everything outside them exactly as it is. The two masked areas hold two pieces of furniture, each filling its own part exactly, painted in full detail in the picture's style and light. On the left: along the left wall, a long steel bench fixed to the wall, about 1.7 m long, 0.5 m deep and 0.46 m high, plain, worn and bolted down. On the right: low on the right wall, beside the pipe, a small steel wash basin fixed to the wall about 0.78 m above the floor, plain and worn, with a short tap.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "26c3bdb002b7b8c1959e914bc00efb52657c0280b263958d3e3f3c7e557789be",
+      "chars": 3030
+     },
+     "s3": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Jail, the ship's holding cell, in the same illustrated world: red steel, lit pale. The whole room is one red family, the colours of the attached guide: deep oxblood in the shadows and corners (#45100F, #7E1B19), brick red on the walls and the floor (#BE2D26), turning warm coral where the light falls (#E85C44, #F6A78F). The light is pale and hard: the ceiling lamp glows cream along its length (#FCE3A0), with a pale warm glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels, the pipe and the floor plates take their colour from that family; worn edges, rivets and plate seams show darker oxblood; nothing is neutral grey, and nothing is blue, teal, purple, gold or olive. The shadows are deep oxblood, never black-brown or grey. Labels and paper are blank, in a warm paper white (#F4EBDD); the door's diagonal warning stripes are paper white on the door's red. The door's small signal light and the lamp in the cage over the door are dark and unlit; the keypad is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked shape, and leave everything outside it exactly as it is. The masked shape holds one small food dispenser that fills the shape exactly, with nothing of it outside the shape, painted in full detail in the picture's style and light. It is a ration hatch set flush into the back wall, to the right of the keypad and above the basin, at chest height: a heavy steel frame about 0.2 m wide and 0.4 m tall in the wall's own colours, and inside it a small round lens high on its front, unlit and dark; below it, a large closed hatch of warm paper-white filling most of the front, with a small dark handle along its bottom edge; no vent slots; nothing written, printed or lit on it. Paint it in the same metal, paint and wear as the door's frame.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "35be0ac70bd08311925ea47871391c208d0ce52d86ca3a4fe68667f95c7711f1",
+      "chars": 3257
+     }
+    },
+    "split": {
+     "bench": 10,
+     "basin": 20
+    },
+    "split3": {
+     "ration hatch": 30
+    },
+    "expected": {
+     "s2": {
+      "maskedShare": 0.0198,
+      "rawMaskAlpha": "d0db5ceb3161c1b801fee1e4faf4c57546b024c7221c1b11a70aa7af03b51d7d"
+     },
+     "s3": {
+      "maskedShare": 0.0008,
+      "rawMaskAlpha": "1603013b44560d33835caac73bd54cc1e1aa501cc4e1cdfc70c0826444725468",
+      "startName": "FJ-2c",
+      "startPixels": "a36d71b2362d9c4ea503b7a6193f8c47cbfa2fc90df6e19cfd81550c5d876ee6",
+      "startFileSha256": "63422846ca6dcbfa7f3d7f7c4c674e77fc50704da040473f2c4f7c8cb3534026",
+      "startBuiltBy": "compositeFJ2c.py <records folder>, from FJ-1, FJ-2 and FJ-2-raw as the records page holds them",
+      "fj3MadeOn": {
+       "name": "FJ-2c, versions 1.1 and 1.2",
+       "pixelsSha256": "5ba5bac69242092e83e7aeaf0b9804b8511b5cf0f261ddabdaedc68c7dd04c70",
+       "fileSha256": "d5490bc20c2bf8396f4747ae1afd539f337d29772d5e4634f9185cf3aa0608e0",
+       "note": "step 3's edit (FJ-3) was made on it; FJ-3c is composited on FJ-2c version 1.3, the same picture with its outlines on the ink's outer edge (the hatch stands far from the basin's and the bench's edges, so the raw stays valid)"
+      }
+     },
+     "lift3": {
+      "maskedShare": 0.0029,
+      "rawMaskAlpha": "a2a4f119912a9770da863302be4a32ec6a10d81310755991926fa72a3921cce4",
+      "keptName": "FJ-3c",
+      "keptPixels": "2344ab50bd49b9a77e6ba2c11c6207fea8a9fe9160822341c83fcd4b20e4e18c",
+      "keptFileSha256": "861b357f1ef44f725cbc00fdadcdebb0862f6e61b61ee59b5eec20fc1028207e",
+      "keptBuiltBy": "compositeFJ3c.py <records folder> <fj-2c.png>, from step 3's raw (img/FJ-3-raw.png) as the records page holds it, on FJ-2c version 1.3 (compositeFJ2c.py)"
+     }
+    },
+    "splitLift3": {
+     "ration hatch": 30
+    }
+   }
+  },
+  "lift": {
+   "file": "lift5.py",
+   "sha256": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+   "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask"
+  },
+  "colourCheck": {
+   "file": "colour-check-f1.py",
+   "sha256": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+   "version": 1
+  },
+  "tool": {
+   "file": "f1_tools.py",
+   "sha256": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+   "version": "1.3"
+  },
+  "more": [
+   {
+    "published": "camera-report-fj.json",
+    "sha256": "5331ca2cccc27b4de8af2bb72acd62a6c2dda8b17633a0472e345dae06021606"
+   },
+   {
+    "published": "kit-fj.json",
+    "sha256": "813709f7dd1b5ea7c3d1272044adf521591f2e4ea03136363caf034ec7675cd4"
+   },
+   {
+    "published": "openings-fj.json",
+    "sha256": "aadece1b59b03602ab25e08a661d4e55ebb5e497ab1e5fbaebaa8d323d9bb52c"
+   },
+   {
+    "published": "fj-prompts.txt",
+    "sha256": "b4dafb29dbb471626e911b7e9c164259223dafe08b0b88582e7a164977ddb5cc"
+   },
+   {
+    "published": "openings-fj-fitted.json",
+    "sha256": "f518a85a27a9be74f100845bc1f0e4e33dca7f3ebfad5da428ae75187a37205b"
+   },
+   {
+    "published": "composite-FJ2c.json",
+    "sha256": "bc2f67bc20cbeb947c444ee8f37d927f24e3944936b5f20b5658c0549a5c9d19"
+   },
+   {
+    "published": "painted-FJ.json",
+    "sha256": "8087077de1770d695e32047ac088c50e58a728c2d145c06d18c62d5f83662be4"
+   },
+   {
+    "published": "compositeFJ2c.py",
+    "sha256": "09ada6d70d7ef31b334d42aec8c6e2254f6f1fa23bfc3819f1f8350e7e0bef1b"
+   },
+   {
+    "published": "fitFJ.py",
+    "sha256": "4ffc9dc0ace3013389c8f436a790b06b208bcd3192b8a55097bec018bc198011"
+   },
+   {
+    "published": "mapFJ.py",
+    "sha256": "2871312305d8ffc4c7bd1d6e23ac72b735e8b5ce68c89e38e544b88e5ca0b5d2"
+   },
+   {
+    "published": "zoomsFJ2c.py",
+    "sha256": "fc765bcef872322d0392c1c20b47fc222002869bc9413a92d2ee3f57d10fcba3"
+   },
+   {
+    "published": "hatchFJ.py",
+    "sha256": "2be96b6c66acec27f79907299ed8c469fc195ce5c209aaca82605bdb6d7e119e"
+   },
+   {
+    "published": "img/check/zoom-fj2c-bench-end.png",
+    "sha256": "b218bb4b2c4ca5ad0a20f397fe8cd2a8b91b4fcc2228aae8e1ec1ad60107f6a1"
+   },
+   {
+    "published": "img/check/zoom-fj2c-bench-foot.png",
+    "sha256": "26cc9a3fc797bb8b2e44270e43a2fee8af34d6f7171d87093991b094a5f0547e"
+   },
+   {
+    "published": "img/check/zoom-fj2c-basin.png",
+    "sha256": "e4811ff6d4fb8979d6401cdba86fa9df37e927dcfa8281f951c16cc140da63af"
+   },
+   {
+    "published": "img/check/view-fj2c-402.png",
+    "sha256": "b0e4bd0d9fb00f4f00c375227cfcc429e4192ebce9b86c4c753a672efba6b241"
+   },
+   {
+    "published": "img/check/hatch-fj2c.png",
+    "sha256": "5a58b5243b626a6896952f5c2cb9c281145305dca45bd09749a8a975c4baa4aa"
+   },
+   {
+    "published": "hatchtestFJ.py",
+    "sha256": "5735e1d4fd95cd4ff68d607f35778035059922cebc50c512fffc0066d6a588f5"
+   },
+   {
+    "published": "hatchtest-fj.json",
+    "sha256": "f68b81a98f44a75847837458196fc8106bd4485b820fd70bf660df961dc6e824"
+   },
+   {
+    "published": "checkFJ12.py",
+    "sha256": "baf6b1347cbe61a64880862793d258d5e8b7538477815f2cfac6545ce6d91178"
+   },
+   {
+    "published": "img/check/hatch-b-fj2c.png",
+    "sha256": "6db90cf6015d4c345f1bc3ba4c0d792edf430ba9654712656c8393b2bc3a2078"
+   },
+   {
+    "published": "img/check/door-fj1.png",
+    "sha256": "f582641f548cf318e5f6b90f5acba6bb578d1ca49cb5f1dd3df4d0ef38d479b9"
+   },
+   {
+    "published": "compositeFJ3c.py",
+    "sha256": "f908c4a65e6ea75073f40da3eb789b8531c7661d11de1ec843da4be2496b2e1b"
+   },
+   {
+    "published": "composite-FJ3c.json",
+    "sha256": "6c6482309ce6f2ef8f7fb3dd798661b679751879dbadd81fb96e0ccf797b4de0"
+   },
+   {
+    "published": "hatchtestFJ-v12.py",
+    "sha256": "c4b95937ec3c888e7951bafe5a77a6ef3701e01ec0c181165234ac106e73a52f"
+   },
+   {
+    "published": "checkFJ13.py",
+    "sha256": "e261c9a8dbc8be45fc527e1933db7d84d96e07372560e382b5c41f6bf7a50998"
+   },
+   {
+    "published": "jailview402.json",
+    "sha256": "8250869df8aecc7f35c2b46af5c2cc6b47dd81e57d27d45b8e8a26f543e5ffb9"
+   },
+   {
+    "published": "img/check/basin-top-fj2c.png",
+    "sha256": "b2bc6ab75531f6ea81638e4f449d46a2d2c17ab41683a9eb04402d62248f7f91"
+   },
+   {
+    "published": "img/check/hatch-fj3c.png",
+    "sha256": "9ae466ccb7b856a03923b6305c9fd03bea52741d811f8f76d0f75079e8efcafd"
+   },
+   {
+    "published": "img/check/view-fj3c-402.png",
+    "sha256": "3c4899769e0eb71296f5aced71aa8a39c74a5473646ca74932bb499126b1cccd"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "what": "the empty room, a first pass",
+   "inputs": [
+    "img/fj-empty.png"
+   ],
+   "mask": "none",
+   "secondPicture": "none",
+   "prompt": "s1",
+   "check": "f1_tools.py colours FJ 1 (colour-check-f1.py with img/fj-empty-regions.png), and the lines against img/fj-empty-annotated.png: the horizon at y 714, the corners, the openings where the guide has them",
+   "done": "FJ-1 (2a28fd4e\u2026), accepted by the Lead"
+  },
+  {
+   "step": 2,
+   "what": "the furniture, one masked PLACE edit of step 1's kept picture",
+   "inputs": [
+    "step 1's kept picture, with img/fj-guide-s2.png inside the PLACE mask (f1_tools.py s2)"
+   ],
+   "mask": "img/fj-place.png (alpha 0 = repaint), the pieces' outlines grown 6 px",
+   "secondPicture": "none",
+   "prompt": "s2",
+   "check": "f1_tools.py keep, then lift (every piece lifted), then colours FJ 2; the furniture where the guide puts it; from version 1.1 the colours use img/fj-regions-fitted.png",
+   "done": "FJ-2 (kept d7146651\u2026, raw eee5ced3\u2026), kept by the Lead for completion in code: FJ-2c"
+  },
+  {
+   "step": 3,
+   "what": "the ration hatch alone (ship life\u2019s, not on main), one masked edit of FJ-2c",
+   "inputs": [
+    "FJ-2c version 1.3, pinned (pixels a36d71b2362d9c4ea503b7a6193f8c47cbfa2fc90df6e19cfd81550c5d876ee6): rebuild it with compositeFJ2c.py; the tool's s3, keep3 and lift3 check it. Step 3's edit, FJ-3, was made on FJ-2c versions 1.1 and 1.2 (pixels 5ba5bac69242092e83e7aeaf0b9804b8511b5cf0f261ddabdaedc68c7dd04c70)",
+    "img/fj-guide.png inside step 3's mask (f1_tools.py s3)"
+   ],
+   "mask": "img/fj-place3.png, the hatch's outline grown 2 px: right of the keypad, above the basin",
+   "secondPicture": "none",
+   "prompt": "s3",
+   "check": "f1_tools.py lift3 on FJ-3c, with its own outline and split (img/fj-place3-3c.png, img/fj-split3-3c.png), then colours FJ 3 on FJ-3c",
+   "status": "done",
+   "done": "FJ-3: step 3's raw accepted (5522a15c\u2026), its keep (7fdcf68b\u2026) superseded; the raw's whole hatch moved right 3 and up 25 px in code: FJ-3c (pixels 2344ab50bd49b9a7\u2026), on FJ-2c version 1.3"
+  }
+ ],
+ "pieces": {
+  "step2": [
+   {
+    "name": "bench",
+    "parts": [
+     "bench"
+    ],
+    "grey": 10,
+    "depthM": 4.15,
+    "px": 23154,
+    "bbox": [
+     13,
+     853,
+     244,
+     1010
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "basin",
+    "parts": [
+     "basin"
+    ],
+    "grey": 20,
+    "depthM": 4.8,
+    "px": 1811,
+    "bbox": [
+     790,
+     797,
+     868,
+     823
+    ],
+    "cutByEdge": false
+   }
+  ],
+  "step3": [
+   {
+    "name": "ration hatch",
+    "kind": "hatch",
+    "parts": [
+     "ration hatch"
+    ],
+    "grey": 30,
+    "px": 990,
+    "bbox": [
+     762,
+     712,
+     784,
+     757
+    ]
+   }
+  ]
+ },
+ "openings": {
+  "file": "openings-fj.json",
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px",
+  "test": [
+   {
+    "name": "door",
+    "kind": "door",
+    "step": 1,
+    "clearOfStep2MaskPx": 180,
+    "clearOfStep3MaskPx": 167
+   },
+   {
+    "name": "door signal",
+    "kind": "lamp",
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": 199
+   },
+   {
+    "name": "inspection slit",
+    "kind": "painted",
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": 199
+   },
+   {
+    "name": "caged lamp",
+    "kind": "lamp",
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": 199
+   },
+   {
+    "name": "keypad",
+    "kind": "screen",
+    "step": 1,
+    "clearOfStep2MaskPx": 71,
+    "clearOfStep3MaskPx": 47
+   },
+   {
+    "name": "ration hatch",
+    "kind": "capsule",
+    "step": 3,
+    "insidePx": 2
+   }
+  ],
+  "fitted": {
+   "file": "openings-fj-fitted.json",
+   "map": "img/fj-openings-fitted.png"
+  }
+ },
+ "style": {
+  "base": "the owner's style text (pv1-shared version 2)",
+  "changes": [
+   {
+    "from": "Use controlled colour palettes with selective luminous accents, giving each location its own atmosphere.",
+    "to": "Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere."
+   },
+   {
+    "from": "Overall: dark, cyber, noir, illustrated science fiction.",
+    "to": "Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners."
+   }
+  ]
+ },
+ "departures": [
+  {
+   "what": "The keypad stands 0.2 m further right than on the approved page (x 1.45 to 1.78 m from the middle, not 1.25 to 1.58), and the ration hatch 0.1 m further right (x 1.08 to 1.27, not 0.98 to 1.17).",
+   "why": "The 15 px rule: on the approved page the keypad was 7 px from the hatch's step-3 mask. Now it is 18 px clear. The places, the door and the lamp do not move. The page's six Jail views were checked again with the new keypad: all pass, and the door, keypad, lamp and hatch stay clear of everyone.",
+   "decided": "The Lead's call, 28 November: accepted as a spacing fix."
+  },
+  {
+   "what": "The basin is painted on the back wall left of the pipe, from the floor to about 1.06 m up (x 1.97 to 2.70 m), with a wall plate, a tap and two brackets, not on the right wall beside the pipe at 0.78 m.",
+   "why": "Step 2's raw painted it there, bigger and lower than its area; FJ-2c takes it whole from the raw.",
+   "decided": "The Lead's call, 28 November: accepted. It is decoration, and it clears the kept-clear items."
+  },
+  {
+   "what": "The ration hatch stands right of the keypad, above the basin: x 2.21 to 2.40 m from the room\u2019s middle and 1.22 to 1.62 m up, at its planned 0.19 \u00d7 0.40 m. That is 1.13 m right of and 0.24 m above version 1\u2019s place (x 1.08 to 1.27 m, 0.98 to 1.38 m up).",
+   "why": "FJ-1 paints the door frame wider than the guide, so beside the door the step-3 mask would be 3 px from the frame and 8 px from the keypad: the 15 px rule leaves no room there. At B the mask is plain wall, 15.7 px or more from every painted feature.",
+   "decided": "The Lead\u2019s call, 28 November (about 19:49 UTC): B."
+  },
+  {
+   "what": "The ration hatch is 0.47 \u00d7 0.74 m, not 0.19 \u00d7 0.40 m: x 2.08 to 2.54 m from the room\u2019s middle and 1.22 to 1.96 m up (planned x 2.21 to 2.40, 1.22 to 1.62 m up).",
+   "why": "Step 3\u2019s raw painted the hatch whole and as described, but about twice the planned size, and the bigger hatch reads better on a phone. It is moved in code (3 px right and 25 px up, 0.027 m and 0.221 m on the back wall), centred in its wall panel between the rivet columns. No straight move up clears both the basin\u2019s wall plate below and the chamfered corner of the plate above.",
+   "decided": "The Lead\u2019s calls, 28 November (about 21:19 and 21:50 UTC): the raw\u2019s hatch accepted, moved in code; option (c), the hatch centred in its panel."
+  }
+ ],
+ "settings": {
+  "size": "1024x1536",
+  "n": 1
+ },
+ "cost": {
+  "picturesAtMost": 6,
+  "estimate": "about $0.35 at most",
+  "capForTheFour": "under $5",
+  "spentSoFar": "about $0.17 (FJ-1 $0.058, FJ-2 $0.057 and FJ-3 $0.057, from the image records)"
+ },
+ "v11": {
+  "what": "Version 1.1 records the Lead's calls on version 1 and its first two pictures, and adds FJ-2c (step 2's picture completed in code), pinned as step 3's start; the openings fitted to FJ-1's painted spots; and the colour check's map for steps 2 and 3 with the openings and the furniture where they are painted. Step 3 is held for the Lead's call.",
+  "calls": [
+   {
+    "at": "18:54 UTC",
+    "call": "Sheet FJ accepted at version 1795891914-b555 (manifest 2a3053c0\u2026). The keypad and hatch move accepted as a spacing fix. The image builder has the go for FJ-1 only."
+   },
+   {
+    "at": "18:58 UTC",
+    "call": "FJ-1 accepted (2a28fd4e\u2026). Its keypad's painted black misses the map by a few px: fit the openings to FJ-1's painted spots in code. FJ-2 has the go."
+   },
+   {
+    "at": "19:02 UTC",
+    "call": "FJ-2 kept for completion in code (FJ-2c): the bench completed at its end cap and foot, the basin taken whole at the raw's place, which the Lead accepts. Sheet FJ version 1.1 with FJ-2c as step 3's pinned start."
+   }
+  ],
+  "fj2c": {
+   "output": {
+    "file": "fj-2c.png",
+    "sha256": "d5490bc20c2bf8396f4747ae1afd539f337d29772d5e4634f9185cf3aa0608e0",
+    "pixelsSha256": "5ba5bac69242092e83e7aeaf0b9804b8511b5cf0f261ddabdaedc68c7dd04c70",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "changedAgainstFJ2": {
+    "pixels": 7584,
+    "byPart": {
+     "basin": 6563,
+     "bench end cap": 371,
+     "bench foot": 650
+    },
+    "outsideTheOutlinesAndFeather": 0
+   },
+   "basinClearance": {
+    "px": {
+     "keypadUnit": 34.7,
+     "keypadBlack": 48.3,
+     "hatchStep3Mask": 83.4
+    },
+    "rule": "the basin 15 px or more clear of FJ-1's painted keypad and of the hatch's step-3 mask",
+    "pass": true
+   },
+   "shadow": "the raw darkens the kick strip under the bowl by about a fifth (mean luma 22.2 against FJ-1's 28.9 between the brackets) with no crisp edge: left out",
+   "inputs": {
+    "FJ-1": {
+     "file": "img/FJ-1.png",
+     "sha256": "2a28fd4e4bcbdaa989346f0046b652db95ce18303c7eea3cd8752fdf2717368b"
+    },
+    "FJ-2": {
+     "file": "img/FJ-2.png",
+     "sha256": "d7146651394c65a7b4c8d87289ae1ff8fdc397d51fbf5d2900c0a995a63f2c84"
+    },
+    "FJ-2 raw": {
+     "file": "img/FJ-2-raw.png",
+     "sha256": "eee5ced3e5b12a5118a733157c76dffe1332680da18732fda8aa88bfbba41a8b"
+    }
+   }
+  },
+  "openings": [
+   {
+    "name": "keypad",
+    "kind": "screen",
+    "gated": true,
+    "fittedBox": [
+     674,
+     724,
+     705,
+     780
+    ],
+    "values": {
+     "px": 836,
+     "p95L": 0.067,
+     "medianL": 0.0
+    },
+    "paintedUnit": [
+     666,
+     715,
+     713,
+     791
+    ]
+   },
+   {
+    "name": "inspection slit",
+    "kind": "painted",
+    "gated": false,
+    "fittedBox": [
+     478,
+     665,
+     545,
+     677
+    ],
+    "values": {
+     "px": 804,
+     "p95L": 0.239,
+     "medianL": 0.217
+    }
+   },
+   {
+    "name": "door signal",
+    "kind": "lamp",
+    "gated": false,
+    "fittedBox": [
+     501,
+     687,
+     522,
+     708
+    ],
+    "values": {
+     "px": 359,
+     "p95L": 0.651,
+     "medianL": 0.273
+    },
+    "ellipse": {
+     "centre": [
+      511.95,
+      698.04
+     ],
+     "semiAxes": [
+      10.28,
+      10.22
+     ],
+     "angleDeg": -159.4
+    }
+   },
+   {
+    "name": "caged lamp",
+    "kind": "lamp",
+    "gated": false,
+    "fittedBox": [
+     469,
+     556,
+     556,
+     604
+    ],
+    "values": {
+     "px": 3294,
+     "p95L": 0.833,
+     "medianL": 0.314
+    },
+    "ellipse": {
+     "centre": [
+      512.9,
+      580.39
+     ],
+     "semiAxes": [
+      43.37,
+      23.72
+     ],
+     "angleDeg": -179.8
+    }
+   }
+  ],
+  "colours2": {
+   "picture": "FJ-2c",
+   "map": "img/fj-regions-fitted.png",
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 836,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9937,
+    "grey": 0.0002,
+    "foreignTotal": 0.0,
+    "medianL": 0.415,
+    "medianHueOfReadable": 28.2
+   },
+   "strayShare": 1e-05,
+   "onVersion1Map": {
+    "what": "version 1's planned map, for comparison (not gated): the keypad's frame lies inside its planned square, so the openings read light there; the gated check is on the fitted map",
+    "openings": {
+     "pixels": 1200,
+     "p95L": 0.503,
+     "medianL": 0.0
+    }
+   }
+  },
+  "held": {
+   "step": 3,
+   "what": "Step 3's mask (the ration hatch grown 2 px, x 632-657, y 737-785) is 3 px from the door frame's outer ink, which FJ-1 paints at x 628 (the plan had it at 616), and 8 px from the keypad's painted frame (x 666-712). The 15 px rule asks 15. The gap between the two painted features is 37 px; a mask 15 px clear of both would be 7 px wide, a hatch of about 3 px.",
+   "options": [
+    {
+     "option": "A",
+     "what": "Keep the hatch where version 1 has it, accepting 3 px and 8 px. It is crowded: on the phone the hatch would nearly touch the door frame."
+    },
+    {
+     "option": "B",
+     "what": "Move the hatch right of the keypad, above the basin, at its planned size (0.19 x 0.40 m): x 2.21-2.40 m, 1.22-1.62 m up (in the picture x 761-783, y 712-757). Its mask clears the wall seam (x 722) and the corner (x 823) by 37 px, the patch above by 49 px, the keypad's frame by 46 px and the basin's plate by 15.7 px. It moves 1.13 m right and 0.24 m up from the plan.",
+     "recommended": true
+    },
+    {
+     "option": "C",
+     "what": "Put a food slot in the door leaf below the stripes instead (about 0.5-0.65 m up). It would move with the door, and the food capsule would sit in a moving part."
+    }
+   ],
+   "figure": "img/check/hatch-fj2c.png",
+   "next": "On the Lead's call, version 1.2 carries step 3's mask, guide, split and prompt for it, and (for B) the plan's six Jail views checked again with the hatch there.",
+   "decided": "B, the Lead's call (about 19:49 UTC): version 1.2 carries it."
+  },
+  "images": {
+   "zooms": [
+    "img/check/zoom-fj2c-bench-end.png",
+    "img/check/zoom-fj2c-bench-foot.png",
+    "img/check/zoom-fj2c-basin.png"
+   ],
+   "view402": "img/check/view-fj2c-402.png",
+   "hatch": "img/check/hatch-fj2c.png",
+   "label": "AI-generated: code composites and crops of AI-generated pictures, for checking only, not assets"
+  }
+ },
+ "v12": {
+  "status": "Version 1.2 \u00b7 the ration hatch at B, the door fitted \u00b7 for the Lead\u2019s review, then step 3\u2019s go",
+  "what": "Version 1.2 carries the Lead's call on the ration hatch (B: right of the keypad, above the basin) through step 3's mask, guide, split and prompt, runs the openings test and the plan's six Jail views with the hatch there, and fits FJ-1's painted door: its leaf and the frame's inner edge. Steps 1 and 2 are unchanged, their inputs byte for byte version 1.1's.",
+  "calls": [
+   {
+    "at": "19:49 UTC",
+    "call": "Sheet FJ version 1.1 and FJ-2c accepted (manifest f8e2b87b\u2026, FJ-2c pixels 5ba5bac6\u2026). The ration hatch goes to B, the Lead\u2019s call: A is out (3 px from the door frame, 8 px from the keypad\u2019s frame); C is out (a slot in the door leaf would tie the hatch to the door\u2019s film). Version 1.2: step 3 at B, the openings test, the six views, the door fitted, the move recorded."
+   }
+  ],
+  "hatch": {
+   "place": "x 2.21 to 2.40 m from the room\u2019s middle, 1.22 to 1.62 m up, on the back wall",
+   "inThePicture": [
+    762,
+    712,
+    784,
+    757
+   ],
+   "mask": {
+    "file": "img/fj-place3.png",
+    "box": [
+     760,
+     710,
+     786,
+     759
+    ],
+    "px": 1274
+   },
+   "maskedShare": 0.0008,
+   "rawMaskAlpha": "1603013b44560d33835caac73bd54cc1e1aa501cc4e1cdfc70c0826444725468",
+   "prompt": {
+    "sentence": "It is a ration hatch set flush into the back wall, to the right of the keypad and above the basin, at chest height",
+    "was": "It is a ration hatch set flush into the back wall, between the door's frame and the keypad, at waist to chest height",
+    "sha256": "35be0ac70bd08311925ea47871391c208d0ce52d86ca3a4fe68667f95c7711f1",
+    "chars": 3257
+   }
+  },
+  "composite": {
+   "basinClearanceToStep3MaskPx": 16.0,
+   "note": "compositeFJ2c.py now checks the basin against step 3's mask at B (its pin moves with the mask); FJ-2c is unchanged, file and pixels"
+  },
+  "openingsTest": {
+   "rule": "15 px or more between step 3\u2019s mask and every opening and painted feature",
+   "features": [
+    {
+     "what": "the keypad\u2019s painted unit",
+     "gapPx": 47.0,
+     "passes": true
+    },
+    {
+     "what": "the keypad\u2019s black",
+     "gapPx": 55.0,
+     "passes": true
+    },
+    {
+     "what": "the inspection slit",
+     "gapPx": 217.5,
+     "passes": true
+    },
+    {
+     "what": "the door signal",
+     "gapPx": 238.1,
+     "passes": true
+    },
+    {
+     "what": "the caged lamp",
+     "gapPx": 239.4,
+     "passes": true
+    },
+    {
+     "what": "the door\u2019s leaf",
+     "gapPx": 164.0,
+     "passes": true
+    },
+    {
+     "what": "the door frame\u2019s inner edge",
+     "gapPx": 157.0,
+     "passes": true
+    },
+    {
+     "what": "the basin\u2019s painted outline (its wall plate on top)",
+     "gapPx": 15.7,
+     "passes": true
+    },
+    {
+     "what": "the panel seam to the left",
+     "gapPx": 37.0,
+     "passes": true
+    },
+    {
+     "what": "the corner seam to the right",
+     "gapPx": 37.0,
+     "passes": true
+    },
+    {
+     "what": "the plate above",
+     "gapPx": 51.0,
+     "passes": true
+    }
+   ],
+   "lines": {
+    "panelSeam": {
+     "x": [
+      722,
+      723
+     ],
+     "darkestL": 0.117
+    },
+    "cornerSeam": {
+     "x": [
+      823,
+      824
+     ],
+     "darkestL": 0.162
+    },
+    "plateAboveFootY": 659
+   },
+   "nearestStrongInkPx": 18.8,
+   "passed": true,
+   "kitTest": {
+    "keypadClearOfStep3MaskPx": 47
+   }
+  },
+  "door": {
+   "leaf": {
+    "box": [
+     428,
+     636,
+     596,
+     904
+    ],
+    "inks": {
+     "left": [
+      428,
+      429
+     ],
+     "top": [
+      636,
+      638
+     ],
+     "right": [
+      594,
+      596
+     ],
+     "foot": [
+      901,
+      904
+     ]
+    },
+    "darkestL": {
+     "left": 0.183,
+     "top": 0.246,
+     "right": 0.191,
+     "foot": 0.173
+    },
+    "what": "the panel inside its own outline, the outline ink included; the slit, the lens and the stripes are on it"
+   },
+   "frameInnerEdge": {
+    "box": [
+     417,
+     628,
+     603,
+     910
+    ],
+    "recess": {
+     "left": [
+      417,
+      421
+     ],
+     "top": [
+      628,
+      633
+     ],
+     "right": [
+      601,
+      603
+     ]
+    },
+    "floorLine": [
+     910,
+     912
+    ],
+    "what": "where the frame's bevel meets the dark recess, at the top and both sides; its foot the floor line's top, the sill inside it"
+   },
+   "leadEstimate": "about x 424\u2013607",
+   "note": "fitted by their ink, not gated: the Motion builder's door film needs the leaf's shape; the leaf's states and motion are drawn in code"
+  },
+  "views": {
+   "runs": 24,
+   "perView": {
+    "jail-390-100": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 309,
+       "y0": 301,
+       "x1": 319,
+       "y1": 322
+      }
+     },
+     "faces": {}
+    },
+    "jail-390-200": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 309,
+       "y0": 301,
+       "x1": 319,
+       "y1": 322
+      }
+     },
+     "faces": {}
+    },
+    "jail-402-100": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 319,
+       "y0": 249,
+       "x1": 329,
+       "y1": 271
+      }
+     },
+     "faces": {}
+    },
+    "jail-402-200": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 319,
+       "y0": 249,
+       "x1": 329,
+       "y1": 271
+      }
+     },
+     "faces": {}
+    },
+    "jail-430-100": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 341,
+       "y0": 342,
+       "x1": 352,
+       "y1": 365
+      }
+     },
+     "faces": {}
+    },
+    "jail-430-200": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 341,
+       "y0": 342,
+       "x1": 352,
+       "y1": 365
+      }
+     },
+     "faces": {}
+    }
+   },
+   "issues": [],
+   "hatchCoveredByAPerson": false,
+   "hatchShownMinPct": 100,
+   "nearestPeoplePx": {
+    "Vega (J3)": 46.1,
+    "Rigel (J4)": 53.5
+   },
+   "tagOverHatch": {
+    "at": "200% text, every phone and viewer",
+    "tag": "Vega\u2019s (J3)",
+    "coversPct": [
+     11,
+     13
+    ]
+   }
+  },
+  "colours2": {
+   "picture": "FJ-2c",
+   "map": "img/fj-regions-fitted.png (version 1.2)",
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 836,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9937,
+    "grey": 0.0002,
+    "foreignTotal": 0.0,
+    "medianL": 0.414,
+    "medianHueOfReadable": 28.2
+   },
+   "strayShare": 1e-05
+  },
+  "ownerLine": "The ration hatch sits right of the keypad, above the basin: the painted door frame left no room for it beside the door.",
+  "images": {
+   "hatch": "img/check/hatch-b-fj2c.png",
+   "door": "img/check/door-fj1.png",
+   "label": "AI-generated: code-drawn marks on AI-generated pictures, for checking only, not assets"
+  }
+ },
+ "v13": {
+  "status": "Version 1.3 \u00b7 FJ-3c, the ration hatch moved in code \u00b7 FJ-2c\u2019s outlines on the ink\u2019s outer edge \u00b7 accepted by the Lead, 29 November",
+  "what": "Version 1.3 records the Lead's calls on step 3. FJ-2c is corrected, its outlines on the ink's outer edge, and pinned again as step 3's start. FJ-3c takes step 3's raw hatch whole and moves it right 3 and up 25 px in code. The step-3 lift gets its own outline and split, traced on FJ-3c, and the tool (version 1.3) lifts FJ-3c with them. The hatch's frame, lens, paper hatch and handle are fitted. The openings test is gated by the Lead's two limits. The plan's 24 Jail views run with the hatch at its new size.",
+  "calls": [
+   {
+    "at": "21:19 UTC",
+    "call": "FJ-3: the raw\u2019s hatch accepted (5522a15c\u2026) and moved in code, as FJ-3c; FJ-3\u2019s kept picture (7fdcf68b\u2026) superseded; no re-run. The hatch is about twice the planned size and reads better on a phone."
+   },
+   {
+    "at": "21:47 UTC",
+    "call": "FJ-2c and FH-2c corrected now, before the owner page: the outward normal, the outlines on the ink\u2019s outer edge. FJ-2c first, pinned again as step 3\u2019s start; FJ-3\u2019s call used the earlier FJ-2c. Every composite\u2019s record now carries the outer-ink check (median, 90th percentile, max), the target a median of 0.5 px or less."
+   },
+   {
+    "at": "21:50 UTC",
+    "call": "FJ-3c is option (c), the hatch centred in its panel: right 3, up 25, on the corrected FJ-2c. The 15 px rule is split by what it protects: 15 px or more from openings and long painted edges; 10 px or more from small painted details (rivet dots, corner points such as the plate\u2019s chamfer)."
+   },
+   {
+    "at": "21:56 UTC",
+    "call": "(c) stands as built: the plate above at 14.95 px passes. A gap counts as the whole rows (or columns) of clear wall between the two ink lines, so 15 clear rows pass the 15 px limit; the continuous figure is reported beside it. No resampling."
+   },
+   {
+    "at": "12:24 UTC, 29 November",
+    "call": "Version 1.3 accepted: the Jail is done for the combined owner page. One record fix: composite-FJ2c.json\u2019s figure for step 3\u2019s mask relabelled as the step-3 edit\u2019s mask, used once (not gated), so no published record shows a failing check; the measure recorded once in the sheet\u2019s rules."
+   }
+  ],
+  "fj2c": {
+   "version": "1.3",
+   "output": {
+    "file": "fj-2c.png",
+    "sha256": "63422846ca6dcbfa7f3d7f7c4c674e77fc50704da040473f2c4f7c8cb3534026",
+    "pixelsSha256": "a36d71b2362d9c4ea503b7a6193f8c47cbfa2fc90df6e19cfd81550c5d876ee6",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "previous": {
+    "versions": "1.1 and 1.2",
+    "pixelsSha256": "5ba5bac69242092e83e7aeaf0b9804b8511b5cf0f261ddabdaedc68c7dd04c70",
+    "note": "its outlines on the ink's inner edge (moved along the inward normal); step 3's edit, FJ-3, was made on it"
+   },
+   "outerInkCheck": {
+    "basin": {
+     "points": 451,
+     "read": 396,
+     "medianPx": 0.04,
+     "p90Px": 0.41,
+     "maxPx": 3.64,
+     "signedMedianPx": 0.0,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    },
+    "bench end cap": {
+     "points": 267,
+     "read": 234,
+     "medianPx": 0.05,
+     "p90Px": 1.78,
+     "maxPx": 4.45,
+     "signedMedianPx": 0.0,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    },
+    "bench foot": {
+     "points": 84,
+     "read": 83,
+     "medianPx": 0.31,
+     "p90Px": 0.71,
+     "maxPx": 2.12,
+     "signedMedianPx": 0.08,
+     "target": "a median of 0.5 px or less",
+     "pass": true
+    }
+   },
+   "changedAgainstFJ2": {
+    "pixels": 8138,
+    "byPart": {
+     "basin": 7115,
+     "bench end cap": 373,
+     "bench foot": 650
+    },
+    "outsideTheOutlinesAndFeather": 0
+   },
+   "boxes": {
+    "basin": [
+     732.35,
+     772.95,
+     831.5,
+     899.62
+    ],
+    "bench end cap": [
+     233.5,
+     848.71,
+     258.06,
+     920.42
+    ],
+    "bench foot": [
+     13.0,
+     1004.0,
+     96.0,
+     1023.0
+    ]
+   },
+   "basinTop": {
+    "was": 774.67,
+    "now": 772.95
+   }
+  },
+  "fj3c": {
+   "output": {
+    "file": "fj-3c.png",
+    "sha256": "861b357f1ef44f725cbc00fdadcdebb0862f6e61b61ee59b5eec20fc1028207e",
+    "pixelsSha256": "2344ab50bd49b9a77e6ba2c11c6207fea8a9fe9160822341c83fcd4b20e4e18c",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "inputs": {
+    "FJ-3 raw": {
+     "file": "img/FJ-3-raw.png",
+     "sha256": "5522a15ce13c4728cc7fb4163e6ff1c0375bc93a499a340f61fc8f5ac2b291df"
+    },
+    "FJ-2c": {
+     "pixelsSha256": "a36d71b2362d9c4ea503b7a6193f8c47cbfa2fc90df6e19cfd81550c5d876ee6",
+     "builtBy": "compositeFJ2c.py",
+     "version": "1.3"
+    }
+   },
+   "start": "FJ-3 (step 3's edit) was made on the earlier FJ-2c (pixels 5ba5bac6..., its outlines on the ink's inner edge); FJ-3c is composited on the corrected FJ-2c (version 1.3). The hatch stands far from the basin's and the bench's edges, so the raw stays valid (the Lead, about 21:47 UTC)",
+   "move": {
+    "rightPx": 3,
+    "upPx": 25,
+    "rightM": 0.027,
+    "upM": 0.221,
+    "decided": "the Lead's call, 28 November (about 21:50 UTC): option (c), the hatch centred in its panel between the rivet columns, on the corrected FJ-2c; the clearance rule split by what it protects: 15 px or more from openings and long painted edges (seams, plates, frames, pieces such as the basin), 10 px or more from small painted details (rivet dots, corner points such as the plate's chamfer)",
+    "whyNotStraightUp": "no straight move clears both the basin's wall plate below and the chamfered corner of the plate above",
+    "gapToTheBasinPx": {
+     "right 3, up 24": 14.08,
+     "right 3, up 25": 15.08,
+     "right 3, up 26": 16.08
+    },
+    "straightUp": {
+     "leastClearingTheBasin": 25,
+     "gapToTheBasinPx": {
+      "24": 14.02,
+      "25": 15.01,
+      "26": 16.01
+     }
+    }
+   },
+   "frame": {
+    "box": [
+     746.81,
+     673.95,
+     799.51,
+     757.95
+    ],
+    "sizePx": [
+     52.7,
+     84.0
+    ],
+    "sizeM": [
+     0.466,
+     0.743
+    ],
+    "placeM": {
+     "x": [
+      2.078,
+      2.544
+     ],
+     "y": [
+      1.217,
+      1.96
+     ],
+     "how": "on the back wall at 5.4 m: x = (px - 512) z / f, y = 1.6 - (py - 714.62) z / f, f = 610.18"
+    },
+    "planned": {
+     "sizeM": [
+      0.19,
+      0.4
+     ],
+     "placeM": {
+      "x": [
+       2.21,
+       2.4
+      ],
+      "y": [
+       1.22,
+       1.62
+      ]
+     }
+    }
+   },
+   "snap": {
+    "points": 256,
+    "moved": 256,
+    "readByContrast": 256,
+    "atInkPlusOne": 0
+   },
+   "changedAgainstFJ2c": {
+    "pixels": 4572,
+    "outsideTheMovedOutlineAndFeather": 0
+   },
+   "shadow": "none: the hatch is flush",
+   "supersededKeep": "7fdcf68bf249fb7cce72e736a2ed98bfb8255b477abf76105d1408cee3fe1df8"
+  },
+  "hatchTest": {
+   "rule": "15 px or more between the hatch\u2019s frame and every opening and long painted edge; 10 px or more from small painted details (rivet dots, corner points such as the plate\u2019s chamfer)",
+   "measure": "the clear wall in whole pixels between the frame and the feature: the distance between the squares of their nearest painted pixels, which is the whole rows (or columns) of wall between them where they face each other across rows (or columns); the continuous gap beside it (the Lead, about 21:56 UTC)",
+   "hatch": {
+    "what": "the ration hatch's frame: its outline on its outer ink (composite-FJ3c.json), moved 3 px right and 25 px up",
+    "box": [
+     746.8,
+     674.0,
+     799.5,
+     758.0
+    ]
+   },
+   "features": [
+    {
+     "what": "the keypad\u2019s painted unit",
+     "clearPx": 34.0,
+     "gapPx": 33.81,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the keypad\u2019s black",
+     "clearPx": 42.0,
+     "gapPx": 41.82,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the inspection slit",
+     "clearPx": 202.0,
+     "gapPx": 201.95,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the door signal",
+     "clearPx": 225.0,
+     "gapPx": 224.61,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the caged lamp",
+     "clearPx": 211.14,
+     "gapPx": 212.16,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the door\u2019s leaf",
+     "clearPx": 151.0,
+     "gapPx": 150.81,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the door frame\u2019s inner edge",
+     "clearPx": 144.0,
+     "gapPx": 143.81,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the basin\u2019s painted outline (its wall plate on top)",
+     "clearPx": 15.0,
+     "gapPx": 15.08,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the panel seam to the left",
+     "clearPx": 24.0,
+     "gapPx": 23.81,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the corner seam to the right",
+     "clearPx": 23.0,
+     "gapPx": 23.49,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the plate above (its ink above its foot, in 2-D)",
+     "clearPx": 15.0,
+     "gapPx": 14.95,
+     "limitPx": 15.0,
+     "passes": true
+    },
+    {
+     "what": "the plate\u2019s chamfered corner (in 2-D)",
+     "clearPx": 10.3,
+     "gapPx": 10.99,
+     "limitPx": 10.0,
+     "passes": true
+    },
+    {
+     "what": "the rivet at (817, 750)",
+     "clearPx": 16.0,
+     "gapPx": 15.77,
+     "limitPx": 10.0,
+     "passes": true
+    },
+    {
+     "what": "the rivet at (729, 750)",
+     "clearPx": 16.0,
+     "gapPx": 15.92,
+     "limitPx": 10.0,
+     "passes": true
+    },
+    {
+     "what": "the rivet at (728, 673)",
+     "clearPx": 16.03,
+     "gapPx": 16.23,
+     "limitPx": 10.0,
+     "passes": true
+    },
+    {
+     "what": "the rivet at (729, 701)",
+     "clearPx": 17.0,
+     "gapPx": 16.81,
+     "limitPx": 10.0,
+     "passes": true
+    }
+   ],
+   "lines": {
+    "panelSeam": {
+     "x": [
+      722,
+      723
+     ],
+     "darkestL": 0.117
+    },
+    "cornerSeam": {
+     "x": [
+      823,
+      824
+     ],
+     "darkestL": 0.183
+    },
+    "plateAboveFootY": 659,
+    "rivetsFound": 12
+   },
+   "nearestStrongInkPx": 11.1,
+   "passed": true
+  },
+  "lift3": {
+   "start": "FJ-2c version 1.3",
+   "kept": "FJ-3c",
+   "outline": "img/fj-place3-3c.png",
+   "split": "img/fj-split3-3c.png",
+   "pieces": {
+    "ration hatch": {
+     "px": 4497,
+     "shareOfItsOutline": 0.9719
+    }
+   },
+   "missing": []
+  },
+  "colours3": {
+   "picture": "FJ-3c",
+   "map": "img/fj-regions-fitted.png (version 1.3)",
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 836,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9937,
+    "grey": 0.0002,
+    "foreignTotal": 0.0,
+    "medianL": 0.413,
+    "medianHueOfReadable": 28.2
+   },
+   "strayShare": 0.00017
+  },
+  "colours2": {
+   "picture": "FJ-2c version 1.3",
+   "map": "img/fj-regions-fitted.png (version 1.3)",
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 836,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.9937,
+    "grey": 0.0002,
+    "foreignTotal": 0.0,
+    "medianL": 0.413,
+    "medianHueOfReadable": 28.2
+   },
+   "strayShare": 1e-05
+  },
+  "fits": {
+   "frame": {
+    "box": [
+     746,
+     673,
+     800,
+     758
+    ],
+    "what": "the hatch's frame: its outline on its outer ink, moved with it (composite-FJ3c.json)"
+   },
+   "lens": {
+    "ellipse": {
+     "centre": [
+      773.52,
+      693.37
+     ],
+     "semiAxes": [
+      10.94,
+      9.04
+     ],
+     "angleDeg": 177.3
+    },
+    "box": [
+     762,
+     683,
+     784,
+     702
+    ],
+    "dark": {
+     "px": 279,
+     "p95L": 0.451,
+     "medianL": 0.262
+    },
+    "inEllipse": {
+     "px": 333,
+     "p95L": 0.619,
+     "medianL": 0.287
+    },
+    "what": "an unlit lens, dark red: code lights it"
+   },
+   "hatch": {
+    "box": [
+     755,
+     710,
+     791,
+     748
+    ],
+    "paper": {
+     "px": 1137,
+     "p95L": 0.902,
+     "medianL": 0.876
+    },
+    "what": "the paper-white hatch's painted face (its two bolts inside): code opens it for the visit"
+   },
+   "handle": {
+    "box": [
+     760,
+     741,
+     787,
+     748
+    ],
+    "dark": {
+     "px": 163,
+     "p95L": 0.686,
+     "medianL": 0.476
+    },
+    "what": "the dark handle along its bottom edge, its light bar inside"
+   }
+  },
+  "views": {
+   "runs": 24,
+   "perView": {
+    "jail-390-100": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 302,
+       "y0": 284,
+       "x1": 326,
+       "y1": 322
+      }
+     },
+     "faces": {}
+    },
+    "jail-390-200": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 302,
+       "y0": 284,
+       "x1": 326,
+       "y1": 322
+      }
+     },
+     "faces": {}
+    },
+    "jail-402-100": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 312,
+       "y0": 231,
+       "x1": 336,
+       "y1": 271
+      }
+     },
+     "faces": {}
+    },
+    "jail-402-200": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 312,
+       "y0": 231,
+       "x1": 336,
+       "y1": 271
+      }
+     },
+     "faces": {}
+    },
+    "jail-430-100": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 333,
+       "y0": 323,
+       "x1": 360,
+       "y1": 365
+      }
+     },
+     "faces": {}
+    },
+    "jail-430-200": {
+     "issues": [],
+     "eachViewer": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "hatch": {
+      "name": "the ration hatch",
+      "inPicture": true,
+      "shownPct": 100,
+      "covered": {},
+      "box": {
+       "x0": 333,
+       "y0": 323,
+       "x1": 360,
+       "y1": 365
+      }
+     },
+     "faces": {}
+    }
+   },
+   "issues": [],
+   "hatchCoveredByAPerson": false,
+   "hatchShownMinPct": 100,
+   "facesCovered": {},
+   "tagOverHatch": {
+    "at": "200% text, every phone and viewer",
+    "tag": "Vega\u2019s (J3)",
+    "coversPct402": 51,
+    "coversPctAll": [
+     51,
+     52
+    ],
+    "note": "with the hatch at its new size; version 1.2\u2019s smaller hatch was 11\u201313% covered. For the room scene\u2019s next version (0.6.0): tags keep the monitors and the hatch clear."
+   }
+  },
+  "ownerLine": "The ration hatch sits right of the keypad, above the basin, and is larger than planned: the painted door frame left no room for it beside the door, and the bigger hatch reads better on a phone.",
+  "images": {
+   "basinTop": "img/check/basin-top-fj2c.png",
+   "hatch": "img/check/hatch-fj3c.png",
+   "view402": "img/check/view-fj3c-402.png",
+   "label": "AI-generated: code-drawn marks on AI-generated pictures, for checking only, not assets"
+  },
+  "recordFix": {
+   "at": "29 November",
+   "basinClearance": {
+    "px": {
+     "keypadUnit": 32.6,
+     "keypadBlack": 46.1
+    },
+    "rule": "the basin 15 px or more clear of FJ-1's painted keypad",
+    "pass": true,
+    "notGated": {
+     "what": "the step-3 edit's mask, used once (not gated)",
+     "mask": "img/fj-place3.png",
+     "px": 14.0,
+     "note": "step 3's one edit used this mask on FJ-2c version 1.2, which the basin cleared by 16.0 px; FJ-3c then moved the hatch 3 px right and 25 px up, and the hatch test (hatchtest-fj.json) gates the hatch where it now stands, the basin's painted outline among its features"
+    }
+   },
+   "what": "Republished on 29 November, after the Lead's acceptance. composite-FJ2c.json no longer gates the basin against step 3's mask: that mask was the step-3 edit's, used once, on FJ-2c version 1.2 (the basin 16.0 px clear of it), and the hatch has since moved; the openings test below gates it where it stands, the basin among its features. The record keeps the figure, 14.0 px on FJ-2c version 1.3, under notGated, as the step-3 edit's mask, used once (not gated). Version 1.1's colour comparison on version 1's planned map is marked not gated the same way. The gap measure is now in the sheet's rules. No picture, outline or other figure changes."
+  }
+ }
+}

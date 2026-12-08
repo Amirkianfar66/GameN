@@ -1,0 +1,33 @@
+{
+ "place": {
+  "px": 67550,
+  "share": 0.0429,
+  "what": "the composite's alpha above 0: inside the three outlines and their 1 px feather"
+ },
+ "pieces": {
+  "round table": 23038,
+  "left chair": 22311,
+  "right chair": 22201
+ },
+ "overlapNearerOwns": {
+  "round table/left chair": 0,
+  "round table/right chair": 0,
+  "left chair/right chair": 0
+ },
+ "compositeInsidePx": 67550,
+ "regions": {
+  "(0, 0, 0)": 646699,
+  "(0, 0, 255)": 149695,
+  "(0, 255, 0)": 154136,
+  "(255, 0, 0)": 110177,
+  "(255, 0, 255)": 9739,
+  "(255, 200, 0)": 131666,
+  "(255, 255, 0)": 370752
+ },
+ "openingsGreys": {
+  "8": 43488,
+  "16": 680,
+  "24": 9739,
+  "32": 2029
+ }
+}

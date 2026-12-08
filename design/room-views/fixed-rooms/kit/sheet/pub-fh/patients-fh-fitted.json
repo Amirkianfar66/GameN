@@ -1,0 +1,235 @@
+{
+ "sheet": "FH",
+ "version": "1.1",
+ "picture": {
+  "name": "FH-2c",
+  "pixelsSha256": "9b1bb05c69b4b8956d65a2fa4b0774a9dc89e8ede2110c2f340bc3ddf8508276"
+ },
+ "camera": {
+  "focalPx": 610.178,
+  "centreX": 512.0,
+  "horizonY": 714.616,
+  "eyeM": 1.6
+ },
+ "figure": {
+  "metresPerUnit": 0.007175636211931582,
+  "anchorUnits": [
+   62,
+   233
+  ],
+  "headUnits": {
+   "bedLying": [
+    44,
+    186
+   ],
+   "bedSitting": [
+    60,
+    140
+   ]
+  }
+ },
+ "patients": [
+  {
+   "berth": "H1",
+   "name": "Mira",
+   "pose": "bedLying",
+   "mirror": false,
+   "place": {
+    "x": -1.323,
+    "y": 0.246,
+    "z": 2.527
+   },
+   "onThePicture": {
+    "anchor": [
+     192.629,
+     1041.627
+    ],
+    "head": [
+     161.438,
+     960.183
+    ],
+    "unitPx": 1.733,
+    "headRadiusPx": 51.985,
+    "heightPx": 415.362
+   },
+   "measured": {
+    "pillow": {
+     "box": [
+      80,
+      931,
+      232,
+      992
+     ],
+     "centre": [
+      161.438,
+      960.183
+     ],
+     "bottom": 988.0,
+     "px": 6554
+    },
+    "bed": {
+     "row": 1000,
+     "outerX": [
+      59,
+      286
+     ],
+     "outerPx": 227,
+     "rowDistanceM": 2.527,
+     "mattressHeightM": 0.416
+    }
+   }
+  },
+  {
+   "berth": "H2",
+   "name": "Juno",
+   "pose": "bedSitting",
+   "mirror": true,
+   "place": {
+    "x": 1.468,
+    "y": 0.321,
+    "z": 2.538
+   },
+   "onThePicture": {
+    "anchor": [
+     864.906,
+     1022.091
+    ],
+    "head": [
+     868.356,
+     861.646
+    ],
+    "unitPx": 1.725,
+    "headRadiusPx": 51.756,
+    "heightPx": 413.532
+   },
+   "measured": {
+    "pillow": {
+     "box": [
+      796,
+      931,
+      947,
+      992
+     ],
+     "centre": [
+      864.906,
+      958.928
+     ],
+     "bottom": 984.0,
+     "px": 6485
+    },
+    "bed": {
+     "row": 996,
+     "outerX": [
+      738,
+      964
+     ],
+     "outerPx": 226,
+     "rowDistanceM": 2.538,
+     "mattressHeightM": 0.428
+    },
+    "blanketTopAtPelvis": 1022.091
+   }
+  },
+  {
+   "berth": "H3",
+   "name": "Orion",
+   "pose": "bedSitting",
+   "mirror": false,
+   "place": {
+    "x": -1.089,
+    "y": 0.386,
+    "z": 4.663
+   },
+   "onThePicture": {
+    "anchor": [
+     369.556,
+     873.522
+    ],
+    "head": [
+     367.678,
+     786.201
+    ],
+    "unitPx": 0.939,
+    "headRadiusPx": 28.168,
+    "heightPx": 225.064
+   },
+   "measured": {
+    "pillow": {
+     "box": [
+      320,
+      828,
+      415,
+      861
+     ],
+     "centre": [
+      369.556,
+      842.588
+     ],
+     "bottom": 856.0,
+     "px": 2079
+    },
+    "bed": {
+     "row": 868,
+     "outerX": [
+      302,
+      425
+     ],
+     "outerPx": 123,
+     "rowDistanceM": 4.663,
+     "mattressHeightM": 0.424
+    },
+    "blanketTopAtPelvis": 873.522
+   }
+  },
+  {
+   "berth": "H4",
+   "name": "Nova",
+   "pose": "bedLying",
+   "mirror": true,
+   "place": {
+    "x": 0.988,
+    "y": 0.255,
+    "z": 4.82
+   },
+   "onThePicture": {
+    "anchor": [
+     637.049,
+     884.911
+    ],
+    "head": [
+     653.4,
+     842.216
+    ],
+    "unitPx": 0.908,
+    "headRadiusPx": 27.252,
+    "heightPx": 217.745
+   },
+   "measured": {
+    "pillow": {
+     "box": [
+      610,
+      828,
+      704,
+      861
+     ],
+     "centre": [
+      653.4,
+      842.216
+     ],
+     "bottom": 856.0,
+     "px": 1986
+    },
+    "bed": {
+     "row": 868,
+     "outerX": [
+      605,
+      724
+     ],
+     "outerPx": 119,
+     "rowDistanceM": 4.82,
+     "mattressHeightM": 0.384
+    }
+   }
+  }
+ ]
+}

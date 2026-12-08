@@ -1,0 +1,1809 @@
+{
+ "sheet": "FC",
+ "pieces": [
+  {
+   "grey": 30,
+   "name": "chair, left",
+   "step": 2,
+   "parts": [
+    "chair, left seat",
+    "chair, left back",
+    "chair, left post"
+   ],
+   "depthM": 2.4,
+   "px": 24895,
+   "bbox": [
+    105,
+    863,
+    290,
+    1129
+   ],
+   "visibleCentreX": 215,
+   "visibleCentreY": 972,
+   "cutByEdge": false
+  },
+  {
+   "grey": 10,
+   "name": "console bank",
+   "step": 2,
+   "parts": [
+    "console bank"
+   ],
+   "depthM": 5.42,
+   "px": 66644,
+   "bbox": [
+    162,
+    777,
+    862,
+    907
+   ],
+   "visibleCentreX": 511,
+   "visibleCentreY": 826,
+   "cutByEdge": false
+  },
+  {
+   "grey": 20,
+   "name": "chart table",
+   "step": 2,
+   "parts": [
+    "chart table",
+    "chart table foot"
+   ],
+   "depthM": 2.45,
+   "px": 70299,
+   "bbox": [
+    316,
+    857,
+    708,
+    1152
+   ],
+   "visibleCentreX": 511,
+   "visibleCentreY": 970,
+   "cutByEdge": false
+  },
+  {
+   "grey": 40,
+   "name": "chair, right",
+   "step": 2,
+   "parts": [
+    "chair, right seat",
+    "chair, right back",
+    "chair, right post"
+   ],
+   "depthM": 2.4,
+   "px": 24895,
+   "bbox": [
+    734,
+    863,
+    919,
+    1129
+   ],
+   "visibleCentreX": 808,
+   "visibleCentreY": 972,
+   "cutByEdge": false
+  }
+ ],
+ "shapes": [
+  {
+   "pieces": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "px": 206939,
+   "bbox": [
+    99,
+    771,
+    925,
+    1158
+   ],
+   "visibleCentreX": 511,
+   "cutByEdge": false,
+   "tall": 0.47
+  }
+ ],
+ "split": {
+  "chair, left": 30,
+  "console bank": 10,
+  "chart table": 20,
+  "chair, right": 40
+ },
+ "outlineShare": 0.1187,
+ "gaps": {
+  "chair, left / console bank": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "chair, left / chart table": {
+   "tightPx": 26,
+   "grownPx": 14
+  },
+  "chair, left / chair, right": {
+   "tightPx": 199,
+   "grownPx": 199
+  },
+  "console bank / chart table": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "console bank / chair, right": {
+   "tightPx": 0,
+   "grownPx": 0
+  },
+  "chart table / chair, right": {
+   "tightPx": 26,
+   "grownPx": 14
+  }
+ },
+ "pieces3": [
+  {
+   "grey": 50,
+   "name": "food capsule",
+   "step": 3,
+   "kind": "counter",
+   "parts": [
+    "food capsule"
+   ],
+   "px": 1217,
+   "bbox": [
+    820,
+    789,
+    864,
+    827
+   ],
+   "visibleCentreX": 840,
+   "visibleCentreY": 809,
+   "cutByEdge": false,
+   "place": "built into the console's right end cap: its angled face inside its own inks, traced on FC-2c (endcap-fc.json)"
+  }
+ ],
+ "shapes3": [
+  {
+   "pieces": [
+    0
+   ],
+   "px": 1217,
+   "bbox": [
+    820,
+    789,
+    864,
+    827
+   ],
+   "visibleCentreX": 840,
+   "cutByEdge": false,
+   "tall": 0.87
+  }
+ ],
+ "split3": {
+  "food capsule": 50
+ },
+ "outlineShare3": 0.0008,
+ "openingsTest": {
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px",
+  "minClearPx": 15,
+  "passed": true,
+  "openings": [
+   {
+    "name": "window",
+    "kind": "window",
+    "grey": 8,
+    "px": 84474,
+    "bbox": [
+     254,
+     575,
+     770,
+     746
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 25,
+    "clearOfStep3MaskPx": 67.2,
+    "passes": true
+   },
+   {
+    "name": "console screen 1",
+    "kind": "screen",
+    "grey": 16,
+    "px": 4360,
+    "bbox": [
+     203,
+     801,
+     312,
+     841
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 25,
+    "passes": true
+   },
+   {
+    "name": "console screen 2",
+    "kind": "screen",
+    "grey": 24,
+    "px": 4320,
+    "bbox": [
+     337,
+     801,
+     445,
+     841
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 30,
+    "passes": true
+   },
+   {
+    "name": "console screen 3",
+    "kind": "screen",
+    "grey": 32,
+    "px": 4360,
+    "bbox": [
+     578,
+     801,
+     687,
+     841
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 30,
+    "passes": true
+   },
+   {
+    "name": "console screen 4",
+    "kind": "screen",
+    "grey": 40,
+    "px": 4320,
+    "bbox": [
+     712,
+     801,
+     820,
+     841
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 25,
+    "passes": true
+   },
+   {
+    "name": "console keys",
+    "kind": "lamp",
+    "grey": 48,
+    "px": 2184,
+    "bbox": [
+     458,
+     805,
+     566,
+     837
+    ],
+    "step": 2,
+    "insideStep2MaskPx": 34,
+    "passes": true
+   },
+   {
+    "name": "food capsule",
+    "kind": "capsule",
+    "grey": 56,
+    "px": 719,
+    "bbox": [
+     826,
+     797,
+     860,
+     824
+    ],
+    "step": 3,
+    "insideStep3MaskPx": 2,
+    "passes": true
+   }
+  ]
+ },
+ "expected": {
+  "s2": {
+   "maskedShare": 0.1316,
+   "rawMaskAlpha": "d6a28380eff193fcf2f451834f47f0f789134f65f71d2f8f8b69fdb653edcf51"
+  },
+  "s3": {
+   "maskedShare": 0.0008,
+   "rawMaskAlpha": "f7fccc5656132788a9f79d30ff18373b72be6c1948e1732cea7a05093624f45d"
+  }
+ },
+ "extendedTest": {
+  "rule": {
+   "openings": "no piece's outline covers an opening, in any step, the same step included; each piece stands 15+ px clear of every opening (the piece an opening rides or stands on apart); an overlap the plan sets on purpose is recorded, not gated",
+   "edges": "a piece's outline and a long painted edge stand 15+ px apart or cross clearly; they never run within 15 px alongside each other, whether the edge shows or runs hidden behind the piece: every crossing is at 45 degrees or more to the outline it passes, and every point where they stand within 15 px is within 21.2 px, along the edge, of a crossing",
+   "measure": "whole rows or columns of clear wall between the ink lines; on a diagonal, the straight gap between the nearest pixels' corners; the continuous figure beside it (the Lead, 28 and 29 November)",
+   "edgePixels": "an edge's own pixels are those whose centres lie on its far side (a corner, a frame, a rail) or within its half-width (a seam)",
+   "reachPx": 21.2,
+   "by": "the Lead, 29 November 2026, about 14:40 UTC"
+  },
+  "openings": [
+   {
+    "opening": "window",
+    "kind": "window",
+    "piece": "console bank",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": 31.0,
+    "continuousPx": 31.5,
+    "passes": true
+   },
+   {
+    "opening": "window",
+    "kind": "window",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 111.4,
+    "passes": true
+   },
+   {
+    "opening": "window",
+    "kind": "window",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 117.5,
+    "passes": true
+   },
+   {
+    "opening": "window",
+    "kind": "window",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 117.5,
+    "passes": true
+   },
+   {
+    "opening": "window",
+    "kind": "window",
+    "piece": "food capsule",
+    "pieceStep": 3,
+    "coversPx": 0,
+    "clearPx": 32.0,
+    "continuousPx": 31.8,
+    "passes": true
+   },
+   {
+    "opening": "console screen 1",
+    "kind": "screen",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 56.3,
+    "passes": true
+   },
+   {
+    "opening": "console screen 1",
+    "kind": "screen",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": 22.0,
+    "continuousPx": 22.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 1",
+    "kind": "screen",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 425.0,
+    "passes": true
+   },
+   {
+    "opening": "console screen 1",
+    "kind": "screen",
+    "piece": "food capsule",
+    "pieceStep": 3,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 490.0,
+    "passes": true
+   },
+   {
+    "opening": "console screen 2",
+    "kind": "screen",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": 19.6,
+    "continuousPx": 19.9,
+    "passes": true
+   },
+   {
+    "opening": "console screen 2",
+    "kind": "screen",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 54.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 2",
+    "kind": "screen",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 292.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 2",
+    "kind": "screen",
+    "piece": "food capsule",
+    "pieceStep": 3,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 357.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 3",
+    "kind": "screen",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": 19.4,
+    "continuousPx": 19.9,
+    "passes": true
+   },
+   {
+    "opening": "console screen 3",
+    "kind": "screen",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 292.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 3",
+    "kind": "screen",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 54.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 3",
+    "kind": "screen",
+    "piece": "food capsule",
+    "pieceStep": 3,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 116.4,
+    "passes": true
+   },
+   {
+    "opening": "console screen 4",
+    "kind": "screen",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 56.3,
+    "passes": true
+   },
+   {
+    "opening": "console screen 4",
+    "kind": "screen",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 425.0,
+    "passes": true
+   },
+   {
+    "opening": "console screen 4",
+    "kind": "screen",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": 22.0,
+    "continuousPx": 22.1,
+    "passes": true
+   },
+   {
+    "opening": "console screen 4",
+    "kind": "screen",
+    "piece": "food capsule",
+    "pieceStep": 3,
+    "coversPx": 0,
+    "clearPx": 16.0,
+    "continuousPx": 16.0,
+    "passes": true
+   },
+   {
+    "opening": "console keys",
+    "kind": "lamp",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": 20.0,
+    "continuousPx": 19.6,
+    "passes": true
+   },
+   {
+    "opening": "console keys",
+    "kind": "lamp",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 172.3,
+    "passes": true
+   },
+   {
+    "opening": "console keys",
+    "kind": "lamp",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 172.3,
+    "passes": true
+   },
+   {
+    "opening": "console keys",
+    "kind": "lamp",
+    "piece": "food capsule",
+    "pieceStep": 3,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 236.8,
+    "passes": true
+   },
+   {
+    "opening": "food capsule",
+    "kind": "capsule",
+    "piece": "chart table",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 158.2,
+    "passes": true
+   },
+   {
+    "opening": "food capsule",
+    "kind": "capsule",
+    "piece": "chair, left",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 521.3,
+    "passes": true
+   },
+   {
+    "opening": "food capsule",
+    "kind": "capsule",
+    "piece": "chair, right",
+    "pieceStep": 2,
+    "coversPx": 0,
+    "clearPx": "> 48",
+    "continuousPx": 78.0,
+    "passes": true
+   }
+  ],
+  "edges": [
+   {
+    "edge": "back wall foot",
+    "kind": "corner",
+    "a": [
+     185.87,
+     882.32
+    ],
+    "b": [
+     838.13,
+     882.32
+    ],
+    "lengthPx": 652.3,
+    "hiddenPx": 653.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "back wall top",
+    "kind": "corner",
+    "a": [
+     185.87,
+     545.68
+    ],
+    "b": [
+     838.13,
+     545.68
+    ],
+    "lengthPx": 652.3,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "back left corner",
+    "kind": "corner",
+    "a": [
+     185.87,
+     882.32
+    ],
+    "b": [
+     185.87,
+     545.68
+    ],
+    "lengthPx": 336.6,
+    "hiddenPx": 100.5,
+    "crossings": [
+     {
+      "atPx": 100.1,
+      "point": [
+       185.9,
+       782.2
+      ],
+      "piece": "console bank",
+      "angleDeg": 78.3,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 85.9,
+      "toPx": 115.9,
+      "lengthPx": 30.5,
+      "minClearPx": 0,
+      "minContinuousPx": 0.1,
+      "pieces": [
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       100.1
+      ],
+      "farthestFromCrossingPx": 15.7,
+      "showingPx": 16.0,
+      "hiddenPx": 14.5,
+      "from": [
+       185.9,
+       796.4
+      ],
+      "to": [
+       185.9,
+       766.4
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.1,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 19.5
+   },
+   {
+    "edge": "back right corner",
+    "kind": "corner",
+    "a": [
+     838.13,
+     882.32
+    ],
+    "b": [
+     838.13,
+     545.68
+    ],
+    "lengthPx": 336.6,
+    "hiddenPx": 159.5,
+    "crossings": [
+     {
+      "atPx": 159.1,
+      "point": [
+       838.1,
+       723.2
+      ],
+      "piece": "food capsule",
+      "angleDeg": 90.0,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 144.8,
+      "toPx": 173.8,
+      "lengthPx": 29.5,
+      "minClearPx": 0,
+      "minContinuousPx": 0.0,
+      "pieces": [
+       "food capsule"
+      ],
+      "crossingsAtPx": [
+       159.1
+      ],
+      "farthestFromCrossingPx": 14.7,
+      "showingPx": 15.0,
+      "hiddenPx": 14.5,
+      "from": [
+       838.1,
+       737.5
+      ],
+      "to": [
+       838.1,
+       708.5
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.0,
+    "minClearAwayFromCrossingsPx": 21,
+    "minClearAwayFromCrossingsContinuousPx": 21.0
+   },
+   {
+    "edge": "left wall foot",
+    "kind": "corner",
+    "a": [
+     0,
+     978.26
+    ],
+    "b": [
+     185.87,
+     882.32
+    ],
+    "lengthPx": 209.2,
+    "hiddenPx": 27.0,
+    "crossings": [
+     {
+      "atPx": 182.5,
+      "point": [
+       162.1,
+       894.6
+      ],
+      "piece": "console bank",
+      "angleDeg": 62.7,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 166.2,
+      "toPx": 198.2,
+      "lengthPx": 32.4,
+      "minClearPx": 0,
+      "minContinuousPx": 0.1,
+      "pieces": [
+       "chair, left",
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       182.5
+      ],
+      "farthestFromCrossingPx": 16.2,
+      "showingPx": 16.5,
+      "hiddenPx": 16.0,
+      "from": [
+       147.7,
+       902.0
+      ],
+      "to": [
+       176.1,
+       887.4
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.1,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 18.7
+   },
+   {
+    "edge": "left wall top",
+    "kind": "corner",
+    "a": [
+     0,
+     449.74
+    ],
+    "b": [
+     185.87,
+     545.68
+    ],
+    "lengthPx": 209.2,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "right wall foot",
+    "kind": "corner",
+    "a": [
+     1024,
+     978.26
+    ],
+    "b": [
+     838.13,
+     882.32
+    ],
+    "lengthPx": 209.2,
+    "hiddenPx": 27.0,
+    "crossings": [
+     {
+      "atPx": 182.5,
+      "point": [
+       861.9,
+       894.6
+      ],
+      "piece": "console bank",
+      "angleDeg": 62.7,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 166.2,
+      "toPx": 198.2,
+      "lengthPx": 32.4,
+      "minClearPx": 0,
+      "minContinuousPx": 0.1,
+      "pieces": [
+       "chair, right",
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       182.5
+      ],
+      "farthestFromCrossingPx": 16.2,
+      "showingPx": 16.5,
+      "hiddenPx": 16.0,
+      "from": [
+       876.3,
+       902.0
+      ],
+      "to": [
+       847.9,
+       887.4
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.1,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 18.7
+   },
+   {
+    "edge": "right wall top",
+    "kind": "corner",
+    "a": [
+     1024,
+     449.74
+    ],
+    "b": [
+     838.13,
+     545.68
+    ],
+    "lengthPx": 209.2,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "back wall skirting top",
+    "kind": "foot",
+    "a": [
+     185.87,
+     873.91
+    ],
+    "b": [
+     838.13,
+     873.91
+    ],
+    "lengthPx": 652.3,
+    "hiddenPx": 653.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "left wall skirting top",
+    "kind": "foot",
+    "a": [
+     0,
+     965.05
+    ],
+    "b": [
+     185.87,
+     873.91
+    ],
+    "lengthPx": 207.0,
+    "hiddenPx": 27.0,
+    "crossings": [
+     {
+      "atPx": 180.3,
+      "point": [
+       161.9,
+       885.7
+      ],
+      "piece": "console bank",
+      "angleDeg": 63.9,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 164.6,
+      "toPx": 196.5,
+      "lengthPx": 32.4,
+      "minClearPx": 0,
+      "minContinuousPx": 0.1,
+      "pieces": [
+       "chair, left",
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       180.3
+      ],
+      "farthestFromCrossingPx": 16.2,
+      "showingPx": 16.0,
+      "hiddenPx": 16.5,
+      "from": [
+       147.8,
+       892.6
+      ],
+      "to": [
+       176.5,
+       878.5
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.3,
+    "minClearAwayFromCrossingsPx": 20,
+    "minClearAwayFromCrossingsContinuousPx": 19.6
+   },
+   {
+    "edge": "right wall skirting top",
+    "kind": "foot",
+    "a": [
+     1024,
+     965.05
+    ],
+    "b": [
+     838.13,
+     873.91
+    ],
+    "lengthPx": 207.0,
+    "hiddenPx": 27.0,
+    "crossings": [
+     {
+      "atPx": 180.3,
+      "point": [
+       862.1,
+       885.7
+      ],
+      "piece": "console bank",
+      "angleDeg": 63.9,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 164.6,
+      "toPx": 196.5,
+      "lengthPx": 32.4,
+      "minClearPx": 0,
+      "minContinuousPx": 0.1,
+      "pieces": [
+       "chair, right",
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       180.3
+      ],
+      "farthestFromCrossingPx": 16.2,
+      "showingPx": 16.0,
+      "hiddenPx": 16.5,
+      "from": [
+       876.2,
+       892.6
+      ],
+      "to": [
+       847.5,
+       878.5
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.3,
+    "minClearAwayFromCrossingsPx": 20,
+    "minClearAwayFromCrossingsContinuousPx": 19.6
+   },
+   {
+    "edge": "back wall dark band top",
+    "kind": "foot",
+    "a": [
+     185.87,
+     844.45
+    ],
+    "b": [
+     838.13,
+     844.45
+    ],
+    "lengthPx": 652.3,
+    "hiddenPx": 653.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "left wall dark band top",
+    "kind": "foot",
+    "a": [
+     0,
+     918.8
+    ],
+    "b": [
+     185.87,
+     844.45
+    ],
+    "lengthPx": 200.2,
+    "hiddenPx": 26.0,
+    "crossings": [
+     {
+      "atPx": 174.5,
+      "point": [
+       162.0,
+       854.0
+      ],
+      "piece": "console bank",
+      "angleDeg": 68.2,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 159.3,
+      "toPx": 189.7,
+      "lengthPx": 31.0,
+      "minClearPx": 0,
+      "minContinuousPx": 0.2,
+      "pieces": [
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       174.5
+      ],
+      "farthestFromCrossingPx": 15.2,
+      "showingPx": 15.5,
+      "hiddenPx": 15.5,
+      "from": [
+       147.9,
+       859.7
+      ],
+      "to": [
+       176.1,
+       848.3
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.2,
+    "minClearAwayFromCrossingsPx": 20,
+    "minClearAwayFromCrossingsContinuousPx": 19.7
+   },
+   {
+    "edge": "right wall dark band top",
+    "kind": "foot",
+    "a": [
+     1024,
+     918.8
+    ],
+    "b": [
+     838.13,
+     844.45
+    ],
+    "lengthPx": 200.2,
+    "hiddenPx": 26.0,
+    "crossings": [
+     {
+      "atPx": 174.5,
+      "point": [
+       862.0,
+       854.0
+      ],
+      "piece": "console bank",
+      "angleDeg": 68.2,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 159.3,
+      "toPx": 189.7,
+      "lengthPx": 31.0,
+      "minClearPx": 0,
+      "minContinuousPx": 0.2,
+      "pieces": [
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       174.5
+      ],
+      "farthestFromCrossingPx": 15.2,
+      "showingPx": 15.5,
+      "hiddenPx": 15.5,
+      "from": [
+       876.1,
+       859.7
+      ],
+      "to": [
+       847.9,
+       848.3
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": 0.2,
+    "minClearAwayFromCrossingsPx": 20,
+    "minClearAwayFromCrossingsContinuousPx": 19.7
+   },
+   {
+    "edge": "floor seam at x -3 m",
+    "kind": "seam",
+    "a": [
+     0,
+     986.73
+    ],
+    "b": [
+     196.39,
+     882.11
+    ],
+    "lengthPx": 222.5,
+    "hiddenPx": 39.5,
+    "crossings": [
+     {
+      "atPx": 183.4,
+      "point": [
+       161.8,
+       900.5
+      ],
+      "piece": "console bank",
+      "angleDeg": 62.0,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 166.6,
+      "toPx": 201.1,
+      "lengthPx": 34.9,
+      "minClearPx": -1,
+      "minContinuousPx": -0.6,
+      "pieces": [
+       "chair, left",
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       183.4
+      ],
+      "farthestFromCrossingPx": 17.7,
+      "showingPx": 17.0,
+      "hiddenPx": 18.0,
+      "from": [
+       147.1,
+       908.4
+      ],
+      "to": [
+       177.5,
+       892.2
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "widthPx": [
+     1.2,
+     1.9
+    ],
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": -0.3,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 19.0
+   },
+   {
+    "edge": "floor seam at x -1 m",
+    "kind": "seam",
+    "a": [
+     0,
+     1532.18
+    ],
+    "b": [
+     406.8,
+     882.11
+    ],
+    "lengthPx": 766.9,
+    "hiddenPx": 132.5,
+    "crossings": [
+     {
+      "atPx": 634.6,
+      "point": [
+       336.7,
+       994.2
+      ],
+      "piece": "chart table",
+      "angleDeg": 78.4,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 618.4,
+      "toPx": 651.4,
+      "lengthPx": 33.5,
+      "minClearPx": -2,
+      "minContinuousPx": -1.8,
+      "pieces": [
+       "chart table"
+      ],
+      "crossingsAtPx": [
+       634.6
+      ],
+      "farthestFromCrossingPx": 16.7,
+      "showingPx": 16.5,
+      "hiddenPx": 17.0,
+      "from": [
+       328.0,
+       1008.0
+      ],
+      "to": [
+       345.5,
+       980.0
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "widthPx": [
+     2.1,
+     10.4
+    ],
+    "minClearShowingPx": -1,
+    "minClearShowingContinuousPx": -1.4,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 19.2
+   },
+   {
+    "edge": "floor seam at x 0 m",
+    "kind": "seam",
+    "a": [
+     512,
+     1536
+    ],
+    "b": [
+     512,
+     882.11
+    ],
+    "lengthPx": 653.9,
+    "hiddenPx": 270.0,
+    "crossings": [
+     {
+      "atPx": 384.2,
+      "point": [
+       512.0,
+       1151.8
+      ],
+      "piece": "chart table",
+      "angleDeg": 84.6,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 366.4,
+      "toPx": 401.9,
+      "lengthPx": 36.0,
+      "minClearPx": -3,
+      "minContinuousPx": -3.2,
+      "pieces": [
+       "chart table"
+      ],
+      "crossingsAtPx": [
+       384.2
+      ],
+      "farthestFromCrossingPx": 17.7,
+      "showingPx": 18.0,
+      "hiddenPx": 18.0,
+      "from": [
+       512.0,
+       1169.6
+      ],
+      "to": [
+       512.0,
+       1134.1
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "widthPx": [
+     2.5,
+     12.3
+    ],
+    "minClearShowingPx": -3,
+    "minClearShowingContinuousPx": -3.2,
+    "minClearAwayFromCrossingsPx": 18,
+    "minClearAwayFromCrossingsContinuousPx": 17.6
+   },
+   {
+    "edge": "floor seam at x 1 m",
+    "kind": "seam",
+    "a": [
+     1024,
+     1532.18
+    ],
+    "b": [
+     617.2,
+     882.11
+    ],
+    "lengthPx": 766.9,
+    "hiddenPx": 132.0,
+    "crossings": [
+     {
+      "atPx": 635.1,
+      "point": [
+       687.1,
+       993.8
+      ],
+      "piece": "chart table",
+      "angleDeg": 78.4,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 618.4,
+      "toPx": 651.9,
+      "lengthPx": 34.0,
+      "minClearPx": -2,
+      "minContinuousPx": -1.7,
+      "pieces": [
+       "chart table"
+      ],
+      "crossingsAtPx": [
+       635.1
+      ],
+      "farthestFromCrossingPx": 16.7,
+      "showingPx": 17.0,
+      "hiddenPx": 17.0,
+      "from": [
+       696.0,
+       1008.0
+      ],
+      "to": [
+       678.2,
+       979.6
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "widthPx": [
+     2.1,
+     10.4
+    ],
+    "minClearShowingPx": -2,
+    "minClearShowingContinuousPx": -1.6,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 18.7
+   },
+   {
+    "edge": "floor seam at x 3 m",
+    "kind": "seam",
+    "a": [
+     1024,
+     986.73
+    ],
+    "b": [
+     827.61,
+     882.11
+    ],
+    "lengthPx": 222.5,
+    "hiddenPx": 39.5,
+    "crossings": [
+     {
+      "atPx": 183.4,
+      "point": [
+       862.2,
+       900.5
+      ],
+      "piece": "console bank",
+      "angleDeg": 62.0,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 166.6,
+      "toPx": 201.1,
+      "lengthPx": 34.9,
+      "minClearPx": -1,
+      "minContinuousPx": -0.6,
+      "pieces": [
+       "chair, right",
+       "console bank"
+      ],
+      "crossingsAtPx": [
+       183.4
+      ],
+      "farthestFromCrossingPx": 17.7,
+      "showingPx": 17.0,
+      "hiddenPx": 18.0,
+      "from": [
+       876.9,
+       908.4
+      ],
+      "to": [
+       846.5,
+       892.2
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "widthPx": [
+     1.2,
+     1.9
+    ],
+    "minClearShowingPx": 0,
+    "minClearShowingContinuousPx": -0.3,
+    "minClearAwayFromCrossingsPx": 19,
+    "minClearAwayFromCrossingsContinuousPx": 19.0
+   },
+   {
+    "edge": "floor seam at z 2 m",
+    "kind": "seam",
+    "a": [
+     1024,
+     1201.53
+    ],
+    "b": [
+     0,
+     1201.53
+    ],
+    "lengthPx": 1024.0,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "widthPx": [
+     5.9,
+     5.9
+    ],
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "floor seam at z 4 m",
+    "kind": "seam",
+    "a": [
+     984.89,
+     957.77
+    ],
+    "b": [
+     39.11,
+     957.77
+    ],
+    "lengthPx": 945.8,
+    "hiddenPx": 614.5,
+    "crossings": [
+     {
+      "atPx": 136.7,
+      "point": [
+       848.2,
+       957.8
+      ],
+      "piece": "chair, right",
+      "angleDeg": 90.0,
+      "passes": true
+     },
+     {
+      "atPx": 247.7,
+      "point": [
+       737.2,
+       957.8
+      ],
+      "piece": "chair, right",
+      "angleDeg": 90.0,
+      "passes": true
+     },
+     {
+      "atPx": 276.7,
+      "point": [
+       708.2,
+       957.8
+      ],
+      "piece": "chart table",
+      "angleDeg": 76.9,
+      "passes": true
+     },
+     {
+      "atPx": 669.1,
+      "point": [
+       315.8,
+       957.8
+      ],
+      "piece": "chart table",
+      "angleDeg": 76.9,
+      "passes": true
+     },
+     {
+      "atPx": 698.1,
+      "point": [
+       286.8,
+       957.8
+      ],
+      "piece": "chair, left",
+      "angleDeg": 90.0,
+      "passes": true
+     },
+     {
+      "atPx": 809.1,
+      "point": [
+       175.8,
+       957.8
+      ],
+      "piece": "chair, left",
+      "angleDeg": 90.0,
+      "passes": true
+     }
+    ],
+    "near": [
+     {
+      "fromPx": 122.0,
+      "toPx": 152.0,
+      "lengthPx": 30.5,
+      "minClearPx": -1,
+      "minContinuousPx": -0.7,
+      "pieces": [
+       "chair, right"
+      ],
+      "crossingsAtPx": [
+       136.7
+      ],
+      "farthestFromCrossingPx": 15.2,
+      "showingPx": 15.0,
+      "hiddenPx": 15.5,
+      "from": [
+       862.9,
+       957.8
+      ],
+      "to": [
+       832.9,
+       957.8
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     },
+     {
+      "fromPx": 232.9,
+      "toPx": 292.9,
+      "lengthPx": 60.5,
+      "minClearPx": -1,
+      "minContinuousPx": -0.7,
+      "pieces": [
+       "chair, right",
+       "chart table"
+      ],
+      "crossingsAtPx": [
+       247.7,
+       276.7
+      ],
+      "farthestFromCrossingPx": 16.2,
+      "showingPx": 29.0,
+      "hiddenPx": 31.5,
+      "from": [
+       751.9,
+       957.8
+      ],
+      "to": [
+       692.0,
+       957.8
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     },
+     {
+      "fromPx": 652.8,
+      "toPx": 712.8,
+      "lengthPx": 60.5,
+      "minClearPx": -1,
+      "minContinuousPx": -0.7,
+      "pieces": [
+       "chair, left",
+       "chart table"
+      ],
+      "crossingsAtPx": [
+       669.1,
+       698.1
+      ],
+      "farthestFromCrossingPx": 16.2,
+      "showingPx": 29.0,
+      "hiddenPx": 31.5,
+      "from": [
+       332.0,
+       957.8
+      ],
+      "to": [
+       272.1,
+       957.8
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     },
+     {
+      "fromPx": 793.8,
+      "toPx": 823.8,
+      "lengthPx": 30.5,
+      "minClearPx": -1,
+      "minContinuousPx": -0.7,
+      "pieces": [
+       "chair, left"
+      ],
+      "crossingsAtPx": [
+       809.1
+      ],
+      "farthestFromCrossingPx": 15.2,
+      "showingPx": 15.0,
+      "hiddenPx": 15.5,
+      "from": [
+       191.1,
+       957.8
+      ],
+      "to": [
+       161.1,
+       957.8
+      ],
+      "passes": true,
+      "what": "the approach to a crossing"
+     }
+    ],
+    "passes": true,
+    "widthPx": [
+     1.5,
+     1.5
+    ],
+    "minClearShowingPx": -1,
+    "minClearShowingContinuousPx": -0.7,
+    "minClearAwayFromCrossingsPx": 21,
+    "minClearAwayFromCrossingsContinuousPx": 20.7
+   },
+   {
+    "edge": "window frame, foot",
+    "kind": "frame",
+    "a": [
+     243.45,
+     756.12
+    ],
+    "b": [
+     780.55,
+     756.12
+    ],
+    "lengthPx": 537.1,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearShowingPx": 21,
+    "minClearShowingContinuousPx": 20.9,
+    "minClearAwayFromCrossingsPx": 21,
+    "minClearAwayFromCrossingsContinuousPx": 20.9
+   },
+   {
+    "edge": "window frame, right side",
+    "kind": "frame",
+    "a": [
+     780.55,
+     756.12
+    ],
+    "b": [
+     780.55,
+     564.46
+    ],
+    "lengthPx": 191.7,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearShowingPx": 21,
+    "minClearShowingContinuousPx": 20.9,
+    "minClearAwayFromCrossingsPx": 21,
+    "minClearAwayFromCrossingsContinuousPx": 20.9
+   },
+   {
+    "edge": "window frame, top",
+    "kind": "frame",
+    "a": [
+     780.55,
+     564.46
+    ],
+    "b": [
+     243.45,
+     564.46
+    ],
+    "lengthPx": 537.1,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearAwayFromCrossingsPx": null,
+    "minClearAwayFromCrossingsContinuousPx": null
+   },
+   {
+    "edge": "window frame, left side",
+    "kind": "frame",
+    "a": [
+     243.45,
+     564.46
+    ],
+    "b": [
+     243.45,
+     756.12
+    ],
+    "lengthPx": 191.7,
+    "hiddenPx": 0.0,
+    "crossings": [],
+    "near": [],
+    "passes": true,
+    "minClearShowingPx": 21,
+    "minClearShowingContinuousPx": 20.9,
+    "minClearAwayFromCrossingsPx": 21,
+    "minClearAwayFromCrossingsContinuousPx": 20.9
+   }
+  ],
+  "failures": [],
+  "passed": true
+ },
+ "version5": "step 3's piece, shape and mask are the end cap's face traced on FC-2c (endcap-fc.json), not the guide's capsule box; the openings test reads the hatch"
+}

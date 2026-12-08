@@ -1,0 +1,154 @@
+{
+ "piece": "FJ",
+ "room": "the Jail",
+ "pass": "step 1, the empty room, from the guide alone",
+ "attempt": 1,
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image, no mask)",
+ "date": "2026-11-28T18:54:36+00:00",
+ "request_id": "req_706f694f5fd84649983c2a4949ef9018",
+ "authority": "the Lead's go of 28 November 2026 (about 18:54 UTC) for the Jail's step 1 (FJ-1), one call; the owner approved the four rooms' layouts and shared view on 28 November about 18:29 UTC (#280 at 1d9ad63a)",
+ "sheet": {
+  "page": "Sheet FJ Jail",
+  "version": "1795891914-b555",
+  "manifest": {
+   "file": "sheet-fj.json",
+   "sha256": "2a3053c0c171932670aaa6dede70215a6887780069b9e8e2c4b37f9d620bd93b"
+  },
+  "prompts": {
+   "file": "fj-prompts.txt",
+   "sha256": "97c774fac4aa8e6ac2bfc06f3ad6ead650023c6c944302eaf8764b340db2643b"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "54171150be10bf89b6a3af180667530baf4819df671f21ecf24e3c411fa60243",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "all files and expected hashes match, but run fully only after the call: the first run stopped on two kit files not yet downloaded (camera-report-fj.json, img/fj-preview.png) and a pipe hid its exit status, so the call went ahead. The call's own inputs had been checked: the manifest, tool and colour check by sha256 against the go, and s1 verified the input picture and prompt against the manifest. The two missing files were then fetched from the same version and the full check passed; nothing the call used changed."
+ },
+ "prompt_key": "s1",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Jail, the ship's holding cell, in the same illustrated world: red steel, lit pale. The whole room is one red family, the colours of the attached guide: deep oxblood in the shadows and corners (#45100F, #7E1B19), brick red on the walls and the floor (#BE2D26), turning warm coral where the light falls (#E85C44, #F6A78F). The light is pale and hard: the ceiling lamp glows cream along its length (#FCE3A0), with a pale warm glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels, the pipe and the floor plates take their colour from that family; worn edges, rivets and plate seams show darker oxblood; nothing is neutral grey, and nothing is blue, teal, purple, gold or olive. The shadows are deep oxblood, never black-brown or grey. Labels and paper are blank, in a warm paper white (#F4EBDD); the door's diagonal warning stripes are paper white on the door's red. The door's small signal light and the lamp in the cage over the door are dark and unlit; the keypad is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Jail, a holding cell 5.4 m wide and 5.4 m deep with a 3.1 m ceiling, here with no furniture in it. The ceiling is solid steel panels with one long lamp set into it, glowing cream behind a plain diffuser, lighting the ceiling around it and throwing a pool of pale light on the floor below. In the middle of the back wall stands a heavy sliding cell door in a raised steel frame, with diagonal warning stripes across its middle, a small round signal light above the stripes and a narrow inspection slit near its top; above the frame, a small lamp in a wire cage; on the door's right, a keypad. On the left wall, a ventilation grille high up and tally marks scratched into the paint lower down; on the right wall, one plain pipe running from the floor to the ceiling. The walls are steel panels, worn and repaired, darker toward the floor; the floor is metal plates with seams and scuffs, and a small drain. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the cell's open front, in the middle, at standing eye height, looking straight in at the back wall, which faces the viewer square on, a little above the middle, with the door in the middle of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it, while the walls keep their pipe, grille and marks.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "3a50a383c79241ed5d0a0e412c470493bb9f217d0daa27d1a8e64a91272787bf",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "fj-empty.png",
+   "sha256": "fb32cb83e71e861934895409ccafbe75580fc991240627b084ee0c7732ec8cc0"
+  }
+ ],
+ "mask": null,
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "file": "FJ-1.png",
+  "sha256": "2a28fd4e4bcbdaa989346f0046b652db95ce18303c7eea3cd8752fdf2717368b",
+  "width": 1024,
+  "height": 1536,
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2519,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 983
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3891
+ },
+ "cost_usd_est": 0.0584,
+ "fourRoomsRunningTotal": {
+  "images": 1,
+  "usd": 0.0584,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "check": {
+  "by": "Image builder (f1_tools.py colours FJ 1; the region map's edges over the picture; the keypad's black measured by profile; the rest by eye). Not the Designer's review.",
+  "colour": {
+   "pass": false,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": false
+   },
+   "openings": {
+    "pixels": 1200,
+    "p95L": 0.503,
+    "medianL": 0.0
+   },
+   "lamps": {
+    "pixels": 9218,
+    "p95L": 0.958,
+    "medianL": 0.947
+   },
+   "wallsAndFloor": {
+    "pixels": 843901,
+    "inBase": 0.9936,
+    "foreign": {
+     "teal": 0.0,
+     "blue and purple": 0.0
+    },
+    "foreignTotal": 0.0,
+    "grey": 0.0004,
+    "tooDark": 0.0026,
+    "medianL": 0.414,
+    "medianChroma": 0.149,
+    "medianHueOfReadable": 28.2
+   }
+  },
+  "keypad": {
+   "map": {
+    "x": [
+     676,
+     712
+    ],
+    "y": [
+     716,
+     775
+    ]
+   },
+   "paintedBlack": {
+    "x": [
+     674,
+     705
+    ],
+    "y": [
+     724,
+     779
+    ]
+   },
+   "p95L": 0.503
+  },
+  "byEye": "Misses point 4 only, the keypad's flat black. The keypad is painted as a black screen in a raised frame, its black at x 674-705, y 724-779 against the map's opening at x 676-712, y 716-775: about 7 px short on the right and 8 px low at the top, so its frame falls inside the measured area (95th-percentile lightness 0.503, gate under 0.12). The other 6 gates pass: walls and floor 99.4% in the Jail's red (each area 99%), no other rooms' colours, grey 0.04%, median lightness 0.414. 1. The view matches the guide: the horizon at 714; the verticals straight and upright; the back wall square on, its corners on the map's at x 207 and 816 (the right corner within about 5 px, behind the pipe), its top at about 545, its base about 7 px below the map's 894; the side walls' bases and the floor seams follow the guide's lines (overlay check/FJ-1-mapedges.png). 2. The door: a heavy sliding cell door in a raised frame (leaf about x 424-607 against the map's 430-593), with four paper-white diagonal warning stripes, a narrow inspection slit near its top and a small round signal light below it, dark (a dark red lens, not lit); above the frame, a caged lamp, dark (its glass dark red, not lit); on the door's right, the keypad (above). 3. The left wall has a vent grille high up and tally marks low down; the right wall has one plain pipe, at the corner; the floor has a small drain; one ceiling lamp glows cream; no furniture; no people, words or logos, and no other light. The back wall and the ceiling also carry plain conduits, a small junction box left of the door and one on the ceiling, which the guide does not draw; none is lit.",
+  "verdict": "accepted by the Lead as the Jail's step 1"
+ },
+ "review": {
+  "result": "accepted",
+  "by": "the Lead, 28 November 2026",
+  "reasons": [
+   "The view, the door, the caged lamp, the signal lens, the slit, the vent, the tally marks, the pipe and the drain are all right.",
+   "The extra conduits and junction boxes are unlit and in the room's style, so they stay.",
+   "The keypad's black is painted a few px off the map; Rooms fits its region to the painted black in code, as for Room A's screens; not a re-paint."
+  ]
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FJ-1.json",
+  "originalSha256": "eba19453b66e986306d67ea98854922bc01a1850d9bfeacfd2c36b70c3e5bb17",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

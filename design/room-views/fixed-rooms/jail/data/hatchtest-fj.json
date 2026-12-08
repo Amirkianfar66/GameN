@@ -1,0 +1,153 @@
+{
+ "sheet": "FJ",
+ "version": "1.3",
+ "picture": {
+  "name": "FJ-3c",
+  "pixelsSha256": "2344ab50bd49b9a77e6ba2c11c6207fea8a9fe9160822341c83fcd4b20e4e18c"
+ },
+ "hatch": {
+  "what": "the ration hatch's frame: its outline on its outer ink (composite-FJ3c.json), moved 3 px right and 25 px up",
+  "box": [
+   746.8,
+   674.0,
+   799.5,
+   758.0
+  ]
+ },
+ "rule": "15 px or more between the hatch\u2019s frame and every opening and long painted edge; 10 px or more from small painted details (rivet dots, corner points such as the plate\u2019s chamfer)",
+ "measure": "the clear wall in whole pixels between the frame and the feature: the distance between the squares of their nearest painted pixels, which is the whole rows (or columns) of wall between them where they face each other across rows (or columns); the continuous gap beside it (the Lead, about 21:56 UTC)",
+ "features": [
+  {
+   "what": "the keypad\u2019s painted unit",
+   "clearPx": 34.0,
+   "gapPx": 33.81,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the keypad\u2019s black",
+   "clearPx": 42.0,
+   "gapPx": 41.82,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the inspection slit",
+   "clearPx": 202.0,
+   "gapPx": 201.95,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the door signal",
+   "clearPx": 225.0,
+   "gapPx": 224.61,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the caged lamp",
+   "clearPx": 211.14,
+   "gapPx": 212.16,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the door\u2019s leaf",
+   "clearPx": 151.0,
+   "gapPx": 150.81,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the door frame\u2019s inner edge",
+   "clearPx": 144.0,
+   "gapPx": 143.81,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the basin\u2019s painted outline (its wall plate on top)",
+   "clearPx": 15.0,
+   "gapPx": 15.08,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the panel seam to the left",
+   "clearPx": 24.0,
+   "gapPx": 23.81,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the corner seam to the right",
+   "clearPx": 23.0,
+   "gapPx": 23.49,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the plate above (its ink above its foot, in 2-D)",
+   "clearPx": 15.0,
+   "gapPx": 14.95,
+   "limitPx": 15.0,
+   "passes": true
+  },
+  {
+   "what": "the plate\u2019s chamfered corner (in 2-D)",
+   "clearPx": 10.3,
+   "gapPx": 10.99,
+   "limitPx": 10.0,
+   "passes": true
+  },
+  {
+   "what": "the rivet at (817, 750)",
+   "clearPx": 16.0,
+   "gapPx": 15.77,
+   "limitPx": 10.0,
+   "passes": true
+  },
+  {
+   "what": "the rivet at (729, 750)",
+   "clearPx": 16.0,
+   "gapPx": 15.92,
+   "limitPx": 10.0,
+   "passes": true
+  },
+  {
+   "what": "the rivet at (728, 673)",
+   "clearPx": 16.03,
+   "gapPx": 16.23,
+   "limitPx": 10.0,
+   "passes": true
+  },
+  {
+   "what": "the rivet at (729, 701)",
+   "clearPx": 17.0,
+   "gapPx": 16.81,
+   "limitPx": 10.0,
+   "passes": true
+  }
+ ],
+ "lines": {
+  "panelSeam": {
+   "x": [
+    722,
+    723
+   ],
+   "darkestL": 0.117
+  },
+  "cornerSeam": {
+   "x": [
+    823,
+    824
+   ],
+   "darkestL": 0.183
+  },
+  "plateAboveFootY": 659,
+  "rivetsFound": 12
+ },
+ "nearestStrongInkPx": 11.1,
+ "passed": true
+}

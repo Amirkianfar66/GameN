@@ -1,0 +1,249 @@
+{
+ "skyFrom": 100,
+ "what": "view B on the page's stage at 390 by 653 and three times the pixels, the frame limit off, 180 frames of the same 3 seconds, the median of the runs",
+ "view": "B",
+ "runs": 3,
+ "rows": [
+  {
+   "key": "stations",
+   "label": "The three at their stations, live",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "ms": 14.55,
+   "ratio": 1,
+   "lowest": 0.89,
+   "highest": 1.03,
+   "runs": [
+    14.55,
+    14.97,
+    12.98
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "home",
+   "label": "The three at their stations, live, the sky with the home world in the glass",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "skyFrom": 0,
+   "ms": 14.85,
+   "ratio": 1.02,
+   "lowest": 0.97,
+   "highest": 1.03,
+   "runs": [
+    15.05,
+    14.07,
+    14.85
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "noSky",
+   "label": "The three at their stations, live, the skylight without its sky",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "sky": false,
+   "ms": 13.28,
+   "ratio": 0.91,
+   "lowest": 0.87,
+   "highest": 0.93,
+   "runs": [
+    13.28,
+    13.51,
+    12.72
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "vega",
+   "label": "… and Vega’s visit from its start: she leaves her bench and walks to the capsule",
+   "short": "Vega’s visit from its start",
+   "who": "c1",
+   "from": 0,
+   "own": true,
+   "ms": 16.04,
+   "ratio": 1.1,
+   "lowest": 1.06,
+   "highest": 1.13,
+   "runs": [
+    16.04,
+    15.49,
+    16.5
+   ],
+   "drawingsHeld": 7,
+   "frames": 100,
+   "fromMs": 0
+  },
+  {
+   "key": "atlas",
+   "label": "… and Atlas’s visit from its start: he walks round the near end of his bench, close to the camera",
+   "short": "Atlas’s visit from its start",
+   "who": "c4",
+   "from": 0,
+   "own": true,
+   "ms": 15.04,
+   "ratio": 1.03,
+   "lowest": 1.03,
+   "highest": 1.1,
+   "runs": [
+    16.04,
+    15.04,
+    14.98
+   ],
+   "drawingsHeld": 7,
+   "frames": 110,
+   "fromMs": 0
+  },
+  {
+   "key": "lyra",
+   "label": "… and Lyra’s visit from its start: she walks in by the right edge",
+   "short": "Lyra’s visit from its start",
+   "who": "c3",
+   "from": 0,
+   "own": true,
+   "ms": 17.17,
+   "ratio": 1.18,
+   "lowest": 1.17,
+   "highest": 1.24,
+   "runs": [
+    18.11,
+    17.17,
+    17.01
+   ],
+   "drawingsHeld": 7,
+   "frames": 104,
+   "fromMs": 0
+  },
+  {
+   "key": "at",
+   "label": "… and Vega at the capsule: the hatch opens, a portion is taken and eaten",
+   "short": "Vega at the capsule",
+   "who": "c1",
+   "from": "reach",
+   "own": true,
+   "ms": 15.94,
+   "ratio": 1.1,
+   "lowest": 1.06,
+   "highest": 1.1,
+   "runs": [
+    15.94,
+    16.02,
+    15.43
+   ],
+   "drawingsHeld": 7,
+   "frames": 100,
+   "fromMs": 1916.6666666666665
+  },
+  {
+   "key": "vegaOne",
+   "pairOf": "vega",
+   "who": "c1",
+   "from": 0,
+   "own": false,
+   "ms": 26.38,
+   "ratio": 1.81,
+   "lowest": 1.79,
+   "highest": 1.98,
+   "runs": [
+    26.38,
+    28.82,
+    26.04
+   ],
+   "drawingsHeld": 7,
+   "frames": 100,
+   "fromMs": 0
+  },
+  {
+   "key": "atOne",
+   "pairOf": "at",
+   "who": "c1",
+   "from": "reach",
+   "own": false,
+   "ms": 29.57,
+   "ratio": 2.03,
+   "lowest": 2.03,
+   "highest": 2.33,
+   "runs": [
+    29.57,
+    33.89,
+    29.48
+   ],
+   "drawingsHeld": 7,
+   "frames": 100,
+   "fromMs": 1916.6666666666665
+  }
+ ],
+ "makings": {
+  "stationRatio": 1,
+  "people": {
+   "c8": {
+    "name": "Mira",
+    "drawings": 18,
+    "all": 18,
+    "eachMs": 7.2000000001862645,
+    "totalMs": 134.70000000018626,
+    "kb": 1832,
+    "eachAgainstStation": 0.46,
+    "eachAgainstFrame": 0.49,
+    "totalAgainstFrame": 9.26,
+    "eachKb": 102,
+    "kbAgainstStations": 3.48,
+    "heldAgainstStations": 1.35
+   },
+   "c3": {
+    "name": "Lyra",
+    "drawings": 44,
+    "all": 54,
+    "eachMs": 6.7000000001862645,
+    "totalMs": 296.3999999994412,
+    "kb": 4864,
+    "eachAgainstStation": 0.43,
+    "eachAgainstFrame": 0.46,
+    "totalAgainstFrame": 20.38,
+    "eachKb": 111,
+    "kbAgainstStations": 9.23,
+    "heldAgainstStations": 1.47
+   },
+   "c4": {
+    "name": "Atlas",
+    "drawings": 54,
+    "all": 54,
+    "eachMs": 6,
+    "totalMs": 420.09999999962747,
+    "kb": 5656,
+    "eachAgainstStation": 0.39,
+    "eachAgainstFrame": 0.41,
+    "totalAgainstFrame": 28.88,
+    "eachKb": 105,
+    "kbAgainstStations": 10.73,
+    "heldAgainstStations": 1.39
+   },
+   "c1": {
+    "name": "Vega",
+    "drawings": 36,
+    "all": 36,
+    "eachMs": 5.3999999994412065,
+    "totalMs": 212.09999999962747,
+    "kb": 3703,
+    "eachAgainstStation": 0.35,
+    "eachAgainstFrame": 0.37,
+    "totalAgainstFrame": 14.58,
+    "eachKb": 103,
+    "kbAgainstStations": 7.03,
+    "heldAgainstStations": 1.37
+   }
+  },
+  "stationsKb": 527,
+  "stationAgainstFrame": 1.07,
+  "mostHeld": 7
+ }
+}

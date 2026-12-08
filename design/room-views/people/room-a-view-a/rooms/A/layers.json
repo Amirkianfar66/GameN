@@ -1,0 +1,175 @@
+{
+ "view": "A",
+ "by": "the Motion builder, 19 November: an index of the image session's lifted layers (the records page Room A Records, version 1795093698-745e: RA-A-3-lift.json and RA-A-4-lift3.json), by the station names of the Rooms builder's geo-A.json",
+ "room": {
+  "page": "Room A view A data",
+  "version": "1795099206-4d6d",
+  "files": {
+   "geo-A.json": "0599f6fba92fdc34c4244f126006c3c189ad5f8bfd4b2ff850a8df646c15bac3",
+   "marks-A.json": "d771118c3073246ea119a516827c1184f309eb43abd4c4682a0b639a24ad2c96",
+   "occlusion.json": "ff94382616845a7cc2ddbcb87a73dd2eb3fb545244813a29c30119c11073037d",
+   "scene.json": "962b689f8f79a9550498f6f9a013ab39decbb8c94254c43819902547d93b3945"
+  }
+ },
+ "plate": {
+  "file": "img/ra-A-4-frame.png",
+  "name": "RA-A-4, framed",
+  "sha256": "1484be0b33a96dfb111270b2bd4febf4c2fb5f772d4ae8cc77ba6ea3f30c41ae",
+  "aiGenerated": true,
+  "changedFromItsStart": {
+   "x": [
+    527,
+    542
+   ],
+   "y": [
+    639,
+    880
+   ]
+  },
+  "start": {
+   "name": "RA-A-4",
+   "sha256": "63c0ca59e2caf52d4082bffbb977b50c63ed4dea5e1302a7ef642c2fbb914500",
+   "aiGenerated": true
+  },
+  "accepted": "the Lead, 19 November 2026, 14:36"
+ },
+ "use": "a layer is the plate's own pixels of one painted piece. The stage hides a walker behind a piece along the layer's painted edge, and draws the layers named in stands over what lies on the deck (shadows) and over anyone farther than the piece. Nothing here is an asset: test pages only.",
+ "stands": [
+  "E hatch lid",
+  "E toolbox"
+ ],
+ "layers": {
+  "C electrical cabinet": {
+   "file": "RA-A-3-C-electrical-cabinet.png",
+   "sha256": "7e07daae05939ca8f3ca0e46a21ac8fb647694223ecc43494a2b2eb85e95630c",
+   "px": 41769,
+   "x": [
+    359,
+    537
+   ],
+   "y": [
+    636,
+    884
+   ],
+   "aiGenerated": true,
+   "againstPlate": {
+    "opaquePx": 41604,
+    "partPx": 483,
+    "maxDiff": 0,
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "isThePlates": true,
+   "codeFix": {
+    "what": "the cabinet’s right frame drawn into the lifted layer in code, as it is on the plate (the Rooms builder’s kit/sheet/frameA.py; its frame-A.json gives this sha256). px, x and y are the lift record’s: the frame lies inside that box",
+    "indexed": "the Motion builder, 29 November 2026: sha256, againstPlate and isThePlates made again for this file, by the check of tools/take-room-a.mjs",
+    "lifted": {
+     "sha256": "07114df95037978e45554d2c840619f75f439c9075d37dc4f4f715f971fb0e6b",
+     "againstPlate": {
+      "opaquePx": 40845,
+      "partPx": 941,
+      "maxDiff": 229
+     }
+    }
+   }
+  },
+  "E floor hatch": {
+   "file": "RA-A-3-E-floor-hatch.png",
+   "sha256": "6ef83dd1e1dad1cd437b2dd718649c84eb25c56d65f4f8dc69b91f685eee706e",
+   "px": 54047,
+   "x": [
+    251,
+    570
+   ],
+   "y": [
+    1119,
+    1497
+   ],
+   "aiGenerated": true,
+   "againstPlate": {
+    "opaquePx": 52794,
+    "partPx": 1319,
+    "maxDiff": 0,
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "isThePlates": true
+  },
+  "E hatch lid": {
+   "file": "RA-A-3-E-hatch-lid.png",
+   "sha256": "eb26c4e069e1ae554f802ec786f2b703e1b6bc6cdd1c2f2681b3b067fe7485a4",
+   "px": 21201,
+   "x": [
+    245,
+    398
+   ],
+   "y": [
+    987,
+    1177
+   ],
+   "aiGenerated": true,
+   "againstPlate": {
+    "opaquePx": 20345,
+    "partPx": 906,
+    "maxDiff": 0,
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "isThePlates": true
+  },
+  "E toolbox": {
+   "file": "RA-A-3-E-toolbox.png",
+   "sha256": "3be9daaeb9481575a589899e8374b3a6138de635e80a5d618ce3af41aed0faee",
+   "px": 36095,
+   "x": [
+    382,
+    596
+   ],
+   "y": [
+    1318,
+    1535
+   ],
+   "aiGenerated": true,
+   "againstPlate": {
+    "opaquePx": 35588,
+    "partPx": 536,
+    "maxDiff": 0,
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "isThePlates": true
+  },
+  "wall food capsule": {
+   "file": "RA-A-4-wall-food-capsule.png",
+   "sha256": "c5e2814616a0634cb1f2c34c5b626f0dcfe48188c14b00ec38c9f10ef353178f",
+   "px": 12000,
+   "x": [
+    191,
+    282
+   ],
+   "y": [
+    723,
+    859
+   ],
+   "aiGenerated": true,
+   "againstPlate": {
+    "opaquePx": 11108,
+    "partPx": 995,
+    "maxDiff": 0,
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "isThePlates": true
+  }
+ }
+}

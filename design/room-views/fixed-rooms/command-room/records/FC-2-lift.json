@@ -1,0 +1,70 @@
+{
+ "view": "FC",
+ "step": 2,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "pieces": {
+  "chair, left": {
+   "file": "FC-2-chair-left.png",
+   "sha256": "7a75817d911252d96719353f839ca4de6a8ec6d14b8e56a43720b96db4349bdb",
+   "px": 30381,
+   "x": [
+    99,
+    295
+   ],
+   "y": [
+    857,
+    1134
+   ],
+   "shareOfItsOutline": 0.9977
+  },
+  "console bank": {
+   "file": "FC-2-console-bank.png",
+   "sha256": "4802ab2de72c4ba16ae3e5d117cf9c8dd6cecc7603cdc19be481a1f374575690",
+   "px": 67131,
+   "x": [
+    156,
+    867
+   ],
+   "y": [
+    771,
+    912
+   ],
+   "shareOfItsOutline": 0.9968
+  },
+  "chart table": {
+   "file": "FC-2-chart-table.png",
+   "sha256": "0c9982f3f0ec1861e16b39c3c97516729c581f3c46dbdf9e38f2cc823deeaa95",
+   "px": 78635,
+   "x": [
+    310,
+    713
+   ],
+   "y": [
+    851,
+    1157
+   ],
+   "shareOfItsOutline": 0.9993
+  },
+  "chair, right": {
+   "file": "FC-2-chair-right.png",
+   "sha256": "bb827c97bcf4a2ef2aa8dcd0ca57e260a827d99fade74c5b761df1db2cfbab1f",
+   "px": 30320,
+   "x": [
+    728,
+    924
+   ],
+   "y": [
+    857,
+    1134
+   ],
+   "shareOfItsOutline": 0.9957
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0865,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FC-2-lift.json",
+  "originalSha256": "b086bcd2bb2fc858d89dea99f5868be5b842a7a0b6930417929878e138ee9f69",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

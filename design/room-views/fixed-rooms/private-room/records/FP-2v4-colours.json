@@ -1,0 +1,166 @@
+{
+ "sheet": "FP",
+ "room": "the Private Room",
+ "picture": "../out-fp/FP-2v4.png",
+ "map": "Sheet FP Private Room, version 1795972347-14ae (version 4), img/fp-regions.png",
+ "method": "OKLCH",
+ "family": {
+  "deep": "#0D1733",
+  "shadow": "#1B2A57",
+  "mid": "#303F80",
+  "light": "#5763A9",
+  "pale": "#9C9CD9"
+ },
+ "familyLCH": {
+  "deep": [
+   0.213,
+   0.057,
+   266.8
+  ],
+  "shadow": [
+   0.299,
+   0.084,
+   267.3
+  ],
+  "mid": [
+   0.392,
+   0.111,
+   270.8
+  ],
+  "light": [
+   0.523,
+   0.111,
+   274.6
+  ],
+  "pale": [
+   0.715,
+   0.088,
+   283.9
+  ]
+ },
+ "hueBand": [
+  251.8,
+  298.9
+ ],
+ "lRange": [
+  0.233,
+  0.512
+ ],
+ "foreignBands": {
+  "red": [
+   10.0,
+   53.0
+  ],
+  "tan and olive": [
+   70.0,
+   115.0
+  ],
+  "teal": [
+   162.0,
+   210.0
+  ],
+  "Room B's purple": [
+   300.0,
+   355.0
+  ]
+ },
+ "areas": {
+  "walls and floor": {
+   "pixels": 651284,
+   "inBase": 0.9602,
+   "foreign": {
+    "red": 0.0058,
+    "tan and olive": 0.0,
+    "teal": 0.0,
+    "Room B's purple": 0.0077
+   },
+   "foreignTotal": 0.0135,
+   "grey": 0.0057,
+   "tooDark": 0.0114,
+   "medianL": 0.33,
+   "medianChroma": 0.097,
+   "medianHueOfReadable": 270.4
+  },
+  "back wall": {
+   "pixels": 68177,
+   "inBase": 0.9738,
+   "foreign": {
+    "red": 0.0012,
+    "tan and olive": 0.0,
+    "teal": 0.0,
+    "Room B's purple": 0.0091
+   },
+   "foreignTotal": 0.0103,
+   "grey": 0.0055,
+   "tooDark": 0.0083,
+   "medianL": 0.383,
+   "medianChroma": 0.098,
+   "medianHueOfReadable": 273.0
+  },
+  "side walls": {
+   "pixels": 251464,
+   "inBase": 0.9176,
+   "foreign": {
+    "red": 0.0147,
+    "tan and olive": 0.0,
+    "teal": 0.0,
+    "Room B's purple": 0.0136
+   },
+   "foreignTotal": 0.0283,
+   "grey": 0.0131,
+   "tooDark": 0.0183,
+   "medianL": 0.34,
+   "medianChroma": 0.097,
+   "medianHueOfReadable": 270.9
+  },
+  "floor": {
+   "pixels": 331643,
+   "inBase": 0.9898,
+   "foreign": {
+    "red": 0.0,
+    "tan and olive": 0.0,
+    "teal": 0.0,
+    "Room B's purple": 0.003
+   },
+   "foreignTotal": 0.003,
+   "grey": 0.0002,
+   "tooDark": 0.0067,
+   "medianL": 0.318,
+   "medianChroma": 0.098,
+   "medianHueOfReadable": 269.9
+  },
+  "openings": {
+   "pixels": 6498,
+   "p95L": 0.065,
+   "medianL": 0.0
+  },
+  "lamps": {
+   "pixels": 136206,
+   "p95L": 0.836,
+   "medianL": 0.502
+  }
+ },
+ "light": {
+  "cream": 0.0032
+ },
+ "accents": {
+  "brightSaturated": 0.0098,
+  "strayShare": 0.00218,
+  "strayPixels": 3425
+ },
+ "result": {
+  "walls and floor in the base": true,
+  "each wall and the floor in the base": true,
+  "not other rooms' colours": true,
+  "not grey": true,
+  "median lightness": true,
+  "accents only the base, the lamps and the capsule": false,
+  "openings flat black": true
+ },
+ "pass": false,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FP-2v4-colours.json",
+  "originalSha256": "d0144773d41e89bb226d95419e2bb157191339f7ce415f8522fe20b0ca280559",
+  "changes": "a copy with the model field removed, each page link replaced by the page’s name, and the colour map’s working path replaced by its sheet’s name, version and file; everything else as on the page"
+ }
+}

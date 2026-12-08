@@ -1,0 +1,3519 @@
+{
+ "what": "Room A view D: c1's drawn feet against the E toolbox's outline on the deck, in every drawing of the stocked visit that shows (room metres: x east, z north). A boot's print is the sole as the figure draws it, about the ground point under the ankle as the drawing is placed; a drawing not of the walk itself has a circle of the sole's longest reach.",
+ "view": "D",
+ "id": "c1",
+ "kind": "stocked",
+ "piece": "E toolbox",
+ "outline": [
+  [
+   -0.175,
+   0.786
+  ],
+  [
+   0.023,
+   0.816
+  ],
+  [
+   -0.031,
+   1.172
+  ],
+  [
+   -0.229,
+   1.142
+  ]
+ ],
+ "walk": [
+  [
+   -0.813,
+   1.125
+  ],
+  [
+   -0.25,
+   0.42
+  ],
+  [
+   1.4,
+   0.5
+  ],
+  [
+   1.45,
+   1.2
+  ]
+ ],
+ "drawings": 114,
+ "overlaps": [],
+ "nearest": {
+  "drawing": 16,
+  "part": "there",
+  "apartM": 0.128,
+  "feet": [
+   {
+    "side": "R",
+    "at": [
+     -0.098,
+     0.317
+    ],
+    "lifted": 0,
+    "overlap": false,
+    "apartM": 0.389
+   },
+   {
+    "side": "L",
+    "at": [
+     -0.319,
+     0.651
+    ],
+    "lifted": 2.4,
+    "overlap": false,
+    "apartM": 0.128
+   }
+  ]
+ },
+ "spreadBetweenStagesM": 0,
+ "stages": {
+  "390x844": {
+   "stage": [
+    390,
+    653
+   ],
+   "focal": 278.5
+  },
+  "402x742": {
+   "stage": [
+    402,
+    551
+   ],
+   "focal": 287.1
+  },
+  "430x932": {
+   "stage": [
+    430,
+    741
+   ],
+   "focal": 307.1
+  }
+ },
+ "rows": [
+  {
+   "drawing": 3,
+   "part": "rise",
+   "key": "rise-start-0",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.763,
+      1.225
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.401
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.902,
+      1.187
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.533
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.401
+  },
+  {
+   "drawing": 4,
+   "part": "rise",
+   "key": "rise-start-1",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.747,
+      1.18
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.378
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.894,
+      1.133
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.523
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.378
+  },
+  {
+   "drawing": 5,
+   "part": "rise",
+   "key": "rise-start-t1",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.742,
+      1.098
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.374
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.884,
+      1.152
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.513
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.374
+  },
+  {
+   "drawing": 6,
+   "part": "rise",
+   "key": "rise-start-t2",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.78,
+      1.057
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.417
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.846,
+      1.193
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.478
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.417
+  },
+  {
+   "drawing": 7,
+   "part": "rise",
+   "key": "rise-start-t3",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.832,
+      1.046
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.47
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.794,
+      1.204
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.427
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.427
+  },
+  {
+   "drawing": 8,
+   "part": "there",
+   "key": "there-0",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.876,
+      1.071
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.526
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.75,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.386
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.386
+  },
+  {
+   "drawing": 9,
+   "part": "there",
+   "key": "there-1",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.808,
+      0.988
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.471
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.75,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.385
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.385
+  },
+  {
+   "drawing": 10,
+   "part": "there",
+   "key": "there-2",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.669,
+      0.816
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.359
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.749,
+      1.18
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.384
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.359
+  },
+  {
+   "drawing": 11,
+   "part": "there",
+   "key": "there-3",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.668,
+      0.816
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.359
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.611,
+      1.01
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.273
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.273
+  },
+  {
+   "drawing": 12,
+   "part": "there",
+   "key": "there-4",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.667,
+      0.816
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.358
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.468,
+      0.832
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.158
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.158
+  },
+  {
+   "drawing": 13,
+   "part": "there",
+   "key": "there-5",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.667,
+      0.817
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.357
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.322,
+      0.65
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.137
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.137
+  },
+  {
+   "drawing": 14,
+   "part": "there",
+   "key": "there-6",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.522,
+      0.637
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.303
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.321,
+      0.651
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.137
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.137
+  },
+  {
+   "drawing": 15,
+   "part": "there",
+   "key": "there-7",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.376,
+      0.455
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.31
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.32,
+      0.651
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.136
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.136
+  },
+  {
+   "drawing": 16,
+   "part": "there",
+   "key": "there-8",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.098,
+      0.317
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.389
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.319,
+      0.651
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.128
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.128
+  },
+  {
+   "drawing": 17,
+   "part": "there",
+   "key": "there-9",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.097,
+      0.317
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.403
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.197,
+      0.489
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.236
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.236
+  },
+  {
+   "drawing": 18,
+   "part": "there",
+   "key": "there-10",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.096,
+      0.317
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.411
+    },
+    {
+     "side": "L",
+     "at": [
+      0.013,
+      0.482
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.261
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.261
+  },
+  {
+   "drawing": 19,
+   "part": "there",
+   "key": "there-11",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.095,
+      0.317
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.411
+    },
+    {
+     "side": "L",
+     "at": [
+      0.245,
+      0.491
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.31
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.31
+  },
+  {
+   "drawing": 20,
+   "part": "there",
+   "key": "there-12",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.137,
+      0.327
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.433
+    },
+    {
+     "side": "L",
+     "at": [
+      0.247,
+      0.491
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.31
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.31
+  },
+  {
+   "drawing": 21,
+   "part": "there",
+   "key": "there-13",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.368,
+      0.337
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.505
+    },
+    {
+     "side": "L",
+     "at": [
+      0.248,
+      0.491
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.311
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.311
+  },
+  {
+   "drawing": 22,
+   "part": "there",
+   "key": "there-14",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.599,
+      0.348
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.655
+    },
+    {
+     "side": "L",
+     "at": [
+      0.25,
+      0.491
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.312
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.312
+  },
+  {
+   "drawing": 23,
+   "part": "there",
+   "key": "there-15",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.601,
+      0.348
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.657
+    },
+    {
+     "side": "L",
+     "at": [
+      0.482,
+      0.501
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.47
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.47
+  },
+  {
+   "drawing": 24,
+   "part": "there",
+   "key": "there-16",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.603,
+      0.349
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.658
+    },
+    {
+     "side": "L",
+     "at": [
+      0.715,
+      0.511
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.673
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.658
+  },
+  {
+   "drawing": 25,
+   "part": "there",
+   "key": "there-17",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.605,
+      0.349
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.659
+    },
+    {
+     "side": "L",
+     "at": [
+      0.947,
+      0.522
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.891
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.659
+  },
+  {
+   "drawing": 26,
+   "part": "there",
+   "key": "there-18",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.838,
+      0.36
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.849
+    },
+    {
+     "side": "L",
+     "at": [
+      0.95,
+      0.523
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.894
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.849
+  },
+  {
+   "drawing": 27,
+   "part": "there",
+   "key": "there-19",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.07,
+      0.372
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.055
+    },
+    {
+     "side": "L",
+     "at": [
+      0.952,
+      0.523
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.896
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.896
+  },
+  {
+   "drawing": 28,
+   "part": "there",
+   "key": "there-20",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.303,
+      0.385
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.271
+    },
+    {
+     "side": "L",
+     "at": [
+      0.955,
+      0.523
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.898
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.898
+  },
+  {
+   "drawing": 29,
+   "part": "there",
+   "key": "there-21",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.306,
+      0.385
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.274
+    },
+    {
+     "side": "L",
+     "at": [
+      1.189,
+      0.535
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 1.124
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.124
+  },
+  {
+   "drawing": 30,
+   "part": "there",
+   "key": "there-22",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.309,
+      0.385
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.269
+    },
+    {
+     "side": "L",
+     "at": [
+      1.348,
+      0.572
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.261
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.261
+  },
+  {
+   "drawing": 31,
+   "part": "there",
+   "key": "there-23",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.312,
+      0.385
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 1.293
+    },
+    {
+     "side": "L",
+     "at": [
+      1.31,
+      0.745
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.21
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.21
+  },
+  {
+   "drawing": 32,
+   "part": "there",
+   "key": "there-24",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.464,
+      0.625
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 1.389
+    },
+    {
+     "side": "L",
+     "at": [
+      1.313,
+      0.745
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.23
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.23
+  },
+  {
+   "drawing": 33,
+   "part": "there",
+   "key": "there-25",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.489,
+      0.849
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.4
+    },
+    {
+     "side": "L",
+     "at": [
+      1.317,
+      0.746
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.234
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.234
+  },
+  {
+   "drawing": 34,
+   "part": "there",
+   "key": "there-26",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.512,
+      1.076
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.437
+    },
+    {
+     "side": "L",
+     "at": [
+      1.32,
+      0.747
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 1.237
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.237
+  },
+  {
+   "drawing": 35,
+   "part": "there",
+   "key": "there-27",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.515,
+      1.077
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.441
+    },
+    {
+     "side": "L",
+     "at": [
+      1.343,
+      0.974
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 1.258
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.258
+  },
+  {
+   "drawing": 36,
+   "part": "there",
+   "key": "there-28",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.519,
+      1.078
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.445
+    },
+    {
+     "side": "L",
+     "at": [
+      1.365,
+      1.204
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.311
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.311
+  },
+  {
+   "drawing": 37,
+   "part": "there",
+   "key": "there-29",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.532,
+      1.195
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.475
+    },
+    {
+     "side": "L",
+     "at": [
+      1.368,
+      1.205
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.314
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.314
+  },
+  {
+   "drawing": 38,
+   "part": "at",
+   "key": "at-stocked-0",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 39,
+   "part": "at",
+   "key": "at-stocked-0",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 40,
+   "part": "at",
+   "key": "at-stocked-0",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 41,
+   "part": "at",
+   "key": "at-stocked-1",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 42,
+   "part": "at",
+   "key": "at-stocked-2",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 43,
+   "part": "at",
+   "key": "at-stocked-3",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 44,
+   "part": "at",
+   "key": "at-stocked-4",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 45,
+   "part": "at",
+   "key": "at-stocked-5",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 46,
+   "part": "at",
+   "key": "at-stocked-6",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 47,
+   "part": "at",
+   "key": "at-stocked-7",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 48,
+   "part": "at",
+   "key": "at-stocked-8",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 49,
+   "part": "at",
+   "key": "at-stocked-9",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 50,
+   "part": "at",
+   "key": "at-stocked-10",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 51,
+   "part": "at",
+   "key": "at-stocked-11",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 52,
+   "part": "at",
+   "key": "at-stocked-12",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 53,
+   "part": "at",
+   "key": "at-stocked-13",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 54,
+   "part": "at",
+   "key": "at-stocked-14",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 55,
+   "part": "at",
+   "key": "at-stocked-15",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 56,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 57,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 58,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 59,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 60,
+   "part": "at",
+   "key": "at-stocked-17",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 61,
+   "part": "at",
+   "key": "at-stocked-18",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 62,
+   "part": "at",
+   "key": "at-stocked-19",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 63,
+   "part": "at",
+   "key": "at-stocked-20",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 64,
+   "part": "at",
+   "key": "at-stocked-21",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 65,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 66,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 67,
+   "part": "at",
+   "key": "at-stocked-16",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 68,
+   "part": "at",
+   "key": "at-stocked-22",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 69,
+   "part": "at",
+   "key": "at-stocked-22",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 70,
+   "part": "at",
+   "key": "at-stocked-22",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 71,
+   "part": "at",
+   "key": "at-stocked-22",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 72,
+   "part": "at",
+   "key": "at-stocked-23",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 73,
+   "part": "at",
+   "key": "at-stocked-24",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 74,
+   "part": "at",
+   "key": "at-stocked-25",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 75,
+   "part": "at",
+   "key": "at-stocked-26",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 76,
+   "part": "at",
+   "key": "at-stocked-27",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 77,
+   "part": "at",
+   "key": "at-stocked-28",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 78,
+   "part": "at",
+   "key": "at-stocked-29",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 79,
+   "part": "at",
+   "key": "at-stocked-30",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 80,
+   "part": "at",
+   "key": "at-stocked-31",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 81,
+   "part": "at",
+   "key": "at-stocked-32",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.529,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.403
+    },
+    {
+     "side": "L",
+     "at": [
+      1.371,
+      1.221
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.253
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.253
+  },
+  {
+   "drawing": 82,
+   "part": "at",
+   "key": "at-stocked-33",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.494,
+      1.131
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.361
+    },
+    {
+     "side": "L",
+     "at": [
+      1.406,
+      1.269
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.295
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.295
+  },
+  {
+   "drawing": 83,
+   "part": "at",
+   "key": "at-stocked-34",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.436,
+      1.119
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.302
+    },
+    {
+     "side": "L",
+     "at": [
+      1.464,
+      1.281
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.354
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.302
+  },
+  {
+   "drawing": 84,
+   "part": "at",
+   "key": "at-stocked-35",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.385,
+      1.149
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.256
+    },
+    {
+     "side": "L",
+     "at": [
+      1.515,
+      1.251
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.4
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.256
+  },
+  {
+   "drawing": 85,
+   "part": "back",
+   "key": "back-0",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.368,
+      1.205
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.297
+    },
+    {
+     "side": "L",
+     "at": [
+      1.532,
+      1.195
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.457
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.297
+  },
+  {
+   "drawing": 86,
+   "part": "back",
+   "key": "back-1",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.365,
+      1.089
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.278
+    },
+    {
+     "side": "L",
+     "at": [
+      1.539,
+      1.193
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.464
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.278
+  },
+  {
+   "drawing": 87,
+   "part": "back",
+   "key": "back-2",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.352,
+      0.859
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.261
+    },
+    {
+     "side": "L",
+     "at": [
+      1.546,
+      1.192
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 1.471
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.261
+  },
+  {
+   "drawing": 88,
+   "part": "back",
+   "key": "back-3",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.358,
+      0.857
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.267
+    },
+    {
+     "side": "L",
+     "at": [
+      1.533,
+      0.961
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 1.439
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.267
+  },
+  {
+   "drawing": 89,
+   "part": "back",
+   "key": "back-4",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.364,
+      0.855
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.273
+    },
+    {
+     "side": "L",
+     "at": [
+      1.518,
+      0.732
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.435
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.273
+  },
+  {
+   "drawing": 90,
+   "part": "back",
+   "key": "back-5",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.37,
+      0.853
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 1.28
+    },
+    {
+     "side": "L",
+     "at": [
+      1.499,
+      0.506
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.44
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.28
+  },
+  {
+   "drawing": 91,
+   "part": "back",
+   "key": "back-6",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.408,
+      0.672
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 1.295
+    },
+    {
+     "side": "L",
+     "at": [
+      1.506,
+      0.504
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.43
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.295
+  },
+  {
+   "drawing": 92,
+   "part": "back",
+   "key": "back-7",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.334,
+      0.594
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 1.178
+    },
+    {
+     "side": "L",
+     "at": [
+      1.512,
+      0.502
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 1.372
+    }
+   ],
+   "overlap": false,
+   "apartM": 1.178
+  },
+  {
+   "drawing": 93,
+   "part": "back",
+   "key": "back-8",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.147,
+      0.636
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.988
+    },
+    {
+     "side": "L",
+     "at": [
+      1.518,
+      0.5
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 1.375
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.988
+  },
+  {
+   "drawing": 94,
+   "part": "back",
+   "key": "back-9",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.153,
+      0.634
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.993
+    },
+    {
+     "side": "L",
+     "at": [
+      1.276,
+      0.477
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 1.144
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.993
+  },
+  {
+   "drawing": 95,
+   "part": "back",
+   "key": "back-10",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.158,
+      0.632
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.999
+    },
+    {
+     "side": "L",
+     "at": [
+      1.034,
+      0.456
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.918
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.918
+  },
+  {
+   "drawing": 96,
+   "part": "back",
+   "key": "back-11",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      1.164,
+      0.631
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 1.004
+    },
+    {
+     "side": "L",
+     "at": [
+      0.792,
+      0.435
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.704
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.704
+  },
+  {
+   "drawing": 97,
+   "part": "back",
+   "key": "back-12",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.92,
+      0.61
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.767
+    },
+    {
+     "side": "L",
+     "at": [
+      0.796,
+      0.433
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.709
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.709
+  },
+  {
+   "drawing": 98,
+   "part": "back",
+   "key": "back-13",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.676,
+      0.59
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.536
+    },
+    {
+     "side": "L",
+     "at": [
+      0.8,
+      0.431
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.713
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.536
+  },
+  {
+   "drawing": 99,
+   "part": "back",
+   "key": "back-14",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.432,
+      0.571
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.325
+    },
+    {
+     "side": "L",
+     "at": [
+      0.805,
+      0.429
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.718
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.325
+  },
+  {
+   "drawing": 100,
+   "part": "back",
+   "key": "back-15",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.436,
+      0.57
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.329
+    },
+    {
+     "side": "L",
+     "at": [
+      0.561,
+      0.41
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.527
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.329
+  },
+  {
+   "drawing": 101,
+   "part": "back",
+   "key": "back-16",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.439,
+      0.568
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.333
+    },
+    {
+     "side": "L",
+     "at": [
+      0.318,
+      0.391
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.4
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.333
+  },
+  {
+   "drawing": 102,
+   "part": "back",
+   "key": "back-17",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.443,
+      0.567
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.337
+    },
+    {
+     "side": "L",
+     "at": [
+      0.074,
+      0.373
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.37
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.337
+  },
+  {
+   "drawing": 103,
+   "part": "back",
+   "key": "back-18",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      0.198,
+      0.549
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.214
+    },
+    {
+     "side": "L",
+     "at": [
+      0.077,
+      0.372
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.372
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.214
+  },
+  {
+   "drawing": 104,
+   "part": "back",
+   "key": "back-19",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.047,
+      0.533
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.197
+    },
+    {
+     "side": "L",
+     "at": [
+      0.08,
+      0.37
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.373
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.197
+  },
+  {
+   "drawing": 105,
+   "part": "back",
+   "key": "back-20",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.271,
+      0.565
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.167
+    },
+    {
+     "side": "L",
+     "at": [
+      0.083,
+      0.369
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.358
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.167
+  },
+  {
+   "drawing": 106,
+   "part": "back",
+   "key": "back-21",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.269,
+      0.564
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.177
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.256,
+      0.36
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.345
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.177
+  },
+  {
+   "drawing": 107,
+   "part": "back",
+   "key": "back-22",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.267,
+      0.563
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.149
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.465,
+      0.549
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.313
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.149
+  },
+  {
+   "drawing": 108,
+   "part": "back",
+   "key": "back-23",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.265,
+      0.562
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.148
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.607,
+      0.728
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.352
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.148
+  },
+  {
+   "drawing": 109,
+   "part": "back",
+   "key": "back-24",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.407,
+      0.742
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.155
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.606,
+      0.727
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.351
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.155
+  },
+  {
+   "drawing": 110,
+   "part": "back",
+   "key": "back-25",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.548,
+      0.92
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.265
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.604,
+      0.726
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.349
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.265
+  },
+  {
+   "drawing": 111,
+   "part": "back",
+   "key": "back-26",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.686,
+      1.093
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.375
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.602,
+      0.726
+     ],
+     "lifted": 2.4,
+     "overlap": false,
+     "apartM": 0.347
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.347
+  },
+  {
+   "drawing": 112,
+   "part": "back",
+   "key": "back-27",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.684,
+      1.093
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.373
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.741,
+      0.901
+     ],
+     "lifted": 12.9,
+     "overlap": false,
+     "apartM": 0.458
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.373
+  },
+  {
+   "drawing": 113,
+   "part": "back",
+   "key": "back-28",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.682,
+      1.092
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.371
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.875,
+      1.069
+     ],
+     "lifted": 12.1,
+     "overlap": false,
+     "apartM": 0.566
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.371
+  },
+  {
+   "drawing": 114,
+   "part": "back",
+   "key": "back-29",
+   "print": "sole",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.75,
+      1.179
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.435
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.876,
+      1.071
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.566
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.435
+  },
+  {
+   "drawing": 115,
+   "part": "settle",
+   "key": "rise-end-1",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.747,
+      1.18
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.378
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.894,
+      1.133
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.523
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.378
+  },
+  {
+   "drawing": 116,
+   "part": "settle",
+   "key": "rise-end-0",
+   "print": "circle",
+   "feet": [
+    {
+     "side": "R",
+     "at": [
+      -0.763,
+      1.225
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.401
+    },
+    {
+     "side": "L",
+     "at": [
+      -0.902,
+      1.187
+     ],
+     "lifted": 0,
+     "overlap": false,
+     "apartM": 0.533
+    }
+   ],
+   "overlap": false,
+   "apartM": 0.401
+  }
+ ],
+ "problems": []
+}

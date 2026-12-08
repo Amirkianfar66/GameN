@@ -1,0 +1,270 @@
+{
+ "sheet": "Sheet FC",
+ "room": {
+  "size": {
+   "W": 6.2,
+   "D": 5.8,
+   "H": 3.2
+  },
+  "colours": {
+   "deep": "#40300A",
+   "shadow": "#7A5A0C",
+   "mid": "#C4950F",
+   "light": "#EFC62F",
+   "pale": "#F9E48C",
+   "source": "tokens 0.5.0, the Command Room (approved)"
+  },
+  "lights": [
+   [
+    -1.7,
+    3.19,
+    4
+   ],
+   [
+    0,
+    3.19,
+    4
+   ],
+   [
+    1.7,
+    3.19,
+    4
+   ]
+  ]
+ },
+ "roomId": "command-room",
+ "version": 1,
+ "date": "2026-11-29",
+ "layout": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the room view's stage between the app's bars: 70 degrees across, 5 down, a centred crop of the painting",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      653
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      52,
+      939.3,
+      1482.8
+     ],
+     "scale": 2.191
+    },
+    "430x932": {
+     "stage": [
+      430,
+      741
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      31.1,
+      939.3,
+      1503.6
+     ],
+     "scale": 1.9872
+    },
+    "402x742": {
+     "stage": [
+      402,
+      551
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      181.8,
+      939.3,
+      1353
+     ],
+     "scale": 2.1256
+    }
+   }
+  }
+ },
+ "people": {
+  "C1": {
+   "name": "Atlas",
+   "crew": "c4",
+   "standIn": true,
+   "pose": "captainTable",
+   "mirror": false,
+   "about": "The Captain, leaning over the chart table on both hands",
+   "at": [
+    0,
+    3.48
+   ],
+   "on": "the floor",
+   "distM": 3.48,
+   "painting": {
+    "anchor": [
+     512,
+     994.5
+    ],
+    "unitPx": 1.2582,
+    "standingCrewPx": 302
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 138,
+     "marginsPx": {
+      "left": 171,
+      "right": 170,
+      "top": 312,
+      "foot": 218
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 152,
+     "marginsPx": {
+      "left": 189,
+      "right": 188,
+      "top": 354,
+      "foot": 251
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 142,
+     "marginsPx": {
+      "left": 177,
+      "right": 176,
+      "top": 260,
+      "foot": 164
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet, nudged 4 px",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      -1.7,
+      3.19,
+      4
+     ],
+     "distM": 2.67,
+     "azimuthDeg": -73,
+     "elevationDeg": 48.3,
+     "share": 0.27
+    },
+    {
+     "at": [
+      0,
+      3.19,
+      4
+     ],
+     "distM": 2.06,
+     "azimuthDeg": 0,
+     "elevationDeg": 75.4,
+     "share": 0.46
+    },
+    {
+     "at": [
+      1.7,
+      3.19,
+      4
+     ],
+     "distM": 2.67,
+     "azimuthDeg": 73,
+     "elevationDeg": 48.3,
+     "share": 0.27
+    }
+   ]
+  }
+ },
+ "keptClear": {
+  "390x844": [
+   {
+    "name": "the window",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the console screens",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the food capsule",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "430x932": [
+   {
+    "name": "the window",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the console screens",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the food capsule",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "402x742": [
+   {
+    "name": "the window",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the console screens",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the food capsule",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ]
+ },
+ "checks": {
+  "390x844 100%": "pass, each person as the viewer in turn",
+  "390x844 200%": "pass, each person as the viewer in turn",
+  "430x932 100%": "pass, each person as the viewer in turn",
+  "430x932 200%": "pass, each person as the viewer in turn",
+  "402x742 100%": "pass, each person as the viewer in turn",
+  "402x742 200%": "pass, each person as the viewer in turn"
+ }
+}

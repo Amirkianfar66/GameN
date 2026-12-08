@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Room A views: measure</title>
+<style>html,body{margin:0;background:transparent} #stage{position:absolute;left:260px;top:260px;overflow:visible!important;contain:none!important;background:transparent} #world{position:absolute;left:0;top:0;width:0;height:0}</style>
+<div id="stage"><div id="world"></div></div>
+<script type="module">
+import {buildView} from '../page/stage-views.mjs';
+import {mountStation} from '../page/people/room-b-views/station.mjs';
+import {crew} from '../page/people/room-b-people/lib.mjs';
+import {TONES} from '../page/people/room-a-views/tones-a.mjs';
+// For measuring one person's own drawing on a clear ground: ?view=D&phone=390x844
+const asked = new URLSearchParams(location.search), phone = asked.get('phone') ?? '390x844', view = asked.get('view') ?? 'D';
+const stage = document.getElementById('stage'), world = document.getElementById('world');
+window.measureError = null;
+try {
+  const built = await buildView({view, phone, stage, world});
+  await built.ready;
+  stage.style.overflow = 'visible';
+  const twins = new Map();
+  const rule = document.createElement('style');
+  document.head.append(rule);
+  window.measureA = {
+    OFFSET: 260, stage: [built.P.W, built.P.SH],
+    people: Object.fromEntries(Object.values(built.people).map(p => [p.id, {name: p.slot.name, feet: p.slot.feet, unit: p.slot.u, Z: p.slot.Z, box: p.slot.box, skin: crew.CREW[p.id].skin, head: built.spec.stations[p.id].pose.head}])),
+    tones: TONES,
+    /** Shows one person's own figure alone: 'figure' whole, or 'head' (the head's part alone). t: a moment of the work (ms), or null for the held pose. */
+    only(id, what, t = null) {
+      for (const el of world.children) el.style.visibility = 'hidden';
+      const person = built.people[id];
+      if (t === null) person.handle.hold(); else person.handle.at(t);
+      person.handle.figure.style.visibility = 'visible';
+      if (person.handle.front) person.handle.front.style.visibility = 'visible';
+      rule.textContent = what === 'head' ? '[data-rb-layer="figure"] [data-rb-part]:not([data-rb-part="head"]) { visibility: hidden !important; }' : what === 'body' ? '[data-rb-layer="figure"] [data-rb-part^="chair"] { visibility: hidden !important; }' : '';
+      return [...person.handle.figure.querySelectorAll('[data-rb-part]')].map(el => el.dataset.rbPart);
+    },
+    /** The same person drawn again with no light on them (the drawing's own colours), alone: for reading where the skin is. */
+    plain(id, what) {
+      for (const el of world.children) el.style.visibility = 'hidden';
+      const person = built.people[id];
+      if (!twins.has(id)) { const twin = mountStation({who: built.spec.stations[id], feet: person.slot.feet, unit: person.slot.u, finish: false}); twin.hold(); world.append(twin.figure); twins.set(id, twin); }
+      twins.get(id).figure.style.visibility = 'visible';
+      rule.textContent = what === 'head' ? '[data-rb-layer="figure"] [data-rb-part]:not([data-rb-part="head"]) { visibility: hidden !important; }' : '';
+    },
+    all() { for (const el of world.children) el.style.visibility = ''; for (const twin of twins.values()) twin.figure.style.visibility = 'hidden'; rule.textContent = ''; for (const p of Object.values(built.people)) p.handle.hold(); },
+  };
+} catch (error) { window.measureError = String(error && error.stack || error); }
+window.measureReady = true;
+</script>

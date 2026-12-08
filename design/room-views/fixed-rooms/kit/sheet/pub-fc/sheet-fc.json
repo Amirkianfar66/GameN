@@ -1,0 +1,1930 @@
+{
+ "sheet": "FC",
+ "name": "Sheet FC",
+ "room": "Command Room",
+ "roomId": "command-room",
+ "version": 6,
+ "previous": {
+  "version": 5,
+  "published": "1795976892-fabd",
+  "manifestSha256": "79f40ac431b395bccd72c5c1ad38460facbcefdde1c77469dcbddbf60f7f5653",
+  "accepted": "the Lead, 29 November, about 18:30 UTC; step 3 had the go"
+ },
+ "history": [
+  {
+   "version": 1,
+   "published": "1795962565-b95b",
+   "manifestSha256": "b4302d668f55958a6b7dd1a2ee25e4552f7038e2e96a47bd017bc79e855d31f7"
+  },
+  {
+   "version": 2,
+   "published": "1795967024-fa1c",
+   "manifestSha256": "d28057a6373f262d13b02e703cbf254cd3cb7325673bd43d6e5d78d117035927",
+   "accepted": "the Lead, 29 November, about 15:48 UTC; step 1 had the go"
+  },
+  {
+   "version": 3,
+   "published": "1795968220-cc9c",
+   "manifestSha256": "b4af23c0a4b64d83dd9db6e94320949c80ec9a06deb61b903b76119775ac56bb",
+   "accepted": "the Lead, 29 November, about 16:06 UTC; step 1 had the go"
+  },
+  {
+   "version": 4,
+   "published": "1795969069-248a",
+   "manifestSha256": "8a2ca2a116b81c582e0df18dce55ebcffdb2bc7f082baf087c51c34d0b06e867",
+   "accepted": "the Lead, 29 November, about 16:19 UTC; step 2 had the go"
+  },
+  {
+   "version": 5,
+   "published": "1795976892-fabd",
+   "manifestSha256": "79f40ac431b395bccd72c5c1ad38460facbcefdde1c77469dcbddbf60f7f5653",
+   "accepted": "the Lead, 29 November, about 18:30 UTC; step 3 had the go"
+  }
+ ],
+ "v3": {
+  "status": "Version 3 \u00b7 the colour words \u00b7 for the Lead\u2019s review \u00b7 no picture yet",
+  "call": "The Lead, 29 November, about 15:55 UTC",
+  "what": "The colour words in the prompts, in s1, s2 and s3 alike. \"Amber\" is gone: \"deep amber shadow\" and \"deep amber-brown shadow\" now read \"deep gold-brown shadow\", and the shadows are \"deep gold-brown\". The family is called yellow-gold, and \"orange\" joins the colours that nothing is. Every hex is as before. Nothing else changes: the guides, the masks, the maps and the kit are version 2's, byte for byte.",
+  "why": "FC-1, painted on version 2, came out amber-orange rather than gold and failed the colour check (colours FC 1). The median hue of its walls and floor was 65.7 (OKLCH), against the family's 83 to 96, and 30% of them were in the base, against the 60% gate. The Lead read the cause as the word \"amber\", which reads as orange. FC-1 is not kept; a new step-1 picture waits for the Lead's go.",
+  "changes": [
+   [
+    "Use controlled colour palettes with warm luminous accents against deep amber shadow, giving each location its own atmosphere.",
+    "Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere."
+   ],
+   [
+    "Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep amber-brown shadow, dark only in the corners.",
+    "Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners."
+   ],
+   [
+    "The whole room is one gold family, the colours of the attached guide: deep amber-brown in the shadows and corners (#40300A, #7A5A0C)",
+    "The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C)"
+   ],
+   [
+    "nothing is neutral grey, and nothing is red, teal, blue or purple. The shadows are deep amber-brown, never black or grey.",
+    "nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey."
+   ]
+  ],
+  "note": "One thing for the Lead to know, unchanged: the guide draws the food capsule's sides in its orange (#E08A3C), while s3 asks for \"the console's own colours\". With \"orange\" now in the list, s3's words and the guide differ on those sides; the colour check allows the capsule's orange either way."
+ },
+ "v4": {
+  "status": "Version 4 \u00b7 the capsule in the console\u2019s colours, the chairs on one central post \u00b7 for the Lead\u2019s review \u00b7 step 2 and step 3 wait",
+  "call": "The Lead, 29 November, about 16:06 and 16:12 UTC",
+  "what": "Two changes. The full guide (img/fc-guide.png, step 3's input inside its mask) draws the food capsule in the console's own colours: its top is the console's top colour (#F9E48C) and its side the console's side colour (#7A5A0C), not the orange (#F2B07A, #E08A3C) of versions 1 to 3; its front stays the paper-white hatch (#F4EBDD). s3 already asks for \"a narrow upright steel housing \u2026 in the console's own colours\" with a paper-white hatch, so the guide and s3 now agree, and s3 is unchanged. The pictures drawn from the full guide change with it: the preview, the three phone crops and the extended test's map. And s2's chair sentence now says each chair stands \"on one central post\", as the guide draws it: each chair's step-2 outline has one post under its seat. Nothing else in s2 changes. s1 and s3 are version 3's byte for byte, so FC-1, accepted as step 1 on version 3, stays valid. Step 1's and step 2's guides, the masks, the maps and the kit are version 3's, byte for byte.",
+  "why": "The Lead's calls. The capsule: make the guide and s3 agree, the same way FJ's ration hatch and Room A's capsules were done. Both took their room's colours with a paper-white hatch. FJ's s3 asks for \"a heavy steel frame \u2026 in the wall's own colours\" with the paper-white hatch inside, and its guide draws the hatch paper-white. Room A's capsules are \"on a bracket in the wall's own colours\" and painted \"in the same metal, paint and wear as the furniture\", and their guide draws the housing in the room's blues. So FC's capsule takes the console's gold. The chairs: so that the painting matches the guide's slots, which hold each chair on one central post. FP-2's chairs, painted from a sentence that names no post, came out four-legged, with their legs outside FP's post slots.",
+  "changes": [
+   [
+    "One at each side of the table: a simple steel chair, its back about 0.95 m high.",
+    "One at each side of the table: a simple steel chair on one central post, its back about 0.95 m high."
+   ]
+  ],
+  "note": "The colour check keeps its capsule allowance (hue 50 to 68): it is the shared tool, pinned by every sheet's kit. FC's capsule no longer needs it.",
+  "firstBuild": {
+   "published": "1795968651-bb1b",
+   "manifestSha256": "0e459f4bed3c44aebfab90427471d11917ce102afa7437b174d5af0d34c34eeb",
+   "what": "the capsule change alone, published before the Lead's 16:12 call and replaced by this build before review"
+  }
+ },
+ "date": "2026-11-29",
+ "about": "The Command Room's one shared view, painted as Rooms A and B's PV6 views were: three pictures, the empty room, the furniture and the food capsule, each step checked before the next. No people are painted: code draws them, their tags and everything the game changes (screens, lamps, the doors' motion) over the picture.",
+ "plan": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "rules": [
+  "No picture is made before the Lead has reviewed this sheet and named its version and hashes.",
+  "Every picture is AI-generated and is labelled so, with its record (the tool, the prompt, the date, the settings and the terms).",
+  "None of the owner's reference pictures is used, as an input or otherwise.",
+  "A step whose check fails is run again at most once; a second failure goes back to the Lead before any more pictures.",
+  "Clearances (the Lead, 28 November, about 21:50 UTC): an opening, anything code fills or lights, stands 15 px or more clear of every other opening and of long painted edges (seams, plates, frames, pieces such as the basin), and 10 px or more clear of small painted details (rivet dots, corner points such as a plate's chamfer). The measure (about 21:56 UTC, confirmed on 29 November): a gap is the whole rows or columns of clear wall between the two ink lines, with the continuous figure reported beside it; on a diagonal, it is the straight gap between the nearest pixels' corners.",
+  "The extended test (the Lead, 29 November, about 14:40 UTC; FC and FP from version 2, run on the guide before any picture): no piece's outline covers an opening, in any step, the same step included, and every piece stands 15 px or more clear of every opening; an overlap the plan sets on purpose is recorded, not gated. A piece's outline and a long painted edge (the shell's corners, the walls' foot lines, the floor's seams, the frames' outer edges, the rails) stand 15 px or more apart or cross clearly, and never run within 15 px alongside each other, whether the edge shows or runs hidden behind the piece: every point where they stand within 15 px lies within 21.2 px, along the edge, of where the edge passes behind the outline (a crossing at 45 degrees or more)."
+ ],
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the room view's stage between the app's bars: 70 degrees across, 5 down, a centred crop of the painting",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      653
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      52,
+      939.3,
+      1482.8
+     ],
+     "scale": 2.191
+    },
+    "430x932": {
+     "stage": [
+      430,
+      741
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      31.1,
+      939.3,
+      1503.6
+     ],
+     "scale": 1.9872
+    },
+    "402x742": {
+     "stage": [
+      402,
+      551
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      181.8,
+      939.3,
+      1353
+     ],
+     "scale": 2.1256
+    }
+   }
+  },
+  "report": {
+   "file": "camera-report-fc.json",
+   "version": 1,
+   "sha256": "0bc82f2b81c75b9a03ffddbc68e7f425ebdd37e41a4dc230bd076f43ee4a1766"
+  }
+ },
+ "kit": {
+  "views": {
+   "FC": {
+    "files": {
+     "empty": {
+      "published": "img/fc-empty.png",
+      "sha256": "709916b090402f69878772fe59568eabdc556a161b594e3c20680178aecba736"
+     },
+     "emptyRegions": {
+      "published": "img/fc-empty-regions.png",
+      "sha256": "0bb3a0b90a3c949ee44894db5838ce4b7e71790125cc86275391c5679b7b635a"
+     },
+     "emptyAnnotated": {
+      "published": "img/fc-empty-annotated.png",
+      "sha256": "6ac8e6aefdde4e7de1db102407504eda38d263b2d1bb17c90925e57a626dd311"
+     },
+     "guideS2": {
+      "published": "img/fc-guide-s2.png",
+      "sha256": "46330d2ea1dbcb95a50732752e5b1c9a1872c73a4cb54630a89fae9763fff4e4"
+     },
+     "regions": {
+      "published": "img/fc-regions-fitted.png",
+      "sha256": "f8b89ea14b4d7e4fe7cee74d66d9c0350b1af1499d25b253b7e1ab5e2cfa79b9"
+     },
+     "place": {
+      "published": "img/fc-place.png",
+      "sha256": "6b5a821171f5476167bba8ab11deb6bbdc9304a2aac0f7e5ec3554d13e345d61"
+     },
+     "split": {
+      "published": "img/fc-split.png",
+      "sha256": "0782892a17561adfd46dc41fe1595a99bee8a5b93c13c87a0d16670648df23ce"
+     },
+     "guide": {
+      "published": "img/fc-guide-s3.png",
+      "sha256": "598709d1ec624bf461e5380d5d97cf8dc8d4df1ba38242a82be5f326789d0e88"
+     },
+     "place3": {
+      "published": "img/fc-place3.png",
+      "sha256": "b302e97dd884a3ef8a18c3467f3b7710ad98a3a806991a6d429dea967fff12d5"
+     },
+     "split3": {
+      "published": "img/fc-split3.png",
+      "sha256": "fac8076ddda31f5ff92c2b410873a3e84347e4e4dd54d5c8a8ef8a9a7af1fa4f"
+     },
+     "openings": {
+      "published": "img/fc-openings.png",
+      "sha256": "85d26b6e05c08a266b134084ee9a104735e8357acbe4a0e97fa8d51b85c6504d"
+     },
+     "preview": {
+      "published": "img/fc-preview.png",
+      "sha256": "94eda8b6181c15b004281f2148ab8d53b8d563949e53f04bb33d6d6873cbd54c"
+     },
+     "phone402": {
+      "published": "img/fc-phone-402.png",
+      "sha256": "07323522a8e40948c42a6b1a7185907667d52f90057c1748b9e9968a3214d7dd"
+     },
+     "phone390": {
+      "published": "img/fc-phone-390.png",
+      "sha256": "c0add32e5c7494e4cbd50364a3edfbde5feade53bcad769d3858c4cb6c394f92"
+     },
+     "phone430": {
+      "published": "img/fc-phone-430.png",
+      "sha256": "9feba17c548dc55d341176a08208decd5d50808c7e002ec32b039769692f89e0"
+     },
+     "capsuleV4": {
+      "published": "img/fc-capsule-v4.png",
+      "sha256": "4cc20196ff6a630939b16a2f332b056c8d44ef71dbdc062ff1534697c648572b"
+     },
+     "edgesMap": {
+      "published": "img/fc-edges.png",
+      "sha256": "2a0492e776844a1710f248ed7665149c076231f3994d37796a7d6ef6b5a7d5bc"
+     },
+     "regionsV4": {
+      "published": "img/fc-regions.png",
+      "sha256": "43c549430c7b2c04b65303aca0a8448fb00ca8c543d81861725b7adb9571da1d"
+     },
+     "openingsFitted": {
+      "published": "img/fc-openings-fitted.png",
+      "sha256": "4d00a84890e36b05e30cd3172b8020f4475250308acb121a81c9503dc72184eb"
+     },
+     "placeLift": {
+      "published": "img/fc-place-2c.png",
+      "sha256": "4f93f5560c9271f1d45a70e867ff9ccca2724907ce8c7add889429e90cab0df9"
+     },
+     "splitLift": {
+      "published": "img/fc-split-2c.png",
+      "sha256": "c50df36baa75c8ef1ef139db994f81de20f48a0098f722440e396d9cae9364f5"
+     },
+     "guideV4": {
+      "published": "img/fc-guide.png",
+      "sha256": "a377e002bd50f4a69319ad5a1a72ee94e5bb28df292bfde6cf83f92bf8b9c313"
+     },
+     "placeLift3": {
+      "published": "img/fc-place3-3c.png",
+      "sha256": "63e8de893e37b14a409adde31ad96fe613d362c9dbb7ced0a5307fb5faa5916b"
+     },
+     "splitLift3": {
+      "published": "img/fc-split3-3c.png",
+      "sha256": "b168680546c0609ce5b6ea1b8b59760d5edee67ae90eb15359568c1c4b65ed5b"
+     }
+    },
+    "prompts": {
+     "s1": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Command Room, the ship's bridge, in the same illustrated world: gold and brass steel, lit warm. The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C), dark gold on the walls and the floor (#C4950F), turning bright gold and pale where the light falls (#EFC62F, #F9E48C). The light is warm: the three ceiling lamps glow cream (#FCE3A0), with a warm paper-white glow (#F4EBDD) on the ceiling around them and soft pools of light on the floor below. Walls, panels, conduits and floor plates take their colour from that family; worn edges and seams show darker brown; nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey. Labels and paper are blank, in a warm paper white (#F4EBDD). The window is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Command Room, the ship's bridge, 6.2 m wide and 5.8 m deep with a 3.2 m ceiling, here with no furniture in it. The ceiling is solid steel panels with three lamps set into it near the back, each glowing cream behind a plain diffuser, lighting the ceiling around it and throwing soft pools of light on the floor below. The back wall holds one wide window of three panes, from about 1.2 m above the floor nearly to the ceiling, in a heavy pale frame. The walls are steel panels with conduits and cable runs, worn and polished, darker toward the floor; the floor is metal plates with seams and scuffs. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the bridge's open front, in the middle, at standing eye height, looking straight in at the window wall, which faces the viewer square on, a little above the middle, with the window across the middle of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "2da722c2944ab7e3e34bc5c44d99e279ac4efd6cb459508cf914afcf1635f362",
+      "chars": 3868
+     },
+     "s2": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Command Room, the ship's bridge, in the same illustrated world: gold and brass steel, lit warm. The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C), dark gold on the walls and the floor (#C4950F), turning bright gold and pale where the light falls (#EFC62F, #F9E48C). The light is warm: the three ceiling lamps glow cream (#FCE3A0), with a warm paper-white glow (#F4EBDD) on the ceiling around them and soft pools of light on the floor below. Walls, panels, conduits and floor plates take their colour from that family; worn edges and seams show darker brown; nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey. Labels and paper are blank, in a warm paper white (#F4EBDD). The window is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked area, and leave everything outside it exactly as it is. The masked area holds the bridge's furniture, each piece filling its own part exactly, painted in full detail in the picture's style and light. Along the window wall, under the window: a long console bank about 1 m high, its face set with four flat black screens, two on each side, and two rows of five small dark keys in the middle; the screens stay flat black and the keys unlit. In the middle of the room: a round chart table about 1.5 m across and 0.85 m high, on one central pedestal, its top a plain surface with a narrow rim. One at each side of the table: a simple steel chair on one central post, its back about 0.95 m high.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "be4d5a7c8e246d0f027be9c12960bd7202e5b0ec813ba0485188620e496a8dee",
+      "chars": 3068
+     },
+     "s3": {
+      "text": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Command Room, the ship's bridge, in the same illustrated world: gold and brass steel, lit warm. The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C), dark gold on the walls and the floor (#C4950F), turning bright gold and pale where the light falls (#EFC62F, #F9E48C). The light is warm: the three ceiling lamps glow cream (#FCE3A0), with a warm paper-white glow (#F4EBDD) on the ceiling around them and soft pools of light on the floor below. Walls, panels, conduits and floor plates take their colour from that family; worn edges and seams show darker brown; nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey. Labels and paper are blank, in a warm paper white (#F4EBDD). The window is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked shape, and leave everything outside it exactly as it is. The masked shape holds one small food dispenser that fills the shape exactly, with nothing of it outside the shape, painted in full detail in the picture's style and light. It is built into the console bank's sloped right end, set into the end's angled face within its own frame, in the console's own colours: a small round lens high on its front, unlit and dark; below it, a large closed hatch of warm paper-white filling most of the front, with a small dark handle along its bottom edge; no vent slots; nothing written, printed or lit on it. Paint it in the same metal, paint and wear as the console.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+      "sha256": "2916aec6b1f7c2f1cf759cccfb0fec9d4c74a9a5702c343f862d4f1b253a796d",
+      "chars": 3038
+     }
+    },
+    "split": {
+     "chair, left": 30,
+     "console bank": 10,
+     "chart table": 20,
+     "chair, right": 40
+    },
+    "split3": {
+     "food capsule": 50
+    },
+    "expected": {
+     "s2": {
+      "maskedShare": 0.1316,
+      "rawMaskAlpha": "d6a28380eff193fcf2f451834f47f0f789134f65f71d2f8f8b69fdb653edcf51"
+     },
+     "s3": {
+      "maskedShare": 0.0008,
+      "rawMaskAlpha": "f7fccc5656132788a9f79d30ff18373b72be6c1948e1732cea7a05093624f45d",
+      "startName": "FC-2c",
+      "startPixels": "4b3cf0dc76458433fcab250db1c84c7fe4c39a8928eed4b68dba51113061f69a",
+      "startFileSha256": "37508eb01f007fc40f958216bc0007f1e7fb061a8f02adc4d2ae7e2bdf060a02",
+      "startBuiltBy": "compositeFC2c.py <records folder>, from FC-1 version 3 and FC-2-raw as the records page holds them"
+     },
+     "lift": {
+      "maskedShare": 0.1473,
+      "rawMaskAlpha": "ce277932c44f78a88c1bef08a2f2735f4e1fb546c892bf27a62e111871c43117",
+      "keptName": "FC-2c",
+      "keptPixels": "4b3cf0dc76458433fcab250db1c84c7fe4c39a8928eed4b68dba51113061f69a",
+      "keptFileSha256": "37508eb01f007fc40f958216bc0007f1e7fb061a8f02adc4d2ae7e2bdf060a02",
+      "keptBuiltBy": "compositeFC2c.py <records folder>, from FC-1 version 3 and FC-2-raw as the records page holds them"
+     },
+     "lift3": {
+      "maskedShare": 0.0009,
+      "rawMaskAlpha": "2af7b7dad27b124100fc390155e409f8954c58b193c130fc04409b1007e02411",
+      "keptName": "FC-3c",
+      "keptPixels": "50b232d57f2f5b448838f4398d89069e3b8d524ca724b9b2d9ea8d6b1304dd1f",
+      "keptFileSha256": "3e6b872c051e53f537adb92b86e0680e658afc10e54c1a41caa62d49b5455d9f",
+      "keptBuiltBy": "compositeFC3c.py <records folder> <FC-2c>, from FC-3's raw as the records page holds it"
+     }
+    },
+    "splitLift": {
+     "chair, left": 30,
+     "console bank": 10,
+     "chart table": 20,
+     "chair, right": 40
+    },
+    "splitLift3": {
+     "food capsule": 50
+    }
+   }
+  },
+  "lift": {
+   "file": "lift5.py",
+   "sha256": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+   "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask"
+  },
+  "colourCheck": {
+   "file": "colour-check-f1.py",
+   "sha256": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+   "version": 1
+  },
+  "tool": {
+   "file": "f1_tools.py",
+   "sha256": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+   "version": 1
+  },
+  "more": [
+   {
+    "published": "camera-report-fc.json",
+    "sha256": "0bc82f2b81c75b9a03ffddbc68e7f425ebdd37e41a4dc230bd076f43ee4a1766"
+   },
+   {
+    "published": "kit-fc.json",
+    "sha256": "76416825107b878b8a7c3f31c583788369c1ea6912419338f550c93f029024df"
+   },
+   {
+    "published": "openings-fc.json",
+    "sha256": "80faca5333592ffb6f91da34065d6fcfd8aaea74963709c3aa556c3224a71174"
+   },
+   {
+    "published": "fc-prompts.txt",
+    "sha256": "e49c3a86abe247263eb6c4892ab6a43067c3b1331274913930e8ba7986f85f11"
+   },
+   {
+    "published": "edges-fc.json",
+    "sha256": "2cc2c28c92c855811883b9c166f38544fb64aab391fa8f39c1c5b9e8489c38c4"
+   },
+   {
+    "published": "outlines-fc.json",
+    "sha256": "f18c55baeec7ab6a7e1294fc0aa2cd34e7438ddb309b12614767b770915e5105"
+   },
+   {
+    "published": "openings-fc-fitted.json",
+    "sha256": "e28416c704b958319c6ac28924b7b32c754c5f0f2bf04cde2a57cd5cc4dc7fa7"
+   },
+   {
+    "published": "composite-FC2c.json",
+    "sha256": "917d196675a5946336231f16af005560a99b99ce8f7c055b983c8296c2342d65"
+   },
+   {
+    "published": "compositeFC2c.py",
+    "sha256": "9d2cfb45c46813bde254654e49b1373bbd7df364ad2a64a03793f1a26a7eeb73"
+   },
+   {
+    "published": "fitFC.py",
+    "sha256": "8ae5382544d34847ff1b49837b19b02f78de160880a5409efd42eb2ca23a1069"
+   },
+   {
+    "published": "mapFC.py",
+    "sha256": "435ec763fd863d8f67138d80c49452d0ddc06eb926851808c716044b2288c43e"
+   },
+   {
+    "published": "maps-fc.json",
+    "sha256": "48ace5a45babdfe927354a1ae89b153be0ed7ed434cd80b5ab37a991f0c9fec7"
+   },
+   {
+    "published": "ext2cFC.py",
+    "sha256": "2b195f12eba0b26791f95869ab603b0c0176eee97d0b837b7fc29b6f7dfc2e56"
+   },
+   {
+    "published": "ext2c-fc.json",
+    "sha256": "42eb62984877648c8be696a099eccfc3e56d23947624218d32ce0327eb66a689"
+   },
+   {
+    "published": "edges-fc-painted.json",
+    "sha256": "cba39bc6022727bec5b57a6a14db405e78fc01fbf12b1a57eaf511ce480e4b0c"
+   },
+   {
+    "published": "fitedgesF.py",
+    "sha256": "fefd9af6b4ce72a5f450ccbfd588a0f8374096283c062e3bd6e946fc1672e837"
+   },
+   {
+    "published": "extF.py",
+    "sha256": "8e46dd60fcdce85613e979c8677b3dbafff2fc9da9f286752695fa8ee12d4cf8"
+   },
+   {
+    "published": "endcap-fc.json",
+    "sha256": "523405cbe37986b751d564d82e493d7d9f2d23f981491a6a5df4a27102c78235"
+   },
+   {
+    "published": "endcapFC.py",
+    "sha256": "88e7040e8824756e4588fa26fd8bae34e36fcdf9ae528f694e534698db538851"
+   },
+   {
+    "published": "img/check/seat-left.png",
+    "sha256": "cbf64b931732d12da8c3784fc1cedabe4f04ba7fef130e5aa4043d65935b56a1"
+   },
+   {
+    "published": "img/check/seat-right.png",
+    "sha256": "fe5445158b792cce6f3b62c5815a6a78c2c7456a8a1bba7ec32de03f9acc71d0"
+   },
+   {
+    "published": "img/check/foot-left.png",
+    "sha256": "ee6dac6bb1caf6ed3d3a507ba4021d2414857bfbf53b7bb0e5188302244fadac"
+   },
+   {
+    "published": "img/check/foot-right.png",
+    "sha256": "dcf68b940dc92ec8bf80a806b2e7274984d98dade2cae2ac9d091bbb5030cda2"
+   },
+   {
+    "published": "img/check/console-top-left.png",
+    "sha256": "5e816b117a9bd827c842c274e1baf77a967a42f653be60b2b4006398358bf84b"
+   },
+   {
+    "published": "img/check/console-top-right.png",
+    "sha256": "0ca8d5af1cb8ffd8f2812787370cd8d85833b13b2197733cf68c51d567f07baa"
+   },
+   {
+    "published": "img/check/corner-left.png",
+    "sha256": "5260048ee6286ba2035bbb3a7f26ed9dc436253d0f5896406900cb81f4ba2ddb"
+   },
+   {
+    "published": "img/check/corner-right.png",
+    "sha256": "3783cfbce0f006959a47a59a6372bbb5fc0f7007340d9d3666de59716c305a40"
+   },
+   {
+    "published": "img/check/back-left.png",
+    "sha256": "b3e03b5a709c96b3f52f9d7499c1ede9c8f35a521d38c19d1db1941c39abf674"
+   },
+   {
+    "published": "img/check/back-right.png",
+    "sha256": "79d2853257d385781057b070456bd7ec0667a8ddfe8c14a20f50ff27a94d40e3"
+   },
+   {
+    "published": "img/check/endcap-s3.png",
+    "sha256": "bb5ea68cbf1b9e29a1307c87e8d03d29e9df6b58ce906a97c150a88a37dc890f"
+   },
+   {
+    "published": "img/check/shadows-fc2c.png",
+    "sha256": "969c24c640cd64654b168a79b204c59601eba7cfb54c0bf5619bd0dfb256d4e4"
+   },
+   {
+    "published": "composite-FC3c.json",
+    "sha256": "46eff619d98270c0578f3a1e669ff5098d24e712a6e44a4210df9f383ba446a8"
+   },
+   {
+    "published": "compositeFC3c.py",
+    "sha256": "74a19f84e94ec427ef88119a1a615ae6d458f899729f5e46dc6ccde4236fbfc5"
+   },
+   {
+    "published": "ext3cFC.py",
+    "sha256": "aea6201600537fabfe92174a49fbf05bc791818a155594c1c5bc8ef9eb3c04e1"
+   },
+   {
+    "published": "ext3c-fc.json",
+    "sha256": "074ac22634d06be4ec53f03919d4854c58ff8463958cd9eeeaf5b5ccea6909e6"
+   },
+   {
+    "published": "img/check/fc3c-endcap.png",
+    "sha256": "37d3f89815f952fe95c09a081e985e0aeefe8ed2392b54eab09c923a4d0d5a7b"
+   },
+   {
+    "published": "img/check/fc3c-cut.png",
+    "sha256": "4d0a4f3667a197407e3884024b9f10c33e8c61dd7d246175782546fd0f9f9a65"
+   },
+   {
+    "published": "img/check/fc3c-lens.png",
+    "sha256": "b865a54d79324e505dba0d10641530e0b55e5132fdad757eafe37367e4dbb1dc"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "what": "the empty room, a first pass",
+   "inputs": [
+    "img/fc-empty.png"
+   ],
+   "mask": "none",
+   "secondPicture": "none",
+   "prompt": "s1",
+   "check": "f1_tools.py colours FC 1 (colour-check-f1.py with img/fc-empty-regions.png), and the lines against img/fc-empty-annotated.png: the horizon at y 714, the corners, the openings where the guide has them"
+  },
+  {
+   "step": 2,
+   "what": "the furniture, one masked PLACE edit of step 1's kept picture",
+   "inputs": [
+    "step 1's kept picture, with img/fc-guide-s2.png inside the PLACE mask (f1_tools.py s2)"
+   ],
+   "mask": "img/fc-place.png (alpha 0 = repaint), the pieces' outlines grown 6 px",
+   "secondPicture": "none",
+   "prompt": "s2",
+   "check": "f1_tools.py keep, then lift (every piece lifted), then colours FC 2; the furniture where the guide puts it; from version 5 the lift takes the outline and split map traced on FC-2c (img/fc-place-2c.png, img/fc-split-2c.png; lift FC <FC-1 version 3> <FC-2c>), and the colours use img/fc-regions-fitted.png",
+   "done": "FC-2: its pieces accepted as step 2's raw paints them (raw ad336672\u2026); its kept picture (4ab3f839\u2026) superseded by FC-2c, the raw's four pieces composited on FC-1 version 3 in code"
+  },
+  {
+   "step": 3,
+   "what": "the food capsule alone (ship life's, not on main), built into the console's right end cap: one masked edit of FC-2c",
+   "inputs": [
+    "FC-2c, with img/fc-guide-s3.png inside step 3's mask (f1_tools.py s3; the start is pinned to FC-2c's pixels)"
+   ],
+   "mask": "img/fc-place3.png, the end cap's angled face inside its own inks, traced on FC-2c",
+   "secondPicture": "none",
+   "prompt": "s3",
+   "check": "f1_tools.py keep3, then lift3, then colours FC 3; from version 6 the lift takes the outline and split map traced on FC-3c (img/fc-place3-3c.png, img/fc-split3-3c.png; lift3 FC <FC-2c> <FC-3c>), and the colours run on FC-3c",
+   "status": "done: FC-3c, for the Lead's review of version 6",
+   "done": "FC-3 (under version 5): its raw (ccded99e\u2026) accepted, its kept picture (883d1b67\u2026) not used; step 3's picture is FC-3c, the raw's lens and plate composited on FC-2c in code, the plate cut at the face's bottom ink"
+  }
+ ],
+ "pieces": {
+  "step2": [
+   {
+    "name": "chair, left",
+    "parts": [
+     "chair, left seat",
+     "chair, left back",
+     "chair, left post"
+    ],
+    "grey": 30,
+    "depthM": 2.4,
+    "px": 24895,
+    "bbox": [
+     105,
+     863,
+     290,
+     1129
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "console bank",
+    "parts": [
+     "console bank"
+    ],
+    "grey": 10,
+    "depthM": 5.42,
+    "px": 66644,
+    "bbox": [
+     162,
+     777,
+     862,
+     907
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "chart table",
+    "parts": [
+     "chart table",
+     "chart table foot"
+    ],
+    "grey": 20,
+    "depthM": 2.45,
+    "px": 70299,
+    "bbox": [
+     316,
+     857,
+     708,
+     1152
+    ],
+    "cutByEdge": false
+   },
+   {
+    "name": "chair, right",
+    "parts": [
+     "chair, right seat",
+     "chair, right back",
+     "chair, right post"
+    ],
+    "grey": 40,
+    "depthM": 2.4,
+    "px": 24895,
+    "bbox": [
+     734,
+     863,
+     919,
+     1129
+    ],
+    "cutByEdge": false
+   }
+  ],
+  "step3": [
+   {
+    "name": "food capsule",
+    "kind": "counter",
+    "parts": [
+     "food capsule"
+    ],
+    "grey": 50,
+    "px": 1217,
+    "bbox": [
+     820,
+     789,
+     864,
+     827
+    ]
+   }
+  ]
+ },
+ "openings": {
+  "file": "openings-fc.json",
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px",
+  "test": [
+   {
+    "name": "window",
+    "kind": "window",
+    "step": 1,
+    "clearOfStep2MaskPx": 25,
+    "clearOfStep3MaskPx": 67.2
+   },
+   {
+    "name": "console screen 1",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 25
+   },
+   {
+    "name": "console screen 2",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 30
+   },
+   {
+    "name": "console screen 3",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 30
+   },
+   {
+    "name": "console screen 4",
+    "kind": "screen",
+    "step": 2,
+    "insidePx": 25
+   },
+   {
+    "name": "console keys",
+    "kind": "lamp",
+    "step": 2,
+    "insidePx": 34
+   },
+   {
+    "name": "food capsule",
+    "kind": "capsule",
+    "step": 3,
+    "insidePx": 2
+   }
+  ],
+  "fitted": {
+   "file": "openings-fc-fitted.json",
+   "map": "img/fc-openings-fitted.png",
+   "note": "the window, screens and keys fitted to FC-2c (fitFC.py); from version 6 the capsule's hatch (the paper-white plate), its lens and its frame fitted on FC-3c"
+  }
+ },
+ "style": {
+  "base": "the owner's style text (pv1-shared version 2)",
+  "changes": [
+   {
+    "from": "Use controlled colour palettes with selective luminous accents, giving each location its own atmosphere.",
+    "to": "Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere."
+   },
+   {
+    "from": "Overall: dark, cyber, noir, illustrated science fiction.",
+    "to": "Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners."
+   }
+  ]
+ },
+ "departures": [
+  {
+   "what": "The food capsule is built into the console's right end cap: a closed paper-white hatch, x 826\u2013860 and y 797\u2013824 in the picture, set into the end cap's angled face inside its own inks, with the lens above it. It is not a standing unit at the console's right end (0.35 m wide in the plan, 0.30 m in versions 2 to 4).",
+   "why": "On FC-2c there is no room for a standing unit: FC-1 version 3 paints the window frame's right stile (ink at x 793.7) and the room's back right corner (x 838.6) 45 px apart, leaving 13 px that clears both by 15 px, and the console's flat top ends at about x 822. Built into the end cap, the hatch lies inside the console's outline, 21.6 px from screen 4's fitted polygon.",
+   "decided": "The Lead\u2019s call, 29 November (about 17:47 UTC): option (i).",
+   "since": "version 5",
+   "replaces": "The food capsule stands at the console's very right end and is 0.30 m wide: x 2.60 to 2.90 m from the middle, not 2.25 to 2.60 at 0.35 m, and 3 cm nearer the console's front (5.15 to 5.47 m from the camera, not 5.18 to 5.50). Its height (1.0 to 1.52 m) and depth (0.32 m) are as planned."
+  },
+  {
+   "what": "The chart table's top is 0.85 m high, not 0.97, its pedestal to match, and the chairs' backs are 0.95 m high, not 1.05.",
+   "since": "version 2",
+   "why": "The extended test: at the planned heights the table's far rim covered the bottom of the lower key row and the inner bottom corners of screens 2 and 3, and the side chairs' backs covered the outer bottom corners of screens 1 and 4, their tops running along the screens' bottoms. Now the table stands 19.4 px clear of console screen 3 (19.9 continuous), and the chairs 22 px clear of console screen 1 (22.1 continuous) and 22 px clear of console screen 4 (22.1 continuous) (the Lead's measure). Measured on trial guides (the same test, the outlines rasterised directly): a table top 0.88 m high stands 14 px clear of screen 2 (fails), 0.87 m 15.8 px, 0.85 m 19.4 px; chair backs 1.0 m high stand 11 px clear of screens 1 and 4 (fails), 0.97 m 18 px, 0.95 m 22 px.",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The two chairs at the table's sides stand 1.2 m from the middle, not 1.45: 0.21 m from the table's rim.",
+   "since": "version 2",
+   "why": "The extended test's long-edge rule: at 1.45 m the side walls' dark band (its top 0.36 m up) passed 4 px under the chairs' backs' outer top corners and ran out over their tops at 22 degrees, less than 45. At 1.2 m it passes 15 px or more over them. Measured on trial guides: 1.30 m fails, 1.25 m and nearer pass; the backs stand as clear of the screens at 1.2 m as at 1.45 (22 px).",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The two chairs behind the table are left out: the table has two chairs, one at each side.",
+   "since": "version 2",
+   "why": "Their backs covered the outer thirds of screens 2 and 3 and the inner edges of screens 1 and 4. To stand 15 px clear of the screens, their backs could be no higher than 0.74 m, 0.24 m over the seat (0.74 m stands 16 px clear, 0.80 m 6 px); and at their places the floor seams 1 m from the middle ran along their posts. The Captain stands behind the table, as planned.",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The floor's seams 2 m either side of the middle, and the seams across at 3 m and 5 m from the camera, are left out; those at 1 and 3 m from the middle, in the middle, and across at 1 m (below the picture), 2 m and 4 m are as planned.",
+   "since": "version 2",
+   "why": "The extended test's long-edge rule: the seam across at 5 m ran 2 px under the console's foot, the one at 3 m ran along the chairs' seats, and those 2 m from the middle crossed the console's foot and the chairs' seats at 39 degrees (less than 45). Every seam left now stands 15 px or more clear of every piece or crosses it at 45 degrees or more.",
+   "decided": "The Lead\u2019s call, 29 November, about 15:48 UTC: accepted with version 2."
+  },
+  {
+   "what": "The chair backs' tops cross the side walls' converging lines (each wall's foot, its skirting top and the seam at x \u00b13 m) at 31\u201334\u00b0, against the 45\u00b0 the extended test needs; behind the right back, the right wall's foot, its skirting top and the x +3 m seam run hidden 3 px under its top for 5 px.",
+   "why": "Step 2's raw paints the chairs larger and lower than the guide, so their backs' tops reach where the side walls' lines meet the back corners. FC-2c keeps them as painted.",
+   "decided": "The Lead\u2019s call, 29 November (about 16:48 UTC): option (a), with limits; the hidden runs within it (about 17:05 UTC).",
+   "since": "version 5"
+  },
+  {
+   "what": "The left seat's inner end runs alongside FC-1 version 3's painted seam at x \u22121 m: 45 px at 4 px clear, with no crossing.",
+   "why": "Moving the chair outward clears the seat only from 13 px, and from there the same seam cuts the post's round foot at 22\u201341\u00b0: a new failure. The seat stays as painted.",
+   "decided": "The Lead\u2019s fallback (about 17:05 UTC): a code move first, a departure if a move makes a new failure.",
+   "since": "version 5"
+  },
+  {
+   "what": "The right seat's bottom-left corner is clipped by FC-1 version 3's painted seam at x +1 m, at 32.5\u00b0 and 38.0\u00b0.",
+   "why": "No outward move up to 17 px clears it without the foot's crossings dropping below 45\u00b0. The seat stays as painted.",
+   "decided": "The Lead\u2019s fallback (about 17:05 UTC), as for the left seat.",
+   "since": "version 5"
+  },
+  {
+   "what": "The food capsule's lens stands 9.64 px from the console's flat top edge and 6.61 px from its sloped corner at the upper right, against the 10 px a small detail needs (5.8 px by the corner-gap measure).",
+   "why": "Step 3's raw paints the lens there, set high in the end cap's face, inside the face's own frame. Moving it 4 px left and 1 px down would reach about 10 px, but would put its edge on the face's left ink and 1 px above the plate.",
+   "decided": "The Lead's call, 29 November (about 19:11 UTC): option (i), the lens as painted, with the exact figures in the record.",
+   "since": "version 6"
+  },
+  {
+   "what": "The food capsule's closed hatch has no painted handle.",
+   "why": "Step 3's raw paints the handle as a bar along the plate's foot, with the bottom frame, below the end cap's face, on the ledge: FC-3c cuts the plate at the face's bottom ink (y 829.5), so the ledge stays whole, and the bar goes with the cut. Code may draw a handle in the hatch's states.",
+   "decided": "The Lead's call, 29 November (about 19:11 UTC): option (B), the foot trimmed at the face's bottom ink.",
+   "since": "version 6"
+  }
+ ],
+ "extendedTest": {
+  "file": "kit-fc.json",
+  "key": "extendedTest",
+  "passed": true,
+  "rule": {
+   "openings": "no piece's outline covers an opening, in any step, the same step included; each piece stands 15+ px clear of every opening (the piece an opening rides or stands on apart); an overlap the plan sets on purpose is recorded, not gated",
+   "edges": "a piece's outline and a long painted edge stand 15+ px apart or cross clearly; they never run within 15 px alongside each other, whether the edge shows or runs hidden behind the piece: every crossing is at 45 degrees or more to the outline it passes, and every point where they stand within 15 px is within 21.2 px, along the edge, of a crossing",
+   "measure": "whole rows or columns of clear wall between the ink lines; on a diagonal, the straight gap between the nearest pixels' corners; the continuous figure beside it (the Lead, 28 and 29 November)",
+   "edgePixels": "an edge's own pixels are those whose centres lie on its far side (a corner, a frame, a rail) or within its half-width (a seam)",
+   "reachPx": 21.2,
+   "by": "the Lead, 29 November 2026, about 14:40 UTC"
+  },
+  "openings": {
+   "pairs": 28,
+   "planned": [],
+   "nearestPerPiece": [
+    {
+     "piece": "console bank",
+     "nearest": "31 px clear of window (31.5 continuous)"
+    },
+    {
+     "piece": "chart table",
+     "nearest": "19.4 px clear of console screen 3 (19.9 continuous)"
+    },
+    {
+     "piece": "chair, left",
+     "nearest": "22 px clear of console screen 1 (22.1 continuous)"
+    },
+    {
+     "piece": "chair, right",
+     "nearest": "22 px clear of console screen 4 (22.1 continuous)"
+    },
+    {
+     "piece": "food capsule",
+     "nearest": "16 px clear of console screen 4 (16 continuous)"
+    }
+   ]
+  },
+  "edges": {
+   "count": 25,
+   "crossings": 19,
+   "each": [
+    {
+     "edge": "back wall foot",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back left corner",
+     "kind": "corner",
+     "crossings": [
+      "console bank at 78.3 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "back right corner",
+     "kind": "corner",
+     "crossings": [
+      "food capsule at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "left wall foot",
+     "kind": "corner",
+     "crossings": [
+      "console bank at 62.7 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "left wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "right wall foot",
+     "kind": "corner",
+     "crossings": [
+      "console bank at 62.7 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "right wall top",
+     "kind": "corner",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "back wall skirting top",
+     "kind": "foot",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "left wall skirting top",
+     "kind": "foot",
+     "crossings": [
+      "console bank at 63.9 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "right wall skirting top",
+     "kind": "foot",
+     "crossings": [
+      "console bank at 63.9 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "back wall dark band top",
+     "kind": "foot",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "left wall dark band top",
+     "kind": "foot",
+     "crossings": [
+      "console bank at 68.2 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "right wall dark band top",
+     "kind": "foot",
+     "crossings": [
+      "console bank at 68.2 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 20
+    },
+    {
+     "edge": "floor seam at x -3 m",
+     "kind": "seam",
+     "crossings": [
+      "console bank at 62 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "floor seam at x -1 m",
+     "kind": "seam",
+     "crossings": [
+      "chart table at 78.4 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "floor seam at x 0 m",
+     "kind": "seam",
+     "crossings": [
+      "chart table at 84.6 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 18
+    },
+    {
+     "edge": "floor seam at x 1 m",
+     "kind": "seam",
+     "crossings": [
+      "chart table at 78.4 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "floor seam at x 3 m",
+     "kind": "seam",
+     "crossings": [
+      "console bank at 62 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 19
+    },
+    {
+     "edge": "floor seam at z 2 m",
+     "kind": "seam",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "floor seam at z 4 m",
+     "kind": "seam",
+     "crossings": [
+      "chair, right at 90 deg",
+      "chair, right at 90 deg",
+      "chart table at 76.9 deg",
+      "chart table at 76.9 deg",
+      "chair, left at 90 deg",
+      "chair, left at 90 deg"
+     ],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "window frame, foot",
+     "kind": "frame",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "window frame, right side",
+     "kind": "frame",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 21
+    },
+    {
+     "edge": "window frame, top",
+     "kind": "frame",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": null
+    },
+    {
+     "edge": "window frame, left side",
+     "kind": "frame",
+     "crossings": [],
+     "nearestAwayFromCrossingsPx": 21
+    }
+   ]
+  },
+  "painted": {
+   "file": "edges-fc-painted.json",
+   "on": "FC-2c's traced outlines (ext2c-fc.json)",
+   "passed": false,
+   "decides": true,
+   "failures": [
+    "right wall foot: runs alongside the outline, hidden behind the piece (chair, right) at [870.3, 896.1]-[866.3, 894.1], 5.0 px long, clear 3 px",
+    "right wall skirting top: runs alongside the outline, hidden behind the piece (chair, right) at [870.5, 896.3]-[866.5, 894.2], 5.0 px long, clear 3 px",
+    "floor seam at x -1 m: crosses at less than 45 degrees, or runs alongside beyond a crossing (showing) (chair, left, chart table) at [285.2, 1069.0]-[313.7, 1024.3], 53.5 px long, clear -1 px",
+    "floor seam at x 1 m: crosses at less than 45 degrees, or runs alongside beyond a crossing (showing) (chair, right, chart table) at [740.5, 1072.7]-[706.1, 1018.7], 64.5 px long, clear -1 px; crosses chair, right at 38.0 degrees at [728.0, 1053.0]; crosses chair, right at 32.5 degrees at [720.0, 1040.4]",
+    "floor seam at x 3 m: runs alongside the outline, hidden behind the piece (chair, right) at [870.3, 896.3]-[866.3, 894.2], 5.0 px long, clear 3 px"
+   ],
+   "guidePassed": false,
+   "guideFailures": [
+    "back right corner: ; crosses console bank at 0.0 degrees at [838.1, 776.2]",
+    "left wall skirting top: ; crosses chair, left at 31.2 degrees at [148.9, 892.0]",
+    "right wall skirting top: ; crosses chair, right at 43.3 degrees at [875.1, 892.0]; crosses console bank at 26.1 degrees at [871.0, 890.1]",
+    "floor seam at x -1 m: crosses at less than 45 degrees, or runs alongside beyond a crossing (showing) (chair, left, chart table) at [289.3, 1069.8]-[318.0, 1024.1], 54.5 px long, clear -2 px; crosses chair, left at 38.6 degrees at [226.1, 1170.9]",
+    "floor seam at x 1 m: crosses at less than 45 degrees, or runs alongside beyond a crossing (showing) (chair, right, chart table) at [736.8, 1073.2]-[703.7, 1020.3], 63.0 px long, clear -2 px; crosses chair, right at 13.0 degrees at [722.3, 1050.1]; crosses chair, right at 13.0 degrees at [722.1, 1049.7]; crosses chair, right at 7.8 degrees at [720.5, 1047.2]; crosses chair, right at 6.4 degrees at [720.0, 1046.3]",
+    "window frame, foot: runs alongside the outline, showing (console bank) at [243.4, 756.1]-[495.8, 756.1], 252.8 px long, clear 13 px; runs alongside the outline, showing (console bank) at [502.3, 756.1]-[780.5, 756.1], 278.8 px long, clear 13 px",
+    "window frame, right side: runs alongside the outline, showing (console bank) at [780.5, 756.1]-[780.5, 755.6], 1.0 px long, clear 14 px",
+    "window frame, left side: runs alongside the outline, showing (console bank) at [243.4, 755.6]-[243.4, 756.1], 1.0 px long, clear 14 px"
+   ],
+   "rule": "the long edges are read again as step 1's picture paints them (each line's ink centre and half-width; the gap from the ink's edge), and the test runs against both; where they differ, the painted ones decide (the Lead, 29 November 2026, about 16:31 UTC)",
+   "note": "every painted failure is one of version 5's three recorded departures (the chair backs with the hidden runs behind the right one, the left seat, the right seat); the window frame's sides are fitted from version 5 and meet the foot and top at their painted outer inks"
+  },
+  "onFC3c": {
+   "file": "ext3c-fc.json",
+   "on": "FC-3c's traced outlines (composite-FC3c.json)",
+   "passed": true,
+   "lensAgainstTheConsoleTop": {
+    "flat": {
+     "continuousPx": 9.64,
+     "lensPoint": [
+      833.72,
+      784.5
+     ],
+     "edgePoint": [
+      838.17,
+      775.95
+     ]
+    },
+    "slopedCorner": {
+     "continuousPx": 6.61,
+     "lensPoint": [
+      844.0,
+      793.22
+     ],
+     "edgePoint": [
+      849.95,
+      790.35
+     ]
+    },
+    "leadMeasurePx": 5.8,
+    "needPx": 10,
+    "passes": false,
+    "departure": "the lens as painted (the Lead, about 19:11 UTC: option (i)): it sits inside the face's own frame, as a lens set high on a panel would; moving it would put its edge on the face's left ink and 1 px above the plate"
+   },
+   "screen4": {
+    "plate": {
+     "leadMeasurePx": 16.5,
+     "continuousPx": 16.8,
+     "passes": true
+    },
+    "lens": {
+     "leadMeasurePx": 19.9,
+     "continuousPx": 20.3,
+     "passes": true
+    }
+   },
+   "inside": {
+    "hatchInThePlatePx": 0,
+    "hatchRule": "a hatch pixel lies in the plate where its centre's signed distance to the plate's outline is 0 or more (the composite paints it wholly from the raw); row 829's centres lie on the cut (0)",
+    "lensInTheConsolePx": 0,
+    "plateInTheConsolePx": 0,
+    "lensToConsoleOutlinePx": 6.61,
+    "plateToConsoleOutlinePx": 1.05,
+    "lensToPlatePx": 4.2
+   },
+   "paintedLines": "no new run: the lens and the plate lie inside the console's traced outline, so the pieces' union is FC-2c's and ext2c-fc.json stands",
+   "nearestOther": {
+    "part": "plate",
+    "against": "chair, right",
+    "continuousPx": 62.4
+   },
+   "note": "the plate and the lens 15 px or more from every opening and from the table and chairs (screen 4 the nearest); the lens's gaps to the console's top edge stand as a departure"
+  }
+ },
+ "settings": {
+  "size": "1024x1536",
+  "n": 1
+ },
+ "cost": {
+  "picturesAtMost": 6,
+  "estimate": "about $0.35 at most",
+  "capForTheFour": "under $5",
+  "spentSoFar": "about $0.69 for the four rooms by FC-3, 12 pictures (the image builder's running estimate, in FC-3's record)",
+  "spentPill": "about $0.69"
+ },
+ "rulesPainted": [
+  "From FP version 4 (the Lead, 29 November 2026, about 16:31 UTC): once step 1's picture is accepted, step 2's extended test runs against step 1's painted lines as well as the guide's: the seams, the corners, the foot lines, the frames and the rails, each line read on the picture (fitedgesF.py: its ink's centre and half-width). Where they differ, the painted ones decide.",
+  "The reach counts the ink's half-width (the Lead, about 16:53 UTC): every gap is measured from a line's ink edge, and a near point must lie within (15 + the half-width) / sin 45 degrees of a crossing, along the line, so a line drawn thicker never fails where its hairline would pass.",
+  "A hidden stretch counts only where it lies within about 3 px of the outline (the Lead, about 17:05 UTC): there the line's ink and the outline's would touch; deeper behind a piece nothing of the line shows, so it does not count."
+ ],
+ "v5": {
+  "status": "Version 5 \u00b7 FC-2c pinned, the capsule built into the console's right end cap \u00b7 for the Lead's review, then step 3's go",
+  "calls": [
+   {
+    "at": "16:19 UTC",
+    "call": "Sheet FC version 4 accepted (1795969069-248a, manifest 8a2ca2a1\u2026), and the go for step 2."
+   },
+   {
+    "at": "16:22 UTC",
+    "call": "FC-2's raw (ad336672\u2026) accepted, its kept picture not used: FC-2c, made the way FH-2c and FJ-2c were, with the openings fitted to the painting and FC-2c pinned as step 3's start."
+   },
+   {
+    "at": "16:48 UTC",
+    "call": "(a) with limits: trace FC-2c as painted; the chair backs' shallow crossings as a departure; the seats, the drum and the console's top measured first."
+   },
+   {
+    "at": "17:05 UTC",
+    "call": "The seats: a code move first, a departure if a move makes a new failure; the drum, the console's top (15 px) and the feet pass; a hidden stretch counts within about 3 px of an outline."
+   },
+   {
+    "at": "17:21 UTC",
+    "call": "FC-2c looks right; step 3 as a narrower capsule on the flat top (superseded at 17:47)."
+   },
+   {
+    "at": "17:47 UTC",
+    "call": "(i): the capsule built into the console's right end cap, a closed paper-white hatch with the lens above it, 15+ px from screen 4, inside the console's outline; the hatch an opening; the step-3 mask the panel traced on FC-2c; s3 rewritten; the departure and the owner-page line."
+   },
+   {
+    "at": "18:01 UTC",
+    "call": "The contact shadows: the raw's whole cast shadows where the 40 px band boxes them, as for FP-2c; compared on FC-2c and used there."
+   }
+  ],
+  "what": "Version 5 records the Lead's calls on version 4 and FC-2's raw, and adds FC-2c (step 2's picture: the raw's four pieces composited on FC-1 version 3 in code), the maps traced on it, the openings fitted to the painting, the lift and colour checks on it, the painted-lines test with its rules, and step 3 moved into the console's right end cap, traced on FC-2c, which step 3 now starts from, pinned. Steps 1 and 2 are unchanged.",
+  "fc2c": {
+   "output": {
+    "file": "fc-2c.png",
+    "sha256": "37508eb01f007fc40f958216bc0007f1e7fb061a8f02adc4d2ae7e2bdf060a02",
+    "pixelsSha256": "4b3cf0dc76458433fcab250db1c84c7fe4c39a8928eed4b68dba51113061f69a",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "inputs": {
+    "FC-1 v3": {
+     "file": "img/FC-1v3.png",
+     "sha256": "325af387dcd4d535aa66f5f976dfff1e7d06ad727c7774336337ffd56e658d4b"
+    },
+    "FC-2 raw": {
+     "file": "img/FC-2-raw.png",
+     "sha256": "ad3366725f45359bb285557a28cfb70a1bafc8cafe14633828e04ac75990aa58"
+    },
+    "FC-2 kept": {
+     "file": "img/FC-2.png",
+     "sha256": "4ab3f839da60bce5afe2090b36cd318febcc793a6da0d7f5737fda18c6579f9e"
+    }
+   },
+   "changedAgainstFC1": {
+    "pixels": 278767,
+    "insideTheOutlines": 231458,
+    "shadowsOnly": 47309
+   },
+   "unchangedOutsideTheOutlines": {
+    "pixels": 1294073,
+    "of": 1341382
+   },
+   "feather": "1 px outside each outline: alpha = clip(1 + signed distance, 0, 1)",
+   "shadows": {
+    "how": "the raw's whole cast shadows (the Lead's call, 29 November, about 18:01 UTC, as FP-2c): FC-1 version 3 times the raw's shading (luma ratio raw / FC-1, 7 x 7 means, 5 x 5 closing) where the raw's floor is darker than FC-1's (ratio under 0.95), only in the parts that touch a piece (within 6 px); at least 0.4, easing in over the ratio's last 0.1; on the floor only, nowhere on the walls. No piece moves: the shadows fall where the raw paints them, toward the camera from the three lamps at the back",
+    "whyNotTheBand": "the 40 px band used before (in full to 28 px, easing to none at 40 px) cut the table's and chairs' cast shadows into boxes; compared side by side, as the Lead asked",
+    "shadedPx": 47309,
+    "onTheFloorPx": 47309,
+    "offTheFloorPx": 0
+   },
+   "maskOutsideOutlines": {
+    "what": "step 2's PLACE mask (img/fc-place.png, the mask the edit used) outside the traced outlines and their feather: where the kept picture cut the pieces",
+    "px": 16404,
+    "keptCarriesTheRawPx": 14135,
+    "fc2cIsFC1ShadedPx": 16404,
+    "pass": true
+   },
+   "outerInkCheck": {
+    "console bank": {
+     "medianPx": 0.02,
+     "p90Px": 0.31,
+     "maxPx": 3.3,
+     "pass": true
+    },
+    "chart table": {
+     "medianPx": 0.01,
+     "p90Px": 0.15,
+     "maxPx": 3.73,
+     "pass": true
+    },
+    "chair, left": {
+     "medianPx": 0.01,
+     "p90Px": 0.27,
+     "maxPx": 4.41,
+     "pass": true
+    },
+    "chair, right": {
+     "medianPx": 0.01,
+     "p90Px": 0.43,
+     "maxPx": 4.49,
+     "pass": true
+    }
+   },
+   "outlines": {
+    "console bank": {
+     "box": [
+      151.15,
+      769.05,
+      872.69,
+      916.0
+     ],
+     "anchors": 18
+    },
+    "chart table": {
+     "box": [
+      268.49,
+      887.02,
+      747.18,
+      1178.06
+     ],
+     "anchors": 50
+    },
+    "chair, left": {
+     "box": [
+      107.62,
+      889.06,
+      294.6,
+      1173.26
+     ],
+     "anchors": 34
+    },
+    "chair, right": {
+     "box": [
+      719.9,
+      889.13,
+      911.8,
+      1173.43
+     ],
+     "anchors": 37
+    }
+   }
+  },
+  "maps": {
+   "place": {
+    "px": 231702,
+    "share": 0.1473
+   },
+   "pieces": {
+    "console bank": 93026,
+    "chart table": 88344,
+    "chair, left": 25167,
+    "chair, right": 25165
+   },
+   "overlapNearerOwns": {
+    "console bank/chart table": 9420,
+    "console bank/chair, left": 973,
+    "console bank/chair, right": 1070,
+    "chart table/chair, left": 0,
+    "chart table/chair, right": 0
+   }
+  },
+  "lift": {
+   "start": "FC-1 version 3",
+   "kept": "FC-2c",
+   "pieces": {
+    "chair, left": {
+     "px": 25013,
+     "shareOfItsOutline": 0.9939
+    },
+    "console bank": {
+     "px": 92766,
+     "shareOfItsOutline": 0.9972
+    },
+    "chart table": {
+     "px": 88280,
+     "shareOfItsOutline": 0.9993
+    },
+    "chair, right": {
+     "px": 25007,
+     "shareOfItsOutline": 0.9937
+    }
+   },
+   "missing": [],
+   "rebuildMeanAbsDiff": 1.1599
+  },
+  "openings": [
+   {
+    "name": "window",
+    "kind": "window",
+    "fitted": true,
+    "boxes": [
+     [
+      249,
+      576,
+      417,
+      744
+     ],
+     [
+      430,
+      576,
+      594,
+      745
+     ],
+     [
+      607,
+      576,
+      773,
+      745
+     ]
+    ],
+    "lightness": {
+     "p95L": 0.067,
+     "medianL": 0.0,
+     "erodedPx": 71561,
+     "flatBlack": true
+    },
+    "note": null
+   },
+   {
+    "name": "console screen 1",
+    "kind": "screen",
+    "fitted": true,
+    "boxes": [
+     [
+      214,
+      789,
+      310,
+      833
+     ]
+    ],
+    "lightness": {
+     "p95L": 0.208,
+     "medianL": 0.179,
+     "erodedPx": 2468,
+     "flatBlack": false
+    },
+    "note": null
+   },
+   {
+    "name": "console screen 2",
+    "kind": "screen",
+    "fitted": true,
+    "boxes": [
+     [
+      324,
+      789,
+      422,
+      833
+     ]
+    ],
+    "lightness": {
+     "p95L": 0.217,
+     "medianL": 0.185,
+     "erodedPx": 2590,
+     "flatBlack": false
+    },
+    "note": null
+   },
+   {
+    "name": "console screen 3",
+    "kind": "screen",
+    "fitted": true,
+    "boxes": [
+     [
+      601,
+      789,
+      700,
+      833
+     ]
+    ],
+    "lightness": {
+     "p95L": 0.211,
+     "medianL": 0.184,
+     "erodedPx": 2603,
+     "flatBlack": false
+    },
+    "note": null
+   },
+   {
+    "name": "console screen 4",
+    "kind": "screen",
+    "fitted": true,
+    "boxes": [
+     [
+      713,
+      789,
+      810,
+      833
+     ]
+    ],
+    "lightness": {
+     "p95L": 0.201,
+     "medianL": 0.178,
+     "erodedPx": 2461,
+     "flatBlack": false
+    },
+    "note": null
+   },
+   {
+    "name": "console keys",
+    "kind": "lamp",
+    "fitted": true,
+    "boxes": [
+     [
+      457,
+      792,
+      475,
+      809
+     ],
+     [
+      480,
+      792,
+      498,
+      809
+     ],
+     [
+      503,
+      792,
+      521,
+      809
+     ],
+     [
+      525,
+      792,
+      543,
+      809
+     ],
+     [
+      548,
+      792,
+      566,
+      809
+     ],
+     [
+      456,
+      813,
+      475,
+      830
+     ],
+     [
+      479,
+      813,
+      498,
+      830
+     ],
+     [
+      503,
+      813,
+      521,
+      830
+     ],
+     [
+      525,
+      813,
+      544,
+      830
+     ],
+     [
+      549,
+      813,
+      568,
+      830
+     ]
+    ],
+    "lightness": {
+     "p95L": 0.449,
+     "medianL": 0.424,
+     "erodedPx": 277,
+     "flatBlack": false
+    },
+    "note": null
+   },
+   {
+    "name": "food capsule",
+    "kind": "capsule",
+    "fitted": false,
+    "boxes": null,
+    "lightness": null,
+    "note": "step 3 paints it: openings-fc.json's polygon (from version 5 the hatch traced on FC-2c, endcap-fc.json), refitted after step 3"
+   }
+  ],
+  "colours2": {
+   "picture": "FC-2c",
+   "map": "img/fc-regions-fitted.png",
+   "pass": false,
+   "result": {
+    "walls and floor in the base": false,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "openings": {
+    "pixels": 71340,
+    "p95L": 0.067,
+    "medianL": 0.0
+   },
+   "wallsAndFloor": {
+    "inBase": 0.598,
+    "grey": 0.0051,
+    "foreignTotal": 0.0027,
+    "medianL": 0.491,
+    "medianHueOfReadable": 68.7
+   },
+   "strayShare": 0.00138,
+   "onVersion4Map": {
+    "pass": false,
+    "inBase": 0.5986,
+    "openings": {
+     "pixels": 72822,
+     "p95L": 0.067,
+     "medianL": 0.0
+    }
+   },
+   "fc1OnTheSameMap": {
+    "pass": false,
+    "inBase": 0.5966,
+    "floorInBase": 0.5641
+   },
+   "fc1OnStep1Map": {
+    "pass": true,
+    "inBase": 0.6884
+   },
+   "note": "one gate over, for the Lead: walls and floor in the base. FC-1 version 3 itself scores under 60 % on the fitted map, which gives the guide's furniture places back to the floor, where FC-1 version 3 paints the lamps' pale pools; FC-2c scores a little higher than FC-1 version 3 there. Every other gate passes.",
+   "accepted": "the Lead, 29 November, about 18:30 UTC, with a note: the fitted map counts the floor under the guide's furniture places, where FC-1 version 3 paints the lamps' pale pools, and FC-1 version 3 alone scores 59.7 % on the same map"
+  },
+  "step3": {
+   "face": {
+    "polygon": [
+     [
+      819.86,
+      789.5
+     ],
+     [
+      847.64,
+      789.5
+     ],
+     [
+      865.05,
+      828.5
+     ],
+     [
+      830.23,
+      828.5
+     ]
+    ],
+    "px": 1217,
+    "box": [
+     820,
+     789,
+     864,
+     827
+    ],
+    "what": "step 3's mask: the end cap's angled face inside its own inks (1.5 px in from each ink's centre)"
+   },
+   "hatch": {
+    "polygon": [
+     [
+      825.5,
+      797.0
+     ],
+     [
+      848.49,
+      797.0
+     ],
+     [
+      860.99,
+      825.0
+     ],
+     [
+      832.95,
+      825.0
+     ]
+    ],
+    "px": 715,
+    "box": [
+     826,
+     797,
+     860,
+     824
+    ],
+    "what": "the capsule's opening: the closed hatch, code draws its states over it; refitted to the painting after step 3"
+   },
+   "lens": {
+    "centre": [
+     836.56,
+     792.8
+    ],
+    "radiusPx": 2.2
+   },
+   "handle": [
+    [
+     844.16,
+     822.0
+    ],
+    [
+     854.82,
+     822.0
+    ]
+   ],
+   "inks": {
+    "left": {
+     "k": 0.2659,
+     "b": 608.43,
+     "rows": 38,
+     "residualMaxPx": 0.49,
+     "what": "the end cap's left ink, x = k y + b (ink centres)"
+    },
+    "outer": {
+     "k": 0.4464,
+     "b": 496.71,
+     "rows": 39,
+     "residualMaxPx": 0.59,
+     "what": "the end cap's outer ink, x = k y + b (ink centres); the console's traced outline lies 1 px outside it"
+    },
+    "bands": {
+     "top": "rows 785-789 (the face starts at 789.5)",
+     "bottom": "rows 829-830 (the face ends at 828.5)"
+    }
+   },
+   "tests": {
+    "hatchInsideTheFacePx": 2,
+    "faceInsideTheConsolePx": 2,
+    "windowClearOfTheMaskPx": 67.2,
+    "hatchClearOf": {
+     "window": 77.1,
+     "console screen 1": 516.0,
+     "console screen 2": 404.0,
+     "console screen 3": 128.6,
+     "console screen 4": 21.6,
+     "console keys": 259.1,
+     "chart table": 140.1,
+     "chair, left": 574.7,
+     "chair, right": 67.5
+    },
+    "rule": "the hatch 15 px or more (the Lead's measure) from every other opening (the screens fitted to FC-2c, the keys, the window) and from the table and chairs; inside the face by 2 px or more; the face inside the console's traced outline; the window 15 px or more from the mask",
+    "passed": true
+   },
+   "maskedShare": 0.0008,
+   "rawMaskAlpha": "f7fccc5656132788a9f79d30ff18373b72be6c1948e1732cea7a05093624f45d",
+   "prompt": {
+    "sentence": "It is built into the console bank's sloped right end, set into the end's angled face within its own frame, in the console's own colours",
+    "was": "It stands at the very right end of the console bank, right of the window's frame: a narrow upright steel housing about 0.3 m wide, 0.5 m tall and 0.3 m deep, on a short foot, in the console's own colours",
+    "sha256": "2916aec6b1f7c2f1cf759cccfb0fec9d4c74a9a5702c343f862d4f1b253a796d",
+    "chars": 3038
+   },
+   "guide": "img/fc-guide-s3.png: FC-2c with the face drawn flat inside the mask, in the console's gold (#C4950F), the hatch paper-white (#F4EBDD) with a deep outline (#40300A), the lens and the handle deep; only its pixels inside the mask reach the edit",
+   "colourAllowance": "unchanged: colour-check-f1.py's capsule hue band for FC, as version 4"
+  },
+  "ownerLine": "The food capsule is built into the right end of the console: a standing unit there would have covered the corner of the window.",
+  "motion": "the hatch's polygon goes to the Motion builder once it is fitted to step 3's painting: the capsule's states go there",
+  "images": {
+   "zooms": [
+    "img/check/seat-left.png",
+    "img/check/seat-right.png",
+    "img/check/foot-left.png",
+    "img/check/foot-right.png",
+    "img/check/console-top-left.png",
+    "img/check/console-top-right.png",
+    "img/check/corner-left.png",
+    "img/check/corner-right.png",
+    "img/check/back-left.png",
+    "img/check/back-right.png"
+   ],
+   "step3": "img/check/endcap-s3.png",
+   "shadows": "img/check/shadows-fc2c.png",
+   "label": "AI-generated: crops and code composites of AI-generated pictures with code-drawn marks, for checking only, not assets"
+  }
+ },
+ "v6": {
+  "status": "Version 6 \u00b7 FC-3c, step 3 completed in code, with the capsule's hatch fitted on it and its lift \u00b7 for the Lead\u2019s review",
+  "calls": [
+   {
+    "at": "18:30 UTC",
+    "call": "Sheet FC version 5 accepted (1795976892-fabd, manifest 79f40ac4\u2026), and the go for step 3; the colour gate (walls and floor 59.8 % against 60 %) accepted with a note."
+   },
+   {
+    "at": "18:34 UTC",
+    "call": "FC-3's raw (ccded99e\u2026) accepted; FC-3c to be made from it as FJ-3c was: the hatch assembly traced as painted on its outer ink, its foot looked at against FC-2c's end cap first; then the hatch opening refitted to the painted plate, the painted-lines test (the lens against the console's top edge at 10 px, the plate 15 px or more from screen 4), the lift3 outline, the colour note, and the hatch's polygon to the Motion builder."
+   },
+   {
+    "at": "19:11 UTC",
+    "call": "(B): the foot trimmed at the face's bottom ink, the handle with it; (i): the lens as painted, recorded as a departure with the exact figures. Then version 6 with version 5's two page fixes."
+   }
+  ],
+  "what": "Version 6 records the Lead's calls on version 5 and FC-3's raw, and adds FC-3c (step 3's picture: the raw's lens and plate composited on FC-2c in code, the plate cut at the face's bottom ink), the capsule's hatch, lens and frame fitted on it, step 3's lift outline and split traced on it, the lift and colour checks on it, and the tests on its traced outlines. Steps 1 to 3 are unchanged: their guides, masks, maps and prompts are version 5's, byte for byte.",
+  "fc3c": {
+   "output": {
+    "file": "fc-3c.png",
+    "sha256": "3e6b872c051e53f537adb92b86e0680e658afc10e54c1a41caa62d49b5455d9f",
+    "pixelsSha256": "50b232d57f2f5b448838f4398d89069e3b8d524ca724b9b2d9ea8d6b1304dd1f",
+    "size": [
+     1024,
+     1536
+    ]
+   },
+   "inputs": {
+    "FC-3 raw": {
+     "file": "img/FC-3-raw.png",
+     "sha256": "ccded99e4179c8347a6af85e3476c4a4696a44bacc8f8ea884f4f12fe798abad"
+    },
+    "FC-2c": {
+     "pixelsSha256": "4b3cf0dc76458433fcab250db1c84c7fe4c39a8928eed4b68dba51113061f69a",
+     "builtBy": "compositeFC2c.py",
+     "version": 5
+    }
+   },
+   "changedAgainstFC2c": {
+    "pixels": 1215,
+    "insideTheOutlines": 1215,
+    "outsideTheOutlinesAndFeather": 0
+   },
+   "feather": "1 px outside each outline: alpha = clip(1 + signed distance, 0, 1)",
+   "shadow": "none: the hatch is flush, built into the end cap",
+   "colourNote": "colours FC 3 on FC-3c fails one gate, walls and floor in the base (59.8 % against 60 %), as FC-2c does on the same map: the Lead accepted it with a note (29 November, about 18:30 UTC): the fitted map counts the floor under the guide's furniture places, where FC-1 version 3 paints the lamps' pale pools",
+   "outlines": {
+    "lens": {
+     "box": [
+      823.05,
+      784.31,
+      844.23,
+      803.64
+     ],
+     "anchors": 15,
+     "outerInkCheck": {
+      "medianPx": 0.02,
+      "p90Px": 0.23,
+      "maxPx": 0.9,
+      "pass": true
+     },
+     "trace": {
+      "corridorPx": 1.5,
+      "inkWindowPx": [
+       -1.2,
+       1.0
+      ]
+     }
+    },
+    "plate": {
+     "box": [
+      823.27,
+      806.61,
+      866.12,
+      829.5
+     ],
+     "anchors": 20,
+     "outerInkCheck": {
+      "medianPx": 0.13,
+      "p90Px": 1.51,
+      "maxPx": 2.24,
+      "pass": true
+     },
+     "trace": {
+      "corridorPx": 4.0,
+      "inkWindowPx": [
+       -3.0,
+       2.0
+      ]
+     }
+    }
+   },
+   "cut": {
+    "y": 829.5,
+    "what": "the plate's outline cut by a straight line at the top of FC-2c's face bottom ink (row 830): rows 830 and below stay FC-2c, the face's ink and the ledge whole",
+    "boxAsPainted": [
+     823.27,
+     806.61,
+     868.83,
+     843.72
+    ],
+    "pxAsPainted": 1275,
+    "pxKept": 829,
+    "dropped": "the plate's bottom frame and the dark bar along it (the handle), rows 830-844 as painted: the closed hatch has no painted handle"
+   }
+  },
+  "hatch": {
+   "box": [
+    828,
+    810,
+    863,
+    830
+   ],
+   "px": 533,
+   "values": {
+    "px": 533,
+    "p95L": 0.888,
+    "medianL": 0.862,
+    "p5L": 0.824
+   },
+   "lens": {
+    "ellipse": {
+     "centre": [
+      833.62,
+      793.93
+     ],
+     "semiAxes": [
+      8.6,
+      6.29
+     ],
+     "angleDeg": -146.9
+    },
+    "box": [
+     826,
+     787,
+     842,
+     801
+    ]
+   },
+   "frameBox": [
+    823.27,
+    806.61,
+    866.12,
+    829.5
+   ],
+   "handle": "no painted handle: the raw's bar along the plate's foot fell below the cut with the bottom frame (the Lead, about 19:11 UTC: option (B)); the Motion builder's states may draw one",
+   "planned": [
+    825.5,
+    797.0,
+    861.0,
+    825.0
+   ]
+  },
+  "lift3": {
+   "start": "FC-2c",
+   "kept": "FC-3c",
+   "outline": "img/fc-place3-3c.png",
+   "split": "img/fc-split3-3c.png",
+   "place3": {
+    "px": 1438,
+    "share": 0.0009,
+    "what": "the composite's alpha above 0 (inside the lens's and the plate's traced outlines and their 1 px feather), joined by the end cap's face (step 3's mask)",
+    "facePx": 1217,
+    "outlinesPx": 221
+   },
+   "pieces": {
+    "food capsule": {
+     "px": 1232,
+     "shareOfItsOutline": 0.8567
+    }
+   },
+   "missing": [],
+   "rebuildMeanAbsDiff": 0.0019,
+   "order": "the capsule's layer goes above the console's: the console's step-2 layer is FC-2c's end cap, without the hatch"
+  },
+  "colours3": {
+   "picture": "FC-3c",
+   "map": "img/fc-regions-fitted.png",
+   "pass": false,
+   "result": {
+    "walls and floor in the base": false,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "wallsAndFloor": {
+    "inBase": 0.598,
+    "grey": 0.0051,
+    "foreignTotal": 0.0027,
+    "medianL": 0.491
+   },
+   "strayShare": 0.00137,
+   "fc2cOnTheSameMap": {
+    "pass": false,
+    "inBase": 0.598
+   },
+   "note": "one gate over, as on FC-2c: walls and floor in the base, accepted by the Lead with a note (about 18:30 UTC); step 3 changes nothing there"
+  },
+  "tests": {
+   "passed": true,
+   "screen4": {
+    "plate": {
+     "leadMeasurePx": 16.5,
+     "continuousPx": 16.8,
+     "passes": true
+    },
+    "lens": {
+     "leadMeasurePx": 19.9,
+     "continuousPx": 20.3,
+     "passes": true
+    }
+   },
+   "lensAgainstTheConsoleTop": {
+    "flat": {
+     "continuousPx": 9.64,
+     "lensPoint": [
+      833.72,
+      784.5
+     ],
+     "edgePoint": [
+      838.17,
+      775.95
+     ]
+    },
+    "slopedCorner": {
+     "continuousPx": 6.61,
+     "lensPoint": [
+      844.0,
+      793.22
+     ],
+     "edgePoint": [
+      849.95,
+      790.35
+     ]
+    },
+    "leadMeasurePx": 5.8,
+    "needPx": 10
+   },
+   "lensToPlatePx": 4.2
+  },
+  "motion": "the hatch (the paper-white plate's polygon), the lens (its ellipse) and the frame, fitted on FC-3c, go to the Motion builder with sheet FP's fitted openings in one message; the closed state has no painted handle",
+  "pageFixes": [
+   "the page's closing note now says that from version 5 the check images show AI-generated pictures, each labelled so (version 5's page said nothing on it was generated by an image tool)",
+   "the spend now shows the image builder's running estimate (version 5's page showed $0)"
+  ],
+  "images": {
+   "endcap": "img/check/fc3c-endcap.png",
+   "cut": "img/check/fc3c-cut.png",
+   "lens": "img/check/fc3c-lens.png",
+   "label": "AI-generated: crops and code composites of AI-generated pictures with code-drawn marks, for checking only, not assets"
+  }
+ }
+}

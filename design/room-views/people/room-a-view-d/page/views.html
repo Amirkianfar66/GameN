@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Room A Views</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Room A's blue steel: a test page with one live stage, its controls, and the records under it. */
+:root { --bg: #F2F5F9; --panel: #FFFFFF; --sunk: #E6ECF3; --fg: #14202E; --muted: #536173; --line: #D5DEE8; --accent: #2D609E; --accent-soft: #E1EAF5; --warn: #8A4B0F; --warn-soft: #FBEEDD; --ok: #1D6B45; --ok-soft: #E2F3EA; --bad: #A3293A; --bad-soft: #FBE4E7; --f-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --f-head: "Space Grotesk", Inter, system-ui, sans-serif; --f-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E1520; --panel: #16202E; --sunk: #1C2939; --fg: #E6EDF6; --muted: #9AA9BC; --line: #2A3A50; --accent: #8DB6E4; --accent-soft: #1E3250; --warn: #F0B072; --warn-soft: #3A2817; --ok: #6FD39E; --ok-soft: #1C3328; --bad: #F39AA6; --bad-soft: #3B1C22; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0E1520; --panel: #16202E; --sunk: #1C2939; --fg: #E6EDF6; --muted: #9AA9BC; --line: #2A3A50; --accent: #8DB6E4; --accent-soft: #1E3250; --warn: #F0B072; --warn-soft: #3A2817; --ok: #6FD39E; --ok-soft: #1C3328; --bad: #F39AA6; --bad-soft: #3B1C22; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--f-body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: 21px; line-height: 1.2; margin-top: 46px; }
+h3 { font-size: 15.5px; margin-top: 26px; }
+p { margin: 10px 0 0; max-width: 70ch; }
+ul, ol { margin: 10px 0 0; padding-left: 20px; max-width: 74ch; } li + li { margin-top: 7px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.lede { font-size: 17px; color: var(--muted); }
+.status { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 13px; font-weight: 600; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.note { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; max-width: 78ch; }
+.note.ask { border-left-color: var(--warn); }
+.dim { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: 13px; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--sunk); }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { white-space: nowrap; font-family: var(--f-mono); font-size: 12.5px; }
+td .dim { white-space: normal; font: 400 12.5px/1.4 var(--f-body); max-width: 34ch; margin-top: 2px; }
+td.what { min-width: 15ch; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.bad { background: var(--bad-soft); color: var(--bad); } .pill.wait { background: var(--warn-soft); color: var(--warn); }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -2px; margin-right: 5px; }
+/* the live stage */
+.live { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: start; margin-top: 22px; }
+.phone-col { min-width: 0; display: grid; justify-items: center; }
+.controls { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.group { display: grid; gap: 6px; min-width: 0; } .group > .name { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button, .plain { font: 500 14px/1 var(--f-body); padding: 10px 14px; min-height: 44px; min-width: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.seg button:disabled, .plain:disabled { opacity: 0.45; cursor: default; }
+.seg button .n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--sunk); color: var(--fg); font: 700 12px/1 var(--f-body); }
+.seg button[aria-pressed="true"] .n { background: var(--bg); color: var(--accent); }
+.hint { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 62ch; }
+.readout { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; display: grid; gap: 3px; min-height: 72px; align-content: start; font-variant-numeric: tabular-nums; }
+.readout #now { font-weight: 600; } .readout #detail { color: var(--muted); min-height: 1.4em; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 12px; display: grid; gap: 8px; background: var(--panel); }
+.stepper .row1, .stepper .row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.stepper select { font: 500 14px/1 var(--f-body); min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.stepper input[type="range"] { flex: 1 1 140px; min-width: 0; accent-color: var(--accent); min-height: 44px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 44px; } .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.phone-wrap { position: relative; scroll-margin: 8px; }
+.phone { position: relative; transform-origin: top left; background: #0F1117; border-radius: 28px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 10px 30px rgba(10,20,40,.22); }
+.bar { height: 99px; display: grid; place-items: center; color: #5B6273; font: 12px/1 var(--f-body); letter-spacing: 1px; padding-top: 20px; }
+.bar.bot { height: 92px; padding-top: 0; padding-bottom: 24px; }
+.stage { position: relative; overflow: hidden; background: #0F1826; user-select: none; -webkit-user-select: none; }
+#world { position: absolute; inset: 0; isolation: isolate; overflow: hidden; }
+#world img { max-width: none; max-height: none; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: #9AA9BC; background: #0F1826; font-size: 14px; text-align: center; padding: 0 24px; }
+/* over the stage: the room page's own label, controls and tags (the accepted room page's styles, as they are) */
+#overlay { position: absolute; inset: 0; pointer-events: none; --k: 1; }
+#overlay .label { position: absolute; left: 12px; top: 10px; background: #F1B84B; border: 2px solid #10141C; transform: skewX(-9deg) rotate(-1.4deg); font: 800 calc(15px * var(--k))/1 "Arial Narrow", Arial, sans-serif; letter-spacing: 1px; color: #10141C; padding: calc(4px * var(--k)) calc(14px * var(--k)); }
+#overlay .you { position: absolute; right: 8px; top: 12px; background: rgba(12,15,22,.86); color: rgba(244,235,221,.85); font: 600 calc(11px * var(--k))/1.3 var(--f-body); padding: calc(3px * var(--k)) calc(8px * var(--k)); border-radius: calc(10px * var(--k)); white-space: nowrap; }
+#overlay .chip { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); height: 32px; box-sizing: border-box; padding: 0 calc(14px * var(--k)); border-radius: 16px; background: rgba(12,15,22,.86); border: 1px dashed rgba(244,235,221,.4); color: #F4EBDD; font: 600 calc(13px * var(--k))/30px var(--f-body); white-space: nowrap; }
+#overlay .control { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); height: 44px; padding: 0 calc(30px * var(--k)); border-radius: 22px; background: #F4EBDD; color: #10141C; font: 600 calc(15px * var(--k))/44px var(--f-body); white-space: nowrap; }
+#overlay .tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: calc(5px * var(--k)); height: calc(26px * var(--k)); box-sizing: border-box; padding: 0 calc(10px * var(--k)) 0 calc(3px * var(--k)); border-radius: 999px; background: rgba(12,15,22,.86); border: 1.5px solid rgba(244,235,221,.28); color: #F4EBDD; font: 600 calc(13px * var(--k))/1 var(--f-body); white-space: nowrap; }
+#overlay .tag .n { width: calc(20px * var(--k)); height: calc(20px * var(--k)); border-radius: 50%; background: #F4EBDD; color: #10141C; display: grid; place-items: center; font: 800 calc(12px * var(--k))/1 var(--f-body); }
+#overlay .press { position: absolute; box-sizing: border-box; border: 1.5px dashed #00E5FF; opacity: 0.85; }
+/* pictures */
+.shots { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+figure { margin: 0; display: grid; gap: 6px; min-width: 0; align-content: start; }
+figure img { display: block; width: 100%; height: auto; border-radius: 10px; background: #0F1826; border: 1px solid var(--line); }
+figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+figcaption b { color: var(--fg); font-weight: 600; }
+.strip { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; }
+.strip .scroller { overflow-x: auto; } .strip img { display: block; height: auto; border-radius: 8px; max-width: none; }
+.strip p { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 90ch; }
+.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; } .foot p { max-width: 86ch; }
+/* On a narrow screen the stage comes first, without the two stand-in bars, and the visit buttons and the readout lie right under it, so a visit can be started and watched without scrolling. These rules come after the ones they change, so they win. */
+@media (max-width: 860px) { .live { grid-template-columns: minmax(0, 1fr); gap: 14px; } .controls { display: contents; } .phone-col { order: -3; } #play-group { order: -2; } #readout { order: -1; } .bar { display: none; } .phone { border-radius: 14px; } }
+</style>
+<div class="wrap">
+<header>
+<p class="eyebrow">Mothership · Room A · 19 November 2026</p>
+<h1>Room A · views B to E</h1>
+<p class="lede">A local page for the checks. The view comes from the address: <code>?view=D</code>. It is not published.</p>
+<span class="status">Local build · not published</span>
+</header>
+
+<section class="live" aria-label="The stage and its controls">
+<div class="controls">
+  <div class="group"><span class="name" id="g-phone">Phone</span>
+    <div class="seg" data-set="phone" role="group" aria-labelledby="g-phone">
+      <button type="button" data-value="390x844" aria-pressed="true">390 × 844</button>
+      <button type="button" data-value="402x742" aria-pressed="false">402 × 742</button>
+      <button type="button" data-value="430x932" aria-pressed="false">430 × 932</button>
+    </div>
+  </div>
+  <div class="group"><span class="name" id="g-motion">Motion</span>
+    <div class="seg" data-set="motion" role="group" aria-labelledby="g-motion">
+      <button type="button" data-value="live" aria-pressed="true">Live</button>
+      <button type="button" data-value="held" aria-pressed="false">Held</button>
+    </div>
+  </div>
+  <div class="group"><span class="name" id="g-pct">Text size</span>
+    <div class="seg" data-set="pct" role="group" aria-labelledby="g-pct">
+      <button type="button" data-value="100" aria-pressed="true">100%</button>
+      <button type="button" data-value="200" aria-pressed="false">200%</button>
+    </div>
+  </div>
+  <div class="group"><span class="name" id="g-unit">The food unit</span>
+    <div class="seg" data-set="unit" role="group" aria-labelledby="g-unit">
+      <button type="button" data-value="stocked" aria-pressed="true">Stocked</button>
+      <button type="button" data-value="empty" aria-pressed="false">Empty</button>
+      <button type="button" data-value="unknown" aria-pressed="false">Not known</button>
+    </div>
+    <p class="hint">The unit is on the left wall. Its light shows the state, and the state decides what a visit is: a whole one, a look into an empty unit, or none at all.</p>
+  </div>
+  <div class="group" id="play-group"><span class="name" id="g-visit">Play a visit</span>
+    <div class="seg" id="visits" role="group" aria-labelledby="g-visit"></div>
+  </div>
+  <div class="readout" id="readout">
+    <span id="now" role="status" aria-live="polite">Drawing the room…</span>
+    <span id="detail"></span>
+  </div>
+  <div class="group"><span class="name" id="g-step">Look at one drawing</span>
+    <div class="stepper" id="step-box" role="group" aria-labelledby="g-step">
+      <div class="row1">
+        <select id="step-who" aria-label="Whose visit"></select>
+        <button type="button" class="plain" id="step-in">Step through</button>
+        <button type="button" class="plain" id="step-out" disabled>Done</button>
+      </div>
+      <div class="row2">
+        <button type="button" class="plain" id="step-prev" aria-label="The drawing before" disabled>◀</button>
+        <input type="range" id="step-at" min="0" max="0" value="0" step="1" aria-label="Which drawing of the visit" disabled>
+        <button type="button" class="plain" id="step-next" aria-label="The next drawing" disabled>▶</button>
+      </div>
+    </div>
+    <p class="hint">For looking only: it stops on any one of a visit’s drawings, twelve to a second, also when Held. In the game, Held shows nobody walking.</p>
+  </div>
+  <label class="check"><input type="checkbox" id="squares"> Show the press areas</label>
+</div>
+<div class="phone-col">
+  <div class="phone-wrap" id="phone-wrap"><div class="phone" id="phone">
+    <div class="bar">APP TOP BAR (FRONTEND’S)</div>
+    <div class="stage" id="stage" data-motion="on"><div id="world"></div><div id="overlay"></div><div class="loading" id="loading">Drawing the room…</div></div>
+    <div class="bar bot">APP TABS (FRONTEND’S)</div>
+  </div></div>
+</div>
+</section>
+
+<p class="dim">(The records are not built into this copy: it is the page’s code alone, for the checks.)</p>
+
+<section aria-labelledby="h-check">
+<h2 id="h-check">Check this view here</h2>
+<p>This steps every drawing of every visit on the phone size chosen above and measures it on your screen: the planted feet, the walks’ ends, the name tags at both text sizes, the half-second guard on a walker’s tag, and what hides a walker.</p>
+<p><button type="button" class="plain" id="checks-run">Run the checks</button></p>
+<div id="checks-out" role="status" aria-live="polite"></div>
+</section>
+
+<footer class="foot">
+<p>The room’s picture is an AI-generated picture from the image session, with the cabinet’s right frame drawn in by code, and the room’s data is the Rooms builder’s. The people, their shadows, the name tags, the food unit’s moving parts and everything else that moves are drawn by code on this page. The label, “You”, the Board chip and the Windows control stand where the room page has them and do nothing here; the two bars are Frontend’s.</p>
+<p>A visit never advances the game. This is a test page only: no picture on it is an asset or a contract, and nothing on it is in the repository.</p>
+</footer>
+</div>
+<script type="module" src="view-app.mjs"></script>
+
+</body></html>

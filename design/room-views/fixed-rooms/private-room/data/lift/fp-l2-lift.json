@@ -1,0 +1,57 @@
+{
+ "view": "FP",
+ "step": 2,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "kept": {
+  "pinnedKept": "FP-2c",
+  "isThePinnedKept": true
+ },
+ "outline": "img/fp-place-2c.png",
+ "split": "img/fp-split-2c.png",
+ "pieces": {
+  "left chair": {
+   "file": "fp-l2-left-chair.png",
+   "sha256": "98ed2bb32c1b5f4b69169e974c51a5b1fd65a792c6c04d1ac3f3fa98787fe5ec",
+   "px": 22045,
+   "x": [
+    240,
+    401
+   ],
+   "y": [
+    820,
+    1116
+   ],
+   "shareOfItsOutline": 0.9881
+  },
+  "round table": {
+   "file": "fp-l2-round-table.png",
+   "sha256": "19e3d8748b169ac1e72ec8cf1e43c2b270d753b2460d4e45ee9d7cdc27b1ab78",
+   "px": 22845,
+   "x": [
+    393,
+    630
+   ],
+   "y": [
+    900,
+    1125
+   ],
+   "shareOfItsOutline": 0.9916
+  },
+  "right chair": {
+   "file": "fp-l2-right-chair.png",
+   "sha256": "8af0dd323cbce76f263da72e0ed63169025a47690aac3b16cf8c7513ad4617a7",
+   "px": 21954,
+   "x": [
+    622,
+    784
+   ],
+   "y": [
+    820,
+    1115
+   ],
+   "shareOfItsOutline": 0.9889
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.8044
+}

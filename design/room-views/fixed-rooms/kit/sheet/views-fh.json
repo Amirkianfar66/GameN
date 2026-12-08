@@ -1,0 +1,4683 @@
+{
+ "views": [
+  {
+   "phone": "402x742",
+   "pct": 100,
+   "viewer": "H1",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 129,
+     "y0": 246.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 265,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 390.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 192.8,
+     "x1": 326.8,
+     "y0": 334.5,
+     "y1": 360.5,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 65.4,
+     "x1": 201.4,
+     "y0": 302.4,
+     "y1": 328.4,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 100,
+   "viewer": "H2",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 319.1,
+     "y1": 345.1,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 273,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 390.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 192.8,
+     "x1": 326.8,
+     "y0": 334.5,
+     "y1": 360.5,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 65.4,
+     "x1": 201.4,
+     "y0": 246.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 100,
+   "viewer": "H3",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 319.1,
+     "y1": 345.1,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 265,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 390.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 192.8,
+     "x1": 326.8,
+     "y0": 334.5,
+     "y1": 360.5,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 70.9,
+     "x1": 195.9,
+     "y0": 246.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 100,
+   "viewer": "H4",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 319.1,
+     "y1": 345.1,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 265,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 390.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 197.3,
+     "x1": 322.3,
+     "y0": 334.5,
+     "y1": 360.5,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 65.4,
+     "x1": 201.4,
+     "y0": 246.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 200,
+   "viewer": "H1",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 255,
+     "y0": 112.8,
+     "y1": 164.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 132,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 416.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 130,
+     "x1": 398,
+     "y0": 220.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 276,
+     "y0": 166.8,
+     "y1": 218.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 200,
+   "viewer": "H2",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 220.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 147,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 416.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 130,
+     "x1": 398,
+     "y0": 166.8,
+     "y1": 218.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 276,
+     "y0": 112.8,
+     "y1": 164.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 200,
+   "viewer": "H3",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 220.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 132,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 416.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 130,
+     "x1": 398,
+     "y0": 166.8,
+     "y1": 218.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 7.9,
+     "x1": 258.9,
+     "y0": 112.8,
+     "y1": 164.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "402x742",
+   "pct": 200,
+   "viewer": "H4",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      346,
+      346,
+      166
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      349,
+      14,
+      300,
+      212
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      122,
+      258,
+      273,
+      256
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      257,
+      124,
+      300,
+      230
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 220.8,
+     "y1": 272.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 132,
+     "x1": 398,
+     "y0": 364.2,
+     "y1": 416.2,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 141.2,
+     "x1": 392.2,
+     "y0": 112.8,
+     "y1": 164.8,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 276,
+     "y0": 166.8,
+     "y1": 218.8,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.3,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.7
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.7,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.4,
+      842.2
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      324,
+      337,
+      125
+     ],
+     "press": 45.4,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      336,
+      13,
+      294,
+      134
+     ],
+     "press": 45.2,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      122,
+      250,
+      273,
+      214
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      246,
+      126,
+      295,
+      209
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "viewer": "H1",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 129,
+     "y0": 297.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 253,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 438.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 185.1,
+     "x1": 319.1,
+     "y0": 383.8,
+     "y1": 409.8,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 61.4,
+     "x1": 197.4,
+     "y0": 352.4,
+     "y1": 378.4,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "viewer": "H2",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 368,
+     "y1": 394,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 261,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 438.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 185.1,
+     "x1": 319.1,
+     "y0": 383.8,
+     "y1": 409.8,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 61.4,
+     "x1": 197.4,
+     "y0": 297.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "viewer": "H3",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 368,
+     "y1": 394,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 253,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 438.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 185.1,
+     "x1": 319.1,
+     "y0": 383.8,
+     "y1": 409.8,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 66.9,
+     "x1": 191.9,
+     "y0": 297.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 100,
+   "viewer": "H4",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 368,
+     "y1": 394,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 253,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 438.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 189.6,
+     "x1": 314.6,
+     "y0": 383.8,
+     "y1": 409.8,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 61.4,
+     "x1": 197.4,
+     "y0": 297.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "viewer": "H1",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 255,
+     "y0": 163.9,
+     "y1": 215.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 120,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 464.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 118,
+     "x1": 386,
+     "y0": 271.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 276,
+     "y0": 217.9,
+     "y1": 269.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "viewer": "H2",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 271.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 135,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 464.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 118,
+     "x1": 386,
+     "y0": 217.9,
+     "y1": 269.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 276,
+     "y0": 163.9,
+     "y1": 215.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "viewer": "H3",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 271.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 120,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 464.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 118,
+     "x1": 386,
+     "y0": 217.9,
+     "y1": 269.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 255,
+     "y0": 163.9,
+     "y1": 215.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "390x844",
+   "pct": 200,
+   "viewer": "H4",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      16,
+      336,
+      395,
+      220
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      339,
+      13,
+      350,
+      265
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      119,
+      251,
+      325,
+      308
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      250,
+      121,
+      350,
+      283
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 271.9,
+     "y1": 323.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 120,
+     "x1": 386,
+     "y0": 412.6,
+     "y1": 464.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 133.2,
+     "x1": 384.2,
+     "y0": 163.9,
+     "y1": 215.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 4,
+     "x1": 276,
+     "y0": 217.9,
+     "y1": 269.9,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.4,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.7
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.5,
+      861.8
+     ],
+     "headR": 51.8,
+     "anchor": [
+      865,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.6,
+      786.2
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.6,
+      873.4
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.3,
+      842.3
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637.1,
+      884.8
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      17,
+      314,
+      387,
+      180
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      326,
+      13,
+      344,
+      189
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      118,
+      242,
+      324,
+      267
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      239,
+      122,
+      346,
+      262
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "viewer": "H1",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 129,
+     "y0": 489.4,
+     "y1": 515.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 293,
+     "x1": 426,
+     "y0": 465.5,
+     "y1": 491.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 210.9,
+     "x1": 344.9,
+     "y0": 433.3,
+     "y1": 459.3,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 74.3,
+     "x1": 210.3,
+     "y0": 427.6,
+     "y1": 453.6,
+     "at": "the feet, nudged 1 px",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet, nudged 1 px",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "viewer": "H2",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 489.4,
+     "y1": 515.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 301,
+     "x1": 426,
+     "y0": 465.5,
+     "y1": 491.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 210.9,
+     "x1": 344.9,
+     "y0": 433.3,
+     "y1": 459.3,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 74.3,
+     "x1": 210.3,
+     "y0": 427.6,
+     "y1": 453.6,
+     "at": "the feet, nudged 1 px",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet, nudged 1 px",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "viewer": "H3",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 489.4,
+     "y1": 515.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 293,
+     "x1": 426,
+     "y0": 465.5,
+     "y1": 491.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 210.9,
+     "x1": 344.9,
+     "y0": 433.3,
+     "y1": 459.3,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 80.8,
+     "x1": 205.8,
+     "y0": 427.6,
+     "y1": 453.6,
+     "at": "the feet",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 100,
+   "viewer": "H4",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 133,
+     "y0": 489.4,
+     "y1": 515.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 293,
+     "x1": 426,
+     "y0": 465.5,
+     "y1": 491.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 215.4,
+     "x1": 340.4,
+     "y0": 433.3,
+     "y1": 459.3,
+     "at": "the feet",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 75.3,
+     "x1": 211.3,
+     "y0": 427.6,
+     "y1": 453.6,
+     "at": "the feet",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the feet",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "viewer": "H1",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 255,
+     "y0": 392.9,
+     "y1": 444.9,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 160,
+     "x1": 426,
+     "y0": 465.5,
+     "y1": 517.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 151.3,
+     "x1": 419.3,
+     "y0": 315.6,
+     "y1": 367.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 6.7,
+     "x1": 278.7,
+     "y0": 261.6,
+     "y1": 313.6,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "viewer": "H2",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 489.4,
+     "y1": 541.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 175,
+     "x1": 426,
+     "y0": 207.6,
+     "y1": 259.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 151.3,
+     "x1": 419.3,
+     "y0": 315.6,
+     "y1": 367.6,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 6.7,
+     "x1": 278.7,
+     "y0": 261.6,
+     "y1": 313.6,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "viewer": "H3",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 489.4,
+     "y1": 541.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 160,
+     "x1": 426,
+     "y0": 343.5,
+     "y1": 395.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 151.3,
+     "x1": 419.3,
+     "y0": 289.5,
+     "y1": 341.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 17.2,
+     "x1": 268.2,
+     "y0": 235.5,
+     "y1": 287.5,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  },
+  {
+   "phone": "430x932",
+   "pct": 200,
+   "viewer": "H4",
+   "issues": [],
+   "heads": [
+    {
+     "id": "H1",
+     "inside": true,
+     "margins": [
+      18,
+      370,
+      446,
+      253
+     ]
+    },
+    {
+     "id": "H2",
+     "inside": true,
+     "margins": [
+      373,
+      15,
+      397,
+      303
+     ]
+    },
+    {
+     "id": "H3",
+     "inside": true,
+     "margins": [
+      131,
+      276,
+      368,
+      350
+     ]
+    },
+    {
+     "id": "H4",
+     "inside": true,
+     "margins": [
+      275,
+      133,
+      397,
+      322
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "id": "H1",
+     "x0": 4,
+     "x1": 263,
+     "y0": 489.4,
+     "y1": 541.4,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H2",
+     "x0": 160,
+     "x1": 426,
+     "y0": 343.5,
+     "y1": 395.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H4",
+     "x0": 159.8,
+     "x1": 410.8,
+     "y0": 235.5,
+     "y1": 287.5,
+     "at": "the accepted place",
+     "inside": true
+    },
+    {
+     "id": "H3",
+     "x0": 6.7,
+     "x1": 278.7,
+     "y0": 289.5,
+     "y1": 341.5,
+     "at": "the accepted place",
+     "inside": true
+    }
+   ],
+   "figs": [
+    {
+     "id": "H1",
+     "name": "Mira",
+     "head": [
+      161.5,
+      960.2
+     ],
+     "headR": 52,
+     "anchor": [
+      192.5,
+      1041.6
+     ]
+    },
+    {
+     "id": "H2",
+     "name": "Juno",
+     "head": [
+      868.3,
+      861.6
+     ],
+     "headR": 51.8,
+     "anchor": [
+      864.9,
+      1022.2
+     ]
+    },
+    {
+     "id": "H3",
+     "name": "Orion",
+     "head": [
+      367.5,
+      786.1
+     ],
+     "headR": 28.2,
+     "anchor": [
+      369.5,
+      873.5
+     ]
+    },
+    {
+     "id": "H4",
+     "name": "Nova",
+     "head": [
+      653.5,
+      842.1
+     ],
+     "headR": 27.3,
+     "anchor": [
+      637,
+      884.9
+     ]
+    }
+   ],
+   "per": {
+    "H1": {
+     "whole": true,
+     "margins": [
+      18,
+      346,
+      437,
+      209
+     ],
+     "press": 48.5,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H2": {
+     "whole": true,
+     "margins": [
+      360,
+      14,
+      390,
+      219
+     ],
+     "press": 48.3,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H3": {
+     "whole": true,
+     "margins": [
+      130,
+      267,
+      368,
+      305
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    },
+    "H4": {
+     "whole": true,
+     "margins": [
+      263,
+      135,
+      392,
+      299
+     ],
+     "press": 44,
+     "pressInside": true,
+     "tagAt": "the accepted place",
+     "faceCovered": {}
+    }
+   }
+  }
+ ],
+ "slices": {
+  "402x742": {
+   "x0": 84.75,
+   "x1": 939.25,
+   "y0": 182.39,
+   "k": 2.1256,
+   "y1": 1353.61
+  },
+  "390x844": {
+   "x0": 84.75,
+   "x1": 939.25,
+   "y0": 52.63,
+   "k": 2.191,
+   "y1": 1483.37
+  },
+  "430x932": {
+   "x0": 84.75,
+   "x1": 939.25,
+   "y0": 31.74,
+   "k": 1.9872,
+   "y1": 1504.27
+  }
+ }
+}

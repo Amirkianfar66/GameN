@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>view A look</title>
+<style>body{margin:0;background:#222;} #stage{position:relative;overflow:hidden;contain:layout paint;background:#000} #world{position:absolute;left:0;top:0;width:0;height:0}</style>
+<div id="stage"><div id="world"></div></div>
+<script type="module">
+import {buildView} from '../page/stage-a.mjs';
+import {createDirector} from '../page/director.mjs';
+// For looking at a view: ?phone=390x844
+const phone = new URLSearchParams(location.search).get('phone') ?? '390x844';
+window.lookError = null;
+try {
+  const built = await buildView({view: 'A', phone, stage: document.getElementById('stage'), world: document.getElementById('world')});
+  await built.ready;
+  window.built = built;
+  window.director = createDirector({built, live: () => false, manual: true});
+} catch (error) { window.lookError = String(error && error.stack || error); }
+window.lookReady = true;
+</script>

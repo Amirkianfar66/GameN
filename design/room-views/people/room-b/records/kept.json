@@ -1,0 +1,176 @@
+{
+ "what": "the accepted people module and tag layout against this page's copies, file by file (sha256)",
+ "files": 28,
+ "same": 28,
+ "all": "8ca008546547064102f0ddad23551bb2d935046517a2cf5b5ee2fccee58e9275",
+ "rows": [
+  {
+   "file": "crew-drawing/crew.mjs",
+   "accepted": "108685e795f20100e9fdbba4d03d15a9825487d761a469e6cbf62a2a8697d0c0",
+   "mine": "108685e795f20100e9fdbba4d03d15a9825487d761a469e6cbf62a2a8697d0c0",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/figure.mjs",
+   "accepted": "fcaa9fd62acb2f2a0378c63605ab52450cced0d10591c2ca786af422f6c0f968",
+   "mine": "fcaa9fd62acb2f2a0378c63605ab52450cced0d10591c2ca786af422f6c0f968",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/head.mjs",
+   "accepted": "d4ac83d8782c3e03938b4ea70888491db701c5dfcfde0b994db7fbed92d66290",
+   "mine": "d4ac83d8782c3e03938b4ea70888491db701c5dfcfde0b994db7fbed92d66290",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/atlas.mjs",
+   "accepted": "33e1c9250ab863bfa3cf9cddc40275b296938b4c8fa3c82db8abf68d1943b268",
+   "mine": "33e1c9250ab863bfa3cf9cddc40275b296938b4c8fa3c82db8abf68d1943b268",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/echo.mjs",
+   "accepted": "8f11f3764ce45676f11d5d56bae0ef6d72c081a888245696e1455c799a023a15",
+   "mine": "8f11f3764ce45676f11d5d56bae0ef6d72c081a888245696e1455c799a023a15",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/juno.mjs",
+   "accepted": "4aa9f9600b1413ee8e2d55923be0ccfbe0c94e6624e438ecb435c5a46fe9e0ad",
+   "mine": "4aa9f9600b1413ee8e2d55923be0ccfbe0c94e6624e438ecb435c5a46fe9e0ad",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/lyra.mjs",
+   "accepted": "39e6609847417994edf7c17ce25e46a0d9a349654cb02790e7b7f5a20ffa44d1",
+   "mine": "39e6609847417994edf7c17ce25e46a0d9a349654cb02790e7b7f5a20ffa44d1",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/mira.mjs",
+   "accepted": "8e410ed0422df3a8da91109d7770637680da7e3d2bb53b323c38314a14b8da69",
+   "mine": "8e410ed0422df3a8da91109d7770637680da7e3d2bb53b323c38314a14b8da69",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/nova.mjs",
+   "accepted": "cf3304025eb6243d2aacfaaece05d027c5733569b671b6463e71972c531c43d6",
+   "mine": "cf3304025eb6243d2aacfaaece05d027c5733569b671b6463e71972c531c43d6",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/orion.mjs",
+   "accepted": "7c0a2053f250ba030fe4aac4cb16e7334ec5b14379cc8333f61498d2e4fd25b5",
+   "mine": "7c0a2053f250ba030fe4aac4cb16e7334ec5b14379cc8333f61498d2e4fd25b5",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/rigel.mjs",
+   "accepted": "ec5b2197530c581d8eaa7dbb1152ad795c7118993f6f374108f09f2fcbc5cf5f",
+   "mine": "ec5b2197530c581d8eaa7dbb1152ad795c7118993f6f374108f09f2fcbc5cf5f",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/heads/vega.mjs",
+   "accepted": "99bf51b375c60b857fd71a36433b84e1a4e767da6366752aa08ed1277ed8c4ff",
+   "mine": "99bf51b375c60b857fd71a36433b84e1a4e767da6366752aa08ed1277ed8c4ff",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/ink.mjs",
+   "accepted": "53787159af457c1c4e41cc9ce7567f14b154149fcdbe986b27b6aae3b8f2966e",
+   "mine": "53787159af457c1c4e41cc9ce7567f14b154149fcdbe986b27b6aae3b8f2966e",
+   "same": true
+  },
+  {
+   "file": "crew-drawing/motion.mjs",
+   "accepted": "fe753aa1be111f99e98ef146e0c648d1f9e6b3f9726e312ca38bcc3be040c5fe",
+   "mine": "fe753aa1be111f99e98ef146e0c648d1f9e6b3f9726e312ca38bcc3be040c5fe",
+   "same": true
+  },
+  {
+   "file": "scene-drawing/body.mjs",
+   "accepted": "82762010294c652f13a592a3f6de9117400bc18df414557492bec47b7d84b513",
+   "mine": "82762010294c652f13a592a3f6de9117400bc18df414557492bec47b7d84b513",
+   "same": true
+  },
+  {
+   "file": "scene-drawing/crew.mjs",
+   "accepted": "d2147b981140504d47d2fecfbcf0d2efd5860cfe4929d2e3238173289ac8a093",
+   "mine": "d2147b981140504d47d2fecfbcf0d2efd5860cfe4929d2e3238173289ac8a093",
+   "same": true
+  },
+  {
+   "file": "scene-drawing/parts.mjs",
+   "accepted": "7f14f7a93d5d7b5d9f99f07e6e53c2d0edc562b9e080005c926cf7435b91f742",
+   "mine": "7f14f7a93d5d7b5d9f99f07e6e53c2d0edc562b9e080005c926cf7435b91f742",
+   "same": true
+  },
+  {
+   "file": "scene-drawing/rig.mjs",
+   "accepted": "e73d4815b8d5afb457fad712c97136bb69384176c8e7e6335f89d101f63dad5d",
+   "mine": "e73d4815b8d5afb457fad712c97136bb69384176c8e7e6335f89d101f63dad5d",
+   "same": true
+  },
+  {
+   "file": "room-b-people/draw.mjs",
+   "accepted": "153da42ecd03720a02b9ead89175c3dcd7e66ee48a6126f558e8d16c4f31b390",
+   "mine": "153da42ecd03720a02b9ead89175c3dcd7e66ee48a6126f558e8d16c4f31b390",
+   "same": true
+  },
+  {
+   "file": "room-b-people/ground.mjs",
+   "accepted": "9db07fd5987ac9a13388e98af0b135e65ba7da726d0cc916d79a24307e02b3eb",
+   "mine": "9db07fd5987ac9a13388e98af0b135e65ba7da726d0cc916d79a24307e02b3eb",
+   "same": true
+  },
+  {
+   "file": "room-b-people/heads.mjs",
+   "accepted": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+   "mine": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+   "same": true
+  },
+  {
+   "file": "room-b-people/lib.mjs",
+   "accepted": "8c504195e6f9e9f9749610f3513d5d1f75f7309c031b4d3e3af289d1b22b70aa",
+   "mine": "8c504195e6f9e9f9749610f3513d5d1f75f7309c031b4d3e3af289d1b22b70aa",
+   "same": true
+  },
+  {
+   "file": "room-b-people/lit.mjs",
+   "accepted": "e840eead431a7da3462f1fcfeef803ead96826ec320f44e808723bb4a2448f28",
+   "mine": "e840eead431a7da3462f1fcfeef803ead96826ec320f44e808723bb4a2448f28",
+   "same": true
+  },
+  {
+   "file": "room-b-people/measured.mjs",
+   "accepted": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+   "mine": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+   "same": true
+  },
+  {
+   "file": "room-b-people/mount.mjs",
+   "accepted": "c150d00e1afcf97e48e382893c5ea966147c383e8dfb3fdc07db992929d0eaea",
+   "mine": "c150d00e1afcf97e48e382893c5ea966147c383e8dfb3fdc07db992929d0eaea",
+   "same": true
+  },
+  {
+   "file": "room-b-people/poses.mjs",
+   "accepted": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+   "mine": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+   "same": true
+  },
+  {
+   "file": "room-b-people/turn.mjs",
+   "accepted": "d3443c26f21e2b8ccc15e85ec954cd6b93ad6953582954277e6f542fc8f35172",
+   "mine": "d3443c26f21e2b8ccc15e85ec954cd6b93ad6953582954277e6f542fc8f35172",
+   "same": true
+  },
+  {
+   "file": "tag-layout.mjs",
+   "accepted": "5c4ae200af6c6fce62302ea56a33a27ce57dac5afd3bd2e96d48e9445d706821",
+   "mine": "5c4ae200af6c6fce62302ea56a33a27ce57dac5afd3bd2e96d48e9445d706821",
+   "same": true
+  }
+ ]
+}

@@ -1,0 +1,1602 @@
+{
+ "what": "view E: walkers against the furniture, by the drawn feet",
+ "unitsPerMetre": 139.36,
+ "rows": [
+  {
+   "view": "E",
+   "id": "c8",
+   "who": "Mira",
+   "way": "there",
+   "shown": 0,
+   "offPathM": 0,
+   "nearest": {
+    "metres": null
+   },
+   "nearestListed": {
+    "metres": null
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": []
+  },
+  {
+   "view": "E",
+   "id": "c8",
+   "who": "Mira",
+   "way": "back",
+   "shown": 0,
+   "offPathM": 0,
+   "nearest": {
+    "metres": null
+   },
+   "nearestListed": {
+    "metres": null
+   },
+   "under10cm": 0,
+   "behind": [],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": []
+  },
+  {
+   "view": "E",
+   "id": "c7",
+   "who": "Juno",
+   "way": "there",
+   "shown": 25,
+   "offPathM": 0.18,
+   "nearest": {
+    "piece": "Juno’s stool",
+    "metres": -0.09,
+    "drawing": 0
+   },
+   "nearestListed": {
+    "piece": "Juno’s stool",
+    "metres": -0.09
+   },
+   "under10cm": 3,
+   "behind": [
+    "Juno’s laptop cart"
+   ],
+   "hidingDiffers": 1,
+   "hidingStrips": [
+    {
+     "drawing": 25,
+     "m": 2.74,
+     "piece": "Atlas’s bench",
+     "behindAs": "listed",
+     "widthPx": 2.73,
+     "heightPx": 125.25,
+     "boxWidthPx": 84.78
+    }
+   ],
+   "hidingRuns": [
+    {
+     "piece": "Atlas’s bench",
+     "from": 25,
+     "to": 25,
+     "drawings": 1,
+     "kind": "at an end of what shows",
+     "change": null,
+     "drawnBehind": false
+    }
+   ],
+   "detail": [
+    {
+     "k": 0,
+     "m": 0,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 1,
+     "m": 0.06,
+     "showing": 1,
+     "offPx": [
+      -0.06,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 2,
+     "m": 0.17,
+     "showing": 1,
+     "offPx": [
+      -0.14,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 3,
+     "m": 0.29,
+     "showing": 1,
+     "offPx": [
+      -0.22,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 4,
+     "m": 0.41,
+     "showing": 1,
+     "offPx": [
+      -0.24,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 5,
+     "m": 0.52,
+     "showing": 1,
+     "offPx": [
+      -0.24,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 6,
+     "m": 0.64,
+     "showing": 1,
+     "offPx": [
+      -0.27,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 7,
+     "m": 0.76,
+     "showing": 1,
+     "offPx": [
+      -0.27,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 8,
+     "m": 0.87,
+     "showing": 1,
+     "offPx": [
+      -0.28,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 9,
+     "m": 0.99,
+     "showing": 1,
+     "offPx": [
+      -0.29,
+      -0.01
+     ],
+     "offM": 0
+    },
+    {
+     "k": 10,
+     "m": 1.11,
+     "showing": 1,
+     "offPx": [
+      -0.36,
+      -0.01
+     ],
+     "offM": 0
+    },
+    {
+     "k": 11,
+     "m": 1.22,
+     "showing": 1,
+     "offPx": [
+      -0.55,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 12,
+     "m": 1.34,
+     "showing": 1,
+     "offPx": [
+      -0.63,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 13,
+     "m": 1.46,
+     "showing": 1,
+     "offPx": [
+      -0.9,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 14,
+     "m": 1.57,
+     "showing": 1,
+     "offPx": [
+      -1.43,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 15,
+     "m": 1.69,
+     "showing": 1,
+     "offPx": [
+      -1.9,
+      -0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 16,
+     "m": 1.8,
+     "showing": 1,
+     "offPx": [
+      -2.78,
+      -0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 17,
+     "m": 1.92,
+     "showing": 1,
+     "offPx": [
+      -4.21,
+      -0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 18,
+     "m": 2.04,
+     "showing": 1,
+     "offPx": [
+      -5.37,
+      -0.01
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 19,
+     "m": 2.15,
+     "showing": 1,
+     "offPx": [
+      -7.26,
+      -0.01
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 20,
+     "m": 2.27,
+     "showing": 0.93,
+     "offPx": [
+      -10.07,
+      -0.01
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 21,
+     "m": 2.39,
+     "showing": 0.71,
+     "offPx": [
+      -12.6,
+      -0.02
+     ],
+     "offM": 0.09
+    },
+    {
+     "k": 22,
+     "m": 2.5,
+     "showing": 0.51,
+     "offPx": [
+      -17.14,
+      -0.73
+     ],
+     "offM": 0.12
+    },
+    {
+     "k": 23,
+     "m": 2.62,
+     "showing": 0.33,
+     "offPx": [
+      -22.94,
+      -1.43
+     ],
+     "offM": 0.15
+    },
+    {
+     "k": 24,
+     "m": 2.74,
+     "showing": 0.14,
+     "offPx": [
+      -27.68,
+      -1.33
+     ],
+     "offM": 0.18
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "id": "c7",
+   "who": "Juno",
+   "way": "back",
+   "shown": 25,
+   "offPathM": 0.18,
+   "nearest": {
+    "piece": "Juno’s stool",
+    "metres": -0.09,
+    "drawing": 26
+   },
+   "nearestListed": {
+    "piece": "Juno’s stool",
+    "metres": -0.09
+   },
+   "under10cm": 3,
+   "behind": [
+    "Juno’s laptop cart"
+   ],
+   "hidingDiffers": 1,
+   "hidingStrips": [
+    {
+     "drawing": 3,
+     "m": 0.17,
+     "piece": "Atlas’s bench",
+     "behindAs": "listed",
+     "widthPx": 2.73,
+     "heightPx": 125.25,
+     "boxWidthPx": 84.78
+    }
+   ],
+   "hidingRuns": [
+    {
+     "piece": "Atlas’s bench",
+     "from": 3,
+     "to": 3,
+     "drawings": 1,
+     "kind": "at an end of what shows",
+     "change": null,
+     "drawnBehind": false
+    }
+   ],
+   "detail": [
+    {
+     "k": 2,
+     "m": 0.17,
+     "showing": 0.11,
+     "offPx": [
+      -25.21,
+      1.26
+     ],
+     "offM": 0.18
+    },
+    {
+     "k": 3,
+     "m": 0.29,
+     "showing": 0.29,
+     "offPx": [
+      -19.22,
+      1.27
+     ],
+     "offM": 0.14
+    },
+    {
+     "k": 4,
+     "m": 0.41,
+     "showing": 0.49,
+     "offPx": [
+      -15.5,
+      0.64
+     ],
+     "offM": 0.11
+    },
+    {
+     "k": 5,
+     "m": 0.52,
+     "showing": 0.72,
+     "offPx": [
+      -13.08,
+      -0.02
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 6,
+     "m": 0.64,
+     "showing": 0.92,
+     "offPx": [
+      -9.56,
+      -0.01
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 7,
+     "m": 0.76,
+     "showing": 1,
+     "offPx": [
+      -7.12,
+      -0.01
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 8,
+     "m": 0.87,
+     "showing": 1,
+     "offPx": [
+      -5.57,
+      -0.01
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 9,
+     "m": 0.99,
+     "showing": 1,
+     "offPx": [
+      -3.81,
+      -0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 10,
+     "m": 1.11,
+     "showing": 1,
+     "offPx": [
+      -2.71,
+      -0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 11,
+     "m": 1.22,
+     "showing": 1,
+     "offPx": [
+      -2.11,
+      -0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 12,
+     "m": 1.34,
+     "showing": 1,
+     "offPx": [
+      -1.28,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 13,
+     "m": 1.46,
+     "showing": 1,
+     "offPx": [
+      -0.82,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 14,
+     "m": 1.57,
+     "showing": 1,
+     "offPx": [
+      -0.61,
+      -0.01
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 15,
+     "m": 1.69,
+     "showing": 1,
+     "offPx": [
+      -0.37,
+      -0.01
+     ],
+     "offM": 0
+    },
+    {
+     "k": 16,
+     "m": 1.8,
+     "showing": 1,
+     "offPx": [
+      -0.28,
+      -0.01
+     ],
+     "offM": 0
+    },
+    {
+     "k": 17,
+     "m": 1.92,
+     "showing": 1,
+     "offPx": [
+      -0.28,
+      -0.01
+     ],
+     "offM": 0
+    },
+    {
+     "k": 18,
+     "m": 2.04,
+     "showing": 1,
+     "offPx": [
+      -0.22,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 19,
+     "m": 2.15,
+     "showing": 1,
+     "offPx": [
+      -0.21,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 20,
+     "m": 2.27,
+     "showing": 1,
+     "offPx": [
+      -0.21,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 21,
+     "m": 2.39,
+     "showing": 1,
+     "offPx": [
+      -0.2,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 22,
+     "m": 2.5,
+     "showing": 1,
+     "offPx": [
+      -0.17,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 23,
+     "m": 2.62,
+     "showing": 1,
+     "offPx": [
+      -0.09,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 24,
+     "m": 2.74,
+     "showing": 1,
+     "offPx": [
+      -0.07,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 25,
+     "m": 2.85,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 26,
+     "m": 2.91,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "id": "c3",
+   "who": "Lyra",
+   "way": "there",
+   "shown": 21,
+   "offPathM": 0.19,
+   "nearest": {
+    "piece": "Lyra’s console",
+    "metres": 0.25,
+    "drawing": 0
+   },
+   "nearestListed": {
+    "piece": "Lyra’s console",
+    "metres": 0.25
+   },
+   "under10cm": 0,
+   "behind": [
+    "Lyra’s console"
+   ],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 0,
+     "m": 0,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 1,
+     "m": 0.06,
+     "showing": 1,
+     "offPx": [
+      -0.92,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 2,
+     "m": 0.18,
+     "showing": 1,
+     "offPx": [
+      -2.03,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 3,
+     "m": 0.3,
+     "showing": 1,
+     "offPx": [
+      -3.48,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 4,
+     "m": 0.42,
+     "showing": 1,
+     "offPx": [
+      -4.06,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 5,
+     "m": 0.54,
+     "showing": 1,
+     "offPx": [
+      -4.1,
+      0
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 6,
+     "m": 0.67,
+     "showing": 1,
+     "offPx": [
+      -4.47,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 7,
+     "m": 0.79,
+     "showing": 1,
+     "offPx": [
+      -4.49,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 8,
+     "m": 0.91,
+     "showing": 1,
+     "offPx": [
+      -4.57,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 9,
+     "m": 1.03,
+     "showing": 1,
+     "offPx": [
+      -4.63,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 10,
+     "m": 1.15,
+     "showing": 1,
+     "offPx": [
+      -4.89,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 11,
+     "m": 1.27,
+     "showing": 1,
+     "offPx": [
+      -5.68,
+      0.01
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 12,
+     "m": 1.39,
+     "showing": 1,
+     "offPx": [
+      -6.39,
+      0.02
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 13,
+     "m": 1.51,
+     "showing": 1,
+     "offPx": [
+      -7.74,
+      0.02
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 14,
+     "m": 1.63,
+     "showing": 1,
+     "offPx": [
+      -9.93,
+      0.02
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 15,
+     "m": 1.76,
+     "showing": 1,
+     "offPx": [
+      -11.43,
+      0.02
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 16,
+     "m": 1.88,
+     "showing": 0.92,
+     "offPx": [
+      -13.72,
+      0.02
+     ],
+     "offM": 0.09
+    },
+    {
+     "k": 17,
+     "m": 2,
+     "showing": 0.75,
+     "offPx": [
+      -16.9,
+      0.02
+     ],
+     "offM": 0.11
+    },
+    {
+     "k": 18,
+     "m": 2.12,
+     "showing": 0.59,
+     "offPx": [
+      -20.15,
+      0.03
+     ],
+     "offM": 0.13
+    },
+    {
+     "k": 19,
+     "m": 2.24,
+     "showing": 0.43,
+     "offPx": [
+      -24.21,
+      0.03
+     ],
+     "offM": 0.16
+    },
+    {
+     "k": 20,
+     "m": 2.36,
+     "showing": 0.28,
+     "offPx": [
+      -29.11,
+      0.03
+     ],
+     "offM": 0.19
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "id": "c3",
+   "who": "Lyra",
+   "way": "back",
+   "shown": 21,
+   "offPathM": 0.18,
+   "nearest": {
+    "piece": "Lyra’s console",
+    "metres": 0.25,
+    "drawing": 23
+   },
+   "nearestListed": {
+    "piece": "Lyra’s console",
+    "metres": 0.25
+   },
+   "under10cm": 0,
+   "behind": [
+    "Lyra’s console"
+   ],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 3,
+     "m": 0.3,
+     "showing": 0.27,
+     "offPx": [
+      -27.64,
+      0.03
+     ],
+     "offM": 0.18
+    },
+    {
+     "k": 4,
+     "m": 0.42,
+     "showing": 0.42,
+     "offPx": [
+      -23.16,
+      0.03
+     ],
+     "offM": 0.15
+    },
+    {
+     "k": 5,
+     "m": 0.54,
+     "showing": 0.58,
+     "offPx": [
+      -19.53,
+      0.03
+     ],
+     "offM": 0.13
+    },
+    {
+     "k": 6,
+     "m": 0.67,
+     "showing": 0.74,
+     "offPx": [
+      -15.86,
+      0.02
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 7,
+     "m": 0.79,
+     "showing": 0.91,
+     "offPx": [
+      -13.16,
+      0.02
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 8,
+     "m": 0.91,
+     "showing": 1,
+     "offPx": [
+      -11.35,
+      0.02
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 9,
+     "m": 1.03,
+     "showing": 1,
+     "offPx": [
+      -8.6,
+      0.02
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 10,
+     "m": 1.15,
+     "showing": 1,
+     "offPx": [
+      -6.82,
+      0.02
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 11,
+     "m": 1.27,
+     "showing": 1,
+     "offPx": [
+      -5.85,
+      0.02
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 12,
+     "m": 1.39,
+     "showing": 1,
+     "offPx": [
+      -4.61,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 13,
+     "m": 1.51,
+     "showing": 1,
+     "offPx": [
+      -4.12,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 14,
+     "m": 1.63,
+     "showing": 1,
+     "offPx": [
+      -4.09,
+      0.01
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 15,
+     "m": 1.76,
+     "showing": 1,
+     "offPx": [
+      -3.73,
+      0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 16,
+     "m": 1.88,
+     "showing": 1,
+     "offPx": [
+      -3.71,
+      0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 17,
+     "m": 2,
+     "showing": 1,
+     "offPx": [
+      -3.63,
+      0.01
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 18,
+     "m": 2.12,
+     "showing": 1,
+     "offPx": [
+      -3.56,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 19,
+     "m": 2.24,
+     "showing": 1,
+     "offPx": [
+      -3.26,
+      0
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 20,
+     "m": 2.36,
+     "showing": 1,
+     "offPx": [
+      -2.33,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 21,
+     "m": 2.48,
+     "showing": 1,
+     "offPx": [
+      -1.56,
+      0
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 22,
+     "m": 2.6,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 23,
+     "m": 2.66,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "id": "c4",
+   "who": "Atlas",
+   "way": "there",
+   "shown": 21,
+   "offPathM": 0.08,
+   "nearest": {
+    "piece": "Atlas’s bench",
+    "metres": 0.08,
+    "drawing": 4
+   },
+   "nearestListed": {
+    "piece": "Atlas’s bench",
+    "metres": 0.08
+   },
+   "under10cm": 2,
+   "behind": [
+    "Atlas’s bench"
+   ],
+   "hidingDiffers": 0,
+   "hidingStrips": [],
+   "hidingRuns": [],
+   "detail": [
+    {
+     "k": 0,
+     "m": 0,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 1,
+     "m": 0.06,
+     "showing": 1,
+     "offPx": [
+      0.46,
+      -0.1
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 2,
+     "m": 0.17,
+     "showing": 1,
+     "offPx": [
+      1.2,
+      -0.3
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 3,
+     "m": 0.28,
+     "showing": 1,
+     "offPx": [
+      2.22,
+      -0.48
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 4,
+     "m": 0.39,
+     "showing": 1,
+     "offPx": [
+      2.99,
+      -0.66
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 5,
+     "m": 0.5,
+     "showing": 1,
+     "offPx": [
+      8.31,
+      1.57
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 6,
+     "m": 0.61,
+     "showing": 1,
+     "offPx": [
+      4.35,
+      2.96
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 7,
+     "m": 0.72,
+     "showing": 1,
+     "offPx": [
+      2.61,
+      2.88
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 8,
+     "m": 0.83,
+     "showing": 1,
+     "offPx": [
+      2.03,
+      2.64
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 9,
+     "m": 0.94,
+     "showing": 1,
+     "offPx": [
+      1.36,
+      1.9
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 10,
+     "m": 1.05,
+     "showing": 1,
+     "offPx": [
+      4.53,
+      0.4
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 11,
+     "m": 1.16,
+     "showing": 1,
+     "offPx": [
+      6.19,
+      -1.86
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 12,
+     "m": 1.27,
+     "showing": 1,
+     "offPx": [
+      6.47,
+      0.37
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 13,
+     "m": 1.38,
+     "showing": 1,
+     "offPx": [
+      8.83,
+      2.1
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 14,
+     "m": 1.49,
+     "showing": 1,
+     "offPx": [
+      8.53,
+      2.13
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 15,
+     "m": 1.6,
+     "showing": 1,
+     "offPx": [
+      7.25,
+      2.13
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 16,
+     "m": 1.71,
+     "showing": 0.89,
+     "offPx": [
+      5.25,
+      2.13
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 17,
+     "m": 1.82,
+     "showing": 0.69,
+     "offPx": [
+      2.38,
+      2.13
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 18,
+     "m": 1.93,
+     "showing": 0.49,
+     "offPx": [
+      0.01,
+      2.32
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 19,
+     "m": 2.04,
+     "showing": 0.29,
+     "offPx": [
+      -3.05,
+      2.31
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 20,
+     "m": 2.15,
+     "showing": 0.11,
+     "offPx": [
+      -7.44,
+      2.24
+     ],
+     "offM": 0.07
+    }
+   ]
+  },
+  {
+   "view": "E",
+   "id": "c4",
+   "who": "Atlas",
+   "way": "back",
+   "shown": 21,
+   "offPathM": 0.12,
+   "nearest": {
+    "piece": "Atlas’s bench",
+    "metres": 0.08,
+    "drawing": 19
+   },
+   "nearestListed": {
+    "piece": "Atlas’s bench",
+    "metres": 0.08
+   },
+   "under10cm": 1,
+   "behind": [
+    "Atlas’s bench"
+   ],
+   "hidingDiffers": 1,
+   "hidingStrips": [
+    {
+     "drawing": 12,
+     "m": 1.16,
+     "piece": "Atlas’s bench",
+     "behindAs": "drawn",
+     "widthPx": 11.66,
+     "heightPx": 96.75,
+     "boxWidthPx": 66.36
+    }
+   ],
+   "hidingRuns": [
+    {
+     "piece": "Atlas’s bench",
+     "from": 12,
+     "to": 12,
+     "drawings": 1,
+     "kind": "early",
+     "change": "goes behind",
+     "drawnBehind": true
+    }
+   ],
+   "detail": [
+    {
+     "k": 3,
+     "m": 0.28,
+     "showing": 0.15,
+     "offPx": [
+      -10.22,
+      -0.12
+     ],
+     "offM": 0.07
+    },
+    {
+     "k": 4,
+     "m": 0.39,
+     "showing": 0.34,
+     "offPx": [
+      -6.51,
+      -0.65
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 5,
+     "m": 0.5,
+     "showing": 0.54,
+     "offPx": [
+      -4.11,
+      -1.31
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 6,
+     "m": 0.61,
+     "showing": 0.73,
+     "offPx": [
+      -0.42,
+      -0.91
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 7,
+     "m": 0.72,
+     "showing": 0.93,
+     "offPx": [
+      2.06,
+      -0.91
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 8,
+     "m": 0.83,
+     "showing": 1,
+     "offPx": [
+      3.7,
+      -0.91
+     ],
+     "offM": 0.04
+    },
+    {
+     "k": 9,
+     "m": 0.94,
+     "showing": 1,
+     "offPx": [
+      5.53,
+      -0.91
+     ],
+     "offM": 0.05
+    },
+    {
+     "k": 10,
+     "m": 1.05,
+     "showing": 1,
+     "offPx": [
+      5.84,
+      -1.7
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 11,
+     "m": 1.16,
+     "showing": 1,
+     "offPx": [
+      4.75,
+      -5.4
+     ],
+     "offM": 0.1
+    },
+    {
+     "k": 12,
+     "m": 1.27,
+     "showing": 1,
+     "offPx": [
+      3.4,
+      -2.55
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 13,
+     "m": 1.38,
+     "showing": 1,
+     "offPx": [
+      6.66,
+      -0.31
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 14,
+     "m": 1.49,
+     "showing": 1,
+     "offPx": [
+      8.54,
+      2.53
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 15,
+     "m": 1.6,
+     "showing": 1,
+     "offPx": [
+      8.1,
+      2.07
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 16,
+     "m": 1.71,
+     "showing": 1,
+     "offPx": [
+      8.68,
+      2.34
+     ],
+     "offM": 0.08
+    },
+    {
+     "k": 17,
+     "m": 1.82,
+     "showing": 1,
+     "offPx": [
+      11.96,
+      3.06
+     ],
+     "offM": 0.12
+    },
+    {
+     "k": 18,
+     "m": 1.93,
+     "showing": 1,
+     "offPx": [
+      6.04,
+      0.03
+     ],
+     "offM": 0.06
+    },
+    {
+     "k": 19,
+     "m": 2.04,
+     "showing": 1,
+     "offPx": [
+      2.41,
+      -0.58
+     ],
+     "offM": 0.03
+    },
+    {
+     "k": 20,
+     "m": 2.15,
+     "showing": 1,
+     "offPx": [
+      1.51,
+      -0.4
+     ],
+     "offM": 0.02
+    },
+    {
+     "k": 21,
+     "m": 2.26,
+     "showing": 1,
+     "offPx": [
+      0.88,
+      -0.2
+     ],
+     "offM": 0.01
+    },
+    {
+     "k": 22,
+     "m": 2.37,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    },
+    {
+     "k": 23,
+     "m": 2.42,
+     "showing": 1,
+     "offPx": [
+      0,
+      0
+     ],
+     "offM": 0
+    }
+   ]
+  }
+ ]
+}

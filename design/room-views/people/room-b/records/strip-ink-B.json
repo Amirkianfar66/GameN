@@ -1,0 +1,167 @@
+{
+ "what": "the furniture check's strips: the figure's own pixels that the piece hides, as the page draws the walker and as the listed path would have them",
+ "view": "B",
+ "strips": [
+  {
+   "phone": "390x844",
+   "who": "Atlas",
+   "way": "there",
+   "drawing": 6,
+   "m": 0.51,
+   "piece": "Atlas’s bench",
+   "behindAs": "drawn",
+   "widthPx": 3.07,
+   "boxWidthPx": 100.27,
+   "index": 11,
+   "depth": 1.5943309387209506,
+   "drawnDepth": 1.6141780242675654,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 39,
+   "hiddenOnThePath": 0,
+   "boxAsDrawn": [
+    0,
+    320,
+    89,
+    582
+   ],
+   "boxOnThePath": null
+  },
+  {
+   "phone": "390x844",
+   "who": "Atlas",
+   "way": "there",
+   "drawing": 25,
+   "m": 2.68,
+   "piece": "the food capsule",
+   "behindAs": "listed",
+   "widthPx": 2.77,
+   "boxWidthPx": 59.69,
+   "index": 30,
+   "depth": 2.6781708681683414,
+   "drawnDepth": 2.6562261424523426,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 105,
+   "hiddenOnThePath": 142,
+   "boxAsDrawn": [
+    124,
+    349,
+    162,
+    452
+   ],
+   "boxOnThePath": [
+    124,
+    348,
+    162,
+    459
+   ]
+  },
+  {
+   "phone": "390x844",
+   "who": "Atlas",
+   "way": "back",
+   "drawing": 12,
+   "m": 1.2,
+   "piece": "Atlas’s bench",
+   "behindAs": "listed",
+   "widthPx": 4.33,
+   "boxWidthPx": 91.99,
+   "index": 91,
+   "depth": 1.7379412084982366,
+   "drawnDepth": 1.6817364636881438,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 0,
+   "hiddenOnThePath": 706,
+   "boxAsDrawn": null,
+   "boxOnThePath": [
+    133,
+    307,
+    238,
+    572
+   ]
+  },
+  {
+   "phone": "430x932",
+   "who": "Atlas",
+   "way": "there",
+   "drawing": 6,
+   "m": 0.51,
+   "piece": "Atlas’s bench",
+   "behindAs": "drawn",
+   "widthPx": 3.07,
+   "boxWidthPx": 100.27,
+   "index": 11,
+   "depth": 1.5943309387209506,
+   "drawnDepth": 1.6141780242675654,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 47,
+   "hiddenOnThePath": 0,
+   "boxAsDrawn": [
+    0,
+    355,
+    98,
+    651
+   ],
+   "boxOnThePath": null
+  },
+  {
+   "phone": "430x932",
+   "who": "Atlas",
+   "way": "there",
+   "drawing": 25,
+   "m": 2.68,
+   "piece": "the food capsule",
+   "behindAs": "listed",
+   "widthPx": 2.77,
+   "boxWidthPx": 59.69,
+   "index": 30,
+   "depth": 2.6781708681683414,
+   "drawnDepth": 2.6562261424523426,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 116,
+   "hiddenOnThePath": 177,
+   "boxAsDrawn": [
+    136,
+    395,
+    178,
+    515
+   ],
+   "boxOnThePath": [
+    137,
+    393,
+    178,
+    516
+   ]
+  },
+  {
+   "phone": "430x932",
+   "who": "Atlas",
+   "way": "back",
+   "drawing": 12,
+   "m": 1.2,
+   "piece": "Atlas’s bench",
+   "behindAs": "listed",
+   "widthPx": 4.33,
+   "boxWidthPx": 91.99,
+   "index": 91,
+   "depth": 1.7379412084982366,
+   "drawnDepth": 1.6817364636881438,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 0,
+   "hiddenOnThePath": 843,
+   "boxAsDrawn": null,
+   "boxOnThePath": [
+    147,
+    359,
+    263,
+    633
+   ]
+  }
+ ],
+ "problems": []
+}
