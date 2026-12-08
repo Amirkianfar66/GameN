@@ -16,7 +16,7 @@ The decision is recorded in [owner-decisions.md](../owner-decisions.md). This pa
 The test `packages/design-tokens/test/icons.test.mjs` keeps this page, the copies and the components honest.
 
 - **Owner of the source:** Designer, the Bars & Icons builder. The Lead Designer reviews each change, and the owner approves every look.
-- **Version:** `phone-ui-icons-1.2.0`, 79 icons. 1.2.0 adds the open painted form for the panels (`iconPaintedSvg(name, { open: true })`: the line drawing itself painted, nothing filled but a dot; the owner, 19 November 2026: "No background now, go ahead"), and changes no icon and neither earlier painted form. Before it: `phone-ui-icons-1.1.0`. The icons are unchanged since the phone pack of 9 November 2026; 1.1.0 adds [a painted form](#the-painted-form) of them (the owner, 18 November 2026).
+- The current family is `phone-ui-icons-1.3.0` with 80 icons. The [5 December entry screen](https://github.com/Amirkianfar66/GameN/issues/384) adds Music. The original 79 drawings retain the [painted forms](#the-painted-form) introduced in 1.1.0 and the open painted form for panels added in 1.2.0.
 
 ## What counts as an icon
 
@@ -283,12 +283,13 @@ On each screen, every visible picture was listed and named by the custom propert
 | `inbox` | utility | Offers | 109 | filled, knock-out | promises |  |
 | `plus` | utility | Add | 110 | outline only | kit, promises | yes |
 | `minus` | utility | Remove | 111 | outline only | kit | yes |
+| `music` | utility | Music | 112 | outline only | entry-connection |  |
 
 ## Adding or changing an icon
 
 **Adding an icon:**
 - Draw it in the source only, in the style above, with an accessible name and a group.
-- It is a minor version (the next is `phone-ui-icons-1.2.0`), with a row here.
+- A new icon increments the minor version and adds a row to this table.
 - Draw it only when a released screen needs it. Two icons that older sets have, and the family lacks, wait for that: the Engineer's "capture" and "showdown".
 
 **Redrawing an icon:**

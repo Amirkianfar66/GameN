@@ -28,9 +28,10 @@ const CREAM = ['#FFF6E0', '#F8DFAE', '#E6AE66', '#4A2913'];
 const EMBER = ['#F9BE6C', '#EC8A36', '#C5601B', '#52290F'];
 const colours = svg => [...new Set(svg.match(/#[0-9A-Fa-f]{6}\b/g) ?? [])];
 
-test('the family is phone-ui-icons-1.2.0: the painted forms are added and no icon is changed', () => {
-  assert.equal(ICON_FAMILY_VERSION, 'phone-ui-icons-1.2.0');
-  assert.equal(ICON_NAMES.length, 79, 'the same 79 icons');
+test('the family keeps the 79 released icons and adds the ship entry Music note', () => {
+  assert.equal(ICON_FAMILY_VERSION, 'phone-ui-icons-1.3.0');
+  assert.equal(ICON_NAMES.length, 80);
+  assert.equal(ICON_NAMES.at(-1), 'music');
   // The pinned pack holds the family as it was; an icon drawn differently there would be an icon changed here.
   const pack = read('design/phone-ui/prototype/icons.mjs');
   for (const name of PAINTED_IN_THE_BAR) {

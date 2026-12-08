@@ -88,14 +88,15 @@ test('one source: the pack uses the component\'s outlines and ambient layer, and
       }
     }
   }
-  assert.deepEqual(packIcons.ICONS, icons.ICONS, 'the same icon family');
-  // The pinned pack keeps the family as it was (1.0.0). The source may grow within the same major version: 1.1.0
-  // adds a painted form and changes none of the icons, which the two lines around this one hold equal.
+  // A minor release can add icons. Every definition and SVG in the frozen pack must still match.
   const major = version => version.replace(/\.\d+\.\d+$/, '');
   assert.equal(major(packIcons.ICON_FAMILY_VERSION), major(icons.ICON_FAMILY_VERSION));
   assert.equal(major(icons.ICON_FAMILY_VERSION), 'phone-ui-icons-1');
-  for (const name of icons.ICON_NAMES) for (const filled of [false, true]) {
-    assert.equal(packIcons.iconSvg(name, { filled }), icons.iconSvg(name, { filled }), `${name}${filled ? ' filled' : ''}`);
+  for (const name of packIcons.ICON_NAMES) {
+    assert.deepEqual(icons.ICONS[name], packIcons.ICONS[name], name);
+    for (const filled of [false, true]) {
+      assert.equal(icons.iconSvg(name, { filled }), packIcons.iconSvg(name, { filled }), `${name}${filled ? ' filled' : ''}`);
+    }
   }
   assert.doesNotMatch(read('design/phone-ui/components/icons.mjs'), /mothership:dev-only/);
   // The generator writes the outlines where the component reads them.
