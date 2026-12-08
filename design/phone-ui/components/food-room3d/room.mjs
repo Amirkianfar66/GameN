@@ -347,14 +347,12 @@ export async function createFoodRoom({ characters }) {
     gr.addColorStop(0, 'rgba(255, 255, 255, 1)'); gr.addColorStop(0.45, 'rgba(255, 255, 255, 0.55)'); gr.addColorStop(1, 'rgba(255, 255, 255, 0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     return new THREE.CanvasTexture(cv);
   })();
-  // A cloud of n flying bits. Its bounding sphere is computed here, with every bit at the origin, and never again:
-  // three.js sorts transparent objects by that sphere's centre, and the frames depend on that order.
+  // A cloud of n flying bits.
   const flying = (n, size, additive, seed) => {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 4), 4));
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size, map: dotTexture, vertexColors: true, transparent: true, depthWrite: false, toneMapped: false, fog: false, ...(additive ? { blending: THREE.AdditiveBlending } : {}) }));
     pts.name = 'hit bits'; pts.visible = false; pts.frustumCulled = false; pts.renderOrder = 7; scene.add(pts);
-    geo.computeBoundingSphere();
     const rnd = seeded(seed);
     pts.userData.seeds = Array.from({ length: n }, () => { const a = (rnd() - 0.5) * Math.PI * 0.9, b = 0.15 + rnd() * 1.05; return { d: [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)], v: 0.5 + rnd(), k: rnd(), e: rnd() * 2 - 1 }; });
     return pts;
@@ -367,6 +365,10 @@ export async function createFoodRoom({ characters }) {
     g.fillStyle = 'rgba(255, 255, 255, 1)'; g.beginPath(); g.moveTo(16, 2); g.lineTo(28, 13); g.lineTo(18, 30); g.lineTo(5, 18); g.closePath(); g.fill();
     return new THREE.CanvasTexture(cv);
   })();
+  // three.js sorts transparent objects by their bounding sphere's centre, computing the sphere once, when first needed,
+  // and the frames depend on that order. The hit's clouds keep the sphere they have at creation, with every bit at the
+  // origin; the endings' clouds get theirs from three.js when they are first drawn.
+  for (const p of [dust, sparks, glass]) p.geometry.computeBoundingSphere();
   // Moves a cloud's bits along their seeded directions, t ms after it starts, fading them over their life.
   function fly(pts, at, t, life, speed, drag, gravity, color, alpha, out, spread = 0) {
     const pos = pts.geometry.attributes.position, col = pts.geometry.attributes.color, seeds = pts.userData.seeds;
