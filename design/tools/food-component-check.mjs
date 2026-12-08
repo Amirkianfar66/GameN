@@ -307,7 +307,7 @@ const departedApplied = new Map();
   const work = await mkdtemp(join(tmpdir(), 'food-component-departed-'));
   await build({
     root: join(REPO, COMPONENT, 'preview'), base: './', logLevel: 'warn', configFile: false, publicDir: false,
-    plugins: [{ name: 'food-departed-no-import-map', transformIndexHtml: html => html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '') },
+    plugins: [frozenPortPlugin, { name: 'food-departed-no-import-map', transformIndexHtml: html => html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '') },
       { name: 'food-departed-port', enforce: 'pre', transform(code, id) {
         const path = relative(REPO, id.split('?')[0]).split(sep).join('/'), mine = DEPARTED.differences.filter(d => d.source === path);
         if (!mine.length) return null;

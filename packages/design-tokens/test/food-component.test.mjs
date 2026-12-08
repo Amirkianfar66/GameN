@@ -146,7 +146,7 @@ test('every copy is its pinned source in the frozen port, with only the recorded
   // before it: the check bundles that port and holds the component to it.
   const departures = {};
   for (const entry of record.files) {
-    let port = bytes(entry.source).toString('utf8');
+    let port = bytes(pins[entry.source].candidateBlob).toString('utf8');
     for (const d of entry.differences.filter(d => d.decision)) {
       const key = `${entry.file} ${d.kind} ${d.decision}`;
       departures[key] = (departures[key] ?? 0) + 1;
