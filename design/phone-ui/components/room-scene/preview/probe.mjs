@@ -22,12 +22,19 @@
 //             place, and back when they go; the frame stays, held in a Blackout window too; the tags
 //             keep clear; a square no step can clear is reported covered
 //   blocked   (0.6.0, sheet 21) the Officer's block: a paper pill over its person's tag, clear of the
-//             tags, the room's name and control and the overlays; none in the dark or once concealed
+//             tags, the room's name and control and the overlays; none in the dark or once concealed;
+//             (0.6.1) in a crowded room at the Largest text, under a choice's bar and the chip, at each
+//             phone, still 8 px over its own tag
+//   people    (0.7.1) each place's slots are body, front and floor, the floor under every band; whatever is
+//             drawn in a slot is gone once the room goes dark or is concealed (the scene empties them itself)
+//   painted   (0.7.0) Room B's painted view from the player's place: plate, sky, bands and slots in order,
+//             tags only for the places it shows; the view held through a Blackout window; the set view
 // With the device's Reduce motion (the check emulates it), it checks that setting instead.
 // design/tools/room-scene-check.mjs runs it under the production headers and records each result.
 // Desktop Chromium: not a phone, not Safari, not a screen reader.
 
 import { mountRoomScene } from '../room-scene.mjs';
+import { PAINTED_RELEASE, PAINTED_ROOMS } from '../painted.mjs';
 import { SKY_EPOCH } from '../ambient.mjs';
 import { paintedExtent } from '../framing.mjs';
 import { slotsOf } from '../../../../../apps/game/hosted/board-v2-drawing/slots-four.mjs';
@@ -43,10 +50,27 @@ function voyage(scene) {
   return { count: all.length, time: times[0], same: times.every(t => t === times[0]), paused: all.every(a => a.playState === 'paused'),
     running: all.every(a => a.playState === 'running') };
 }
+/**
+ * Waits on the voyage itself: until every one of its animations has started (its `ready` promise), up to `limit`
+ * frames. A play() is pending until the browser starts the animation in a committed frame, and until then its time
+ * holds where it was set. Measured on 0.7.0 (30 November 2026), that took 2 to 4 frames, so a fixed wait of four
+ * frames could read the voyage before it started. Returns the frames it took, or null when it did not start.
+ */
+async function voyageStarts(scene, limit = 120) {
+  const all = [...scene.element.querySelectorAll('svg.amb')].flatMap(svg => svg.getAnimations({ subtree: true }));
+  let started = false;
+  Promise.all(all.map(a => a.ready)).then(() => { started = true; }, () => {});
+  for (let n = 0; n <= limit; n += 1) {
+    await settled();
+    if (started) return n;
+    await frames(1);
+  }
+  return null;
+}
 const geometry = scene => { const { frame, places } = scene.layout(); return JSON.stringify([frame.k, frame.tx, frame.ty, frame.panel, places]); };
 const boxOf = node => node && JSON.stringify([node.style.left, node.style.top, node.style.width, node.style.height]);
 
-export async function runRoomSceneProbe({ host, base, size, large }) {
+export async function runRoomSceneProbe({ host, base, size, large, phones, crowd }) {
   const checks = [];
   const check = (id, ok, detail = {}) => { checks.push({ id, ok: !!ok, detail }); };
   const intents = [], returns = [];
@@ -185,9 +209,12 @@ export async function runRoomSceneProbe({ host, base, size, large }) {
     const live = t;
     scene.update({ status: 'live', reducedMotion: false });
     const d = voyage(scene);
-    await frames(4);
+    // Read once it has started, and a frame on: not after a fixed count of frames (see voyageStarts).
+    const startedAfter = await voyageStarts(scene);
+    await frames(1);
     const e = voyage(scene);
-    check('time: back in motion, on the clock again', d.running && near(d.time, live, 1) && e.running && e.time > d.time, { resumedAt: d.time, clock: live, afterFrames: e.time });
+    check('time: back in motion, on the clock again', d.running && near(d.time, live, 1) && startedAfter !== null && e.running && e.time > d.time,
+      { resumedAt: d.time, clock: live, startedAfterFrames: startedAfter, aFrameLater: e.time });
     scene.suspend();
     const f = voyage(scene);
     t = 30000;
@@ -331,17 +358,18 @@ export async function runRoomSceneProbe({ host, base, size, large }) {
     check('films: a stand-in keeps its tag, its place and its press square without its figure, and only its own',
       hidden && kept && othersSeen && restored, { hidden, kept, othersSeen, restored });
 
-    // The recoil: one figure moves by dx, dy; its tag stays; null puts it back. No other figure moves.
+    // The recoil: one figure moves by dx, dy; its tag stays; null puts it back. No other figure moves. 0.7.1: the offset
+    // is clamped to the blocked film's largest recoil (BRACE_LIMIT), so 6, -3 moves it 2, -1.
     const at = n => { const r = n.getBoundingClientRect(); return [r.left, r.top]; };
     const figure = figs(seat)[0], tagNode = person(seat).querySelector('.ms-rs-tag'), other = figs(others[0])[0];
     const [fx, fy] = at(figure), tagBefore = at(tagNode), otherBefore = at(other);
     scene.update({ brace: { seat: first, dx: 6, dy: -3 } });
     const [bx, by] = at(figure);
-    const moved = near(bx - fx, 6, 0.5) && near(by - fy, -3, 0.5) && figs(seat)[0] === figure;
+    const moved = near(bx - fx, 2, 0.5) && near(by - fy, -1, 0.5) && figs(seat)[0] === figure;
     const still = JSON.stringify(at(tagNode)) === JSON.stringify(tagBefore) && JSON.stringify(at(other)) === JSON.stringify(otherBefore);
     scene.update({ brace: null });
     const back = JSON.stringify(at(figure)) === JSON.stringify([fx, fy]);
-    check('films: the recoil moves one figure by dx, dy, and not its tag or anyone else; null puts it back',
+    check('films: the recoil moves one figure by dx, dy, clamped to the blocked film\'s largest recoil (6, -3 moves it 2, -1), and not its tag or anyone else; null puts it back',
       moved && still && back, { moved: [bx - fx, by - fy], still, back });
 
     // The films container: in the scene's own stacking context, making none of its own, so a film at
@@ -556,6 +584,41 @@ export async function runRoomSceneProbe({ host, base, size, large }) {
       html.style.fontSize = wasSize;
     }
 
+    // A crowded room at the Largest text (0.6.1): Room A with five people, the four others offered as the
+    // Hacker's Scan offers them, under a choice's bar across the top and the "Other rooms" chip at the foot as
+    // the shell draws them there, at each phone. Whoever is blocked, the pill stays centred 8 px over its own
+    // tag, as sheet 21 draws it, and the pill and every tag are apart, inside the scene and clear of the
+    // overlays and of the room's name and control.
+    try {
+      html.style.fontSize = '200%';
+      const others = crowd.people.filter(p => String(p.seat) !== String(crowd.self)).map(p => p.seat);
+      const results = [];
+      for (const [phone, at] of Object.entries(phones)) {
+        const bar = { left: 8, top: 4, width: at.width - 16, height: 172 };
+        const chip = { left: (at.width - 272) / 2, top: at.height - 8 - 52, width: 272, height: 52 };
+        for (const person of crowd.people) {
+          const one = mount({ ...crowd, size: at, targets: { seats: others, picked: [] }, blocked: person.seat, overlays: [bar, chip] });
+          const r = one.element, w = r.clientWidth, h = r.clientHeight;
+          const pill = r.querySelector('.ms-rs-blocked'), own = r.querySelector(`.ms-rs-person[data-seat="${person.seat}"] .ms-rs-tag`);
+          const p = pill && rel(r, pill), t = own && rel(r, own);
+          const tags = [...r.querySelectorAll('.ms-rs-tag')].map(n => rel(r, n));
+          const named = [...r.querySelectorAll('.ms-rs-label, .ms-rs-control')].map(n => rel(r, n));
+          const all = p ? [...tags, p] : tags;
+          const over = !!p && !!t && near((p.left + p.right) / 2, (t.left + t.right) / 2, 0.75) && near(p.bottom, t.top - 8, 0.75);
+          const apart = tags.every((a, i) => tags.every((b, j) => j <= i || !meetsRect(a, b, 2 - 0.01))) && !!p && tags.every(k => !meetsRect(p, k, 0));
+          const inside = all.every(a => a.left >= 4 - 0.5 && a.top >= 4 - 0.5 && a.right <= w - 4 + 0.5 && a.bottom <= h - 4 + 0.5);
+          const clear = all.every(a => !meetsBox(a, bar, 0) && !meetsBox(a, chip, 0) && named.every(k => !meetsRect(a, k, 0)));
+          results.push({ phone, seat: person.seat, over, apart, inside, clear, pill: p, tag: t });
+          one.dispose();
+        }
+      }
+      const failed = results.filter(x => !(x.over && x.apart && x.inside && x.clear));
+      check('blocked: in a crowded room at the Largest text, under a choice\'s bar and the chip, at each phone, whoever is blocked, the pill stays 8 px over its own tag, and it and every tag are apart, inside and clear',
+        results.length === Object.keys(phones).length * crowd.people.length && failed.length === 0, { cases: results.length, failed });
+    } finally {
+      html.style.fontSize = wasSize;
+    }
+
     // Only while the lit room shows its person: none in the dark; concealed drops the block itself, so a wake
     // with the status alone shows none; it follows a change of seat and goes with null.
     scene.update({ lighting: 'dark', hold: 'probe-blocked' });
@@ -573,6 +636,199 @@ export async function runRoomSceneProbe({ host, base, size, large }) {
     scene.dispose();
     check('blocked: none in the dark; concealed drops the block; it follows a new seat and goes with null', inDark && lit && hidden && woke && follows && gone,
       { inDark, lit, hidden, woke, follows, gone });
+  });
+  // 9 · painted (0.7.0): Room B's painted view, from the player's own place.
+  await guarded('painted', async () => {
+    const art = PAINTED_RELEASE;
+    const scene = mount({ roomArt: art, targets: { seats: base.people.map(p => p.seat), picked: [] }, control: null });
+    const root = scene.element, laid = scene.layout(), view = laid.frame.view;
+    const own = base.people.find(p => String(p.seat) === String(base.self));
+    const order = [...root.querySelectorAll('.ms-rs-layers > *')].map(n => n.dataset.layer ?? (n.dataset.place ? `${n.dataset.place}${n.dataset.part === 'body' ? '' : ` ${n.dataset.part}`}` : n.dataset.opening ? `sky:${n.dataset.opening}` : n.className));
+    const slots = scene.slots;
+    const inView = laid.people.map(p => String(p.seat)).sort();
+    const tagged = [...root.querySelectorAll('.ms-rs-person')].map(n => n.dataset.seat).sort();
+    const pressed = [...root.querySelectorAll('.ms-rs-press')].map(n => n.dataset.value).sort();
+    const first = order[0]?.startsWith('PV6-') && order.includes('sky:skylight');
+    // A slot for each place the view shows, whether or not someone stands there now.
+    const slotsOk = slots instanceof Map && slots.size >= laid.people.length && [...slots.values()].every(v => v.body instanceof Element);
+    const viewOk = /^[A-E]$/.test(view) && !laid.people.some(p => String(p.seat) === String(base.self)) && laid.offView.some(p => String(p.seat) === String(base.self));
+    check('painted: the view from the player\'s own place: its plate, sky and bands, a slot for each place it shows, tags and press squares for those people only, the rest off view',
+      first && slotsOk && viewOk && JSON.stringify(inView) === JSON.stringify(tagged) && JSON.stringify(inView) === JSON.stringify(pressed) && root.querySelectorAll('.ms-rs-fig').length === 0,
+      { view, order, slots: slots && [...slots.keys()], inView, tagged, pressed, offView: laid.offView, ownPlace: own?.slot });
+
+    // A Blackout window: the view and frame held through the dark and a resize; no slots in the dark; back lit, slots again.
+    scene.update({ hold: 'probe-painted' });
+    const before = scene.layout().frame;
+    scene.update({ lighting: 'dark', people: [], targets: null, size: large });
+    const darkFrame = scene.layout().frame, darkSlots = scene.slots;
+    const nobody = root.querySelectorAll('.ms-rs-tag, .ms-rs-press').length === 0;
+    scene.update({ lighting: 'lit', people: base.people, hold: null });
+    const after = scene.layout().frame;
+    const held = darkFrame.held && darkFrame.view === before.view && darkFrame.k === before.k && darkFrame.tx === before.tx && darkFrame.ty === before.ty;
+    check('painted: a Blackout window holds the view and the frame through the dark and a resize; no slots and nobody in the dark; lit again, the slots return',
+      held && darkSlots === null && nobody && scene.slots instanceof Map && after.view === before.view, { before, darkFrame, after, nobody });
+
+    // 0.7.1: every place's slots are body, front and floor; the floor over the plate, sky and extension bands and
+    // under every band; the body and front in the order (10 and up).
+    const layersNode = root.querySelector('.ms-rs-layers'), zOf = n => Number(n.style.zIndex);
+    const parts = [...scene.slots.entries()].map(([place, s]) => ({ place, body: zOf(s.body), front: zOf(s.front), floor: zOf(s.floor),
+      inLayers: [s.body, s.front, s.floor].every(n => n?.parentElement === layersNode), named: s.floor.dataset.part === 'floor' && s.front.dataset.part === 'front' }));
+    const under = [...layersNode.children].filter(n => !n.dataset.place).map(n => ({ what: n.dataset.layer ?? n.dataset.opening ?? n.className, z: zOf(n) }));
+    check('people: every place\'s slots are body, front and floor; the floor over the plate, sky and extension bands and under every band',
+      parts.length >= 3 && parts.every(p => p.inLayers && p.named && p.floor === 5 && p.body >= 10 && p.front > p.body)
+        && under.every(u => u.z < 5 || u.z >= 10), { parts, under });
+    // Whatever is drawn in a slot is gone once the room goes dark, and once it is concealed: the scene empties the
+    // slots itself, whatever the people's module does. A mark stands in for a drawn person.
+    const mark = () => { const s = scene.slots; for (const v of s?.values() ?? []) for (const n of [v.body, v.front, v.floor]) n.append(root.ownerDocument.createElement('i')); return s; };
+    const left = s => [...(s?.values() ?? [])].reduce((n, v) => n + [v.body, v.front, v.floor].filter(x => x.isConnected && x.childElementCount).length, 0);
+    const litSlots = mark();
+    scene.update({ lighting: 'dark' });
+    const afterDark = { left: left(litSlots), slots: scene.slots, shown: root.querySelectorAll('.ms-rs-layers i').length,
+      emptied: [...litSlots.values()].every(v => [v.body, v.front, v.floor].every(n => n.childElementCount === 0)) };
+    scene.update({ lighting: 'lit' });
+    const relit = mark();
+    scene.update({ status: 'concealed' });
+    const afterHidden = { left: left(relit), slots: scene.slots, shown: root.querySelectorAll('.ms-rs-layers i').length,
+      emptied: [...relit.values()].every(v => [v.body, v.front, v.floor].every(n => n.childElementCount === 0)) };
+    check('people: whatever is drawn in the slots is gone in the dark and when concealed; no slots either way',
+      litSlots instanceof Map && relit instanceof Map && afterDark.left === 0 && afterDark.slots === null && afterDark.shown === 0 && afterDark.emptied
+        && afterHidden.left === 0 && afterHidden.slots === null && afterHidden.shown === 0 && afterHidden.emptied,
+      { afterDark: { ...afterDark, slots: afterDark.slots && 'kept' }, afterHidden: { ...afterHidden, slots: afterHidden.slots && 'kept' } });
+    scene.dispose();
+
+    // The view asked for wins; a viewer with no place sees the room's set view; a wall window's sky runs ahead of the skylight's.
+    const asked = mount({ roomArt: art, view: 'C', targets: null });
+    const viewC = asked.layout().frame.view;
+    const skies = [...asked.element.querySelectorAll('.ms-rs-sky')].map(n => ({ opening: n.dataset.opening, ahead: Number(n.querySelector('svg.amb')?.dataset.ahead) }));
+    asked.dispose();
+    const display = mount({ roomArt: art, self: null, targets: null, control: null });
+    const setView = display.layout().frame.view;
+    display.dispose();
+    const ahead = skies.find(x => x.opening === 'window')?.ahead > 0 && skies.find(x => x.opening === 'skylight')?.ahead === 0;
+    check('painted: the view asked for wins; a viewer with no place sees the set view; the wall window\'s sky runs ahead of the skylight\'s',
+      viewC === 'C' && setView === 'A' && ahead, { viewC, setView, skies });
+
+    // The owner's rule of 17 November: whoever is in the room but out of this view, other than the viewer, is a chip on
+    // the right edge, "Name · out of view"; offered, the chip is a 44 px button that picks them; none in the dark or
+    // concealed.
+    const outOf = mount({ roomArt: art, targets: null, control: null });
+    const oroot = outOf.element, oview = outOf.layout();
+    const awaySeats = oview.offView.filter(p => String(p.seat) !== String(base.self)).map(p => String(p.seat)).sort();
+    const chips = () => [...oroot.querySelectorAll('.ms-rs-away')];
+    const plain = chips();
+    const plainSeats = plain.map(n => n.dataset.seat).sort();
+    const labelTop = oroot.querySelector('.ms-rs-label')?.offsetTop;
+    const onEdge = plain.every(n => { const right = n.offsetLeft + n.offsetWidth; return right <= size.width - 4 && right >= size.width - 16; });
+    const level = plain[0]?.offsetTop === labelTop;
+    const worded = plain.every(n => n.textContent.includes('· out of view'));
+    const quiet = plain.every(n => n.tagName === 'SPAN' && !n.dataset.intent);
+    const sent = intents.length;
+    outOf.update({ active: base.self, targets: { seats: base.people.filter(p => awaySeats.includes(String(p.seat))).map(p => p.seat), picked: [] } });
+    const offered = chips();
+    const buttons = offered.length === plain.length && offered.every(n => n.tagName === 'BUTTON' && n.dataset.intent === 'seat' && n.offsetHeight >= 44);
+    const levelOffered = offered[0]?.offsetTop === labelTop;
+    offered[0]?.click();
+    const picked = intents.slice(sent);
+    const pickedOk = picked.length === 1 && picked[0][0] === 'seat' && String(picked[0][1]) === awaySeats[0];
+    outOf.update({ lighting: 'dark', hold: 'probe-away', targets: null });
+    const darkNone = chips().length === 0;
+    outOf.update({ lighting: 'lit', hold: null, status: 'concealed' });
+    const hiddenNone = chips().length === 0;
+    outOf.dispose();
+    check('painted: whoever is in the room but out of view, other than the viewer, is a chip on the right edge, level with the room\'s name, "· out of view"; offered, a 44 px button there that picks them; none in the dark or concealed',
+      awaySeats.length > 0 && JSON.stringify(plainSeats) === JSON.stringify(awaySeats) && onEdge && level && levelOffered && worded && quiet && buttons && pickedOk && darkNone && hiddenNone,
+      { awaySeats, plainSeats, onEdge, labelTop, level, levelOffered, worded, quiet, buttons, picked, darkNone, hiddenNone, boxes: plain.map(n => [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight]) });
+
+    // At the Largest text the room's name and a chip no longer fit side by side: the chip goes under the name, 6 px clear
+    // of its box (12 px while offered, so the ring is clear too), 8 px inside the right edge and inside the scene;
+    // offered, no shorter than the plain chip.
+    const html = document.documentElement, wasSize = html.style.fontSize;
+    try {
+      html.style.fontSize = '200%';
+      const big = mount({ roomArt: art, targets: null, control: null });
+      const broot = big.element, w = broot.clientWidth, h = broot.clientHeight;
+      const name = broot.querySelector('.ms-rs-label'), nameBottom = name.offsetTop + name.offsetHeight;
+      const look = () => [...broot.querySelectorAll('.ms-rs-away')]
+        .map(n => ({ left: n.offsetLeft, top: n.offsetTop, right: n.offsetLeft + n.offsetWidth, bottom: n.offsetTop + n.offsetHeight }));
+      const plainBig = look();
+      big.update({ active: base.self, targets: { seats: base.people.filter(p => awaySeats.includes(String(p.seat))).map(p => p.seat), picked: [] } });
+      const offeredBig = look();
+      big.dispose();
+      const under = (list, space) => list.length === awaySeats.length && list.every(c => c.top >= nameBottom + space
+        && c.left >= 8 && Math.abs(c.right - (w - 8)) <= 0.5 && c.bottom <= h);
+      const taller = offeredBig.every((c, i) => c.bottom - c.top >= plainBig[i].bottom - plainBig[i].top);
+      check('painted: at the Largest text the chip goes under the room\'s name, clear of it and inside the scene; offered, its ring clear and no shorter than the plain chip',
+        under(plainBig, 6) && under(offeredBig, 12) && taller, { w, h, nameBottom, plainBig, offeredBig, taller });
+    } finally {
+      html.style.fontSize = wasSize;
+    }
+  });
+  // 10 · painted Room A (0.8.0), from the same release: from the player's own place, its round window's sky as Room A's
+  // own window layer, stretched; view D and the set view; a Blackout window held; concealed; Reduce motion; a remount.
+  // Room A's people are the people's module's (0.2.0), drawn in the scene's slots.
+  await guarded('painted-a', async () => {
+    const art = PAINTED_RELEASE, plateOf = letter => PAINTED_ROOMS['room-a'].views[letter].pictures.find(p => p.kind === 'plate').id;
+    const inA = { room: 'room-a', people: crowd.people, self: crowd.self, active: crowd.active, control: null, roomArt: art, targets: null };
+    const firstMount = mount(inA), f1 = firstMount.layout().frame;
+    firstMount.dispose();
+    const scene = mount(inA);
+    const root = scene.element, laid = scene.layout(), view = laid.frame.view;
+    const remount = view === f1.view && laid.frame.k === f1.k && laid.frame.tx === f1.tx && laid.frame.ty === f1.ty;
+    const order = [...root.querySelectorAll('.ms-rs-layers > *')].map(n => n.dataset.layer ?? (n.dataset.place ? `${n.dataset.place}${n.dataset.part === 'body' ? '' : ` ${n.dataset.part}`}` : n.dataset.opening ? `sky:${n.dataset.opening}` : n.className));
+    const sky = root.querySelector('.ms-rs-sky[data-opening="window"] svg.amb');
+    const kept = sky ? [...sky.children].map(n => n.localName) : [];
+    const stretched = !!sky && /^matrix\(/.test(sky.style.transform);
+    const slots = scene.slots;
+    const inView = laid.people.map(p => String(p.seat)).sort();
+    const tagged = [...root.querySelectorAll('.ms-rs-person')].map(n => n.dataset.seat).sort();
+    // 0.8.0: the people's module (0.2.0) draws Room A's people in their slots: a body for everyone at a place the view shows.
+    const occupied = new Set(inA.people.map(p => p.slot));
+    const drawn = slots instanceof Map ? [...slots.entries()].map(([place, v]) => ({ place, occupied: occupied.has(place), body: v.body.childElementCount })) : [];
+    const drawnOk = drawn.length > 0 && drawn.some(d => d.occupied) && drawn.every(d => !d.occupied || d.body > 0);
+    check('painted-a: Room A from the player\'s own place (A2, view B): its plate, its round window\'s sky (Room A\'s own window layer, stretched: defs, keyframes and glass only), a slot for each place it shows, the people\'s module drawing everyone standing there, tags for those people only; a remount draws the same view and frame',
+      view === 'B' && order[0] === plateOf('B') && order.includes('sky:window') && stretched && JSON.stringify(kept) === JSON.stringify(['defs', 'style', 'g'])
+        && slots instanceof Map && JSON.stringify([...slots.keys()].sort()) === JSON.stringify(['A1', 'A4', 'A5']) && drawnOk
+        && JSON.stringify(inView) === JSON.stringify(tagged) && root.querySelectorAll('.ms-rs-fig').length === 0 && remount,
+      { view, order, kept, stretched, slots: slots && [...slots.keys()], drawn, inView, tagged, remount });
+
+    // A Blackout window: the view and frame held through the dark and a resize; no slots and nobody in the dark, the
+    // window's sky dimmed; lit again, the slots return. Then concealed: no slots, nobody shown.
+    scene.update({ hold: 'probe-painted-a' });
+    const before = scene.layout().frame;
+    scene.update({ lighting: 'dark', people: [], size: large });
+    const darkFrame = scene.layout().frame, darkSlots = scene.slots;
+    const nobody = root.querySelectorAll('.ms-rs-tag, .ms-rs-press, .ms-rs-away').length === 0;
+    const dimmed = root.querySelector('.ms-rs-sky svg.amb')?.dataset.lights === 'out';
+    scene.update({ lighting: 'lit', people: crowd.people, hold: null });
+    const after = scene.layout().frame, litAgain = scene.slots instanceof Map;
+    const held = darkFrame.held && darkFrame.view === before.view && darkFrame.k === before.k && darkFrame.tx === before.tx && darkFrame.ty === before.ty;
+    scene.update({ status: 'concealed' });
+    const hidden = { slots: scene.slots, shown: root.querySelectorAll('.ms-rs-tag, .ms-rs-press, .ms-rs-away').length };
+    scene.dispose();
+    check('painted-a: a Blackout window holds Room A\'s view and frame through the dark and a resize; no slots and nobody in the dark, the window\'s sky dimmed; lit again, the slots return; concealed, no slots and nobody shown',
+      held && darkSlots === null && nobody && dimmed && litAgain && after.view === before.view && hidden.slots === null && hidden.shown === 0,
+      { before, darkFrame, after, nobody, dimmed, litAgain, hidden: { ...hidden, slots: hidden.slots && 'kept' } });
+
+    // The view asked for (D: the other view of the round window) and the set view (A, for a viewer with no place in the room).
+    const asked = mount({ ...inA, view: 'D' });
+    const dSky = asked.element.querySelector('.ms-rs-sky[data-opening="window"] svg.amb');
+    const dOk = asked.layout().frame.view === 'D' && !!dSky && /^matrix\(/.test(dSky.style.transform) && JSON.stringify([...asked.slots.keys()].sort()) === JSON.stringify(['A1', 'A3', 'A5']);
+    asked.dispose();
+    const display = mount({ ...inA, self: null });
+    const setOk = display.layout().frame.view === 'A' && display.element.querySelectorAll('.ms-rs-sky').length === 0;
+    display.dispose();
+    check('painted-a: view D asked for shows its round window\'s sky, stretched, with slots for A1, A3 and A5; a viewer with no place in Room A sees view A, which has no window',
+      dOk && setOk, { dOk, setOk });
+
+    // Reduce motion: the window's sky stands still at the clock's moment, through an update.
+    t = 3000;
+    const still = mount({ ...inA, reducedMotion: true });
+    const a = voyage(still);
+    t = 7000;
+    still.update({ active: crowd.self });
+    const b = voyage(still);
+    still.dispose();
+    check('painted-a: Reduce motion: Room A\'s window sky stands still at the clock\'s moment, through an update', a.count > 0 && a.paused && a.time === 3000 && b.paused && b.time === 3000, { a, b });
   });
   return { mode: 'full', ok: checks.every(c => c.ok), checks };
 }

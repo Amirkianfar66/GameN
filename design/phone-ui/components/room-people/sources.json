@@ -1,0 +1,794 @@
+{
+ "component": "room-people-0.2.0",
+ "from": {
+  "pr": 335,
+  "commit": "670c6f120fa164b9d82805021c4675c60a8977fa",
+  "folder": "design/room-views/people/room-b/module/",
+  "manifest": "design/room-views/people/manifest.json",
+  "note": "Each source sha256 is the one #335's manifest gives the file. The game's crew and scene drawing that the module uses are imported from apps/game/hosted/, where #335 names them; all 20 have the bytes #335 names."
+ },
+ "files": [
+  {
+   "file": "room-b-people/lib.mjs",
+   "from": "room-b-people/lib.mjs",
+   "sha256": "8c504195e6f9e9f9749610f3513d5d1f75f7309c031b4d3e3af289d1b22b70aa",
+   "bytes": 577,
+   "changes": [
+    {
+     "at": 270,
+     "line": 4,
+     "was": "export * as ink from '../crew-drawing/ink.mjs';",
+     "now": "export * as ink from '../../../../../apps/game/hosted/crew-drawing/ink.mjs';",
+     "why": "imports: the game's crew drawing, where it lives"
+    },
+    {
+     "at": 318,
+     "line": 5,
+     "was": "export * as figure from '../crew-drawing/figure.mjs';",
+     "now": "export * as figure from '../../../../../apps/game/hosted/crew-drawing/figure.mjs';",
+     "why": "imports: the game's crew drawing, where it lives"
+    },
+    {
+     "at": 372,
+     "line": 6,
+     "was": "export * as head from '../crew-drawing/head.mjs';",
+     "now": "export * as head from '../../../../../apps/game/hosted/crew-drawing/head.mjs';",
+     "why": "imports: the game's crew drawing, where it lives"
+    },
+    {
+     "at": 422,
+     "line": 7,
+     "was": "export * as crew from '../crew-drawing/crew.mjs';",
+     "now": "export * as crew from '../../../../../apps/game/hosted/crew-drawing/crew.mjs';",
+     "why": "imports: the game's crew drawing, where it lives"
+    },
+    {
+     "at": 472,
+     "line": 8,
+     "was": "export * as motion from '../crew-drawing/motion.mjs';",
+     "now": "export * as motion from '../../../../../apps/game/hosted/crew-drawing/motion.mjs';",
+     "why": "imports: the game's crew drawing, where it lives"
+    },
+    {
+     "at": 526,
+     "line": 9,
+     "was": "export * as body from '../scene-drawing/body.mjs';",
+     "now": "export * as body from '../../../../../apps/game/hosted/scene-drawing/body.mjs';",
+     "why": "imports: the game's scene drawing, where it lives"
+    }
+   ]
+  },
+  {
+   "file": "room-b-people/turn.mjs",
+   "from": "room-b-people/turn.mjs",
+   "sha256": "d3443c26f21e2b8ccc15e85ec954cd6b93ad6953582954277e6f542fc8f35172",
+   "bytes": 25227,
+   "changes": [
+    {
+     "at": 212,
+     "line": 3,
+     "was": "// to a station and still be the same live drawing. Part of the one-view test of Room B (Mira's view); nothing\n// here is in the repository yet.",
+     "now": "// to a station and still be the same live drawing.\n// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-people/heads.mjs",
+   "from": "room-b-people/heads.mjs",
+   "sha256": "c4895a7044cbe1d1ed67dcdb6c65d374bdfc859e7f65326044f30367cb13b54f",
+   "bytes": 29691,
+   "changes": []
+  },
+  {
+   "file": "room-b-people/lit.mjs",
+   "from": "room-b-people/lit.mjs",
+   "sha256": "e840eead431a7da3462f1fcfeef803ead96826ec320f44e808723bb4a2448f28",
+   "bytes": 35101,
+   "changes": [
+    {
+     "at": 521,
+     "line": 6,
+     "was": "// Part of the one-view test of Room B (Mira's view): nothing here is in the repository yet.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-people/ground.mjs",
+   "from": "room-b-people/ground.mjs",
+   "sha256": "9db07fd5987ac9a13388e98af0b135e65ba7da726d0cc916d79a24307e02b3eb",
+   "bytes": 8116,
+   "changes": [
+    {
+     "at": 736,
+     "line": 8,
+     "was": "// Part of the one-view test of Room B (Mira's view): nothing here is in the repository yet.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-people/draw.mjs",
+   "from": "room-b-people/draw.mjs",
+   "sha256": "153da42ecd03720a02b9ead89175c3dcd7e66ee48a6126f558e8d16c4f31b390",
+   "bytes": 14656,
+   "changes": [
+    {
+     "at": 447,
+     "line": 5,
+     "was": "// Part of the one-view test of Room B: nothing here is in the repository yet.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-people/poses.mjs",
+   "from": "room-b-people/poses.mjs",
+   "sha256": "c821bfdff788b5d8cd9b2780fcece718d9a584ee371c222584b09cac71c513dd",
+   "bytes": 11097,
+   "changes": []
+  },
+  {
+   "file": "room-b-people/mount.mjs",
+   "from": "room-b-people/mount.mjs",
+   "sha256": "c150d00e1afcf97e48e382893c5ea966147c383e8dfb3fdc07db992929d0eaea",
+   "bytes": 8158,
+   "changes": [
+    {
+     "at": 1121,
+     "line": 16,
+     "was": "// Part of the one-view test of Room B: nothing here is in the repository yet.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-people/measured.mjs",
+   "from": "room-b-people/measured.mjs",
+   "sha256": "7afb9f8f930fe3d7f56b8ef82223b292e06566a808011f2201969e2a07ae2130",
+   "bytes": 909,
+   "changes": []
+  },
+  {
+   "file": "room-b-views/station.mjs",
+   "from": "room-b-views/station.mjs",
+   "sha256": "15790e652f2d14e0baf8ec401d5e490fbaff83039df8c23c68f526d9166ec584",
+   "bytes": 13525,
+   "changes": [
+    {
+     "at": 841,
+     "line": 10,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/lighting.mjs",
+   "from": "room-b-views/lighting.mjs",
+   "sha256": "3d153da31e52a0ede33317e18522509fae9c2de70a98588660d6a3139503c760",
+   "bytes": 3564,
+   "changes": [
+    {
+     "at": 387,
+     "line": 5,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/views.mjs",
+   "from": "room-b-views/views.mjs",
+   "sha256": "d4c4a800195f2a60845165ade4fcc18cac909201afc22997e7b2359e638f46c3",
+   "bytes": 7077,
+   "changes": [
+    {
+     "at": 516,
+     "line": 6,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/stations-b.mjs",
+   "from": "room-b-views/stations-b.mjs",
+   "sha256": "e70495c6b1ec334758f134a0da3dbbad7c2b6316d4f57d72f364fe4fac69f5f1",
+   "bytes": 12362,
+   "changes": [
+    {
+     "at": 1011,
+     "line": 11,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    },
+    {
+     "at": 1466,
+     "line": 20,
+     "was": "import {finishAt} from './walker.mjs';",
+     "now": "import {finishAt} from './finish.mjs';",
+     "why": "imports: finishAt from its excerpt; the walker is not ported"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/stations-c.mjs",
+   "from": "room-b-views/stations-c.mjs",
+   "sha256": "d469254301c3c5ec3e7d032733895d994e67b0274841dc8bd294a8cad40039c9",
+   "bytes": 10694,
+   "changes": [
+    {
+     "at": 940,
+     "line": 10,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    },
+    {
+     "at": 1276,
+     "line": 17,
+     "was": "import {finishAt} from './walker.mjs';",
+     "now": "import {finishAt} from './finish.mjs';",
+     "why": "imports: finishAt from its excerpt; the walker is not ported"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/stations-d.mjs",
+   "from": "room-b-views/stations-d.mjs",
+   "sha256": "09a93143995a0bbc20cbe914667d7c033f9dfd6c8102fc776cd4f3bf0c5e9641",
+   "bytes": 5552,
+   "changes": [
+    {
+     "at": 411,
+     "line": 5,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/stations-e.mjs",
+   "from": "room-b-views/stations-e.mjs",
+   "sha256": "a6b84a80881afe82831e1c9c7a4e5812898dd6f8977551d0d6e230ce3a64b51e",
+   "bytes": 11021,
+   "changes": [
+    {
+     "at": 859,
+     "line": 10,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    },
+    {
+     "at": 1231,
+     "line": 18,
+     "was": "import {finishAt} from './walker.mjs';",
+     "now": "import {finishAt} from './finish.mjs';",
+     "why": "imports: finishAt from its excerpt; the walker is not ported"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/people-d.mjs",
+   "from": "room-b-views/people-d.mjs",
+   "sha256": "25d0172afdce3f92a03ccf58a101be610e052e6e214e73b29c9c5a95cbd9ee18",
+   "bytes": 13533,
+   "changes": [
+    {
+     "at": 689,
+     "line": 9,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  },
+  {
+   "file": "room-b-views/measured-b.mjs",
+   "from": "room-b-views/measured-b.mjs",
+   "sha256": "2bb87fc43db4fa4c556eb116c52c4dcccecb75d1326e81b69bb785d019153c4d",
+   "bytes": 955,
+   "changes": []
+  },
+  {
+   "file": "room-b-views/measured-c.mjs",
+   "from": "room-b-views/measured-c.mjs",
+   "sha256": "a82e20375df17de32a1dd5cc7e35d8b5a15273785c349888a4521ac24f5f64c7",
+   "bytes": 954,
+   "changes": []
+  },
+  {
+   "file": "room-b-views/measured-d.mjs",
+   "from": "room-b-views/measured-d.mjs",
+   "sha256": "cf1a09a505c8cf484bacb7659749c19a76888a2a2634ca137141cdead70941f4",
+   "bytes": 923,
+   "changes": []
+  },
+  {
+   "file": "room-b-views/measured-e.mjs",
+   "from": "room-b-views/measured-e.mjs",
+   "sha256": "464eb400a54237423b964c5be2960b156684b50d27395ca5bed6a197279e6b5d",
+   "bytes": 952,
+   "changes": []
+  },
+  {
+   "file": "room-b-views/camera.mjs",
+   "from": "room-b-views/camera.mjs",
+   "sha256": "7e27fc29dc3b421d69867eb67ca893fdc9b4f1390d42211570a5e839ce5c9cc4",
+   "bytes": 7179,
+   "changes": [
+    {
+     "at": 471,
+     "line": 5,
+     "was": "// Room B, all five views: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    },
+    {
+     "at": 598,
+     "line": 8,
+     "was": "import {VISITS} from './visits-data.mjs';",
+     "now": "import {VISITS} from './cameras-data.mjs';",
+     "why": "imports: the cameras from their excerpt; the visits are not ported"
+    },
+    {
+     "at": 3708,
+     "line": 53,
+     "was": "\n/**\n * A walk's path as the drawing needs it: the deck points joined into one line, with its length.\n * at(m): the deck point m metres along, and the way the walker faces there (0 north, 90 east); the way changes at a\n * corner over a short stretch (turn, m), so a walker does not snap round it.\n */\nexport function pathOf(points, {turn = 0.24, mergeUnder = 0} = {}) {\n  // A leg shorter than mergeUnder is a corner cut small. The walker's feet follow every point of it, but the way they\n  // face turns through it as through one corner: taken from the same path with that leg's two ends drawn together.\n  const facing = mergeUnder > 0 ? pathOf(merged(points, mergeUnder), {turn}) : null;\n  const legs = [];\n  let total = 0;\n  for (let i = 1; i < points.length; i += 1) {\n    const a = points[i - 1], b = points[i], length = Math.hypot(b[0] - a[0], b[1] - a[1]);\n    if (length < 1e-6) continue;\n    legs.push({a, b, from: total, length, way: bearing(a, b)});\n    total += length;\n  }\n  const at = m => {\n    const d = Math.max(0, Math.min(total, m));\n    let i = legs.findIndex(leg => d <= leg.from + leg.length);\n    if (i < 0) i = legs.length - 1;\n    const leg = legs[i], t = (d - leg.from) / leg.length, point = [leg.a[0] + (leg.b[0] - leg.a[0]) * t, leg.a[1] + (leg.b[1] - leg.a[1]) * t];\n    // Near a corner the way turns from the leg before to the leg after, half the turn on each side of it.\n    let way = leg.way;\n    const before = legs[i - 1], after = legs[i + 1], half = turn / 2;\n    if (after && leg.from + leg.length - d < half) way = leg.way + around(after.way - leg.way) * (0.5 * (1 - (leg.from + leg.length - d) / half));\n    else if (before && d - leg.from < half) way = leg.way - around(leg.way - before.way) * (0.5 * (1 - (d - leg.from) / half));\n    if (facing) way = facing.at((d / total) * facing.length).way;\n    return {point, way: around(way), leg: i};\n  };\n  return {points, legs, length: total, at};\n}\n\n/** Points with every two that are closer than `under` drawn together into their middle. */\nfunction merged(points, under) {\n  const out = [points[0]];\n  for (let i = 1; i < points.length; i += 1) {\n    const a = out[out.length - 1], b = points[i];\n    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < under && i < points.length - 1 && out.length > 1) out[out.length - 1] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];\n    else out.push(b);\n  }\n  return out;\n}\n\n/**\n * The walks whose listed path has a corner cut by a very short leg, where the walker would turn one way and then\n * the other within two drawings (the Lead, 18 November: smooth Atlas's corner in view E). The length under which a\n * leg is taken as part of its corner, m. The accepted views' walks are as they were.\n */\nconst SMOOTHED = Object.freeze({E: Object.freeze({c4: 0.12})});\n\n/** A walk of a view, by the walker's id: the sheet's path there, and the same path back. */\nexport function walkOf(view, id) {\n  const walk = VISITS.views[view]?.walks[id];\n  if (!walk) return null;\n  const mergeUnder = SMOOTHED[view]?.[id] ?? 0;\n  const there = pathOf(walk.points, {mergeUnder}), back = pathOf(walk.points.slice().reverse(), {mergeUnder});\n  return {...walk, id, there, back};\n}\n\n/** The lamps on a walker m metres along a walk (the sheet gives them every 0.25 m): the nearest entry's. */\nexport function lampsAt(walk, m) {\n  let best = walk.lamps[0];\n  for (const entry of walk.lamps) if (Math.abs(entry.atM - m) < Math.abs(best.atM - m)) best = entry;\n  return best.lamps;\n}\n",
+     "now": "",
+     "why": "cut: the walks (pathOf, merged, SMOOTHED, walkOf, lampsAt), for the second version"
+    }
+   ]
+  },
+  {
+   "file": "room-b-visit/stand.mjs",
+   "from": "room-b-visit/stand.mjs",
+   "sha256": "e0fb798735098897520f24143a4a8bdb0edee657a7f8ac24f563e0982dde6a97",
+   "bytes": 6006,
+   "changes": [
+    {
+     "at": 446,
+     "line": 7,
+     "was": "// Groundwork for the eating visit: nothing here is in the repository.",
+     "now": "// Ported into room-people-0.1.0 from #335 at 670c6f12: sources.json lists every line that differs.",
+     "why": "header"
+    }
+   ]
+  }
+ ],
+ "excerpts": [
+  {
+   "file": "room-b-views/finish.mjs",
+   "from": "room-b-views/walker.mjs",
+   "sha256": "ba68ad4fad9f20ad2089259ab07d9ceeeb9caa2bfc25a8dd5b2f1c18960bac65",
+   "lines": [
+    [
+     27,
+     27
+    ],
+    [
+     92,
+     96
+    ]
+   ],
+   "taken": "3c4ac05f05bf9dba23aebd5cf3ef3a8ccad439dbdd7f098a38d1d3449bbfe033"
+  },
+  {
+   "file": "room-b-views/cameras-data.mjs",
+   "from": "room-b-views/visits-data.mjs",
+   "sha256": "d76e7352068fbc82a4eed85ce845c8ad071d210cd4114edbb5a3e469f6b9ef9a",
+   "keeps": "source, sha256, version, and views[view].camera",
+   "taken": "b67471163125db66606a18148e12134cb1abbae6281490e4f6c42aa9f2e481c6"
+  }
+ ],
+ "roomA": {
+  "from": {
+   "pr": 403,
+   "commit": "d38d8d729b090ed46328c17ba6aded5f6f024690",
+   "folder": "design/room-views/people/",
+   "manifest": "design/room-views/people/manifest.json",
+   "set": "room-a-view-d",
+   "note": "Each source is the file view D's set lays out at its path (view D's own, else view A's, else Room B's), with the sha256 #403's manifest gives it. Views B, C and E are this version's: they are listed as changes, with the sheet of 6 December 2026 as their reason."
+  },
+  "files": [
+   {
+    "file": "room-a-views/views.mjs",
+    "from": "design/room-views/people/room-a-view-d/module/room-a-views/views.mjs",
+    "sha256": "9e4e2e1aa1e14c5e90e5d124134d52fc1e7e98fd37bd72bb4166e3d05370b1d7",
+    "bytes": 1942,
+    "changes": [
+     {
+      "at": 343,
+      "line": 5,
+      "was": "// Room A, views B to E: development files.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 764,
+      "line": 16,
+      "was": "",
+      "now": "/** Held: a breath and a blink, no work motion (views B, C and E for now). */\nconst held = station => (station ? Object.freeze({...station, work: null}) : station);\n",
+      "why": "sheet: views B, C and E, the people at their places, held (the sheet of 6 December 2026, the Lead's review)"
+     },
+     {
+      "at": 1938,
+      "line": 34,
+      "was": "",
+      "now": "  // Views B, C and E: the people at their places, breathing and blinking (no work motion yet, and no visits).\n  B: Object.freeze({\n    viewer: 'c8', outOfView: 'c9', accepted: false, still: true,\n    paintedOnTop: Object.freeze([]),\n    stations: withMeasure('B', {c1: held(STATIONS_A.B.c1), c4: held(STATIONS_VIEWS.B.c4), c3: held(STATIONS_A.B.c3)}),\n    capsule: null,\n  }),\n  C: Object.freeze({\n    viewer: 'c9', outOfView: 'c3', accepted: false, still: true,\n    paintedOnTop: Object.freeze([]),\n    stations: withMeasure('C', {c1: held(STATIONS_A.C.c1), c8: held(STATIONS_VIEWS.C.c8), c4: held(STATIONS_VIEWS.C.c4)}),\n    capsule: null,\n  }),\n  E: Object.freeze({\n    viewer: 'c3', outOfView: 'c1', accepted: false, still: true,\n    paintedOnTop: Object.freeze([]),\n    stations: withMeasure('E', {c8: held(STATIONS_VIEWS.E.c8), c9: held(STATIONS_VIEWS.E.c9), c4: held(STATIONS_VIEWS.E.c4)}),\n    capsule: null,\n  }),\n",
+      "why": "sheet: views B, C and E, the people at their places, held (the sheet of 6 December 2026, the Lead's review)"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/views-a.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-a-views/views-a.mjs",
+    "sha256": "0a0e19942f64db8b8be1ff0fb637172f22c350b5413cc7ba4597df5e8395ee7e",
+    "bytes": 2364,
+    "changes": [
+     {
+      "at": 376,
+      "line": 5,
+      "was": "// Room A, view A: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/stations-a.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-a-views/stations-a.mjs",
+    "sha256": "8a6e4c60be0bc656fbf01e4bcdfcf105981df89981dde2bcaec956e7d618d387",
+    "bytes": 31163,
+    "changes": [
+     {
+      "at": 1168,
+      "line": 12,
+      "was": "// Room A groundwork: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 1426,
+      "line": 17,
+      "was": "import {cameraOf} from '../room-b-views/camera.mjs';\nimport {finishAt} from '../room-b-views/walker.mjs';\nimport {stationView} from '../room-b-views/station.mjs';\nimport {placeInFrame} from '../room-b-views/at-capsule.mjs';\nimport {VISITS} from './visits-a.mjs';\n",
+      "now": "import {cameraOf} from './camera.mjs';\nimport {finishAt} from '../room-b-views/finish.mjs';\nimport {stationView} from './station.mjs';\nimport {placeInFrame} from './at-capsule.mjs';\nimport {VISITS} from './cameras-a.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     },
+     {
+      "at": 9247,
+      "line": 130,
+      "was": "",
+      "now": "  }),\n  /**\n   * View B (RA-B-3c), seen from the front across the opening: inside the hatch the painting has an elbow pipe at the\n   * left with a collar on it. The jaw meets the elbow at that collar, at (793, 1150) of the painting. The pipe is\n   * inside the opening, below the deck: taken 0.1 m below it (as high over the deck as view A's collar, 0.06 m, the\n   * jaw stops at the rim). Held: Lyra does not go away in this view yet, so there is no place for the wrench on the rim.\n   */\n  B: Object.freeze({\n    jaw: Object.freeze({painting: [793, 1150], up: -0.1, on: 'the elbow pipe at the hatch\\'s left, at its collar', picture: 'RA-B-3c'}),\n",
+      "why": "sheet: view B, Lyra's wrench on the painted pipe (the same sheet)"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/people-a.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-a-views/people-a.mjs",
+    "sha256": "ec7596eba46a060a636a067e0ae042c609ba933a746fea2973368159228eb416",
+    "bytes": 22241,
+    "changes": [
+     {
+      "at": 1222,
+      "line": 13,
+      "was": "// Room A, view A: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 1638,
+      "line": 20,
+      "was": "import {cameraOf} from '../room-b-views/camera.mjs';\nimport {finishAt} from '../room-b-views/walker.mjs';\nimport {VISITS} from './visits-a.mjs';\n",
+      "now": "import {cameraOf} from './camera.mjs';\nimport {finishAt} from '../room-b-views/finish.mjs';\nimport {VISITS} from './cameras-a.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/people-views.mjs",
+    "from": "design/room-views/people/room-a-view-d/module/room-a-views/people-views.mjs",
+    "sha256": "0ff4d99a9a8fd37e0d230b0e72d6c028c39cec706d6b40f7d2ad44eaf1f96baf",
+    "bytes": 9881,
+    "changes": [
+     {
+      "at": 936,
+      "line": 11,
+      "was": "// Room A, views B to E: development files.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 1159,
+      "line": 16,
+      "was": "import {cameraOf} from '../room-b-views/camera.mjs';\n",
+      "now": "import {cameraOf} from './camera.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     },
+     {
+      "at": 1253,
+      "line": 18,
+      "was": "",
+      "now": "import {STATIONS_A_VIEW} from './people-a.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     },
+     {
+      "at": 4311,
+      "line": 60,
+      "was": "",
+      "now": "  /**\n   * View E (RA-E-2c): the cabinet is on the left wall at the picture's edge, open, seen steeply: two breaker rows at\n   * about y 700 to 750 and y 840 to 890, x 35 to 95, the cables coming down below them to a junction box (y 920 to\n   * 950). Echo is seen from the left, much nearer the camera than the cabinet, so its upper rows are at the height of\n   * Echo's head: the left hand is on the junction box, the right on the lower row. Held: no work motion yet, so only\n   * these two places are used.\n   */\n  E: Object.freeze({\n    picture: 'RA-E-2c',\n    cables: Object.freeze({wrist: [92, 930], across: -9, on: 'the junction box under the lower breaker row, where the cables come down'}),\n    out: Object.freeze({wrist: [90, 800], across: -9, on: 'not used in view E yet'}),\n    up: Object.freeze({wrist: [88, 760], across: -9, on: 'not used in view E yet'}),\n    right: Object.freeze({wrist: [88, 872], across: 6, on: 'the lower breaker row, its last breakers'}),\n    wire: Object.freeze({from: [60, 790], on: 'not used in view E yet'}),\n  }),\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 4834,
+      "line": 69,
+      "was": "",
+      "now": " * View E's painting has the cabinet further from Echo's place than the plan does (about 0.25 m): Echo leans in to it,\n * the shoulders well forward over the feet, the hips a little back.\n */\nconst ECHO_BODY_E = (() => {\n  const hipR = [10.5, 106, -3], hipL = [-10.5, 106, -3], aR = [12, 18.5, -4], aL = [-12.5, 18.5, 6];\n  const right = legTo(hipR, aR, 1), left = legTo(hipL, aL, -1);\n  return {pelvis: [0, 108, -3], hipR, hipL, kR: right.mid, aR: right.end, kL: left.mid, aL: left.end, neck: [0, 162, 26], twist: 0, sR: [25, 154, 25], sL: [-25, 154, 25]};\n})();\n/**\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 5149,
+      "line": 74,
+      "was": "",
+      "now": "  // E, from Echo's left: the right arm reaches behind the body; the left, near arm is over it.\n  E: Object.freeze(['armF', 'legF', 'legN', 'neck', 'torso', 'belt', 'head', 'armN']),\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 5297,
+      "line": 80,
+      "was": "  const place = name => paintedFlat(view, seen, fit[name].wrist).at(fit[name].ahead);\n  const leftArm = (name, hand) => { const arm = armTo(ECHO_BODY.sL, place(name), -1, [-0.85, -0.45, -0.3]); return {eL: arm.mid, wL: arm.end, handL: hand}; };\n",
+      "now": "  // Seen from straight behind (D) a hand's place is given by how far ahead it is held; seen from the side (E), by how\n  // far to the side it is (atX), and the painting gives how far ahead.\n  const side = Math.abs(Math.sin(rad(seen.angle))) > 0.7, body = view === 'E' ? ECHO_BODY_E : ECHO_BODY;\n  const place = name => (side ? paintedFlat(view, seen, fit[name].wrist).atX(fit[name].across) : paintedFlat(view, seen, fit[name].wrist).at(fit[name].ahead));\n  const leftArm = (name, hand) => { const arm = armTo(body.sL, place(name), -1, [-0.85, -0.45, -0.3]); return {eL: arm.mid, wL: arm.end, handL: hand}; };\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 5689,
+      "line": 83,
+      "was": "  const right = armTo(ECHO_BODY.sR, place('right'), 1, [0.8, -0.5, -0.3]);\n",
+      "now": "  const right = armTo(body.sR, place('right'), 1, [0.8, -0.5, -0.3]);\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 5795,
+      "line": 85,
+      "was": "    ...ECHO_BODY, ...arms.cables, eR: right.mid, wR: right.end, handR: {type: 'flat'},\n    head: {kind: 'traced', view: 'back', tilt: 3},\n",
+      "now": "    ...body, ...arms.cables, eR: right.mid, wR: right.end, handR: {type: 'flat'},\n    // From behind, the crew's own back view; from the side (E), the approved face, turned to the cabinet.\n    head: view === 'E' ? {kind: 'traced', view: 'front', tilt: 3, flip: true} : {kind: 'traced', view: 'back', tilt: 3},\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 9237,
+      "line": 125,
+      "was": "    lamps: seen.lamps, glow: null, face: false, depthM: seen.depthM, breathMs: 4600,\n    work: echoWork, fit, arms, report: seen.report,\n",
+      "now": "    lamps: seen.lamps, glow: null, face: view === 'E', depthM: seen.depthM, breathMs: 4600,\n    // View E holds the pose for now: a breath and a blink, no work motion.\n    work: view === 'E' ? null : echoWork, fit, arms, report: seen.report,\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 9564,
+      "line": 132,
+      "was": "",
+      "now": "// ---------- Mira (c8) with the checklist: as in view A, seen by this view's camera ----------\n\n/**\n * The parts' order, far to near, where the view sees her. C, from her right side: the far arm is behind her, the\n * near hand grips the checklist's near edge in front of it. E, three-quarters from the front: as view A, the\n * checklist's back toward us, over her chest, her hands on its edges.\n */\nconst MIRA_ORDER = Object.freeze({\n  C: Object.freeze(['legF', 'legN', 'armF', 'neck', 'torso', 'belt', 'reel', 'head', 'pad', 'armN']),\n  E: Object.freeze(['legF', 'legN', 'neck', 'torso', 'belt', 'reel', 'head', 'pad', 'armF', 'armN']),\n});\n\n/** Mira reading the checklist in a view other than A: view A's pose and props, held (a breath, no work motion yet). */\nfunction miraIn(view) {\n  const seen = seenIn(view, 'c8'), a = STATIONS_A_VIEW.c8;\n  if (!seen || !MIRA_ORDER[view]) return null;\n  const pose = Object.freeze({...a.pose, head: {...a.pose.head, flip: seen.angle < 0}, order: MIRA_ORDER[view]});\n  return Object.freeze({\n    ...a, key: `mira-checklist-${view.toLowerCase()}`, view,\n    angle: seen.angle, distance: seen.distance, off: seen.off, edge: seen.edge, weight: seen.weight, spot: seen.spot, faces: seen.faces,\n    pose, props: {pad: a.props.pad, reel: a.props.reel},\n    lamps: seen.lamps, depthM: seen.depthM, report: seen.report, work: null, stays: Object.freeze(['reel']),\n  });\n}\n\n// ---------- Atlas (c4) leaning back on the crates ----------\n\n/**\n * The board's gesture for Atlas's place (A4, leanCrates): \"leaning back on the crates, the arms folded, the ankles\n * crossed\", held in three dimensions. The plan's lower crate is 0.62 m high and its face is 0.31 m behind Atlas's spot\n * in each of views B, C and E (the reports move the spot along the stack; the facing is the same). So Atlas half sits\n * on its front edge: the pelvis 0.22 m behind the spot and a little lower than standing, the legs nearly straight to\n * the crossed ankles (the right over the left), the body leaning back about 10 degrees, the arms folded high.\n */\nconst ATLAS_BODY = (() => {\n  const pelvis = [0, 100, -30], hipR = [10.5, 98, -30], hipL = [-10.5, 98, -30];\n  const right = legTo(hipR, [-4, 18.5, 6], 1), left = legTo(hipL, [5, 18.5, 2], -1);\n  const sR = [24, 151, -40], sL = [-24, 151, -40];\n  const armR = armTo(sR, [-14, 128, -25], 1, [0.5, -0.8, 0.3]), armL = armTo(sL, [14, 131, -23], -1, [-0.5, -0.8, 0.3]);\n  return {\n    pelvis, hipR, hipL, kR: right.mid, aR: right.end, kL: left.mid, aL: left.end,\n    neck: [0, 159, -41], twist: 0, sR, sL,\n    eR: armR.mid, wR: armR.end, eL: armL.mid, wL: armL.end,\n    // The right hand is tucked under the left arm; the left lies on the right upper arm.\n    handR: {type: 'none'}, handL: {type: 'fist'},\n  };\n})();\n/**\n * The parts' order, far to near. B, from Atlas's right: the far arm is behind the body. C, three-quarters from the\n * front and right: the left forearm lies over the right. E, from the front and a little to the left: the left arm\n * is the near one, over the right; the right leg crosses over the left, so it comes after it.\n */\nconst ATLAS_ORDER = Object.freeze({\n  B: Object.freeze(['legF', 'legN', 'armF', 'neck', 'torso', 'belt', 'armN', 'head']),\n  C: Object.freeze(['legF', 'legN', 'neck', 'torso', 'belt', 'armN', 'armF', 'head']),\n  E: Object.freeze(['legN', 'legF', 'neck', 'torso', 'belt', 'armF', 'armN', 'head']),\n});\n\nfunction atlasIn(view) {\n  const seen = seenIn(view, 'c4');\n  if (!seen || !ATLAS_ORDER[view]) return null;\n  const pose = Object.freeze({\n    ...ATLAS_BODY,\n    // Turned as Room B's people's faces are (headFlip in turn.mjs): from Atlas's right in B and C it looks the way\n    // Atlas faces, toward the room and not back at the crates; in E, nearly from the front, as Room B's front-on people.\n    head: {kind: 'traced', view: 'front', tilt: -5},\n    order: ATLAS_ORDER[view],\n  });\n  return Object.freeze({\n    id: 'c4', name: 'Atlas', key: `atlas-crates-${view.toLowerCase()}`, title: 'Leaning back on the crates, the arms folded', view,\n    angle: seen.angle, distance: seen.distance, off: seen.off, deep: true, edge: seen.edge, weight: seen.weight, spot: seen.spot, faces: seen.faces,\n    pose, props: {}, lamps: seen.lamps, glow: null, face: true, depthM: seen.depthM, breathMs: 4700,\n    work: null, report: seen.report,\n  });\n}\n\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     },
+     {
+      "at": 9682,
+      "line": 133,
+      "was": "export const STATIONS_VIEWS = Object.freeze(Object.fromEntries(['B', 'C', 'D', 'E'].map(view => [view, Object.freeze(Object.fromEntries([['c9', echoIn(view)]].filter(([, station]) => station)))])));\n",
+      "now": "export const STATIONS_VIEWS = Object.freeze(Object.fromEntries(['B', 'C', 'D', 'E'].map(view => [view, Object.freeze(Object.fromEntries([['c9', echoIn(view)], ['c8', miraIn(view)], ['c4', atlasIn(view)]].filter(([, station]) => station)))])));\n",
+      "why": "sheet: views B, C and E, Mira with the checklist, Atlas leaning on the crates, and Echo in view E (the same sheet)"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/measured.mjs",
+    "from": "design/room-views/people/room-a-view-d/module/room-a-views/measured.mjs",
+    "sha256": "86822936bca4553631215142c6b7a30653656bdcd098dd125ba39a1cd1ab1604",
+    "bytes": 671,
+    "changes": [
+     {
+      "at": 367,
+      "line": 5,
+      "was": "// Room A, views B to E: development files.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 411,
+      "line": 6,
+      "was": "export const MEASURED = Object.freeze({\"D\":{\"c1\":{\"figure\":[-52,-199.9,40.8,37.2],\"head\":[-28.9,-199.9,25.8,-142.3]},\"c9\":{\"figure\":[-49.4,-222.9,53.9,-1],\"head\":[-15,-222.9,26.2,-156]},\"c3\":{\"figure\":[-29.8,-152,53.1,28.7],\"head\":[-17.3,-152,46.7,-83.9]}}});\n",
+      "now": "export const MEASURED = Object.freeze({\"B\":{\"c1\":{\"figure\":[-39.5,-200.3,39.4,20.5],\"head\":[-24,-200.3,30.7,-143]},\"c4\":{\"figure\":[-83.1,-215.3,27.2,3.9],\"head\":[-83.1,-215.3,-26.5,-162.2]},\"c3\":{\"figure\":[-40.8,-148.7,46.4,28.8],\"head\":[-26.5,-148.7,38.7,-84]}},\"C\":{\"c1\":{\"figure\":[-41.6,-198.9,52.5,19.8],\"head\":[-18.9,-198.9,35.8,-141.3]},\"c8\":{\"figure\":[-41.3,-230.2,40.3,-0.3],\"head\":[-41.3,-230.2,30.7,-149.2]},\"c4\":{\"figure\":[-61.5,-223.7,20.6,2.9],\"head\":[-61.5,-223.7,-4.8,-170.5]}},\"D\":{\"c1\":{\"figure\":[-52,-199.9,40.8,37.2],\"head\":[-28.9,-199.9,25.8,-142.3]},\"c9\":{\"figure\":[-49.4,-222.9,53.9,-1],\"head\":[-15,-222.9,26.2,-156]},\"c3\":{\"figure\":[-29.8,-152,53.1,28.7],\"head\":[-17.3,-152,46.7,-83.9]}},\"E\":{\"c8\":{\"figure\":[-42.7,-230.5,37.5,-0.6],\"head\":[-42.7,-230.5,29.4,-149.7]},\"c9\":{\"figure\":[-77.8,-215.4,21,0.2],\"head\":[-45.1,-215.4,18.4,-158.8]},\"c4\":{\"figure\":[-32.9,-224,47.2,2.4],\"head\":[-32.9,-224,23.7,-171]}}});\n",
+      "why": "sheet: views B, C and E, each person measured in the held pose (the same sheet)"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/measured-a.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-a-views/measured-a.mjs",
+    "sha256": "78c1c0eed6a0f2b8bdaffe92fad0d79e8d0483b7f24e077e7ddc84c94b1bf446",
+    "bytes": 715,
+    "changes": [
+     {
+      "at": 398,
+      "line": 5,
+      "was": "// Room A, view A: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/tones-a.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-a-views/tones-a.mjs",
+    "sha256": "d4b14b282ffda19b5feb6bbd0d38908cd2c8d36aab026e329d2f5e33a758a6aa",
+    "bytes": 1499,
+    "changes": [
+     {
+      "at": 661,
+      "line": 7,
+      "was": "// Room A, view A: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/camera.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-b-views/camera.mjs",
+    "sha256": "b229065756bc5e5c3d951fff5101ba900cbcbb2e7b65b8f3c07a2de398e19ba3",
+    "bytes": 7464,
+    "changes": [
+     {
+      "at": 471,
+      "line": 5,
+      "was": "// Room B, all five views: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 889,
+      "line": 12,
+      "was": "import {VISITS} from '../room-a-views/visits-a.mjs';\n",
+      "now": "import {VISITS} from './cameras-a.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     },
+     {
+      "at": 4021,
+      "line": 57,
+      "was": "\n/**\n * A walk's path as the drawing needs it: the deck points joined into one line, with its length.\n * at(m): the deck point m metres along, and the way the walker faces there (0 north, 90 east); the way changes at a\n * corner over a short stretch (turn, m), so a walker does not snap round it.\n */\nexport function pathOf(points, {turn = 0.24, mergeUnder = 0} = {}) {\n  // A leg shorter than mergeUnder is a corner cut small. The walker's feet follow every point of it, but the way they\n  // face turns through it as through one corner: taken from the same path with that leg's two ends drawn together.\n  const facing = mergeUnder > 0 ? pathOf(merged(points, mergeUnder), {turn}) : null;\n  const legs = [];\n  let total = 0;\n  for (let i = 1; i < points.length; i += 1) {\n    const a = points[i - 1], b = points[i], length = Math.hypot(b[0] - a[0], b[1] - a[1]);\n    if (length < 1e-6) continue;\n    legs.push({a, b, from: total, length, way: bearing(a, b)});\n    total += length;\n  }\n  const at = m => {\n    const d = Math.max(0, Math.min(total, m));\n    let i = legs.findIndex(leg => d <= leg.from + leg.length);\n    if (i < 0) i = legs.length - 1;\n    const leg = legs[i], t = (d - leg.from) / leg.length, point = [leg.a[0] + (leg.b[0] - leg.a[0]) * t, leg.a[1] + (leg.b[1] - leg.a[1]) * t];\n    // Near a corner the way turns from the leg before to the leg after, half the turn on each side of it.\n    let way = leg.way;\n    const before = legs[i - 1], after = legs[i + 1], half = turn / 2;\n    if (after && leg.from + leg.length - d < half) way = leg.way + around(after.way - leg.way) * (0.5 * (1 - (leg.from + leg.length - d) / half));\n    else if (before && d - leg.from < half) way = leg.way - around(leg.way - before.way) * (0.5 * (1 - (d - leg.from) / half));\n    if (facing) way = facing.at((d / total) * facing.length).way;\n    return {point, way: around(way), leg: i};\n  };\n  return {points, legs, length: total, at};\n}\n\n/** Points with every two that are closer than `under` drawn together into their middle. */\nfunction merged(points, under) {\n  const out = [points[0]];\n  for (let i = 1; i < points.length; i += 1) {\n    const a = out[out.length - 1], b = points[i];\n    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < under && i < points.length - 1 && out.length > 1) out[out.length - 1] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];\n    else out.push(b);\n  }\n  return out;\n}\n\n/**\n * The walks whose listed path has a corner cut by a very short leg, where the walker would turn one way and then\n * the other within two drawings (the Lead, 18 November: smooth Atlas's corner in view E). The length under which a\n * leg is taken as part of its corner, m. The accepted views' walks are as they were.\n */\nconst SMOOTHED = Object.freeze({});\n\n/** A walk of a view, by the walker's id: the sheet's path there, and the same path back. */\nexport function walkOf(view, id) {\n  const walk = VISITS.views[view]?.walks[id];\n  if (!walk) return null;\n  const mergeUnder = SMOOTHED[view]?.[id] ?? 0;\n  const there = pathOf(walk.points, {mergeUnder}), back = pathOf(walk.points.slice().reverse(), {mergeUnder});\n  return {...walk, id, there, back};\n}\n\n/** The lamps on a walker m metres along a walk (the sheet gives them every 0.25 m): the nearest entry's. */\nexport function lampsAt(walk, m) {\n  let best = walk.lamps[0];\n  for (const entry of walk.lamps) if (Math.abs(entry.atM - m) < Math.abs(best.atM - m)) best = entry;\n  return best.lamps;\n}\n",
+      "now": "",
+      "why": "cut: the walks cut from the camera (pathOf, merged, SMOOTHED, walkOf, lampsAt), as 0.1.0 cut Room B's"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/lighting.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-b-views/lighting.mjs",
+    "sha256": "17350a21bf1536fc4890705fae1331730141660101fa62dc4367b3326faf9187",
+    "bytes": 4029,
+    "changes": [
+     {
+      "at": 387,
+      "line": 5,
+      "was": "// Room B, all five views: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 783,
+      "line": 12,
+      "was": "import {TONES} from '../room-a-views/tones-a.mjs';\n",
+      "now": "import {TONES} from './tones-a.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/station.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-b-views/station.mjs",
+    "sha256": "15477f9e0cc6e759bb2ec8be6bd073348018f5df663e7264a24b077cf04d6406",
+    "bytes": 14235,
+    "changes": [
+     {
+      "at": 841,
+      "line": 10,
+      "was": "// Room B, all five views: nothing here is in the repository.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 1577,
+      "line": 21,
+      "was": "import {groundOf} from '../room-b-people/ground.mjs';\n",
+      "now": "import {groundOf} from './ground.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     },
+     {
+      "at": 1722,
+      "line": 24,
+      "was": "import {offAxis} from '../room-b-visit/walk.mjs';\n",
+      "now": "import {offAxis} from './walk.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     }
+    ]
+   },
+   {
+    "file": "room-a-views/ground.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-b-people/ground.mjs",
+    "sha256": "494c352ec23fb8544bf2825780656f86d2f21d80a677dd1e7cd7794544a723e4",
+    "bytes": 8291,
+    "changes": [
+     {
+      "at": 736,
+      "line": 8,
+      "was": "// Part of the one-view test of Room B (Mira's view): nothing here is in the repository yet.\n",
+      "now": "// Ported into room-people-0.2.0 from #403 at d38d8d72: sources.json lists every line that differs.\n",
+      "why": "header: the header line that said the file was not in the repository"
+     },
+     {
+      "at": 830,
+      "line": 10,
+      "was": "import {lampOf} from './lit.mjs';\n",
+      "now": "import {lampOf} from '../room-b-people/lit.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     },
+     {
+      "at": 945,
+      "line": 12,
+      "was": "import {TONES} from '../room-a-views/tones-a.mjs';\n",
+      "now": "import {TONES} from './tones-a.mjs';\n",
+      "why": "imports: Room A's own files in this folder, the excerpts, and finishAt from the excerpt 0.1.0 ported"
+     }
+    ]
+   }
+  ],
+  "excerpts": [
+   {
+    "file": "room-a-views/at-capsule.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-b-views/at-capsule.mjs",
+    "sha256": "cfc5339ae0fe119e450ba9275b6f559a651dfde77fa741651efb5470cce284a5",
+    "lines": [
+     [
+      77,
+      88
+     ]
+    ],
+    "adds": "the imports of EYE and VIEW",
+    "taken": "3aa7d5f628769587747a3549f3e204c41468c4d5e4a8e9635f54abe4f9e65457"
+   },
+   {
+    "file": "room-a-views/walk.mjs",
+    "from": "design/room-views/people/room-b/module/room-b-visit/walk.mjs",
+    "sha256": "642e29ba4c6d5e1c5ca94e6e3116eb4fbe0074f562c6921f6e468c120229dbfb",
+    "lines": [
+     [
+      21,
+      21
+     ],
+     [
+      97,
+      117
+     ]
+    ],
+    "taken": "b2ff972c17e17276fe2602def7375c6122bc18cab41c16671d011f1279db2a20"
+   },
+   {
+    "file": "room-a-views/cameras-a.mjs",
+    "from": "design/room-views/people/room-a-view-a/module/room-a-views/visits-a.mjs",
+    "sha256": "b21f51471856191509d9526ce83902f88c29da3e369bb5c4f35113d265b53158",
+    "keeps": "source, sha256, room, version, phones, and views[view].camera and views[view].people",
+    "taken": "80e0c004071f653ca00f87b4c7bc1f0796cf666c3454ab1569fa69ac9c2452ba"
+   }
+  ]
+ }
+}

@@ -1,0 +1,978 @@
+{
+ "release": "room-views-1.0.0",
+ "what": "Web copies of the painted rooms' pictures, cut to the part every supported stage shows. A candidate: Integration admits it to design/releases/ with the budget.",
+ "aiGenerated": true,
+ "cut": [
+  84,
+  0,
+  940,
+  1536
+ ],
+ "plateSize": [
+  1024,
+  1536
+ ],
+ "budgetBytesPerView": 700000,
+ "encodings": {
+  "plate": "WebP, quality 92, method 6",
+  "band": "WebP lossless, method 6",
+  "mask": "WebP lossless, method 6",
+  "extend": "WebP, quality 92, method 6 (alpha lossless)",
+  "mask-extend": "WebP lossless, method 6"
+ },
+ "reach": 200,
+ "limits": {
+  "plate": {
+   "ssimMean": 0.985,
+   "ssimP1": 0.95
+  },
+  "band": "exact",
+  "mask": "exact",
+  "extend": {
+   "ssimMean": 0.985,
+   "ssimP1": 0.95,
+   "alpha": "exact"
+  },
+  "mask-extend": "exact"
+ },
+ "rooms": {
+  "room-b": {
+   "A": {
+    "files": [
+     {
+      "name": "PV6-A-2.png",
+      "kind": "plate",
+      "master": "room-b/view-a/PV6-A-2.png",
+      "masterSha256": "738061ae21931cabf70ba7e82ebb916c1dabcc5c2b16ac3bf6c65663d13783a5",
+      "box": [
+       84,
+       0,
+       940,
+       1536
+      ],
+      "copy": "room-b/a/PV6-A-2.webp",
+      "bytes": 377294,
+      "sha256": "88987869c8a678affe9db420f9fae9789b21d2c5f4e409b2fdcc8876587e331c",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-0.png",
+      "kind": "band",
+      "master": "room-b/view-a/bands/band-0.png",
+      "masterSha256": "d6da22b89a6deec4da029310d5c6c60570b7742ea3b8538274f80984c8cdcf73",
+      "box": [
+       414,
+       818,
+       891,
+       1035
+      ],
+      "copy": "room-b/a/band-0.webp",
+      "bytes": 48596,
+      "sha256": "77f3aec599d2a85424024d474a6f6038c3644691a29b0407a81e4dddf1447931",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-1.png",
+      "kind": "band",
+      "master": "room-b/view-a/bands/band-1.png",
+      "masterSha256": "3aeff34c161169a9a31cec376b2e5534c03d73053b9d237dbe72ab31b7e7156b",
+      "box": [
+       404,
+       828,
+       782,
+       1050
+      ],
+      "copy": "room-b/a/band-1.webp",
+      "bytes": 46510,
+      "sha256": "ae05229501f8d0518e4429ef06a07d26b82add3c679d35744868bcf3e424fa15",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-2.png",
+      "kind": "band",
+      "master": "room-b/view-a/bands/band-2.png",
+      "masterSha256": "c5a5ec9ad7df0b4dfc7d317fc37b3620c4bb3b1d9d7866f57b6a0da0a57e4ebe",
+      "box": [
+       187,
+       798,
+       449,
+       1286
+      ],
+      "copy": "room-b/a/band-2.webp",
+      "bytes": 167492,
+      "sha256": "4925b7c0d957da386ba1e595d2dcd8a37b5b79050d2dbfd97775507c415fb220",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-skylight.png",
+      "kind": "mask",
+      "master": "room-b/view-a/masks/mask-skylight.png",
+      "masterSha256": "8372fd1e0a933b302051201cad88aee1351c70f74ae019a685bba1527daa1baf",
+      "box": [
+       375,
+       0,
+       940,
+       410
+      ],
+      "copy": "room-b/a/mask-skylight.webp",
+      "bytes": 4732,
+      "sha256": "6dd025b586bc1d45519809277870c38bd1b38371c0194d953d21078c7066f592",
+      "aiGenerated": true
+     },
+     {
+      "name": "extend-top.png",
+      "kind": "extend",
+      "from": "room-b/view-a/PV6-A-2.png",
+      "masterSha256": "738061ae21931cabf70ba7e82ebb916c1dabcc5c2b16ac3bf6c65663d13783a5",
+      "box": [
+       84,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/a/extend-top.webp",
+      "bytes": 2456,
+      "sha256": "7769c0402e3f981dc6e865714a2f1d0c6252204ef78fef30811aa7a726c34b99",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "extend-bottom.png",
+      "kind": "extend",
+      "from": "room-b/view-a/PV6-A-2.png",
+      "masterSha256": "738061ae21931cabf70ba7e82ebb916c1dabcc5c2b16ac3bf6c65663d13783a5",
+      "box": [
+       84,
+       1536,
+       940,
+       1736
+      ],
+      "copy": "room-b/a/extend-bottom.webp",
+      "bytes": 3154,
+      "sha256": "9770154a00ba04fd436263442566091a7143f3ea8cb2e076551a12c8aef0ebd7",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "mask-skylight-top.png",
+      "kind": "mask-extend",
+      "from": "room-b/view-a/masks/mask-skylight.png",
+      "masterSha256": "8372fd1e0a933b302051201cad88aee1351c70f74ae019a685bba1527daa1baf",
+      "box": [
+       468,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/a/mask-skylight-top.webp",
+      "bytes": 46,
+      "sha256": "fee2f565de15721b686bff58258c05c62d50a08ef99834156fa5fe65a3996947",
+      "aiGenerated": true,
+      "how": "code: the mask open over the columns where its glass meets the edge (room-views-release.py mask_extension())"
+     }
+    ],
+    "bytes": 650280
+   },
+   "B": {
+    "files": [
+     {
+      "name": "PV6-B-1.png",
+      "kind": "plate",
+      "master": "room-b/view-b/PV6-B-1.png",
+      "masterSha256": "42335c0b4eb22abe89f2549c854bade94007ef9533641f5a0a0fbcbca1eb6f81",
+      "box": [
+       84,
+       0,
+       940,
+       1536
+      ],
+      "copy": "room-b/b/PV6-B-1.webp",
+      "bytes": 328448,
+      "sha256": "dc30f2da82fc14d407c4842067016ad46805c29f1ace9719c3211c0d2d0b5558",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-0.png",
+      "kind": "band",
+      "master": "room-b/view-b/bands/band-0.png",
+      "masterSha256": "3b1a08170c2ead83afc0d16be0a12fb5fcdb450690e32847f42dbac59952bfa6",
+      "box": [
+       551,
+       819,
+       593,
+       832
+      ],
+      "copy": "room-b/b/band-0.webp",
+      "bytes": 1276,
+      "sha256": "d02777f465768130931392d767062dceecf30a84e5d66222e4af825034c906e4",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-1.png",
+      "kind": "band",
+      "master": "room-b/view-b/bands/band-1.png",
+      "masterSha256": "eb666e660b71b892bd4831526bf5a565240ed017137966dc68e4ecc3e3d00616",
+      "box": [
+       536,
+       821,
+       661,
+       1042
+      ],
+      "copy": "room-b/b/band-1.webp",
+      "bytes": 41384,
+      "sha256": "33eec8df571177e001b5e11ea0aeb71bf458b14be534814eaf3ae6a857dc2d53",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-2.png",
+      "kind": "band",
+      "master": "room-b/view-b/bands/band-2.png",
+      "masterSha256": "f58fa91bf9c70d33011e03ea4c66268905ffc1c37d9b93d2fef072c682c07595",
+      "box": [
+       268,
+       871,
+       940,
+       1162
+      ],
+      "copy": "room-b/b/band-2.webp",
+      "bytes": 72162,
+      "sha256": "d38d9cc3da462507d7f51a147b76aa3fd590fabcf5ddda2dfd5264d4b1c8d488",
+      "aiGenerated": true
+     },
+     {
+      "name": "capsule-2.png",
+      "kind": "band",
+      "master": "room-b/view-b/bands/capsule-2.png",
+      "masterSha256": "552862c55fcee56dec97164e4e5e34fc6e0ff1de7107bcc785c4a88ab0697e3a",
+      "box": [
+       292,
+       790,
+       374,
+       902
+      ],
+      "copy": "room-b/b/capsule-2.webp",
+      "bytes": 14890,
+      "sha256": "0a8004eaf3b84c3a72bb8fb76438d1e163ab15cb123bc9888e2cf6f7c31d4d67",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-3.png",
+      "kind": "band",
+      "master": "room-b/view-b/bands/band-3.png",
+      "masterSha256": "4bad8f8938c0ba1f86a3a2ddd5ae2709e42b1330e2402f715b746b688517675a",
+      "box": [
+       255,
+       932,
+       439,
+       1325
+      ],
+      "copy": "room-b/b/band-3.webp",
+      "bytes": 97716,
+      "sha256": "cea592754cfdeae132b036202d6f766fd7bbe2b7cfd0e9e63c6c6ce8304fb455",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-skylight.png",
+      "kind": "mask",
+      "master": "room-b/view-b/masks/mask-skylight.png",
+      "masterSha256": "faaae57775acb9f38acf0edd77085de2977db1723abc1c99eef6e5796b86b4d8",
+      "box": [
+       253,
+       0,
+       940,
+       388
+      ],
+      "copy": "room-b/b/mask-skylight.webp",
+      "bytes": 3328,
+      "sha256": "e20744654037be83afd227d6c9a7818c746cae72f68b96cb8b8c88575d165908",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-screen.png",
+      "kind": "mask",
+      "master": "people/room-b/rooms/B/mask-screen.derived.png",
+      "masterSha256": "52abafc8d37b1bd87e09980cb23acf5f49b3e33dbe1ea0d3faf3a6eaab309b48",
+      "box": [
+       271,
+       629,
+       373,
+       746
+      ],
+      "copy": "room-b/b/mask-screen.webp",
+      "bytes": 278,
+      "sha256": "95fc92defbf781b79c212cf678a4472dc47c278e7e5b7e0331fffdeafe474977",
+      "aiGenerated": true
+     },
+     {
+      "name": "extend-top.png",
+      "kind": "extend",
+      "from": "room-b/view-b/PV6-B-1.png",
+      "masterSha256": "42335c0b4eb22abe89f2549c854bade94007ef9533641f5a0a0fbcbca1eb6f81",
+      "box": [
+       84,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/b/extend-top.webp",
+      "bytes": 2546,
+      "sha256": "2080dd8a56e30f6144dfc4bd0703b83a9e4c69b831969212e955587b2b5186a6",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "extend-bottom.png",
+      "kind": "extend",
+      "from": "room-b/view-b/PV6-B-1.png",
+      "masterSha256": "42335c0b4eb22abe89f2549c854bade94007ef9533641f5a0a0fbcbca1eb6f81",
+      "box": [
+       84,
+       1536,
+       940,
+       1736
+      ],
+      "copy": "room-b/b/extend-bottom.webp",
+      "bytes": 3390,
+      "sha256": "8140965bc6160150376bee94532de3b2f64e0648c9a59c3b2ea84697b5266ebd",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "mask-skylight-top.png",
+      "kind": "mask-extend",
+      "from": "room-b/view-b/masks/mask-skylight.png",
+      "masterSha256": "faaae57775acb9f38acf0edd77085de2977db1723abc1c99eef6e5796b86b4d8",
+      "box": [
+       255,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/b/mask-skylight-top.webp",
+      "bytes": 66,
+      "sha256": "0dbd56c131f8b7277e66d40e738c899235fea7f3fa771a8650433024f73af9be",
+      "aiGenerated": true,
+      "how": "code: the mask open over the columns where its glass meets the edge (room-views-release.py mask_extension())"
+     }
+    ],
+    "bytes": 565484
+   },
+   "C": {
+    "files": [
+     {
+      "name": "PV6-C-2.png",
+      "kind": "plate",
+      "master": "room-b/view-c/PV6-C-2.png",
+      "masterSha256": "b8e59a54f9634225fa2c1932323e3e3ea326e8aa7bec19e788e042810cdb182c",
+      "box": [
+       84,
+       0,
+       940,
+       1536
+      ],
+      "copy": "room-b/c/PV6-C-2.webp",
+      "bytes": 283312,
+      "sha256": "2d1cfeb243427235526436a8bd94dc50d71f49e50dc4468d9644f722e2d49a2c",
+      "aiGenerated": true
+     },
+     {
+      "name": "wall-0.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/wall-0.png",
+      "masterSha256": "03a17152fe9be4a8f342be1e3da82b6da895c83f888fb12fb11f9a0a685de39e",
+      "box": [
+       283,
+       941,
+       832,
+       965
+      ],
+      "copy": "room-b/c/wall-0.webp",
+      "bytes": 3242,
+      "sha256": "479b2e6de100e01d97005501a248c8eb593dae822e5f29926d6f0102000a0891",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-0.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/band-0.png",
+      "masterSha256": "4b4dc0a256e251cdd8f5b656636ff0e28d52baa579b4e33b1580bb01c6fe3514",
+      "box": [
+       451,
+       843,
+       694,
+       878
+      ],
+      "copy": "room-b/c/band-0.webp",
+      "bytes": 6488,
+      "sha256": "4d62f126ef9bf54163f7079b630987e3d187725937733c9f7a81ab284a47c2ca",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-1.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/band-1.png",
+      "masterSha256": "d5d4a0f94a1dbf2144384554baf1474096a816223eb41c488737e32c09c49181",
+      "box": [
+       581,
+       846,
+       611,
+       856
+      ],
+      "copy": "room-b/c/band-1.webp",
+      "bytes": 680,
+      "sha256": "efbfc949061c7449b0e1ab9269f45969f37af7321dd1deaaabf29c9205b2c0e0",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-2.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/band-2.png",
+      "masterSha256": "5c6cc22772240cd7db502b372ff079890bb3fba4801d9c5f1bc63ae9098688b6",
+      "box": [
+       440,
+       836,
+       940,
+       1122
+      ],
+      "copy": "room-b/c/band-2.webp",
+      "bytes": 132040,
+      "sha256": "8079af5b172cbe8ef55f4eebfdf2e2681d41682cd2d8448a4f11838748987b02",
+      "aiGenerated": true
+     },
+     {
+      "name": "stool-2.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/stool-2.png",
+      "masterSha256": "dc9e7f33b245b253470f6317cf45c115accd8a12d36b6e7c5c097c451a8d88b8",
+      "box": [
+       197,
+       1077,
+       328,
+       1133
+      ],
+      "copy": "room-b/c/stool-2.webp",
+      "bytes": 9372,
+      "sha256": "fe6a4115475eb684b563fb4da7639d0e55ccf928e669fc20026758856536b7f2",
+      "aiGenerated": true
+     },
+     {
+      "name": "capsule-2.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/capsule-2.png",
+      "masterSha256": "7a335d59ba0550e7179e886a6d28271eba711cd43cfed8e5c03fa44a37c81ff2",
+      "box": [
+       611,
+       778,
+       663,
+       866
+      ],
+      "copy": "room-b/c/capsule-2.webp",
+      "bytes": 7678,
+      "sha256": "7d383ef000e74279ddcb25cbab347ba144f7de0ca7007bc28eb1b941e23d601e",
+      "aiGenerated": true
+     },
+     {
+      "name": "fix-2.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/fix-2.png",
+      "masterSha256": "cdab56addf9870495d41626a433134d234df11de41fc3a7f3fefbaefa342edfc",
+      "box": [
+       609,
+       793,
+       617,
+       866
+      ],
+      "copy": "room-b/c/fix-2.webp",
+      "bytes": 70,
+      "sha256": "f4c12decc72df71dccb7da5fe052726a4f83600367a3007eecf4b9f6aa2e7768",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-3.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/band-3.png",
+      "masterSha256": "e05d1ed1a79a9b6cd44ac066215ac169f12a9ebc26146eef7a11eb646fd3e10b",
+      "box": [
+       84,
+       1099,
+       400,
+       1536
+      ],
+      "copy": "room-b/c/band-3.webp",
+      "bytes": 191536,
+      "sha256": "f3a5fcd00e04df73f23f99367cde9d3534a948ff1239ed1507b40b40ae08f21e",
+      "aiGenerated": true
+     },
+     {
+      "name": "stool-3.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/stool-3.png",
+      "masterSha256": "162f5c6230eb65c9b3b6cd5679170aad5b9497e21dfd3640a3d9e7f864ea36a9",
+      "box": [
+       278,
+       1109,
+       316,
+       1117
+      ],
+      "copy": "room-b/c/stool-3.webp",
+      "bytes": 126,
+      "sha256": "e354aa8efc0b6a91243faaf67a17f085f9028f7e37a0df875230b2a2d69df80b",
+      "aiGenerated": true
+     },
+     {
+      "name": "fix-3.png",
+      "kind": "band",
+      "master": "room-b/view-c/bands/fix-3.png",
+      "masterSha256": "607e29dee6edd4c3b8d958d6238abfe608cd3e588ad51f40521ae50edd00235c",
+      "box": [
+       167,
+       1071,
+       349,
+       1145
+      ],
+      "copy": "room-b/c/fix-3.webp",
+      "bytes": 15830,
+      "sha256": "1950dca466fcf5bd6159a92aa6a99209654679e013091fa3dcf541efe7950893",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-skylight.png",
+      "kind": "mask",
+      "master": "room-b/view-c/masks/mask-skylight.png",
+      "masterSha256": "b1f9f5d9b147b25d8263a48163e1d9031265512b3284ea51c04540b7787d1588",
+      "box": [
+       204,
+       0,
+       940,
+       399
+      ],
+      "copy": "room-b/c/mask-skylight.webp",
+      "bytes": 3550,
+      "sha256": "870c6a869a583ffa46233fa39093de33785a7b7af14649478162b911cf8e9d90",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-window.png",
+      "kind": "mask",
+      "master": "room-b/view-c/masks/mask-window.png",
+      "masterSha256": "924afe058646d8fc54724d0461026ed4d639a69d374100c20d1a64b5981c625f",
+      "box": [
+       84,
+       495,
+       248,
+       792
+      ],
+      "copy": "room-b/c/mask-window.webp",
+      "bytes": 742,
+      "sha256": "96c43e0fa5521a261f164e1f30f1e01f4308199f60aed116e9d3deaac02926ee",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-screen.png",
+      "kind": "mask",
+      "master": "people/room-b/rooms/C/mask-screen.derived.png",
+      "masterSha256": "0262fee6565d418e903a25820fbbc42e497ba19d571f00649cd52f8db9637223",
+      "box": [
+       692,
+       646,
+       849,
+       742
+      ],
+      "copy": "room-b/c/mask-screen.webp",
+      "bytes": 212,
+      "sha256": "d22f21b2a3c65ad70adaaafd410ef0e9f6d74f761d5d7e82f249ec4e31c15991",
+      "aiGenerated": true
+     },
+     {
+      "name": "extend-top.png",
+      "kind": "extend",
+      "from": "room-b/view-c/PV6-C-2.png",
+      "masterSha256": "b8e59a54f9634225fa2c1932323e3e3ea326e8aa7bec19e788e042810cdb182c",
+      "box": [
+       84,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/c/extend-top.webp",
+      "bytes": 2352,
+      "sha256": "d429de42fc0ae0f681eb49fb0aae7ac1ccf832ab3832988fa4a47bf97d26f4a7",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "extend-bottom.png",
+      "kind": "extend",
+      "from": "room-b/view-c/PV6-C-2.png",
+      "masterSha256": "b8e59a54f9634225fa2c1932323e3e3ea326e8aa7bec19e788e042810cdb182c",
+      "box": [
+       84,
+       1536,
+       940,
+       1736
+      ],
+      "copy": "room-b/c/extend-bottom.webp",
+      "bytes": 3052,
+      "sha256": "a52c41dfccffb5e19539557f976e31b4baabcd80f14aa66addef1356eaef9230",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "mask-skylight-top.png",
+      "kind": "mask-extend",
+      "from": "room-b/view-c/masks/mask-skylight.png",
+      "masterSha256": "b1f9f5d9b147b25d8263a48163e1d9031265512b3284ea51c04540b7787d1588",
+      "box": [
+       206,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/c/mask-skylight-top.webp",
+      "bytes": 64,
+      "sha256": "d2ab1173906d6b2140808819cd457f2f3592aa46703fd6473c04fe15602faf66",
+      "aiGenerated": true,
+      "how": "code: the mask open over the columns where its glass meets the edge (room-views-release.py mask_extension())"
+     }
+    ],
+    "bytes": 660346
+   },
+   "D": {
+    "files": [
+     {
+      "name": "PV6-D-3.png",
+      "kind": "plate",
+      "master": "room-b/view-d/PV6-D-3.png",
+      "masterSha256": "bdee3fbc45da6dcbfa47f79089fc1b2b408d4fda6b1b6edf9e940028177137a2",
+      "box": [
+       84,
+       0,
+       940,
+       1536
+      ],
+      "copy": "room-b/d/PV6-D-3.webp",
+      "bytes": 345632,
+      "sha256": "8aa9a503e86311ca1097b37811f5ee3f00a17b4f02adbfb3059b4762ccf55686",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-0.png",
+      "kind": "band",
+      "master": "room-b/view-d/bands/band-0.png",
+      "masterSha256": "7d108089e4a1b559b43d3d10418e1425f780be6382670342632e7358a26ea497",
+      "box": [
+       566,
+       774,
+       935,
+       1046
+      ],
+      "copy": "room-b/d/band-0.webp",
+      "bytes": 31458,
+      "sha256": "7a19aa9039b58572a715bb708ff29910edcaf567845868b8afb1d7e94e8bfad6",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-1.png",
+      "kind": "band",
+      "master": "room-b/view-d/bands/band-1.png",
+      "masterSha256": "dad70699824e40dcb5ca8aca5b6320e7440808af8b60433ad29f90c7c60d59a3",
+      "box": [
+       548,
+       840,
+       940,
+       1091
+      ],
+      "copy": "room-b/d/band-1.webp",
+      "bytes": 81954,
+      "sha256": "1df5076c02276173d4071ca479d27cdab61ce4625ea3d97fe64631bdae1e2e91",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-2.png",
+      "kind": "band",
+      "master": "room-b/view-d/bands/band-2.png",
+      "masterSha256": "022800a046c08e4902353270ccffda99bb042f5bc59632f1f2804825a691de68",
+      "box": [
+       119,
+       871,
+       940,
+       1274
+      ],
+      "copy": "room-b/d/band-2.webp",
+      "bytes": 137410,
+      "sha256": "db3400f2397c807b13d1b109f08d64585835538d44a62c0121b7b3186f29337b",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-skylight.png",
+      "kind": "mask",
+      "master": "room-b/view-d/masks/mask-skylight.png",
+      "masterSha256": "e1c005d1a211253e8156f10870807f52f835d596b072be26256029c769afc8ee",
+      "box": [
+       327,
+       0,
+       940,
+       385
+      ],
+      "copy": "room-b/d/mask-skylight.webp",
+      "bytes": 3954,
+      "sha256": "69a0f49967d676df7140ec582102cebe7ad729e550dfed0cfecbfe476a9911bb",
+      "aiGenerated": true
+     },
+     {
+      "name": "extend-top.png",
+      "kind": "extend",
+      "from": "room-b/view-d/PV6-D-3.png",
+      "masterSha256": "bdee3fbc45da6dcbfa47f79089fc1b2b408d4fda6b1b6edf9e940028177137a2",
+      "box": [
+       84,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/d/extend-top.webp",
+      "bytes": 2520,
+      "sha256": "aaf9c993c6aa0d724f2d0e1d96e648f6eea44a037d72f5547f54b20972a8e17e",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "extend-bottom.png",
+      "kind": "extend",
+      "from": "room-b/view-d/PV6-D-3.png",
+      "masterSha256": "bdee3fbc45da6dcbfa47f79089fc1b2b408d4fda6b1b6edf9e940028177137a2",
+      "box": [
+       84,
+       1536,
+       940,
+       1736
+      ],
+      "copy": "room-b/d/extend-bottom.webp",
+      "bytes": 3072,
+      "sha256": "fd8bb81fb1d7eceb96250abd37148eae29150375192917d51368d6a582d817ac",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "mask-skylight-top.png",
+      "kind": "mask-extend",
+      "from": "room-b/view-d/masks/mask-skylight.png",
+      "masterSha256": "e1c005d1a211253e8156f10870807f52f835d596b072be26256029c769afc8ee",
+      "box": [
+       337,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/d/mask-skylight-top.webp",
+      "bytes": 66,
+      "sha256": "fb594330df2ed555252fba36277901bdb443c21454b508e36746bbf547ea0261",
+      "aiGenerated": true,
+      "how": "code: the mask open over the columns where its glass meets the edge (room-views-release.py mask_extension())"
+     }
+    ],
+    "bytes": 606066
+   },
+   "E": {
+    "files": [
+     {
+      "name": "PV6-E-1.png",
+      "kind": "plate",
+      "master": "room-b/view-e/PV6-E-1.png",
+      "masterSha256": "4b00f639165de3d7e1c6156a9f866f4571b409a49d5162425ed942d7bb82d3f3",
+      "box": [
+       84,
+       0,
+       940,
+       1536
+      ],
+      "copy": "room-b/e/PV6-E-1.webp",
+      "bytes": 340928,
+      "sha256": "dafdb22dbe5486e89065f74bc5fdfab8be0ae700b5c49e3051bf9a8a7fb182fc",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-0.png",
+      "kind": "band",
+      "master": "room-b/view-e/bands/band-0.png",
+      "masterSha256": "bc88168a6517f893f1b315d8fa55ebdff44caf76a8b6b28aa4c63e10e212ef44",
+      "box": [
+       325,
+       867,
+       915,
+       920
+      ],
+      "copy": "room-b/e/band-0.webp",
+      "bytes": 7310,
+      "sha256": "e7d20b869baad3483c03fa7de4599edbf0c16192b75c08e2b7b02750b856aee6",
+      "aiGenerated": true
+     },
+     {
+      "name": "stool-0.png",
+      "kind": "band",
+      "master": "room-b/view-e/bands/stool-0.png",
+      "masterSha256": "6455a92ae905a72cb4eae4efd0a4f313157de22eb75495b663360051898c3fbd",
+      "box": [
+       384,
+       910,
+       447,
+       1020
+      ],
+      "copy": "room-b/e/stool-0.webp",
+      "bytes": 13152,
+      "sha256": "3365ee5ee4247da170a835e1616989f67d16efc4f5ffd51b6adfae8ff8a21ec1",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-1.png",
+      "kind": "band",
+      "master": "room-b/view-e/bands/band-1.png",
+      "masterSha256": "fa04d81165aaf17adc938331d69ec08dab8658091fde0a0e0b777c116a229e23",
+      "box": [
+       254,
+       887,
+       382,
+       1043
+      ],
+      "copy": "room-b/e/band-1.webp",
+      "bytes": 10358,
+      "sha256": "fa44aaeefc7236a683cd623818f5cc4e2d423645a61aa3f4773e58e71f36cf34",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-2.png",
+      "kind": "band",
+      "master": "room-b/view-e/bands/band-2.png",
+      "masterSha256": "7b3696c4d6bcd189207145c59e6d7248ac28defde531337c5e4aa60bbb8c206c",
+      "box": [
+       84,
+       867,
+       940,
+       1304
+      ],
+      "copy": "room-b/e/band-2.webp",
+      "bytes": 131728,
+      "sha256": "d167afa8089a6a6a99a83dce731b39b8b38d42755d2bdef1c97bb3a2b5e14333",
+      "aiGenerated": true
+     },
+     {
+      "name": "stool-2.png",
+      "kind": "band",
+      "master": "room-b/view-e/bands/stool-2.png",
+      "masterSha256": "ee64217c1198fe7f4d92839ba091f86e9636ce3e49a76cc55d81e811c770cc7d",
+      "box": [
+       381,
+       917,
+       385,
+       1014
+      ],
+      "copy": "room-b/e/stool-2.webp",
+      "bytes": 990,
+      "sha256": "1740ee23e7eececf20bf713cdf7110c9714fe668f33e5f9fe34fb1d9ee413f73",
+      "aiGenerated": true
+     },
+     {
+      "name": "band-3.png",
+      "kind": "band",
+      "master": "room-b/view-e/bands/band-3.png",
+      "masterSha256": "ad22a9a23eaca18785db5b9544ab85a7df4a4be4d5a91fbaf4471d121a160b68",
+      "box": [
+       84,
+       983,
+       134,
+       1459
+      ],
+      "copy": "room-b/e/band-3.webp",
+      "bytes": 30836,
+      "sha256": "f96eb4818bbfc85e9948dc4360c8f00027b98881860062504e682267d3f9c2e9",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-skylight.png",
+      "kind": "mask",
+      "master": "room-b/view-e/masks/mask-skylight.png",
+      "masterSha256": "e3a6b5fbfdf48f740a3a212da671a0b2db07793a003fbea29e5f653a2930a827",
+      "box": [
+       287,
+       0,
+       940,
+       433
+      ],
+      "copy": "room-b/e/mask-skylight.webp",
+      "bytes": 4766,
+      "sha256": "951ce43e35c21590642fd91834a716634e6bb2e1dc1512274b8f05dbb88640ba",
+      "aiGenerated": true
+     },
+     {
+      "name": "mask-window.png",
+      "kind": "mask",
+      "master": "room-b/view-e/masks/mask-window.png",
+      "masterSha256": "e6fcbd978abdf461c7bc23159d47933893fcbbe01537b22b39bff83ba07c00c4",
+      "box": [
+       527,
+       580,
+       730,
+       763
+      ],
+      "copy": "room-b/e/mask-window.webp",
+      "bytes": 346,
+      "sha256": "f98e7f2a841f7b793a3f738d4afcf27134951bbea283d553174e06c2e6379b66",
+      "aiGenerated": true
+     },
+     {
+      "name": "extend-top.png",
+      "kind": "extend",
+      "from": "room-b/view-e/PV6-E-1.png",
+      "masterSha256": "4b00f639165de3d7e1c6156a9f866f4571b409a49d5162425ed942d7bb82d3f3",
+      "box": [
+       84,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/e/extend-top.webp",
+      "bytes": 2440,
+      "sha256": "47fec1f8c5696544717ba833d32d26171317d8085796e9d5dfa99778f4fab659",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "extend-bottom.png",
+      "kind": "extend",
+      "from": "room-b/view-e/PV6-E-1.png",
+      "masterSha256": "4b00f639165de3d7e1c6156a9f866f4571b409a49d5162425ed942d7bb82d3f3",
+      "box": [
+       84,
+       1536,
+       940,
+       1736
+      ],
+      "copy": "room-b/e/extend-bottom.webp",
+      "bytes": 2960,
+      "sha256": "a582411612b48e2d266845f3eab95408ce0cdc1cfc847fb616dd48a5ac9ec5b0",
+      "aiGenerated": true,
+      "how": "code: the plate's edge colours falling into its shadow; over a window, the fall alone (room-views-release.py extension())"
+     },
+     {
+      "name": "mask-skylight-top.png",
+      "kind": "mask-extend",
+      "from": "room-b/view-e/masks/mask-skylight.png",
+      "masterSha256": "e3a6b5fbfdf48f740a3a212da671a0b2db07793a003fbea29e5f653a2930a827",
+      "box": [
+       334,
+       -200,
+       940,
+       0
+      ],
+      "copy": "room-b/e/mask-skylight-top.webp",
+      "bytes": 66,
+      "sha256": "c99a48c43d0cb5393b51beec2ebaca983784f64aff715d5a46c6bd4fdaeb1131",
+      "aiGenerated": true,
+      "how": "code: the mask open over the columns where its glass meets the edge (room-views-release.py mask_extension())"
+     }
+    ],
+    "bytes": 545880
+   }
+  }
+ }
+}
