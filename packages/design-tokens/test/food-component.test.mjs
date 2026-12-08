@@ -542,7 +542,8 @@ test('the check\'s record: every capture, comparison and probe check passed unde
   assert.deepEqual(larger.filter(([, l]) => l.file).map(([key]) => key).sort(), ['390x844/case-food-panel-17/200%', '390x844/case-food-winch-01/200%', '390x844/case-food-winch-14/200%', '390x844/case-food-winch-17/200%', '390x844/food-panel-04/200%', '390x844/food-winch-03/200%', '430x932/case-food-winch-01/200%']);
   // At the larger text the corrections to the role row, the outcome card and the request card show.
   assert.deepEqual([record.largerText.port.states, record.largerText.port.equal, record.largerText.port.identical], [52, 52, 0]);
-  assert.deepEqual(record.largerText.port.corrected, { 1: 40, 2: 20, 3: 13, 4: 16, 5: 8, 6: 4, 7: 8 });
+  // Correction 2 (the dock with no instrument) applies to the Winch's Task screens too since food-0.2.0, where the Winch has no meter (food-no-warnings).
+  assert.deepEqual(record.largerText.port.corrected, { 1: 40, 2: 28, 3: 13, 4: 16, 5: 8, 6: 4, 7: 8 });
   // The two cards with an answer under their words: the request, and Too late to join.
   const ANSWERED = ['case-food-flow-04', 'case-food-states-08'];
   for (const [key, l] of larger) {
@@ -622,11 +623,24 @@ test('the check\'s record: every capture, comparison and probe check passed unde
       assert.equal(record.captures[`${size}/${part}/reduced`].motion, 'reduced', `${size} ${part}: reduced with the device's Reduce motion`);
     }
   }
-  // 1. The frozen port.
+  // 0. The owner's departures (food-0.2.0): the port the component is held to is the frozen port with sources.json's 26
+  // decision differences applied as it is bundled, each exactly once, and nothing else. Each state is drawn by the frozen
+  // port as it is too; the departures change what it draws in these fifteen states, at both sizes in both motions, and
+  // in no other.
+  assert.ok(record.departed.ok, 'the departed port was built with every recorded departure');
+  assert.deepEqual([record.departed.ids, record.departed.record], [DECISIONS, 'docs/design/owner-decisions.md']);
+  assert.equal(record.departed.differences.length, 26);
+  assert.ok(record.departed.differences.every(d => d.applied === 1 && DECISIONS.includes(d.decision)), 'each departure applied once');
+  const DEPARTED = ['food-panel-03', 'food-winch-03', 'food-panel-18', 'variant-release-unknown', 'case-food-winch-01', 'case-food-winch-02', 'case-food-winch-06', 'case-food-winch-08', 'case-food-winch-14',
+    'case-food-panel-01', 'case-food-panel-06', 'case-food-panel-09', 'case-food-panel-16', 'case-food-panel-17', 'case-food-states-14'];
+  assert.deepEqual([...new Set(record.departed.states.map(key => key.split('/')[1]))], DEPARTED);
+  for (const [key, c] of captures) assert.equal(c.port.departs, DEPARTED.includes(key.split('/')[1]), `${key}: the departures change the frozen port's picture here, or not`);
+  // 1. The frozen port, with the departures.
   assert.deepEqual([record.agreement.port.states, record.agreement.port.equal, record.agreement.port.identical], [136, 136, 36], 'every capture is the port\'s, corrections aside; in 36 none applies and nothing differs');
   // Which correction applies where: the portraits on every Task screen and on the one turn bar; the dock where no instrument
   // is shown; an outcome card's limit and a request card's wherever one is shown; the focus on the sheet the port built again.
-  assert.deepEqual(record.agreement.port.corrected, { 1: 88, 2: 28, 4: 16, 5: 8, 6: 4, 7: 8 });
+  // Since food-0.2.0 the dock has no instrument on the Winch's Task screens either (no meter: food-no-warnings), so correction 2 applies there too.
+  assert.deepEqual(record.agreement.port.corrected, { 1: 88, 2: 48, 4: 16, 5: 8, 6: 4, 7: 8 });
   for (const [key, c] of captures) {
     const state = key.split('/')[1], task = c.screen === 'food-task';
     assert.equal(c.port.corrections.includes(1), task || state === 'case-food-states-14', `${key}: correction 1 applies to a bar with portraits`);
@@ -658,7 +672,10 @@ test('the check\'s record: every capture, comparison and probe check passed unde
     assert.ok(Object.keys(a.boxes).length >= 6, `${key}: the parts were measured`);
     // Corrections 1 and 2 are held here: the dock lies where the package lays it with no instrument too, and the bar's portraits and title are the package's.
     for (const [selector, delta] of Object.entries(a.boxes)) assert.ok(delta <= record.limits.box, `${key}: ${selector} lies where the package lays it`);
-    assert.ok('.fs-dock' in a.boxes && (part !== 'food-winch-12' || a.instrument === false), `${key}: the dock was measured, with no instrument on food-winch-12`);
+    // On food-winch-03 the owner's departure food-no-warnings takes the Winch's meter away: the dock is its control, and
+    // the two boxes it changes are named and left out of the comparison, nothing else.
+    assert.deepEqual(a.departs ?? null, part === 'food-winch-03' ? { decision: 'food-no-warnings', boxes: ['.fs-dock', '.fs-meter-wrap'], why: a.departs?.why } : null, `${key}: a departure is named where it changes the part`);
+    assert.ok(('.fs-dock' in a.boxes || part === 'food-winch-03') && (part !== 'food-winch-12' || a.instrument === false), `${key}: the dock was measured (but where the departure changes it), with no instrument on food-winch-12`);
     assert.deepEqual(a.portraits, { component: [32, 32], package: [32, 32] }, `${key}: the top bar's portraits are the package's size`);
     assert.ok(a.pixels.who.max <= record.limits.packageBar && a.pixels.who.moved3px.max > 100, `${key}: the bar's portraits and title are the package's, to the bar's glass; 3 px off would show`);
     if (a.held.scene) assert.ok(a.pixels.scene.mean <= record.limits.packageSceneMean && a.pixels.scene.far <= record.limits.packageSceneFar, `${key}: the scene outside the notices is the package's`);
@@ -696,7 +713,8 @@ test('the check\'s record: every capture, comparison and probe check passed unde
     // What each surface draws there is the picture it draws alone, in either order of the sheets.
     const [size, state, text] = key.split('/'), own = text === '100%' ? record.captures[`${size}/${state}/full`] : record.largerText.drawn[`${size}/${state}/${text}`];
     assert.equal(t.pngSha256.component, own.pngSha256, `${key}: the component's picture is the one it draws alone`);
-    if (text === '100%') assert.equal(t.pngSha256.port, own.port.pngSha256, `${key}: the port's picture is the one it draws alone`);
+    // The page that holds both draws the frozen port as it is: its picture is the frozen port's own (port.frozen), not the departed port's.
+    if (text === '100%') assert.equal(t.pngSha256.port, own.port.frozen.pngSha256, `${key}: the port's picture is the one it draws alone`);
   }
   // Where the role row's correction shows, the port's label is still broken beside the component's whole one, whichever sheets come last.
   const rows = pairs.filter(([, t]) => t.roleRow === 'the port breaks its label; the component does not').map(([key]) => key);
