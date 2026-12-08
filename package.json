@@ -49,5 +49,8 @@
     "@types/node": "22.19.19",
     "firebase-tools": "15.0.0",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "three": "0.170.0"
   }
 }
