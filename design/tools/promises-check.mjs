@@ -27,6 +27,7 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RECONNECTING_REASON } from '../phone-ui/components/kit/kit.mjs';
 import { connect, launchBrowser, openPage, sleep } from './lib/chrome.mjs';
 import { POLICY_LISTENER, bundlePreview, classify, recordedHeaders, serve, sha256, sourceState } from './lib/component-check.mjs';
 
@@ -41,7 +42,7 @@ const sizesOf = state => (state.endsWith('-largest') ? ['320x568'] : ['390x844',
 const REFUSED = 'That choice is no longer offered.', SERVER_REFUSED = 'The server did not allow that command.';
 const KINDS = 'Captain Support|Officer Selection|Jail Vote|No Jail Vote|Meet in Room A|Meet in Room B';
 const NOT_PROOF = '“Not fulfilled” is a fact about ballots or rooms. It is not proof of lying.';
-const RECONNECTING = 'Controls return when the match is current';
+const RECONNECTING = RECONNECTING_REASON; // the banner's own sentence, the kit's one copy
 
 /** The preview bundled as the game bundles the component (component-check.mjs). */
 const bundle = () => bundlePreview({ repo: REPO, root: join(COMPONENT, 'preview'), name: 'promises-check' });

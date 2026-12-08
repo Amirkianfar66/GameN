@@ -17,7 +17,7 @@
 
 import { mountPhoneShell, clockText } from '../phone-shell/phone-shell.mjs';
 import { iconSvg } from '../icons.mjs';
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 import { mountRoleCard, checkRoleCard } from './role-card.mjs';
 
 export const ROLE_STAGE_VERSION = 'role-stage-0.1.0';
@@ -161,7 +161,7 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
   const accepts = () => !disposed && !suspended && state.interactive && state.status === 'live';
   const policy = createControlPolicy({
     root, accepts,
-    defaultReason: () => (state.status === 'stale' ? 'Controls return when the match is current' : null),
+    defaultReason: () => (state.status === 'stale' ? RECONNECTING_REASON : null),
     onFocusReturn: detail => { if (!disposed) on.onFocusReturn?.(detail); },
   });
 

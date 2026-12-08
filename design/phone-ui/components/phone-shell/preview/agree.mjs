@@ -83,7 +83,9 @@ const CASES = [
   // 45 draws it (screens-game.mjs), and an eliminated player's, words only, as sheet 44's Eliminated frame draws it
   // (screens-more.mjs); that one also at the Largest text on the small phone, where its words wrap.
   { id: 'banner-stale', pack: { bar: { kind: 'turn', who: seatOf(6), self: false, round: 3, seconds: 42, promises: { badge: 1 } }, tabs: { view: 'room', hero: 'pass-off' },
-    banner: { icon: 'offline', title: 'Connection lost', sub: 'Controls return when the match is current', action: () => button('Retry', { kind: 'secondary', small: true }) } },
+    // 0.3.9: the pack's own builder with the owner's line of 29 November 2026. Sheet 45 as drawn still reads "Controls
+    // return when the match is current"; the pack stays frozen and the departure is recorded in owner-decisions.md.
+    banner: { icon: 'offline', title: 'Connection lost', sub: 'Controls return when you are back online', action: () => button('Retry', { kind: 'secondary', small: true }) } },
     shell: { bar: { kind: 'turn', who: seatOf(6), self: false, round: 3, timer: { remainingMs: 42000 }, promises: { count: 1 }, menu: {} }, tabs: { view: 'room', hero: { mode: 'pass', enabled: false } }, banner: { kind: 'reconnecting' } } },
   { id: 'banner-out', pack: { bar: { kind: 'turn', who: seatOf(6), self: false, round: 3, seconds: 42, promises: { badge: 1 } }, tabs: { view: 'room', hero: 'pass-off' },
     banner: { icon: 'eliminated', title: 'You’re out', sub: 'You can watch. Your role stays private.' } },

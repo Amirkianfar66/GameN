@@ -13,7 +13,13 @@ import { crewPortraitVariable } from '../../../../apps/game/hosted/crew-runtime.
 import { iconSvg } from '../icons.mjs';
 import { iconPaintedSvg } from '../icon-paint.mjs';
 
-export const COMPONENT_KIT_VERSION = 'component-kit-0.9.0';
+export const COMPONENT_KIT_VERSION = 'component-kit-0.9.1';
+/**
+ * 0.9.1: what a control refused while the phone is reconnecting gives as its reason, and the phone shell's banner's
+ * line. One sentence, held here so the shell and every part read it and none keeps a copy. The owner, 29 November
+ * 2026 (through the Lead Designer), in place of sheet 45's "Controls return when the match is current".
+ */
+export const RECONNECTING_REASON = 'Controls return when you are back online';
 export const BUTTON_KINDS = Object.freeze(['primary', 'secondary', 'tinted', 'plain', 'outline', 'warn']);
 export const CELL_STATES = Object.freeze(['available', 'selected', 'confirmed', 'taken', 'ineligible', 'empty', 'winner', 'faded']);
 export const STAMP_TONES = Object.freeze([null, 'amber', 'pending', 'gold', 'steel']);

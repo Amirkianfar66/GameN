@@ -403,14 +403,15 @@ test('a shared display: no tabs, no viewer, ⋮ and Settings only, and nothing p
  assert.equal(input.banner,null);
  assert.equal(input.bar.kind,'turn');assert.equal(input.bar.self,false);assert.equal(input.bar.promises,null);assert.deepEqual(input.bar.menu,{open:false});
  assert.ok(!JSON.stringify(input).includes('PASS_TURN'));
- // It takes taps, for its only controls: ⋮, the Settings sheet and Retry.
+ // The shared display can still open and close its Settings sheet.
  assert.equal(input.interactive,true);assert.equal(kept(input).interactive,true);
  const settings=shellInput({...display,panel:'settings'},{view:'board'});
  assert.deepEqual((({id,title,back,close,actions})=>({id,title,back,close,actions}))(settings.sheet),{id:'settings',title:'Settings',back:false,close:true,actions:[]});
  for(const panel of ['actions','card','panels','promises','windows','players'])assert.equal(shellSheet({...display,panel}),null,panel);
  assert.equal(shellSheet({...display,panel:'settings',concealed:true}),null);
- // Its reconnecting banner is the phone's, and the display's too.
- assert.equal(shellInput({...display,connection:'stale'},{view:'board'}).banner.kind,'reconnecting');
+ const reconnecting=shellInput({...display,connection:'stale'},{view:'board'});
+ assert.equal(reconnecting.surface,'display');assert.equal(reconnecting.banner.kind,'reconnecting');
+ assert.equal(shellInput(model({connection:'stale'})).surface,'phone');
 });
 
 test('every intent reaches the call the game already makes, and nothing after dispose',()=>{

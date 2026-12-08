@@ -17,6 +17,7 @@
 //   motion    the crossfade is 700 ms, or 80 ms with Reduce motion (the game's, or the device's)
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
 
+import { RECONNECTING_REASON } from '../../kit/kit.mjs';
 import { mountRoleStage, STAGE_WORDS, CROSSFADE_MS, CROSSFADE_REDUCED_MS } from '../role-stage.mjs';
 
 const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -110,7 +111,7 @@ export async function runRoleStageProbe({ sizes, cardOf }) {
       const [unavailable, busy, spent, stale, inert, offered] = seen;
       return {
         ok: taps === 1 && seen.every(x => x.focused) && unavailable.disabled === 'true' && unavailable.off && unavailable.why === 'Opens when your film ends'
-          && busy.busy === 'true' && spent.disabled === 'true' && spent.off && stale.disabled === 'true' && stale.why === 'Controls return when the match is current'
+          && busy.busy === 'true' && spent.disabled === 'true' && spent.off && stale.disabled === 'true' && stale.why === RECONNECTING_REASON
           && inert.disabled === 'true' && offered.disabled === null && !offered.off,
         taps, seen,
       };
