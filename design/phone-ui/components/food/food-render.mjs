@@ -14,7 +14,7 @@ import './food-surface.css';
 
 /** The native Food surface. It consumes one own-seat controller, public identity
  * and the same-response ordinary board. No review navigation or Task simulator. */
-export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0}),contacts}={}){
+export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()=>null,assets=null,preferences=()=>({reduced:false}),navigate=()=>{},settings=()=>{},exclusive=()=>{},surface=()=>{},boardMode=()=> 'room',bars=()=>({top:0,bottom:0}),room3d:room3dFactory=()=>null,contacts}={}){
  const document=root.ownerDocument,win=document.defaultView;
  const ui=createFoodUi(document,{portrait:(character,{size=36,alt=''})=>{
   const node=document.createElement('span');node.className='pt food-portrait';
@@ -56,7 +56,28 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   if(stamp===lastHeader)return;lastHeader=stamp;const old=frame.querySelector(':scope > .tb'),node=sourceHeader(v,now),held=old?.contains(document.activeElement)?document.activeElement.dataset.tb:null;
   if(old)old.replaceWith(node);else frame.prepend(node);if(held)node.querySelector(`[data-tb="${held}"]`)?.focus({preventScroll:true});
  }
+ // The 3D room (sources.json, food-room-3d): given the app's room3d factory, the Task screen draws the room with it,
+ // behind the controls, from this seat's own participant view and the match time. The 2D picture stays underneath and
+ // shows until the room is ready, and again if it cannot start, fails or loses its WebGL context.
+ let room3d=null;
+ function stopRoom3d(){const entry=room3d;if(!entry)return;room3d=null;delete frame.dataset.room3d;entry.layer.remove();try{entry.room?.dispose();}catch{}}
+ function startRoom3d(task){
+  const factory=room3dFactory();if(typeof factory!=='function')return;
+  const canvas=h('canvas'),layer=h('div.fs-room3d',{'aria-hidden':'true'},canvas),entry={layer,room:null};room3d=entry;taskNodes.body.prepend(layer);
+  const lost=()=>{if(room3d===entry)stopRoom3d();};
+  const characters={winch:person(task.winchSeatId).character,panel:person(task.panelSeatId).character};
+  Promise.resolve().then(()=>factory({canvas,characters,reducedMotion:!!preferences().reduced,onLost:lost})).then(room=>{
+   if(room3d!==entry||disposed){try{room?.dispose();}catch{}return;}if(!room){lost();return;}entry.room=room;frame.dataset.room3d='';render();},lost);
+ }
+ function drawRoom3d(v,now,reduced){
+  const room=room3d?.room;if(!room)return;
+  try{const box=room3d.layer.getBoundingClientRect(),hint=taskNodes.hint.getBoundingClientRect();if(box.width<2||box.height<2)return;
+   room.setReducedMotion(reduced);room.update(v.task,now);
+   room.render({width:box.width,height:box.height,dpr:Math.min(win.devicePixelRatio||1,2),below:hint.height?Math.max(0,Math.min(.6,(box.bottom-hint.top)/box.height)):0});}
+  catch{stopRoom3d();}
+ }
  function taskSkeleton(task){
+  stopRoom3d();
   hold.releaseAll();taskId=task.taskId;screen=null;selected=null;lastStructure=null;lastHeader=null;replace(frame);
   const art=h('div.fs-art'),view=h('div.fs-view',{role:'img'},art),hintText=h('span'),hintIcon=ic('info',{filled:true});
   const hint=h('p.fs-hint',{role:'status','aria-live':'polite'},hintIcon,hintText);
@@ -64,6 +85,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   const role=h('div.fs-role'),instrument=h('div.food-instrument'),dock=h('div.fs-dock',instrument,controls),panel=h('section.fs-panel',{'aria-label':'Your controls'},role,hint,dock);
   const body=h('div.fs-screen',view,panel),cards=h('div.food-cards'),notices=h('div.food-notices');frame.append(body,cards,notices);
   taskNodes={art,view,role,hint,hintIcon,hintText,controls,instrument,body,cards,notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null};
+  startRoom3d(task);
  }
  function control(b,v){
   const id=b.act==='release'||b.act==='lock'?'food-panel-main':`food-control-${b.act}`;
@@ -75,32 +97,28 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
    const icon=b.act==='hold'?b.pending?ic('hourglass',{filled:true}):h('span',{html:'<svg class="arrow" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 L30 22 H22 V30 H12 V22 H4 Z" fill="currentColor" stroke="#0A0D14" stroke-width="2" stroke-linejoin="round"/></svg>'}):ic(b.act==='key'?b.turned?'check':'key':b.act,{filled:true});
    replace(node,h('span.fs-face',icon,h('span.fs-label',b.label,h('span.fs-sub',sub))));
   }
-  node.hidden=false;node.dataset.act=b.act;attr(node,'aria-label',`${b.label}. ${b.hazard?`Warning: ${sub}`:sub}.`);
+  node.hidden=false;node.dataset.act=b.act;attr(node,'aria-label',`${b.label}.${sub?` ${sub}.`:''}`);
   attr(node,'aria-disabled',enabled?null:'true');attr(node,'aria-busy',sending?'true':null);attr(node,'aria-pressed',b.act==='hold'?String(!!(b.holding||b.pending)):null);
   for(const [key,value]of Object.entries({'data-next':enabled&&b.next,'data-hazard':enabled&&b.hazard,'data-key':b.act==='key'&&!b.turned,'data-turned':b.turned,'data-holding':b.act==='hold'&&b.holding,'data-pending':b.act==='hold'&&b.pending,'data-sending':sending}))attr(node,key,value?true:null);
   attr(node,'data-zone',b.act==='hold'&&b.holding?b.zone:null);return id;
  }
  function instrument(v){
-  if(v.crate.state==='landed'||v.phase==='ended')return null;
-  if(v.role==='panel')return h('div.fs-strip',{'aria-hidden':'true','data-locked':v.panel.locked?'':null},
+  if(v.crate.state==='landed'||v.phase==='ended'||v.role==='winch')return null;
+  return h('div.fs-strip',{'aria-hidden':'true','data-locked':v.panel.locked?'':null},
    ...Array.from({length:7},(_,s)=>h('span',{'data-goal':s===v.goal?'':null,'data-cut':s===6?'':null,'data-you':s===4?'':null,'data-at':v.panel.locked&&v.panel.stop===s?'':null,'data-now':!v.panel.locked&&v.panel.stop===s?'':null},s===4?ic('self',{filled:true}):h('b',String(s+1)))),
    h('i.fs-marker',{style:{left:`${(v.panel.at+.5)/7*100}%`}}));
-  const f=x=>Math.max(0,Math.min(1,(x-3.2)/3))*100,band=(centre,half)=>({left:`${f(centre-half)}%`,width:`${f(centre+half)-f(centre-half)}%`});
-  return h('div.fs-meter-wrap',{'aria-hidden':'true'},h('div.fs-meter',{'data-live':v.crate.state==='hanging'&&v.crate.holder==='winch'&&v.panel.locked?'':null},
-   h('span.fs-zone',{'data-zone':'console',style:band(4,.42)}),h('span.fs-zone',{'data-zone':'platform',style:band(5,.3)}),h('i.fs-crate',{style:{left:`${f(v.crate.x)}%`},'data-out':v.crate.x<3.2||v.crate.x>6.2?'':null})),
-   h('p.fs-legend',h('span',{'data-zone':'console'}),`Over ${name(v.task.panelSeatId)}`,h('span',{'data-zone':'platform'}),'Over the platform'));
  }
  function taskCard(v,now){
   const t=v.task,own=t.people.find(p=>p.seatId===model.view.seatId),where=t.ownReturnPlacement?.location??null,location=where?` ${where}`:'';
   if(t.stage==='BRIEFING'){
-   const lines=v.role==='winch'?['Hold it up. Let go over 6.',`Over ${v.partnerName}, it falls on ${v.partnerName}.`]:['Release it, then lock it at 6.',`LOCK at 7 cuts ${v.partnerName}.`];
+   const lines=v.role==='winch'?['Hold it up. Let go over 6.',`Over ${v.partnerName}, it falls on ${v.partnerName}.`]:['Release it, then lock it at 6.',`LOCK at 7 crushes ${v.partnerName}.`];
    return {key:'briefing',node:h('section.fs-card.fs-brief',{role:'dialog','aria-label':`You run the ${v.role==='winch'?'Winch':'Panel'}`,style:{top:'calc(var(--top) + 16px)',maxHeight:'calc(100% - var(--top) - 28px)'}},
     h('h2',`You run the ${v.role==='winch'?'Winch':'Panel'}`),h('ul',h('li',ic(v.role==='winch'?'move':'lock',{filled:true}),h('span',lines[0])),h('li',ic('warning',{filled:true}),h('span',lines[1]))),
     h('div',{style:{display:'flex',alignItems:'baseline',gap:'10px'}},h('span.fs-count',String(v.briefingLeft)),h('p','Starting')))};
   }
   const unsettled=t.people.some(p=>p.death&&now-p.death.at<FOOD_CUES.impact);if(unsettled)return null;
   let title,stamp,tone=null,body;
-  if(own?.death){title='You are out';stamp='Eliminated';const how=own.death.mechanism==='CUT'?"The panel's blade came down into your cab.":'The crate fell on you.';
+  if(own?.death){title='You are out';stamp='Eliminated';const how=own.death.mechanism==='CUT'?(t.crate.holder?'The crate crashed into your cab.':'The hook crashed into your cab.'):'The crate fell on you.';
    body=[h('p',`${how} Not the Hospital: you are out of the match.`),h('p',`You return to${location} as you fell.`)];
   }else if(t.outcome){const o=t.outcome,back=h('p',`You go back to${location} at the end of the Task's time.`);
    if(o.kind==='DELIVERED'){title='Delivered';stamp=`+${o.dosesAdded/2} packages`;tone='accent';body=[h('p',"The crate went down to the galley. The ship's food stock rises by five."),back];}
@@ -120,7 +138,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   const liveIds=new Set(v.buttons.map(b=>control(b,v)));for(const [id,node]of nodes.buttons)node.hidden=!liveIds.has(id);
   const meter=instrument(v);nodes.instrument.hidden=!meter;replace(nodes.instrument,meter);
   const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=h('span',{html:foodSceneSvg(pose,{assets,characters:{winch:person(v.task.winchSeatId).character,panel:person(v.task.panelSeatId).character},prefix:'food-native'})});
-  replace(nodes.art,...art.childNodes);attr(nodes.view,'data-dim',pose.dim>.5?'':null);
+  replace(nodes.art,...art.childNodes);attr(nodes.view,'data-dim',pose.dim>.5?'':null);drawRoom3d(v,now,reduced);
   for(const role of ['winch','panel']){const seatId=role==='winch'?v.task.winchSeatId:v.task.panelSeatId,who=person(seatId),status=v.task.people.find(x=>x.seatId===seatId),[tx,ty]=TAGS[role],x=role==='winch'?BOXES.cab[0]+BOXES.cab[2]-6:tx;
    nodes.art.append(h('span.tag',{'data-self':role===v.role?'':null,'data-anchor':role==='winch'?'end':null,style:{left:`${(x-VIEW[0])/VIEW[2]*100}%`,top:`min(${(ty-14-VIEW[1])/VIEW[3]*100}%, calc(100% - 30px))`}},
     h('b.num',String(who.seat)),h('span',role===v.role?'You':who.name),!status.alive?h('span.status','· Out'):role!==v.role&&!status.online?h('span.status','· Offline'):null));}
@@ -236,11 +254,11 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
  frame.addEventListener('pointerdown',pointerDown);frame.addEventListener('keydown',keyDown);frame.addEventListener('click',activate);
  win.addEventListener('pointerup',pointerUp,true);win.addEventListener('pointercancel',pointerUp,true);win.addEventListener('keyup',keyUp,true);
  const unsubscribe=controller.subscribe(render),unart=assets?.subscribe?.(()=>{if(taskNodes)taskNodes.artKey=null;render();});
- function tick(stamp){if(disposed)return;raf=win.requestAnimationFrame(tick);if(stamp-lastFrame<1000/60)return;lastFrame=stamp;if(document.visibilityState!=='hidden')render();}
+ function tick(stamp){if(disposed)return;raf=win.requestAnimationFrame(tick);if(stamp-lastFrame<1000/60)return;lastFrame=stamp;if(document.visibilityState!=='hidden')render();if(room3d&&!taskNodes)stopRoom3d();}
  raf=win.requestAnimationFrame(tick);
  return {openTasks(){screen='tasks';lastStructure=null;render();},close,refresh:render,release,relayout:preferencesChanged,
   suspend(){release();if(raf!==null){win.cancelAnimationFrame(raf);raf=null;}},resume(){if(disposed||raf!==null)return;raf=win.requestAnimationFrame(tick);render();},
-  dispose(){if(disposed)return;release();disposed=true;if(raf!==null)win.cancelAnimationFrame(raf);unsubscribe();unart?.();hold.dispose();
+  dispose(){if(disposed)return;release();disposed=true;stopRoom3d();if(raf!==null)win.cancelAnimationFrame(raf);unsubscribe();unart?.();hold.dispose();
    frame.removeEventListener('pointerdown',pointerDown);frame.removeEventListener('keydown',keyDown);frame.removeEventListener('click',activate);
    win.removeEventListener('pointerup',pointerUp,true);win.removeEventListener('pointercancel',pointerUp,true);win.removeEventListener('keyup',keyUp,true);
    frame.remove();exclusive(false);surface({active:false,exclusive:false,top:null,bottom:null});}};
@@ -275,7 +293,7 @@ function buildFoodFlow({ui,h,model,person,name,room,screen,selected,closedReques
    h('div.fs-card-body',{style:{margin:'-16px -16px 0',padding:'16px 16px 0',outlineOffset:'-5px'}},h('span.stamp.fs-stamp','Too late'),h('h2','Too late to join'),h('p',closed.state==='WITHDRAWN'?`${name(closed.volunteerSeatId)} had withdrawn the request before your answer arrived.`:'The 15 seconds ran out before your answer arrived. It counts as a decline.'),h('p',`You stay in ${location}.`)),h('div.fs-card-foot',h('div.fs-answer',actButton('OK','ok',{block:true}))))];
  }
  if(screen==='howto'){
-  const sections=[['When','Once a round, at its start, before the turns. The two who go cannot go again the next round.'],['Two of you, one control each','The game picks who runs which control. The Panel moves the crane left and right; the Winch moves the crate up and down.'],['The Panel',"RELEASE sets the locking panel clicking from stop to stop along the rail, fast. LOCK stops it at the stop it rests at. Lock it at 6, over the platform. At 7 it cuts the Winch's cab."],['The Winch','One button: Hold. Press and hold to lift the crate, and keep holding while it moves. Locked, the crate swings. Let go when it swings over the platform: it lands. Over the Panel it falls on them. Anywhere else it breaks, and the hook must fetch a new one from the hatch at 1.'],['Then','Both turn a key: +5 packages for the ship.'],['The time','30 seconds for the whole Task, the short briefing included.'],['Mistakes','A late LOCK or a let-go at the wrong moment can kill. Nothing tells a mistake from a betrayal. Your press counts when it reaches the ship, a moment after you press: the stripes warn you early for that.'],['Leaving',"If you lose your connection for 8 seconds, the Task is cancelled. It costs you nothing more. Whatever happens, you both go back at the end of the Task's time."]];
+  const sections=[['When','Once a round, at its start, before the turns. The two who go cannot go again the next round.'],['Two of you, one control each','The game picks who runs which control. The Panel moves the crane left and right; the Winch moves the crate up and down.'],['The Panel',"RELEASE sets the locking panel clicking from stop to stop along the rail, fast. LOCK stops it at the stop it rests at. Lock it at 6, over the platform. At 7 it crushes the Winch's cab."],['The Winch','One button: Hold. Press and hold to lift the crate, and keep holding while it moves. Locked, the crate swings. Let go when it swings over the platform: it lands. Over the Panel it falls on them. Anywhere else it breaks, and the hook must fetch a new one from the hatch at 1.'],['Then','Both turn a key: +5 packages for the ship.'],['The time','30 seconds for the whole Task, the short briefing included.'],['Mistakes','A late LOCK or a let-go at the wrong moment can kill. Nothing tells a mistake from a betrayal. Your press counts when it reaches the ship, a moment after you press: the stripes warn you early for that.'],['Leaving',"If you lose your connection for 8 seconds, the Task is cancelled. It costs you nothing more. Whatever happens, you both go back at the end of the Task's time."]];
   return sheet({title:'How the Food Supply Task works',sub:'Read it now: the Task itself lasts 30 seconds',back:'back',close:'close',detent:'large',body:sections.flatMap(([title,text])=>[groupLabel(title),groupNote(text)])});
  }
  if(screen==='partners')return layout('Choose your Partner',[

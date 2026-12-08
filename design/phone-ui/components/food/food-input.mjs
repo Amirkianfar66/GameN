@@ -5,10 +5,10 @@
 // from the component's inputs and nothing else, so the audiences stay apart:
 //   public            people, board (locations, the active seat, the phase), clock, assets
 //   this viewer's     view, can, viewer (the Promises badge)
-//   this phone's      sending, status, navigation, reducedMotion, bars
+//   this phone's      sending, status, navigation, reducedMotion, bars, room3d (the app's 3D room, or null)
 // This module is pure: no DOM, no clock of its own, no storage. It imports nothing.
 
-export const FOOD_VERSION = 'food-0.1.0';
+export const FOOD_VERSION = 'food-0.2.0';
 
 export const FOOD_STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 /**
@@ -57,6 +57,7 @@ export const FOOD_DEFAULTS = Object.freeze({
   assets: null,
   reducedMotion: false,
   bars: Object.freeze({ top: 0, bottom: 0 }),
+  room3d: null,
 });
 export const FOOD_NOTICE_DEFAULTS = Object.freeze({ step: null, stock: null, status: 'live', bars: Object.freeze({ top: 0 }) });
 
@@ -185,6 +186,10 @@ const CHECKS = Object.freeze({
   status: status => (FOOD_STATUSES.includes(status) ? status : fail('status must be "live", "stale" or "concealed"')),
   reducedMotion: value => (typeof value === 'boolean' ? value : fail('reducedMotion must be true or false')),
   bars: bars => checkBars(bars, ['top', 'bottom'], 'bars'),
+  // The app's 3D room: a factory the Task screen calls with { canvas, characters, reducedMotion, onLost }, which gives a
+  // room { update(participantTask, now), render({ width, height, dpr, below }), setReducedMotion(reduced), dispose() }
+  // or nothing. null: the 2D picture alone.
+  room3d: value => (value === null || typeof value === 'function' ? value : fail('room3d must be a function or null')),
 });
 
 /**

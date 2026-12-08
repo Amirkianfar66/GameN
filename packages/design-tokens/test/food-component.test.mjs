@@ -2,7 +2,7 @@
 // module graph; that every copied file is its pinned source in the frozen native port with only the recorded
 // differences; its styles' reach; its inputs and how the audiences stay apart; that the design's words are in it; and
 // that Frontend's packet is carried unchanged and stays out of the runtime. Its drawing, its lifecycle and its
-// agreement with the frozen port, the approved package's pages and #290's native captures are checked in a browser
+// agreement with the frozen port (with the owner's recorded departures applied), the approved package's pages and #290's native captures are checked in a browser
 // under the production headers by design/tools/food-component-check.mjs, whose record is checked last. This test reads
 // only what is committed: it never needs #290's commit.
 import { test } from 'node:test';
@@ -28,6 +28,8 @@ const sha256 = value => createHash('sha256').update(value).digest('hex');
 const COPIES = ['food-geometry.mjs', 'food-machine.mjs', 'food-scene.mjs', 'food-pose.mjs', 'food-display.mjs', 'food-ui.mjs', 'food-icons.mjs', 'food-gauge.mjs', 'food-tags.mjs', 'food-kit.css', 'food.css',
   'food-ink.mjs', 'food-render.mjs', 'food-notice.mjs', 'food-surface.css'];
 const WRITTEN = ['food.mjs', 'food-input.mjs'];
+/** The owner's decisions the component departs from the frozen port by (docs/design/owner-decisions.md, 7 and 8 December 2026). */
+const DECISIONS = ['food-no-warnings', 'food-crash-at-7'];
 /** The nine pure Food functions the component imports from @mothership/presentation's existing named exports (Frontend's answer on #4). */
 const PRESENTATION = ['foodClamp', 'foodCrateAt', 'foodEase', 'foodGaugeLabel', 'foodGaugeLevel', 'foodPackageCount', 'foodPackagesText', 'foodPanelAt', 'foodTrajectoryAt'];
 /** Frontend's packet of five preview inputs, as committed on #290 at 3247fc3d. */
@@ -112,8 +114,12 @@ test('every copy is its pinned source in the frozen port, with only the recorded
     assert.equal(source.length, entry.sourceBytes);
     let text = source.toString('utf8');
     for (const difference of entry.differences) {
-      assert.ok(['import-path', 'connector-seam', 'host-rule', 'component-mark', 'correction'].includes(difference.kind), `${entry.file}: a difference is an import path, a connector seam, a host rule, the component's mark or a correction`);
+      assert.ok(['import-path', 'connector-seam', 'host-rule', 'component-mark', 'correction', 'decision', 'renderer-seam'].includes(difference.kind), `${entry.file}: a difference is an import path, a connector seam, a host rule, the component's mark, a correction`);
       assert.equal('fix' in difference, difference.kind === 'correction', `${entry.file}: a correction, and nothing else, names the fix it belongs to`);
+      // The owner's departures (food-0.2.0) and the 3D room's seam each name the owner's decision they belong to (docs/design/owner-decisions.md).
+      assert.equal('decision' in difference, ['decision', 'renderer-seam'].includes(difference.kind), `${entry.file}: a departure, and the room's seam, and nothing else, name the owner's decision`);
+      if (difference.kind === 'decision') assert.ok(DECISIONS.includes(difference.decision), `${entry.file}: a departure is one of the owner's decisions`);
+      if (difference.kind === 'renderer-seam') assert.equal(difference.decision, 'food-room-3d', `${entry.file}: the seam is the 3D room's`);
       if (difference.kind === 'correction') {
         assert.ok([1, 2, 3, 4, 5, 6, 7].includes(difference.fix), `${entry.file}: a correction is one of the seven`);
         assert.ok(difference.why.length > 60, `${entry.file}: a correction says what the port did and what it does now`);
@@ -130,9 +136,28 @@ test('every copy is its pinned source in the frozen port, with only the recorded
     assert.equal(copy.length, entry.bytes);
   }
   const changed = record.files.filter(f => f.differences.length).map(f => [f.file, f.differences.length]);
-  assert.deepEqual(changed, [['food.css', 2], ['food-ink.mjs', 2], ['food-render.mjs', 21], ['food-notice.mjs', 5], ['food-surface.css', 2]], 'five files differ from their source; ten are byte for byte');
-  assert.deepEqual(kinds, { 'import-path': 4, 'connector-seam': 11, 'host-rule': 2, 'component-mark': 2, correction: 13 });
-  // The corrections are the only differences that change what is drawn or done: seven, each by its number. They are
+  assert.deepEqual(changed, [['food-machine.mjs', 2], ['food-scene.mjs', 1], ['food-pose.mjs', 8], ['food-display.mjs', 10], ['food.css', 3], ['food-ink.mjs', 2], ['food-render.mjs', 32], ['food-notice.mjs', 5], ['food-surface.css', 2]],
+    'nine files differ from their source; six are byte for byte');
+  assert.deepEqual(kinds, { 'import-path': 4, 'connector-seam': 11, 'host-rule': 2, 'component-mark': 2, correction: 13, decision: 26, 'renderer-seam': 7 });
+  // The owner's departures: no warnings in the words and the guide (food-no-warnings), the crash at 7 in the picture and the
+  // words (food-crash-at-7); and the 3D room's seam in the renderer and its styles (food-room-3d), which draws nothing
+  // without the app's factory. Each departure applies to the frozen port's file as it is, exactly once, with the departures
+  // before it: the check bundles that port and holds the component to it.
+  const departures = {};
+  for (const entry of record.files) {
+    let port = bytes(entry.source).toString('utf8');
+    for (const d of entry.differences.filter(d => d.decision)) {
+      const key = `${entry.file} ${d.kind} ${d.decision}`;
+      departures[key] = (departures[key] ?? 0) + 1;
+      if (d.kind !== 'decision') continue;
+      assert.equal(port.split(d.was).length, 2, `${entry.file}: the departure "${d.was.slice(0, 50)}…" is in the frozen port exactly once`);
+      port = port.replace(d.was, () => d.now);
+    }
+  }
+  assert.deepEqual(departures, { 'food-machine.mjs decision food-crash-at-7': 2, 'food-scene.mjs decision food-crash-at-7': 1, 'food-pose.mjs decision food-crash-at-7': 8,
+    'food-display.mjs decision food-no-warnings': 10, 'food.css renderer-seam food-room-3d': 1, 'food-render.mjs decision food-no-warnings': 2, 'food-render.mjs decision food-crash-at-7': 3,
+    'food-render.mjs renderer-seam food-room-3d': 6 });
+  // Besides the owner's departures, the corrections are the only differences that change what is drawn or done: seven, each by its number. They are
   // in the renderer and its styles, and the check's record holds what each one shows.
   assert.deepEqual(fixes, { 1: 1, 2: 1, 3: 1, 4: 4, 5: 1, 6: 3, 7: 2 }, 'the portraits, the dock, the role row, the outcome card (its limit, its words\' scroller, the words\' place in the Tab order, and no card faded as a whole), the request card, the focus (the top bar, and a sheet or card: remembered, then given back), and the stamp of a request card and of Too late to join');
   // Correction 7 is the same room on the two cards that have answers under their words, set on the scroller itself: it is no style rule.
@@ -162,6 +187,13 @@ test('every corrected style rule is under the component\'s mark: the frozen port
   const pairs = [['food-kit.css', 'food-kit.css'], ['food.css', 'food.css'], ['food-surface.css', 'food-host.css']];
   const theirs = new Set(pairs.flatMap(([, source]) => rules(read(`${PORT}/${source}`))));
   const added = pairs.flatMap(([file]) => rules(read(`${COMPONENT}/${file}`))).filter(rule => !theirs.has(rule));
+  // Since food-0.2.0 the 3D room's rules (sources.json, food-room-3d) too: each under the mark, and each for the room's
+  // layer or for the screen only while the room is shown ([data-room3d]), so that none applies without the room.
+  const ROOM = ['.planet-food[data-food-component] :is(.fs-room3d)', '.planet-food[data-food-component] :is(.fs-room3d) > canvas', '.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d)',
+    ...[':is(.fs-view)', ':is(.fs-panel)', ':is(.fs-panel) > *', ':is(.fs-role)', ':is(.fs-hint)', ':is(.fs-hint) > span', ':is(.fs-dock)', ':is(.fs-ctl)'].map(part => `.planet-food[data-food-component][data-room3d] ${part}`)];
+  const room = added.filter(rule => ROOM.includes(rule.slice(0, rule.indexOf(' {'))));
+  assert.deepEqual(room.map(rule => rule.slice(0, rule.indexOf(' {'))), ROOM, 'the 3D room\'s rules, in order');
+  added.splice(0, added.length, ...added.filter(rule => !room.includes(rule)));
   assert.deepEqual(added.map(rule => rule.slice(0, rule.indexOf(' {'))), ['.planet-food[data-food-component] :is(.fs-card[data-scrolls])', '.planet-food[data-food-component] :is(.fs-role)', '.planet-food[data-food-component] :is(.fs-who)'],
     'no card faded as a whole, and the role row\'s two rules: no other');
   for (const rule of added) assert.match(rule, /^\.planet-food\[data-food-component\] :is\(\.[\w-]+(?:\[data-scrolls\])?\) \{/, `${rule.slice(0, 60)}… is under the mark`);
@@ -195,13 +227,19 @@ test('its styles reach nothing outside the surface: the port\'s scoped sheets, a
 });
 
 test('inputs: each key given replaces that key, and anything the surface does not know is refused', () => {
-  assert.equal(FOOD_VERSION, 'food-0.1.0');
+  assert.equal(FOOD_VERSION, 'food-0.2.0');
   assert.deepEqual(FOOD_STATUSES, ['live', 'stale', 'concealed']);
   assert.deepEqual(FOOD_CAN, ['ask', 'answer', 'withdraw', 'hold', 'panelRelease', 'panelLock', 'key']);
   assert.deepEqual(FOOD_PRESSES, ['PANEL_RELEASE', 'PANEL_LOCK', 'KEY']);
   assert.deepEqual(FOOD_ANSWERS, ['JOIN', 'DECLINE']);
   assert.deepEqual(FOOD_NAVIGATION_TARGETS, ['settings', 'promises', 'switch', 'card', 'panels']);
-  assert.deepEqual(Object.keys(FOOD_DEFAULTS), ['view', 'can', 'sending', 'status', 'clock', 'people', 'board', 'viewer', 'navigation', 'assets', 'reducedMotion', 'bars']);
+  assert.deepEqual(Object.keys(FOOD_DEFAULTS), ['view', 'can', 'sending', 'status', 'clock', 'people', 'board', 'viewer', 'navigation', 'assets', 'reducedMotion', 'bars', 'room3d']);
+  // The app's 3D room (food-0.2.0): a factory, or null for the 2D picture alone.
+  const factory = () => null;
+  assert.equal(FOOD_DEFAULTS.room3d, null);
+  assert.equal(nextFoodInput(FOOD_DEFAULTS, { room3d: factory }).room3d, factory);
+  assert.equal(nextFoodInput(nextFoodInput(FOOD_DEFAULTS, { room3d: factory }), { room3d: null }).room3d, null);
+  assert.throws(() => nextFoodInput(FOOD_DEFAULTS, { room3d: 'three' }), { name: 'TypeError', message: 'Food: room3d must be a function or null' });
   assert.deepEqual(Object.keys(FOOD_NOTICE_DEFAULTS), ['step', 'stock', 'status', 'bars']);
   const packet = JSON.parse(read(PACKET.file));
   for (const frame of packet.frames) {
@@ -337,7 +375,7 @@ test('concealed, nothing of the viewer is kept: a change of status alone shows n
   const privateOf = input => Object.fromEntries(FOOD_PRIVATE_INPUTS.map(key => [key, input[key]]));
   const offers = model => ['canAsk', 'canAnswer', 'canWithdraw', 'canHold', 'canPanelRelease', 'canPanelLock', 'canKey'].filter(key => model[key]);
   assert.deepEqual(FOOD_PRIVATE_INPUTS, ['view', 'can', 'sending', 'viewer'], 'the inputs that are this viewer\'s, or tell of this viewer\'s own presses');
-  assert.deepEqual(Object.keys(FOOD_DEFAULTS).filter(key => !FOOD_PRIVATE_INPUTS.includes(key)), ['status', 'clock', 'people', 'board', 'navigation', 'assets', 'reducedMotion', 'bars'], 'the rest are public, or this phone\'s own');
+  assert.deepEqual(Object.keys(FOOD_DEFAULTS).filter(key => !FOOD_PRIVATE_INPUTS.includes(key)), ['status', 'clock', 'people', 'board', 'navigation', 'assets', 'reducedMotion', 'bars', 'room3d'], 'the rest are public, or this phone\'s own');
 
   // A Task that holds a view, an offer (LOCK), this phone's press on its way, a hold owed, and the viewer's Promises count.
   const given = { ...packetInput(frame('food-panel-04')), viewer: { promiseOfferCount: 3 },
@@ -348,7 +386,7 @@ test('concealed, nothing of the viewer is kept: a change of status alone shows n
   // 1. Concealed by a change of status alone: none of them is kept. What is public, and this phone's own, stays.
   const concealed = nextFoodInput(shown, { status: 'concealed' });
   assert.deepEqual(privateOf(concealed), NOTHING, 'concealed, the stored view, offers, presses and viewer facts are the defaults');
-  for (const key of ['clock', 'people', 'board', 'navigation', 'assets', 'reducedMotion', 'bars']) assert.equal(concealed[key], shown[key], `${key} stays`);
+  for (const key of ['clock', 'people', 'board', 'navigation', 'assets', 'reducedMotion', 'bars', 'room3d']) assert.equal(concealed[key], shown[key], `${key} stays`);
   // 2. Woken by status alone: there is nothing to show again, nothing is offered, and no press or count comes back.
   const woken = nextFoodInput(concealed, { status: 'live' });
   assert.deepEqual(privateOf(woken), NOTHING, 'a change of status alone gives nothing back');
@@ -404,9 +442,16 @@ test('the words are the design\'s: every sentence of the approved package\'s hin
   const literals = [...body.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g)].map(m => (m[1] ?? m[2] ?? m[3]).replace(/\\(['"`])/g, '$1'));
   const sentences = literals.filter(s => / /.test(s) && /[.:…]$/.test(s));
   assert.equal(sentences.length, 44, 'the hint line\'s sentences');
+  // The owner's departure food-no-warnings (food-0.2.0) takes nine of them away: the warnings, and the timing of a let-go by
+  // the swing. Each of the nine is gone from the component; every other sentence is in it.
+  const REMOVED = ['LOCK here cuts ${partner}.', 'Too late for 6: LOCK may cut ${partner}.', 'The panel is over your cab.', 'The panel is moving to your cab.', "Don't let go: it falls on ${partner}.",
+    'The crate is over you.', 'Locked over you. Release it.', 'Let go now: over the platform.', 'Keep holding: wait for the swing.'];
+  assert.deepEqual(sentences.filter(sentence => REMOVED.includes(sentence)).sort(), [...REMOVED].sort(), 'the nine are the hint line\'s own');
   const component = ['food-display.mjs', 'food-render.mjs'].map(f => read(`${COMPONENT}/${f}`)).join('\n').replace(/\\(['"`])/g, '$1');
   for (const sentence of sentences) {
-    for (const chunk of sentence.split(/\$\{[^}]*\}/).map(c => c.trim()).filter(c => c.length >= 6)) assert.ok(component.includes(chunk), `"${sentence}": "${chunk}"`);
+    const chunks = sentence.split(/\$\{[^}]*\}/).map(c => c.trim()).filter(c => c.length >= 6);
+    if (REMOVED.includes(sentence)) assert.ok(chunks.some(chunk => !component.includes(chunk)), `"${sentence}" is gone (food-no-warnings)`);
+    else for (const chunk of chunks) assert.ok(component.includes(chunk), `"${sentence}": "${chunk}"`);
   }
 });
 
@@ -603,7 +648,7 @@ test('the check\'s record: every capture, comparison and probe check passed unde
   assert.equal(record.limits.stampEdge, 24);
   assert.ok(record.agreement.port.control.ok && !record.agreement.port.control.html && !record.agreement.port.control.pixels, 'a clock one second off is told apart');
   // 2. The approved package's own pages, for the five parts.
-  const WORDS = { 'food-panel-03': [['Sending…'], ['Starts the panel clicking']], 'food-panel-04': [[], []], 'food-winch-03': [['Checking your let-go…', 'The connection dropped on the way.'], []], 'food-winch-12': [[], []],
+  const WORDS = { 'food-panel-03': [['Sending…'], ['Starts the panel clicking']], 'food-panel-04': [[], []], 'food-winch-03': [['Checking your let-go…', 'The connection dropped on the way.'], ['Over Cleo', 'Over the platform', 'Keep holding: it breaks']], 'food-winch-12': [[], []],
     'food-panel-18': [['0:25', 'Release the panel.', 'RELEASE'], ['0:18', 'The crate is over you.', 'LOCK']] };
   assert.deepEqual(Object.keys(record.agreement.package).sort(), PACKET.parts.flatMap(part => ['390x844', '430x932'].map(size => `${size}/${part}`)).sort());
   for (const [key, a] of Object.entries(record.agreement.package)) {
