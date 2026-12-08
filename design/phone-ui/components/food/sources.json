@@ -21,45 +21,239 @@
       "source": "apps/game/hosted/planet/food-machine.mjs",
       "sourceSha256": "c9f66e018ceb88793c7d82ab93e53ae7d8747dc2aaf0d8e8dc21b1be90d0921a",
       "sourceBytes": 24394,
-      "sha256": "c9f66e018ceb88793c7d82ab93e53ae7d8747dc2aaf0d8e8dc21b1be90d0921a",
-      "bytes": 24394,
-      "differences": []
+      "sha256": "4489ce7437837d2ff56520875ecc830d07dcf11d655a122556d92a4ae6f8cc5b",
+      "bytes": 24459,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "export function cabFront(cv, { cut = false, lampLit = false, key = false, buffer = 0 } = {}) {",
+          "now": "export function cabFront(cv, { cut = false, crash = null, lampLit = false, key = false, buffer = 0 } = {}) {",
+          "why": "The cab takes the point where the load hit."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "  if (cut) {\n    const hit = [stopX(6), wy + 18];\n    for (const [k, [dx, dy]] of [[-44, 30], [-26, 54], [30, 50], [46, 20], [8, 62]].entries()) cv.line([hit, [hit[0] + dx * 0.5, hit[1] + dy * 0.5 + 3], [hit[0] + dx, hit[1] + dy]], { weight: 1.6, taper: 'end', tension: 0.3, seed: 50 + k });",
+          "now": "  if (cut || crash) {\n    const hit = crash ?? [stopX(6), wy + 18], up = crash ? -1 : 1;\n    for (const [k, [dx, dy]] of [[-44, 30], [-26, 54], [30, 50], [46, 20], [8, 62]].entries()) cv.line([hit, [hit[0] + dx * 0.5, hit[1] + up * (dy * 0.5 + 3)], [hit[0] + dx, hit[1] + up * dy]], { weight: 1.6, taper: 'end', tension: 0.3, seed: 50 + k });",
+          "why": "The port cracks the glass down from the blade. Now it cracks up from where the load hit."
+        }
+      ]
     },
     {
       "file": "food-scene.mjs",
       "source": "apps/game/hosted/planet/food-scene.mjs",
       "sourceSha256": "807ee7596c6dd792a6ed6ba907f66ceb5e6570b4d7a3dbb770fca95373b4dba4",
       "sourceBytes": 3694,
-      "sha256": "807ee7596c6dd792a6ed6ba907f66ceb5e6570b4d7a3dbb770fca95373b4dba4",
-      "bytes": 3694,
-      "differences": []
+      "sha256": "d01ec63645e3ba0361085639729a16ffbe5809abf7e8f2b5d666adf93159e1b6",
+      "bytes": 3725,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "M.cabFront(cv, {cut: pose.cab.cut, lampLit: pose.cab.lamp, key: pose.cab.key, buffer: pose.cab.buffer});",
+          "now": "M.cabFront(cv, {cut: pose.cab.cut, crash: pose.cab.crash ?? null, lampLit: pose.cab.lamp, key: pose.cab.key, buffer: pose.cab.buffer});",
+          "why": "The cab is told where the load hit."
+        }
+      ]
     },
     {
       "file": "food-pose.mjs",
       "source": "apps/game/hosted/planet/food-pose.mjs",
       "sourceSha256": "8a18d3ab986be0743e7bf278e9cae6da7e3b2b43c96ddfcaff89f4f31aed28fa",
       "sourceBytes": 6888,
-      "sha256": "8a18d3ab986be0743e7bf278e9cae6da7e3b2b43c96ddfcaff89f4f31aed28fa",
-      "bytes": 6888,
-      "differences": []
+      "sha256": "2deb65ce7cb5336d6125a817131fd702e60dfa7de1850017b800a78edf784595",
+      "bytes": 9150,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "export const FOOD_CUES=Object.freeze({release:90,lock:90,land:140,hookUp:300,cut:120,drop:180,stopped:320,impact:900,send:1100,warningFlash:330,dim:600});",
+          "now": "export const FOOD_CUES=Object.freeze({release:90,lock:90,land:140,hookUp:300,cut:120,drop:180,stopped:320,impact:900,send:1100,warningFlash:330,dim:600});\n// The crash at 7 (the owner, 7 and 8 December 2026): a LOCK at 7 swings the load on the hook into the Winch's cab: the\n// crate, or the hook block when the hook is empty. 120 ms in (the hit), 90 ms against the cab with a small rebound, 320 ms\n// back to where the engine has it. Reduce motion: the hit frame from the lock, for 530 ms. A kill puts the crate's top over\n// the window's lower edge; a catch (the cab's buffer holds) stops it short, under the window. The hook block meets the\n// glass. Returns where the load meets the cab, for the burst and the cracks.\nconst CRASH=Object.freeze({hit:120,hold:90,back:320});\nfunction foodCrashAt7(pose,task,now,reduced,p){\n if(!(p.locked&&p.stop===6))return null;\n const winch=task.people.find(x=>x.seatId===task.winchSeatId),killAt=winch.death?.mechanism==='CUT'?winch.death.at:null;\n const stopped=task.events.events.filter(e=>e.kind==='STOPPED'&&e.mechanism==='CUT'&&e.at<=now).pop();\n const at=killAt!==null&&now>=killAt?killAt:stopped?stopped.at:null;if(at===null)return null;\n const kind=at===killAt?'kill':'catch',t=now-at,end=CRASH.hit+CRASH.hold+CRASH.back;\n let u;if(reduced)u=t<end?1:0;else if(t<CRASH.hit)u=foodEase('CUBIC_IN',t/CRASH.hit);else if(t<CRASH.hit+CRASH.hold)u=1;else if(t<end)u=1-foodEase('CUBIC_IN',(t-CRASH.hit-CRASH.hold)/CRASH.back);else u=0;\n const rebound=!reduced&&t>=CRASH.hit&&t<CRASH.hit+CRASH.hold?Math.sin((t-CRASH.hit)/CRASH.hold*Math.PI):0,x=stopX(6),crate=pose.crate?.hooked?pose.crate:null;\n let contact;\n if(crate){contact=[x,kind==='kill'?266:294];\n  if(u>0){crate.x=lerp(crate.x,x,u);crate.y=lerp(crate.y,kind==='kill'?316:344,u)+6*rebound;crate.tilt=lerp(crate.tilt,kind==='kill'?-.12:-.06,u);pose.slack=Math.max(pose.slack??0,.45*u);}}\n else{contact=[x,kind==='kill'?226:246];\n  if(u>0)pose.hookY=lerp(pose.hookY??300,kind==='kill'?236:256,u)+4*rebound;}\n return {kind,at,end,contact,load:crate?'crate':'hook'};\n}",
+          "why": "The port has the panel's blade come down into the Winch's cab. Now a LOCK at 7 swings the load on the hook into the cab: the crate, or the hook block when the hook is empty; 120 ms in, 90 ms against the cab, 320 ms back; with Reduce motion the hit frame for 530 ms."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "pose.cab.key=winch.keyTurned;pose.cab.cut=!winch.alive;",
+          "now": "pose.cab.key=winch.keyTurned;pose.cab.cut=false;",
+          "why": "The port draws the blade's gash in the cab. Now there is none: the load hits the cab instead."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": " if(winch.death?.mechanism==='CUT'&&p.stop===6&&p.locked)pose.panel.blade=BLADE.cut;",
+          "now": " if(winch.death?.mechanism==='CUT'&&p.stop===6&&p.locked)pose.panel.blade=BLADE.caught;",
+          "why": "The port's blade comes down into the cab. Now it stops on the cab's roof."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": " for(const [role,person]of [['winch',winch],['panel',panel]])if(person.death){",
+          "now": " const crash=foodCrashAt7(pose,task,now,reduced,p);\n for(const [role,person]of [['winch',winch],['panel',panel]])if(person.death){",
+          "why": "The load's swing into the cab is worked out before the deaths are drawn."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "   if(p.locked&&p.stop===6)pose.panel.blade=lerp(BLADE.locked,BLADE.cut,u);\n   if(u<1){pose.alive.winch=true;pose.cab.cut=false;}}",
+          "now": "   if(p.locked&&p.stop===6)pose.panel.blade=lerp(BLADE.locked,BLADE.caught,u);\n   const up=reduced?dt<(crash?.kind==='kill'?crash.end:0):u<1;if(up)pose.alive.winch=true;if(crash?.kind==='kill'&&(reduced||!up))pose.cab.crash=crash.contact;}",
+          "why": "The port takes the blade into the cab. Now it goes to the roof, the Winch stays up until the hit (with Reduce motion, through the hit frame), and then the glass cracks."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "pose.effects.push({kind:'burst',at:cut?[stopX(6),214]",
+          "now": "pose.effects.push({kind:'burst',at:cut?crash?.contact??[stopX(6),214]",
+          "why": "The port's burst is at the blade. Now it is where the load meets the cab."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "text:cut?'CHOP!':'THUD!'",
+          "now": "text:cut?'CRASH!':'THUD!'",
+          "why": "The port says CHOP!. Now CRASH!."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "if(show){if(!cut)pose.effects.push({kind:'brake'",
+          "now": "if(cut&&crash?.kind==='catch'&&(reduced||dt>=CRASH.hit)&&dt<CRASH.hit+400)pose.effects.push({kind:'clunk',at:crash.contact,dir:[0,1],t:reduced?1:foodClamp((dt-CRASH.hit)/180)});\n   if(show){if(!cut)pose.effects.push({kind:'brake'",
+          "why": "When the safety catch holds, the port shows the brake. Now the load stops at the cab's buffer with impact lines and CLANK!."
+        }
+      ]
     },
     {
       "file": "food-display.mjs",
       "source": "apps/game/hosted/planet/food-display.mjs",
       "sourceSha256": "b1f4acbfddf638d9976d47edb4e9de8e50453807597257a4a80aec0fb4f60c2e",
       "sourceBytes": 9836,
-      "sha256": "b1f4acbfddf638d9976d47edb4e9de8e50453807597257a4a80aec0fb4f60c2e",
-      "bytes": 9836,
-      "differences": []
+      "sha256": "e14d0cd7442221e1d432c96dad3bb23d2bb5f2da190454dfc88bb15ce6720cca",
+      "bytes": 7580,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": " const at=(t)=>({p:foodPanelAt(task.panel,t),c:foodCrateAt(task,t)});\n const zone=(sample)=>Math.abs(sample.c.x-4)<=P.consoleHalfWidth?'console':Math.abs(sample.c.x-5)<=P.platformHalfWidth?'platform':Math.abs(sample.c.x)<=P.intakeHalfWidth?'intake':'deck';\n const regions=[];\n if(active&&settled&&c.holder==='WINCH')for(let dt=0;dt<=P.warningMs;dt+=10){const sample=at(now+dt);regions.push({zone:zone(sample),locked:sample.p.locked,stop:sample.p.stop});}\n const ahead=foodPanelAt(task.panel,now+P.warningMs);\n const window=task.panel.warning,explicit=active&&window&&now>=window.startsAt&&now<window.endsAt;\n const cut=active&&task.people.find(x=>x.seatId===task.winchSeatId)?.alive&&!p.locked&&(p.stop===6||ahead.stop===6)||explicit&&window.mechanism==='CUT';\n const drop=active&&partner!==undefined&&task.people.find(x=>x.seatId===task.panelSeatId)?.alive&&regions.some(r=>r.zone==='console')||explicit&&window.mechanism==='DROP';\n const steady=regions.length>0&&regions.every(r=>r.zone==='platform'&&r.locked);\n const currentZone=regions.length?zone(at(now)):null;\n const later=regions.at(-1),fall=later?later.zone==='console'?'drop':later.zone==='intake'?'back':later.zone==='platform'&&later.locked?'land':'break':null;\n const warnings=[];\n if(cut)warnings.push(role==='panel'?'panel-at-partner-cab':'panel-at-your-cab');\n if(drop)warnings.push(role==='winch'?'crate-over-partner':'crate-over-you');\n",
+          "now": " // No warnings on either phone (the owner, 7 December 2026): nothing works out where a let-go would land or whether a\n // press is dangerous, and the engine's warning window (task.panel.warning) is not read. A kill can be a real mistake.\n const ahead=foodPanelAt(task.panel,now+P.warningMs);\n const warnings=[];\n",
+          "why": "The port works out, for the next 150 ms, where a let-go would land and whether the panel is at the Winch's cab, and reads the engine's warning window, so that both phones warn. Now nothing works that out and the warning window is not read: no warning, lamp, sign, drop line or meter on either phone."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "guide:{cut:!!cut,drop:!!drop,zone:currentZone,steady,fall,leaving:",
+          "now": "guide:{cut:false,drop:false,zone:null,steady:false,fall:null,leaving:",
+          "why": "The port's guide carries the danger and the let-go's outcome to the picture (the cab and console lamps, the sign at 7, the drop line). Now it carries none of them."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "hazard:available&&act==='lock'&&cut,",
+          "now": "hazard:false,",
+          "why": "The port stripes LOCK while it would cut the Winch. Now LOCK is never marked dangerous."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "hazard:enabled&&drop,next:enabled&&!v.crate.pending&&(c.holder==='WINCH'?steady&&p.stop===5:state==='intake'?p.locked&&p.stop===0&&settled:true),zone:currentZone,fall}];",
+          "now": "hazard:false,next:enabled&&!v.crate.pending&&c.holder!=='WINCH'&&(state==='intake'?p.locked&&p.stop===0&&settled:true),zone:null,fall:null}];",
+          "why": "The port marks Hold dangerous over the Panel and lights it when a let-go would land, and gives the let-go's outcome. Now Hold is never marked, never lit while the crate is held, and says nothing of where it would fall."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "  if(b.hazard)return b.stop===6?`At 7: ${partner}'s cab`:`Moving on to ${partner}'s cab`;\n",
+          "now": "",
+          "why": "The port's LOCK says where the moving panel will cut. Now it does not."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": " if(!v.crate.settled)return 'Lifting: keep holding';\n if(b.hazard)return `Let go: falls on ${partner}`;\n if(b.next)return 'Let go now: it lands';\n return {land:'Let go: it lands',back:'Let go: back in the hatch',drop:`Let go: falls on ${partner}`,break:'Keep holding: it breaks'}[b.fall]??'Keep holding';\n",
+          "now": " if(!v.crate.settled)return 'Lifting: keep holding';\n return '';\n",
+          "why": "The port's Hold, while the crate is held, says what a let-go would do there. Now it has no second line."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": " if(v.warnings.includes('panel-at-partner-cab'))return say('hazard','warning',p.stop===6?`LOCK here cuts ${partner}.`:`Too late for 6: LOCK may cut ${partner}.`);\n if(v.warnings.includes('panel-at-your-cab'))return say('hazard','warning',p.stop===6?'The panel is over your cab.':'The panel is moving to your cab.');\n if(v.warnings.includes('crate-over-partner'))return say('hazard','warning',`Don't let go: it falls on ${partner}.`);\n if(v.warnings.includes('crate-over-you'))return say('hazard','warning','The crate is over you.');\n",
+          "now": "",
+          "why": "The port's hint line warns of the panel at the cab and the crate over the Panel. Now it gives no warning."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "  if(p.stop===4)return say('caution','release','Locked over you. Release it.');\n",
+          "now": "",
+          "why": "The port tells the Panel, locked at 5 under the crate, to release. Now it gives the ordinary instruction for any other stop."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": " if(v.buttons.find(b=>b.act==='hold')?.next)return say('next','move','Let go now: over the platform.');\n if(p.locked&&p.stop===5)return say('caution','hourglass','Keep holding: wait for the swing.');\n",
+          "now": " if(p.locked&&p.stop===5)return say('quiet','move','Let go over the platform.');\n",
+          "why": "The port tells the Winch when to let go, by the swing. Now, locked at 6, it gives the general rule, the same whatever the swing."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": " const active=phase==='running'&&now<task.deadlineAt;\n",
+          "now": "",
+          "why": "Only the warnings used whether the Task was running here; with them gone, it is not worked out."
+        }
+      ]
     },
     {
       "file": "food-ui.mjs",
       "source": "apps/game/hosted/planet/food-ui.mjs",
       "sourceSha256": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
       "sourceBytes": 14436,
-      "sha256": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
-      "bytes": 14436,
-      "differences": []
+      "sha256": "88ac9b7ba6b6673963a1c5e95671830fe37b8b67e3587ed6a977c27dc254c664",
+      "bytes": 15451,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "import {iconSvg} from './food-icons.mjs';\n",
+          "now": "import {iconSvg} from './food-icons.mjs';\nimport {iconPaintedSvg} from '../../../../design/phone-ui/components/icon-paint.mjs';\n",
+          "why": "The game's bar paints its icons with the shared painted family (design/phone-ui/components/icon-paint.mjs, imported unchanged; phone-shell.mjs at a3ef37de, line 51). The path is the same from the frozen port's folder and the component's."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "  t.innerHTML = iconSvg(name, opts).trim();\n  return t.content.firstChild;\n}\n",
+          "now": "  t.innerHTML = iconSvg(name, opts).trim();\n  return t.content.firstChild;\n}\n\n/** A painted icon element (the game's bar: ../icon-paint.mjs). Decorative, as an icon is. */\nfunction paintedIc(name, opts = {}) {\n  const t = document.createElement('template');\n  t.innerHTML = iconPaintedSvg(name, opts).trim();\n  return t.content.firstChild;\n}\n",
+          "why": "A painted icon as an element, from its markup (phone-shell.mjs at a3ef37de, lines 310-314). Its ids are fixed by the tab (icon-paint.mjs takes an id prefix for a repeatable string), so that a bar built again, or mounted again, is the same markup; within one bar each is its own."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, badges = {}, go = {} } = {}) {\n",
+          "now": "function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, badges = {}, go = {}, me = 'none' } = {}) {\n  // The game's bar: the Card tab draws this viewer's own portrait, the top bar's rounded-square tile; with no\n  // portrait, and on every other tab, the icon painted with no ground. An open tab glows amber, and the Card tab's\n  // portrait takes an amber ring, in place of the filled icon. Decorative, as an icon is: the tab names itself.\n  const tabIcon = (key, icon) => key === 'card' && me !== 'none'\n    ? h('i.tab-pt', { 'aria-hidden': 'true', style: { backgroundImage: me } })\n    : h('i.tab-pt', { 'aria-hidden': 'true', 'data-tile': true }, paintedIc(icon, { className: 'tab-tile', open: true, id: `food-tab-${key}` }));\n",
+          "why": "The tabs take this viewer's own portrait, as the game's bar takes its viewer (`tabs.me`; phone-shell.mjs at a3ef37de, lines 164-166 and 621-622): a CSS image, or 'none'."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "  }, ic(icon, { filled: open === key }), h('span', label),",
+          "now": "  }, tabIcon(key, icon), h('span', label),",
+          "why": "Each tab's icon is the game's: painted with no ground, or the Card tab's portrait (phone-shell.mjs at a3ef37de, lines 297-305, 315-321 and 618-625), not the line drawing filled when open."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "      ic(heroMode === 'pass' ? 'pass' : 'vote', { filled: true }), h('b', heroLabel)),",
+          "now": "      paintedIc(heroMode === 'pass' ? 'pass' : 'vote', { className: 'ic-paint', id: 'food-tab-hero' }), h('b', heroLabel)),",
+          "why": "The round button's icon is painted, as the game's is (phone-shell.mjs at a3ef37de, lines 322-327 and 611)."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "    tab('card', 'card', 'Card'),\n    tab('panels', 'panels', 'Panels'));",
+          "now": "    tab('panels', 'panels', 'Panels'),\n    tab('card', 'card', 'Card'));",
+          "why": "Card is the last tab, after Panels: the owner's decision of 18 November 2026, \"The Card tab moves to the right and shows the player's own character\" (phone-shell.mjs at a3ef37de, GAME_TABS, lines 61-64)."
+        }
+      ]
     },
     {
       "file": "food-icons.mjs",
@@ -93,17 +287,25 @@
       "source": "apps/game/hosted/planet/food-kit.css",
       "sourceSha256": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
       "sourceBytes": 57285,
-      "sha256": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
-      "bytes": 57285,
-      "differences": []
+      "sha256": "6941b3af0958be64fdaf55ab18bbb0b549816ed31383254ec3108e53557aee89",
+      "bytes": 59310,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "\n/* ── Sheets ─────",
+          "now": "\n/* The game's bar (food-game-bar; phone-shell.css at a3ef37de). Each rule takes only an element of the bar's new\n   classes, .tab-pt and .ic-paint, which the frozen port's surface never has. */\n.planet-food:is(.tab-pt), .planet-food :is(.tab-pt) { display: block; width: 32px; height: 32px; margin-top: -6px; flex: none; border-radius: 11px; background: center / contain no-repeat; }\n.planet-food:is(.tab[aria-expanded=\"true\"] .tab-pt), .planet-food :is(.tab[aria-expanded=\"true\"] .tab-pt) { box-shadow: inset 0 0 0 2px var(--accent); }\n.planet-food:is(.tab-pt[data-tile]), .planet-food :is(.tab-pt[data-tile]) { position: relative; width: 38px; height: 38px; margin: -9px 0 -3px; border-radius: 0; }\n.planet-food:is(.tab-pt[data-tile] > svg), .planet-food :is(.tab-pt[data-tile] > svg) { display: block; width: 100%; height: 100%; overflow: visible; }\n.planet-food:is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile]), .planet-food :is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile]) { box-shadow: none; }\n.planet-food:is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile] > svg), .planet-food :is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile] > svg) { filter: drop-shadow(0 0 3px var(--accent)); }\n.planet-food:is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile])), .planet-food :is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile])) { opacity: 1; }\n.planet-food:is(.tab[aria-disabled=\"true\"] > .tab-pt[data-tile] > svg), .planet-food :is(.tab[aria-disabled=\"true\"] > .tab-pt[data-tile] > svg) { filter: grayscale(1) brightness(1.25); opacity: 0.85; }\n.planet-food:is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)), .planet-food :is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)) { opacity: 0.75; }\n.planet-food:is(.hero .ic-paint), .planet-food :is(.hero .ic-paint) { display: block; flex: none; width: 29px; height: 29px; }\n.planet-food:is(.hero[aria-disabled=\"true\"] .ic-paint), .planet-food :is(.hero[aria-disabled=\"true\"] .ic-paint) { filter: grayscale(1); opacity: 0.55; }\n\n/* ── Sheets ─────",
+          "why": "The game's bar (phone-shell.css at a3ef37de, lines 224-235, 244-246 and 404-413): the painted icon with no ground in a 38 px box; the Card tab's portrait whole at 32 px in an 11 px rounded square; an open tab's amber glow, or the portrait's amber ring; a tab that is not available greyed with its words at 75 %; the round button's painted icon, greyed when it is not available. Every rule takes only an element of the bar's own new classes (.tab-pt, .ic-paint), which the frozen port never draws."
+        }
+      ]
     },
     {
       "file": "food.css",
       "source": "apps/game/hosted/planet/food.css",
       "sourceSha256": "5a60cb0dcdd6053f56ce3c1c6bc8806977ddcee7f696122672bdb73a623658b6",
       "sourceBytes": 30798,
-      "sha256": "09cc06b932da17c7b23f4a20b4863aed1ab35d313351dd4b851a68bebddb4710",
-      "bytes": 32317,
+      "sha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
+      "bytes": 34176,
       "differences": [
         {
           "kind": "correction",
@@ -118,6 +320,20 @@
           "was": "/* A name tag holds a whole name: when the tag would leave the view, its state (\"· Offline\", \"· Out\") goes to a\n",
           "now": "/* The role row, corrected (sources.json, fix 3): the Partner's label is two whole pieces, the seat number with its name\n   (\"8 Hana\") and the rest (\"· Winch\"). Where they do not fit side by side beside the pill, they stand one above the\n   other; where a piece does not fit beside the pill either, the label takes a line of its own. No word is broken.\n   Both rules are written under the component's own mark (data-food-component, on the root the component draws). In a\n   page that also holds the frozen port's sheets and surface, the port's surface can never take them, and they outweigh\n   the port's rules for the row whatever order the sheets load in. */\n.planet-food[data-food-component] :is(.fs-role) { flex-wrap: wrap; row-gap: 4px; }\n.planet-food[data-food-component] :is(.fs-who) { flex: 1 1 0%; flex-wrap: wrap; justify-content: flex-end; row-gap: 0; min-width: min-content; white-space: nowrap; overflow-wrap: normal; }\n/* A name tag holds a whole name: when the tag would leave the view, its state (\"· Offline\", \"· Out\") goes to a\n",
           "why": "At the larger text the role row squeezed the Partner's label: the seat number left its name and a word broke inside (\"· / Winc / h\"). The label is now two unbreakable pieces that wrap whole. The row is still dropped at the largest text, as before. The two rules are under the component's mark, so they reach no other surface."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  .planet-food:is(.banner), .planet-food :is(.banner), .planet-food:is(.toast), .planet-food :is(.toast) { top: 12px; }\n}\n",
+          "now": "  .planet-food:is(.banner), .planet-food :is(.banner), .planet-food:is(.toast), .planet-food :is(.toast) { top: 12px; }\n}\n\n/* The 3D room (sources.json, food-room-3d): it fills the Task screen behind the controls once it is ready; the 2D picture\n   under it is hidden, and the controls are laid compact over the room's lower part. Without the room none applies. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-view) { display: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-panel) { position: relative; z-index: 1; gap: 6px; padding-top: 24px; background: linear-gradient(rgba(13, 17, 24, 0), rgba(13, 17, 24, 0) 40%, rgba(13, 17, 24, 0.7) 75%); justify-content: flex-end; pointer-events: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-panel) > * { pointer-events: auto; }\n.planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-hint) { flex: none; min-height: 0; padding: 6px 10px; align-items: center; font-size: 0.8125rem; white-space: nowrap; background: rgba(27, 34, 48, 0.88); }\n.planet-food[data-food-component][data-room3d] :is(.fs-hint) > span { overflow: hidden; text-overflow: ellipsis; }\n.planet-food[data-food-component][data-room3d] :is(.fs-dock) { margin-top: 0; gap: 6px; }\n.planet-food[data-food-component][data-room3d] :is(.fs-ctl) { min-height: 56px !important; padding-block: 6px; font-size: 1.2rem !important; }\n",
+          "why": "The 3D room fills the Task screen behind its controls, shown once it is ready; the 2D picture under it is hidden, and the controls are laid compact over the room's lower part. None of these rules applies without the room."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": ".planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n",
+          "now": ".planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n.planet-food[data-food-component] :is(.fs-slot-top) { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-slot-top) { display: none; }\n",
+          "why": "The slot's place in the room view: top right, under the top bar and clear of the hint; only while the 3D room is up. Nothing of the app's control is styled."
         }
       ]
     },
@@ -148,8 +364,8 @@
       "source": "apps/game/hosted/planet/food-render.mjs",
       "sourceSha256": "0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
       "sourceBytes": 35737,
-      "sha256": "91eb3ddb53458b49264a37a862c73bc304975d50d495ac9a51fc87a05dd3d561",
-      "bytes": 36679,
+      "sha256": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
+      "bytes": 38643,
       "differences": [
         {
           "kind": "connector-seam",
@@ -287,6 +503,237 @@
           "was": "const next=focus?frame.querySelector(`#${win.CSS.escape(focus)}`):null;if(next){const body=frame.querySelector('.sheet-body');if(body)body.scrollTop=scroll;next.focus({preventScroll:true});}else if(flowKey!==lastFlowKey)focusCard();}",
           "now": "const next=focus?frame.querySelector(`#${win.CSS.escape(focus)}`):mark?frame.querySelector(mark):null;if(next){const body=frame.querySelector('.sheet-body');if(body)body.scrollTop=scroll;next.focus({preventScroll:true});}else if(flowKey!==lastFlowKey||inDialog)focusCard();}",
           "why": "The same control gets the focus back; where it is gone, or the sheet or card itself held the focus, the sheet or card takes it, as a new one does."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "  if(v.crate.state==='landed'||v.phase==='ended')return null;\n  if(v.role==='panel')return h('div.fs-strip',{'aria-hidden':'true','data-locked':v.panel.locked?'':null},\n   ...Array.from({length:7},(_,s)=>h('span',{'data-goal':s===v.goal?'':null,'data-cut':s===6?'':null,'data-you':s===4?'':null,'data-at':v.panel.locked&&v.panel.stop===s?'':null,'data-now':!v.panel.locked&&v.panel.stop===s?'':null},s===4?ic('self',{filled:true}):h('b',String(s+1)))),\n   h('i.fs-marker',{style:{left:`${(v.panel.at+.5)/7*100}%`}}));\n  const f=x=>Math.max(0,Math.min(1,(x-3.2)/3))*100,band=(centre,half)=>({left:`${f(centre-half)}%`,width:`${f(centre+half)-f(centre-half)}%`});\n  return h('div.fs-meter-wrap',{'aria-hidden':'true'},h('div.fs-meter',{'data-live':v.crate.state==='hanging'&&v.crate.holder==='winch'&&v.panel.locked?'':null},\n   h('span.fs-zone',{'data-zone':'console',style:band(4,.42)}),h('span.fs-zone',{'data-zone':'platform',style:band(5,.3)}),h('i.fs-crate',{style:{left:`${f(v.crate.x)}%`},'data-out':v.crate.x<3.2||v.crate.x>6.2?'':null})),\n   h('p.fs-legend',h('span',{'data-zone':'console'}),`Over ${name(v.task.panelSeatId)}`,h('span',{'data-zone':'platform'}),'Over the platform'));\n",
+          "now": "  if(v.crate.state==='landed'||v.phase==='ended'||v.role==='winch')return null;\n  return h('div.fs-strip',{'aria-hidden':'true','data-locked':v.panel.locked?'':null},\n   ...Array.from({length:7},(_,s)=>h('span',{'data-goal':s===v.goal?'':null,'data-cut':s===6?'':null,'data-you':s===4?'':null,'data-at':v.panel.locked&&v.panel.stop===s?'':null,'data-now':!v.panel.locked&&v.panel.stop===s?'':null},s===4?ic('self',{filled:true}):h('b',String(s+1)))),\n   h('i.fs-marker',{style:{left:`${(v.panel.at+.5)/7*100}%`}}));\n",
+          "why": "The port gives the Winch a meter of the crate's place over the Panel and the platform. Now the Winch has no meter; the Panel keeps its strip of stops."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "attr(node,'aria-label',`${b.label}. ${b.hazard?`Warning: ${sub}`:sub}.`);",
+          "now": "attr(node,'aria-label',`${b.label}.${sub?` ${sub}.`:''}`);",
+          "why": "The port's spoken name for a control says \"Warning\" before a dangerous second line. Now no line is dangerous, and a control with no second line is named without one."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "`LOCK at 7 cuts ${v.partnerName}.`",
+          "now": "`LOCK at 7 crushes ${v.partnerName}.`",
+          "why": "The port's Panel briefing says LOCK at 7 cuts the Winch. Now it crushes them."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "\"The panel's blade came down into your cab.\"",
+          "now": "(t.crate.holder?'The crate crashed into your cab.':'The hook crashed into your cab.')",
+          "why": "The port's card for a Winch killed at 7 says the blade came down. Now the crate, or the empty hook, crashed into the cab."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-crash-at-7",
+          "was": "At 7 it cuts the Winch's cab.",
+          "now": "At 7 it crushes the Winch's cab.",
+          "why": "The port's How-to says that at 7 the panel cuts the Winch's cab. Now it crushes it."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "bars=()=>({top:0,bottom:0}),contacts}={}){",
+          "now": "bars=()=>({top:0,bottom:0}),room3d:room3dFactory=()=>null,contacts}={}){",
+          "why": "The renderer takes the app's room3d factory, read when a Task screen is built (none: the 2D picture alone, as in the port)."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": " function taskSkeleton(task){\n",
+          "now": " // The 3D room (sources.json, food-room-3d): given the app's room3d factory, the Task screen draws the room with it,\n // behind the controls, from this seat's own participant view and the match time. The 2D picture stays underneath and\n // shows until the room is ready, and again if it cannot start, fails or loses its WebGL context.\n let room3d=null;\n function stopRoom3d(){const entry=room3d;if(!entry)return;room3d=null;delete frame.dataset.room3d;entry.layer.remove();try{entry.room?.dispose();}catch{}}\n function startRoom3d(task){\n  const factory=room3dFactory();if(typeof factory!=='function')return;\n  const canvas=h('canvas'),layer=h('div.fs-room3d',{'aria-hidden':'true'},canvas),entry={layer,room:null};room3d=entry;taskNodes.body.prepend(layer);\n  const lost=()=>{if(room3d===entry)stopRoom3d();};\n  const characters={winch:person(task.winchSeatId).character,panel:person(task.panelSeatId).character};\n  Promise.resolve().then(()=>factory({canvas,characters,reducedMotion:!!preferences().reduced,onLost:lost})).then(room=>{\n   if(room3d!==entry||disposed){try{room?.dispose();}catch{}return;}if(!room){lost();return;}entry.room=room;frame.dataset.room3d='';render();},lost);\n }\n function drawRoom3d(v,now,reduced){\n  const room=room3d?.room;if(!room)return;\n  try{const box=room3d.layer.getBoundingClientRect(),hint=taskNodes.hint.getBoundingClientRect();if(box.width<2||box.height<2)return;\n   room.setReducedMotion(reduced);room.update(v.task,now);\n   room.render({width:box.width,height:box.height,dpr:Math.min(win.devicePixelRatio||1,2),below:hint.height?Math.max(0,Math.min(.6,(box.bottom-hint.top)/box.height)):0});}\n  catch{stopRoom3d();}\n }\n function taskSkeleton(task){\n  stopRoom3d();\n",
+          "why": "With a factory, the Task screen starts the 3D room behind its controls and draws it each frame from this seat's own participant view; until it is ready, and if it cannot start, fails or loses its WebGL context, the 2D picture shows as in the port."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null};\n }",
+          "now": "notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null};\n  startRoom3d(task);\n }",
+          "why": "A new Task screen starts its room."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "replace(nodes.art,...art.childNodes);attr(nodes.view,'data-dim',pose.dim>.5?'':null);",
+          "now": "replace(nodes.art,...art.childNodes);attr(nodes.view,'data-dim',pose.dim>.5?'':null);drawRoom3d(v,now,reduced);",
+          "why": "Each frame of the Task screen draws the room too, when it is ready."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "if(document.visibilityState!=='hidden')render();}",
+          "now": "if(document.visibilityState!=='hidden')render();if(room3d&&!taskNodes)stopRoom3d();}",
+          "why": "Once the Task screen is gone, its room stops within a frame."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "dispose(){if(disposed)return;release();disposed=true;",
+          "now": "dispose(){if(disposed)return;release();disposed=true;stopRoom3d();",
+          "why": "Disposing the surface stops its room."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "75-79"
+          },
+          "was": "  const f=model.feedback,sending=f?.status==='sending'&&(b.act==='hold'?['Hold','let-go'].includes(f.name):f.name==={key:'key',release:'RELEASE',lock:'LOCK'}[b.act]);\n  const sub=foodControlSub(b,v,{sending}),blocked=b.act!=='hold'&&(model.pendingCount>0||f?.status==='unknown');\n",
+          "now": "  const f=model.feedback,panel=b.act==='release'||b.act==='lock';\n  const sending=f?.status==='sending'&&(!panel||!b.enabled)&&\n   (b.act==='hold'?['Hold','let-go'].includes(f.name):f.name==={key:'key',release:'RELEASE',lock:'LOCK'}[b.act]);\n  const sub=foodControlSub(b,v,{sending}),blocked=b.act==='key'&&(model.pendingCount>0||f?.status==='unknown');\n  const pressed=b.act==='hold'&&model.physicalHolding;\n",
+          "why": "As the hosted app: Hold shows pressed from the local press (the app's physicalHolding), not only from the server's receipt; only the key waits for pending receipts, so a newer offered LOCK or RELEASE is tappable while an older one is still pending; RELEASE and LOCK say they are sending only while not offered."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "86"
+          },
+          "was": "attr(node,'aria-pressed',b.act==='hold'?String(!!(b.holding||b.pending)):null);",
+          "now": "attr(node,'aria-pressed',b.act==='hold'?String(!!(pressed||b.holding||b.pending)):null);",
+          "why": "Hold is aria-pressed from the local press."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "87"
+          },
+          "was": "'data-holding':b.act==='hold'&&b.holding,'data-pending'",
+          "now": "'data-holding':b.act==='hold'&&b.holding,'data-pressed':pressed,'data-pending'",
+          "why": "Hold is drawn pressed from the local press (the styles' data-pressed)."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "a3ef37de693cdcd33b291ca876944c1d63eb3cc4",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "18"
+          },
+          "was": "settings=()=>{},exclusive=()=>{},",
+          "now": "settings=()=>{},showGameActions=()=>false,exclusive=()=>{},",
+          "why": "The renderer is told whether the tabs' Actions goes to the app's own Actions (navigation.actions 'game') or opens Start a Task (the port's)."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "a3ef37de693cdcd33b291ca876944c1d63eb3cc4",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "198"
+          },
+          "was": "actions:'food:tasks',card:'food:card'",
+          "now": "actions:showGameActions()?'food:actions':'food:tasks',card:'food:card'",
+          "why": "With the app's own Actions, the tabs' Actions reports the navigation 'actions'."
+        },
+        {
+          "kind": "connector-seam",
+          "was": "stockToast,stockToastIcon]);",
+          "now": "stockToast,stockToastIcon,showGameActions()]);",
+          "why": "The Actions entry is an input that can change: the tabs are built again when it does."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "18"
+          },
+          "was": "showGameActions=()=>false,exclusive=()=>{},",
+          "now": "showGameActions=()=>false,slot:slotFill=()=>null,exclusive=()=>{},",
+          "why": "The renderer takes the app's slot: a function given one empty element for one control of the app's own (none: no slot, as in the port)."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "70"
+          },
+          "was": "notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null};",
+          "now": "notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null,slot:slotFill()?h('span.ms-kit'):null,slotGiven:false};",
+          "why": "With a slot, each Task screen makes its element, with the kit's root class, so the app's control keeps its own styles."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "156"
+          },
+          "was": "` · ${v.partnerRole==='winch'?'Winch':'Panel'}${v.partner==='down'?' · Out':v.partner==='offline'?' · Offline':''}`));}",
+          "now": "` · ${v.partnerRole==='winch'?'Winch':'Panel'}${v.partner==='down'?' · Out':v.partner==='offline'?' · Offline':''}`),nodes.slot);}",
+          "why": "The slot sits in the role row, after the partner's name."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "171-174"
+          },
+          "was": "  nodes.controls.inert=!!card;\n",
+          "now": "  nodes.controls.inert=!!card;\n  if(nodes.slot){\n   if(nodes.slot.inert!==!!card)nodes.slot.inert=!!card;\n   if(!nodes.slotGiven){nodes.slotGiven=true;slotFill()?.(nodes.slot);}\n  }\n",
+          "why": "The slot is inert while a card is up, and its element is given to the app once."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "slot:slotFill()?h('span.ms-kit'):null,slotGiven:false};",
+          "now": "slot:slotFill()?h('span.ms-kit'):null,slotGiven:false};\n  if(taskNodes.slot){taskNodes.slotTop=h('div.fs-slot-top');body.append(taskNodes.slotTop);}",
+          "why": "With a slot, the Task screen has a place for it at the top right of the room view, used while the 3D room is up (the role row is hidden then)."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  if(nodes.slot){\n   if(nodes.slot.inert",
+          "now": "  if(nodes.slot){\n   const home=room3d?.room?nodes.slotTop:nodes.role;if(nodes.slot.parentNode!==home)home.append(nodes.slot);\n   nodes.slotTop.style.visibility=card?'hidden':'';\n   if(nodes.slot.inert",
+          "why": "While the 3D room is up, the slot is at the top right of the room view, and hidden while a card is up (the card covers that corner of the view); otherwise in the role row."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=",
+          "now": "  if(room3d?.room)drawRoom3d(v,now,reduced);else{\n  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=",
+          "why": "While the 3D room is up, the hidden 2D picture is not rebuilt each frame; the frame after the room is gone draws it again."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "attr(nodes.view,'data-dim',pose.dim>.5?'':null);drawRoom3d(v,now,reduced);",
+          "now": "attr(nodes.view,'data-dim',pose.dim>.5?'':null);",
+          "why": "Without the room up, there is no room to draw."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  fitFoodTags(nodes.art,nodes.view);\n",
+          "now": "  fitFoodTags(nodes.art,nodes.view);\n  }\n",
+          "why": "The end of the 2D picture."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "a moment after you press: the stripes warn you early for that.",
+          "now": "a moment after you press.",
+          "why": "The how-to no longer says the stripes warn early: the phones give no warnings."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',go:{",
+          "now": "tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',me:crewPortraitVariable(person(model.view?.seatId).character,model.view?.versions),go:{",
+          "why": "The Card tab is given this viewer's own crew portrait, from view.seatId and people, as the game's bar is (phone-shell.mjs at a3ef37de, lines 621-622): 'none' with no character or no portrait, and the tab draws the card's painted icon."
         }
       ]
     },

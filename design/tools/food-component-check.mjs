@@ -11,6 +11,15 @@
 //   Seven corrections to the port are recorded in sources.json (CORRECTIONS below). Where one applies, the port's DOM
 //   is read as corrected, the boxes it moves are named, and the pixels are the port's everywhere outside the place it
 //   touches; there, the component is held to what the correction is for, and the two are pictured before and after.
+//   The owner's departures from the port are recorded in sources.json too (kind "decision", each with its id in the
+//   owner's record, docs/design/owner-decisions.md): no warnings on either phone, the crash at 7, and since food-0.2.2
+//   the game's own bottom bar (food-game-bar: its order, painted icons and the Card tab's portrait). The port the
+//   component is held to is the frozen port with those differences, and no others, applied as it is bundled (the
+//   departed port, DEPARTED below): its DOM, boxes and pixels, the corrections aside, as above. Since food-0.2.1 the
+//   hosted app's own later behaviour is recorded too (kind "hosted", each with the hosted commit, file and lines it
+//   follows): Hold pressed from the local press, a newer offered LOCK or RELEASE tappable while an older receipt is
+//   pending, the app's Actions entry and its slot. They apply to the departed port in the same way. Each state is drawn
+//   by the frozen port as it is too, and the record says where the departures change what it draws;
 //   The component's root carries its mark (data-food-component), which the port's has not: that is read as corrected too;
 //   agrees with the approved package's own pages for the five parts of #290 (design/food-supply/phone.html, served
 //   unchanged by phone-ui-render.mjs's reference server, its files held to their pins): where each part lies, box
@@ -43,9 +52,11 @@
 // Desktop Chromium at each phone's CSS size: not a phone, not Safari, not a performance measure, and no server.
 
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from 'vite';
 import { connect, launchBrowser, openPage, sleep } from './lib/chrome.mjs';
 import { POLICY_LISTENER, bundlePreview, classify, recordedHeaders, serve, sha256, sourceState } from './lib/component-check.mjs';
 import { startServer } from './phone-ui-render.mjs';
@@ -163,11 +174,15 @@ const NOTICE_CLEAR = 40;
 const TASK = { screen: 'food-task', owned: { active: true, exclusive: true }, bars: { top: 99, bottom: 0 }, pictures: 3 };
 const FLOW = { owned: { active: true, exclusive: false }, bars: { top: 99, bottom: 92 }, pictures: 0 };
 const NONE = { owned: { active: false, exclusive: false }, bars: { top: null, bottom: null }, pictures: 0 };
-/** What each preview state must show: its screen, what Food covers, its controls (act, enabled, busy, label, sub) and some of its words. */
+/**
+ * What each preview state must show: its screen, what Food covers, its controls (act, enabled, busy, label, sub) and some of its words.
+ * Since food-0.2.0 they are the owner's departures' (food-no-warnings, food-crash-at-7) where those change a state: no
+ * second line on Holding, no warning in the hint or on LOCK, and "crushes" and "crashed" for the cut at 7.
+ */
 export const EXPECT = Object.freeze({
   'food-panel-03': { ...TASK, controls: [['release', false, true, 'RELEASE', 'Sending…']], says: ['Release the panel.'] },
   'food-panel-04': { ...TASK, controls: [['lock', true, false, 'LOCK', 'At 6: the platform']], says: ['Lock it over the platform, at 6.'] },
-  'food-winch-03': { ...TASK, controls: [['hold', true, false, 'Holding', 'Keep holding: it breaks']], says: ['Checking your let-go…', 'The connection dropped on the way.'] },
+  'food-winch-03': { ...TASK, controls: [['hold', true, false, 'Holding', '']], says: ['Checking your let-go…', 'The connection dropped on the way.'] },
   'food-winch-12': { ...TASK, controls: [['key', true, false, 'Turn key', 'Sends the crate down']], says: ['Landed. Turn your key.'] },
   'food-panel-18': { ...TASK, controls: [['release', false, false, 'RELEASE', 'Reconnecting…']], says: ['Reconnecting…', 'The Task goes on without your presses.'] },
   'variant-lock-refused': { ...TASK, controls: [['lock', true, false, 'LOCK', 'At 6: the platform']], says: ['Your LOCK was not done', 'The crane had moved on.'] },
@@ -175,13 +190,13 @@ export const EXPECT = Object.freeze({
   'variant-release-unknown': { ...TASK, controls: [['release', false, false, 'RELEASE', 'Wait: the crate is rising']], says: ['Checking your RELEASE…', 'The connection dropped on the way.'] },
   'case-food-winch-01': { ...TASK, controls: [['hold', false, false, 'Hold', 'After the briefing']], says: ['You run the Winch', 'Hold it up. Let go over 6.', 'Starting'], focus: 'fs-card fs-brief' },
   'case-food-winch-02': { ...TASK, controls: [['hold', true, false, 'Hold', 'Press and hold to lift']], says: ['Press and hold to lift it.'] },
-  'case-food-winch-06': { ...TASK, controls: [['hold', true, false, 'Holding', 'Let go: falls on Cleo']], says: ["Don't let go: it falls on Cleo."] },
-  'case-food-winch-08': { ...TASK, controls: [['hold', true, false, 'Holding', 'Let go now: it lands']], says: ['Let go now: over the platform.'] },
+  'case-food-winch-06': { ...TASK, controls: [['hold', true, false, 'Holding', '']], says: ['Let go over the platform.'] },
+  'case-food-winch-08': { ...TASK, controls: [['hold', true, false, 'Holding', '']], says: ['Let go over the platform.'] },
   'case-food-winch-13': { ...TASK, controls: [['key', false, false, 'Key turned', 'Waiting for the other key']], says: ['Key turned. Waiting for Cleo.'] },
-  'case-food-winch-14': { ...TASK, controls: [['hold', false, false, 'Hold', 'The Task is over']], says: ['You are out', "The panel's blade came down into your cab. Not the Hospital: you are out of the match."], focus: 'fs-card' },
+  'case-food-winch-14': { ...TASK, controls: [['hold', false, false, 'Hold', 'The Task is over']], says: ['You are out', 'The crate crashed into your cab. Not the Hospital: you are out of the match.'], focus: 'fs-card' },
   'case-food-winch-17': { ...TASK, controls: [['hold', false, false, 'Hold', 'The Task is over']], says: ['Task cancelled', 'Cleo lost their connection. Nothing was delivered.'], focus: 'fs-card' },
-  'case-food-panel-01': { ...TASK, controls: [['release', false, false, 'RELEASE', 'After the briefing']], says: ['You run the Panel', 'Release it, then lock it at 6.', 'LOCK at 7 cuts Hana.'], focus: 'fs-card fs-brief' },
-  'case-food-panel-06': { ...TASK, controls: [['lock', true, false, 'LOCK', "At 7: Hana's cab"]], says: ['LOCK here cuts Hana.'] },
+  'case-food-panel-01': { ...TASK, controls: [['release', false, false, 'RELEASE', 'After the briefing']], says: ['You run the Panel', 'Release it, then lock it at 6.', 'LOCK at 7 crushes Hana.'], focus: 'fs-card fs-brief' },
+  'case-food-panel-06': { ...TASK, controls: [['lock', true, false, 'LOCK', 'At 7']], says: ['Lock it over the platform, at 6.'] },
   'case-food-panel-09': { ...TASK, controls: [['release', true, false, 'RELEASE', 'Starts the panel clicking']], says: ['Locked. Hana lets go over it.'] },
   'case-food-panel-13': { ...TASK, controls: [['key', true, false, 'Turn key', 'Sends the crate down'], ['release', true, false, 'RELEASE', 'Starts the panel clicking']], says: ['Landed. Turn your key.'] },
   'case-food-panel-16': { ...TASK, controls: [['release', false, false, 'RELEASE', 'The Task is over']], says: ['Delivered', "The crate went down to the galley. The ship's food stock rises by five."], focus: 'fs-card' },
@@ -211,7 +226,9 @@ export const PACKAGE = Object.freeze({
   'food-panel-03': { component: ['Sending…'], package: ['Starts the panel clicking'], scene: true, hint: true, dock: false,
     why: "The packet's RELEASE is on its way: the control is busy and says so. The package's page for this part shows the control before the press." },
   'food-panel-04': { component: [], package: [], scene: true, hint: true, dock: true, why: 'The same state on both.' },
-  'food-winch-03': { component: ['Checking your let-go…', 'The connection dropped on the way.'], package: [], scene: true, hint: true, dock: false,
+  'food-winch-03': { component: ['Checking your let-go…', 'The connection dropped on the way.'], package: ['Over Cleo', 'Over the platform', 'Keep holding: it breaks'], scene: true, hint: true, dock: false,
+    departs: { decision: 'food-no-warnings', boxes: ['.fs-dock', '.fs-meter-wrap'],
+      why: "The owner's departure (food-no-warnings): the Winch has no meter (its legend says Over Cleo and Over the platform) and Holding has no second line, so the dock is its control. The package's page, as the frozen port, shows both." },
     why: "The packet's let-go has no answer yet: the notice says so, over the scene, and a contact-off is owed. The package's page for this part shows the hold without them." },
   'food-winch-12': { component: [], package: [], scene: true, hint: true, dock: true, why: 'The same state on both.' },
   'food-panel-18': { component: ['0:25', 'Release the panel.', 'RELEASE'], package: ['0:18', 'The crate is over you.', 'LOCK'], scene: false, hint: false, dock: false,
@@ -265,7 +282,7 @@ native.ok = native.available && Object.values(native.files).every(sizes => Objec
 // The source the record shows, read before anything is written: the component, the frozen port and the game files
 // it is drawn with, the package's pages, and the pins.
 const { sourceCommit, sourceClean } = sourceState(REPO, [COMPONENT, 'design/tools/food-component-check.mjs', 'design/tools/lib/component-check.mjs', 'apps/game/hosted', 'apps/game/dev/phone/food',
-  'apps/game/src/planet', 'packages/presentation/src/planet', 'design/food-supply', PORT_PINS, PACKAGE_MAP]);
+  'apps/game/src/planet', 'packages/presentation/src/planet', 'design/food-supply', 'design/phone-ui/components/icon-paint.mjs', 'design/phone-ui/components/icons.mjs', PORT_PINS, PACKAGE_MAP]);
 
 // ── The bundle: the preview's four pages, and the hosted game's own art as its build emits it ──────────────
 const out = await bundlePreview({ repo: REPO, root: join(REPO, COMPONENT, 'preview'), name: 'food-component-check', pages: { index: 'index.html', port: 'port.html', both: 'both.html', compare: 'compare.html' } });
@@ -275,6 +292,36 @@ for (const [name, bytes] of emitted) { await mkdir(dirname(join(out, name)), { r
 const inventory = [...emitted].map(([name, bytes]) => ({ name, sha256: sha256(bytes), bytes: bytes.length })).sort((a, b) => a.name.localeCompare(b.name));
 const art = { what: "The hosted game's own art, written beside the bundle as the game's build emits it (apps/game/hosted/comic-assets.mjs, scripts/crew-drawing-art.mjs, scripts/food-supply-art.mjs)",
   files: inventory.length, foodDrawings: inventory.filter(file => file.name.startsWith('art/food-supply/')).length, bytes: inventory.reduce((sum, file) => sum + file.bytes, 0), inventorySha256: sha256(JSON.stringify(inventory)) };
+// The departed port: the preview's port page bundled again, with the owner's recorded departures (sources.json's
+// "decision" differences) and the hosted app's later behaviour ("hosted") applied to the frozen port's files as they are
+// read, in their recorded order, each exactly once, and nothing else.
+const DEPARTED = Object.freeze({ ids: ['food-no-warnings', 'food-crash-at-7', 'food-game-bar'], record: 'docs/design/owner-decisions.md',
+  differences: sources.files.flatMap(file => file.differences.filter(d => d.kind === 'decision' || d.kind === 'hosted')
+    .map(d => ({ source: file.source, ...(d.kind === 'hosted' ? { hosted: d.hosted } : { decision: d.decision }), was: d.was, now: d.now }))) });
+const departedApplied = new Map();
+{
+  const work = await mkdtemp(join(tmpdir(), 'food-component-departed-'));
+  await build({
+    root: join(REPO, COMPONENT, 'preview'), base: './', logLevel: 'warn', configFile: false, publicDir: false,
+    plugins: [{ name: 'food-departed-no-import-map', transformIndexHtml: html => html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '') },
+      { name: 'food-departed-port', enforce: 'pre', transform(code, id) {
+        const path = relative(REPO, id.split('?')[0]).split(sep).join('/'), mine = DEPARTED.differences.filter(d => d.source === path);
+        if (!mine.length) return null;
+        for (const d of mine) {
+          if (code.split(d.was).length !== 2) this.error(`${path}: a recorded departure (${d.decision ?? `hosted ${d.hosted.commit.slice(0, 8)}`}) is not in the frozen port exactly once`);
+          code = code.replace(d.was, () => d.now); departedApplied.set(d, (departedApplied.get(d) ?? 0) + 1);
+        }
+        return { code, map: null };
+      } }],
+    build: { outDir: work, emptyOutDir: true, target: 'es2022', assetsInlineLimit: 0, sourcemap: false, cssMinify: false, rollupOptions: { input: { departed: join(REPO, COMPONENT, 'preview', 'port.html') } } },
+  });
+  await writeFile(join(out, 'departed.html'), await readFile(join(work, 'port.html')));
+  for (const name of await readdir(join(work, 'assets'))) await cp(join(work, 'assets', name), join(out, 'assets', name));
+  await rm(work, { recursive: true, force: true });
+}
+const departed = { what: "The frozen port with the owner's recorded departures and the hosted app's recorded later behaviour applied, and no other difference: the port the component is held to",
+  ids: DEPARTED.ids, record: DEPARTED.record, differences: DEPARTED.differences.map(d => ({ source: d.source, ...(d.hosted ? { hosted: d.hosted } : { decision: d.decision }), sha256: sha256(`${d.was}\u0000${d.now}`), applied: departedApplied.get(d) ?? 0 })) };
+departed.ok = DEPARTED.differences.length > 0 && departed.differences.every(d => d.applied === 1 && (d.hosted ? /^[0-9a-f]{40}$/.test(d.hosted.commit) : DEPARTED.ids.includes(d.decision)));
 await mkdir(join(out, 'captures'), { recursive: true });
 if (ONLY) REVIEW = join(out, 'review-partial'); else await rm(REVIEW, { recursive: true, force: true });
 await mkdir(REVIEW, { recursive: true });
@@ -286,7 +333,7 @@ const browser = await connect(chrome.endpoint);
 let togetherControl = null, togetherPictures = null, opaqueControl = null, cardStates = [];
 const captures = {}, probes = {}, larger = {}, relayouts = {}, beforeAfter = {}, together = {}, opaque = {}, keys = {}, agreement = { port: { states: 0, equal: 0, identical: 0, corrected: {}, control: null }, package: {}, native: {} };
 const largerPort = { states: 0, equal: 0, identical: 0, corrected: {} };
-let failed = [packet.ok, port.ok, pack.ok, native.ok].filter(ok => !ok).length;
+let failed = [packet.ok, port.ok, pack.ok, native.ok, departed.ok].filter(ok => !ok).length;
 const report = async (page, violations) => {
   for (const v of violations) v.kind = await classify(out, v);
   // The browser asks for /favicon.ico by itself; the preview has none, as the live site has none.
@@ -343,7 +390,7 @@ async function relaid(pageName, state, sizeKey, tell) {
   try {
     await page.goto(`${origin}/${pageName}.html?state=${state}&size=${sizeKey}&single=1`, 'document.readyState === "complete" && window.__food');
     await page.evaluate('window.__food.ready');
-    const told = !tell ? '' : pageName === 'port' ? `document.dispatchEvent(new Event(${JSON.stringify(RELAYOUT.portEvent)}));` : 'window.__food.handle().relayout();';
+    const told = !tell ? '' : pageName !== 'index' ? `document.dispatchEvent(new Event(${JSON.stringify(RELAYOUT.portEvent)}));` : 'window.__food.handle().relayout();';
     await page.evaluate(`(() => { document.documentElement.style.fontSize = '${RELAYOUT.text * 100}%'; ${told} })()`);
     await page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done)))))');
     await page.evaluate('window.__food.freeze(300)');
@@ -666,7 +713,7 @@ try {
       for (const motion of Object.keys(MOTIONS)) {
         const expect = EXPECT[state.id] ?? {}, notes = [];
         const must = (condition, note) => { if (!condition) notes.push(note); };
-        const mine = await draw('index', state.id, sizeKey, motion), theirs = await draw('port', state.id, sizeKey, motion);
+        const mine = await draw('index', state.id, sizeKey, motion), theirs = await draw('departed', state.id, sizeKey, motion), frozen = await draw('port', state.id, sizeKey, motion);
         const s = mine.seen, t = theirs.seen;
         must(s.present === true && s.hidden === !!expect.hidden, 'the surface is there, shown or hidden as its state asks');
         must((s.screen ?? null) === (expect.screen ?? null), `the screen is ${expect.screen}`);
@@ -682,11 +729,13 @@ try {
           must(control.act === e.control && control.enabled === e.enabled && control.busy === e.busy && s.reconnecting === e.reconnecting && (e.sub === undefined || control.sub === e.sub), 'it shows what Frontend\'s packet expects of this frame');
         }
         must(mine.problems.length === 0 && mine.violations.every(v => v.kind !== 'unexpected'), 'no page problem and no policy report but the known one');
-        // The frozen port, on the same state, in the same phone, read with the corrections that apply.
+        // The frozen port with the owner's departures, on the same state, in the same phone, read with the corrections that apply.
         const port = await held(`${sizeKey}-${state.id}-${motion}`, mine, theirs, sizeKey), equal = port.equal;
         must(Object.values(equal).every(Boolean), `the frozen port draws the same${port.corrections.length ? `, corrections ${port.corrections.join(', ')} aside` : ''}: ${Object.entries(equal).filter(([, ok]) => !ok).map(([key]) => key).join(', ') || 'everything'}`);
         notes.push(...port.notes);
-        must(theirs.problems.length === 0 && theirs.violations.every(v => v.kind !== 'unexpected'), 'the port\'s page had no problem');
+        must([...theirs.problems, ...frozen.problems].length === 0 && [...theirs.violations, ...frozen.violations].every(v => v.kind !== 'unexpected'), 'the port\'s pages had no problem');
+        // Where the departures change what the frozen port draws here: its DOM or its pixels.
+        const departs = (t.html ?? '') !== (frozen.seen.html ?? '') || !theirs.png.equals(frozen.png);
         const ok = notes.length === 0;
         if (!ok) failed += 1;
         tally(agreement.port, port);
@@ -694,14 +743,15 @@ try {
         captures[key] = { ok, notes, kind: state.kind, title: state.title, synthetic: state.synthetic, screen: s.screen ?? null, hidden: s.hidden, motion: s.motion ?? null, covers: s.owned, bars: s.measured,
           controls: (s.controls ?? []).map(c => ({ act: c.act, enabled: c.enabled, busy: c.busy, label: c.label, sub: c.sub })), pictures: s.pictures ?? [], focus: s.focus ?? null,
           words: lines(s.text ?? '').length, boxes: s.boxes ?? {}, htmlSha256: sha256(s.html ?? ''), pngSha256: sha256(mine.png),
-          port: { equal, corrections: port.corrections, touched: port.touched, changed: port.changed, ...(port.near ? { near: port.near } : {}), htmlSha256: sha256(t.html ?? ''), pngSha256: sha256(theirs.png) },
+          port: { equal, corrections: port.corrections, touched: port.touched, changed: port.changed, ...(port.near ? { near: port.near } : {}), htmlSha256: sha256(t.html ?? ''), pngSha256: sha256(theirs.png),
+            departs, frozen: { htmlSha256: sha256(frozen.seen.html ?? ''), pngSha256: sha256(frozen.png) } },
           ...(mine.expected ? { packetExpects: mine.expected } : {}), violations: mine.violations, problems: mine.problems };
         if (PARTS.includes(state.id) && motion === 'full') {
           await writeFile(join(out, 'captures', `${state.id}-${sizeKey}-component.png`), mine.png);
           kept[`${state.id}/${sizeKey}`] = s;
         }
         // What each page draws alone, for the page that holds both.
-        if (TOGETHER.states.includes(state.id) && motion === 'full') alone[`${sizeKey}/${state.id}/1`] = { component: { seen: s, png: mine.png }, port: { seen: t, png: theirs.png } };
+        if (TOGETHER.states.includes(state.id) && motion === 'full') alone[`${sizeKey}/${state.id}/1`] = { component: { seen: s, png: mine.png }, port: { seen: frozen.seen, png: frozen.png } };
         // The pictures kept for review: every state at 390 × 844 in full motion, and the five parts at both sizes in both motions.
         if ((sizeKey === '390x844' && motion === 'full') || PARTS.includes(state.id)) {
           Object.assign(captures[key], await picture(state.id, sizeKey, motion, `${sizeKey}-${state.id}${motion === 'reduced' ? '-reduced' : ''}.jpg`));
@@ -725,16 +775,16 @@ try {
     for (const stateId of LARGER.states.filter(id => states.some(state => state.id === id))) {
       for (const text of LARGER.texts) {
         const notes = [], must = (condition, note) => { if (!condition) notes.push(note); };
-        const mine = await draw('index', stateId, sizeKey, 'full', `&text=${text}`), theirs = await draw('port', stateId, sizeKey, 'full', `&text=${text}`);
+        const mine = await draw('index', stateId, sizeKey, 'full', `&text=${text}`), theirs = await draw('departed', stateId, sizeKey, 'full', `&text=${text}`), frozen = await draw('port', stateId, sizeKey, 'full', `&text=${text}`);
         const s = mine.seen, t = theirs.seen;
         const port = await held(`${sizeKey}-${stateId}-text${text * 100}`, mine, theirs, sizeKey), equal = port.equal;
-        alone[`${sizeKey}/${stateId}/${text}`] = { component: { seen: s, png: mine.png }, port: { seen: t, png: theirs.png } };
+        alone[`${sizeKey}/${stateId}/${text}`] = { component: { seen: s, png: mine.png }, port: { seen: frozen.seen, png: frozen.png } };
         must(Object.values(equal).every(Boolean), `the frozen port draws the same${port.corrections.length ? `, corrections ${port.corrections.join(', ')} aside` : ''}: ${Object.entries(equal).filter(([, ok]) => !ok).map(([key]) => key).join(', ') || 'everything'}`);
         notes.push(...port.notes);
         tally(largerPort, port);
         must(s.measured.top === BAR_TOP[text], `the surface's top bar is ${BAR_TOP[text]} px at this text size`);
         must(same((s.controls ?? []).map(c => [c.act, c.enabled, c.busy, c.label, c.sub]), EXPECT[stateId].controls ?? []) && (EXPECT[stateId].says ?? []).every(words => lines(s.text ?? '').some(line => line.toLowerCase() === words.toLowerCase())), 'it shows its state\'s controls and says its words');
-        must([...mine.problems, ...theirs.problems].length === 0 && [...mine.violations, ...theirs.violations].every(v => v.kind !== 'unexpected'), 'no page problem and no policy report but the known one');
+        must([...mine.problems, ...theirs.problems, ...frozen.problems].length === 0 && [...mine.violations, ...theirs.violations, ...frozen.violations].every(v => v.kind !== 'unexpected'), 'no page problem and no policy report but the known one');
         const ok = notes.length === 0, key = `${sizeKey}/${stateId}/${text * 100}%`;
         if (!ok) failed += 1;
         larger[key] = { ok, notes, rootPx: 16 * text, bars: s.measured, equal, corrections: port.corrections, touched: port.touched, changed: port.changed, ...(port.near ? { near: port.near } : {}), htmlSha256: sha256(s.html ?? ''), pngSha256: sha256(mine.png), violations: mine.violations, problems: mine.problems };
@@ -748,7 +798,7 @@ try {
   for (const sizeKey of Object.keys(SIZES)) {
     for (const [stateId, kind] of Object.entries(RELAYOUT.states).filter(([id]) => states.some(state => state.id === id))) {
       const notes = [], must = (condition, note) => { if (!condition) notes.push(note); };
-      const mine = await relaid('index', stateId, sizeKey, true), theirs = await relaid('port', stateId, sizeKey, true), untold = await relaid('index', stateId, sizeKey, false);
+      const mine = await relaid('index', stateId, sizeKey, true), theirs = await relaid('departed', stateId, sizeKey, true), untold = await relaid('index', stateId, sizeKey, false);
       const fresh = await draw('index', stateId, sizeKey, 'full', `&text=${RELAYOUT.text}`);
       const s = mine.seen, t = theirs.seen, dialog = { card: 'fs-card', sheet: 'sheet' }[kind] ?? null;
       // Correction 6 applies with a card or sheet open: the port leaves its focus to the page, and is read with the
@@ -930,7 +980,7 @@ try {
   for (const [fix, stateId, text, sizes] of BEFORE_AFTER.filter(([, id]) => states.some(state => state.id === id))) {
     for (const sizeKey of sizes) {
       const extra = text === 1 ? '' : `&text=${text}`, name = `fix-${fix}-${sizeKey}-${stateId}${text === 1 ? '' : `-text${text * 100}`}`;
-      const before = await shot('port', stateId, sizeKey, extra), after = await shot('index', stateId, sizeKey, extra);
+      const before = await shot('departed', stateId, sizeKey, extra), after = await shot('index', stateId, sizeKey, extra);
       const entry = { correction: fix, state: stateId, size: sizeKey, rootPx: 16 * text, ...await side(name, before.png, after.png, ['Before: the frozen port', `After: the component, ${FOOD_VERSION} (correction ${fix})`]), before: facts(fix, before.seen), after: facts(fix, after.seen) };
       // The numbers must show the correction: a picture alone is not held to anything.
       const b = entry.before, a = entry.after;
@@ -983,15 +1033,16 @@ try {
         const notes = [], must = (condition, note) => { if (!condition) notes.push(note); };
         const a = lines(mine.text), b = lines(theirs.seen.text).filter(line => !/^Synthetic fixture/.test(line));
         const onlyComponent = a.filter(line => !b.includes(line)), onlyPackage = b.filter(line => !a.includes(line));
-        must(same(onlyComponent, rule.component) && same(onlyPackage, rule.package), 'the words differ only as listed for this part');
-        const shared = Object.keys(mine.boxes).filter(selector => theirs.seen.boxes[selector] && selector !== '.fs-banner');
+        must(same(onlyComponent, rule.component) && same(onlyPackage, rule.package), `the words differ only as listed for this part (${JSON.stringify({ onlyComponent, onlyPackage })})`);
+        const departs = rule.departs?.boxes ?? [];
+        const shared = Object.keys(mine.boxes).filter(selector => theirs.seen.boxes[selector] && selector !== '.fs-banner' && !departs.includes(selector));
         const delta = Object.fromEntries(shared.map(selector => [selector, mine.boxes[selector].length !== theirs.seen.boxes[selector].length ? null
           : round2(Math.max(0, ...mine.boxes[selector].flatMap((box, i) => box.map((value, k) => Math.abs(value - theirs.seen.boxes[selector][i][k])))))]));
         // The dock is a wrapper: with no instrument it is its controls, here as on the package's page (correction 2).
         const instrument = ['.fs-strip', '.fs-meter-wrap'].some(selector => mine.boxes[selector]);
         const lies = selector => delta[selector] !== null && delta[selector] <= LIMITS.box;
         must(shared.length >= 6 && shared.every(lies), 'every part lies where the package lays it, box for box, the dock too');
-        must(same(Object.keys(theirs.seen.boxes).filter(selector => !mine.boxes[selector]), []), 'the package lays out nothing the component lacks');
+        must(same(Object.keys(theirs.seen.boxes).filter(selector => !mine.boxes[selector] && !departs.includes(selector)), []), 'the package lays out nothing the component lacks, the departures aside');
         const portraits = { component: mine.portraits.map(box => box[2]), package: theirs.seen.portraits.map(box => box[2]) };
         must(portraits.component.length === 2 && same(portraits.component, portraits.package) && portraits.component.every(size => size === PORTRAIT.kit) && same(mine.portraits, theirs.seen.portraits), 'the top bar\'s portraits are the package\'s: 32 px, in the same places (correction 1)');
         const pixels = (await compare({ a: url('component'), b: url('package'), boxes: places })).boxes;
@@ -1004,7 +1055,7 @@ try {
         const ok = notes.length === 0;
         if (!ok) failed += 1;
         agreement.package[`${sizeKey}/${part}`] = { ok, notes, page: pack.page.replace('<query>', pack.queries[part]), why: rule.why, words: { onlyComponent, onlyPackage }, boxes: delta, instrument, portraits, pixels,
-          held: { scene: rule.scene, hint: rule.hint, dock: rule.dock }, packagePngSha256: theirs.pngSha256, problems: theirs.problems };
+          held: { scene: rule.scene, hint: rule.hint, dock: rule.dock }, ...(rule.departs ? { departs: rule.departs } : {}), packagePngSha256: theirs.pngSha256, problems: theirs.problems };
         console.log(`${ok ? 'ok  ' : 'FAIL'} package ${sizeKey} ${part}: boxes ${Math.max(...Object.values(delta).map(d => d ?? 99))} px; scene ${pixels.scene.differing} of ${pixels.scene.pixels} pixels differ (mean ${pixels.scene.mean}); hint ${pixels.hint.max}, role ${pixels.role.max}, dock ${pixels.dock.max}, the bar's portraits and title ${pixels.who.max} levels at most (${pixels.who.differing} of ${pixels.who.pixels} pixels; moved 3 px: ${pixels.who.moved3px.max})${ok ? '' : ` · ${notes.join('; ')}`}`);
       }
 
@@ -1090,7 +1141,7 @@ const record = {
   harness: 'The preview\'s phone: the review frames\' safe areas (47 px above, 34 px below) given through a preview style rule where a phone gives its own through env(); stand-ins for the ordinary app\'s header, bar and board; the app\'s own background (#060C1C) beneath; a fixed clock; each page brought to rest for its picture: every animation and transition held at 300 ms, those that start afterwards too; a picture taken while anything still runs fails; and a picture is kept only when two takes 150 ms apart are the same.',
   rest,
   limits: LIMITS,
-  packet, port, package: pack, native: { ...native, files: native.files }, art,
+  packet, port, departed: { ...departed, states: Object.entries(captures).filter(([, c]) => c.port.departs).map(([key]) => key) }, package: pack, native: { ...native, files: native.files }, art,
   captures,
   agreement,
   corrections: { what: 'The corrections to the port recorded in sources.json. A capture is held to the frozen port everywhere outside the places its corrections touch (each capture\'s port.corrections and port.touched); there it is held to what the correction is for. Each is pictured before (the frozen port\'s page) and after (the component\'s), with its numbers.',
@@ -1108,7 +1159,7 @@ const record = {
 if (!ONLY) await writeFile(join(REVIEW, 'check.json'), `${JSON.stringify(record, null, 2)}\n`);
 const passed = Object.values(captures).filter(c => c.ok).length, checks = Object.values(probes).flatMap(p => p.checks ?? []);
 const applied = total => Object.entries(total.corrected).map(([number, count]) => `correction ${number} in ${count}`).join(', ') || 'no correction';
-console.log(`pins ${packet.ok && port.ok && pack.ok && native.ok ? 'hold' : 'DO NOT HOLD'}; ${passed} of ${Object.keys(captures).length} captures passed; the frozen port draws the same, corrections aside, in ${agreement.port.equal} of ${agreement.port.states} (${agreement.port.identical} with none applying and nothing differing; ${applied(agreement.port)}); `
+console.log(`pins ${packet.ok && port.ok && pack.ok && native.ok ? 'hold' : 'DO NOT HOLD'}; departures ${departed.ok ? `applied (${departed.differences.length})` : 'NOT APPLIED'}, changing ${Object.values(captures).filter(c => c.port.departs).length} captures; ${passed} of ${Object.keys(captures).length} captures passed; the frozen port draws the same, corrections aside, in ${agreement.port.equal} of ${agreement.port.states} (${agreement.port.identical} with none applying and nothing differing; ${applied(agreement.port)}); `
   + `package ${Object.values(agreement.package).filter(a => a.ok).length} of ${Object.keys(agreement.package).length}; native ${Object.values(agreement.native).filter(a => a.ok).length} of ${Object.keys(agreement.native).length}; `
   + `larger text ${Object.values(larger).filter(a => a.ok).length} of ${Object.keys(larger).length} (${applied(largerPort)}); laid out again ${Object.values(relayouts).filter(a => a.ok).length} of ${Object.keys(relayouts).length}; `
   + `in one page ${Object.values(together).filter(a => a.ok).length} of ${Object.keys(together).length}; cards opaque ${Object.values(opaque).filter(a => a.ok).length} of ${Object.keys(opaque).length}; keys ${Object.values(keys).filter(a => a.ok).length} of ${Object.keys(keys).length}; `

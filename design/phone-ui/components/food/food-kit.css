@@ -185,6 +185,20 @@
 .planet-food:is(.hero[data-mode="voted"]), .planet-food :is(.hero[data-mode="voted"]) { background: var(--paper-deep); }
 .planet-food:is(.hero[data-mode="voted"])::after, .planet-food :is(.hero[data-mode="voted"])::after { content: ""; position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6 10 16.6 18.4 8' fill='none' stroke='%23F1B84B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
 
+/* The game's bar (food-game-bar; phone-shell.css at a3ef37de). Each rule takes only an element of the bar's new
+   classes, .tab-pt and .ic-paint, which the frozen port's surface never has. */
+.planet-food:is(.tab-pt), .planet-food :is(.tab-pt) { display: block; width: 32px; height: 32px; margin-top: -6px; flex: none; border-radius: 11px; background: center / contain no-repeat; }
+.planet-food:is(.tab[aria-expanded="true"] .tab-pt), .planet-food :is(.tab[aria-expanded="true"] .tab-pt) { box-shadow: inset 0 0 0 2px var(--accent); }
+.planet-food:is(.tab-pt[data-tile]), .planet-food :is(.tab-pt[data-tile]) { position: relative; width: 38px; height: 38px; margin: -9px 0 -3px; border-radius: 0; }
+.planet-food:is(.tab-pt[data-tile] > svg), .planet-food :is(.tab-pt[data-tile] > svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+.planet-food:is(.tab[aria-expanded="true"] .tab-pt[data-tile]), .planet-food :is(.tab[aria-expanded="true"] .tab-pt[data-tile]) { box-shadow: none; }
+.planet-food:is(.tab[aria-expanded="true"] .tab-pt[data-tile] > svg), .planet-food :is(.tab[aria-expanded="true"] .tab-pt[data-tile] > svg) { filter: drop-shadow(0 0 3px var(--accent)); }
+.planet-food:is(.tab[aria-disabled="true"]:has(> .tab-pt[data-tile])), .planet-food :is(.tab[aria-disabled="true"]:has(> .tab-pt[data-tile])) { opacity: 1; }
+.planet-food:is(.tab[aria-disabled="true"] > .tab-pt[data-tile] > svg), .planet-food :is(.tab[aria-disabled="true"] > .tab-pt[data-tile] > svg) { filter: grayscale(1) brightness(1.25); opacity: 0.85; }
+.planet-food:is(.tab[aria-disabled="true"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)), .planet-food :is(.tab[aria-disabled="true"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)) { opacity: 0.75; }
+.planet-food:is(.hero .ic-paint), .planet-food :is(.hero .ic-paint) { display: block; flex: none; width: 29px; height: 29px; }
+.planet-food:is(.hero[aria-disabled="true"] .ic-paint), .planet-food :is(.hero[aria-disabled="true"] .ic-paint) { filter: grayscale(1); opacity: 0.55; }
+
 /* ── Sheets ────────────────────────────────────────────────────────────── */
 .planet-food:is(.scrim), .planet-food :is(.scrim) { position: absolute; inset: 0; z-index: 44; background: rgba(4, 6, 10, 0.42); }
 .planet-food:is(.sheet), .planet-food :is(.sheet) {

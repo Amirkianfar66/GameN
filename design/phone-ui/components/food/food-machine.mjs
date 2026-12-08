@@ -106,7 +106,7 @@ export function cabBack(cv) {
  * cut: after the cut, the roof split at the slot and the glass cracked. lampLit: the panel is
  * passing this stop. key: the Winch's key turned. buffer: 0..1, the roof buffer thrown across.
  */
-export function cabFront(cv, { cut = false, lampLit = false, key = false, buffer = 0 } = {}) {
+export function cabFront(cv, { cut = false, crash = null, lampLit = false, key = false, buffer = 0 } = {}) {
   const [x, y, w, h] = BOXES.cab;
   const [wx, wy, ww, wh] = BOXES.cabWindow;
   // The roof: two plates either side of the slot, striped at its lips.
@@ -122,9 +122,9 @@ export function cabFront(cv, { cut = false, lampLit = false, key = false, buffer
   plate(cv, [[x - 6, wy + wh], [x + w + 6, wy + wh], [x + w + 6, y + h - 12], [x + w - 8, y + h], [x + 8, y + h], [x - 6, y + h - 12]], F.light, 46, { depth: 12 });
   cv.raw(`<g fill="${F.pale}">${[[x + 4, y + 30], [x + w - 4, y + 30], [x + 4, wy + wh + 16], [x + w - 4, wy + wh + 16]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3"/>`).join('')}</g>`);
   cv.raw(`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${tint(F.pale, 0.4)}" opacity="0.14"/>`);
-  if (cut) {
-    const hit = [stopX(6), wy + 18];
-    for (const [k, [dx, dy]] of [[-44, 30], [-26, 54], [30, 50], [46, 20], [8, 62]].entries()) cv.line([hit, [hit[0] + dx * 0.5, hit[1] + dy * 0.5 + 3], [hit[0] + dx, hit[1] + dy]], { weight: 1.6, taper: 'end', tension: 0.3, seed: 50 + k });
+  if (cut || crash) {
+    const hit = crash ?? [stopX(6), wy + 18], up = crash ? -1 : 1;
+    for (const [k, [dx, dy]] of [[-44, 30], [-26, 54], [30, 50], [46, 20], [8, 62]].entries()) cv.line([hit, [hit[0] + dx * 0.5, hit[1] + up * (dy * 0.5 + 3)], [hit[0] + dx, hit[1] + up * dy]], { weight: 1.6, taper: 'end', tension: 0.3, seed: 50 + k });
   } else {
     cv.line([[wx + 10, wy + wh - 14], [wx + 34, wy + 8]], { weight: 2.6, color: '#FFFFFF', opacity: 0.35, seed: 47 });
     cv.line([[wx + 26, wy + wh - 6], [wx + 48, wy + 18]], { weight: 1.4, color: '#FFFFFF', opacity: 0.3, seed: 48 });

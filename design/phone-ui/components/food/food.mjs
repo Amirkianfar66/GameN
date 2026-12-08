@@ -9,6 +9,9 @@
 //   food.update(changes); food.suspend(); food.resume(); food.dispose();
 //   food.openTasks(); food.close();                   // the Actions entry opens "Start a Task"
 //   food.relayout();                                  // after the game's text size changes
+//   input.room3d                                      // optional: the app's 3D room factory, drawn behind the controls
+//   input.slot                                        // optional: given one empty element for one control of the app's own
+//   input.navigation.actions                          // 'tasks' (Start a Task) or 'game' (reports onNavigate('actions'))
 //   const notice = mountFoodNotice(host, input);      // the shared display: update, dispose
 //   foodGauge(document, doses);                       // the ordinary header's gauge, as a node
 //
@@ -24,7 +27,7 @@ import { foodGauge as gaugeNode } from './food-gauge.mjs';
 import { FOOD_DEFAULTS, FOOD_NOTICE_DEFAULTS, foodIdentities, foodModel, foodNoticeModel, foodNow, foodOrdinary, nextFoodInput, nextFoodNoticeInput } from './food-input.mjs';
 
 export {
-  FOOD_ANSWERS, FOOD_CAN, FOOD_CLOSURE_KEYS, FOOD_DEFAULTS, FOOD_NAVIGATION_TARGETS, FOOD_NOTICE_DEFAULTS, FOOD_PRESSES, FOOD_PRIVATE_INPUTS, FOOD_STATUSES, FOOD_VERSION, FOOD_VIEW_KEYS,
+  FOOD_ACTIONS_ENTRIES, FOOD_ANSWERS, FOOD_CAN, FOOD_CLOSURE_KEYS, FOOD_DEFAULTS, FOOD_NAVIGATION_TARGETS, FOOD_NOTICE_DEFAULTS, FOOD_PRESSES, FOOD_PRIVATE_INPUTS, FOOD_STATUSES, FOOD_VERSION, FOOD_VIEW_KEYS,
   nextFoodInput, nextFoodNoticeInput,
 } from './food-input.mjs';
 
@@ -81,6 +84,10 @@ export function mountFood(host, input = {}, handlers = {}) {
     try { handler(...args); } catch (error) { win.queueMicrotask(() => { throw error; }); }
   }
   const live = () => !disposed && current.status === 'live';
+  /** The app's slot is given its element once; its own failure is the app's to see, and never stops the surface drawing. */
+  function fillSlot(element) {
+    try { current.slot?.(element); } catch (error) { win.queueMicrotask(() => { throw error; }); }
+  }
   const scoped = value => value.status !== 'concealed' && value.view !== null;
 
   // What the port's renderer read from Frontend's controller, built from the inputs alone.
@@ -128,7 +135,8 @@ export function mountFood(host, input = {}, handlers = {}) {
       identities: () => identities, ordinary: () => ordinary, assets, contacts, surface,
       preferences: () => ({ reduced: current.reducedMotion || !!deviceReduced?.matches }),
       navigate: target => say('onNavigate', target), settings: () => say('onNavigate', 'settings'),
-      boardMode: () => current.navigation.boardMode, bars: () => current.bars,
+      boardMode: () => current.navigation.boardMode, bars: () => current.bars, room3d: () => current.room3d,
+      showGameActions: () => current.navigation.actions === 'game', slot: () => (typeof current.slot === 'function' ? fillSlot : null),
     });
     layoutDue = false;
     if (suspended) renderer.suspend();

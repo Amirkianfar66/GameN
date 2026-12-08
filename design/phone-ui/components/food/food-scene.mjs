@@ -22,7 +22,7 @@ export function foodSceneSvg(pose, {assets = null, characters = {}, prefix = 'fo
  M.platform(cv, {drop: pose.platform.drop, clamp: pose.platform.clamp, lampLit: pose.platform.lamp, part: 'base'});
  M.cabBack(cv);
  cv.raw(picture(assets?.operator('winch', characters.winch, !pose.alive.winch)));
- M.cabFront(cv, {cut: pose.cab.cut, lampLit: pose.cab.lamp, key: pose.cab.key, buffer: pose.cab.buffer});
+ M.cabFront(cv, {cut: pose.cab.cut, crash: pose.cab.crash ?? null, lampLit: pose.cab.lamp, key: pose.cab.key, buffer: pose.cab.buffer});
  cv.raw(picture(assets?.operator('panel', characters.panel, !pose.alive.panel)));
  M.consoleFront(cv, {lampLit: pose.console.lamp, key: pose.console.key, locked: pose.console.locked, near: pose.console.near});
  M.stopPlates(cv, {lit: pose.panel.lit});
