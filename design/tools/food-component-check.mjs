@@ -12,7 +12,8 @@
 //   is read as corrected, the boxes it moves are named, and the pixels are the port's everywhere outside the place it
 //   touches; there, the component is held to what the correction is for, and the two are pictured before and after.
 //   The owner's departures from the port are recorded in sources.json too (kind "decision", each with its id in the
-//   owner's record, docs/design/owner-decisions.md): no warnings on either phone, and the crash at 7. The port the
+//   owner's record, docs/design/owner-decisions.md): no warnings on either phone, the crash at 7, and since food-0.2.2
+//   the game's own bottom bar (food-game-bar: its order, painted icons and the Card tab's portrait). The port the
 //   component is held to is the frozen port with those differences, and no others, applied as it is bundled (the
 //   departed port, DEPARTED below): its DOM, boxes and pixels, the corrections aside, as above. Since food-0.2.1 the
 //   hosted app's own later behaviour is recorded too (kind "hosted", each with the hosted commit, file and lines it
@@ -281,7 +282,7 @@ native.ok = native.available && Object.values(native.files).every(sizes => Objec
 // The source the record shows, read before anything is written: the component, the frozen port and the game files
 // it is drawn with, the package's pages, and the pins.
 const { sourceCommit, sourceClean } = sourceState(REPO, [COMPONENT, 'design/tools/food-component-check.mjs', 'design/tools/lib/component-check.mjs', 'apps/game/hosted', 'apps/game/dev/phone/food',
-  'apps/game/src/planet', 'packages/presentation/src/planet', 'design/food-supply', PORT_PINS, PACKAGE_MAP]);
+  'apps/game/src/planet', 'packages/presentation/src/planet', 'design/food-supply', 'design/phone-ui/components/icon-paint.mjs', 'design/phone-ui/components/icons.mjs', PORT_PINS, PACKAGE_MAP]);
 
 // ── The bundle: the preview's four pages, and the hosted game's own art as its build emits it ──────────────
 const out = await bundlePreview({ repo: REPO, root: join(REPO, COMPONENT, 'preview'), name: 'food-component-check', pages: { index: 'index.html', port: 'port.html', both: 'both.html', compare: 'compare.html' } });
@@ -294,7 +295,7 @@ const art = { what: "The hosted game's own art, written beside the bundle as the
 // The departed port: the preview's port page bundled again, with the owner's recorded departures (sources.json's
 // "decision" differences) and the hosted app's later behaviour ("hosted") applied to the frozen port's files as they are
 // read, in their recorded order, each exactly once, and nothing else.
-const DEPARTED = Object.freeze({ ids: ['food-no-warnings', 'food-crash-at-7'], record: 'docs/design/owner-decisions.md',
+const DEPARTED = Object.freeze({ ids: ['food-no-warnings', 'food-crash-at-7', 'food-game-bar'], record: 'docs/design/owner-decisions.md',
   differences: sources.files.flatMap(file => file.differences.filter(d => d.kind === 'decision' || d.kind === 'hosted')
     .map(d => ({ source: file.source, ...(d.kind === 'hosted' ? { hosted: d.hosted } : { decision: d.decision }), was: d.was, now: d.now }))) });
 const departedApplied = new Map();

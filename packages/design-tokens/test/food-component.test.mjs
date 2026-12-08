@@ -28,8 +28,12 @@ const sha256 = value => createHash('sha256').update(value).digest('hex');
 const COPIES = ['food-geometry.mjs', 'food-machine.mjs', 'food-scene.mjs', 'food-pose.mjs', 'food-display.mjs', 'food-ui.mjs', 'food-icons.mjs', 'food-gauge.mjs', 'food-tags.mjs', 'food-kit.css', 'food.css',
   'food-ink.mjs', 'food-render.mjs', 'food-notice.mjs', 'food-surface.css'];
 const WRITTEN = ['food.mjs', 'food-input.mjs'];
-/** The owner's decisions the component departs from the frozen port by (docs/design/owner-decisions.md, 7 and 8 December 2026). */
-const DECISIONS = ['food-no-warnings', 'food-crash-at-7'];
+/** The owner's decisions the component departs from the frozen port by (docs/design/owner-decisions.md, 7 and 8 December 2026;
+    food-game-bar since food-0.2.2: the game's own bottom bar, the owner's decision of 18 November 2026 on the Card tab, as the
+    game's bar draws it in #412's build a3ef37de). */
+const DECISIONS = ['food-no-warnings', 'food-crash-at-7', 'food-game-bar'];
+/** The game's shared painted icons, which the bar imports unchanged since food-0.2.2 (food-game-bar): no other shared file. */
+const SHARED = ['design/phone-ui/components/icon-paint.mjs', 'design/phone-ui/components/icons.mjs'];
 /** The hosted app's later behaviour the component follows since food-0.2.1 (sources.json, kind "hosted"): staging c2e6d415 and #412's candidate a3ef37de. */
 const HOSTED = { 'c2e6d415077c6019e514763c01ed73c548696c94': 'staging', 'a3ef37de693cdcd33b291ca876944c1d63eb3cc4': "#412's candidate" };
 /** The nine pure Food functions the component imports from @mothership/presentation's existing named exports (Frontend's answer on #4). */
@@ -72,12 +76,14 @@ test('the component is a runtime source: its whole graph is runtime-safe, and ta
   const local = [...files.keys()].map(f => relative(REPO, f)).sort();
   const packages = [...new Set([...files.values()].flat().filter(s => !s.startsWith('.')))].sort();
   for (const path of local) {
-    assert.ok(path.startsWith(`${COMPONENT}/`) || path.startsWith('apps/game/hosted/'), `${path}: only the component's own files and the hosted game's`);
+    assert.ok(path.startsWith(`${COMPONENT}/`) || path.startsWith('apps/game/hosted/') || SHARED.includes(path), `${path}: only the component's own files, the hosted game's, and the game's two shared icon files`);
     assert.doesNotMatch(path, /(?:^|\/)(?:dev|test|tests|fixtures|reference|prototype|preview|review)(?:\/|\.)/, `${path}: nothing development-only`);
     assert.doesNotMatch(path, /\.json$/, `${path}: no data file, and so not the preview's packet`);
     if (path.startsWith('design/')) assert.doesNotMatch(read(path), /mothership:dev-only/, `${path}: no development marker`);
   }
   assert.deepEqual(local.filter(p => p.startsWith(COMPONENT)), [...COPIES, ...WRITTEN].map(f => `${COMPONENT}/${f}`).sort(), 'the entry reaches every runtime file of the folder, and no other');
+  // Since food-0.2.2 the bar's painted icons (food-game-bar): the shared painted family and the icons it paints, both imported as they are.
+  assert.deepEqual(local.filter(p => p.startsWith('design/') && !p.startsWith(`${COMPONENT}/`)), SHARED, 'of the shared design files, the two icon files and no other');
   assert.deepEqual(readdirSync(join(REPO, COMPONENT)).sort(), [...COPIES, ...WRITTEN, 'sources.json', 'preview', 'review'].sort(), 'the folder holds the runtime files, their record, the preview and the review');
   assert.deepEqual(packages, ['@mothership/contracts', '@mothership/presentation'], 'two package imports: the game\'s contracts, and the presentation package for the nine pure Food functions');
   // The nine, by name, from the package's existing entry: no subpath, no copy.
@@ -145,11 +151,11 @@ test('every copy is its pinned source in the frozen port, with only the recorded
     assert.equal(copy.length, entry.bytes);
   }
   const changed = record.files.filter(f => f.differences.length).map(f => [f.file, f.differences.length]);
-  assert.deepEqual(changed, [['food-machine.mjs', 2], ['food-scene.mjs', 1], ['food-pose.mjs', 8], ['food-display.mjs', 10], ['food.css', 4], ['food-ink.mjs', 2], ['food-render.mjs', 48], ['food-notice.mjs', 5], ['food-surface.css', 2]],
-    'nine files differ from their source; six are byte for byte');
-  assert.deepEqual(kinds, { 'import-path': 4, 'connector-seam': 12, 'host-rule': 2, 'component-mark': 2, correction: 13, decision: 27, 'renderer-seam': 13, hosted: 9 });
+  assert.deepEqual(changed, [['food-machine.mjs', 2], ['food-scene.mjs', 1], ['food-pose.mjs', 8], ['food-display.mjs', 10], ['food-ui.mjs', 6], ['food-kit.css', 1], ['food.css', 4], ['food-ink.mjs', 2], ['food-render.mjs', 49], ['food-notice.mjs', 5], ['food-surface.css', 2]],
+    'eleven files differ from their source; four are byte for byte');
+  assert.deepEqual(kinds, { 'import-path': 4, 'connector-seam': 12, 'host-rule': 2, 'component-mark': 2, correction: 13, decision: 35, 'renderer-seam': 13, hosted: 9 });
   // The owner's departures: no warnings in the words and the guide (food-no-warnings), the crash at 7 in the picture and the
-  // words (food-crash-at-7); and the 3D room's seam in the renderer and its styles (food-room-3d), which draws nothing
+  // words (food-crash-at-7), the game's own bottom bar in the tabs, their styles and the Card tab's portrait (food-game-bar); and the 3D room's seam in the renderer and its styles (food-room-3d), which draws nothing
   // without the app's factory. Each departure applies to the frozen port's file as it is, exactly once, with the departures
   // before it: the check bundles that port and holds the component to it.
   const departures = {};
@@ -165,7 +171,8 @@ test('every copy is its pinned source in the frozen port, with only the recorded
   }
   assert.deepEqual(departures, { 'food-machine.mjs decision food-crash-at-7': 2, 'food-scene.mjs decision food-crash-at-7': 1, 'food-pose.mjs decision food-crash-at-7': 8,
     'food-display.mjs decision food-no-warnings': 10, 'food.css renderer-seam food-room-3d': 2, 'food-render.mjs decision food-no-warnings': 3, 'food-render.mjs decision food-crash-at-7': 3,
-    'food-render.mjs renderer-seam food-room-3d': 11, 'food-render.mjs hosted staging': 7, "food-render.mjs hosted #412's candidate": 2 });
+    'food-render.mjs renderer-seam food-room-3d': 11, 'food-render.mjs hosted staging': 7, "food-render.mjs hosted #412's candidate": 2,
+    'food-ui.mjs decision food-game-bar': 6, 'food-kit.css decision food-game-bar': 1, 'food-render.mjs decision food-game-bar': 1 });
   // Besides the owner's departures, the corrections are the only differences that change what is drawn or done: seven, each by its number. They are
   // in the renderer and its styles, and the check's record holds what each one shows.
   assert.deepEqual(fixes, { 1: 1, 2: 1, 3: 1, 4: 4, 5: 1, 6: 3, 7: 2 }, 'the portraits, the dock, the role row, the outcome card (its limit, its words\' scroller, the words\' place in the Tab order, and no card faded as a whole), the request card, the focus (the top bar, and a sheet or card: remembered, then given back), and the stamp of a request card and of Too late to join');
@@ -206,6 +213,20 @@ test('every corrected style rule is under the component\'s mark: the frozen port
   const room = added.filter(rule => ROOM.includes(rule.slice(0, rule.indexOf(' {'))));
   assert.deepEqual(room.map(rule => rule.slice(0, rule.indexOf(' {'))), ROOM, 'the 3D room\'s rules, in order');
   added.splice(0, added.length, ...added.filter(rule => !room.includes(rule)));
+  // Since food-0.2.2 the game's own bottom bar (sources.json, food-game-bar: phone-shell.css at a3ef37de), in the kit's own
+  // form so that the departed port draws it too. Each selector takes only an element of the bar's new classes, .tab-pt
+  // and .ic-paint, which the frozen port's files never use: its surface cannot take any of them, whatever sheets a page holds.
+  const NEW = ['tab-pt', 'ic-paint'], kit = form => `.planet-food:is(${form}), .planet-food :is(${form})`;
+  const BAR = ['.tab-pt', '.tab[aria-expanded="true"] .tab-pt', '.tab-pt[data-tile]', '.tab-pt[data-tile] > svg', '.tab[aria-expanded="true"] .tab-pt[data-tile]',
+    '.tab[aria-expanded="true"] .tab-pt[data-tile] > svg', '.tab[aria-disabled="true"]:has(> .tab-pt[data-tile])', '.tab[aria-disabled="true"] > .tab-pt[data-tile] > svg',
+    '.tab[aria-disabled="true"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)', '.hero .ic-paint', '.hero[aria-disabled="true"] .ic-paint'].map(kit);
+  const bar = added.filter(rule => BAR.includes(rule.slice(0, rule.indexOf(' {'))));
+  assert.deepEqual(bar.map(rule => rule.slice(0, rule.indexOf(' {'))), BAR, 'the game\'s bar\'s rules, in order');
+  for (const rule of bar) for (const selector of selectorsOf(rule.slice(0, rule.indexOf(' {'))))
+    assert.ok(NEW.some(name => new RegExp(`\\.${name}(?![\\w-])`).test(selector)), `${selector}: takes only an element of the bar's new classes`);
+  for (const file of readdirSync(join(REPO, PORT))) for (const name of NEW) assert.ok(!new RegExp(`\\b${name}\\b`).test(read(`${PORT}/${file}`)), `${PORT}/${file}: the frozen port never uses .${name}`);
+  assert.equal(read(`${COMPONENT}/food-kit.css`).replace(/\/\*[\s\S]*?\*\//g, '').split('.tab-pt').length - 1, BAR.join('').split('.tab-pt').length - 1, 'the bar\'s classes are in its own rules and no other');
+  added.splice(0, added.length, ...added.filter(rule => !bar.includes(rule)));
   assert.deepEqual(added.map(rule => rule.slice(0, rule.indexOf(' {'))), ['.planet-food[data-food-component] :is(.fs-card[data-scrolls])', '.planet-food[data-food-component] :is(.fs-role)', '.planet-food[data-food-component] :is(.fs-who)'],
     'no card faded as a whole, and the role row\'s two rules: no other');
   for (const rule of added) assert.match(rule, /^\.planet-food\[data-food-component\] :is\(\.[\w-]+(?:\[data-scrolls\])?\) \{/, `${rule.slice(0, 60)}… is under the mark`);
@@ -239,7 +260,7 @@ test('its styles reach nothing outside the surface: the port\'s scoped sheets, a
 });
 
 test('inputs: each key given replaces that key, and anything the surface does not know is refused', () => {
-  assert.equal(FOOD_VERSION, 'food-0.2.1');
+  assert.equal(FOOD_VERSION, 'food-0.2.2');
   assert.deepEqual(FOOD_STATUSES, ['live', 'stale', 'concealed']);
   assert.deepEqual(FOOD_CAN, ['ask', 'answer', 'withdraw', 'hold', 'panelRelease', 'panelLock', 'key']);
   assert.deepEqual(FOOD_PRESSES, ['PANEL_RELEASE', 'PANEL_LOCK', 'KEY']);

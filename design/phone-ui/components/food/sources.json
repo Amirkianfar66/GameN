@@ -208,9 +208,52 @@
       "source": "apps/game/hosted/planet/food-ui.mjs",
       "sourceSha256": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
       "sourceBytes": 14436,
-      "sha256": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
-      "bytes": 14436,
-      "differences": []
+      "sha256": "88ac9b7ba6b6673963a1c5e95671830fe37b8b67e3587ed6a977c27dc254c664",
+      "bytes": 15451,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "import {iconSvg} from './food-icons.mjs';\n",
+          "now": "import {iconSvg} from './food-icons.mjs';\nimport {iconPaintedSvg} from '../../../../design/phone-ui/components/icon-paint.mjs';\n",
+          "why": "The game's bar paints its icons with the shared painted family (design/phone-ui/components/icon-paint.mjs, imported unchanged; phone-shell.mjs at a3ef37de, line 51). The path is the same from the frozen port's folder and the component's."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "  t.innerHTML = iconSvg(name, opts).trim();\n  return t.content.firstChild;\n}\n",
+          "now": "  t.innerHTML = iconSvg(name, opts).trim();\n  return t.content.firstChild;\n}\n\n/** A painted icon element (the game's bar: ../icon-paint.mjs). Decorative, as an icon is. */\nfunction paintedIc(name, opts = {}) {\n  const t = document.createElement('template');\n  t.innerHTML = iconPaintedSvg(name, opts).trim();\n  return t.content.firstChild;\n}\n",
+          "why": "A painted icon as an element, from its markup (phone-shell.mjs at a3ef37de, lines 310-314). Its ids are fixed by the tab (icon-paint.mjs takes an id prefix for a repeatable string), so that a bar built again, or mounted again, is the same markup; within one bar each is its own."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, badges = {}, go = {} } = {}) {\n",
+          "now": "function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, badges = {}, go = {}, me = 'none' } = {}) {\n  // The game's bar: the Card tab draws this viewer's own portrait, the top bar's rounded-square tile; with no\n  // portrait, and on every other tab, the icon painted with no ground. An open tab glows amber, and the Card tab's\n  // portrait takes an amber ring, in place of the filled icon. Decorative, as an icon is: the tab names itself.\n  const tabIcon = (key, icon) => key === 'card' && me !== 'none'\n    ? h('i.tab-pt', { 'aria-hidden': 'true', style: { backgroundImage: me } })\n    : h('i.tab-pt', { 'aria-hidden': 'true', 'data-tile': true }, paintedIc(icon, { className: 'tab-tile', open: true, id: `food-tab-${key}` }));\n",
+          "why": "The tabs take this viewer's own portrait, as the game's bar takes its viewer (`tabs.me`; phone-shell.mjs at a3ef37de, lines 164-166 and 621-622): a CSS image, or 'none'."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "  }, ic(icon, { filled: open === key }), h('span', label),",
+          "now": "  }, tabIcon(key, icon), h('span', label),",
+          "why": "Each tab's icon is the game's: painted with no ground, or the Card tab's portrait (phone-shell.mjs at a3ef37de, lines 297-305, 315-321 and 618-625), not the line drawing filled when open."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "      ic(heroMode === 'pass' ? 'pass' : 'vote', { filled: true }), h('b', heroLabel)),",
+          "now": "      paintedIc(heroMode === 'pass' ? 'pass' : 'vote', { className: 'ic-paint', id: 'food-tab-hero' }), h('b', heroLabel)),",
+          "why": "The round button's icon is painted, as the game's is (phone-shell.mjs at a3ef37de, lines 322-327 and 611)."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "    tab('card', 'card', 'Card'),\n    tab('panels', 'panels', 'Panels'));",
+          "now": "    tab('panels', 'panels', 'Panels'),\n    tab('card', 'card', 'Card'));",
+          "why": "Card is the last tab, after Panels: the owner's decision of 18 November 2026, \"The Card tab moves to the right and shows the player's own character\" (phone-shell.mjs at a3ef37de, GAME_TABS, lines 61-64)."
+        }
+      ]
     },
     {
       "file": "food-icons.mjs",
@@ -244,9 +287,17 @@
       "source": "apps/game/hosted/planet/food-kit.css",
       "sourceSha256": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
       "sourceBytes": 57285,
-      "sha256": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
-      "bytes": 57285,
-      "differences": []
+      "sha256": "6941b3af0958be64fdaf55ab18bbb0b549816ed31383254ec3108e53557aee89",
+      "bytes": 59310,
+      "differences": [
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "\n/* ── Sheets ─────",
+          "now": "\n/* The game's bar (food-game-bar; phone-shell.css at a3ef37de). Each rule takes only an element of the bar's new\n   classes, .tab-pt and .ic-paint, which the frozen port's surface never has. */\n.planet-food:is(.tab-pt), .planet-food :is(.tab-pt) { display: block; width: 32px; height: 32px; margin-top: -6px; flex: none; border-radius: 11px; background: center / contain no-repeat; }\n.planet-food:is(.tab[aria-expanded=\"true\"] .tab-pt), .planet-food :is(.tab[aria-expanded=\"true\"] .tab-pt) { box-shadow: inset 0 0 0 2px var(--accent); }\n.planet-food:is(.tab-pt[data-tile]), .planet-food :is(.tab-pt[data-tile]) { position: relative; width: 38px; height: 38px; margin: -9px 0 -3px; border-radius: 0; }\n.planet-food:is(.tab-pt[data-tile] > svg), .planet-food :is(.tab-pt[data-tile] > svg) { display: block; width: 100%; height: 100%; overflow: visible; }\n.planet-food:is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile]), .planet-food :is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile]) { box-shadow: none; }\n.planet-food:is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile] > svg), .planet-food :is(.tab[aria-expanded=\"true\"] .tab-pt[data-tile] > svg) { filter: drop-shadow(0 0 3px var(--accent)); }\n.planet-food:is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile])), .planet-food :is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile])) { opacity: 1; }\n.planet-food:is(.tab[aria-disabled=\"true\"] > .tab-pt[data-tile] > svg), .planet-food :is(.tab[aria-disabled=\"true\"] > .tab-pt[data-tile] > svg) { filter: grayscale(1) brightness(1.25); opacity: 0.85; }\n.planet-food:is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)), .planet-food :is(.tab[aria-disabled=\"true\"]:has(> .tab-pt[data-tile]) > :not(.tab-pt)) { opacity: 0.75; }\n.planet-food:is(.hero .ic-paint), .planet-food :is(.hero .ic-paint) { display: block; flex: none; width: 29px; height: 29px; }\n.planet-food:is(.hero[aria-disabled=\"true\"] .ic-paint), .planet-food :is(.hero[aria-disabled=\"true\"] .ic-paint) { filter: grayscale(1); opacity: 0.55; }\n\n/* ── Sheets ─────",
+          "why": "The game's bar (phone-shell.css at a3ef37de, lines 224-235, 244-246 and 404-413): the painted icon with no ground in a 38 px box; the Card tab's portrait whole at 32 px in an 11 px rounded square; an open tab's amber glow, or the portrait's amber ring; a tab that is not available greyed with its words at 75 %; the round button's painted icon, greyed when it is not available. Every rule takes only an element of the bar's own new classes (.tab-pt, .ic-paint), which the frozen port never draws."
+        }
+      ]
     },
     {
       "file": "food.css",
@@ -313,8 +364,8 @@
       "source": "apps/game/hosted/planet/food-render.mjs",
       "sourceSha256": "0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
       "sourceBytes": 35737,
-      "sha256": "4ee73f8f1c68f7aea3864ab707a1d1784fca538528cfdc1a58d6774133ac2b15",
-      "bytes": 38560,
+      "sha256": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
+      "bytes": 38643,
       "differences": [
         {
           "kind": "connector-seam",
@@ -676,6 +727,13 @@
           "was": "a moment after you press: the stripes warn you early for that.",
           "now": "a moment after you press.",
           "why": "The how-to no longer says the stripes warn early: the phones give no warnings."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-game-bar",
+          "was": "tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',go:{",
+          "now": "tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',me:crewPortraitVariable(person(model.view?.seatId).character,model.view?.versions),go:{",
+          "why": "The Card tab is given this viewer's own crew portrait, from view.seatId and people, as the game's bar is (phone-shell.mjs at a3ef37de, lines 621-622): 'none' with no character or no portrait, and the tab draws the card's painted icon."
         }
       ]
     },

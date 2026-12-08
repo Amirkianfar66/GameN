@@ -9,7 +9,7 @@
 //                     control of the app's own, or null)
 // This module is pure: no DOM, no clock of its own, no storage. It imports nothing.
 
-export const FOOD_VERSION = 'food-0.2.1';
+export const FOOD_VERSION = 'food-0.2.2';
 
 export const FOOD_STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 /**
