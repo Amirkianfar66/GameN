@@ -6,6 +6,110 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 7 and 8 December 2026: the Food Task's 3D test, approved for a staging human test
+
+**Recorded by the Lead Designer from the owner's messages and answers to the Lead** (7 December, about 09:03 UTC, to 8 December, about 12:35 UTC). The owner tested the Three.js test's versions as they came, and the Lead checked each version before it reached the owner. The owner's pictures are not stored in this repository.
+
+The approval, word for word, at about 11:46 UTC on 8 December, after the owner tested the test's twentieth version, and sent again at about 12:34 UTC:
+
+> I approve it , it is ready for the stage deploy human test
+
+At about 12:35 UTC the owner answered the Lead's question about the test's numbers:
+
+| The question | The owner's answer, with its description as offered | The other answer |
+| --- | --- | --- |
+| "The 3D Food room uses no pictures from your Food package, but its room sizes and camera positions are numbers taken from the package. To build it into the game for the staging test, may those numbers go into the public code?" | **Yes, numbers can be public** (the Lead's recommendation): "Only measurements go public: room sizes, positions and camera spots. Your pictures, the PDF and the layout file stay private. Quickest way to staging. A few of these numbers are already public in the Food people PR." | No, keep them private |
+
+The owner's messages and answers that shaped the approved version, word for word and in order:
+
+- 7 December, about 09:03 UTC, with a picture:
+
+  > Yes but shen the food box in front I can see the other player into it like it is transparent
+
+- About 10:54 UTC:
+
+  > I tested the food it works well but some staff would like to work better. For example if user on panel Lock it at 7 it should be an effect which the  player on top with an effect of crashing with a box should die and when i am controlling the top player the chance of killing the down player by mistake is really low , before the swing of box was not easy and user could kill the other player
+
+- About 13:55 UTC, sent again at about 15:42 UTC after "Bu lt i request a fix on the 3d version! That was my text to you:":
+
+  > Lot of issues : people size i changed to bigger but it did not work we need bigger and more detail people or character , hit the box on other user to create clash and kill by mistake or by propose is to difficult , the 2d works better on performing control and game play of food task,  I need a better game play the chance of completing the task we have 7 position the first position is starting point so the chance  1/7, the chance of killing other player 1/7 the chance of failure of the the box is 5/7 then we have the swing effect of box crane which can should consider to cause killing or failed  the mission as 2nd effect
+
+- About 14:04 UTC, the owner's answers to the Lead's two questions on that rule:
+
+  | The question | The owner's answer, with its description as offered | The other answer |
+  | --- | --- | --- |
+  | "Food task, your new rule: stop 6 delivers, stop 5 kills Cleo, and the other 5 stops break the box; the swing can shift where it falls. What should decide the result when Hana lets go?" | **Timing** (the Lead's recommendation): "Where the box is at the moment Hana lets go decides it, and the swing can carry it onto Cleo or off the platform. The phones give no warnings, so a kill can be a real mistake or done on purpose." | A dice roll: 1 in 7 delivered, 1 in 7 Cleo killed and 5 in 7 broken, whatever the timing |
+  | "Food task: when the box breaks (5 of the 7 stops), what should happen?" | **New box, less time** (the Lead's recommendation): "As now: a new box comes up and they try again until the 30 seconds run out. Too many breaks still fail the Task, and one broken box can't end it." | The Task fails at once |
+
+- About 16:02 UTC:
+
+  > The size of characters looks fine , but now the position of the box should height should works with character and pass above the level of head of bot player
+
+- About 18:03 UTC:
+
+  > I tested and every-time i want to kill other user the test warns me and not let me, why is that?
+
+  The cause was a fault in the test page: its 1-in-4 safety catch used the same numbers on every run, so the first three kill tries were always stopped. The builder fixed it, and the warnings went off by default. The Lead offered to have the safety catch removed; the owner did not ask for that, so it stays.
+
+- About 19:32 UTC:
+
+  > It looks fine and working well , 2 things i want more improvement, the characters quality need to improve , compare them to room A and B quality' of characters we need the same with little bit motions to make them more realistic and close the AAA game task. Also the effect animation , we need 3 ending effect animation,  killing player A or Player B  of clashing to both side player each need 1 specific animation and effect also successful delivery the package we need a short effect or animation of package delivery
+
+- 8 December, about 00:28 UTC, with two pictures: the cab as built, and the owner's proposal of a solid cab front up to Hana's waist:
+
+  > One of the images is the one we have an the other one is my proposal to cover the legs of the top player
+
+- About 00:36 UTC, with two pictures: the console as built, and the owner's proposal of Cleo behind a bigger console with her hands on top:
+
+  > Lets the. Do same update with bottom player, i shared you my proposal
+
+- About 02:37 UTC. The owner names Hana, but the bottom player is Cleo:
+
+  > When i want to kill the down player Hana on 5  the box is not above her head but it moved and fall on her head which feels unreasonable and unrealistic, we can make the box wider to be really above her bead . What do you think?
+
+  The Lead recommended keeping the box's size and moving Cleo under the box's path. The owner approved the version built that way.
+
+**What it decides, as the Lead reads it:**
+- **The look:**
+  - each player sees the Task in 3D from their own eyes, painted: the Winch (Hana) from the crane's cab and the Panel (Cleo) from behind her console;
+  - the people are at the larger size and drawn like Rooms A and B's people, with small motions;
+  - the box is solid, so no one shows through it;
+  - the cab's solid front hides Hana's legs, and a bigger console hides Cleo's;
+  - Cleo stands under the box's path at stop 5, so the box passes over her head. A kill there drops the box onto her head: straight down when it hangs over her head, and otherwise moving only until its edge reaches her head;
+  - only Hana's phone shows floor numbers: the 3, 4 and 5 beside the path and the 6 on the platform.
+- **The three endings:**
+  - Cleo is killed at stop 5: the box falls on her;
+  - Hana is killed by Cleo's LOCK at 7: the box swings into her cab and crushes her, or with no box on the hook, the hook hits the cab glass;
+  - the box lands on the platform at 6 and the delivery plays.
+
+  When the safety catch stops a kill, the phones show "CLANK!" and no one dies.
+- **The rules, unchanged from main:** the approved version runs the Food Task's engine and contract on main as they are (ruleset `in-person-planet-food-task-2026-11-12`, engine `planet-game-1.4.0`). They already behave as the owner chose on 7 December:
+  - where the box is when Hana lets go decides the result: over the platform at 6 it lands and can be delivered, over Cleo at 5 it falls on her, over the hatch at 1 it goes back, and anywhere else it breaks;
+  - the swing can carry the box onto Cleo or off the platform;
+  - a broken box brings a new one until the 30 seconds run out;
+  - Cleo locking at 7 kills Hana;
+  - the safety catch stays: 1 kill try in 4 is stopped by luck.
+
+  The owner's stops 1 to 7 are the engine's 0 to 6.
+- **No warnings on either phone,** so a kill can be a real mistake or done on purpose. The engine still puts its warning in what each phone receives, and no phone draws it.
+- **The owner's Food package:** its measurements may go into public code: the room's sizes, the positions and the camera spots. Its pictures, its PDF guide and its layout file stay private, and so do words describing the owner's pictures.
+- **The way to staging:**
+  1. Designer turns the test into two pull requests for Integration. One is the Food component's next version, with no warnings and the crash at 7. The other is the 3D room, as a module the component mounts, with 2D as the fallback. The test page itself, its fixtures and its practice bot do not go into the game.
+  2. Integration registers them, adds three.js and builds the staging candidate.
+  3. The Lead checks the candidate in the game before the owner's human test.
+  4. Integration deploys it to staging.
+
+**What stays as it is:**
+- Integration owns merge, release and the staging deploy, and Backend owns the rules.
+- Music stays out of scope.
+
+**What it leaves open:**
+- **Codex's rule record for "no warnings".** The confirmed Food overlay still has a 0.15 s warning margin (FOOD-06) and lists warnings among what the two players see (FOOD-12). The owner's answer of 7 December takes the warnings off both phones, and a newer record from Codex should say so. Whether the engine keeps working out a warning that no phone draws is Backend's call.
+- **The bigger swing,** a switch on the test page, was not chosen. The approved version swings as main's engine does.
+- **Timing on staging.** The test page judged each press at the moment of the tap. The game judges it when the server receives it, as Integration ruled on 12 November, so on staging the timing will feel a little later.
+- **Balance's audit** of the odds the owner described (1 in 7 delivered, 1 in 7 killed and 5 in 7 broken, with the swing as a second effect) against the engine's timing rule.
+- **For a later version:** the 2 in the line with the 3, 4 and 5.
+
 ## 7 December 2026: the films outside the game are the owner's with Codex, and the Lead reviews the animation inside it
 
 **Recorded by the Lead Designer from the owner's message to the Lead** (about 03:10 UTC).
