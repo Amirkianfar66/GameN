@@ -340,7 +340,10 @@ test('boarding uses the authoritative playback sample and offers Skip only to a 
  const phone=nextBoardingStageInput(BOARDING_STAGE_DEFAULTS,boardingInput(boarding,prefs,playing));
  assert.equal(phone.view,'film');
  assert.equal(phone.skip.enabled,true);
+ assert.equal(phone.surface,'phone');
  const display=boardingInput({...boarding,selfSeatId:null},prefs,playing);
+ assert.equal(display.surface,'display');
+ assert.equal(boardingInput({...boarding,selfSeatId:null,isHost:true},prefs,playing).surface,'phone');
  assert.equal(display.view,'film');
  assert.equal(display.skip,null);
  for(const fallback of [

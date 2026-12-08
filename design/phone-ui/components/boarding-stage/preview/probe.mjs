@@ -16,6 +16,7 @@
 //             stands still with Reduce motion
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
 
+import { RECONNECTING_REASON } from '../../kit/kit.mjs';
 import { mountBoardingStage, BOARDING_WORDS, CROSSFADE_MS, CROSSFADE_REDUCED_MS } from '../boarding-stage.mjs';
 
 const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -90,7 +91,7 @@ export async function runBoardingStageProbe({ sizes, drawFilm }) {
       const [unavailable, stale, concealed, inert, offered] = seen;
       return {
         ok: taps === 0 && unavailable.disabled === 'true' && unavailable.off && unavailable.why === 'Not available now'
-          && stale.disabled === 'true' && stale.why === 'Controls return when the match is current' && concealed.disabled === 'true'
+          && stale.disabled === 'true' && stale.why === RECONNECTING_REASON && concealed.disabled === 'true'
           && inert.disabled === 'true' && offered.disabled === null && banner === 'Connection lost' && display,
         taps, seen, banner, display,
       };

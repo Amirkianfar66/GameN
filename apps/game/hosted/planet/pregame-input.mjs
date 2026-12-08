@@ -260,7 +260,8 @@ export function boardingInput(model,prefs,{visible,playing=false}){
  const clock=stageClock(model),status=stageStatus(model,{visible});
  const film=playing&&status==='live'&&!!clock&&clock.elapsedMs<clock.endsAtMs;
  const view=film?'film':clock&&clock.elapsedMs>=clock.endsAtMs?'waiting':'holding';
- return {status,viewer:model.selfSeatId,clock:clock?{elapsedMs:clock.elapsedMs,endsAtMs:clock.endsAtMs}:null,
+ const surface=model.selfSeatId||model.isHost?'phone':'display';
+ return {status,surface,viewer:model.selfSeatId,clock:clock?{elapsedMs:clock.elapsedMs,endsAtMs:clock.endsAtMs}:null,
   view,skip:film&&model.selfSeatId?{enabled:true}:null,reducedMotion:prefs.reduced};
 }
 

@@ -23,6 +23,7 @@
 //   motion    the spinner turns, and stands still with Reduce motion (the game's, or the device's)
 // With the device's Reduce motion emulated, only the motion check runs (the page's mode says which).
 
+import { RECONNECTING_REASON } from '../../kit/kit.mjs';
 import { hostControlsSheet, HOST_WORDS, CODE_MASK, codeGroups, maskGroups, matchIdGroups } from '../host-controls.mjs';
 
 const frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -149,7 +150,7 @@ export async function runHostControlsProbe({ sizes, mountState, disposeState, in
       tap(s.row('abort-ask'));
       const got = reports(s.calls);
       disposeState(s.m);
-      return { ok: waits.every(w => w.refused && !w.dimmed && w.why === 'Controls return when the match is current') && JSON.stringify(got) === JSON.stringify([['onAbortAsk']]), waits, got };
+      return { ok: waits.every(w => w.refused && !w.dimmed && w.why === RECONNECTING_REASON) && JSON.stringify(got) === JSON.stringify([['onAbortAsk']]), waits, got };
     });
     await check('reconnect: the footer\'s Reveal, Hide, Copy and Keep playing are this phone\'s own and still work; Abort match waits with the banner\'s words', async () => {
       const stale = { status: 'stale', banner: { kind: 'reconnecting' } };
@@ -162,7 +163,7 @@ export async function runHostControlsProbe({ sizes, mountState, disposeState, in
       tap(keep); tap(abort);
       const confirm = { actions: t.calls.filter(c => c[0] === 'onSheetAction').map(c => c[1]), keep: refused(keep), abort: refused(abort), dimmed: dimmed(abort), why: describedBy(abort), warn: abort.classList.contains('ms-k-btn-warn') };
       disposeState(t.m);
-      const ok = code.join() === 'hide,copy' && confirm.actions.join() === 'keep' && !confirm.keep && confirm.abort && !confirm.dimmed && confirm.why === 'Controls return when the match is current' && confirm.warn;
+      const ok = code.join() === 'hide,copy' && confirm.actions.join() === 'keep' && !confirm.keep && confirm.abort && !confirm.dimmed && confirm.why === RECONNECTING_REASON && confirm.warn;
       return { ok, code, confirm };
     });
     await check('wrap: the code and the Match ID are drawn in groups that never wrap, their text the value itself (0.1.2)', async () => {

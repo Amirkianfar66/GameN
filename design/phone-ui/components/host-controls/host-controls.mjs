@@ -27,15 +27,13 @@
 // footer has "Retry", the kit's primary button, standing for that command (not local); the refused rows keep
 // Frontend's words. It fills a state sheet 15 doesn't draw.
 
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 
 export const HOST_CONTROLS_VERSION = 'host-controls-0.1.2';
 const VIEWS = Object.freeze(['list', 'code', 'abort']);
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 /** The sheet's id, the same for the three views, so the shell keeps its body (and this content) through them. */
 export const HOST_SHEET_ID = 'host-controls';
-/** While reconnecting, a command says why it waits: the shell's banner's words (phone-shell.mjs RECONNECTING.sub). */
-const RECONNECTING_REASON = 'Controls return when the match is current';
 
 /** The pack's words (screens-more.mjs, host-controls; sheet 15). */
 export const HOST_WORDS = Object.freeze({

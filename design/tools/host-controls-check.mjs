@@ -21,6 +21,7 @@
 // Needs a Chromium-based browser (CHROME_PATH). Desktop Chromium at each phone's CSS size: not a phone,
 // not Safari, not a performance measure.
 
+import { RECONNECTING_REASON } from '../phone-ui/components/kit/kit.mjs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,7 +41,6 @@ const REAL_CODE = 'Zq3x_9Lk-T2vWm8RbYc4N7hJ-pQs0FdE';
 const REAL_MATCH_ID = '3f2a1b4c-9d8e-4f7a-b6c5-1234567890ab';
 const MASK = '•••••• •••••• •••••• •••••• ••••••';
 const ROWS = 'Check the deadline|Run bots|1 · Ava|2 · Ben|3 · Cleo|4 · Dev|5 · Eli|Abort match';
-const RECONNECTING = 'Controls return when the match is current';
 /** The session's words for its request's unknown outcome (preview.mjs UNSURE), on every refused row while Retry shows (0.1.1). */
 const UNSURE = 'Session request outcome unknown. Retry the original request.';
 
@@ -81,7 +81,7 @@ const EXPECT = {
     && s.refused.join() === 'deadline,bots,issue-recovery,issue-recovery,issue-recovery,issue-recovery,issue-recovery,abort-ask' && s.dimmed.length === 8
     && s.reasons.every(r => r === UNSURE) && s.deadlineLine === UNSURE,
   // Reconnecting: the commands wait with the banner's words, not dimmed; the confirm still opens.
-  stale: s => list(s) && s.banner && s.refused.join() === 'deadline,bots,issue-recovery,issue-recovery,issue-recovery,issue-recovery,issue-recovery' && s.dimmed.length === 0 && s.reasons.every(r => r === RECONNECTING),
+  stale: s => list(s) && s.banner && s.refused.join() === 'deadline,bots,issue-recovery,issue-recovery,issue-recovery,issue-recovery,issue-recovery' && s.dimmed.length === 0 && s.reasons.every(r => r === RECONNECTING_REASON),
   largest: s => card(s, true) && s.root === 32,
   real: s => real(s) && s.root === 16,
   'real-largest': s => real(s) && s.root === 32,

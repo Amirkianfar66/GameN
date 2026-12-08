@@ -15,7 +15,7 @@
 // Everything here is public: the boarding is the same on every phone and on the shared display.
 
 import { clockText, mountPhoneShell } from '../phone-shell/phone-shell.mjs';
-import { createControlPolicy, createKit } from '../kit/kit.mjs';
+import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 
 export const BOARDING_STAGE_VERSION = 'boarding-stage-0.1.0';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
@@ -37,7 +37,7 @@ export const CROSSFADE_REDUCED_MS = 80;
 
 /** Every input, with its default. */
 export const BOARDING_STAGE_DEFAULTS = Object.freeze({
-  status: 'live', interactive: true, reducedMotion: false, insets: null, viewer: null,
+  status: 'live', surface: 'phone', interactive: true, reducedMotion: false, insets: null, viewer: null,
   clock: null, view: 'holding', skip: null,
 });
 
@@ -92,7 +92,7 @@ export function mountBoardingStage(host, input = {}, handlers = {}) {
   const accepts = () => !disposed && !suspended && state.interactive && state.status === 'live';
   const policy = createControlPolicy({
     root, accepts,
-    defaultReason: () => (state.status === 'stale' ? 'Controls return when the match is current' : null),
+    defaultReason: () => (state.status === 'stale' ? RECONNECTING_REASON : null),
     onFocusReturn: detail => { if (!disposed) on.onFocusReturn?.(detail); },
   });
   // The phone shell: no bar and no tabs (sheet 19 draws none), its stage edge to edge; its reconnecting
@@ -112,7 +112,7 @@ export function mountBoardingStage(host, input = {}, handlers = {}) {
 
   function shellInput() {
     return {
-      status: state.status, interactive: state.interactive, reducedMotion: state.reducedMotion, insets: state.insets, viewer: state.viewer,
+      status: state.status, surface: state.surface, interactive: state.interactive, reducedMotion: state.reducedMotion, insets: state.insets, viewer: state.viewer,
       // No room here: the pack's phone canvas under everything (the shell's backdrop).
       bar: null, tabs: null, edge: true, backdrop: 'canvas', banner: state.status === 'stale' ? { kind: 'reconnecting' } : null,
     };
