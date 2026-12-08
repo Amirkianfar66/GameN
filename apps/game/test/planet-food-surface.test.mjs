@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {PLANET_FOOD_TASK_PINS} from '@mothership/contracts';
-import {FOOD_DEFAULTS,nextFoodInput} from '../../../design/phone-ui/components/food/food-input.mjs';
-import {foodSurfaceInput,usesCanonicalFood} from '../hosted/planet/food-surface-input.mjs';
+import {FOOD_DEFAULTS,FOOD_NOTICE_DEFAULTS,nextFoodInput,nextFoodNoticeInput} from '../../../design/phone-ui/components/food/food-input.mjs';
+import {foodNoticeInput,foodSurfaceInput,usesCanonicalFood} from '../hosted/planet/food-surface-input.mjs';
 
 const versions={...PLANET_FOOD_TASK_PINS,assetManifestVersion:'design-0.10.3'};
 const task={taskId:'task-1',winchSeatId:'seat-2',panelSeatId:'seat-1',selfControl:'PANEL',ownGesture:null};
@@ -57,4 +57,13 @@ test('a stale observation disables commands, and lost audience or phase clears t
   assert.deepEqual(concealed.sending,FOOD_DEFAULTS.sending);
  }
  assert.equal(input({...food,visible:false}).status,'concealed');
+});
+
+test('the public Food notice receives only the step label and stock',()=>{
+ const model={surface:'display',connection:'live',food:{step:{kind:'ASKING',someoneAsking:true},stock:{doses:8}}};
+ assert.deepEqual(nextFoodNoticeInput(FOOD_NOTICE_DEFAULTS,foodNoticeInput(model,55)),
+  {status:'live',bars:{top:55},step:{kind:'ASKING'},stock:{doses:8}});
+ const away={...model,food:{...model.food,step:{kind:'AWAY',awaySeatIds:['seat-1','seat-2'],returnsAt:123}}};
+ assert.deepEqual(foodNoticeInput(away,55).step,{kind:'AWAY'});
+ assert.deepEqual(foodNoticeInput({...away,concealed:true},55),{status:'concealed',bars:{top:55},step:null,stock:null});
 });

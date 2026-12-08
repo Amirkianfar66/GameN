@@ -1,6 +1,6 @@
 import {createFoodHoldInput} from '@mothership/game';
 import {mountFood,mountFoodNotice} from '../../../../design/phone-ui/components/food/food.mjs';
-import {foodSurfaceInput,scopedFoodView} from './food-surface-input.mjs';
+import {foodNoticeInput,foodSurfaceInput,scopedFoodView} from './food-surface-input.mjs';
 
 export function mountCanonicalFood(root,controller,{game,identities,assets,preferences,renderer,readClock,timing}) {
  const document=root.ownerDocument,win=document.defaultView;
@@ -71,9 +71,8 @@ export function mountCanonicalFood(root,controller,{game,identities,assets,prefe
 export function mountCanonicalFoodNotice(root,game) {
  const notice=mountFoodNotice(root);
  const stop=game.subscribe(model=>{
-  const status=model.concealed?'concealed':model.connection==='live'?'live':'stale';
   const top=root.parentElement?.querySelector('.planet-header')?.getBoundingClientRect().height??0;
-  notice.update({status,bars:{top},step:model.food?.step??null,stock:model.food?{doses:model.food.stock.doses}:null});
+  notice.update(foodNoticeInput(model,top));
  });
  return {dispose(){stop();notice.dispose();}};
 }

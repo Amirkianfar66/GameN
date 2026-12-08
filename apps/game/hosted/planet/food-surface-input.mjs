@@ -39,3 +39,10 @@ export function foodSurfaceInput(food,ordinary,identities,{boardMode,bars,reduce
   navigation:{openPanel:ordinary.panel,boardMode},bars,reducedMotion,
  };
 }
+
+/** A seatless display needs only the public Food step label and stock count. */
+export function foodNoticeInput(model,top) {
+ const status=model.concealed?'concealed':model.connection==='live'?'live':'stale';
+ const food=status==='live'?model.food:null;
+ return {status,bars:{top},step:food?.step?{kind:food.step.kind}:null,stock:food?{doses:food.stock.doses}:null};
+}
