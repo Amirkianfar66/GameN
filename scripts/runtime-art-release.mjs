@@ -1,4 +1,5 @@
 import {extendFoodArtWithRooms, ROOM_ART_VERSION} from './room-drawing-release.mjs';
+import {prepareRoomViews, ROOM_VIEWS_ADMISSION, ROOM_VIEWS_ADMISSION_SHA256} from './room-views-release.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
@@ -20,6 +21,8 @@ export const PREGAME_ART_MANIFEST = 'design/releases/design-0.8.0.json';
 export const FOOD_ART_VERSION = 'design-0.9.0';
 export const BOARDING_DUSK_ART_VERSION = 'design-0.10.1';
 export const BOARDING_LAST_LIGHT_ART_VERSION = 'design-0.10.2';
+export const ROOMS_FOOD_ART_VERSION = 'design-0.10.3';
+const roomsFoodManifestSha256 = 'c5e1c4860cfc02705804c2310c30b809bd008197b9bb0724ad1726b11f00c417';
 export const FOOD_ART_MANIFEST = 'design/releases/design-0.9.0.json';
 export const CREW_CONSUMER_APPROVAL = 'docs/integration/crew-consumer-approval-2026-11-07.json';
 const CREW_CONSUMER_APPROVAL_SHA256 = '8675a1d45cbf55aa69ccc65e18593d28c7ac54282ed52eb5c10e9b70e2c0511e';
@@ -126,8 +129,43 @@ const boardingExtensions = {
 };
 export const BOARDING_ART_VERSIONS = Object.freeze(Object.keys(boardingExtensions));
 
+function readRoomsFoodRelease(root) {
+  const parent = readRuntimeArtRelease(root, BOARDING_LAST_LIGHT_ART_VERSION);
+  const bytes = readFileSync(resolve(root, 'design/releases/' + ROOMS_FOOD_ART_VERSION + '.json'));
+  check(sha(bytes) === roomsFoodManifestSha256, 'painted rooms and Food release record differs');
+  const record = JSON.parse(bytes);
+  const registered = PLANET_ART_RELEASES[ROOMS_FOOD_ART_VERSION];
+  const views = prepareRoomViews(root);
+  check(record.schema === 'mothership.runtime-art-extension/1' && record.manifestVersion === ROOMS_FOOD_ART_VERSION &&
+    record.parent.version === parent.manifestVersion && record.parent.sha256 === parent.manifestSha256 &&
+    registered?.parent === parent.manifestVersion && registered.capabilities.boardingFilmRelease === parent.boardingMedia.film &&
+    record.foodSurface === registered.capabilities.foodSurface && record.roomDrawing === registered.capabilities.roomDrawing,
+    'painted rooms and Food release selection differs');
+  check(record.roomDrawing === views.release && record.roomAdmission.path === ROOM_VIEWS_ADMISSION &&
+    record.roomAdmission.sha256 === ROOM_VIEWS_ADMISSION_SHA256 && record.roomBundle.url === views.bundle.url &&
+    record.roomBundle.sha256 === views.bundle.sha256 && record.roomBundle.bytes === views.bundle.bytes,
+    'painted room release or stylesheet differs');
+  const decision = readFileSync(resolve(root, record.foodDecision.path));
+  check(sha(decision) === record.foodDecision.sha256, 'Food presentation decision differs');
+  for (const {path, sha256} of JSON.parse(decision).historical_design_sources) {
+    check(sha(readFileSync(resolve(root, path))) === sha256, 'historical Food drawing source differs: ' + path);
+  }
+  for (const [path, digest] of Object.entries(record.foodFiles)) {
+    check(sha(readFileSync(resolve(root, path))) === digest, 'Food presentation source differs: ' + path);
+  }
+  const lock = JSON.parse(readFileSync(resolve(root, 'package-lock.json')));
+  check(lock.packages[''].dependencies.three === record.threeVersion &&
+    lock.packages['node_modules/three'].version === record.threeVersion, 'Food room Three.js version differs');
+  return Object.freeze({...parent, manifestVersion: record.manifestVersion, manifestSha256: roomsFoodManifestSha256,
+    baseManifest: {path: boardingExtensions[BOARDING_LAST_LIGHT_ART_VERSION].record, sha256: parent.manifestSha256},
+    roomDrawing: record.roomDrawing, foodSurface: record.foodSurface,
+    bundles: {...parent.bundles, 'room-views': views.bundle},
+    staticAssets: [...parent.staticAssets, ...views.files, ...views.sharedFiles]});
+}
+
 /** Build-time only. Match pins name this immutable art set, not the Hosting digest. */
 export function readRuntimeArtRelease(root, version = RUNTIME_ART_VERSION) {
+  if (version === ROOMS_FOOD_ART_VERSION) return readRoomsFoodRelease(root);
   if (Object.hasOwn(boardingExtensions, version)) {
     const extension = boardingExtensions[version];
     const parent = readRuntimeArtRelease(root, extension.parent);
@@ -304,9 +342,15 @@ export function assertRuntimeArtOutput(manifest, output) {
     ...(manifest.staticAssets ?? []).map(entry => ({...entry, name:entry.url}))];
   for (const entry of entries) {
     check(/^\/art\/(?:planet-library\/)?[a-z0-9.-]+\.(?:css|mp4|webp)$/.test(entry.url) ||
-      (manifest.manifestVersion === FOOD_ART_VERSION || manifest.manifestVersion === ROOM_ART_VERSION || Object.hasOwn(boardingExtensions, manifest.manifestVersion)) &&
-      /^\/art\/food-supply\/(?:supply-room\.back|operators\/c[1-9]-(?:panel|winch)-(?:alive|out))\.svg$/.test(entry.url), 'invalid publication path');
-    check(sha(readFileSync(resolve(output, entry.url.slice(1)))) === entry.sha256, `published output differs: ${entry.name}`);
+      (manifest.manifestVersion === FOOD_ART_VERSION || manifest.manifestVersion === ROOM_ART_VERSION ||
+        manifest.manifestVersion === ROOMS_FOOD_ART_VERSION || Object.hasOwn(boardingExtensions, manifest.manifestVersion)) &&
+        /^\/art\/food-supply\/(?:supply-room\.back|operators\/c[1-9]-(?:panel|winch)-(?:alive|out))\.svg$/.test(entry.url) ||
+      manifest.manifestVersion === ROOMS_FOOD_ART_VERSION &&
+        /^\/art\/room-views-1\.1\.0\/(?:room-[ab]\/[a-e]\/[\w.-]+\.webp|drawing\/[\w.-]+\.svg)$/.test(entry.url),
+    'invalid publication path');
+    const bytes = readFileSync(resolve(output, entry.url.slice(1)));
+    check((entry.bytes === undefined || entry.bytes === bytes.length) && sha(bytes) === entry.sha256,
+      `published output differs: ${entry.name}`);
   }
   return entries.length;
 }

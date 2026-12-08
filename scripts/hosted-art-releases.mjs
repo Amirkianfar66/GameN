@@ -1,5 +1,6 @@
 import {ROOM_ART_VERSION} from './room-drawing-release.mjs';
-import {readRuntimeArtRelease, PLANET_ART_VERSION, CREW_ART_VERSION, PREGAME_ART_VERSION, FOOD_ART_VERSION, BOARDING_ART_VERSIONS} from './runtime-art-release.mjs';
+import {readRuntimeArtRelease, PLANET_ART_VERSION, CREW_ART_VERSION, PREGAME_ART_VERSION, FOOD_ART_VERSION,
+  BOARDING_ART_VERSIONS, BOARDING_LAST_LIGHT_ART_VERSION, ROOMS_FOOD_ART_VERSION} from './runtime-art-release.mjs';
 import {readPregameConsumerApproval} from './pregame-consumer-approval.mjs';
 import {readPhoneUiConsumerApproval} from './phone-ui-consumer-approval.mjs';
 import {readFoodProductionConsumerApproval} from './food-consumer-approval.mjs';
@@ -26,12 +27,14 @@ export function readHostedArtReleases(root, {engineProfile, assetManifestVersion
   const food09 = foodApproval === null ? null : readRuntimeArtRelease(root, FOOD_ART_VERSION);
   if (food09 !== null && foodApproval.artManifest.sha256 !== food09.manifestSha256)
     throw Error('Food creation metadata differs from the accepted art release');
-  if (assetManifestVersion !== undefined && (!food09 || ![FOOD_ART_VERSION, ROOM_ART_VERSION, ...BOARDING_ART_VERSIONS].includes(assetManifestVersion)))
+  if (assetManifestVersion !== undefined && (!food09 || ![FOOD_ART_VERSION, ROOM_ART_VERSION, ...BOARDING_ART_VERSIONS, ROOMS_FOOD_ART_VERSION].includes(assetManifestVersion)))
     throw Error('Unsupported art selection for the Planet creation profile');
-  const boarding = BOARDING_ART_VERSIONS.includes(assetManifestVersion)
+  const selected = [ROOM_ART_VERSION, ...BOARDING_ART_VERSIONS, ROOMS_FOOD_ART_VERSION].includes(assetManifestVersion)
     ? readRuntimeArtRelease(root, assetManifestVersion) : null;
-  const rooms = assetManifestVersion === ROOM_ART_VERSION || boarding ? readRuntimeArtRelease(root, ROOM_ART_VERSION) : null;
-  const planetArt = boarding ?? rooms ?? food09 ?? (adoption === null ? planet06 : pregame08);
+  const roomParents = [];
+  if (selected && assetManifestVersion !== ROOM_ART_VERSION) roomParents.push(readRuntimeArtRelease(root, ROOM_ART_VERSION));
+  if (assetManifestVersion === ROOMS_FOOD_ART_VERSION) roomParents.push(readRuntimeArtRelease(root, BOARDING_LAST_LIGHT_ART_VERSION));
+  const planetArt = selected ?? food09 ?? (adoption === null ? planet06 : pregame08);
   // Build metadata describes the separately selected server creation profile.
   // It does not activate that profile or rewrite immutable artwork gameplay pins.
   if (engineProfile !== undefined && !readPhoneUiConsumerApproval(root))
@@ -40,9 +43,11 @@ export function readHostedArtReleases(root, {engineProfile, assetManifestVersion
     engineProfile === PLANET_BLACKOUT_ENGINE_PROFILE ? PLANET_BLACKOUT_PINS :
     engineProfile === PLANET_PHONE_ENGINE_PROFILE ? PLANET_PHONE_OFFER_PINS : planetArt.gameplayPins;
   return Object.freeze({rootArt, planetArt,
-    validationReleases: Object.freeze([rootArt, planet06, crew07, pregame08, ...(food09 === null ? [] : [food09]), ...(rooms ? [rooms] : []), ...(boarding ? [boarding] : [])]),
+    validationReleases: Object.freeze([rootArt, planet06, crew07, pregame08, ...(food09 ? [food09] : []),
+      ...roomParents, ...(selected ? [selected] : [])]),
     planetRelease: Object.freeze({entryPath: '/planet/', assetManifestVersion: planetArt.manifestVersion,
       artManifestSha256: planetArt.manifestSha256, gameplayPins,
+      ...(planetArt.foodSurface ? {roomDrawing: planetArt.roomDrawing, foodSurface: planetArt.foodSurface} : {}),
       ...(engineProfile === undefined ? {} : {creationProfile: engineProfile, selectionScope: 'new-matches-only'})}),
   });
 }

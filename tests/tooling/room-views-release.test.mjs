@@ -7,6 +7,8 @@ import {ROOM_VIEWS_ROOM_A} from '../../design/phone-ui/components/room-scene/roo
 import {ROOM_VIEWS_ROOM_B} from '../../design/phone-ui/components/room-scene/room-views-room-b.mjs';
 import {prepareRoomViews, roomViewsAssetsPlugin} from '../../scripts/room-views-release.mjs';
 import {prepareRoomDrawing} from '../../scripts/room-drawing-release.mjs';
+import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
+import {BOARDING_LAST_LIGHT_ART_VERSION, ROOMS_FOOD_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -69,4 +71,18 @@ test('drawn Command, Hospital and Jail and the 2D board retain the bytes pinned 
   }
   assert.equal(metadata.sharedFiles.length, 24);
   assert.equal(output.size, 116);
+});
+
+test('the published match selects both painted Rooms and 3D Food and retains its saved boarding and gameplay', () => {
+  const options = {engineProfile: 'food-task-1.4'};
+  const prior = readHostedArtReleases(root, {...options, assetManifestVersion: BOARDING_LAST_LIGHT_ART_VERSION});
+  const current = readHostedArtReleases(root, {...options, assetManifestVersion: ROOMS_FOOD_ART_VERSION});
+  assert.equal(current.planetRelease.roomDrawing, metadata.release);
+  assert.equal(current.planetRelease.foodSurface, 'food-0.2.0');
+  assert.equal(prior.planetRelease.foodSurface, undefined);
+  assert.deepEqual(current.planetRelease.gameplayPins, prior.planetRelease.gameplayPins);
+  assert.deepEqual(current.planetArt.boardingMedia, prior.planetArt.boardingMedia);
+  assert.deepEqual(current.planetArt.bundles, {...prior.planetArt.bundles, 'room-views': metadata.bundle});
+  assert.deepEqual(current.planetArt.staticAssets, [...prior.planetArt.staticAssets, ...metadata.files, ...metadata.sharedFiles]);
+  assert.throws(() => readHostedArtReleases(root, {assetManifestVersion: ROOMS_FOOD_ART_VERSION}), /Unsupported art/);
 });
