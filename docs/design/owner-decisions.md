@@ -132,7 +132,7 @@ The owner's messages and answers that shaped the approved version, word for word
   3. The Lead checks the candidate in the game before the owner's human test.
   4. Integration deploys it to staging.
 
-**The departures from the Food sheets, for the phone visual gate.** AGENTS.md asks for these records. The Food Task's sheet is the approved package's page, `design/food-supply/phone.html`, and its states are the 84 cases of `docs/frontend/food-supply-comparison-map.json`. Designer's builder found the departures by drawing main's Food component and its next version (#408) at every case's own time. 39 cases change and 45 draw as before, including every case before and after the Task. The ids are the ones the next version's `sources.json` uses. The Lead checks this list against that pull request's captures.
+**The departures from the Food sheets, for the phone visual gate.** AGENTS.md asks for these records. The Food Task's sheet is the approved package's page, `design/food-supply/phone.html`, and its states are the 84 cases of `docs/frontend/food-supply-comparison-map.json`. Designer's builder found the departures by drawing main's Food component and its next version (#408) at every case's own time. In Food 0.2.0, 39 cases change and 45 draw as before, including every case before and after the Task. The rows marked Food 0.2.1 and Food 0.2.2 were added later, so those counts are 0.2.0's. The ids are the ones the next version's `sources.json` uses. The Lead checks this list against that pull request's captures.
 
 | Id | Cases | The departure |
 | --- | --- | --- |
@@ -150,6 +150,7 @@ The owner's messages and answers that shaped the approved version, word for word
 | | food-panel-07 | "The crate is over you." becomes "Locked at 5. Release and try again.". No console lamp and no drop line. |
 | | food-panel-08 | "The crate is over you." becomes "Locked. Hana lets go over it.". No console lamp and no drop line. |
 | | food-panel-18 | "The crate is over you." becomes "Lock it over the platform, at 6.". No console lamp and no drop line. |
+| | food-states-14 | How-to's "Mistakes" ends at "…a moment after you press." Its last words, ": the stripes warn you early for that", go (Food 0.2.1). |
 | `food-crash-at-7` | food-panel-01; food-flow-08 | The briefing's "LOCK at 7 cuts Hana." becomes "LOCK at 7 crushes Hana.". |
 | | food-states-14 | How-to's "At 7 it cuts the Winch's cab." says "crushes" for "cuts". |
 | | food-winch-14 | The blade stops on the cab's roof, with no gash. The glass cracks up from where the crate hit, and the burst and "CRASH!" (for "CHOP!") are where it hit. The end card says "The crate crashed into your cab." ("The hook crashed into your cab." when the hook is empty), not "The panel's blade came down into your cab.". |
@@ -157,6 +158,7 @@ The owner's messages and answers that shaped the approved version, word for word
 | | food-panel-14 | The empty hook swings back from the cab glass, the blade is on the roof, and the cracks start where the hook hit. |
 | | food-panel-16 and -17; food-large-08 | Long after the kill: the blade is on the roof, with no gash, and the cracks run up from where the load hit. |
 | `food-room-3d` | None | The optional 3D room that the component mounts behind its controls. Nothing changes unless the app gives the component the room's factory. |
+| `food-game-bar` | Every case that draws the bottom bar. In the component's check: food-flow-01, -02, -03, -04 and -09, and food-states-08 | The bottom bar becomes the game's: Board · Actions · Pass · Panels · Card, with the game's painted icons. Card shows the player's own portrait, or the card's painted icon when there is no character. An open tab's label is amber and its icon glows. The words, where you tap and what each tab does stay as they were (Food 0.2.2). |
 
 `food-no-warnings` takes 9 of the 44 sentences out of the hint line in `design/food-supply/hints.mjs`, and adds one, "Let go over the platform.". The nine:
 - "LOCK here cuts ${partner}."
@@ -169,12 +171,20 @@ The owner's messages and answers that shaped the approved version, word for word
 - "Let go now: over the platform."
 - "Keep holding: wait for the swing."
 
-For all three ids:
+For `food-no-warnings`, `food-crash-at-7` and `food-room-3d`:
 - **The reasons:** the owner's choices above. With no warnings, a kill can be a real mistake or done on purpose. The LOCK at 7 crushes Hana with the box, as the owner asked. The 3D room is the approved test.
 - **The owner's approval:** for `food-no-warnings`, the answer of about 14:04 UTC on 7 December ("Timing"). For `food-crash-at-7`, the message of about 10:54 UTC on 7 December. For all three, the approval of about 11:46 UTC on 8 December, sent again at about 12:34 UTC.
 - **Designer's agreement:** "Timing" was the Lead's recommendation, and the Lead accepted the test's twentieth version before the owner tested it.
 - **The scope:** the Food Task's two phones, in the Food component's next version and the 3D room (#408). The game's frozen Food port draws as before until Integration adopts them.
 - **The date:** 7 and 8 December 2026.
+
+For `food-game-bar`, added on 8 December 2026:
+- **The reason:** the owner's decision of 18 November 2026, "The Card tab moves to the right and shows the player's own character", with its square portrait, recorded below. It departs from every sheet that draws the tab bar, and the Food surface's bar had been missed. Without this, the phones would switch between two different bars at the start of every round.
+- **The approval:** the owner's own decision of 18 November. The bar follows the game's bar in this staging build (#412 at `a3ef37de`), which takes Bars & Icons' fixes, as the owner answered at the top of this file.
+- **Designer's agreement:** the Lead found it in #412's captures and asked the Food builder for it. The Lead accepted Food 0.2.2's captures beside the game's own bar.
+- **The scope:** the Food component's bottom bar (#409, Food 0.2.2). It imports the game's two shared icon files, `design/phone-ui/components/icon-paint.mjs` and `icons.mjs`, unchanged.
+
+**Food 0.2.1 also follows the game's own later behaviour,** in four places: Hold looks pressed from the finger's press; a LOCK the ship offers can be tapped while an older RELEASE is pending; the tabs' Actions can open the game's own Actions; and one slot holds a control of the game's own. These copy the hosted game (staging `c2e6d415` and #412's `a3ef37de`), so they are not new decisions. `sources.json` records them with the kind "hosted", each citing the hosted game's file and lines.
 
 **What stays as it is:**
 - Integration owns merge, release and the staging deploy, and Backend owns the rules.
