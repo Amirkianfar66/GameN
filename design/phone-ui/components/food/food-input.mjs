@@ -5,10 +5,11 @@
 // from the component's inputs and nothing else, so the audiences stay apart:
 //   public            people, board (locations, the active seat, the phase), clock, assets
 //   this viewer's     view, can, viewer (the Promises badge)
-//   this phone's      sending, status, navigation, reducedMotion, bars, room3d (the app's 3D room, or null)
+//   this phone's      sending, status, navigation, reducedMotion, bars, room3d (the app's 3D room, or null), slot (one
+//                     control of the app's own, or null)
 // This module is pure: no DOM, no clock of its own, no storage. It imports nothing.
 
-export const FOOD_VERSION = 'food-0.2.0';
+export const FOOD_VERSION = 'food-0.2.1';
 
 export const FOOD_STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 /**
@@ -39,7 +40,9 @@ export const FOOD_CLOSURE_STATES = Object.freeze(['JOINED', 'DECLINED', 'WITHDRA
 export const FOOD_CLOSURE_KEYS = Object.freeze(['requestId', 'state', 'round', 'foodStepId', 'volunteerSeatId', 'partnerSeatId']);
 export const FOOD_BOARD_MODES = Object.freeze(['room', 'board']);
 /** Where a tap on the surface's own bars asks the app to go. */
-export const FOOD_NAVIGATION_TARGETS = Object.freeze(['settings', 'promises', 'switch', 'card', 'panels']);
+export const FOOD_NAVIGATION_TARGETS = Object.freeze(['settings', 'promises', 'switch', 'card', 'panels', 'actions']);
+/** Where the tabs' Actions goes: 'tasks' opens Start a Task (the port's), 'game' reports the navigation 'actions' (the app's own Actions). */
+export const FOOD_ACTIONS_ENTRIES = Object.freeze(['tasks', 'game']);
 /** The published Food step, as the notice may be given it. It reads `kind` alone. */
 export const FOOD_STEP_KEYS = Object.freeze(['kind', 'stepId', 'startedAt', 'askingEndsAt', 'returnsAt', 'awaySeatIds']);
 
@@ -53,11 +56,12 @@ export const FOOD_DEFAULTS = Object.freeze({
   people: Object.freeze([]),
   board: Object.freeze({ seats: Object.freeze([]), activeSeatId: null, phase: null }),
   viewer: Object.freeze({ promiseOfferCount: 0 }),
-  navigation: Object.freeze({ openPanel: null, boardMode: 'room' }),
+  navigation: Object.freeze({ openPanel: null, boardMode: 'room', actions: 'tasks' }),
   assets: null,
   reducedMotion: false,
   bars: Object.freeze({ top: 0, bottom: 0 }),
   room3d: null,
+  slot: null,
 });
 export const FOOD_NOTICE_DEFAULTS = Object.freeze({ step: null, stock: null, status: 'live', bars: Object.freeze({ top: 0 }) });
 
@@ -163,10 +167,11 @@ function checkViewer(viewer) {
   return Object.freeze(next);
 }
 function checkNavigation(navigation) {
-  keysOf(navigation, ['openPanel', 'boardMode'], 'navigation');
+  keysOf(navigation, ['openPanel', 'boardMode', 'actions'], 'navigation');
   const next = { ...FOOD_DEFAULTS.navigation, ...navigation };
   if (next.openPanel !== null && !text(next.openPanel)) fail('navigation.openPanel must name a panel or be null');
   if (!FOOD_BOARD_MODES.includes(next.boardMode)) fail('navigation.boardMode must be "room" or "board"');
+  if (!FOOD_ACTIONS_ENTRIES.includes(next.actions)) fail('navigation.actions must be "tasks" or "game"');
   return Object.freeze(next);
 }
 function checkAssets(assets) {
@@ -190,6 +195,10 @@ const CHECKS = Object.freeze({
   // room { update(participantTask, now), render({ width, height, dpr, below }), setReducedMotion(reduced), dispose() }
   // or nothing. null: the 2D picture alone.
   room3d: value => (value === null || typeof value === 'function' ? value : fail('room3d must be a function or null')),
+  // One control of the app's own: a function each Task screen gives one empty element (the kit's .ms-kit root), once, in
+  // the role row after the partner's name, or at the top right of the room view while the 3D room is up. Inert while a
+  // card is up. The surface does not style what the app puts in it. null: no slot.
+  slot: value => (value === null || typeof value === 'function' ? value : fail('slot must be a function or null')),
 });
 
 /**

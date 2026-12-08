@@ -253,8 +253,8 @@
       "source": "apps/game/hosted/planet/food.css",
       "sourceSha256": "5a60cb0dcdd6053f56ce3c1c6bc8806977ddcee7f696122672bdb73a623658b6",
       "sourceBytes": 30798,
-      "sha256": "8a63ef6f3ce8036f9be181f6dc272cd8f42cbd4c1d70647b772a2aadefae6a71",
-      "bytes": 33961,
+      "sha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
+      "bytes": 34176,
       "differences": [
         {
           "kind": "correction",
@@ -276,6 +276,13 @@
           "was": "  .planet-food:is(.banner), .planet-food :is(.banner), .planet-food:is(.toast), .planet-food :is(.toast) { top: 12px; }\n}\n",
           "now": "  .planet-food:is(.banner), .planet-food :is(.banner), .planet-food:is(.toast), .planet-food :is(.toast) { top: 12px; }\n}\n\n/* The 3D room (sources.json, food-room-3d): it fills the Task screen behind the controls once it is ready; the 2D picture\n   under it is hidden, and the controls are laid compact over the room's lower part. Without the room none applies. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-view) { display: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-panel) { position: relative; z-index: 1; gap: 6px; padding-top: 24px; background: linear-gradient(rgba(13, 17, 24, 0), rgba(13, 17, 24, 0) 40%, rgba(13, 17, 24, 0.7) 75%); justify-content: flex-end; pointer-events: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-panel) > * { pointer-events: auto; }\n.planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n.planet-food[data-food-component][data-room3d] :is(.fs-hint) { flex: none; min-height: 0; padding: 6px 10px; align-items: center; font-size: 0.8125rem; white-space: nowrap; background: rgba(27, 34, 48, 0.88); }\n.planet-food[data-food-component][data-room3d] :is(.fs-hint) > span { overflow: hidden; text-overflow: ellipsis; }\n.planet-food[data-food-component][data-room3d] :is(.fs-dock) { margin-top: 0; gap: 6px; }\n.planet-food[data-food-component][data-room3d] :is(.fs-ctl) { min-height: 56px !important; padding-block: 6px; font-size: 1.2rem !important; }\n",
           "why": "The 3D room fills the Task screen behind its controls, shown once it is ready; the 2D picture under it is hidden, and the controls are laid compact over the room's lower part. None of these rules applies without the room."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": ".planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n",
+          "now": ".planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n.planet-food[data-food-component] :is(.fs-slot-top) { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-slot-top) { display: none; }\n",
+          "why": "The slot's place in the room view: top right, under the top bar and clear of the hint; only while the 3D room is up. Nothing of the app's control is styled."
         }
       ]
     },
@@ -306,8 +313,8 @@
       "source": "apps/game/hosted/planet/food-render.mjs",
       "sourceSha256": "0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
       "sourceBytes": 35737,
-      "sha256": "6e97ec2f2bbf544995a537dea9dce578ed34c20960d47e65231164a5ac9cc3fc",
-      "bytes": 37838,
+      "sha256": "4ee73f8f1c68f7aea3864ab707a1d1784fca538528cfdc1a58d6774133ac2b15",
+      "bytes": 38560,
       "differences": [
         {
           "kind": "connector-seam",
@@ -522,6 +529,153 @@
           "was": "dispose(){if(disposed)return;release();disposed=true;",
           "now": "dispose(){if(disposed)return;release();disposed=true;stopRoom3d();",
           "why": "Disposing the surface stops its room."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "75-79"
+          },
+          "was": "  const f=model.feedback,sending=f?.status==='sending'&&(b.act==='hold'?['Hold','let-go'].includes(f.name):f.name==={key:'key',release:'RELEASE',lock:'LOCK'}[b.act]);\n  const sub=foodControlSub(b,v,{sending}),blocked=b.act!=='hold'&&(model.pendingCount>0||f?.status==='unknown');\n",
+          "now": "  const f=model.feedback,panel=b.act==='release'||b.act==='lock';\n  const sending=f?.status==='sending'&&(!panel||!b.enabled)&&\n   (b.act==='hold'?['Hold','let-go'].includes(f.name):f.name==={key:'key',release:'RELEASE',lock:'LOCK'}[b.act]);\n  const sub=foodControlSub(b,v,{sending}),blocked=b.act==='key'&&(model.pendingCount>0||f?.status==='unknown');\n  const pressed=b.act==='hold'&&model.physicalHolding;\n",
+          "why": "As the hosted app: Hold shows pressed from the local press (the app's physicalHolding), not only from the server's receipt; only the key waits for pending receipts, so a newer offered LOCK or RELEASE is tappable while an older one is still pending; RELEASE and LOCK say they are sending only while not offered."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "86"
+          },
+          "was": "attr(node,'aria-pressed',b.act==='hold'?String(!!(b.holding||b.pending)):null);",
+          "now": "attr(node,'aria-pressed',b.act==='hold'?String(!!(pressed||b.holding||b.pending)):null);",
+          "why": "Hold is aria-pressed from the local press."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "87"
+          },
+          "was": "'data-holding':b.act==='hold'&&b.holding,'data-pending'",
+          "now": "'data-holding':b.act==='hold'&&b.holding,'data-pressed':pressed,'data-pending'",
+          "why": "Hold is drawn pressed from the local press (the styles' data-pressed)."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "a3ef37de693cdcd33b291ca876944c1d63eb3cc4",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "18"
+          },
+          "was": "settings=()=>{},exclusive=()=>{},",
+          "now": "settings=()=>{},showGameActions=()=>false,exclusive=()=>{},",
+          "why": "The renderer is told whether the tabs' Actions goes to the app's own Actions (navigation.actions 'game') or opens Start a Task (the port's)."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "a3ef37de693cdcd33b291ca876944c1d63eb3cc4",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "198"
+          },
+          "was": "actions:'food:tasks',card:'food:card'",
+          "now": "actions:showGameActions()?'food:actions':'food:tasks',card:'food:card'",
+          "why": "With the app's own Actions, the tabs' Actions reports the navigation 'actions'."
+        },
+        {
+          "kind": "connector-seam",
+          "was": "stockToast,stockToastIcon]);",
+          "now": "stockToast,stockToastIcon,showGameActions()]);",
+          "why": "The Actions entry is an input that can change: the tabs are built again when it does."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "18"
+          },
+          "was": "showGameActions=()=>false,exclusive=()=>{},",
+          "now": "showGameActions=()=>false,slot:slotFill=()=>null,exclusive=()=>{},",
+          "why": "The renderer takes the app's slot: a function given one empty element for one control of the app's own (none: no slot, as in the port)."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "70"
+          },
+          "was": "notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null};",
+          "now": "notices,buttons:new Map(),cardKey:null,artKey:null,roleKey:null,instrumentKey:null,slot:slotFill()?h('span.ms-kit'):null,slotGiven:false};",
+          "why": "With a slot, each Task screen makes its element, with the kit's root class, so the app's control keeps its own styles."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "156"
+          },
+          "was": "` · ${v.partnerRole==='winch'?'Winch':'Panel'}${v.partner==='down'?' · Out':v.partner==='offline'?' · Offline':''}`));}",
+          "now": "` · ${v.partnerRole==='winch'?'Winch':'Panel'}${v.partner==='down'?' · Out':v.partner==='offline'?' · Offline':''}`),nodes.slot);}",
+          "why": "The slot sits in the role row, after the partner's name."
+        },
+        {
+          "kind": "hosted",
+          "hosted": {
+            "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+            "file": "apps/game/hosted/planet/food-render.mjs",
+            "lines": "171-174"
+          },
+          "was": "  nodes.controls.inert=!!card;\n",
+          "now": "  nodes.controls.inert=!!card;\n  if(nodes.slot){\n   if(nodes.slot.inert!==!!card)nodes.slot.inert=!!card;\n   if(!nodes.slotGiven){nodes.slotGiven=true;slotFill()?.(nodes.slot);}\n  }\n",
+          "why": "The slot is inert while a card is up, and its element is given to the app once."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "slot:slotFill()?h('span.ms-kit'):null,slotGiven:false};",
+          "now": "slot:slotFill()?h('span.ms-kit'):null,slotGiven:false};\n  if(taskNodes.slot){taskNodes.slotTop=h('div.fs-slot-top');body.append(taskNodes.slotTop);}",
+          "why": "With a slot, the Task screen has a place for it at the top right of the room view, used while the 3D room is up (the role row is hidden then)."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  if(nodes.slot){\n   if(nodes.slot.inert",
+          "now": "  if(nodes.slot){\n   const home=room3d?.room?nodes.slotTop:nodes.role;if(nodes.slot.parentNode!==home)home.append(nodes.slot);\n   nodes.slotTop.style.visibility=card?'hidden':'';\n   if(nodes.slot.inert",
+          "why": "While the 3D room is up, the slot is at the top right of the room view, and hidden while a card is up (the card covers that corner of the view); otherwise in the role row."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=",
+          "now": "  if(room3d?.room)drawRoom3d(v,now,reduced);else{\n  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=",
+          "why": "While the 3D room is up, the hidden 2D picture is not rebuilt each frame; the frame after the room is gone draws it again."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "attr(nodes.view,'data-dim',pose.dim>.5?'':null);drawRoom3d(v,now,reduced);",
+          "now": "attr(nodes.view,'data-dim',pose.dim>.5?'':null);",
+          "why": "Without the room up, there is no room to draw."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "was": "  fitFoodTags(nodes.art,nodes.view);\n",
+          "now": "  fitFoodTags(nodes.art,nodes.view);\n  }\n",
+          "why": "The end of the 2D picture."
+        },
+        {
+          "kind": "decision",
+          "decision": "food-no-warnings",
+          "was": "a moment after you press: the stripes warn you early for that.",
+          "now": "a moment after you press.",
+          "why": "The how-to no longer says the stripes warn early: the phones give no warnings."
         }
       ]
     },
