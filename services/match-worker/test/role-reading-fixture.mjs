@@ -13,18 +13,19 @@ const worker = fileURLToPath(new URL('../src/worker.mjs', import.meta.url));
 const actor = fileURLToPath(new URL('../src/actor/index.ts', import.meta.url));
 const initialTime = 1_800_000_000_000;
 const scripts = new Map();
+const profiles = {
+  current: { artVersion: 'design-0.10.2' },
+  oldBoarding: { artVersion: 'design-0.10.0' },
+  dusk: { artVersion: 'design-0.10.1' },
+  flow3: { artVersion: 'design-0.10.0', selectionMs: 30_000, setupFlowVersion: 3 },
+  paintedRooms: { artVersion: 'design-0.10.3' },
+};
 
 // The production gateway, authentication and socket handlers run unchanged.
 // Only this test bundle can control the authority clock through a local DO stub.
-function bundle(creationProfile) {
-  if (!scripts.has(creationProfile)) {
-    const creationOptions = {
-      current: {},
-      oldBoarding: { creationArtVersion: 'design-0.10.0' },
-      dusk: { creationArtVersion: 'design-0.10.1' },
-      flow3: { creationSetupFlowVersion: 3, creationArtVersion: 'design-0.10.0', creationCharacterSelectionMs: 30_000 },
-    }[creationProfile];
-    assert.ok(creationOptions, 'known test creation profile');
+function bundle(setupFlowVersion) {
+  if (!scripts.has(setupFlowVersion)) {
+    const creationOptions = setupFlowVersion === undefined ? {} : { creationSetupFlowVersion: setupFlowVersion };
     const source = `
       import gateway, { MatchSession as ProductionMatchSession } from './worker.mjs';
       import { setFixtureTime } from 'match-test:reading-clock';
@@ -37,7 +38,7 @@ function bundle(creationProfile) {
       }
       export default gateway;
     `;
-    scripts.set(creationProfile, build({
+    scripts.set(setupFlowVersion, build({
       stdin: { contents: source, resolveDir: dirname(worker) },
       format: 'esm', target: 'es2022', platform: 'browser', bundle: true, write: false,
       external: ['node:*', 'cloudflare:workers'],
@@ -70,7 +71,7 @@ function bundle(creationProfile) {
       }],
     }).then(result => result.outputFiles[0].text));
   }
-  return scripts.get(creationProfile);
+  return scripts.get(setupFlowVersion);
 }
 
 export async function makeRoleReadingFixture(t, creationProfile = 'current') {
@@ -104,9 +105,15 @@ export async function makeRoleReadingFixture(t, creationProfile = 'current') {
 
   async function start(profile = 'current') {
     await stop();
+    const settings = profiles[profile];
+    assert.ok(settings, 'known test creation profile');
     instance = new Miniflare({
-      modules: true, script: await bundle(profile), compatibilityDate: '2026-04-15',
-      compatibilityFlags: ['nodejs_compat'], bindings: config,
+      modules: true, script: await bundle(settings.setupFlowVersion), compatibilityDate: '2026-04-15',
+      compatibilityFlags: ['nodejs_compat'], bindings: {
+        ...config,
+        NEW_MATCH_ART_VERSION: settings.artVersion,
+        NEW_MATCH_CHARACTER_SELECTION_MS: settings.selectionMs ?? config.NEW_MATCH_CHARACTER_SELECTION_MS,
+      },
       durableObjects: { MATCHES: { className: 'MatchSession', useSQLite: true } },
       durableObjectsPersist: dir,
       outboundService: request => {

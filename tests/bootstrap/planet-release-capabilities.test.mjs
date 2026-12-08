@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {PLANET_ART_RELEASES, PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS,
   PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS,
-  PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION, PlanetVersionsSchema,
+  PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION, PLANET_PAINTED_ROOMS_FOOD_ART_VERSION, PlanetVersionsSchema,
   resolvePlanetReleaseCapabilities as resolve, planetCanPlayFilm, planetBoardingFilmRelease} from '../../packages/contracts/dist/index.js';
 
 const profiles = [PLANET_ORIGINAL_PINS, PLANET_SYNC_PINS, PLANET_GAME_PINS,
   PLANET_PHONE_OFFER_PINS, PLANET_BLACKOUT_PINS, PLANET_FOOD_TASK_PINS];
-const roomArt = [PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION];
+const roomArt = [PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION,
+  PLANET_BOARDING_LAST_LIGHT_ART_VERSION, PLANET_PAINTED_ROOMS_FOOD_ART_VERSION];
 test('Planet presentation admits only exact gameplay and art pairs', () => {
   let accepted = 0;
   for (const [i, pins] of profiles.entries()) for (let art = 5; art <= 10; art++) {
@@ -98,7 +99,35 @@ test('boarding selects the film of the saved release and preserves its inherited
     }
     previous = next;
   }
-  for (const art of [...Object.keys(PLANET_ART_RELEASES), 'design-0.10.3']) {
+  films.set(PLANET_PAINTED_ROOMS_FOOD_ART_VERSION, 'boarding-at-last-light-1.0.0');
+  for (const art of [...Object.keys(PLANET_ART_RELEASES), 'unregistered-art-test']) {
     assert.equal(planetBoardingFilmRelease({...PLANET_FOOD_TASK_PINS, assetManifestVersion: art}, 4), films.get(art) ?? null);
+  }
+});
+
+test('painted rooms and canonical Food are selected only on the exact new saved tuple', () => {
+  const art = PLANET_PAINTED_ROOMS_FOOD_ART_VERSION;
+  const versions = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: art};
+  const previous = {...versions, assetManifestVersion: PLANET_BOARDING_LAST_LIGHT_ART_VERSION};
+  assert.equal(PLANET_ART_RELEASES[art].parent, previous.assetManifestVersion);
+  assert.deepEqual(resolve(versions), {
+    ...resolve(previous), roomDrawing:'room-views-1.1.0', foodSurface:'food-0.2.0',
+  });
+  assert.equal(planetBoardingFilmRelease(versions, 4), 'boarding-at-last-light-1.0.0');
+  assert.equal(planetCanPlayFilm(versions, 4, 'role'), true);
+  for (const flow of [undefined, null, 1, 2, 3, 5, '4']) {
+    assert.equal(planetCanPlayFilm(versions, flow, 'role'), false);
+    assert.equal(planetCanPlayFilm(versions, flow, 'boarding'), false);
+  }
+  for (const pins of profiles.filter(pins => pins !== PLANET_FOOD_TASK_PINS)) {
+    const otherGameplay = {...pins, assetManifestVersion: art};
+    assert.equal(PlanetVersionsSchema.safeParse(otherGameplay).success, false);
+    assert.equal(resolve(otherGameplay), null);
+  }
+  assert.equal(resolve({...versions, rulesetHash: '0'.repeat(64)}), null);
+  for (const [otherArt, release] of Object.entries(PLANET_ART_RELEASES)) {
+    if (otherArt === art) continue;
+    assert.equal(release.capabilities.foodSurface, undefined);
+    assert.notEqual(release.capabilities.roomDrawing, 'room-views-1.1.0');
   }
 });
