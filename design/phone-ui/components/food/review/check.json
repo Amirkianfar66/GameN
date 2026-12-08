@@ -1,8 +1,8 @@
 {
   "tool": "design/tools/food-component-check.mjs",
   "component": "design/phone-ui/components/food",
-  "version": "food-0.2.0",
-  "sourceCommit": "49921e4dc7ba85aa00c322af200c45927ee63b1b",
+  "version": "food-0.2.1",
+  "sourceCommit": "c87ee6dc03c598d7c1565f9fd269e41c55f074a5",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless, Google Chrome for Testing 158.0.8127.88); the comparisons at one device pixel per CSS pixel, the review pictures at two; the preview bundled by Vite and served with the production headers below, the hosted game's own art beside it; the package's pages served unchanged by design/tools/phone-ui-render.mjs's reference server. Not a phone, not Safari, no server, and not a performance measure.",
   "headers": [
@@ -40,7 +40,7 @@
   "rest": {
     "ms": 150,
     "pictures": 1102,
-    "retaken": 8
+    "retaken": 7
   },
   "limits": {
     "box": 0.5,
@@ -151,7 +151,7 @@
     "ok": true
   },
   "departed": {
-    "what": "The frozen port with the owner's recorded departures applied, and no other difference: the port the component is held to",
+    "what": "The frozen port with the owner's recorded departures and the hosted app's recorded later behaviour applied, and no other difference: the port the component is held to",
     "ids": [
       "food-no-warnings",
       "food-crash-at-7"
@@ -312,6 +312,102 @@
         "source": "apps/game/hosted/planet/food-render.mjs",
         "decision": "food-crash-at-7",
         "sha256": "4bdd74644c8077bac74eabe04cfd024161d00e441f131819a5dc0b917e9296fa",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "75-79"
+        },
+        "sha256": "f44a2051172c07aae1221342843c2e8518a30161aac853089fdb942adc8b234f",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "86"
+        },
+        "sha256": "cf30955fa69dab375e4a14123ce8b52a7e7dec751a698a68f55f9306407a32bf",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "87"
+        },
+        "sha256": "97da80543d8cc2f1e36f3207f0f0f2a8b355910f51a61691cbcf1a2ff70b517f",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "a3ef37de693cdcd33b291ca876944c1d63eb3cc4",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "18"
+        },
+        "sha256": "f941f2f5e907cec196c801d5305c7985f9b4046574be0caa71cac2c4c55300c3",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "a3ef37de693cdcd33b291ca876944c1d63eb3cc4",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "198"
+        },
+        "sha256": "66de46c88b9aed7970194a17eceabbfb519c664693c3d063736a27e9f4838713",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "18"
+        },
+        "sha256": "283a2267990d3eb105d561ea87e49cd4030a91bcb86b7005ae19e3ca78a27256",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "70"
+        },
+        "sha256": "ad408e4c7383b62648712c0b12a095ec26c34c10b50419aa28f7e26e66ab16eb",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "156"
+        },
+        "sha256": "88912e4299f283688d3a4ff5b0414bb918e7b773c57f6e45e39d8d2d9770c9a6",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "hosted": {
+          "commit": "c2e6d415077c6019e514763c01ed73c548696c94",
+          "file": "apps/game/hosted/planet/food-render.mjs",
+          "lines": "171-174"
+        },
+        "sha256": "034ebc297eb0ef7a5c4d17c15157ecdb1e4a7b063e264bdc82cde46da1decb51",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "decision": "food-no-warnings",
+        "sha256": "51fe2b650088fffe10508112e82ee5ca66691ced2cd35e92756fc13d018f1aa5",
         "applied": 1
       }
     ],
@@ -7653,8 +7749,8 @@
           ]
         ]
       },
-      "htmlSha256": "c48f5768df43066fd30edd81a35a3e7f5839dc96c2787f27df29c4d26e69aba7",
-      "pngSha256": "5c0d25f96509e670be019a8bb872a7b17112c34e0693ac2090fffdfb6649e678",
+      "htmlSha256": "9c071fd5d851ffeb4ba638120d3293fdb271764507398ce8eb3dae209cdabf1e",
+      "pngSha256": "1ee3bdcb5afe2a10b8b3dedbbaa991bd2fa02473de5558a241dda44daed922fe",
       "port": {
         "equal": {
           "html": true,
@@ -7678,8 +7774,8 @@
           ]
         ],
         "changed": 3321,
-        "htmlSha256": "a36b0a76bec45d27218f6b909b2e5e7858edd784ec61cb3d2716d1e68a2e05db",
-        "pngSha256": "cd6a79edd2f08e55567546f2a2172648939263bd39a5cb43119aaca766455f3f",
+        "htmlSha256": "b921035ede96fa9ce4143168a36548b3d0a746ea7ca75e6f18de74861e118ed5",
+        "pngSha256": "595525a2d3677b69a104e394e0841df34c2a311cf1346a7e762f55d0b22140af",
         "departs": true,
         "frozen": {
           "htmlSha256": "8970acdc250136d1732b3216cc1b07727a9da1f52a08e0b66731c8c6546011ec",
@@ -7698,7 +7794,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-states-14.jpg",
-      "sha256": "70646d5bcb81d475ca61ae173fedd7939d0d8db5d7f16f42810300bb3cc1c23e"
+      "sha256": "b470497d35abb1fcf7d45c3d87989e6bd307671a4dac86f6b6baf1c325bb5ec5"
     },
     "390x844/case-food-states-14/reduced": {
       "ok": true,
@@ -7747,8 +7843,8 @@
           ]
         ]
       },
-      "htmlSha256": "da779858a7af2c53d92dca668e0257f38bc36513ab0d4875973ba96e6ab5a3f4",
-      "pngSha256": "5c0d25f96509e670be019a8bb872a7b17112c34e0693ac2090fffdfb6649e678",
+      "htmlSha256": "e8c4df155cd6bb3f7969b2a60d5f9833d7f38a2933a4acaf9e80737d6641dfa1",
+      "pngSha256": "1ee3bdcb5afe2a10b8b3dedbbaa991bd2fa02473de5558a241dda44daed922fe",
       "port": {
         "equal": {
           "html": true,
@@ -7772,8 +7868,8 @@
           ]
         ],
         "changed": 3321,
-        "htmlSha256": "80652cab0a441a0eda369ffb9fb874d1ef2a76e849bdd0f53e2eec5f70a3ce7f",
-        "pngSha256": "cd6a79edd2f08e55567546f2a2172648939263bd39a5cb43119aaca766455f3f",
+        "htmlSha256": "77e24f21b72185c5261b0bb7e70595b5aa3d516873d3cd270307584b2c8c28f5",
+        "pngSha256": "595525a2d3677b69a104e394e0841df34c2a311cf1346a7e762f55d0b22140af",
         "departs": true,
         "frozen": {
           "htmlSha256": "1852a52c8eb35bd46c80f46b3196e38f1604d5da8df4c361ae0990db4c7e018c",
@@ -15835,8 +15931,8 @@
           ]
         ]
       },
-      "htmlSha256": "c48f5768df43066fd30edd81a35a3e7f5839dc96c2787f27df29c4d26e69aba7",
-      "pngSha256": "fa3bc66bfdfefd856c9dff3b34038bb6264fa31ee122648bacf8bd3437c225bc",
+      "htmlSha256": "9c071fd5d851ffeb4ba638120d3293fdb271764507398ce8eb3dae209cdabf1e",
+      "pngSha256": "29fa7f681013699acda7a598653016b72bca315278c6a866c5ba91105eb8f893",
       "port": {
         "equal": {
           "html": true,
@@ -15860,8 +15956,8 @@
           ]
         ],
         "changed": 3350,
-        "htmlSha256": "a36b0a76bec45d27218f6b909b2e5e7858edd784ec61cb3d2716d1e68a2e05db",
-        "pngSha256": "d20e31e009834852c9d135f61326f2ab0cf917dde0fead7b3a5c7502821fe1d8",
+        "htmlSha256": "b921035ede96fa9ce4143168a36548b3d0a746ea7ca75e6f18de74861e118ed5",
+        "pngSha256": "1011493876109241786bae4c7d134eda109aaf393119d5ac777c1aee26ea6637",
         "departs": true,
         "frozen": {
           "htmlSha256": "8970acdc250136d1732b3216cc1b07727a9da1f52a08e0b66731c8c6546011ec",
@@ -15927,8 +16023,8 @@
           ]
         ]
       },
-      "htmlSha256": "da779858a7af2c53d92dca668e0257f38bc36513ab0d4875973ba96e6ab5a3f4",
-      "pngSha256": "fa3bc66bfdfefd856c9dff3b34038bb6264fa31ee122648bacf8bd3437c225bc",
+      "htmlSha256": "e8c4df155cd6bb3f7969b2a60d5f9833d7f38a2933a4acaf9e80737d6641dfa1",
+      "pngSha256": "29fa7f681013699acda7a598653016b72bca315278c6a866c5ba91105eb8f893",
       "port": {
         "equal": {
           "html": true,
@@ -15952,8 +16048,8 @@
           ]
         ],
         "changed": 3350,
-        "htmlSha256": "80652cab0a441a0eda369ffb9fb874d1ef2a76e849bdd0f53e2eec5f70a3ce7f",
-        "pngSha256": "d20e31e009834852c9d135f61326f2ab0cf917dde0fead7b3a5c7502821fe1d8",
+        "htmlSha256": "77e24f21b72185c5261b0bb7e70595b5aa3d516873d3cd270307584b2c8c28f5",
+        "pngSha256": "1011493876109241786bae4c7d134eda109aaf393119d5ac777c1aee26ea6637",
         "departs": true,
         "frozen": {
           "htmlSha256": "1852a52c8eb35bd46c80f46b3196e38f1604d5da8df4c361ae0990db4c7e018c",
@@ -17105,7 +17201,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-panel-03.jpg",
-          "sha256": "818ceec6bb9c22b0410b682ab5a02056c2f3f8a026591af54b29a8cbb3fb55a0"
+          "sha256": "51382905bbacfe98b55bea661228b38289826c87f4269eb152ab7ee8537f2619"
         }
       },
       "390x844/food-panel-04": {
@@ -17275,7 +17371,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-panel-04.jpg",
-          "sha256": "6ea215d72ec52bf7bec356c09c4597aafc4138bf68dd9d9d41740b3413672280"
+          "sha256": "1b991df226de03bed1480d197ee4fb6ae8a5668bf27362191bbbee90ccb44270"
         }
       },
       "390x844/food-winch-03": {
@@ -17465,7 +17561,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-winch-03.jpg",
-          "sha256": "8be4068551631a1542013a24366f299e65f6b95c7f61548813b4408f4ee619ef"
+          "sha256": "6b23b5936f88e11398083a3badcdbafadb8481130458759e474e6f0a6d79a2b5"
         }
       },
       "390x844/food-winch-12": {
@@ -17634,7 +17730,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-winch-12.jpg",
-          "sha256": "d83f54a9fa6462dbf37aac6bd76a3226b62d44c8e7bfe9ceb11734e8724f63c7"
+          "sha256": "68fc7482c376a42d1d6f3b908b3dd179ed0a9a17f84dc4628d51abc65e30bf12"
         }
       },
       "390x844/food-panel-18": {
@@ -17819,7 +17915,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-panel-18.jpg",
-          "sha256": "463326d24d7b1d5e638675bf670b764d47c9c3e2d32cb197c4f816874ab5a8b2"
+          "sha256": "a18761f11917ce267f8278b9adc239c9b2cfcbdc99bc26e0d4acb18428860fa1"
         }
       },
       "430x932/food-panel-03": {
@@ -17993,7 +18089,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-panel-03.jpg",
-          "sha256": "f25a815ef151df92d0a5ded360ae53f7ff83e84118b27f91ee7f70d70ac9f9bc"
+          "sha256": "71e9da754cae5ad8ad0b167e2370224148ecbe2d49be9b987cc6ef9cb21f1347"
         }
       },
       "430x932/food-panel-04": {
@@ -18163,7 +18259,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-panel-04.jpg",
-          "sha256": "3dc82a302e3ab8709c5b0c9a507e0fac35b0db522e2c8b0eca5baf1ba5b4521e"
+          "sha256": "1e8af8ddf44b64c40e9aec6767f13f92d9e8d46b241ff8d1e1dc2f210ff06eaf"
         }
       },
       "430x932/food-winch-03": {
@@ -18353,7 +18449,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-winch-03.jpg",
-          "sha256": "0d5e05135bade2d9014ff17672391c74e66fec16a4830d65110b800204f7f021"
+          "sha256": "56ef42ba634f98ade28cc31524e16286be9ded5c3b05bb686a8c2ff8784dbd4e"
         }
       },
       "430x932/food-winch-12": {
@@ -18522,7 +18618,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-winch-12.jpg",
-          "sha256": "433fa71970eab3f86d03f982fdb2468d9620bd41bd6e5dc68cf565faea6ee236"
+          "sha256": "47d6be3bc842858685aac965df49f9925e3f5e8743c8f01538afd1742f8cb83a"
         }
       },
       "430x932/food-panel-18": {
@@ -18707,7 +18803,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-panel-18.jpg",
-          "sha256": "f43b8e45c22f894806f5f18e11bb12728b076037edfe61ed235cc9c9a20e3fc4"
+          "sha256": "e7a375c6a7fa64071bab3affe0a06b929e7c95935c17726d02cc7d812b9cc819"
         }
       }
     },
@@ -20205,7 +20301,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-1-390x844-food-panel-04.jpg",
-        "sha256": "30b935edf4b3e5a30bd66249e0c4558b896ed700e1f8f614a9b152a63d1fc93d",
+        "sha256": "147a52ec9602265b9d289d234df8a5d91252d0e35beeb778654bea1eec80be7c",
         "before": {
           "portraits": [
             "36 × 36",
@@ -20228,7 +20324,7 @@
         "size": "430x932",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-1-430x932-food-panel-04.jpg",
-        "sha256": "f4aebc0e94f862c8094595edad8300322e619fe90ab17d4a0cff1afc2caf8a58",
+        "sha256": "773b4190443364e0f6ed64c06fb56f90dfccac5de3efc57cf12fb9fed8689027",
         "before": {
           "portraits": [
             "36 × 36",
@@ -20251,7 +20347,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-2-390x844-food-winch-12.jpg",
-        "sha256": "0dd69ff29f12c5c3a15a5cacc3bc23f7492519a76989445ddcd1a53303226820",
+        "sha256": "529b3961983c68856859b79106d26d0c2c6af8f66fbd1d7e579f09f58863ce98",
         "before": {
           "dock": [
             16,
@@ -20290,7 +20386,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-3-390x844-food-panel-04-text150.jpg",
-        "sha256": "f1aba7603ffe4cb1598e1aa5ab66c9c554afced7803873a5b65a9fc042a5a604",
+        "sha256": "282e3e069c517588cdcb073537b6e9786f0d7b3ce290ff26961e93ef5ec5a428",
         "before": {
           "rowHeight": 70.17,
           "pieces": [
@@ -20325,7 +20421,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-3-390x844-food-winch-03-text150.jpg",
-        "sha256": "48587ffd3b12d937bd37bd8d62d5d5744e438100d21c91acb96c1f32b17576f9",
+        "sha256": "5b68f7d5ad1f30627ba72ccd250dff10c2e9fe6917b1943386cc7ae51ee04a6a",
         "before": {
           "rowHeight": 46.78,
           "pieces": [
@@ -20360,7 +20456,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-4-390x844-case-food-panel-16-text150.jpg",
-        "sha256": "e126f20af64d115904e336c4a9ae7c267b03b6e5632503abc8064fc134983955",
+        "sha256": "6a92fe194f33c9d1be6106bb8e868a1f281b0635663e723de77e13c607d893d0",
         "before": {
           "cardEndsAt": 440.71,
           "viewEndsAt": 391,
@@ -20383,7 +20479,7 @@
         "size": "430x932",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-4-430x932-case-food-panel-16-text150.jpg",
-        "sha256": "417c0d7acaeac2fd39cf7d079c1298373d3dd9f57145d436609ddf527b473393",
+        "sha256": "69c552b17249d3220329be14b9dab20353ff1e7cf18b617063bd474060fd58d5",
         "before": {
           "cardEndsAt": 440.71,
           "viewEndsAt": 419,
@@ -20406,7 +20502,7 @@
         "size": "390x844",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-4-390x844-case-food-panel-16-text200.jpg",
-        "sha256": "8ce3cf9c92c71b257e6ee0e24d553f17d989a6271772948760b19908cd609850",
+        "sha256": "23475b4c0a6bb5afb5e511524f20783a4579223d3aaf97d71fa401f778b3c28e",
         "before": {
           "cardEndsAt": 622.28,
           "viewEndsAt": 415,
@@ -20429,7 +20525,7 @@
         "size": "430x932",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-4-430x932-case-food-panel-16-text200.jpg",
-        "sha256": "e7eda4dfcd50eb95ccd1b67fc1feb13d0ef770a9eeb5258bc37d3e42f951d870",
+        "sha256": "fedff1c9c46570bedfb4dd92352637adeeec8bc6474dc05e027ed3f65a69a642",
         "before": {
           "cardEndsAt": 580.28,
           "viewEndsAt": 443,
@@ -20452,7 +20548,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-5-390x844-case-food-flow-04-text150.jpg",
-        "sha256": "85469340cc12f07a2660012e9f4e769ef836e08b86ed2d4511d1a359dae33a32",
+        "sha256": "4997a5c66a319aef7a9b9e5a1334159428157bef90c09091857cad17f6ca5435",
         "before": {
           "cardEndsAt": 766.68,
           "passStartsAt": 730.81,
@@ -20477,7 +20573,7 @@
         "size": "390x844",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-5-390x844-case-food-flow-04-text200.jpg",
-        "sha256": "c6ac445dd921dfc99a9d25ab93cd66923ffcd9622d76c9f4dcec94e8f29dc6f0",
+        "sha256": "0040a6d60fcd0ac95c13b312c6ccd530c7e1b65db54c7fa1a1401244ee83e706",
         "before": {
           "cardEndsAt": 831.99,
           "passStartsAt": 730.81,
@@ -20502,7 +20598,7 @@
         "size": "430x932",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-5-430x932-case-food-flow-04-text200.jpg",
-        "sha256": "4cc6199ae6d573365f0b698d49d98a3336008fa94f458e4a9b2b5cc4636a380b",
+        "sha256": "ae40a5c96f591be23f585441f3a99da30296c8922b4131cc8ee35089df890147",
         "before": {
           "cardEndsAt": 919.99,
           "passStartsAt": 818.81,
@@ -20527,7 +20623,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-flow-04.jpg",
-        "sha256": "c263010ede1b25b6264eedf353476c4e14648289974a159b520e384ebbbb3ed4",
+        "sha256": "6a6cc31a7688199c8f9e71fa6d184c47df21b850fde94eb9870e7e36e4f4a8a2",
         "before": {
           "stamp": [
             27.12,
@@ -20608,7 +20704,7 @@
         "size": "430x932",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-flow-04.jpg",
-        "sha256": "a4d447fbae617807b4f4babf338497dac8b4d58e92857557409a72242d2323f1",
+        "sha256": "5bf10e7e67cf25d1c75d140484d23d7375bb0768f477e895a50060e1ec258777",
         "before": {
           "stamp": [
             27.12,
@@ -20689,7 +20785,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-flow-04-text150.jpg",
-        "sha256": "7fc840db276590da250e87d12105d2cea721ebbd0a2d9eb448065001f5acebbd",
+        "sha256": "793dfdc5294beb39057033fc71bc44b6b765a96f2948980bedb828022ac400c9",
         "before": {
           "stamp": [
             26.92,
@@ -20770,7 +20866,7 @@
         "size": "430x932",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-flow-04-text150.jpg",
-        "sha256": "da393eae611c461bdfbb1b6285e396ef883d3ff51d2d4305bfb4927cdc495759",
+        "sha256": "20d89bbbc95b18920709f1ece69086d635dd50f0956cdc48aeb64206ef5d8911",
         "before": {
           "stamp": [
             26.92,
@@ -20851,7 +20947,7 @@
         "size": "390x844",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-flow-04-text200.jpg",
-        "sha256": "bc59c06793a7ea2bcbc8076897caf76b9a898e97176310a2773804124d29ee39",
+        "sha256": "5c57d16f476c89072648e7ddb72953fc4b6ab14b76bcc01c2e923bb464748b86",
         "before": {
           "stamp": null,
           "scrollerStartsAt": 164.69,
@@ -20922,7 +21018,7 @@
         "size": "430x932",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-flow-04-text200.jpg",
-        "sha256": "307501ab5fc86e35ec229e221b065b5ff1adaf57e68fd35dda35c2a4671c7be9",
+        "sha256": "76412e966ea6a2ba5eb6d23b5286b96a8805a1ea851c6a779525ffd54d7cf74e",
         "before": {
           "stamp": null,
           "scrollerStartsAt": 164.69,
@@ -20993,7 +21089,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-states-08.jpg",
-        "sha256": "3e3530755d0999ab3998d6ddf02049114ddcad0a3a335063ec6c6ec407afc6d7",
+        "sha256": "2570b628838f7562a80302f8892eb9c6991118c11eb9dec68b6cc51c44a2da10",
         "before": {
           "stamp": [
             27,
@@ -21052,7 +21148,7 @@
         "size": "430x932",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-states-08.jpg",
-        "sha256": "650b6139d77f6f48b406382ba380a581073f52c9354311151846b53bfb937a34",
+        "sha256": "00b6aec2a057bcbb1bdfe84eb43c8e6f6d789dcd53854b795dc8d6248f166c20",
         "before": {
           "stamp": [
             27,
@@ -23750,11 +23846,11 @@
     "pictures": {
       "390x844/food-panel-04/150%/port-first": {
         "file": "design/phone-ui/components/food/review/both-390x844-food-panel-04-text150-port-first.jpg",
-        "sha256": "ee39425b2c6126652482a58f6f85102a807d05bb0e6d751091868ff56a34030c"
+        "sha256": "22fbacded16a2e67ee49c641b39fbb1da2b27a37b790be5a901ed2515883736c"
       },
       "390x844/food-panel-04/150%/component-first": {
         "file": "design/phone-ui/components/food/review/both-390x844-food-panel-04-text150-component-first.jpg",
-        "sha256": "31ae0260bfd4361822a1eb357318cb8d4fa3e0787acfa537f74bc51bb08da719"
+        "sha256": "cdd96e21749036d106157502f71ce51e10d57f033b9052403860015ba9faa9a9"
       }
     },
     "drawn": {
@@ -33155,7 +33251,7 @@
   "probe": {
     "full": {
       "emulated": {},
-      "version": "food-0.2.0",
+      "version": "food-0.2.1",
       "mode": "full",
       "ok": true,
       "checks": [
@@ -38110,7 +38206,7 @@
           }
         },
         {
-          "id": "adapter: with Frontend's controller and createFoodHoldInput, a pointer down on Hold sends one DOWN, and the surface shows it on its way, not a hold the ship has not confirmed",
+          "id": "adapter: with Frontend's controller and createFoodHoldInput, a pointer down on Hold sends one DOWN, and the surface shows it pressed at once and on its way, not a hold the ship has not confirmed",
           "ok": true,
           "detail": {
             "down": [
@@ -38118,7 +38214,9 @@
             ],
             "holding": true,
             "busy": "true",
-            "pressed": "false"
+            "pressed": "true",
+            "drawnPressed": true,
+            "drawnHolding": false
           }
         },
         {
@@ -38181,7 +38279,7 @@
       "emulated": {
         "prefers-reduced-motion": "reduce"
       },
-      "version": "food-0.2.0",
+      "version": "food-0.2.1",
       "mode": "device-reduced",
       "ok": true,
       "checks": [
@@ -39845,13 +39943,13 @@
               "holds": 1,
               "dock": {
                 "left": 856,
-                "top": 718.515625,
+                "top": 718.5625,
                 "right": 1214,
                 "bottom": 834.375
               },
               "controls": {
                 "left": 856,
-                "top": 760.515625,
+                "top": 760.5625,
                 "right": 1214,
                 "bottom": 834.375
               }
@@ -43136,7 +43234,7 @@
           }
         },
         {
-          "id": "adapter: with Frontend's controller and createFoodHoldInput, a pointer down on Hold sends one DOWN, and the surface shows it on its way, not a hold the ship has not confirmed",
+          "id": "adapter: with Frontend's controller and createFoodHoldInput, a pointer down on Hold sends one DOWN, and the surface shows it pressed at once and on its way, not a hold the ship has not confirmed",
           "ok": true,
           "detail": {
             "down": [
@@ -43144,7 +43242,9 @@
             ],
             "holding": true,
             "busy": "true",
-            "pressed": "false"
+            "pressed": "true",
+            "drawnPressed": true,
+            "drawnHolding": false
           }
         },
         {
