@@ -171,9 +171,9 @@ export async function mountPlanetApp(root,{connection,matchId,entry=null,allowSy
  function disposeGame(){matchSettings?.dispose();matchSettings=null;food?.dispose();food=null;foodPublic?.dispose();foodPublic=null;renderer?.dispose();renderer=null;game?.dispose();game=null;}
  function connectFood(surface){
   if(!planetHasFood(model.versions))return;
-  if(surface==='display'){const host=el('div');gameRoot.append(host);foodPublic=mountFoodPublic(host,game);return;}
+  if(surface==='display'){const host=el('div');gameRoot.append(host);foodPublic=mountFoodPublic(host,game,model.versions);return;}
   const binding=foodBinding(),recovery=foodRecoveryStore(binding);
-  food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,ports,recovery,assets:foodAssets,preferences:preferences.get,musicControl:music?.mountControl,
+  food=mountFoodApp(gameRoot,{session,game,transport:session.gameTransport(surface),binding,versions:model.versions,ports,recovery,assets:foodAssets,preferences:preferences.get,musicControl:music?.mountControl,
    renderer:renderer??{navigate(){},foodSurface(){},get view(){return 'room';},bars(){return {top:0,bottom:0};}}});
  }
  function setRoomArt(versions){
