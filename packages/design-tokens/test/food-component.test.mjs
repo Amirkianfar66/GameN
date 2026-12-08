@@ -666,18 +666,20 @@ test('the check\'s record: every capture, comparison and probe check passed unde
       assert.equal(record.captures[`${size}/${part}/reduced`].motion, 'reduced', `${size} ${part}: reduced with the device's Reduce motion`);
     }
   }
-  // 0. The owner's departures (food-0.2.0) and the hosted app's later behaviour (food-0.2.1): the port the component is
-  // held to is the frozen port with sources.json's 27 decision and 9 hosted differences applied as it is bundled, each
-  // exactly once, and nothing else. Each state is drawn by the frozen port as it is too; the departures change what it
-  // draws in these fifteen states, at both sizes in both motions, and in no other.
+  // 0. The owner's departures (food-0.2.0; the game's own bar, food-game-bar, since food-0.2.2) and the hosted app's later
+  // behaviour (food-0.2.1): the port the component is held to is the frozen port with sources.json's 35 decision and 9
+  // hosted differences applied as it is bundled, each exactly once, and nothing else. Each state is drawn by the frozen
+  // port as it is too; the departures change what it draws in these twenty-one states (the six with the tab bar since
+  // food-0.2.2), at both sizes in both motions, and in no other.
   assert.ok(record.departed.ok, 'the departed port was built with every recorded departure');
   assert.deepEqual([record.departed.ids, record.departed.record], [DECISIONS, 'docs/design/owner-decisions.md']);
-  assert.equal(record.departed.differences.length, 36);
+  assert.equal(record.departed.differences.length, 44);
   assert.ok(record.departed.differences.every(d => d.applied === 1), 'each departure applied once');
-  assert.equal(record.departed.differences.filter(d => DECISIONS.includes(d.decision) && !d.hosted).length, 27, 'the owner\'s decisions');
+  assert.equal(record.departed.differences.filter(d => DECISIONS.includes(d.decision) && !d.hosted).length, 35, 'the owner\'s decisions');
   assert.equal(record.departed.differences.filter(d => d.hosted && !d.decision && Object.hasOwn(HOSTED, d.hosted.commit)).length, 9, 'the hosted app\'s, each citing staging or #412\'s candidate');
   const DEPARTED = ['food-panel-03', 'food-winch-03', 'food-panel-18', 'variant-release-unknown', 'case-food-winch-01', 'case-food-winch-02', 'case-food-winch-06', 'case-food-winch-08', 'case-food-winch-14',
-    'case-food-panel-01', 'case-food-panel-06', 'case-food-panel-09', 'case-food-panel-16', 'case-food-panel-17', 'case-food-states-14'];
+    'case-food-panel-01', 'case-food-panel-06', 'case-food-panel-09', 'case-food-panel-16', 'case-food-panel-17', 'case-food-flow-01', 'case-food-flow-02', 'case-food-flow-03',
+    'case-food-flow-04', 'case-food-flow-09', 'case-food-states-14', 'case-food-states-08'];
   assert.deepEqual([...new Set(record.departed.states.map(key => key.split('/')[1]))], DEPARTED);
   for (const [key, c] of captures) assert.equal(c.port.departs, DEPARTED.includes(key.split('/')[1]), `${key}: the departures change the frozen port's picture here, or not`);
   // 1. The frozen port, with the departures.

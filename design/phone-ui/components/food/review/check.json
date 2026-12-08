@@ -1,8 +1,8 @@
 {
   "tool": "design/tools/food-component-check.mjs",
   "component": "design/phone-ui/components/food",
-  "version": "food-0.2.1",
-  "sourceCommit": "c87ee6dc03c598d7c1565f9fd269e41c55f074a5",
+  "version": "food-0.2.2",
+  "sourceCommit": "3ee14c5a406b754fcda196c3baf162f494bb4fbb",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless, Google Chrome for Testing 158.0.8127.88); the comparisons at one device pixel per CSS pixel, the review pictures at two; the preview bundled by Vite and served with the production headers below, the hosted game's own art beside it; the package's pages served unchanged by design/tools/phone-ui-render.mjs's reference server. Not a phone, not Safari, no server, and not a performance measure.",
   "headers": [
@@ -40,7 +40,7 @@
   "rest": {
     "ms": 150,
     "pictures": 1102,
-    "retaken": 7
+    "retaken": 8
   },
   "limits": {
     "box": 0.5,
@@ -154,7 +154,8 @@
     "what": "The frozen port with the owner's recorded departures and the hosted app's recorded later behaviour applied, and no other difference: the port the component is held to",
     "ids": [
       "food-no-warnings",
-      "food-crash-at-7"
+      "food-crash-at-7",
+      "food-game-bar"
     ],
     "record": "docs/design/owner-decisions.md",
     "differences": [
@@ -285,6 +286,48 @@
         "applied": 1
       },
       {
+        "source": "apps/game/hosted/planet/food-ui.mjs",
+        "decision": "food-game-bar",
+        "sha256": "21b5f06b96b0c52f24a0eeb052518a79c13718ff9aa70c55ced981e33da334d1",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-ui.mjs",
+        "decision": "food-game-bar",
+        "sha256": "7fe4c3abe9121b4b7bd488e772e2357b70bfc48bbf96803fc69fbdb6e9697b88",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-ui.mjs",
+        "decision": "food-game-bar",
+        "sha256": "a42d11a298c539620abda33d3521d2e73e17d2a5017d0fb6826f792e98a3b733",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-ui.mjs",
+        "decision": "food-game-bar",
+        "sha256": "e2b769af30fea1f6a75a03d8ebb6516252aa42cc8f860d245b5e6f59fab2ce64",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-ui.mjs",
+        "decision": "food-game-bar",
+        "sha256": "a5764135a383307ee977a3e910b8dac5760399306061f96b4a72f5edc2424323",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-ui.mjs",
+        "decision": "food-game-bar",
+        "sha256": "65204afd106e563bc1092acd2874adee13932dc4b281f8c73447ecef21046329",
+        "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-kit.css",
+        "decision": "food-game-bar",
+        "sha256": "032e6879652a8ba5b49ff3873f9fc01228e6232a983c13ba43d0243f0d392ded",
+        "applied": 1
+      },
+      {
         "source": "apps/game/hosted/planet/food-render.mjs",
         "decision": "food-no-warnings",
         "sha256": "f69e0304b9cf927149991f7019b01f537f7b3ae0c5b43274e2ce48dafb6ef3c3",
@@ -409,6 +452,12 @@
         "decision": "food-no-warnings",
         "sha256": "51fe2b650088fffe10508112e82ee5ca66691ced2cd35e92756fc13d018f1aa5",
         "applied": 1
+      },
+      {
+        "source": "apps/game/hosted/planet/food-render.mjs",
+        "decision": "food-game-bar",
+        "sha256": "b93fc6166e812efa2201a08c8e1087f2c1a271f9d253c8858cdbdb3ac9b0e95e",
+        "applied": 1
       }
     ],
     "ok": true,
@@ -441,8 +490,20 @@
       "390x844/case-food-panel-16/reduced",
       "390x844/case-food-panel-17/full",
       "390x844/case-food-panel-17/reduced",
+      "390x844/case-food-flow-01/full",
+      "390x844/case-food-flow-01/reduced",
+      "390x844/case-food-flow-02/full",
+      "390x844/case-food-flow-02/reduced",
+      "390x844/case-food-flow-03/full",
+      "390x844/case-food-flow-03/reduced",
+      "390x844/case-food-flow-04/full",
+      "390x844/case-food-flow-04/reduced",
+      "390x844/case-food-flow-09/full",
+      "390x844/case-food-flow-09/reduced",
       "390x844/case-food-states-14/full",
       "390x844/case-food-states-14/reduced",
+      "390x844/case-food-states-08/full",
+      "390x844/case-food-states-08/reduced",
       "430x932/food-panel-03/full",
       "430x932/food-panel-03/reduced",
       "430x932/food-winch-03/full",
@@ -471,8 +532,20 @@
       "430x932/case-food-panel-16/reduced",
       "430x932/case-food-panel-17/full",
       "430x932/case-food-panel-17/reduced",
+      "430x932/case-food-flow-01/full",
+      "430x932/case-food-flow-01/reduced",
+      "430x932/case-food-flow-02/full",
+      "430x932/case-food-flow-02/reduced",
+      "430x932/case-food-flow-03/full",
+      "430x932/case-food-flow-03/reduced",
+      "430x932/case-food-flow-04/full",
+      "430x932/case-food-flow-04/reduced",
+      "430x932/case-food-flow-09/full",
+      "430x932/case-food-flow-09/reduced",
       "430x932/case-food-states-14/full",
-      "430x932/case-food-states-14/reduced"
+      "430x932/case-food-states-14/reduced",
+      "430x932/case-food-states-08/full",
+      "430x932/case-food-states-08/reduced"
     ]
   },
   "package": {
@@ -6863,8 +6936,8 @@
           ]
         ]
       },
-      "htmlSha256": "26cb6dc4795ab32289e3c488b0b6c00e521655070bbce1408391715e337cb331",
-      "pngSha256": "ec6f8f9d3710e70cb9991afeab3e118b716174b03d344d7786c1c781c930b914",
+      "htmlSha256": "396a55f5721779b9195345d2f61e64c94b0cd765a790e4f5b66be399e729411f",
+      "pngSha256": "bdf5a289e0eaf0b254d8253387b910109794f12b8ad2e120497828782a9b7f48",
       "port": {
         "equal": {
           "html": true,
@@ -6879,9 +6952,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "0f21cbc2961cc22262914147f8a60588beb9bc9e80f6c42408bec8a4d5d87826",
-        "pngSha256": "ec6f8f9d3710e70cb9991afeab3e118b716174b03d344d7786c1c781c930b914",
-        "departs": false,
+        "htmlSha256": "a0f40c8f4a0b1dfaebe5ba57410010f690cf6a7a33bc9e695f4a579c948688ee",
+        "pngSha256": "bdf5a289e0eaf0b254d8253387b910109794f12b8ad2e120497828782a9b7f48",
+        "departs": true,
         "frozen": {
           "htmlSha256": "0f21cbc2961cc22262914147f8a60588beb9bc9e80f6c42408bec8a4d5d87826",
           "pngSha256": "ec6f8f9d3710e70cb9991afeab3e118b716174b03d344d7786c1c781c930b914"
@@ -6899,7 +6972,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-flow-01.jpg",
-      "sha256": "34d59556b120ba129b567e2f62a939f8b058282bcd060a7afa08c40de232ca1a"
+      "sha256": "c6a60745176e5e417cb647bdf302f42009d09eb6c09374c21d529c98230dc2db"
     },
     "390x844/case-food-flow-01/reduced": {
       "ok": true,
@@ -6948,8 +7021,8 @@
           ]
         ]
       },
-      "htmlSha256": "203b47ec6387e6c0b7e1f0c44624195e5a4ba7878f0ab5e0249981386b512286",
-      "pngSha256": "ec6f8f9d3710e70cb9991afeab3e118b716174b03d344d7786c1c781c930b914",
+      "htmlSha256": "899f6a9797b28118e344fbf39fd0c9ce81944a152a9baa6e5ed4001156b4f375",
+      "pngSha256": "bdf5a289e0eaf0b254d8253387b910109794f12b8ad2e120497828782a9b7f48",
       "port": {
         "equal": {
           "html": true,
@@ -6964,9 +7037,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "390f6b97abcd96849edc99de6d20aa940781cb22a1455a72e631416b5a71a865",
-        "pngSha256": "ec6f8f9d3710e70cb9991afeab3e118b716174b03d344d7786c1c781c930b914",
-        "departs": false,
+        "htmlSha256": "d5aff77b1b3d40bb0a27a537e4ab872369a9ef0875dac812d7b2e174e671bc8c",
+        "pngSha256": "bdf5a289e0eaf0b254d8253387b910109794f12b8ad2e120497828782a9b7f48",
+        "departs": true,
         "frozen": {
           "htmlSha256": "390f6b97abcd96849edc99de6d20aa940781cb22a1455a72e631416b5a71a865",
           "pngSha256": "ec6f8f9d3710e70cb9991afeab3e118b716174b03d344d7786c1c781c930b914"
@@ -7031,8 +7104,8 @@
           ]
         ]
       },
-      "htmlSha256": "4c180f83b9a5cb8d52bed8e813acaec2f34bd79aabbd51478cab4e2e3665f70a",
-      "pngSha256": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01",
+      "htmlSha256": "4d3415a95892c7b33ecac892a59e4b36419e47672db636bfade25fe089ee11c5",
+      "pngSha256": "7b09b5166204405acc9fa10c4d792a08959000c1115f2c7b55a7f481df3dc6a1",
       "port": {
         "equal": {
           "html": true,
@@ -7049,9 +7122,9 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "2055e77a7b4f67151069f0c16d2c5c4b048368952c795cbde65bbdc11208806a",
-        "pngSha256": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01",
-        "departs": false,
+        "htmlSha256": "7d72b9a983a05ef73b5ab70d615c712ec5feb85c3136d26293a5fb4d0dab0561",
+        "pngSha256": "7b09b5166204405acc9fa10c4d792a08959000c1115f2c7b55a7f481df3dc6a1",
+        "departs": true,
         "frozen": {
           "htmlSha256": "2055e77a7b4f67151069f0c16d2c5c4b048368952c795cbde65bbdc11208806a",
           "pngSha256": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01"
@@ -7069,7 +7142,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-flow-02.jpg",
-      "sha256": "4564d2d5c82975062db0c355ed72443960f191972b85aee0269c0e8b94714b03"
+      "sha256": "6c15adedbd2acf7c018c16f15d28c8ac428ebdc9787f25cf3dc0b8b69e917976"
     },
     "390x844/case-food-flow-02/reduced": {
       "ok": true,
@@ -7118,8 +7191,8 @@
           ]
         ]
       },
-      "htmlSha256": "b533dd41beb0ab67d28fba6dc6d2d3ba7959424424058e29fd8cff77f75eb5f1",
-      "pngSha256": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01",
+      "htmlSha256": "00ea7da6fef53b7125fd917a6d676d066d49878419406e9e1768c8ede0fdb522",
+      "pngSha256": "7b09b5166204405acc9fa10c4d792a08959000c1115f2c7b55a7f481df3dc6a1",
       "port": {
         "equal": {
           "html": true,
@@ -7136,9 +7209,9 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "9dedce77c4f4be95758d77ec4d9a4bb527b6c92516bbd9d9c62bafbb8474f9fd",
-        "pngSha256": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01",
-        "departs": false,
+        "htmlSha256": "e55c948f60ae6367348e471d4ba4e82b8c17d9de1182dd8c3e53ad8f2a7ad3d2",
+        "pngSha256": "7b09b5166204405acc9fa10c4d792a08959000c1115f2c7b55a7f481df3dc6a1",
+        "departs": true,
         "frozen": {
           "htmlSha256": "9dedce77c4f4be95758d77ec4d9a4bb527b6c92516bbd9d9c62bafbb8474f9fd",
           "pngSha256": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01"
@@ -7203,8 +7276,8 @@
           ]
         ]
       },
-      "htmlSha256": "3f3a60f4b64f5295f080e08b7defa46116108b20b2fe2646bf2e1d79f0d104ca",
-      "pngSha256": "895b893e70bc38e6bc7a5348229175eb0da8dbf306b5c0ee32bf862090fb48f7",
+      "htmlSha256": "e7c2727635bb7a32b752ffd217fcbe8b27896f7a559236ed041e73367856d880",
+      "pngSha256": "0b57733d665f4a62830836723cec4c257d5265ec213b00fecbc7f1b552ccfad5",
       "port": {
         "equal": {
           "html": true,
@@ -7219,9 +7292,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "86ca95ecdcf7b068a024ce8c05621afabfffa9e691e582d5b7b2b150c3e998ff",
-        "pngSha256": "895b893e70bc38e6bc7a5348229175eb0da8dbf306b5c0ee32bf862090fb48f7",
-        "departs": false,
+        "htmlSha256": "ca3f0f210c9d5db89748a4a4fc84b65256ca8ca1cb788f00cba22acd88e0f901",
+        "pngSha256": "0b57733d665f4a62830836723cec4c257d5265ec213b00fecbc7f1b552ccfad5",
+        "departs": true,
         "frozen": {
           "htmlSha256": "86ca95ecdcf7b068a024ce8c05621afabfffa9e691e582d5b7b2b150c3e998ff",
           "pngSha256": "895b893e70bc38e6bc7a5348229175eb0da8dbf306b5c0ee32bf862090fb48f7"
@@ -7239,7 +7312,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-flow-03.jpg",
-      "sha256": "d7977e706a1d624ea90e252e22e06e54332c9239786ff5981f72cbdcc55aa0a7"
+      "sha256": "b3e65323f5beb075f2306b88c4182ff964c04cc7c9a796c4b22586bafa8a4131"
     },
     "390x844/case-food-flow-03/reduced": {
       "ok": true,
@@ -7288,8 +7361,8 @@
           ]
         ]
       },
-      "htmlSha256": "22800fe4e756d08cfdf9e03d1c848a98fb621306c677daab42f5cd503d9dccc8",
-      "pngSha256": "895b893e70bc38e6bc7a5348229175eb0da8dbf306b5c0ee32bf862090fb48f7",
+      "htmlSha256": "c3305ffb6fb0262381b91baa1f79c58432770f43ab5010471e5cbee4b1096740",
+      "pngSha256": "0b57733d665f4a62830836723cec4c257d5265ec213b00fecbc7f1b552ccfad5",
       "port": {
         "equal": {
           "html": true,
@@ -7304,9 +7377,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "8af3c8e8f1adac5e061a2038453711b14433430a372abda36eddeb8a95202c51",
-        "pngSha256": "895b893e70bc38e6bc7a5348229175eb0da8dbf306b5c0ee32bf862090fb48f7",
-        "departs": false,
+        "htmlSha256": "2a7545e4c291f18c68110285916c673c7fc46572421848c905440f147bd80df4",
+        "pngSha256": "0b57733d665f4a62830836723cec4c257d5265ec213b00fecbc7f1b552ccfad5",
+        "departs": true,
         "frozen": {
           "htmlSha256": "8af3c8e8f1adac5e061a2038453711b14433430a372abda36eddeb8a95202c51",
           "pngSha256": "895b893e70bc38e6bc7a5348229175eb0da8dbf306b5c0ee32bf862090fb48f7"
@@ -7371,8 +7444,8 @@
           ]
         ]
       },
-      "htmlSha256": "b3463c795723cd221acb76a3da591293b7d8e98d36fad4830b6b46582d41a87f",
-      "pngSha256": "aa04a683e6357c8667a427efe1a43b0a4365792af688936ce9fcd4fba3d80561",
+      "htmlSha256": "692c3ba61b2d0f839bd9fd614db8962e7844c370de00b97bf4ff1175605a4ec1",
+      "pngSha256": "3065e1e073acc06ec25612f5172f3ef5ee96ac5e1190dc9b7ee4910867b3118f",
       "port": {
         "equal": {
           "html": true,
@@ -7408,9 +7481,9 @@
           "differing": 227,
           "max": 17
         },
-        "htmlSha256": "14c6f3d21b60bd11b03997a306c367337fa7fd84e915b4ed03f845b10f128d86",
-        "pngSha256": "99f768e6a9a640d2c3b519ec18b60a2d7b35c3f81ffd17eccaefddeb63a29dcd",
-        "departs": false,
+        "htmlSha256": "498f510b16f27d3a9427f61e0ec649bb49f7a5e4d2700e67114e5496ffec773e",
+        "pngSha256": "242f11d1f408031db7e6c25767143937edc8a442b0717e6fb381faf684cf50c0",
+        "departs": true,
         "frozen": {
           "htmlSha256": "14c6f3d21b60bd11b03997a306c367337fa7fd84e915b4ed03f845b10f128d86",
           "pngSha256": "99f768e6a9a640d2c3b519ec18b60a2d7b35c3f81ffd17eccaefddeb63a29dcd"
@@ -7428,7 +7501,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-flow-04.jpg",
-      "sha256": "075d2ef7025b8b155c4a8d87642f015262ea2d2e8e7e72297fd6e06fd9a1c6bc"
+      "sha256": "e08e4ac66963f448ba593314049680538abd3b43a80617ff6c24c951188e7bab"
     },
     "390x844/case-food-flow-04/reduced": {
       "ok": true,
@@ -7477,8 +7550,8 @@
           ]
         ]
       },
-      "htmlSha256": "da5ee2e1fcea4940de216375eb5fe998b6e5a1400fae0a2de78f78df0a030900",
-      "pngSha256": "aa04a683e6357c8667a427efe1a43b0a4365792af688936ce9fcd4fba3d80561",
+      "htmlSha256": "f91a59d85ff9fe2ec16cf8c92e5e03d67b5e94cab4900f99a6407271d8f9a258",
+      "pngSha256": "3065e1e073acc06ec25612f5172f3ef5ee96ac5e1190dc9b7ee4910867b3118f",
       "port": {
         "equal": {
           "html": true,
@@ -7514,9 +7587,9 @@
           "differing": 227,
           "max": 17
         },
-        "htmlSha256": "836a2341066c2a541f234ce5ec11b147523912c40cc9d1e565317d7f0cc497f3",
-        "pngSha256": "99f768e6a9a640d2c3b519ec18b60a2d7b35c3f81ffd17eccaefddeb63a29dcd",
-        "departs": false,
+        "htmlSha256": "2ef53e2ececf14b012fae8cdb9c4c31ce41726e9f8091218f2d73b98ca8eb44e",
+        "pngSha256": "242f11d1f408031db7e6c25767143937edc8a442b0717e6fb381faf684cf50c0",
+        "departs": true,
         "frozen": {
           "htmlSha256": "836a2341066c2a541f234ce5ec11b147523912c40cc9d1e565317d7f0cc497f3",
           "pngSha256": "99f768e6a9a640d2c3b519ec18b60a2d7b35c3f81ffd17eccaefddeb63a29dcd"
@@ -7581,8 +7654,8 @@
           ]
         ]
       },
-      "htmlSha256": "0b6276cffb3d4afbf355175d24fb390ecae68c2482bc9f881fd6f85e23da0bde",
-      "pngSha256": "60fb88a805619330a24174084df52662c70d569a78c6120a841aec99e0c4be6d",
+      "htmlSha256": "569fa993de40b68b049247cd8a60bfc518421baa7c6d47df2706daf527b3e123",
+      "pngSha256": "ab0e6c67db022bcbfe7de562fa54424c3f9c280ce600d8da131a2d7288d5c103",
       "port": {
         "equal": {
           "html": true,
@@ -7597,9 +7670,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "658c373fe4bca79a14f7e2a741c4806c14405744997a39e15e3e00de2ef7efbb",
-        "pngSha256": "60fb88a805619330a24174084df52662c70d569a78c6120a841aec99e0c4be6d",
-        "departs": false,
+        "htmlSha256": "ccb4d96f993486d25f8b4b25d9fe4883e9ab59c2fe29faa2353c37daacd61adc",
+        "pngSha256": "ab0e6c67db022bcbfe7de562fa54424c3f9c280ce600d8da131a2d7288d5c103",
+        "departs": true,
         "frozen": {
           "htmlSha256": "658c373fe4bca79a14f7e2a741c4806c14405744997a39e15e3e00de2ef7efbb",
           "pngSha256": "60fb88a805619330a24174084df52662c70d569a78c6120a841aec99e0c4be6d"
@@ -7617,7 +7690,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-flow-09.jpg",
-      "sha256": "ce830f411b87171768b589c785beae81e0e86a6398dde5ab3f277e79fb569d27"
+      "sha256": "174ed19deca82af994e898e70e1ff4f20cd30f0231be47cb9ec87bf27c88acdb"
     },
     "390x844/case-food-flow-09/reduced": {
       "ok": true,
@@ -7666,8 +7739,8 @@
           ]
         ]
       },
-      "htmlSha256": "2bf67ff744ec6f182e190b08e174051dff1bff7e59aed8f90f28c07c823e01c3",
-      "pngSha256": "60fb88a805619330a24174084df52662c70d569a78c6120a841aec99e0c4be6d",
+      "htmlSha256": "57a1db6824451060b055cccb2fba00f77d79094d2f46687147784cf731bf7d1c",
+      "pngSha256": "ab0e6c67db022bcbfe7de562fa54424c3f9c280ce600d8da131a2d7288d5c103",
       "port": {
         "equal": {
           "html": true,
@@ -7682,9 +7755,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "c7ac43976a177b44a58c478e9db8421caecef45ce485544bf12f8b4bfef8c8a4",
-        "pngSha256": "60fb88a805619330a24174084df52662c70d569a78c6120a841aec99e0c4be6d",
-        "departs": false,
+        "htmlSha256": "d29cf272e0268ccd519c9bddd9aed63deb75f8cb67a32fcec3a3a6d4143bb964",
+        "pngSha256": "ab0e6c67db022bcbfe7de562fa54424c3f9c280ce600d8da131a2d7288d5c103",
+        "departs": true,
         "frozen": {
           "htmlSha256": "c7ac43976a177b44a58c478e9db8421caecef45ce485544bf12f8b4bfef8c8a4",
           "pngSha256": "60fb88a805619330a24174084df52662c70d569a78c6120a841aec99e0c4be6d"
@@ -7749,8 +7822,8 @@
           ]
         ]
       },
-      "htmlSha256": "9c071fd5d851ffeb4ba638120d3293fdb271764507398ce8eb3dae209cdabf1e",
-      "pngSha256": "1ee3bdcb5afe2a10b8b3dedbbaa991bd2fa02473de5558a241dda44daed922fe",
+      "htmlSha256": "9b059baa48c8b92f52999a3fa505b230c8db2a7cc499eea195e38bb147ed13e9",
+      "pngSha256": "4d3318822a4942fba6a8d3529369e181f7919e4782d8160b6d558b2afc009cec",
       "port": {
         "equal": {
           "html": true,
@@ -7774,8 +7847,8 @@
           ]
         ],
         "changed": 3321,
-        "htmlSha256": "b921035ede96fa9ce4143168a36548b3d0a746ea7ca75e6f18de74861e118ed5",
-        "pngSha256": "595525a2d3677b69a104e394e0841df34c2a311cf1346a7e762f55d0b22140af",
+        "htmlSha256": "e4fe26f3c1f592c68e4a2009f1e50e61d3bda2eb29ef2083244dc4d53d7878ad",
+        "pngSha256": "d67a8038b2cb2a1a9dc3e85c92c2a73d8005dfd89643f4111f8964056cd95ca7",
         "departs": true,
         "frozen": {
           "htmlSha256": "8970acdc250136d1732b3216cc1b07727a9da1f52a08e0b66731c8c6546011ec",
@@ -7794,7 +7867,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-states-14.jpg",
-      "sha256": "b470497d35abb1fcf7d45c3d87989e6bd307671a4dac86f6b6baf1c325bb5ec5"
+      "sha256": "f61472a5ebea45bbd1ca52460fd9dde36a56f9029867c224c40821f56aeb5599"
     },
     "390x844/case-food-states-14/reduced": {
       "ok": true,
@@ -7843,8 +7916,8 @@
           ]
         ]
       },
-      "htmlSha256": "e8c4df155cd6bb3f7969b2a60d5f9833d7f38a2933a4acaf9e80737d6641dfa1",
-      "pngSha256": "1ee3bdcb5afe2a10b8b3dedbbaa991bd2fa02473de5558a241dda44daed922fe",
+      "htmlSha256": "435d36a8c9c81d71a96da80ab98cf994fdca4272780be1b38c8138955673a28d",
+      "pngSha256": "4d3318822a4942fba6a8d3529369e181f7919e4782d8160b6d558b2afc009cec",
       "port": {
         "equal": {
           "html": true,
@@ -7868,8 +7941,8 @@
           ]
         ],
         "changed": 3321,
-        "htmlSha256": "77e24f21b72185c5261b0bb7e70595b5aa3d516873d3cd270307584b2c8c28f5",
-        "pngSha256": "595525a2d3677b69a104e394e0841df34c2a311cf1346a7e762f55d0b22140af",
+        "htmlSha256": "7165f020c8af52c3fae4d61a74b122b5351ab2ef95fc7754d71a9b5f21dd98dd",
+        "pngSha256": "d67a8038b2cb2a1a9dc3e85c92c2a73d8005dfd89643f4111f8964056cd95ca7",
         "departs": true,
         "frozen": {
           "htmlSha256": "1852a52c8eb35bd46c80f46b3196e38f1604d5da8df4c361ae0990db4c7e018c",
@@ -7935,8 +8008,8 @@
           ]
         ]
       },
-      "htmlSha256": "3ebff86500342d7026ba84480d98f1301f1c682d6319d2a5f75eb2cba54489de",
-      "pngSha256": "1331adc512cce38b422ff0c491df4891758f5bf9caf1891560e7505752688cf9",
+      "htmlSha256": "3ca0d0241f655987ee8f0833b0f7eb6e1d6fed0ef5552e6c25ae7b78e08cb0a6",
+      "pngSha256": "37b6cb34b2e32e24705487d65a7f3495d035250c9176056a5ae1923c5436aecd",
       "port": {
         "equal": {
           "html": true,
@@ -7972,9 +8045,9 @@
           "differing": 138,
           "max": 11
         },
-        "htmlSha256": "56bdbafe6572ce44edb501f08b6e55b276650dc9efeb535ce094bb6884997f97",
-        "pngSha256": "ab53f3b8c90da22d3cea856ae1a4dd076bdb795386ef2992022e0f063dcf0ebb",
-        "departs": false,
+        "htmlSha256": "bd254359235e77b31356c1f6d639eaaa2c1e55f36a46511246cf1d53337e7679",
+        "pngSha256": "276036683c9a35608c51b5c2af5416e72713eca2ed6c001cb97b1ac72b7f1f9e",
+        "departs": true,
         "frozen": {
           "htmlSha256": "56bdbafe6572ce44edb501f08b6e55b276650dc9efeb535ce094bb6884997f97",
           "pngSha256": "ab53f3b8c90da22d3cea856ae1a4dd076bdb795386ef2992022e0f063dcf0ebb"
@@ -7992,7 +8065,7 @@
       ],
       "problems": [],
       "file": "design/phone-ui/components/food/review/390x844-case-food-states-08.jpg",
-      "sha256": "c1a22f797deec682c23cea9638972375f4fd4813be6cf4364074740601d8e9fc"
+      "sha256": "340cdfffc63c1086001c5344bfd50136cf32ce1049b56d1981c4615b8753a626"
     },
     "390x844/case-food-states-08/reduced": {
       "ok": true,
@@ -8041,8 +8114,8 @@
           ]
         ]
       },
-      "htmlSha256": "bd60b59899e3a406c6ce5eaf4edb5f374147e1379e79c5b01a77d98a231b4403",
-      "pngSha256": "1331adc512cce38b422ff0c491df4891758f5bf9caf1891560e7505752688cf9",
+      "htmlSha256": "3b98f9e958dadf59496b1475032b2aa19677ad99563c113e2b3df4c81adfa42f",
+      "pngSha256": "37b6cb34b2e32e24705487d65a7f3495d035250c9176056a5ae1923c5436aecd",
       "port": {
         "equal": {
           "html": true,
@@ -8078,9 +8151,9 @@
           "differing": 138,
           "max": 11
         },
-        "htmlSha256": "2a75ca3146d3ad5ff320a535a9a28a6d559f2a09f6a2c44738888b8812c6fad7",
-        "pngSha256": "ab53f3b8c90da22d3cea856ae1a4dd076bdb795386ef2992022e0f063dcf0ebb",
-        "departs": false,
+        "htmlSha256": "25c76d7ce5554e00151438b1f57f30685904b579269adab22b523558b1bf5f71",
+        "pngSha256": "276036683c9a35608c51b5c2af5416e72713eca2ed6c001cb97b1ac72b7f1f9e",
+        "departs": true,
         "frozen": {
           "htmlSha256": "2a75ca3146d3ad5ff320a535a9a28a6d559f2a09f6a2c44738888b8812c6fad7",
           "pngSha256": "ab53f3b8c90da22d3cea856ae1a4dd076bdb795386ef2992022e0f063dcf0ebb"
@@ -15055,8 +15128,8 @@
           ]
         ]
       },
-      "htmlSha256": "26cb6dc4795ab32289e3c488b0b6c00e521655070bbce1408391715e337cb331",
-      "pngSha256": "280ec1d4685cc19eb333bf7cd9e83b7a316e6063525a15d38858941488b951f5",
+      "htmlSha256": "396a55f5721779b9195345d2f61e64c94b0cd765a790e4f5b66be399e729411f",
+      "pngSha256": "37e1f153164e2bcb3ee7ef6dcad105c87eda02efb91a2458c79f066e048cd413",
       "port": {
         "equal": {
           "html": true,
@@ -15071,9 +15144,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "0f21cbc2961cc22262914147f8a60588beb9bc9e80f6c42408bec8a4d5d87826",
-        "pngSha256": "280ec1d4685cc19eb333bf7cd9e83b7a316e6063525a15d38858941488b951f5",
-        "departs": false,
+        "htmlSha256": "a0f40c8f4a0b1dfaebe5ba57410010f690cf6a7a33bc9e695f4a579c948688ee",
+        "pngSha256": "37e1f153164e2bcb3ee7ef6dcad105c87eda02efb91a2458c79f066e048cd413",
+        "departs": true,
         "frozen": {
           "htmlSha256": "0f21cbc2961cc22262914147f8a60588beb9bc9e80f6c42408bec8a4d5d87826",
           "pngSha256": "280ec1d4685cc19eb333bf7cd9e83b7a316e6063525a15d38858941488b951f5"
@@ -15138,8 +15211,8 @@
           ]
         ]
       },
-      "htmlSha256": "203b47ec6387e6c0b7e1f0c44624195e5a4ba7878f0ab5e0249981386b512286",
-      "pngSha256": "280ec1d4685cc19eb333bf7cd9e83b7a316e6063525a15d38858941488b951f5",
+      "htmlSha256": "899f6a9797b28118e344fbf39fd0c9ce81944a152a9baa6e5ed4001156b4f375",
+      "pngSha256": "37e1f153164e2bcb3ee7ef6dcad105c87eda02efb91a2458c79f066e048cd413",
       "port": {
         "equal": {
           "html": true,
@@ -15154,9 +15227,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "390f6b97abcd96849edc99de6d20aa940781cb22a1455a72e631416b5a71a865",
-        "pngSha256": "280ec1d4685cc19eb333bf7cd9e83b7a316e6063525a15d38858941488b951f5",
-        "departs": false,
+        "htmlSha256": "d5aff77b1b3d40bb0a27a537e4ab872369a9ef0875dac812d7b2e174e671bc8c",
+        "pngSha256": "37e1f153164e2bcb3ee7ef6dcad105c87eda02efb91a2458c79f066e048cd413",
+        "departs": true,
         "frozen": {
           "htmlSha256": "390f6b97abcd96849edc99de6d20aa940781cb22a1455a72e631416b5a71a865",
           "pngSha256": "280ec1d4685cc19eb333bf7cd9e83b7a316e6063525a15d38858941488b951f5"
@@ -15221,8 +15294,8 @@
           ]
         ]
       },
-      "htmlSha256": "4c180f83b9a5cb8d52bed8e813acaec2f34bd79aabbd51478cab4e2e3665f70a",
-      "pngSha256": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56",
+      "htmlSha256": "4d3415a95892c7b33ecac892a59e4b36419e47672db636bfade25fe089ee11c5",
+      "pngSha256": "192619788d5a5c60e19c1de00cfd9ee09804c258aabf660fe3903cfe66db057b",
       "port": {
         "equal": {
           "html": true,
@@ -15239,9 +15312,9 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "2055e77a7b4f67151069f0c16d2c5c4b048368952c795cbde65bbdc11208806a",
-        "pngSha256": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56",
-        "departs": false,
+        "htmlSha256": "7d72b9a983a05ef73b5ab70d615c712ec5feb85c3136d26293a5fb4d0dab0561",
+        "pngSha256": "192619788d5a5c60e19c1de00cfd9ee09804c258aabf660fe3903cfe66db057b",
+        "departs": true,
         "frozen": {
           "htmlSha256": "2055e77a7b4f67151069f0c16d2c5c4b048368952c795cbde65bbdc11208806a",
           "pngSha256": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56"
@@ -15306,8 +15379,8 @@
           ]
         ]
       },
-      "htmlSha256": "b533dd41beb0ab67d28fba6dc6d2d3ba7959424424058e29fd8cff77f75eb5f1",
-      "pngSha256": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56",
+      "htmlSha256": "00ea7da6fef53b7125fd917a6d676d066d49878419406e9e1768c8ede0fdb522",
+      "pngSha256": "192619788d5a5c60e19c1de00cfd9ee09804c258aabf660fe3903cfe66db057b",
       "port": {
         "equal": {
           "html": true,
@@ -15324,9 +15397,9 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "9dedce77c4f4be95758d77ec4d9a4bb527b6c92516bbd9d9c62bafbb8474f9fd",
-        "pngSha256": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56",
-        "departs": false,
+        "htmlSha256": "e55c948f60ae6367348e471d4ba4e82b8c17d9de1182dd8c3e53ad8f2a7ad3d2",
+        "pngSha256": "192619788d5a5c60e19c1de00cfd9ee09804c258aabf660fe3903cfe66db057b",
+        "departs": true,
         "frozen": {
           "htmlSha256": "9dedce77c4f4be95758d77ec4d9a4bb527b6c92516bbd9d9c62bafbb8474f9fd",
           "pngSha256": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56"
@@ -15391,8 +15464,8 @@
           ]
         ]
       },
-      "htmlSha256": "3f3a60f4b64f5295f080e08b7defa46116108b20b2fe2646bf2e1d79f0d104ca",
-      "pngSha256": "10597f60c88901941119b464d9b3905fa336b9fae41bf9d9aaa57b252d066209",
+      "htmlSha256": "e7c2727635bb7a32b752ffd217fcbe8b27896f7a559236ed041e73367856d880",
+      "pngSha256": "aa3c7d7b736da94777bb89888b86417ee1e4586222ac2d6f54ddf919bed1b6c4",
       "port": {
         "equal": {
           "html": true,
@@ -15407,9 +15480,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "86ca95ecdcf7b068a024ce8c05621afabfffa9e691e582d5b7b2b150c3e998ff",
-        "pngSha256": "10597f60c88901941119b464d9b3905fa336b9fae41bf9d9aaa57b252d066209",
-        "departs": false,
+        "htmlSha256": "ca3f0f210c9d5db89748a4a4fc84b65256ca8ca1cb788f00cba22acd88e0f901",
+        "pngSha256": "aa3c7d7b736da94777bb89888b86417ee1e4586222ac2d6f54ddf919bed1b6c4",
+        "departs": true,
         "frozen": {
           "htmlSha256": "86ca95ecdcf7b068a024ce8c05621afabfffa9e691e582d5b7b2b150c3e998ff",
           "pngSha256": "10597f60c88901941119b464d9b3905fa336b9fae41bf9d9aaa57b252d066209"
@@ -15474,8 +15547,8 @@
           ]
         ]
       },
-      "htmlSha256": "22800fe4e756d08cfdf9e03d1c848a98fb621306c677daab42f5cd503d9dccc8",
-      "pngSha256": "10597f60c88901941119b464d9b3905fa336b9fae41bf9d9aaa57b252d066209",
+      "htmlSha256": "c3305ffb6fb0262381b91baa1f79c58432770f43ab5010471e5cbee4b1096740",
+      "pngSha256": "aa3c7d7b736da94777bb89888b86417ee1e4586222ac2d6f54ddf919bed1b6c4",
       "port": {
         "equal": {
           "html": true,
@@ -15490,9 +15563,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "8af3c8e8f1adac5e061a2038453711b14433430a372abda36eddeb8a95202c51",
-        "pngSha256": "10597f60c88901941119b464d9b3905fa336b9fae41bf9d9aaa57b252d066209",
-        "departs": false,
+        "htmlSha256": "2a7545e4c291f18c68110285916c673c7fc46572421848c905440f147bd80df4",
+        "pngSha256": "aa3c7d7b736da94777bb89888b86417ee1e4586222ac2d6f54ddf919bed1b6c4",
+        "departs": true,
         "frozen": {
           "htmlSha256": "8af3c8e8f1adac5e061a2038453711b14433430a372abda36eddeb8a95202c51",
           "pngSha256": "10597f60c88901941119b464d9b3905fa336b9fae41bf9d9aaa57b252d066209"
@@ -15557,8 +15630,8 @@
           ]
         ]
       },
-      "htmlSha256": "b3463c795723cd221acb76a3da591293b7d8e98d36fad4830b6b46582d41a87f",
-      "pngSha256": "777b920c94135ffc4009ef047e8509afd13d8faa5c9a7027c6a67bda6fc06716",
+      "htmlSha256": "692c3ba61b2d0f839bd9fd614db8962e7844c370de00b97bf4ff1175605a4ec1",
+      "pngSha256": "32c15f9229bf0d566b53f2f65665acca16d3b4db482c36bd3ff9418fa877c560",
       "port": {
         "equal": {
           "html": true,
@@ -15594,9 +15667,9 @@
           "differing": 227,
           "max": 17
         },
-        "htmlSha256": "14c6f3d21b60bd11b03997a306c367337fa7fd84e915b4ed03f845b10f128d86",
-        "pngSha256": "ef58268684b63661859460b673ffd352df80f7bc63d7add47e080ecf56d2ea0b",
-        "departs": false,
+        "htmlSha256": "498f510b16f27d3a9427f61e0ec649bb49f7a5e4d2700e67114e5496ffec773e",
+        "pngSha256": "787d96d8895b293ec7aeed691951d4ea9995e090e7bb26324fa56268dcfac0e5",
+        "departs": true,
         "frozen": {
           "htmlSha256": "14c6f3d21b60bd11b03997a306c367337fa7fd84e915b4ed03f845b10f128d86",
           "pngSha256": "ef58268684b63661859460b673ffd352df80f7bc63d7add47e080ecf56d2ea0b"
@@ -15661,8 +15734,8 @@
           ]
         ]
       },
-      "htmlSha256": "da5ee2e1fcea4940de216375eb5fe998b6e5a1400fae0a2de78f78df0a030900",
-      "pngSha256": "777b920c94135ffc4009ef047e8509afd13d8faa5c9a7027c6a67bda6fc06716",
+      "htmlSha256": "f91a59d85ff9fe2ec16cf8c92e5e03d67b5e94cab4900f99a6407271d8f9a258",
+      "pngSha256": "32c15f9229bf0d566b53f2f65665acca16d3b4db482c36bd3ff9418fa877c560",
       "port": {
         "equal": {
           "html": true,
@@ -15698,9 +15771,9 @@
           "differing": 227,
           "max": 17
         },
-        "htmlSha256": "836a2341066c2a541f234ce5ec11b147523912c40cc9d1e565317d7f0cc497f3",
-        "pngSha256": "ef58268684b63661859460b673ffd352df80f7bc63d7add47e080ecf56d2ea0b",
-        "departs": false,
+        "htmlSha256": "2ef53e2ececf14b012fae8cdb9c4c31ce41726e9f8091218f2d73b98ca8eb44e",
+        "pngSha256": "787d96d8895b293ec7aeed691951d4ea9995e090e7bb26324fa56268dcfac0e5",
+        "departs": true,
         "frozen": {
           "htmlSha256": "836a2341066c2a541f234ce5ec11b147523912c40cc9d1e565317d7f0cc497f3",
           "pngSha256": "ef58268684b63661859460b673ffd352df80f7bc63d7add47e080ecf56d2ea0b"
@@ -15765,8 +15838,8 @@
           ]
         ]
       },
-      "htmlSha256": "0b6276cffb3d4afbf355175d24fb390ecae68c2482bc9f881fd6f85e23da0bde",
-      "pngSha256": "39227772cce41dc81d786600d134504d7eb58786184f97b1c7a683cb4d5d9087",
+      "htmlSha256": "569fa993de40b68b049247cd8a60bfc518421baa7c6d47df2706daf527b3e123",
+      "pngSha256": "e7082359798ba71e59d70dda6c8a0c7d59499c546ea4d534c551e97639c85bf4",
       "port": {
         "equal": {
           "html": true,
@@ -15781,9 +15854,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "658c373fe4bca79a14f7e2a741c4806c14405744997a39e15e3e00de2ef7efbb",
-        "pngSha256": "39227772cce41dc81d786600d134504d7eb58786184f97b1c7a683cb4d5d9087",
-        "departs": false,
+        "htmlSha256": "ccb4d96f993486d25f8b4b25d9fe4883e9ab59c2fe29faa2353c37daacd61adc",
+        "pngSha256": "e7082359798ba71e59d70dda6c8a0c7d59499c546ea4d534c551e97639c85bf4",
+        "departs": true,
         "frozen": {
           "htmlSha256": "658c373fe4bca79a14f7e2a741c4806c14405744997a39e15e3e00de2ef7efbb",
           "pngSha256": "39227772cce41dc81d786600d134504d7eb58786184f97b1c7a683cb4d5d9087"
@@ -15848,8 +15921,8 @@
           ]
         ]
       },
-      "htmlSha256": "2bf67ff744ec6f182e190b08e174051dff1bff7e59aed8f90f28c07c823e01c3",
-      "pngSha256": "39227772cce41dc81d786600d134504d7eb58786184f97b1c7a683cb4d5d9087",
+      "htmlSha256": "57a1db6824451060b055cccb2fba00f77d79094d2f46687147784cf731bf7d1c",
+      "pngSha256": "e7082359798ba71e59d70dda6c8a0c7d59499c546ea4d534c551e97639c85bf4",
       "port": {
         "equal": {
           "html": true,
@@ -15864,9 +15937,9 @@
         "corrections": [],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "c7ac43976a177b44a58c478e9db8421caecef45ce485544bf12f8b4bfef8c8a4",
-        "pngSha256": "39227772cce41dc81d786600d134504d7eb58786184f97b1c7a683cb4d5d9087",
-        "departs": false,
+        "htmlSha256": "d29cf272e0268ccd519c9bddd9aed63deb75f8cb67a32fcec3a3a6d4143bb964",
+        "pngSha256": "e7082359798ba71e59d70dda6c8a0c7d59499c546ea4d534c551e97639c85bf4",
+        "departs": true,
         "frozen": {
           "htmlSha256": "c7ac43976a177b44a58c478e9db8421caecef45ce485544bf12f8b4bfef8c8a4",
           "pngSha256": "39227772cce41dc81d786600d134504d7eb58786184f97b1c7a683cb4d5d9087"
@@ -15931,8 +16004,8 @@
           ]
         ]
       },
-      "htmlSha256": "9c071fd5d851ffeb4ba638120d3293fdb271764507398ce8eb3dae209cdabf1e",
-      "pngSha256": "29fa7f681013699acda7a598653016b72bca315278c6a866c5ba91105eb8f893",
+      "htmlSha256": "9b059baa48c8b92f52999a3fa505b230c8db2a7cc499eea195e38bb147ed13e9",
+      "pngSha256": "3ab8ef4a190dbdfc4e16ff5a5db8481ae2ddc380173cc3f4dcfdd9e9cdc8e775",
       "port": {
         "equal": {
           "html": true,
@@ -15956,8 +16029,8 @@
           ]
         ],
         "changed": 3350,
-        "htmlSha256": "b921035ede96fa9ce4143168a36548b3d0a746ea7ca75e6f18de74861e118ed5",
-        "pngSha256": "1011493876109241786bae4c7d134eda109aaf393119d5ac777c1aee26ea6637",
+        "htmlSha256": "e4fe26f3c1f592c68e4a2009f1e50e61d3bda2eb29ef2083244dc4d53d7878ad",
+        "pngSha256": "9628072057fbd76ada0f06fbe327ce862f2c9856f4e4b2e982146a3a0d593a31",
         "departs": true,
         "frozen": {
           "htmlSha256": "8970acdc250136d1732b3216cc1b07727a9da1f52a08e0b66731c8c6546011ec",
@@ -16023,8 +16096,8 @@
           ]
         ]
       },
-      "htmlSha256": "e8c4df155cd6bb3f7969b2a60d5f9833d7f38a2933a4acaf9e80737d6641dfa1",
-      "pngSha256": "29fa7f681013699acda7a598653016b72bca315278c6a866c5ba91105eb8f893",
+      "htmlSha256": "435d36a8c9c81d71a96da80ab98cf994fdca4272780be1b38c8138955673a28d",
+      "pngSha256": "3ab8ef4a190dbdfc4e16ff5a5db8481ae2ddc380173cc3f4dcfdd9e9cdc8e775",
       "port": {
         "equal": {
           "html": true,
@@ -16048,8 +16121,8 @@
           ]
         ],
         "changed": 3350,
-        "htmlSha256": "77e24f21b72185c5261b0bb7e70595b5aa3d516873d3cd270307584b2c8c28f5",
-        "pngSha256": "1011493876109241786bae4c7d134eda109aaf393119d5ac777c1aee26ea6637",
+        "htmlSha256": "7165f020c8af52c3fae4d61a74b122b5351ab2ef95fc7754d71a9b5f21dd98dd",
+        "pngSha256": "9628072057fbd76ada0f06fbe327ce862f2c9856f4e4b2e982146a3a0d593a31",
         "departs": true,
         "frozen": {
           "htmlSha256": "1852a52c8eb35bd46c80f46b3196e38f1604d5da8df4c361ae0990db4c7e018c",
@@ -16115,8 +16188,8 @@
           ]
         ]
       },
-      "htmlSha256": "3ebff86500342d7026ba84480d98f1301f1c682d6319d2a5f75eb2cba54489de",
-      "pngSha256": "101c706f4582de3e78df4adb418751fa78a96b8eb41f5efa060855af79ebc811",
+      "htmlSha256": "3ca0d0241f655987ee8f0833b0f7eb6e1d6fed0ef5552e6c25ae7b78e08cb0a6",
+      "pngSha256": "e1c976c0c7508b158a84346b8a463d686baec71b0ec2803e366142617165add0",
       "port": {
         "equal": {
           "html": true,
@@ -16152,9 +16225,9 @@
           "differing": 138,
           "max": 11
         },
-        "htmlSha256": "56bdbafe6572ce44edb501f08b6e55b276650dc9efeb535ce094bb6884997f97",
-        "pngSha256": "f4e8e879c1d8e0ac92a3d6ab7fa5404ed725c9090b174571523a8b1c152143a0",
-        "departs": false,
+        "htmlSha256": "bd254359235e77b31356c1f6d639eaaa2c1e55f36a46511246cf1d53337e7679",
+        "pngSha256": "9e52d99bd49bda263d6f8412d88fb562a0bb97172c806fda1f794b0227166bb7",
+        "departs": true,
         "frozen": {
           "htmlSha256": "56bdbafe6572ce44edb501f08b6e55b276650dc9efeb535ce094bb6884997f97",
           "pngSha256": "f4e8e879c1d8e0ac92a3d6ab7fa5404ed725c9090b174571523a8b1c152143a0"
@@ -16219,8 +16292,8 @@
           ]
         ]
       },
-      "htmlSha256": "bd60b59899e3a406c6ce5eaf4edb5f374147e1379e79c5b01a77d98a231b4403",
-      "pngSha256": "101c706f4582de3e78df4adb418751fa78a96b8eb41f5efa060855af79ebc811",
+      "htmlSha256": "3b98f9e958dadf59496b1475032b2aa19677ad99563c113e2b3df4c81adfa42f",
+      "pngSha256": "e1c976c0c7508b158a84346b8a463d686baec71b0ec2803e366142617165add0",
       "port": {
         "equal": {
           "html": true,
@@ -16256,9 +16329,9 @@
           "differing": 138,
           "max": 11
         },
-        "htmlSha256": "2a75ca3146d3ad5ff320a535a9a28a6d559f2a09f6a2c44738888b8812c6fad7",
-        "pngSha256": "f4e8e879c1d8e0ac92a3d6ab7fa5404ed725c9090b174571523a8b1c152143a0",
-        "departs": false,
+        "htmlSha256": "25c76d7ce5554e00151438b1f57f30685904b579269adab22b523558b1bf5f71",
+        "pngSha256": "9e52d99bd49bda263d6f8412d88fb562a0bb97172c806fda1f794b0227166bb7",
+        "departs": true,
         "frozen": {
           "htmlSha256": "2a75ca3146d3ad5ff320a535a9a28a6d559f2a09f6a2c44738888b8812c6fad7",
           "pngSha256": "f4e8e879c1d8e0ac92a3d6ab7fa5404ed725c9090b174571523a8b1c152143a0"
@@ -17201,7 +17274,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-panel-03.jpg",
-          "sha256": "51382905bbacfe98b55bea661228b38289826c87f4269eb152ab7ee8537f2619"
+          "sha256": "c50c63de0056b0e0693945373720e0c4114f052b9d994c98a481b1b244a0fc07"
         }
       },
       "390x844/food-panel-04": {
@@ -17371,7 +17444,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-panel-04.jpg",
-          "sha256": "1b991df226de03bed1480d197ee4fb6ae8a5668bf27362191bbbee90ccb44270"
+          "sha256": "c3363a017859875fe5884a9199c01e876935906502aae9a062068ac1243d88d2"
         }
       },
       "390x844/food-winch-03": {
@@ -17561,7 +17634,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-winch-03.jpg",
-          "sha256": "6b23b5936f88e11398083a3badcdbafadb8481130458759e474e6f0a6d79a2b5"
+          "sha256": "656213687470fd48af758643cfd11f11439a8e3ae1d30b1fa7c2818a690a7cf5"
         }
       },
       "390x844/food-winch-12": {
@@ -17730,7 +17803,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-winch-12.jpg",
-          "sha256": "68fc7482c376a42d1d6f3b908b3dd179ed0a9a17f84dc4628d51abc65e30bf12"
+          "sha256": "f4b1727b8062c1c24df8a784671e661a66ff5f29a19b7f2fffb479277c3c7769"
         }
       },
       "390x844/food-panel-18": {
@@ -17915,7 +17988,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-390x844-food-panel-18.jpg",
-          "sha256": "a18761f11917ce267f8278b9adc239c9b2cfcbdc99bc26e0d4acb18428860fa1"
+          "sha256": "e3ea1dc5dd484f2ee1da59596d2e5d183ad86ecfe9b68408feb6822068a83724"
         }
       },
       "430x932/food-panel-03": {
@@ -18089,7 +18162,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-panel-03.jpg",
-          "sha256": "71e9da754cae5ad8ad0b167e2370224148ecbe2d49be9b987cc6ef9cb21f1347"
+          "sha256": "c9a6fc39006e1cbc7ca3ab19925f7550969584d0a36875bc6fb0bdfc9bb12ee5"
         }
       },
       "430x932/food-panel-04": {
@@ -18259,7 +18332,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-panel-04.jpg",
-          "sha256": "1e8af8ddf44b64c40e9aec6767f13f92d9e8d46b241ff8d1e1dc2f210ff06eaf"
+          "sha256": "533e1b205f57974b64d745583856f0b0fd1a4b1f7f19cd59dc3c2a7a6e126090"
         }
       },
       "430x932/food-winch-03": {
@@ -18449,7 +18522,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-winch-03.jpg",
-          "sha256": "56ef42ba634f98ade28cc31524e16286be9ded5c3b05bb686a8c2ff8784dbd4e"
+          "sha256": "b11f5b11c17eb510af51d4bc763f5d31f380119d2f926f24a76e611552edf75f"
         }
       },
       "430x932/food-winch-12": {
@@ -18618,7 +18691,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-winch-12.jpg",
-          "sha256": "47d6be3bc842858685aac965df49f9925e3f5e8743c8f01538afd1742f8cb83a"
+          "sha256": "d72a8deea8d4fa9b0aead7631978d81cf0b9bcd9656cb32293cffa844e212d3e"
         }
       },
       "430x932/food-panel-18": {
@@ -18803,7 +18876,7 @@
         "problems": [],
         "sideBySide": {
           "file": "design/phone-ui/components/food/review/compare-430x932-food-panel-18.jpg",
-          "sha256": "e7a375c6a7fa64071bab3affe0a06b929e7c95935c17726d02cc7d812b9cc819"
+          "sha256": "bee9f8da42e68f207c920ecc6e84e9cff69aa7a3f02867230e8814c2158515a1"
         }
       }
     },
@@ -20301,7 +20374,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-1-390x844-food-panel-04.jpg",
-        "sha256": "147a52ec9602265b9d289d234df8a5d91252d0e35beeb778654bea1eec80be7c",
+        "sha256": "156a1f7f5db25ec69a73e41608317037222018fe7202a03aa63f888415dde9be",
         "before": {
           "portraits": [
             "36 × 36",
@@ -20324,7 +20397,7 @@
         "size": "430x932",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-1-430x932-food-panel-04.jpg",
-        "sha256": "773b4190443364e0f6ed64c06fb56f90dfccac5de3efc57cf12fb9fed8689027",
+        "sha256": "59a5f3e4fae945c07046fd970504e714dcfb4390f78b9d92fbf1890410c6831a",
         "before": {
           "portraits": [
             "36 × 36",
@@ -20347,7 +20420,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-2-390x844-food-winch-12.jpg",
-        "sha256": "529b3961983c68856859b79106d26d0c2c6af8f66fbd1d7e579f09f58863ce98",
+        "sha256": "8295a074dce61f73f86b575e2fc87c3cb70b8fadd9c9546aeb93d78f1627fd43",
         "before": {
           "dock": [
             16,
@@ -20386,7 +20459,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-3-390x844-food-panel-04-text150.jpg",
-        "sha256": "282e3e069c517588cdcb073537b6e9786f0d7b3ce290ff26961e93ef5ec5a428",
+        "sha256": "7b25e0dfacead2fa2fb037ab5064fb523bce3d7c5bd7265d9b804cd92a3f0e8e",
         "before": {
           "rowHeight": 70.17,
           "pieces": [
@@ -20421,7 +20494,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-3-390x844-food-winch-03-text150.jpg",
-        "sha256": "5b68f7d5ad1f30627ba72ccd250dff10c2e9fe6917b1943386cc7ae51ee04a6a",
+        "sha256": "4774c98e5370031b4aec2dcec246e99e9b87ac9c802347fa12a0da64765e72a9",
         "before": {
           "rowHeight": 46.78,
           "pieces": [
@@ -20456,7 +20529,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-4-390x844-case-food-panel-16-text150.jpg",
-        "sha256": "6a92fe194f33c9d1be6106bb8e868a1f281b0635663e723de77e13c607d893d0",
+        "sha256": "ac1b099ce6d9e56a70c15e73f95e5618865eca92d4285c28e933f17415b68020",
         "before": {
           "cardEndsAt": 440.71,
           "viewEndsAt": 391,
@@ -20479,7 +20552,7 @@
         "size": "430x932",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-4-430x932-case-food-panel-16-text150.jpg",
-        "sha256": "69c552b17249d3220329be14b9dab20353ff1e7cf18b617063bd474060fd58d5",
+        "sha256": "974f8f1cb0a4a5d5290c67e8aab3c456c3c4aa69b03c4555fea3b99fb3c4c78d",
         "before": {
           "cardEndsAt": 440.71,
           "viewEndsAt": 419,
@@ -20502,7 +20575,7 @@
         "size": "390x844",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-4-390x844-case-food-panel-16-text200.jpg",
-        "sha256": "23475b4c0a6bb5afb5e511524f20783a4579223d3aaf97d71fa401f778b3c28e",
+        "sha256": "d633656223275b4cd44b5a5ccaa5ffe9650718c7f5548332ccdee2a940172a27",
         "before": {
           "cardEndsAt": 622.28,
           "viewEndsAt": 415,
@@ -20525,7 +20598,7 @@
         "size": "430x932",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-4-430x932-case-food-panel-16-text200.jpg",
-        "sha256": "fedff1c9c46570bedfb4dd92352637adeeec8bc6474dc05e027ed3f65a69a642",
+        "sha256": "b158bc0d4d185aa98ef6d2d3aa092b471fcad44b865dd73868a835d3e74909e5",
         "before": {
           "cardEndsAt": 580.28,
           "viewEndsAt": 443,
@@ -20548,7 +20621,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-5-390x844-case-food-flow-04-text150.jpg",
-        "sha256": "4997a5c66a319aef7a9b9e5a1334159428157bef90c09091857cad17f6ca5435",
+        "sha256": "e1caaf32d599efe0b57c4a6d13f03e1164ed13b68e0d6fd13ce9c9d6c309e453",
         "before": {
           "cardEndsAt": 766.68,
           "passStartsAt": 730.81,
@@ -20573,7 +20646,7 @@
         "size": "390x844",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-5-390x844-case-food-flow-04-text200.jpg",
-        "sha256": "0040a6d60fcd0ac95c13b312c6ccd530c7e1b65db54c7fa1a1401244ee83e706",
+        "sha256": "e3be4392c5503584a465d45cbe384ede80dd4b7b34ae9096b4595d706dbd2041",
         "before": {
           "cardEndsAt": 831.99,
           "passStartsAt": 730.81,
@@ -20598,7 +20671,7 @@
         "size": "430x932",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-5-430x932-case-food-flow-04-text200.jpg",
-        "sha256": "ae40a5c96f591be23f585441f3a99da30296c8922b4131cc8ee35089df890147",
+        "sha256": "2a3ab60a49069bd45e64efdcc73dbfa12b52c75380b9356286d1b442c07d45dc",
         "before": {
           "cardEndsAt": 919.99,
           "passStartsAt": 818.81,
@@ -20623,7 +20696,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-flow-04.jpg",
-        "sha256": "6a6cc31a7688199c8f9e71fa6d184c47df21b850fde94eb9870e7e36e4f4a8a2",
+        "sha256": "c3e03bf060106d2295b141cd59a43ae9a29615da05f1c4561e842b2c71defc53",
         "before": {
           "stamp": [
             27.12,
@@ -20704,7 +20777,7 @@
         "size": "430x932",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-flow-04.jpg",
-        "sha256": "5bf10e7e67cf25d1c75d140484d23d7375bb0768f477e895a50060e1ec258777",
+        "sha256": "3692b756d8118c6c7d85b8f501517df6d1c4129e773da722fb66b3a2922cda06",
         "before": {
           "stamp": [
             27.12,
@@ -20785,7 +20858,7 @@
         "size": "390x844",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-flow-04-text150.jpg",
-        "sha256": "793dfdc5294beb39057033fc71bc44b6b765a96f2948980bedb828022ac400c9",
+        "sha256": "0bca13989d752d230b423f096580ddef88fc562488f718fce232c594b2ec4f34",
         "before": {
           "stamp": [
             26.92,
@@ -20866,7 +20939,7 @@
         "size": "430x932",
         "rootPx": 24,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-flow-04-text150.jpg",
-        "sha256": "20d89bbbc95b18920709f1ece69086d635dd50f0956cdc48aeb64206ef5d8911",
+        "sha256": "f89e1a856ee44648410fe7b82ab82da679807350f0b43dd5cb2131a18c1026f1",
         "before": {
           "stamp": [
             26.92,
@@ -20947,7 +21020,7 @@
         "size": "390x844",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-flow-04-text200.jpg",
-        "sha256": "5c57d16f476c89072648e7ddb72953fc4b6ab14b76bcc01c2e923bb464748b86",
+        "sha256": "d721cb94215cc7cf53dc73b58ed7d885a821395f17022ae95aa1931892fbe88f",
         "before": {
           "stamp": null,
           "scrollerStartsAt": 164.69,
@@ -21018,7 +21091,7 @@
         "size": "430x932",
         "rootPx": 32,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-flow-04-text200.jpg",
-        "sha256": "76412e966ea6a2ba5eb6d23b5286b96a8805a1ea851c6a779525ffd54d7cf74e",
+        "sha256": "c673c6dd4ff0d10889c3da3d688f83318697f74172290648fc6d19e7d9bece35",
         "before": {
           "stamp": null,
           "scrollerStartsAt": 164.69,
@@ -21089,7 +21162,7 @@
         "size": "390x844",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-390x844-case-food-states-08.jpg",
-        "sha256": "2570b628838f7562a80302f8892eb9c6991118c11eb9dec68b6cc51c44a2da10",
+        "sha256": "31eeac9e163eebb58e63e525dfb9f4b990999afe326c1095b852486bfd1e4d0c",
         "before": {
           "stamp": [
             27,
@@ -21148,7 +21221,7 @@
         "size": "430x932",
         "rootPx": 16,
         "file": "design/phone-ui/components/food/review/fix-7-430x932-case-food-states-08.jpg",
-        "sha256": "00b6aec2a057bcbb1bdfe84eb43c8e6f6d789dcd53854b795dc8d6248f166c20",
+        "sha256": "9d2f73e62c2c925b4e55318859424385f1ccd47d603f6bce06982eddbf7e7ba6",
         "before": {
           "stamp": [
             27,
@@ -21848,8 +21921,8 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "4c180f83b9a5cb8d52bed8e813acaec2f34bd79aabbd51478cab4e2e3665f70a",
-        "pngSha256": "2e47dfbb88e54767af95123d943ae98635971bf4485b59ed9fef219f356f78b9",
+        "htmlSha256": "4d3415a95892c7b33ecac892a59e4b36419e47672db636bfade25fe089ee11c5",
+        "pngSha256": "07407f2857c20f46e890aee7ea2f56912c5e41d63d73b39c35238b8578352627",
         "violations": [
           {
             "directive": "script-src",
@@ -21885,8 +21958,8 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "4c180f83b9a5cb8d52bed8e813acaec2f34bd79aabbd51478cab4e2e3665f70a",
-        "pngSha256": "ecb4e487eba26627ffa498971b42a457d0b90b141fce8342eebaaea511a62650",
+        "htmlSha256": "4d3415a95892c7b33ecac892a59e4b36419e47672db636bfade25fe089ee11c5",
+        "pngSha256": "23812708588149f8d70c2c67cec80b16595e65651fafb1b6c0cc1abcf93c8044",
         "violations": [
           {
             "directive": "script-src",
@@ -21947,8 +22020,8 @@
           "differing": 341,
           "max": 11
         },
-        "htmlSha256": "2163da325058eab73b78efda903cedbeb4eda9fe9725478d1b1b80e97a59e5ed",
-        "pngSha256": "7648cd926c4c073e4cb54e5988b0a09db83557d4bef04a384fc60b1a8c318130",
+        "htmlSha256": "1cc8c54032d6fd0d4e0c973608aeea25b3ee10c6420f1e4cfc4b222f5bd43afd",
+        "pngSha256": "2113c6a7d78129898099fadba93f502add4f3f0c29b853dd5d82c321ae25b7c7",
         "violations": [
           {
             "directive": "script-src",
@@ -21992,8 +22065,8 @@
           ]
         ],
         "changed": 117402,
-        "htmlSha256": "9002c24d2f053df27b39a73556f41daac7122fde9482e3975f18bcd0225f67d3",
-        "pngSha256": "5bb3952490025beca94b5d75a3e8784bace84c4cfa46fd50408e2fd1c1180b74",
+        "htmlSha256": "6e1b6c0910e344e58765d910b79f752bd61701f704e8f37d63e0595c8145590c",
+        "pngSha256": "56bbcb974e294ba2325505ff7b16911cae1abb5af8486c9d23c77119dcffede7",
         "violations": [
           {
             "directive": "script-src",
@@ -22498,8 +22571,8 @@
           "differing": 159,
           "max": 22
         },
-        "htmlSha256": "3ebff86500342d7026ba84480d98f1301f1c682d6319d2a5f75eb2cba54489de",
-        "pngSha256": "b682e09db4be7a7b97eb808bf0baa6c0bbbff30d54614f2b0ef5487871fcbb68",
+        "htmlSha256": "3ca0d0241f655987ee8f0833b0f7eb6e1d6fed0ef5552e6c25ae7b78e08cb0a6",
+        "pngSha256": "186bcd2381af15b435f95741f2e1b33d28ee7c0d130a30f89ec89d353b7e48e5",
         "violations": [
           {
             "directive": "script-src",
@@ -22536,8 +22609,8 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "4e11a124aa66172a1550bc64b60e631df2ac0d2d2bf6d74d55a9fd5968997f99",
-        "pngSha256": "26486fdbf5e7960d5e9e7d3aa85c4997c123d1f8fcf4b66775c192eaa7230631",
+        "htmlSha256": "2095b9cc21ae7b61361d5f791e0c247196bfe5656202704eb0f111282a016f93",
+        "pngSha256": "91403cd6d698009c31a44714cb58a5dc8b73f491d95100153bd51ebcb70afb91",
         "violations": [
           {
             "directive": "script-src",
@@ -23109,8 +23182,8 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "4c180f83b9a5cb8d52bed8e813acaec2f34bd79aabbd51478cab4e2e3665f70a",
-        "pngSha256": "d38f6aef6393406189d9d84a8081c8268da1aeb71a8063d9597887e6e1a8fcde",
+        "htmlSha256": "4d3415a95892c7b33ecac892a59e4b36419e47672db636bfade25fe089ee11c5",
+        "pngSha256": "0cd2e2234f10259ce0a2723ccb00a0132e8676c540569b7ec792c0c00bc4860b",
         "violations": [
           {
             "directive": "script-src",
@@ -23146,8 +23219,8 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "4c180f83b9a5cb8d52bed8e813acaec2f34bd79aabbd51478cab4e2e3665f70a",
-        "pngSha256": "6765c3aefa44d501deacf2139c731b6904ba899bd81102d1139b5aaa4d4ade19",
+        "htmlSha256": "4d3415a95892c7b33ecac892a59e4b36419e47672db636bfade25fe089ee11c5",
+        "pngSha256": "8c250f2aba19a300f286d65084acbe706425f2a17f1fb7a1c30be0f09ac1d80c",
         "violations": [
           {
             "directive": "script-src",
@@ -23202,8 +23275,8 @@
           "differing": 247,
           "max": 11
         },
-        "htmlSha256": "b3463c795723cd221acb76a3da591293b7d8e98d36fad4830b6b46582d41a87f",
-        "pngSha256": "ca787e9f68f5efc6ccc4eb74c1439e9aaae58ebee14aba321aab64d73d54a4b3",
+        "htmlSha256": "692c3ba61b2d0f839bd9fd614db8962e7844c370de00b97bf4ff1175605a4ec1",
+        "pngSha256": "08bc75a5847669cb8ff656d4439ed118dad51ef858c8aff0baabeabc206dbc40",
         "violations": [
           {
             "directive": "script-src",
@@ -23246,9 +23319,9 @@
             853.3
           ]
         ],
-        "changed": 125111,
-        "htmlSha256": "9002c24d2f053df27b39a73556f41daac7122fde9482e3975f18bcd0225f67d3",
-        "pngSha256": "94ff546dfacabe35854cc4f676bfe5c9db778c8c191d3ef446e540b18e56fa27",
+        "changed": 125115,
+        "htmlSha256": "6e1b6c0910e344e58765d910b79f752bd61701f704e8f37d63e0595c8145590c",
+        "pngSha256": "3e30f87471c2672b21dac3c5c32fbdd01f27b7fe900c4ffa744d740855f580ba",
         "violations": [
           {
             "directive": "script-src",
@@ -23740,8 +23813,8 @@
           "differing": 159,
           "max": 22
         },
-        "htmlSha256": "3ebff86500342d7026ba84480d98f1301f1c682d6319d2a5f75eb2cba54489de",
-        "pngSha256": "ed5aa230c2a1097780140f51a1cf5070a096ab77044b90d22f9f1db0fac2da6b",
+        "htmlSha256": "3ca0d0241f655987ee8f0833b0f7eb6e1d6fed0ef5552e6c25ae7b78e08cb0a6",
+        "pngSha256": "b639654032b6e0bc8b00e32633c45a3bdbd1beca98f0fcfb145f979d75dd4e52",
         "violations": [
           {
             "directive": "script-src",
@@ -23778,8 +23851,8 @@
         ],
         "touched": [],
         "changed": 0,
-        "htmlSha256": "4e11a124aa66172a1550bc64b60e631df2ac0d2d2bf6d74d55a9fd5968997f99",
-        "pngSha256": "59e8d1e0b959bd4f0912df608b5d8871e3a684b66eb6212f2a85fe5872a0be46",
+        "htmlSha256": "2095b9cc21ae7b61361d5f791e0c247196bfe5656202704eb0f111282a016f93",
+        "pngSha256": "1603fb3983e23d27cc00ebbe5cebe3e4e111e12b73a9f7d7aef5f3400ec3ce33",
         "violations": [
           {
             "directive": "script-src",
@@ -23846,11 +23919,11 @@
     "pictures": {
       "390x844/food-panel-04/150%/port-first": {
         "file": "design/phone-ui/components/food/review/both-390x844-food-panel-04-text150-port-first.jpg",
-        "sha256": "22fbacded16a2e67ee49c641b39fbb1da2b27a37b790be5a901ed2515883736c"
+        "sha256": "00b8f5c2a9b61fa8cbe172b935df86ed50fc71d5df9722c858e03e366c0669a3"
       },
       "390x844/food-panel-04/150%/component-first": {
         "file": "design/phone-ui/components/food/review/both-390x844-food-panel-04-text150-component-first.jpg",
-        "sha256": "cdd96e21749036d106157502f71ce51e10d57f033b9052403860015ba9faa9a9"
+        "sha256": "bf34e93a53388ce4b09462a45a9749b89703a59da126558dd4b968168b0c961b"
       }
     },
     "drawn": {
@@ -25468,7 +25541,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01",
-          "component": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01"
+          "component": "7b09b5166204405acc9fa10c4d792a08959000c1115f2c7b55a7f481df3dc6a1"
         },
         "violations": [
           {
@@ -25512,7 +25585,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01",
-          "component": "9daa18f243a910dd31fc85cacbae060af656112d7b60ba3d9793dac305cd8e01"
+          "component": "7b09b5166204405acc9fa10c4d792a08959000c1115f2c7b55a7f481df3dc6a1"
         },
         "violations": [
           {
@@ -25556,7 +25629,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "2e47dfbb88e54767af95123d943ae98635971bf4485b59ed9fef219f356f78b9",
-          "component": "2e47dfbb88e54767af95123d943ae98635971bf4485b59ed9fef219f356f78b9"
+          "component": "07407f2857c20f46e890aee7ea2f56912c5e41d63d73b39c35238b8578352627"
         },
         "violations": [
           {
@@ -25600,7 +25673,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "2e47dfbb88e54767af95123d943ae98635971bf4485b59ed9fef219f356f78b9",
-          "component": "2e47dfbb88e54767af95123d943ae98635971bf4485b59ed9fef219f356f78b9"
+          "component": "07407f2857c20f46e890aee7ea2f56912c5e41d63d73b39c35238b8578352627"
         },
         "violations": [
           {
@@ -25644,7 +25717,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ecb4e487eba26627ffa498971b42a457d0b90b141fce8342eebaaea511a62650",
-          "component": "ecb4e487eba26627ffa498971b42a457d0b90b141fce8342eebaaea511a62650"
+          "component": "23812708588149f8d70c2c67cec80b16595e65651fafb1b6c0cc1abcf93c8044"
         },
         "violations": [
           {
@@ -25688,7 +25761,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ecb4e487eba26627ffa498971b42a457d0b90b141fce8342eebaaea511a62650",
-          "component": "ecb4e487eba26627ffa498971b42a457d0b90b141fce8342eebaaea511a62650"
+          "component": "23812708588149f8d70c2c67cec80b16595e65651fafb1b6c0cc1abcf93c8044"
         },
         "violations": [
           {
@@ -25732,7 +25805,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "99f768e6a9a640d2c3b519ec18b60a2d7b35c3f81ffd17eccaefddeb63a29dcd",
-          "component": "aa04a683e6357c8667a427efe1a43b0a4365792af688936ce9fcd4fba3d80561"
+          "component": "3065e1e073acc06ec25612f5172f3ef5ee96ac5e1190dc9b7ee4910867b3118f"
         },
         "violations": [
           {
@@ -25776,7 +25849,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "99f768e6a9a640d2c3b519ec18b60a2d7b35c3f81ffd17eccaefddeb63a29dcd",
-          "component": "aa04a683e6357c8667a427efe1a43b0a4365792af688936ce9fcd4fba3d80561"
+          "component": "3065e1e073acc06ec25612f5172f3ef5ee96ac5e1190dc9b7ee4910867b3118f"
         },
         "violations": [
           {
@@ -25820,7 +25893,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "43db5fb0452c4debee1846318f06c907eed9f6f64052b4117570aa37492e4c27",
-          "component": "7648cd926c4c073e4cb54e5988b0a09db83557d4bef04a384fc60b1a8c318130"
+          "component": "2113c6a7d78129898099fadba93f502add4f3f0c29b853dd5d82c321ae25b7c7"
         },
         "violations": [
           {
@@ -25864,7 +25937,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "43db5fb0452c4debee1846318f06c907eed9f6f64052b4117570aa37492e4c27",
-          "component": "7648cd926c4c073e4cb54e5988b0a09db83557d4bef04a384fc60b1a8c318130"
+          "component": "2113c6a7d78129898099fadba93f502add4f3f0c29b853dd5d82c321ae25b7c7"
         },
         "violations": [
           {
@@ -25908,7 +25981,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "0500ad118c6ee012e0b609e9c3b4a5f07950f6b522e98646a5e9dd00a5de7e2b",
-          "component": "5bb3952490025beca94b5d75a3e8784bace84c4cfa46fd50408e2fd1c1180b74"
+          "component": "56bbcb974e294ba2325505ff7b16911cae1abb5af8486c9d23c77119dcffede7"
         },
         "violations": [
           {
@@ -25952,7 +26025,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "0500ad118c6ee012e0b609e9c3b4a5f07950f6b522e98646a5e9dd00a5de7e2b",
-          "component": "5bb3952490025beca94b5d75a3e8784bace84c4cfa46fd50408e2fd1c1180b74"
+          "component": "56bbcb974e294ba2325505ff7b16911cae1abb5af8486c9d23c77119dcffede7"
         },
         "violations": [
           {
@@ -27052,7 +27125,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ab53f3b8c90da22d3cea856ae1a4dd076bdb795386ef2992022e0f063dcf0ebb",
-          "component": "1331adc512cce38b422ff0c491df4891758f5bf9caf1891560e7505752688cf9"
+          "component": "37b6cb34b2e32e24705487d65a7f3495d035250c9176056a5ae1923c5436aecd"
         },
         "violations": [
           {
@@ -27096,7 +27169,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ab53f3b8c90da22d3cea856ae1a4dd076bdb795386ef2992022e0f063dcf0ebb",
-          "component": "1331adc512cce38b422ff0c491df4891758f5bf9caf1891560e7505752688cf9"
+          "component": "37b6cb34b2e32e24705487d65a7f3495d035250c9176056a5ae1923c5436aecd"
         },
         "violations": [
           {
@@ -27140,7 +27213,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ae0bca1f7f562d8cf031431b1160f4cdd42092c54d893506168e273caeec8f76",
-          "component": "b682e09db4be7a7b97eb808bf0baa6c0bbbff30d54614f2b0ef5487871fcbb68"
+          "component": "186bcd2381af15b435f95741f2e1b33d28ee7c0d130a30f89ec89d353b7e48e5"
         },
         "violations": [
           {
@@ -27184,7 +27257,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ae0bca1f7f562d8cf031431b1160f4cdd42092c54d893506168e273caeec8f76",
-          "component": "b682e09db4be7a7b97eb808bf0baa6c0bbbff30d54614f2b0ef5487871fcbb68"
+          "component": "186bcd2381af15b435f95741f2e1b33d28ee7c0d130a30f89ec89d353b7e48e5"
         },
         "violations": [
           {
@@ -27228,7 +27301,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "26486fdbf5e7960d5e9e7d3aa85c4997c123d1f8fcf4b66775c192eaa7230631",
-          "component": "26486fdbf5e7960d5e9e7d3aa85c4997c123d1f8fcf4b66775c192eaa7230631"
+          "component": "91403cd6d698009c31a44714cb58a5dc8b73f491d95100153bd51ebcb70afb91"
         },
         "violations": [
           {
@@ -27272,7 +27345,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "26486fdbf5e7960d5e9e7d3aa85c4997c123d1f8fcf4b66775c192eaa7230631",
-          "component": "26486fdbf5e7960d5e9e7d3aa85c4997c123d1f8fcf4b66775c192eaa7230631"
+          "component": "91403cd6d698009c31a44714cb58a5dc8b73f491d95100153bd51ebcb70afb91"
         },
         "violations": [
           {
@@ -28900,7 +28973,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56",
-          "component": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56"
+          "component": "192619788d5a5c60e19c1de00cfd9ee09804c258aabf660fe3903cfe66db057b"
         },
         "violations": [
           {
@@ -28944,7 +29017,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56",
-          "component": "83bb4fb89be01ffb904c0aed87393c39985ceecc8cec103b74d966e8a39bbc56"
+          "component": "192619788d5a5c60e19c1de00cfd9ee09804c258aabf660fe3903cfe66db057b"
         },
         "violations": [
           {
@@ -28988,7 +29061,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "d38f6aef6393406189d9d84a8081c8268da1aeb71a8063d9597887e6e1a8fcde",
-          "component": "d38f6aef6393406189d9d84a8081c8268da1aeb71a8063d9597887e6e1a8fcde"
+          "component": "0cd2e2234f10259ce0a2723ccb00a0132e8676c540569b7ec792c0c00bc4860b"
         },
         "violations": [
           {
@@ -29032,7 +29105,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "d38f6aef6393406189d9d84a8081c8268da1aeb71a8063d9597887e6e1a8fcde",
-          "component": "d38f6aef6393406189d9d84a8081c8268da1aeb71a8063d9597887e6e1a8fcde"
+          "component": "0cd2e2234f10259ce0a2723ccb00a0132e8676c540569b7ec792c0c00bc4860b"
         },
         "violations": [
           {
@@ -29076,7 +29149,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "6765c3aefa44d501deacf2139c731b6904ba899bd81102d1139b5aaa4d4ade19",
-          "component": "6765c3aefa44d501deacf2139c731b6904ba899bd81102d1139b5aaa4d4ade19"
+          "component": "8c250f2aba19a300f286d65084acbe706425f2a17f1fb7a1c30be0f09ac1d80c"
         },
         "violations": [
           {
@@ -29120,7 +29193,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "6765c3aefa44d501deacf2139c731b6904ba899bd81102d1139b5aaa4d4ade19",
-          "component": "6765c3aefa44d501deacf2139c731b6904ba899bd81102d1139b5aaa4d4ade19"
+          "component": "8c250f2aba19a300f286d65084acbe706425f2a17f1fb7a1c30be0f09ac1d80c"
         },
         "violations": [
           {
@@ -29164,7 +29237,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ef58268684b63661859460b673ffd352df80f7bc63d7add47e080ecf56d2ea0b",
-          "component": "777b920c94135ffc4009ef047e8509afd13d8faa5c9a7027c6a67bda6fc06716"
+          "component": "32c15f9229bf0d566b53f2f65665acca16d3b4db482c36bd3ff9418fa877c560"
         },
         "violations": [
           {
@@ -29208,7 +29281,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "ef58268684b63661859460b673ffd352df80f7bc63d7add47e080ecf56d2ea0b",
-          "component": "777b920c94135ffc4009ef047e8509afd13d8faa5c9a7027c6a67bda6fc06716"
+          "component": "32c15f9229bf0d566b53f2f65665acca16d3b4db482c36bd3ff9418fa877c560"
         },
         "violations": [
           {
@@ -29252,7 +29325,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "58c8d6b2c572b2b0aeb6fd405b02d19da9ac13ab78c9aafb54a7a69aebb2b376",
-          "component": "ca787e9f68f5efc6ccc4eb74c1439e9aaae58ebee14aba321aab64d73d54a4b3"
+          "component": "08bc75a5847669cb8ff656d4439ed118dad51ef858c8aff0baabeabc206dbc40"
         },
         "violations": [
           {
@@ -29296,7 +29369,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "58c8d6b2c572b2b0aeb6fd405b02d19da9ac13ab78c9aafb54a7a69aebb2b376",
-          "component": "ca787e9f68f5efc6ccc4eb74c1439e9aaae58ebee14aba321aab64d73d54a4b3"
+          "component": "08bc75a5847669cb8ff656d4439ed118dad51ef858c8aff0baabeabc206dbc40"
         },
         "violations": [
           {
@@ -29340,7 +29413,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "733a4a19bbfd904d781f6e90ae82a7d59e401fd8576b80aecba06f62710dbc39",
-          "component": "94ff546dfacabe35854cc4f676bfe5c9db778c8c191d3ef446e540b18e56fa27"
+          "component": "3e30f87471c2672b21dac3c5c32fbdd01f27b7fe900c4ffa744d740855f580ba"
         },
         "violations": [
           {
@@ -29384,7 +29457,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "733a4a19bbfd904d781f6e90ae82a7d59e401fd8576b80aecba06f62710dbc39",
-          "component": "94ff546dfacabe35854cc4f676bfe5c9db778c8c191d3ef446e540b18e56fa27"
+          "component": "3e30f87471c2672b21dac3c5c32fbdd01f27b7fe900c4ffa744d740855f580ba"
         },
         "violations": [
           {
@@ -30484,7 +30557,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "f4e8e879c1d8e0ac92a3d6ab7fa5404ed725c9090b174571523a8b1c152143a0",
-          "component": "101c706f4582de3e78df4adb418751fa78a96b8eb41f5efa060855af79ebc811"
+          "component": "e1c976c0c7508b158a84346b8a463d686baec71b0ec2803e366142617165add0"
         },
         "violations": [
           {
@@ -30528,7 +30601,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "f4e8e879c1d8e0ac92a3d6ab7fa5404ed725c9090b174571523a8b1c152143a0",
-          "component": "101c706f4582de3e78df4adb418751fa78a96b8eb41f5efa060855af79ebc811"
+          "component": "e1c976c0c7508b158a84346b8a463d686baec71b0ec2803e366142617165add0"
         },
         "violations": [
           {
@@ -30572,7 +30645,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "42cb148dce19c68fca9cff05ce5c8cd152d9269d8a74a766565570ed68c3bb8e",
-          "component": "ed5aa230c2a1097780140f51a1cf5070a096ab77044b90d22f9f1db0fac2da6b"
+          "component": "b639654032b6e0bc8b00e32633c45a3bdbd1beca98f0fcfb145f979d75dd4e52"
         },
         "violations": [
           {
@@ -30616,7 +30689,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "42cb148dce19c68fca9cff05ce5c8cd152d9269d8a74a766565570ed68c3bb8e",
-          "component": "ed5aa230c2a1097780140f51a1cf5070a096ab77044b90d22f9f1db0fac2da6b"
+          "component": "b639654032b6e0bc8b00e32633c45a3bdbd1beca98f0fcfb145f979d75dd4e52"
         },
         "violations": [
           {
@@ -30660,7 +30733,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "59e8d1e0b959bd4f0912df608b5d8871e3a684b66eb6212f2a85fe5872a0be46",
-          "component": "59e8d1e0b959bd4f0912df608b5d8871e3a684b66eb6212f2a85fe5872a0be46"
+          "component": "1603fb3983e23d27cc00ebbe5cebe3e4e111e12b73a9f7d7aef5f3400ec3ce33"
         },
         "violations": [
           {
@@ -30704,7 +30777,7 @@
         "roleRow": "not shown",
         "pngSha256": {
           "port": "59e8d1e0b959bd4f0912df608b5d8871e3a684b66eb6212f2a85fe5872a0be46",
-          "component": "59e8d1e0b959bd4f0912df608b5d8871e3a684b66eb6212f2a85fe5872a0be46"
+          "component": "1603fb3983e23d27cc00ebbe5cebe3e4e111e12b73a9f7d7aef5f3400ec3ce33"
         },
         "violations": [
           {
@@ -32966,7 +33039,7 @@
           "top": 117,
           "bottom": 94
         },
-        "pngSha256": "49a19c42ee90947ef539d2491786e7bd0b83f56deadfc3ff3e53771e944d6564",
+        "pngSha256": "cb8a0776b9eea338d4146e1fa4f9c4c576efdf53bda94d2eba87a92e77305c4c",
         "violations": [
           {
             "directive": "script-src",
@@ -33031,7 +33104,7 @@
           "top": 117,
           "bottom": 94
         },
-        "pngSha256": "7648cd926c4c073e4cb54e5988b0a09db83557d4bef04a384fc60b1a8c318130",
+        "pngSha256": "2113c6a7d78129898099fadba93f502add4f3f0c29b853dd5d82c321ae25b7c7",
         "violations": [
           {
             "directive": "script-src",
@@ -33076,7 +33149,7 @@
           "top": 117,
           "bottom": 94
         },
-        "pngSha256": "ee8f77d6e40f659f0299187ee6a2c7182200271a7a0be4e21ee9ee1017c3e34b",
+        "pngSha256": "bdf0c33cc97c1f87dd22ec92de9ddaffb2ca20862892ea4a719abdc2aaf673dd",
         "violations": [
           {
             "directive": "script-src",
@@ -33119,7 +33192,7 @@
           "top": 117,
           "bottom": 94
         },
-        "pngSha256": "3f3a45850e7f7330f64b6c0e95406b96630fa7ecb2c214c04f6fc2dee54efe53",
+        "pngSha256": "9bd100ffe37f83719f5e90fac3afd997c0c9091efe2fefe252e9f271b9d314ef",
         "violations": [
           {
             "directive": "script-src",
@@ -33178,7 +33251,7 @@
           "top": 117,
           "bottom": 94
         },
-        "pngSha256": "ca787e9f68f5efc6ccc4eb74c1439e9aaae58ebee14aba321aab64d73d54a4b3",
+        "pngSha256": "08bc75a5847669cb8ff656d4439ed118dad51ef858c8aff0baabeabc206dbc40",
         "violations": [
           {
             "directive": "script-src",
@@ -33223,7 +33296,7 @@
           "top": 117,
           "bottom": 94
         },
-        "pngSha256": "21629926d465a694a02cbceac41645e7ef25ae852f82704bbded0652bfa60db0",
+        "pngSha256": "e728368a6d11a4fe6bb93ed6c48abe3ee7ec764d9765fab62ab4e518d902f619",
         "violations": [
           {
             "directive": "script-src",
@@ -33251,7 +33324,7 @@
   "probe": {
     "full": {
       "emulated": {},
-      "version": "food-0.2.1",
+      "version": "food-0.2.2",
       "mode": "full",
       "ok": true,
       "checks": [
@@ -38279,7 +38352,7 @@
       "emulated": {
         "prefers-reduced-motion": "reduce"
       },
-      "version": "food-0.2.1",
+      "version": "food-0.2.2",
       "mode": "device-reduced",
       "ok": true,
       "checks": [
