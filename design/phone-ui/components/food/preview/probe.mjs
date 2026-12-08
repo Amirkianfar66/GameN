@@ -752,12 +752,13 @@ export async function runProbe(document) {
       pair.close(); turn.close();
     }
 
-    // 2. The dock with no instrument.
+    // 2. The dock with no instrument. Since food-0.2.0 the Winch has no meter (food-no-warnings), so the instrument that
+    // comes back here is the Panel's strip: from the Panel's landed screen to its LOCK.
     {
-      const m = await at('food-winch-12', 1);
+      const m = await at('case-food-panel-13', 1);
       const dock = () => ({ hidden: m.find('.food-instrument').hidden, holds: m.find('.food-instrument').childElementCount, dock: rect(m.find('.fs-dock')), controls: rect(m.find('.fs-controls')) });
       const landed = dock();
-      m.food.update({ ...situation('food-winch-03').input, assets, bars: m.device.bars() });
+      m.food.update({ ...situation('food-panel-04').input, assets, bars: m.device.bars() });
       await frames.frames(3);
       const hanging = dock();
       check('corrections: with no instrument the dock has no slot and no gap for one, and when there is one again the slot holds it above the controls',

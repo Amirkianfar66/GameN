@@ -9,6 +9,7 @@
 //   food.update(changes); food.suspend(); food.resume(); food.dispose();
 //   food.openTasks(); food.close();                   // the Actions entry opens "Start a Task"
 //   food.relayout();                                  // after the game's text size changes
+//   input.room3d                                      // optional: the app's 3D room factory, drawn behind the controls
 //   const notice = mountFoodNotice(host, input);      // the shared display: update, dispose
 //   foodGauge(document, doses);                       // the ordinary header's gauge, as a node
 //
@@ -128,7 +129,7 @@ export function mountFood(host, input = {}, handlers = {}) {
       identities: () => identities, ordinary: () => ordinary, assets, contacts, surface,
       preferences: () => ({ reduced: current.reducedMotion || !!deviceReduced?.matches }),
       navigate: target => say('onNavigate', target), settings: () => say('onNavigate', 'settings'),
-      boardMode: () => current.navigation.boardMode, bars: () => current.bars,
+      boardMode: () => current.navigation.boardMode, bars: () => current.bars, room3d: () => current.room3d,
     });
     layoutDue = false;
     if (suspended) renderer.suspend();
