@@ -6,6 +6,39 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 8 December 2026: Bars & Icons' fixes go into the staging build
+
+**Recorded by the Lead Designer from the owner's messages and answer to the Lead** (about 14:39 to 14:47 UTC). The Lead had handed the 3D Food Task to Integration on the owner's go:
+
+> So is it ready? Can u go to codex?
+
+The owner then asked what the handover covers:
+
+> Is this cover all related to other fixes and room A and B ?
+
+> There were also some fixes you done
+
+The Lead answered that Rooms A and B had their own handover, and so did the owner's playtest changes to the Card, Actions and panels, which were with Integration. Bars & Icons' fixes had been kept out of the test on [2 December](#2-december-2026-the-test-game-goes-ahead-without-the-work-on-hold). The Lead then asked:
+
+| The Lead's question | The owner's answer |
+| --- | --- |
+| Bars & Icons' fixes are approved but were kept out of the test on 2 December: the bottom bar without its tiles, the new 'Connection lost' words (29 Nov) and the Hospital keypad keys' visible edge. Should they go into this staging build with Rooms A and B and the 3D Food Task? | Yes, include them (Recommended) |
+
+The owner saw this description under the answer: "Codex adds them to the same build. One extra step on our side: the Gameplay UI builder merges the two Actions versions into one, about an hour's work. Codex also switches three pre-game screens to the new 'Connection lost' words."
+
+**What it decides:**
+- **Bars & Icons' three fixes go into the staging build** with Rooms A and B and the 3D Food Task:
+  - the bottom bar without its tiles;
+  - the words for Connection lost (29 November);
+  - the Hospital keypad keys' visible edge (2 December).
+
+  They are in #336 (shell 0.3.9, kit 0.9.1), with #306 on top of it.
+- **For this build, the answer replaces the 2 December rule** that the test game goes without Bars & Icons' work. It is about Bars & Icons' fixes only.
+- **Actions comes together as 0.3.1:** #336's 0.2.7, and #395's 0.3.0 with the owner's playtest changes. Gameplay UI makes it.
+- **The pre-game screens switch to the kit's sentence for Connection lost,** as the Lead's acceptance on #336 asks. That is Integration's work.
+
+**What stays as it is:** Integration owns merge, release and the staging deploy. Nothing reaches staging without the owner's go-ahead.
+
 ## 7 and 8 December 2026: the Food Task's 3D test, approved for a staging human test
 
 **Recorded by the Lead Designer from the owner's messages and answers to the Lead** (7 December, about 09:03 UTC, to 8 December, about 12:35 UTC). The owner tested the Three.js test's versions as they came, and the Lead checked each version before it reached the owner. The owner's pictures are not stored in this repository.
