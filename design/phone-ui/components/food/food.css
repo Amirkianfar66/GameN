@@ -234,7 +234,7 @@
 
 /* The cab or console fills the Task behind its controls, from the opening still through live play. */
 .planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; }
+.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; aspect-ratio: auto; border: 0; }
 .planet-food[data-food-component] :is(.fs-room3d) > .fs-room-opening { position: absolute; left: 0; top: 50%; width: 100%; height: auto; }
 .planet-food[data-food-component][data-room3d="opening"] :is(.fs-room-live) { visibility: hidden; }
 .planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }
