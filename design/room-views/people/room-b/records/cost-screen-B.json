@@ -1,0 +1,115 @@
+{
+ "skyFrom": 100,
+ "what": "view B on the page's stage at 390 by 653 and three times the pixels, the frame limit off, 180 frames of the same 3 seconds, the median of the runs",
+ "view": "B",
+ "runs": 5,
+ "rows": [
+  {
+   "key": "stations",
+   "label": "The three at their stations, live",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "ms": 13.55,
+   "ratio": 1,
+   "lowest": 0.95,
+   "highest": 1.03,
+   "runs": [
+    13.57,
+    12.84,
+    13.52,
+    13.91,
+    13.55
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "noScreen",
+   "label": "The three at their stations, live, the wall screen dark",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "screen": false,
+   "ms": 12.77,
+   "ratio": 0.94,
+   "lowest": 0.91,
+   "highest": 0.98,
+   "runs": [
+    13.31,
+    12.63,
+    12.77,
+    13.34,
+    12.32
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  }
+ ],
+ "makings": {
+  "stationRatio": 1,
+  "people": {
+   "c8": {
+    "name": "Mira",
+    "drawings": 18,
+    "all": 18,
+    "eachMs": 6.699999999254942,
+    "totalMs": 125.09999999962747,
+    "kb": 1832,
+    "eachAgainstStation": 0.54,
+    "eachAgainstFrame": 0.49,
+    "totalAgainstFrame": 9.24,
+    "eachKb": 102,
+    "kbAgainstStations": 3.48,
+    "heldAgainstStations": 0
+   },
+   "c3": {
+    "name": "Lyra",
+    "drawings": 44,
+    "all": 54,
+    "eachMs": 8.200000000186265,
+    "totalMs": 375.1000000005588,
+    "kb": 4864,
+    "eachAgainstStation": 0.67,
+    "eachAgainstFrame": 0.61,
+    "totalAgainstFrame": 27.69,
+    "eachKb": 111,
+    "kbAgainstStations": 9.23,
+    "heldAgainstStations": 0
+   },
+   "c4": {
+    "name": "Atlas",
+    "drawings": 54,
+    "all": 54,
+    "eachMs": 5,
+    "totalMs": 309.59999999962747,
+    "kb": 5656,
+    "eachAgainstStation": 0.41,
+    "eachAgainstFrame": 0.37,
+    "totalAgainstFrame": 22.86,
+    "eachKb": 105,
+    "kbAgainstStations": 10.73,
+    "heldAgainstStations": 0
+   },
+   "c1": {
+    "name": "Vega",
+    "drawings": 36,
+    "all": 36,
+    "eachMs": 4.7000000001862645,
+    "totalMs": 204,
+    "kb": 3703,
+    "eachAgainstStation": 0.38,
+    "eachAgainstFrame": 0.35,
+    "totalAgainstFrame": 15.06,
+    "eachKb": 103,
+    "kbAgainstStations": 7.03,
+    "heldAgainstStations": 0
+   }
+  },
+  "stationsKb": 527,
+  "stationAgainstFrame": 0.91,
+  "mostHeld": 0
+ }
+}

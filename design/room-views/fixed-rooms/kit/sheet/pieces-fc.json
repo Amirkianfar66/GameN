@@ -1,0 +1,52 @@
+[
+ {
+  "grey": 10,
+  "name": "console bank",
+  "step": 2,
+  "parts": [
+   "console bank"
+  ],
+  "depthM": 5.42
+ },
+ {
+  "grey": 20,
+  "name": "chart table",
+  "step": 2,
+  "parts": [
+   "chart table",
+   "chart table foot"
+  ],
+  "depthM": 2.45
+ },
+ {
+  "grey": 30,
+  "name": "chair, left",
+  "step": 2,
+  "parts": [
+   "chair, left seat",
+   "chair, left back",
+   "chair, left post"
+  ],
+  "depthM": 2.4
+ },
+ {
+  "grey": 40,
+  "name": "chair, right",
+  "step": 2,
+  "parts": [
+   "chair, right seat",
+   "chair, right back",
+   "chair, right post"
+  ],
+  "depthM": 2.4
+ },
+ {
+  "grey": 50,
+  "name": "food capsule",
+  "step": 3,
+  "kind": "counter",
+  "parts": [
+   "food capsule"
+  ]
+ }
+]

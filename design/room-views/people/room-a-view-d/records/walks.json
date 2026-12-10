@@ -1,0 +1,1651 @@
+{
+ "what": "Room A view D: the least room each visitor's drawings keep to the stage's edges through a visit, by part (stage px; from the plan, the box the name tags use)",
+ "view": "D",
+ "kind": "stocked",
+ "rows": [
+  {
+   "phone": "390x844",
+   "id": "c1",
+   "stage": [
+    390,
+    653
+   ],
+   "drawings": 117,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 8,
+     "least": {
+      "left": {
+       "px": 21.6,
+       "drawing": 4
+      },
+      "right": {
+       "px": 268.5,
+       "drawing": 4
+      },
+      "top": {
+       "px": 277.1,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 68.8,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "part": "there",
+     "from": 9,
+     "to": 38,
+     "least": {
+      "left": {
+       "px": 21.6,
+       "drawing": 9
+      },
+      "right": {
+       "px": 65.2,
+       "drawing": 30
+      },
+      "top": {
+       "px": 266,
+       "drawing": 17
+      },
+      "foot": {
+       "px": 68.8,
+       "drawing": 9
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 39,
+     "to": 85,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 39
+      },
+      "right": {
+       "px": 125.9,
+       "drawing": 39
+      },
+      "top": {
+       "px": 290.6,
+       "drawing": 39
+      },
+      "foot": {
+       "px": 220.6,
+       "drawing": 39
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 86,
+     "to": 115,
+     "least": {
+      "left": {
+       "px": 21.6,
+       "drawing": 115
+      },
+      "right": {
+       "px": 69.5,
+       "drawing": 93
+      },
+      "top": {
+       "px": 266.9,
+       "drawing": 106
+      },
+      "foot": {
+       "px": 68.8,
+       "drawing": 115
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 116,
+     "to": 117,
+     "least": {
+      "left": {
+       "px": 21.6,
+       "drawing": 116
+      },
+      "right": {
+       "px": 268.5,
+       "drawing": 116
+      },
+      "top": {
+       "px": 277.1,
+       "drawing": 116
+      },
+      "foot": {
+       "px": 68.8,
+       "drawing": 116
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "390x844",
+   "id": "c9",
+   "stage": [
+    390,
+    653
+   ],
+   "drawings": 88,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 6,
+     "least": {
+      "left": {
+       "px": 314.2,
+       "drawing": 4
+      },
+      "right": {
+       "px": 15,
+       "drawing": 4
+      },
+      "top": {
+       "px": 286.9,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 179.2,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      2.6
+     ]
+    },
+    {
+     "part": "there",
+     "from": 7,
+     "to": 18,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 18
+      },
+      "right": {
+       "px": 15,
+       "drawing": 7
+      },
+      "top": {
+       "px": 286.9,
+       "drawing": 7
+      },
+      "foot": {
+       "px": 179.2,
+       "drawing": 7
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 19,
+     "to": 72,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 19
+      },
+      "right": {
+       "px": 125.9,
+       "drawing": 19
+      },
+      "top": {
+       "px": 290.6,
+       "drawing": 19
+      },
+      "foot": {
+       "px": 220.6,
+       "drawing": 19
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 73,
+     "to": 84,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 73
+      },
+      "right": {
+       "px": 15,
+       "drawing": 84
+      },
+      "top": {
+       "px": 286.9,
+       "drawing": 84
+      },
+      "foot": {
+       "px": 179.2,
+       "drawing": 84
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 85,
+     "to": 88,
+     "least": {
+      "left": {
+       "px": 314.2,
+       "drawing": 85
+      },
+      "right": {
+       "px": 15,
+       "drawing": 85
+      },
+      "top": {
+       "px": 286.9,
+       "drawing": 85
+      },
+      "foot": {
+       "px": 179.2,
+       "drawing": 85
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "390x844",
+   "id": "c3",
+   "stage": [
+    390,
+    653
+   ],
+   "drawings": 82,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 7,
+     "least": {
+      "left": {
+       "px": 161.4,
+       "drawing": 4
+      },
+      "right": {
+       "px": 172,
+       "drawing": 4
+      },
+      "top": {
+       "px": 288,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 191.1,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      2.8
+     ]
+    },
+    {
+     "part": "there",
+     "from": 8,
+     "to": 16,
+     "least": {
+      "left": {
+       "px": 161.4,
+       "drawing": 8
+      },
+      "right": {
+       "px": 125.9,
+       "drawing": 16
+      },
+      "top": {
+       "px": 288,
+       "drawing": 8
+      },
+      "foot": {
+       "px": 191.1,
+       "drawing": 8
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 17,
+     "to": 70,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 17
+      },
+      "right": {
+       "px": 125.9,
+       "drawing": 17
+      },
+      "top": {
+       "px": 290.6,
+       "drawing": 17
+      },
+      "foot": {
+       "px": 220.6,
+       "drawing": 17
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 71,
+     "to": 79,
+     "least": {
+      "left": {
+       "px": 161.4,
+       "drawing": 79
+      },
+      "right": {
+       "px": 125.9,
+       "drawing": 71
+      },
+      "top": {
+       "px": 288,
+       "drawing": 79
+      },
+      "foot": {
+       "px": 191.1,
+       "drawing": 79
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 80,
+     "to": 82,
+     "least": {
+      "left": {
+       "px": 161.4,
+       "drawing": 80
+      },
+      "right": {
+       "px": 172,
+       "drawing": 80
+      },
+      "top": {
+       "px": 288,
+       "drawing": 80
+      },
+      "foot": {
+       "px": 191.1,
+       "drawing": 80
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "390x844",
+   "id": "c8",
+   "stage": [
+    390,
+    653
+   ],
+   "drawings": 104,
+   "parts": [
+    {
+     "part": "there",
+     "from": 4,
+     "to": 30,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 30
+      },
+      "right": {
+       "px": -98.6,
+       "drawing": 10
+      },
+      "top": {
+       "px": 281.1,
+       "drawing": 10
+      },
+      "foot": {
+       "px": 58.8,
+       "drawing": 10
+      }
+     },
+     "pastAnEdge": 6,
+     "depthM": [
+      1.5,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 31,
+     "to": 77,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 31
+      },
+      "right": {
+       "px": 125.9,
+       "drawing": 31
+      },
+      "top": {
+       "px": 290.6,
+       "drawing": 31
+      },
+      "foot": {
+       "px": 220.6,
+       "drawing": 31
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 78,
+     "to": 104,
+     "least": {
+      "left": {
+       "px": 218,
+       "drawing": 78
+      },
+      "right": {
+       "px": -85.3,
+       "drawing": 98
+      },
+      "top": {
+       "px": 275.7,
+       "drawing": 98
+      },
+      "foot": {
+       "px": 64.2,
+       "drawing": 98
+      }
+     },
+     "pastAnEdge": 5,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "402x742",
+   "id": "c1",
+   "stage": [
+    402,
+    551
+   ],
+   "drawings": 117,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 8,
+     "least": {
+      "left": {
+       "px": 22.3,
+       "drawing": 4
+      },
+      "right": {
+       "px": 276.8,
+       "drawing": 4
+      },
+      "top": {
+       "px": 224.6,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 9.9,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "part": "there",
+     "from": 9,
+     "to": 38,
+     "least": {
+      "left": {
+       "px": 22.3,
+       "drawing": 9
+      },
+      "right": {
+       "px": 67.2,
+       "drawing": 30
+      },
+      "top": {
+       "px": 213.2,
+       "drawing": 17
+      },
+      "foot": {
+       "px": 9.9,
+       "drawing": 9
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 39,
+     "to": 85,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 39
+      },
+      "right": {
+       "px": 129.8,
+       "drawing": 39
+      },
+      "top": {
+       "px": 238.5,
+       "drawing": 39
+      },
+      "foot": {
+       "px": 166.3,
+       "drawing": 39
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 86,
+     "to": 115,
+     "least": {
+      "left": {
+       "px": 22.3,
+       "drawing": 115
+      },
+      "right": {
+       "px": 71.7,
+       "drawing": 93
+      },
+      "top": {
+       "px": 214,
+       "drawing": 106
+      },
+      "foot": {
+       "px": 9.9,
+       "drawing": 115
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 116,
+     "to": 117,
+     "least": {
+      "left": {
+       "px": 22.3,
+       "drawing": 116
+      },
+      "right": {
+       "px": 276.8,
+       "drawing": 116
+      },
+      "top": {
+       "px": 224.6,
+       "drawing": 116
+      },
+      "foot": {
+       "px": 9.9,
+       "drawing": 116
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "402x742",
+   "id": "c9",
+   "stage": [
+    402,
+    551
+   ],
+   "drawings": 88,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 6,
+     "least": {
+      "left": {
+       "px": 323.8,
+       "drawing": 4
+      },
+      "right": {
+       "px": 15.5,
+       "drawing": 4
+      },
+      "top": {
+       "px": 234.7,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 123.6,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      2.6
+     ]
+    },
+    {
+     "part": "there",
+     "from": 7,
+     "to": 18,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 18
+      },
+      "right": {
+       "px": 15.5,
+       "drawing": 7
+      },
+      "top": {
+       "px": 234.7,
+       "drawing": 7
+      },
+      "foot": {
+       "px": 123.6,
+       "drawing": 7
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 19,
+     "to": 72,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 19
+      },
+      "right": {
+       "px": 129.8,
+       "drawing": 19
+      },
+      "top": {
+       "px": 238.5,
+       "drawing": 19
+      },
+      "foot": {
+       "px": 166.3,
+       "drawing": 19
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 73,
+     "to": 84,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 73
+      },
+      "right": {
+       "px": 15.5,
+       "drawing": 84
+      },
+      "top": {
+       "px": 234.7,
+       "drawing": 84
+      },
+      "foot": {
+       "px": 123.6,
+       "drawing": 84
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 85,
+     "to": 88,
+     "least": {
+      "left": {
+       "px": 323.8,
+       "drawing": 85
+      },
+      "right": {
+       "px": 15.5,
+       "drawing": 85
+      },
+      "top": {
+       "px": 234.7,
+       "drawing": 85
+      },
+      "foot": {
+       "px": 123.6,
+       "drawing": 85
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "402x742",
+   "id": "c3",
+   "stage": [
+    402,
+    551
+   ],
+   "drawings": 82,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 7,
+     "least": {
+      "left": {
+       "px": 166.4,
+       "drawing": 4
+      },
+      "right": {
+       "px": 177.3,
+       "drawing": 4
+      },
+      "top": {
+       "px": 235.8,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 136,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      2.8
+     ]
+    },
+    {
+     "part": "there",
+     "from": 8,
+     "to": 16,
+     "least": {
+      "left": {
+       "px": 166.4,
+       "drawing": 8
+      },
+      "right": {
+       "px": 129.8,
+       "drawing": 16
+      },
+      "top": {
+       "px": 235.8,
+       "drawing": 8
+      },
+      "foot": {
+       "px": 136,
+       "drawing": 8
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 17,
+     "to": 70,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 17
+      },
+      "right": {
+       "px": 129.8,
+       "drawing": 17
+      },
+      "top": {
+       "px": 238.5,
+       "drawing": 17
+      },
+      "foot": {
+       "px": 166.3,
+       "drawing": 17
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 71,
+     "to": 79,
+     "least": {
+      "left": {
+       "px": 166.4,
+       "drawing": 79
+      },
+      "right": {
+       "px": 129.8,
+       "drawing": 71
+      },
+      "top": {
+       "px": 235.8,
+       "drawing": 79
+      },
+      "foot": {
+       "px": 136,
+       "drawing": 79
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 80,
+     "to": 82,
+     "least": {
+      "left": {
+       "px": 166.4,
+       "drawing": 80
+      },
+      "right": {
+       "px": 177.3,
+       "drawing": 80
+      },
+      "top": {
+       "px": 235.8,
+       "drawing": 80
+      },
+      "foot": {
+       "px": 136,
+       "drawing": 80
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "402x742",
+   "id": "c8",
+   "stage": [
+    402,
+    551
+   ],
+   "drawings": 104,
+   "parts": [
+    {
+     "part": "there",
+     "from": 4,
+     "to": 30,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 30
+      },
+      "right": {
+       "px": -101.6,
+       "drawing": 10
+      },
+      "top": {
+       "px": 228.7,
+       "drawing": 10
+      },
+      "foot": {
+       "px": -0.4,
+       "drawing": 10
+      }
+     },
+     "pastAnEdge": 6,
+     "depthM": [
+      1.5,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 31,
+     "to": 77,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 31
+      },
+      "right": {
+       "px": 129.8,
+       "drawing": 31
+      },
+      "top": {
+       "px": 238.5,
+       "drawing": 31
+      },
+      "foot": {
+       "px": 166.3,
+       "drawing": 31
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 78,
+     "to": 104,
+     "least": {
+      "left": {
+       "px": 224.7,
+       "drawing": 78
+      },
+      "right": {
+       "px": -88,
+       "drawing": 98
+      },
+      "top": {
+       "px": 223.2,
+       "drawing": 98
+      },
+      "foot": {
+       "px": 5.1,
+       "drawing": 98
+      }
+     },
+     "pastAnEdge": 5,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "id": "c1",
+   "stage": [
+    430,
+    741
+   ],
+   "drawings": 117,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 8,
+     "least": {
+      "left": {
+       "px": 23.8,
+       "drawing": 4
+      },
+      "right": {
+       "px": 296.1,
+       "drawing": 4
+      },
+      "top": {
+       "px": 316.1,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 86.4,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "part": "there",
+     "from": 9,
+     "to": 38,
+     "least": {
+      "left": {
+       "px": 23.8,
+       "drawing": 9
+      },
+      "right": {
+       "px": 71.9,
+       "drawing": 30
+      },
+      "top": {
+       "px": 303.8,
+       "drawing": 17
+      },
+      "foot": {
+       "px": 86.4,
+       "drawing": 9
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 39,
+     "to": 85,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 39
+      },
+      "right": {
+       "px": 138.8,
+       "drawing": 39
+      },
+      "top": {
+       "px": 330.9,
+       "drawing": 39
+      },
+      "foot": {
+       "px": 253.7,
+       "drawing": 39
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 86,
+     "to": 115,
+     "least": {
+      "left": {
+       "px": 23.8,
+       "drawing": 115
+      },
+      "right": {
+       "px": 76.7,
+       "drawing": 93
+      },
+      "top": {
+       "px": 304.7,
+       "drawing": 106
+      },
+      "foot": {
+       "px": 86.4,
+       "drawing": 115
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 116,
+     "to": 117,
+     "least": {
+      "left": {
+       "px": 23.8,
+       "drawing": 116
+      },
+      "right": {
+       "px": 296.1,
+       "drawing": 116
+      },
+      "top": {
+       "px": 316.1,
+       "drawing": 116
+      },
+      "foot": {
+       "px": 86.4,
+       "drawing": 116
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      1.6,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "id": "c9",
+   "stage": [
+    430,
+    741
+   ],
+   "drawings": 88,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 6,
+     "least": {
+      "left": {
+       "px": 346.4,
+       "drawing": 4
+      },
+      "right": {
+       "px": 16.6,
+       "drawing": 4
+      },
+      "top": {
+       "px": 326.9,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 208.1,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      2.6
+     ]
+    },
+    {
+     "part": "there",
+     "from": 7,
+     "to": 18,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 18
+      },
+      "right": {
+       "px": 16.6,
+       "drawing": 7
+      },
+      "top": {
+       "px": 326.9,
+       "drawing": 7
+      },
+      "foot": {
+       "px": 208.1,
+       "drawing": 7
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 19,
+     "to": 72,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 19
+      },
+      "right": {
+       "px": 138.8,
+       "drawing": 19
+      },
+      "top": {
+       "px": 330.9,
+       "drawing": 19
+      },
+      "foot": {
+       "px": 253.7,
+       "drawing": 19
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 73,
+     "to": 84,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 73
+      },
+      "right": {
+       "px": 16.6,
+       "drawing": 84
+      },
+      "top": {
+       "px": 326.9,
+       "drawing": 84
+      },
+      "foot": {
+       "px": 208.1,
+       "drawing": 84
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 85,
+     "to": 88,
+     "least": {
+      "left": {
+       "px": 346.4,
+       "drawing": 85
+      },
+      "right": {
+       "px": 16.6,
+       "drawing": 85
+      },
+      "top": {
+       "px": 326.9,
+       "drawing": 85
+      },
+      "foot": {
+       "px": 208.1,
+       "drawing": 85
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.6,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "id": "c3",
+   "stage": [
+    430,
+    741
+   ],
+   "drawings": 82,
+   "parts": [
+    {
+     "part": "rise",
+     "from": 4,
+     "to": 7,
+     "least": {
+      "left": {
+       "px": 178,
+       "drawing": 4
+      },
+      "right": {
+       "px": 189.7,
+       "drawing": 4
+      },
+      "top": {
+       "px": 328,
+       "drawing": 4
+      },
+      "foot": {
+       "px": 221.2,
+       "drawing": 4
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      2.8
+     ]
+    },
+    {
+     "part": "there",
+     "from": 8,
+     "to": 16,
+     "least": {
+      "left": {
+       "px": 178,
+       "drawing": 8
+      },
+      "right": {
+       "px": 138.8,
+       "drawing": 16
+      },
+      "top": {
+       "px": 328,
+       "drawing": 8
+      },
+      "foot": {
+       "px": 221.2,
+       "drawing": 8
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 17,
+     "to": 70,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 17
+      },
+      "right": {
+       "px": 138.8,
+       "drawing": 17
+      },
+      "top": {
+       "px": 330.9,
+       "drawing": 17
+      },
+      "foot": {
+       "px": 253.7,
+       "drawing": 17
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 71,
+     "to": 79,
+     "least": {
+      "left": {
+       "px": 178,
+       "drawing": 79
+      },
+      "right": {
+       "px": 138.8,
+       "drawing": 71
+      },
+      "top": {
+       "px": 328,
+       "drawing": 79
+      },
+      "foot": {
+       "px": 221.2,
+       "drawing": 79
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      3.5
+     ]
+    },
+    {
+     "part": "settle",
+     "from": 80,
+     "to": 82,
+     "least": {
+      "left": {
+       "px": 178,
+       "drawing": 80
+      },
+      "right": {
+       "px": 189.7,
+       "drawing": 80
+      },
+      "top": {
+       "px": 328,
+       "drawing": 80
+      },
+      "foot": {
+       "px": 221.2,
+       "drawing": 80
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      2.8,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "430x932",
+   "id": "c8",
+   "stage": [
+    430,
+    741
+   ],
+   "drawings": 104,
+   "parts": [
+    {
+     "part": "there",
+     "from": 4,
+     "to": 30,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 30
+      },
+      "right": {
+       "px": -108.7,
+       "drawing": 10
+      },
+      "top": {
+       "px": 320.5,
+       "drawing": 10
+      },
+      "foot": {
+       "px": 75.4,
+       "drawing": 10
+      }
+     },
+     "pastAnEdge": 6,
+     "depthM": [
+      1.5,
+      3.5
+     ]
+    },
+    {
+     "part": "at",
+     "from": 31,
+     "to": 77,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 31
+      },
+      "right": {
+       "px": 138.8,
+       "drawing": 31
+      },
+      "top": {
+       "px": 330.9,
+       "drawing": 31
+      },
+      "foot": {
+       "px": 253.7,
+       "drawing": 31
+      }
+     },
+     "pastAnEdge": 0,
+     "depthM": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "part": "back",
+     "from": 78,
+     "to": 104,
+     "least": {
+      "left": {
+       "px": 240.3,
+       "drawing": 78
+      },
+      "right": {
+       "px": -94.1,
+       "drawing": 98
+      },
+      "top": {
+       "px": 314.5,
+       "drawing": 98
+      },
+      "foot": {
+       "px": 81.3,
+       "drawing": 98
+      }
+     },
+     "pastAnEdge": 5,
+     "depthM": [
+      1.6,
+      3.5
+     ]
+    }
+   ]
+  }
+ ]
+}

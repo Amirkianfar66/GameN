@@ -1,0 +1,137 @@
+{
+ "piece": "FH",
+ "room": "the Hospital",
+ "pass": "step 1, the empty room, from the guide alone",
+ "attempt": 1,
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image, no mask)",
+ "date": "2026-11-28T19:11:05+00:00",
+ "request_id": "req_66d7b7c293734049b7bce76416041591",
+ "authority": "the Lead's go of 28 November 2026 for the Hospital's step 1 (FH-1), one call; the owner approved the four rooms' layouts and shared view on 28 November about 18:29 UTC (#280 at 1d9ad63a)",
+ "sheet": {
+  "page": "Sheet FH Hospital",
+  "version": "1795892530-1e01",
+  "manifest": {
+   "file": "sheet-fh.json",
+   "sha256": "46490cd3590f9c4fe3376738286d160057b1a322ab6b26223cc00b5ae7a47946"
+  },
+  "prompts": {
+   "file": "fh-prompts.txt",
+   "sha256": "fb773a1696a2b9bbd590d9bd20696b9ce71744e31a967566e40bb10c3f8e877d"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "54171150be10bf89b6a3af180667530baf4819df671f21ecf24e3c411fa60243",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "run alone before the call, after downloading all 20 of the sheet's files into a fresh folder: exit 0, 'all files and expected hashes match'"
+ },
+ "prompt_key": "s1",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep teal shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: clean but lived-in, cyber, illustrated science fiction, lit and readable: pale clinical light against deep teal shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Hospital, the ship's ward, in the same illustrated world: sea-green steel, lit pale. The whole room is one teal family, the colours of the attached guide: deep teal in the shadows and corners (#0E3A3A, #155B58), teal on the walls and the floor (#1F8A80), turning pale jade where the light falls (#57BBA8, #A6DFD0). The light is pale and clean: the ceiling lamp glows cream-white along its length (#FCE3A0), with a pale glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels and floor plates take their colour from that family; worn edges and seams show deeper teal; nothing is neutral grey, and nothing is red, tan, olive, blue or purple. The shadows are deep teal, never black or grey. Labels, bedding and paper are blank, in a warm paper white (#F4EBDD). The window and the wall screen are flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThe room: the Hospital, the ship's ward, 6.2 m wide and 5.4 m deep with a 3.1 m ceiling, here with no beds in it. The ceiling is solid panels with one long lamp set into it, glowing behind a plain diffuser, lighting the ceiling around it and throwing a pool of pale light on the floor below; near the back, a small round dock is set into the ceiling. In the middle of the back wall, a tall narrow window in a pale frame, from about 0.9 m above the floor to 2.8 m; high on the back wall's left, a medicine cabinet with a plain cross on its doors; high on its right, a wall screen. The walls are smooth panels with conduits, clean but worn, darker toward the floor; the floor is metal plates with seams. No beams, rays or shafts of light in the air.\n\nView: a straight-lined view at standing eye height, exactly as the attached guide shows: 80 degrees across and level, every vertical line perfectly straight and upright, every straight line in the room straight in the picture. The horizon, at eye level, is a straight line 714 px from the top, a little above the middle. Match the guide's layout, perspective, horizon and proportions exactly, line for line, as its floor seams, wall bases, corners and ceiling edges show. Do not curve the lines, tilt the view, zoom in or out, or move the horizon.\n\nThis picture: from the ward's open front, in the middle, at standing eye height, looking straight in at the back wall, which faces the viewer square on, a little above the middle, with the window in the middle of it. The left and right walls run away on either side; the floor fills the lower part, open and clear, with nothing standing on it.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "3824dce6b81dbc60c0fa3383410c54412ef4a79f0cc94cd90b8365f50e1cdae0",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "fh-empty.png",
+   "sha256": "fd5bad0cb81a1b73e038acac03d722267b7d85410f8b94736df3970743e35dcb"
+  }
+ ],
+ "mask": null,
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "file": "FH-1.png",
+  "sha256": "057506cf3d4485d5e9c525e07404df41f6784986e1494a822750790d1859739a",
+  "width": 1024,
+  "height": 1536,
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2438,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 902
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3810
+ },
+ "cost_usd_est": 0.058,
+ "fourRoomsRunningTotal": {
+  "images": 3,
+  "usd": 0.1734,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "check": {
+  "by": "Image builder (f1_tools.py colours FH 1; the region map's edges and the guide blended over the picture; the openings' black measured by row and column runs; the rest by eye). Not the Designer's review.",
+  "colour": {
+   "pass": true,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": true
+   },
+   "wallsAndFloorInBase": 0.9714,
+   "grey": 0.0126,
+   "foreignTotal": 0.0,
+   "medianL": 0.503,
+   "openingsP95L": 0.067,
+   "strayShare": 0.00022,
+   "cream": 0.0176
+  },
+  "openingsPainted": {
+   "window": {
+    "black": "x 455-553, y 588-803",
+    "map": "x 471-552, y 590-787"
+   },
+   "screen": {
+    "black": "x 707-840, y 537-643",
+    "map": "x 710-822, y 561-625"
+   },
+   "note": "both paint wider than the map's boxes; the map's boxes lie inside the black, so the gate passes"
+  },
+  "lightness": {
+   "lampMedianL": 0.94,
+   "dockCentreMedianL": 0.602,
+   "dockCentreGuideL": 0.727,
+   "floorPoolMedianL": 0.865,
+   "floorSideMedianL": 0.417
+  },
+  "openingsPaintedLead": {
+   "by": "the Lead, 28 November 2026: connected flat black, OKLab L under 0.12, filled from a point inside each opening",
+   "window": "x 470-553, y 588-789, within 2 px of the map",
+   "screen": "x 707-830, y 560-630, 8 px wider on the right and 5 px lower than the map",
+   "againstStep2Mask": "window 19 px clear, screen 16 px; both pass the 15 px rule, so the mask stands",
+   "note": "the Image builder's wider numbers (grey under 30 by row/column runs) probably counted the frames' dark ink"
+  }
+ },
+ "review": {
+  "result": "accepted",
+  "by": "the Lead, 28 November 2026",
+  "reasons": [
+   "The view, the window, the cabinet with its cross, the wall screen, the lamp, the light pool and the dock are all right.",
+   "The extra conduits, junction boxes, wall-base vents and side-wall panels are unlit and in the room's style, so they stay, as with FJ-1."
+  ],
+  "hashCheckedByLead": "057506cf3d4485d5e9c525e07404df41f6784986e1494a822750790d1859739a"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FH-1.json",
+  "originalSha256": "e08c8015d2d28db218df0b67c6c0f40d18b1a553ec5f96e6770ed49e6f376e72",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

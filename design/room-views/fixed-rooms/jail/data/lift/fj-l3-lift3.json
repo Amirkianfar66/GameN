@@ -1,0 +1,33 @@
+{
+ "view": "FJ",
+ "step": 3,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "start": {
+  "pinnedStart": "FJ-2c",
+  "isThePinnedStart": true
+ },
+ "kept": {
+  "pinnedKept": "FJ-3c",
+  "isThePinnedKept": true
+ },
+ "outline": "img/fj-place3-3c.png",
+ "split": "img/fj-split3-3c.png",
+ "pieces": {
+  "ration hatch": {
+   "file": "fj-l3-ration-hatch.png",
+   "sha256": "c5472068515994f6d2aedf461336cf12a263159837cb9fef1c949fcc2cdb825c",
+   "px": 4497,
+   "x": [
+    746,
+    799
+   ],
+   "y": [
+    673,
+    758
+   ],
+   "shareOfItsOutline": 0.9719
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0019
+}

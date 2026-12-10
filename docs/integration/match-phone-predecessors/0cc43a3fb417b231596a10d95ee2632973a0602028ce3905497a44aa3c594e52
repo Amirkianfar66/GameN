@@ -1,0 +1,67 @@
+{
+  "decision_id": "planet-food-task-presentation-owner-decision-2026-12-08",
+  "status": "owner-confirmed",
+  "recorded_on": "2026-12-08",
+  "evidence": {
+    "decision_source": "docs/design/owner-decisions.md",
+    "decision_commit": "46829bdf17ecf73394583316fee104d1fe4452a0",
+    "handover": "https://github.com/Amirkianfar66/GameN/issues/408",
+    "departures": [
+      "food-no-warnings",
+      "food-crash-at-7",
+      "food-room-3d"
+    ]
+  },
+  "scope": {
+    "protocol_version": 3,
+    "engine_version": "planet-game-1.4.0",
+    "ruleset_version": "in-person-planet-food-task-2026-11-12",
+    "food_surface": "food-0.2.0",
+    "players": "The two active Food operators"
+  },
+  "supersedes": {
+    "document": "rules/overlays/planet-food-task-owner-decision-2026-11-12.json",
+    "sha256": "8da10e9069cbc379ba78a606704928881e87972d6236318ccbbe8c8985c71e12",
+    "clauses": [
+      "FOOD-06 (participant warning margin on screen)",
+      "FOOD-12 (warnings in the private station presentation)"
+    ]
+  },
+  "decisions": [
+    {
+      "id": "food-no-warnings",
+      "decision": "Both stations show the actual machine, its current position and the controls allowed by the server. Suppress advance hazard warnings in text, controls and drawings. The 150 ms warning data in the existing participant contract may still be computed. The public low-stock indicator in FOOD-13 is independent."
+    },
+    {
+      "id": "food-crash-at-7",
+      "decision": "On an authoritative kill at displayed stop 7, show the crate crashing into the Winch cab. An empty hook strikes the glass. Show the catch when the server prevents the kill. The other endings show the crate falling on the Panel operator at 5 or the delivery at 6 when confirmed. Displayed stops 1 through 7 correspond to engine stops 0 through 6."
+    },
+    {
+      "id": "food-room-3d",
+      "decision": "Use the approved Winch and Panel viewpoints and their public characters during the task. Use the approved two-dimensional drawing if the three-dimensional scene cannot render."
+    }
+  ],
+  "timing": {
+    "command_time": "Server receipt",
+    "panel_snap_ms": 50,
+    "panel_rest_ms": 200,
+    "task_duration_ms": 30000,
+    "common_return_from_start_ms": 32500
+  },
+  "historical_design_sources": [
+    {
+      "path": "design/food-supply/rules.mjs",
+      "sha256": "fc1af2898e6ef5f96b54fd4882e82f8c5b26de50a3d4f635aa288a95b167119b"
+    },
+    {
+      "path": "design/food-supply/task.mjs",
+      "sha256": "5284e14b0d06952a8f6c66f8eff2506f6cd609d8a45c82404236daa5d047d32e"
+    },
+    {
+      "path": "design/food-supply/hints.mjs",
+      "sha256": "11fee66ca9e62066c167bfd4a71e7de679b6159a6039e1588e7a031a177d7110"
+    }
+  ],
+  "replacement_design_record": "design/phone-ui/components/food/sources.json",
+  "match_selection": "A match selects this presentation through its saved artwork release."
+}

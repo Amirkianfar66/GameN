@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "name": "rest",
+   "choices": [
+    "all",
+    "monitors",
+    "unit",
+    "but:c1",
+    "but:c3",
+    "but:c9"
+   ]
+  },
+  {
+   "name": "vega-4",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 4
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-13",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 13
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-58",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 58
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "vega-107",
+   "visit": {
+    "id": "c1",
+    "kind": "stocked",
+    "frame": 107
+   },
+   "choices": [
+    "all",
+    "base:c1"
+   ]
+  },
+  {
+   "name": "echo-4",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 4
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-31",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 31
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "echo-46",
+   "visit": {
+    "id": "c9",
+    "kind": "stocked",
+    "frame": 46
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  },
+  {
+   "name": "lyra-4",
+   "visit": {
+    "id": "c3",
+    "kind": "stocked",
+    "frame": 4
+   },
+   "choices": [
+    "all",
+    "base:c3"
+   ]
+  },
+  {
+   "name": "echo-empty-47",
+   "visit": {
+    "id": "c9",
+    "kind": "empty",
+    "frame": 47
+   },
+   "choices": [
+    "all",
+    "base:c9"
+   ]
+  }
+ ]
+}

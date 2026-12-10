@@ -29,6 +29,7 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RECONNECTING_REASON } from '../phone-ui/components/kit/kit.mjs';
 import { connect, launchBrowser, openPage, sleep } from './lib/chrome.mjs';
 import { POLICY_LISTENER, bundlePreview, classify, recordedHeaders, serve, sha256, sourceState } from './lib/component-check.mjs';
 
@@ -38,7 +39,7 @@ const REVIEW = join(COMPONENT, 'review');
 const SIZES = { '390x844': [390, 844], '430x932': [430, 932] };
 /** Each state at the two development sizes (preview.mjs PREVIEW_STATES). */
 const STATES = ['view', 'draw', 'shown', 'none', 'blank', 'showing', 'keyboard', 'stale', 'largest'];
-const RECONNECTING = 'Controls return when the match is current';
+const RECONNECTING = RECONNECTING_REASON; // the banner's own sentence, the kit's one copy
 const STATION = 'Room A ↔ Hospital|Your station · A2';
 const ELI = '1 · Eli · Round 3|Unverified';
 

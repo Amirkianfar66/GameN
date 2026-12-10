@@ -1,0 +1,42 @@
+{
+ "what": "the wall screen's black face in the room's picture, for Room B's atom diagram: made on this page from the plate's own black inside the camera report's box for the screen",
+ "plate": "PV6-C-2.png",
+ "reportBox": [
+  698.6,
+  647.3,
+  856.6,
+  738.9
+ ],
+ "face": [
+  [
+   697.5,
+   649.5
+  ],
+  [
+   843.5,
+   648.5
+  ],
+  [
+   846.5,
+   737.5
+  ],
+  [
+   695.5,
+   737.5
+  ]
+ ],
+ "corners": [
+  "top left",
+  "top right",
+  "bottom right",
+  "bottom left"
+ ],
+ "box": [
+  694,
+  648,
+  847,
+  740
+ ],
+ "px": 13942,
+ "units": "the picture's pixels, a pixel taken at its centre"
+}

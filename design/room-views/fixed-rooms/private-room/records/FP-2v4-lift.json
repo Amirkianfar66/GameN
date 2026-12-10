@@ -1,0 +1,56 @@
+{
+ "view": "FP",
+ "step": 2,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "pieces": {
+  "left chair": {
+   "file": "FP-2v4-left-chair.png",
+   "sha256": "0401fd4e81bb362fc43613b6005379b22f50d0d74346c4529a82d07c987a1d34",
+   "px": 21826,
+   "x": [
+    243,
+    398
+   ],
+   "y": [
+    817,
+    1116
+   ],
+   "shareOfItsOutline": 0.9571
+  },
+  "round table": {
+   "file": "FP-2v4-round-table.png",
+   "sha256": "a88228029d318715919ce397fa30ed4e798cd5398ed91a8ed887fc7d9c75e6d9",
+   "px": 26689,
+   "x": [
+    393,
+    631
+   ],
+   "y": [
+    894,
+    1121
+   ],
+   "shareOfItsOutline": 0.9564
+  },
+  "right chair": {
+   "file": "FP-2v4-right-chair.png",
+   "sha256": "39b1fd3be1d0b81bf1022f63e39e993afdedd0b6c2522a278c7ada3e25c6e60b",
+   "px": 21906,
+   "x": [
+    625,
+    780
+   ],
+   "y": [
+    817,
+    1116
+   ],
+   "shareOfItsOutline": 0.9605
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0544,
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FP-2v4-lift.json",
+  "originalSha256": "4aa76abb7535354a3c17c0b14c8aaaf897083814b6e1766db3e06576521545f1",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

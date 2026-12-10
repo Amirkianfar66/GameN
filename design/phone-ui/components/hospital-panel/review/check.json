@@ -1,7 +1,7 @@
 {
   "tool": "design/tools/hospital-panel-check.mjs",
   "component": "design/phone-ui/components/hospital-panel",
-  "sourceCommit": "f9108d0df8bd5a7de8ba7db91195dc5cd47aa0fc",
+  "sourceCommit": "850e7954302d1f57f684cd7dffc161b2256c4c82",
   "sourceClean": true,
   "environment": "Desktop Chromium (headless), each phone size at 2x pixels; the preview bundled by Vite and served with the production headers below. Not a phone, not Safari, not a performance measure.",
   "headers": [
@@ -39,7 +39,7 @@
   "captures": {
     "390x844/enter": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-enter.jpg",
-      "sha256": "c4435c7039194a79773444ffd0d2e8b9704a73bdb97de9f690ab6fcc09d38f9c",
+      "sha256": "92ba72234a15d288fc30340b23f2d20ee0765706db25220a6e620064770a4a54",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -47,9 +47,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -94,7 +94,7 @@
     },
     "430x932/enter": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-enter.jpg",
-      "sha256": "12a18f9a4db69f998b554567ce463a7762ad5f270b922d24405be65d4a9059f7",
+      "sha256": "1366fef872c3114f42e5d6d670c19b875d4df87f96c601df675db2de6d261544",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -102,9 +102,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -149,7 +149,7 @@
     },
     "390x844/entered": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-entered.jpg",
-      "sha256": "6c67ee3346e42b4ae1a364a6fa960e8b8159e53ed1c56d0e22fc01b3b270dad3",
+      "sha256": "57664196934a2352c68cdce5b3ea0b0f05e6aefbb1343c689ddb6452ddaa9c23",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -157,9 +157,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -205,7 +205,7 @@
     },
     "430x932/entered": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-entered.jpg",
-      "sha256": "56d493ca8f87b7084c137f514eeec0761b97f0616d62dbf92a6161fe91a81e0d",
+      "sha256": "7cc00bd1814aab9ad76c3d339a9188a45cb9f505b73a75b019dd278cd5c73dc9",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -213,9 +213,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -261,7 +261,7 @@
     },
     "390x844/queued": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-queued.jpg",
-      "sha256": "96e8b447527b66fa064427b721d66a19ffc84a72842e068ecc97b66de5cd82b6",
+      "sha256": "b2e23cf97d175e10d728e7dfb356afd20dd6e10f0254ed139ff637c798c701e6",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -269,9 +269,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -317,7 +317,7 @@
     },
     "430x932/queued": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-queued.jpg",
-      "sha256": "99988372679c9332d9a016f916f39cd103f12d8640ca7c09c2e414a0c4236623",
+      "sha256": "6c1978b195fb011a7fad784d69029a2fa09ff5c3975e09572ac83478fb57dc3c",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -325,9 +325,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -373,7 +373,7 @@
     },
     "390x844/wrong": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-wrong.jpg",
-      "sha256": "7749544704216932ae7841b2856584afd043ce86eafd28acd99b484a31ad8047",
+      "sha256": "a05b32d508ba6eec2edf9b086fcb67bc70b52b6a7c793569ebfdc237c7f54250",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -381,9 +381,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -428,7 +428,7 @@
     },
     "430x932/wrong": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-wrong.jpg",
-      "sha256": "b19c3782476d35ef7206dd022256a1a8f401d0d6fc662aac260b54825605fee7",
+      "sha256": "e9aaecd029ef40b6d28f1c139bb13ccef0a0166222846cdcdb09a66a54709755",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -436,9 +436,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -483,7 +483,7 @@
     },
     "390x844/unavailable": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-unavailable.jpg",
-      "sha256": "532e16a51265a00254e4e010775a4e4617618b09eaa9b3ffe1be5e64a8887a7c",
+      "sha256": "899852d6184edadde8567e24c6aa3387836fb160fc6e9afa434c381f3a79ebd5",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -491,9 +491,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -537,7 +537,7 @@
     },
     "430x932/unavailable": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-unavailable.jpg",
-      "sha256": "ddeaad73f4fc0946b793d4f1a6537cf07f0f738231cde03d3f07816013f65c1a",
+      "sha256": "c850754180f13ed20f347d19bcff930056d77ee7c97e48149cb8a3ab488fb60c",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -545,9 +545,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -591,7 +591,7 @@
     },
     "390x844/spent": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-spent.jpg",
-      "sha256": "953c16c3e626ee4eef28cd50d9d9cbe6d39ee924cf319e357dbaab2d6dccabec",
+      "sha256": "ebeef9dc2f872fdc9e10dcabf8f198b53916beb39ef4b1c01938205c52ca430e",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -599,9 +599,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -646,7 +646,7 @@
     },
     "430x932/spent": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-spent.jpg",
-      "sha256": "a67d39e6cdfb869e35f5a77cd2c5e878b617fc985664bbfe3846dbd706dcea3a",
+      "sha256": "22fb609983bd48947ba5211d3ac7376cefd692f9001c28917d2c9c4d39c148e8",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -654,9 +654,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -701,7 +701,7 @@
     },
     "390x844/sending": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-sending.jpg",
-      "sha256": "79e941282ded3c0b43979e105957510b3a72168d90cfb00410a8e4bc006ee13e",
+      "sha256": "eebaf266e023f7d726a3111ec7f5093624022bdd8901a0155ab5d65bbdaf984d",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -709,9 +709,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -757,7 +757,7 @@
     },
     "430x932/sending": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-sending.jpg",
-      "sha256": "4624818e97a4901699f966da1f4cb1b51465b5f2c8f9b290970431a8410ae0ca",
+      "sha256": "9a0a23f9ea9759cfc46b7a13f662a839ab09d20033709abf2911dde0067c6e0d",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -765,9 +765,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -813,7 +813,7 @@
     },
     "390x844/rejected": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-rejected.jpg",
-      "sha256": "fd4a7d220312bfa9499b7ca7622f1b12bc84938ed478a1cf0707c4a2adda4788",
+      "sha256": "3e50fe853a0b4a2ee0209b348beb99ee18759a9159d8f74b879ba2d8196e935a",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -821,9 +821,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -869,7 +869,7 @@
     },
     "430x932/rejected": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-rejected.jpg",
-      "sha256": "9ef06c57408344bfcf164680cb0df1acf09e9e1203bbf81692ed694e4307bbc8",
+      "sha256": "992a3f3f5a732add91b6e1fe83a42d37c412073ab0815d71006f372b2933ca52",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -877,9 +877,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -925,7 +925,7 @@
     },
     "390x844/treated": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-treated.jpg",
-      "sha256": "31ad9a80344e1504fc9fdc7992c964d90e65439eb9954cb3d523ffb68e5503df",
+      "sha256": "bb2ca4768eef910dcf130a8827c67e311a43b11ef4cba8db9764fca28023b10e",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -933,9 +933,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -980,7 +980,7 @@
     },
     "430x932/treated": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-treated.jpg",
-      "sha256": "911f82d65cd3e05a3e03f62f432f259e15a5c6e970394fa7d28c898019cd9a6e",
+      "sha256": "99ef899df288881e7ba3131ae51abf5fe8e3b107b450ad204e9f72b270e0304a",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -988,9 +988,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1035,7 +1035,7 @@
     },
     "390x844/no-effect": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-no-effect.jpg",
-      "sha256": "87f508be958376aa8a9c60205f05dd182ae012e61d5842b275658cfece7fc450",
+      "sha256": "374ba67c450e98b085a12b72f4217deda11bc762424968a6f144d1a65461bd79",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1043,9 +1043,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1090,7 +1090,7 @@
     },
     "430x932/no-effect": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-no-effect.jpg",
-      "sha256": "45ed7f0d0f0a3e3bdda06694b227960025f6a77cf6906058580428d701d13ac3",
+      "sha256": "a279101c9bc135f7a4540294298630a32e7f49a922b9476c5aae643a8136b0b7",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1098,9 +1098,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1145,7 +1145,7 @@
     },
     "390x844/discarded": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-discarded.jpg",
-      "sha256": "c2de5bea168a52a5107cd4fdbb8428abe49fb97a1ee7b3b40967e9e9204af3b6",
+      "sha256": "e648b4f719314e30cf3d736509818075bfe458c263e77664c78a18f5f624f6ae",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1153,9 +1153,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1200,7 +1200,7 @@
     },
     "430x932/discarded": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-discarded.jpg",
-      "sha256": "ad6fde349500fd3f213e329078136877e16c7dca3ce3ff8a2b8e5e6825055bd7",
+      "sha256": "c7366d5f384bfefbf730690f96a6d95611178296c5cfb80a3505b84f4a79fd56",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1208,9 +1208,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1255,7 +1255,7 @@
     },
     "390x844/eight": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-eight.jpg",
-      "sha256": "b0c7f6788bbf64de10638f5fb3d38d820e5b34c2260c58511e10451f5051b85b",
+      "sha256": "85a527ce379045aa62e81230476e96ef2d3a91e0d08d7af44083aedb4b6db945",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1263,9 +1263,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1310,7 +1310,7 @@
     },
     "430x932/eight": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-eight.jpg",
-      "sha256": "1071e6a29084adcebc02358bc61f120ff6cdb3e957b1fa960c72eff9e155a0f2",
+      "sha256": "ad21fcb4a294e9106a51a9e9ed4c3ba96ab102de0aebb056bae7f5b4e7fb16d5",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1318,9 +1318,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1365,7 +1365,7 @@
     },
     "390x844/seven": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-seven.jpg",
-      "sha256": "22d397296df7a4b97e92fe00ca017faa5c9f3cdcf536510d3c3970874382eebe",
+      "sha256": "238f48faef2c4bfb326403c1840b753be2ecee2e9ab7003101a1878b601d06fe",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1373,9 +1373,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1421,7 +1421,7 @@
     },
     "430x932/seven": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-seven.jpg",
-      "sha256": "57a709f1b7c19f07ad9f69903e657a5fff43dd62cb5c094a7b11efa87c4f2881",
+      "sha256": "917f432044cf140122684849c32fc22286b8abc477626d023f3aa15e3123d3b2",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1429,9 +1429,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1477,7 +1477,7 @@
     },
     "390x844/stale": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-stale.jpg",
-      "sha256": "a2e9fef36cf4d557096c7fdebd0495d46edf3eb648e933cec6a31866810f6ea9",
+      "sha256": "223353ed2a596f93979c31cc3f854a6c67c26ae88498adbe0b7e73265852707b",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1485,9 +1485,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1532,7 +1532,7 @@
     },
     "430x932/stale": {
       "file": "design/phone-ui/components/hospital-panel/review/430x932-stale.jpg",
-      "sha256": "dd5dad5589af097a57b3cb25a451dd58dce67f070021370b0cb16a1b7aa24cbe",
+      "sha256": "6d565eec9310cb5457c661dbf8a78f79ba10f206fa6ad1c6dfe4823f6ed40f42",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1540,9 +1540,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1595,9 +1595,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1636,9 +1636,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1669,7 +1669,7 @@
     },
     "320x568/small-enter": {
       "file": "design/phone-ui/components/hospital-panel/review/320x568-small-enter.jpg",
-      "sha256": "59e602bfb28a02da8f8b5c27680f6d3ce31b6689c9c5e0a7b6e411835a6d8852",
+      "sha256": "7e07b61963e9b73b6db1afb3a2616a9d00728d89031902f91e0a1d17a44e1a6e",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1677,9 +1677,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1724,7 +1724,7 @@
     },
     "390x844/large-entered": {
       "file": "design/phone-ui/components/hospital-panel/review/390x844-large-entered.jpg",
-      "sha256": "bebccbede039cc995c2824e8e9b1656884944ab46b33c3d3202737e8ef3a3053",
+      "sha256": "2c84e179927c64001b959a39b362030575297a85b6f66ae0c27de429a98560e3",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1732,9 +1732,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1780,7 +1780,7 @@
     },
     "320x568/largest-entered": {
       "file": "design/phone-ui/components/hospital-panel/review/320x568-largest-entered.jpg",
-      "sha256": "6308d66a6b5af7385a942e6d7b0b04349baab9a38578b2c5abafab19cc827fe7",
+      "sha256": "dc04c1129e48276e64bad26b7db6f6629ab91497c28419f48cbfba4228ba6d4f",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1788,9 +1788,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -1836,7 +1836,7 @@
     },
     "320x568/largest-status": {
       "file": "design/phone-ui/components/hospital-panel/review/320x568-largest-status.jpg",
-      "sha256": "9b48f76aec25415a2a4c45b5883adb6d02e7eb150c3153d63348c98288d628da",
+      "sha256": "9bac76622cb65c4ecaef0b5bed4a612801c0ab7dc6f14be94f754eda2c05634a",
       "ok": true,
       "drawn": true,
       "mismatched": [],
@@ -1844,9 +1844,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2107,7 +2107,7 @@
             "back": true,
             "notInteractive": true,
             "stale": true,
-            "why": "Controls return when the match is current",
+            "why": "Controls return when you are back online",
             "after": 0
           }
         },
@@ -2249,7 +2249,7 @@
             "staleIntents": [
               "onSheetClose:hospital-panel"
             ],
-            "reason": "Controls return when the match is current",
+            "reason": "Controls return when you are back online",
             "busy": true,
             "sendingIntents": [
               "onSheetClose:hospital-panel"
@@ -2574,9 +2574,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2616,9 +2616,9 @@
         {
           "directive": "script-src",
           "blocked": "eval",
-          "source": "assets/index-B1g5otvN.js",
+          "source": "assets/index-DcaHIiQw.js",
           "line": 1,
-          "column": 6048,
+          "column": 6047,
           "kind": "known: zod eval probe, caught; the live game bundle has it too"
         }
       ],
@@ -2634,14 +2634,53 @@
         "id": "agree: enter (panel&state=enter)",
         "ok": true,
         "detail": {
-          "differences": []
+          "differences": [],
+          "departures": [
+            "key 1 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 1 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 2 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 2 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 3 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 3 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 4 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 4 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 5 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 5 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 6 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 6 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 7 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 7 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 8 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 8 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 9 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 9 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)"
+          ]
         }
       },
       {
         "id": "agree: entered (panel&state=entered)",
         "ok": true,
         "detail": {
-          "differences": []
+          "differences": [],
+          "departures": [
+            "key 1 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 1 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 2 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 2 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 3 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 4 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 4 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 5 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 5 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 6 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 6 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 7 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 7 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 8 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 8 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)",
+            "key 9 background-color: the pack's rgba(8, 11, 18, 0.24), HP2's rgba(8, 11, 18, 0.42) (the owner, 2 December 2026)",
+            "key 9 box-shadow: the pack's rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, HP2's rgba(255, 255, 255, 0.62) 0px 0px 0px 1.5px inset (the owner, 2 December 2026)"
+          ]
         }
       },
       {
@@ -2677,9 +2716,9 @@
       {
         "directive": "script-src",
         "blocked": "eval",
-        "source": "assets/index-B1g5otvN.js",
+        "source": "assets/index-DcaHIiQw.js",
         "line": 1,
-        "column": 6048,
+        "column": 6047,
         "kind": "known: zod eval probe, caught; the live game bundle has it too"
       }
     ],

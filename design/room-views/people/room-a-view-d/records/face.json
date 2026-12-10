@@ -1,0 +1,825 @@
+{
+ "what": "Room A view D: a visitor's head against everything drawn over the visitor, every drawing of every visit, from the pixels (stage px)",
+ "view": "D",
+ "kind": "stocked",
+ "reachPx": 60,
+ "rows": [
+  {
+   "id": "c1",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 117,
+   "shown": 114,
+   "covered": [],
+   "least": {
+    "i": 28,
+    "part": "there",
+    "key": "there-20",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     277.5,
+     294,
+     317.5,
+     335.5
+    ],
+    "coveredPx": 0,
+    "headPx": 1206,
+    "gap": 11.2
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 59.7,
+     "i": 3,
+     "label": null
+    },
+    "there": {
+     "gap": 11.2,
+     "i": 28,
+     "label": null
+    },
+    "at": {
+     "gap": 43.8,
+     "i": 38,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 12.5,
+     "i": 93,
+     "label": null
+    },
+    "settle": {
+     "gap": 59.7,
+     "i": 116,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 88,
+   "shown": 85,
+   "covered": [],
+   "least": {
+    "i": 72,
+    "part": "back",
+    "key": "back-0",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     217,
+     302.5,
+     253.5,
+     335.5
+    ],
+    "coveredPx": 0,
+    "headPx": 853.3,
+    "gap": 28.2
+   },
+   "leastBy": {
+    "there": {
+     "gap": 34.1,
+     "i": 17,
+     "label": null
+    },
+    "at": {
+     "gap": 34.1,
+     "i": 18,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 28.2,
+     "i": 72,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c3",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 82,
+   "shown": 79,
+   "covered": [],
+   "least": {
+    "i": 12,
+    "part": "there",
+    "key": "there-5",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     214,
+     291,
+     238.5,
+     335.5
+    ],
+    "coveredPx": 0,
+    "headPx": 710.8,
+    "gap": 50.4
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 69.1,
+     "i": 5,
+     "label": null
+    },
+    "there": {
+     "gap": 50.4,
+     "i": 12,
+     "label": null
+    },
+    "at": {
+     "gap": 53.7,
+     "i": 69,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 50.5,
+     "i": 72,
+     "label": null
+    },
+    "settle": {
+     "gap": 93,
+     "i": 81,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c8",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "frames": 104,
+   "shown": 89,
+   "covered": [
+    {
+     "i": 20,
+     "part": "there",
+     "key": "there-17",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      288.5,
+      300.5,
+      329,
+      359
+     ],
+     "coveredPx": 296.5,
+     "headPx": 1935.8,
+     "gap": null
+    },
+    {
+     "i": 21,
+     "part": "there",
+     "key": "there-18",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      286,
+      300,
+      324.5,
+      356.5
+     ],
+     "coveredPx": 182.3,
+     "headPx": 1782.8,
+     "gap": null
+    },
+    {
+     "i": 22,
+     "part": "there",
+     "key": "there-19",
+     "label": null,
+     "under": "c3",
+     "headBox": [
+      280,
+      298.5,
+      317,
+      352.5
+     ],
+     "coveredPx": 47,
+     "headPx": 1647,
+     "gap": null
+    },
+    {
+     "i": 87,
+     "part": "back",
+     "key": "back-10",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      268.5,
+      295,
+      324,
+      356.5
+     ],
+     "coveredPx": 3.3,
+     "headPx": 2044,
+     "gap": null
+    }
+   ],
+   "least": {
+    "i": 86,
+    "part": "back",
+    "key": "back-9",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     266.5,
+     296.5,
+     319.5,
+     355
+    ],
+    "coveredPx": 0,
+    "headPx": 1875.3,
+    "gap": 1.6
+   },
+   "leastBy": {
+    "there": {
+     "gap": 7,
+     "i": 23,
+     "label": null
+    },
+    "at": {
+     "gap": 25.8,
+     "i": 30,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 1.6,
+     "i": 86,
+     "label": null
+    }
+   },
+   "worst": {
+    "i": 20,
+    "part": "there",
+    "key": "there-17",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     288.5,
+     300.5,
+     329,
+     359
+    ],
+    "coveredPx": 296.5,
+    "headPx": 1935.8,
+    "gap": null
+   }
+  },
+  {
+   "id": "c1",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 117,
+   "shown": 114,
+   "covered": [],
+   "least": {
+    "i": 28,
+    "part": "there",
+    "key": "there-20",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     286.5,
+     243,
+     327.5,
+     285.5
+    ],
+    "coveredPx": 0,
+    "headPx": 1285,
+    "gap": 10.5
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 61.5,
+     "i": 3,
+     "label": null
+    },
+    "there": {
+     "gap": 10.5,
+     "i": 28,
+     "label": null
+    },
+    "at": {
+     "gap": 44.4,
+     "i": 38,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 13.2,
+     "i": 93,
+     "label": null
+    },
+    "settle": {
+     "gap": 61.5,
+     "i": 116,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 88,
+   "shown": 85,
+   "covered": [],
+   "least": {
+    "i": 72,
+    "part": "back",
+    "key": "back-0",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     223,
+     251.5,
+     261,
+     285.5
+    ],
+    "coveredPx": 0,
+    "headPx": 906.5,
+    "gap": 28.4
+   },
+   "leastBy": {
+    "there": {
+     "gap": 34.5,
+     "i": 17,
+     "label": null
+    },
+    "at": {
+     "gap": 34.8,
+     "i": 18,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 28.4,
+     "i": 72,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c3",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 82,
+   "shown": 79,
+   "covered": [],
+   "least": {
+    "i": 12,
+    "part": "there",
+    "key": "there-5",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     220.5,
+     239.5,
+     246,
+     285
+    ],
+    "coveredPx": 0,
+    "headPx": 755.3,
+    "gap": 51.9
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 71.5,
+     "i": 5,
+     "label": null
+    },
+    "there": {
+     "gap": 51.9,
+     "i": 12,
+     "label": null
+    },
+    "at": {
+     "gap": 55.1,
+     "i": 69,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 52,
+     "i": 72,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c8",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "frames": 104,
+   "shown": 89,
+   "covered": [
+    {
+     "i": 20,
+     "part": "there",
+     "key": "there-17",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      297,
+      249.5,
+      338.5,
+      310
+     ],
+     "coveredPx": 321.8,
+     "headPx": 2053.5,
+     "gap": null
+    },
+    {
+     "i": 21,
+     "part": "there",
+     "key": "there-18",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      294.5,
+      248,
+      334.5,
+      306
+     ],
+     "coveredPx": 189.3,
+     "headPx": 1894.8,
+     "gap": null
+    },
+    {
+     "i": 22,
+     "part": "there",
+     "key": "there-19",
+     "label": null,
+     "under": "c3",
+     "headBox": [
+      288.5,
+      246.5,
+      327,
+      302
+     ],
+     "coveredPx": 48,
+     "headPx": 1747.5,
+     "gap": null
+    },
+    {
+     "i": 87,
+     "part": "back",
+     "key": "back-10",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      277,
+      243,
+      334,
+      306
+     ],
+     "coveredPx": 5,
+     "headPx": 2167,
+     "gap": null
+    }
+   ],
+   "least": {
+    "i": 86,
+    "part": "back",
+    "key": "back-9",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     273.5,
+     244.5,
+     328.5,
+     305
+    ],
+    "coveredPx": 0,
+    "headPx": 1992.5,
+    "gap": 1.8
+   },
+   "leastBy": {
+    "there": {
+     "gap": 7.1,
+     "i": 23,
+     "label": null
+    },
+    "at": {
+     "gap": 26.5,
+     "i": 30,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 1.8,
+     "i": 86,
+     "label": null
+    }
+   },
+   "worst": {
+    "i": 20,
+    "part": "there",
+    "key": "there-17",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     297,
+     249.5,
+     338.5,
+     310
+    ],
+    "coveredPx": 321.8,
+    "headPx": 2053.5,
+    "gap": null
+   }
+  },
+  {
+   "id": "c1",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 117,
+   "shown": 114,
+   "covered": [],
+   "least": {
+    "i": 28,
+    "part": "there",
+    "key": "there-20",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     306,
+     335,
+     350,
+     380.5
+    ],
+    "coveredPx": 0,
+    "headPx": 1468,
+    "gap": 12.3
+   },
+   "leastBy": {
+    "rise": {
+     "gap": 65.8,
+     "i": 3,
+     "label": null
+    },
+    "there": {
+     "gap": 12.3,
+     "i": 28,
+     "label": null
+    },
+    "at": {
+     "gap": 48.1,
+     "i": 81,
+     "label": "The wrapper back on the tray"
+    },
+    "back": {
+     "gap": 14.5,
+     "i": 93,
+     "label": null
+    },
+    "settle": {
+     "gap": 65.8,
+     "i": 116,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 88,
+   "shown": 85,
+   "covered": [],
+   "least": {
+    "i": 72,
+    "part": "back",
+    "key": "back-0",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     238,
+     345,
+     279,
+     381
+    ],
+    "coveredPx": 0,
+    "headPx": 1038.8,
+    "gap": 30.9
+   },
+   "leastBy": {
+    "there": {
+     "gap": 36.9,
+     "i": 17,
+     "label": null
+    },
+    "at": {
+     "gap": 37.3,
+     "i": 18,
+     "label": "At the capsule"
+    },
+    "back": {
+     "gap": 30.9,
+     "i": 72,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c3",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 82,
+   "shown": 79,
+   "covered": [],
+   "least": {
+    "i": 12,
+    "part": "there",
+    "key": "there-5",
+    "label": null,
+    "under": "E hatch lid",
+    "headBox": [
+     235,
+     331.5,
+     262.5,
+     381
+    ],
+    "coveredPx": 0,
+    "headPx": 865.5,
+    "gap": 55
+   },
+   "leastBy": {
+    "there": {
+     "gap": 55,
+     "i": 12,
+     "label": null
+    },
+    "at": {
+     "gap": 58.9,
+     "i": 69,
+     "label": "The hatch shut"
+    },
+    "back": {
+     "gap": 55.5,
+     "i": 72,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "c8",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "frames": 104,
+   "shown": 89,
+   "covered": [
+    {
+     "i": 20,
+     "part": "there",
+     "key": "there-17",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      318.5,
+      342,
+      363,
+      406.5
+     ],
+     "coveredPx": 386.5,
+     "headPx": 2350.8,
+     "gap": null
+    },
+    {
+     "i": 21,
+     "part": "there",
+     "key": "there-18",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      315.5,
+      341.5,
+      358.5,
+      403
+     ],
+     "coveredPx": 238.3,
+     "headPx": 2165.5,
+     "gap": null
+    },
+    {
+     "i": 22,
+     "part": "there",
+     "key": "there-19",
+     "label": null,
+     "under": "c3",
+     "headBox": [
+      309.5,
+      339.5,
+      350,
+      399
+     ],
+     "coveredPx": 67,
+     "headPx": 2002.3,
+     "gap": null
+    },
+    {
+     "i": 87,
+     "part": "back",
+     "key": "back-10",
+     "label": null,
+     "under": "c9",
+     "headBox": [
+      296,
+      336.5,
+      357,
+      404
+     ],
+     "coveredPx": 7.3,
+     "headPx": 2480.8,
+     "gap": null
+    }
+   ],
+   "least": {
+    "i": 86,
+    "part": "back",
+    "key": "back-9",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     293.5,
+     337,
+     351.5,
+     401.5
+    ],
+    "coveredPx": 0,
+    "headPx": 2279.8,
+    "gap": 2.5
+   },
+   "leastBy": {
+    "there": {
+     "gap": 7.6,
+     "i": 23,
+     "label": null
+    },
+    "at": {
+     "gap": 28.3,
+     "i": 73,
+     "label": "The wrapper back on the tray"
+    },
+    "back": {
+     "gap": 2.5,
+     "i": 86,
+     "label": null
+    }
+   },
+   "worst": {
+    "i": 20,
+    "part": "there",
+    "key": "there-17",
+    "label": null,
+    "under": "c9",
+    "headBox": [
+     318.5,
+     342,
+     363,
+     406.5
+    ],
+    "coveredPx": 386.5,
+    "headPx": 2350.8,
+    "gap": null
+   }
+  }
+ ],
+ "problems": []
+}

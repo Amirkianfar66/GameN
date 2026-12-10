@@ -1,0 +1,517 @@
+{
+ "sheet": "Sheet FH",
+ "room": {
+  "size": {
+   "W": 6.2,
+   "D": 5.4,
+   "H": 3.1
+  },
+  "colours": {
+   "deep": "#0E3A3A",
+   "shadow": "#155B58",
+   "mid": "#1F8A80",
+   "light": "#57BBA8",
+   "pale": "#A6DFD0",
+   "source": "tokens 0.5.0, the Hospital (approved)"
+  },
+  "lights": [
+   [
+    0,
+    3.09,
+    3.2
+   ]
+  ]
+ },
+ "roomId": "hospital",
+ "version": 1,
+ "date": "2026-11-28",
+ "layout": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the room view's stage between the app's bars: 70 degrees across, 5 down, a centred crop of the painting",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      653
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      52,
+      939.3,
+      1482.8
+     ],
+     "scale": 2.191
+    },
+    "430x932": {
+     "stage": [
+      430,
+      741
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      31.1,
+      939.3,
+      1503.6
+     ],
+     "scale": 1.9872
+    },
+    "402x742": {
+     "stage": [
+      402,
+      551
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      181.8,
+      939.3,
+      1353
+     ],
+     "scale": 2.1256
+    }
+   }
+  }
+ },
+ "people": {
+  "H1": {
+   "name": "Mira",
+   "crew": "c8",
+   "standIn": true,
+   "pose": "bedLying",
+   "mirror": false,
+   "about": "Front row, left: lying, an arm across the forehead",
+   "at": [
+    -1.45,
+    2.73
+   ],
+   "on": "0.58 m up",
+   "distM": 3.09,
+   "painting": {
+    "anchor": [
+     187.9,
+     942
+    ],
+    "unitPx": 1.6038,
+    "standingCrewPx": 384
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 175,
+     "marginsPx": {
+      "left": 17,
+      "right": 318,
+      "top": 346,
+      "foot": 227
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 193,
+     "marginsPx": {
+      "left": 19,
+      "right": 351,
+      "top": 392,
+      "foot": 261
+     },
+     "press": 44.9,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 181,
+     "marginsPx": {
+      "left": 18,
+      "right": 328,
+      "top": 296,
+      "foot": 173
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.2
+     ],
+     "distM": 2.64,
+     "azimuthDeg": 72,
+     "elevationDeg": 54.7,
+     "share": 1
+    }
+   ]
+  },
+  "H2": {
+   "name": "Juno",
+   "crew": "c7",
+   "standIn": true,
+   "pose": "bedSitting",
+   "mirror": true,
+   "about": "Front row, right: sitting up against the pillow",
+   "at": [
+    1.45,
+    2.73
+   ],
+   "on": "0.58 m up",
+   "distM": 3.09,
+   "painting": {
+    "anchor": [
+     836.1,
+     942
+    ],
+    "unitPx": 1.6038,
+    "standingCrewPx": 384
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 175,
+     "marginsPx": {
+      "left": 315,
+      "right": 27,
+      "top": 315,
+      "foot": 227
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 193,
+     "marginsPx": {
+      "left": 347,
+      "right": 30,
+      "top": 357,
+      "foot": 261
+     },
+     "press": 44.9,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 181,
+     "marginsPx": {
+      "left": 325,
+      "right": 28,
+      "top": 263,
+      "foot": 173
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.2
+     ],
+     "distM": 2.35,
+     "azimuthDeg": -72,
+     "elevationDeg": 49.6,
+     "share": 1
+    }
+   ]
+  },
+  "H3": {
+   "name": "Orion",
+   "crew": "c5",
+   "standIn": true,
+   "pose": "bedSitting",
+   "mirror": false,
+   "about": "Back row, left: sitting up against the pillow",
+   "at": [
+    -1,
+    4.46
+   ],
+   "on": "0.58 m up",
+   "distM": 4.57,
+   "painting": {
+    "anchor": [
+     375.2,
+     853.5
+    ],
+    "unitPx": 0.9817,
+    "standingCrewPx": 235
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 107,
+     "marginsPx": {
+      "left": 120,
+      "right": 239,
+      "top": 313,
+      "foot": 275
+     },
+     "press": 44,
+     "tagAt100": "the feet, nudged 5 px",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 118,
+     "marginsPx": {
+      "left": 132,
+      "right": 264,
+      "top": 356,
+      "foot": 314
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 111,
+     "marginsPx": {
+      "left": 124,
+      "right": 246,
+      "top": 262,
+      "foot": 222
+     },
+     "press": 44,
+     "tagAt100": "the feet, nudged 4 px",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.2
+     ],
+     "distM": 2.41,
+     "azimuthDeg": 141.6,
+     "elevationDeg": 48.1,
+     "share": 1
+    }
+   ]
+  },
+  "H4": {
+   "name": "Nova",
+   "crew": "c6",
+   "standIn": true,
+   "pose": "bedLying",
+   "mirror": true,
+   "about": "Back row, right: lying, an arm across the forehead",
+   "at": [
+    1,
+    4.46
+   ],
+   "on": "0.58 m up",
+   "distM": 4.57,
+   "painting": {
+    "anchor": [
+     648.8,
+     853.5
+    ],
+    "unitPx": 0.9817,
+    "standingCrewPx": 235
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 107,
+     "marginsPx": {
+      "left": 243,
+      "right": 116,
+      "top": 329,
+      "foot": 275
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {
+      "berth H2 head unit": 4
+     }
+    },
+    "430x932": {
+     "heightPx": 118,
+     "marginsPx": {
+      "left": 268,
+      "right": 127,
+      "top": 373,
+      "foot": 314
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {
+      "berth H2 head unit": 4
+     }
+    },
+    "402x742": {
+     "heightPx": 111,
+     "marginsPx": {
+      "left": 251,
+      "right": 119,
+      "top": 278,
+      "foot": 222
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the accepted place",
+     "faceCovered": {
+      "berth H2 head unit": 4
+     }
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.2
+     ],
+     "distM": 2.69,
+     "azimuthDeg": -141.6,
+     "elevationDeg": 53.2,
+     "share": 1
+    }
+   ]
+  }
+ },
+ "keptClear": {
+  "390x844": [
+   {
+    "name": "the tall window",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the wall ECG",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H1's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H2's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H3's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H4's monitor",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "430x932": [
+   {
+    "name": "the tall window",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the wall ECG",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H1's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H2's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H3's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H4's monitor",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "402x742": [
+   {
+    "name": "the tall window",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the wall ECG",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H1's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H2's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H3's monitor",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "berth H4's monitor",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ]
+ },
+ "checks": {
+  "390x844 100%": "pass, each person as the viewer in turn",
+  "390x844 200%": "pass, each person as the viewer in turn",
+  "430x932 100%": "pass, each person as the viewer in turn",
+  "430x932 200%": "pass, each person as the viewer in turn",
+  "402x742 100%": "pass, each person as the viewer in turn",
+  "402x742 200%": "pass, each person as the viewer in turn"
+ }
+}

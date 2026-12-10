@@ -28,6 +28,19 @@ test('runtime directories exclude preview and review folders and keep the hosted
   }
 });
 
+test('the released Food room and painted rooms expose only their named runtime modules', () => {
+  const base = root + components;
+  for (const path of ['food/food.mjs', 'food-room3d/food-room3d.mjs', 'food-people/layers.mjs',
+    'room-scene/painted.mjs', 'room-people/room-people.mjs']) {
+    assert.doesNotThrow(() => boundary.transform('', base + path), path);
+    assert.throws(() => boundary.transform('', base + path + '.map'), /Non-hosted source/, path);
+  }
+  for (const path of ['food/sources.json', 'room-people/sources.json', 'food-room3d/preview/3d.mjs',
+    'food/unreviewed.mjs', 'room-scene/assets/command-room.extend.svg']) {
+    assert.throws(() => boundary.transform('', base + path), /Non-hosted source/, path);
+  }
+});
+
 test('the menu admits only the two runtime layer files from the Animator package', () => {
   const base = root + 'design/menu-space-film/';
   for (const path of ['runtime/layer.mjs', 'runtime/layer.css']) {

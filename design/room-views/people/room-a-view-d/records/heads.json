@@ -1,0 +1,540 @@
+{
+ "what": "Room A view D: the head each visitor's drawings have while in the frame, through the stocked visit (traced/front: the approved face; traced/down: the same face with its eyes down, at the food unit; traced/back: the crew's back of the head; turned: a turned head the owner chose; seen: the angle round the person, degrees; at: the drawings that have it, numbered from 1)",
+ "view": "D",
+ "kind": "stocked",
+ "walkers": {
+  "c1": {
+   "name": "Vega",
+   "drawings": 114,
+   "kinds": {
+    "traced/front": 34,
+    "traced/back": 73
+   },
+   "seen": {
+    "traced/front": [
+     -98.4,
+     93.8
+    ],
+    "traced/back": [
+     -174.3,
+     165.8
+    ]
+   },
+   "round": {
+    "traced/front": [
+     9.2,
+     98.4
+    ],
+    "traced/back": [
+     101.2,
+     174.3
+    ]
+   },
+   "at": {
+    "traced/front": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111
+    ],
+    "traced/back": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     112,
+     113,
+     114,
+     115
+    ]
+   },
+   "parts": {
+    "traced/front": {
+     "there": 8,
+     "back": 26
+    },
+    "traced/back": {
+     "there": 22,
+     "at": 47,
+     "back": 4
+    }
+   },
+   "gettingUpOrSettling": {
+    "traced/back": 7
+   }
+  },
+  "c9": {
+   "name": "Echo",
+   "drawings": 85,
+   "kinds": {
+    "traced/back": 66,
+    "traced/front": 12
+   },
+   "seen": {
+    "traced/back": [
+     -174.3,
+     143.4
+    ],
+    "traced/front": [
+     58.9,
+     67
+    ]
+   },
+   "round": {
+    "traced/back": [
+     101.2,
+     174.3
+    ],
+    "traced/front": [
+     58.9,
+     67
+    ]
+   },
+   "at": {
+    "traced/back": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72
+    ],
+    "traced/front": [
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84
+    ]
+   },
+   "parts": {
+    "traced/back": {
+     "there": 12,
+     "at": 54
+    },
+    "traced/front": {
+     "back": 12
+    }
+   },
+   "gettingUpOrSettling": {
+    "traced/back": 7
+   }
+  },
+  "c3": {
+   "name": "Lyra",
+   "drawings": 79,
+   "kinds": {
+    "turned/-": 63,
+    "traced/front": 9
+   },
+   "seen": {
+    "turned/-": [
+     -171.4,
+     149.8
+    ],
+    "traced/front": [
+     -71.1,
+     -30.2
+    ]
+   },
+   "round": {
+    "turned/-": [
+     101,
+     171.4
+    ],
+    "traced/front": [
+     30.2,
+     71.1
+    ]
+   },
+   "at": {
+    "turned/-": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70
+    ],
+    "traced/front": [
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79
+    ]
+   },
+   "parts": {
+    "turned/-": {
+     "there": 9,
+     "at": 54
+    },
+    "traced/front": {
+     "back": 9
+    }
+   },
+   "gettingUpOrSettling": {
+    "traced/down": 2,
+    "traced/front": 4,
+    "turned/-": 1
+   }
+  },
+  "c8": {
+   "name": "Mira",
+   "drawings": 89,
+   "kinds": {
+    "traced/back": 68,
+    "traced/front": 21
+   },
+   "seen": {
+    "traced/back": [
+     -174.3,
+     143.4
+    ],
+    "traced/front": [
+     18.3,
+     67.1
+    ]
+   },
+   "round": {
+    "traced/back": [
+     101.2,
+     174.3
+    ],
+    "traced/front": [
+     18.3,
+     67.1
+    ]
+   },
+   "at": {
+    "traced/back": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77
+    ],
+    "traced/front": [
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98
+    ]
+   },
+   "parts": {
+    "traced/back": {
+     "there": 21,
+     "at": 47
+    },
+    "traced/front": {
+     "back": 21
+    }
+   },
+   "gettingUpOrSettling": {}
+  }
+ },
+ "problems": []
+}

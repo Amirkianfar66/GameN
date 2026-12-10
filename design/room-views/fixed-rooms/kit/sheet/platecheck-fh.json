@@ -1,0 +1,128 @@
+{
+ "faces": {
+  "Mira": {
+   "points": 197,
+   "coveredPct": {},
+   "under10": true
+  },
+  "Juno": {
+   "points": 197,
+   "coveredPct": {},
+   "under10": true
+  },
+  "Orion": {
+   "points": 197,
+   "coveredPct": {},
+   "under10": true
+  },
+  "Nova": {
+   "points": 197,
+   "coveredPct": {},
+   "under10": true
+  }
+ },
+ "openings": {
+  "tall window": {
+   "coveredPct": {}
+  },
+  "wall ECG": {
+   "coveredPct": {}
+  },
+  "drone dock": {
+   "coveredPct": {}
+  },
+  "berth H1 monitor": {
+   "coveredPct": {}
+  },
+  "berth H2 monitor": {
+   "coveredPct": {}
+  },
+  "berth H3 monitor": {
+   "coveredPct": {}
+  },
+  "berth H4 monitor": {
+   "coveredPct": {}
+  },
+  "berth H1 status plate": {
+   "coveredPct": {}
+  },
+  "berth H2 status plate": {
+   "coveredPct": {
+    "Juno": 77.9
+   }
+  },
+  "berth H3 status plate": {
+   "coveredPct": {
+    "Orion": 52.5
+   }
+  },
+  "berth H4 status plate": {
+   "coveredPct": {}
+  },
+  "berth H1 bed light": {
+   "coveredPct": {}
+  },
+  "berth H2 bed light": {
+   "coveredPct": {}
+  },
+  "berth H3 bed light": {
+   "coveredPct": {},
+   "gapToNearestFigurePx": 73.0
+  },
+  "berth H4 bed light": {
+   "coveredPct": {},
+   "gapToNearestFigurePx": 122.0
+  },
+  "berth H1 status lamp": {
+   "coveredPct": {},
+   "gapToNearestFigurePx": 21.4
+  },
+  "berth H2 status lamp": {
+   "coveredPct": {},
+   "gapToNearestFigurePx": 9.4
+  },
+  "berth H3 status lamp": {
+   "coveredPct": {},
+   "gapToNearestFigurePx": 10.0
+  },
+  "berth H4 status lamp": {
+   "coveredPct": {},
+   "gapToNearestFigurePx": 24.0
+  }
+ },
+ "slices": {
+  "402x742": {
+   "slice": {
+    "x0": 84.75,
+    "x1": 939.25,
+    "y0": 182.39,
+    "k": 2.1256,
+    "y1": 1353.61
+   },
+   "openingsInside": true,
+   "outside": []
+  },
+  "390x844": {
+   "slice": {
+    "x0": 84.75,
+    "x1": 939.25,
+    "y0": 52.63,
+    "k": 2.191,
+    "y1": 1483.37
+   },
+   "openingsInside": true,
+   "outside": []
+  },
+  "430x932": {
+   "slice": {
+    "x0": 84.75,
+    "x1": 939.25,
+    "y0": 31.74,
+    "k": 1.9872,
+    "y1": 1504.27
+   },
+   "openingsInside": true,
+   "outside": []
+  }
+ }
+}

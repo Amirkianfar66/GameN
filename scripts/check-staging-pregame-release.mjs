@@ -9,7 +9,7 @@ import {assertRoleStoryExports, roleStoryRelease} from './role-story-media.mjs';
 import {assertStagingMenuMedia} from './pregame-menu-media.mjs';
 import {assertPlanetEntryDocument} from './planet-entry-document.mjs';
 import {readMatchPhoneConnectionSource} from './match-phone-connection-source.mjs';
-import {readRuntimeArtRelease, BOARDING_ART_VERSIONS} from './runtime-art-release.mjs';
+import {assertRuntimeArtOutput, readRuntimeArtRelease, BOARDING_ART_VERSIONS, ROOMS_FOOD_ART_VERSION} from './runtime-art-release.mjs';
 
 const staging = 'gamen-mothership-staging';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -78,6 +78,17 @@ async function checkBeforePublishing() {
   const art = readRuntimeArtRelease(root, worker.vars.NEW_MATCH_ART_VERSION);
   const catalogs = BOARDING_ART_VERSIONS.map(version => readRuntimeArtRelease(root, version).boardingMedia);
   assertStagingPregameRelease(release, worker.vars, art.boardingMedia, catalogs);
+  if (art.manifestVersion === ROOMS_FOOD_ART_VERSION) {
+    const planet = release.planetRelease;
+    if (planet.artManifestSha256 !== art.manifestSha256 || planet.roomDrawing !== art.roomDrawing ||
+        planet.foodSurface !== art.foodSurface) throw Error('Staging selects a different Food or room release.');
+    assertRuntimeArtOutput(art, directory);
+    const prefix = 'art/' + art.roomDrawing + '/';
+    const expected = new Set(art.staticAssets.map(file => file.url.slice(1)).filter(path => path.startsWith(prefix)));
+    const published = release.files.filter(file => file.path.startsWith(prefix));
+    if (published.length !== expected.size || published.some(file => !expected.has(file.path)))
+      throw Error('The published room pictures differ from the admitted inventory.');
+  }
   if (release.boardingFilmRelease.film === 'boarding-at-last-light-1.0.0') {
     const sources = readMatchPhoneConnectionSource(root);
     assertPreparedBoardingScore(release.files, sources?.inputs['apps/game/hosted/planet/boarding-last-light.flac']);

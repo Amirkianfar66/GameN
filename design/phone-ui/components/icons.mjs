@@ -14,7 +14,7 @@ const p = (d, extra = {}) => Object.freeze({ d, ...extra });
 const dot = (x, y, r = 1.25) => Object.freeze({ c: [x, y, r], dot: true });
 const ring = (x, y, r, extra = {}) => Object.freeze({ c: [x, y, r], ...extra });
 
-export const ICON_FAMILY_VERSION = 'phone-ui-icons-1.2.0';
+export const ICON_FAMILY_VERSION = 'phone-ui-icons-1.3.0';
 
 /** name → { label: the accessible name, group, parts } */
 export const ICONS = Object.freeze({
@@ -109,6 +109,7 @@ export const ICONS = Object.freeze({
   inbox: { label: 'Offers', group: 'utility', parts: [p('M3.6 13.4 6.2 5.6A1.6 1.6 0 0 1 7.7 4.6h8.6a1.6 1.6 0 0 1 1.5 1l2.6 7.8v5a1.6 1.6 0 0 1-1.6 1.6H5.2a1.6 1.6 0 0 1-1.6-1.6z', { fill: true }), p('M3.6 13.4h4.8l1.4 2.4h4.4l1.4-2.4h4.8', { knock: true })] },
   plus: { label: 'Add', group: 'utility', parts: [p('M12 5v14M5 12h14', { width: 2 })] },
   minus: { label: 'Remove', group: 'utility', parts: [p('M5 12h14', { width: 2 })] },
+  music: { label: 'Music', group: 'utility', parts: [p('M9 17.7V6.2l11-2.6v12'), ring(6.5, 17.8, 2.5), ring(17.5, 15.7, 2.5)] },
 });
 
 /**

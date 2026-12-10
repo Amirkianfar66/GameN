@@ -1,0 +1,288 @@
+{
+ "skyFrom": 100,
+ "what": "view D on the page's stage at 390 by 653 and three times the pixels, the frame limit off, 180 frames of the same 3 seconds, the median of the runs",
+ "view": "D",
+ "runs": 3,
+ "rows": [
+  {
+   "key": "stations",
+   "label": "The three at their stations, live",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "ms": 16.12,
+   "ratio": 1,
+   "lowest": 0.92,
+   "highest": 1.03,
+   "runs": [
+    16.12,
+    14.76,
+    16.57
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "home",
+   "label": "The three at their stations, live, the sky with the home world in the glass",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "skyFrom": 0,
+   "ms": 15.06,
+   "ratio": 0.93,
+   "lowest": 0.89,
+   "highest": 0.96,
+   "runs": [
+    15.06,
+    14.27,
+    15.48
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "noSky",
+   "label": "The three at their stations, live, the skylight without its sky",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "sky": false,
+   "ms": 14.31,
+   "ratio": 0.89,
+   "lowest": 0.88,
+   "highest": 0.94,
+   "runs": [
+    14.2,
+    14.31,
+    15.17
+   ],
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "lyra",
+   "label": "… and Lyra’s visit from its start: she stops work, turns and walks across the room",
+   "short": "Lyra’s visit from its start",
+   "who": "c3",
+   "from": 0,
+   "own": true,
+   "ms": 16.3,
+   "ratio": 1.01,
+   "lowest": 0.97,
+   "highest": 1.02,
+   "runs": [
+    16.3,
+    15.66,
+    16.44
+   ],
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 0
+  },
+  {
+   "key": "vega",
+   "label": "… and Vega’s visit from its start: she leaves her bench and walks past Mira",
+   "short": "Vega’s visit from its start",
+   "who": "c1",
+   "from": 0,
+   "own": true,
+   "ms": 15.18,
+   "ratio": 0.94,
+   "lowest": 0.93,
+   "highest": 0.95,
+   "runs": [
+    15.07,
+    15.18,
+    15.39
+   ],
+   "drawingsHeld": 7,
+   "frames": 105,
+   "fromMs": 0
+  },
+  {
+   "key": "juno",
+   "label": "… and Juno passing close to the camera (the figure is about two fifths of the frame’s width)",
+   "short": "Juno passing close",
+   "who": "c7",
+   "from": 1200,
+   "own": true,
+   "ms": 18.39,
+   "ratio": 1.14,
+   "lowest": 1.14,
+   "highest": 1.29,
+   "runs": [
+    20.76,
+    18.38,
+    18.39
+   ],
+   "drawingsHeld": 7,
+   "frames": 116,
+   "fromMs": 1200
+  },
+  {
+   "key": "away",
+   "label": "… and Lyra away at the capsule: out of the frame, nothing of her drawn",
+   "who": "c3",
+   "from": 3600,
+   "own": true,
+   "ms": 13.7,
+   "ratio": 0.85,
+   "lowest": 0.84,
+   "highest": 0.93,
+   "runs": [
+    14.91,
+    13.55,
+    13.7
+   ],
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 3600
+  },
+  {
+   "key": "awayHome",
+   "label": "… and Lyra away at the capsule, the sky with the home world in the glass",
+   "who": "c3",
+   "from": 3600,
+   "own": true,
+   "skyFrom": 0,
+   "ms": 14.71,
+   "ratio": 0.91,
+   "lowest": 0.86,
+   "highest": 0.96,
+   "runs": [
+    14.71,
+    13.89,
+    15.51
+   ],
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 3600
+  },
+  {
+   "key": "awayNoSky",
+   "label": "… and Lyra away at the capsule, the skylight without its sky",
+   "who": "c3",
+   "from": 3600,
+   "own": true,
+   "sky": false,
+   "ms": 7.9,
+   "ratio": 0.49,
+   "lowest": 0.47,
+   "highest": 0.53,
+   "runs": [
+    7.58,
+    7.9,
+    8.53
+   ],
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 3600
+  },
+  {
+   "key": "lyraOne",
+   "pairOf": "lyra",
+   "who": "c3",
+   "from": 0,
+   "own": false,
+   "ms": 22.72,
+   "ratio": 1.41,
+   "lowest": 1.37,
+   "highest": 1.46,
+   "runs": [
+    22.72,
+    22.13,
+    23.6
+   ],
+   "drawingsHeld": 7,
+   "frames": 117,
+   "fromMs": 0
+  },
+  {
+   "key": "junoOne",
+   "pairOf": "juno",
+   "who": "c7",
+   "from": 1200,
+   "own": false,
+   "ms": 22.11,
+   "ratio": 1.37,
+   "lowest": 1.35,
+   "highest": 1.39,
+   "runs": [
+    22.11,
+    21.79,
+    22.49
+   ],
+   "drawingsHeld": 7,
+   "frames": 116,
+   "fromMs": 1200
+  }
+ ],
+ "makings": {
+  "stationRatio": 1,
+  "people": {
+   "c8": {
+    "name": "Mira",
+    "drawings": 18,
+    "all": 24,
+    "eachMs": 5.400000000372529,
+    "totalMs": 119.40000000037253,
+    "kb": 1866,
+    "eachAgainstStation": 0.43,
+    "eachAgainstFrame": 0.33,
+    "totalAgainstFrame": 7.41,
+    "eachKb": 104,
+    "kbAgainstStations": 3.86,
+    "heldAgainstStations": 1.5
+   },
+   "c7": {
+    "name": "Juno",
+    "drawings": 36,
+    "all": 66,
+    "eachMs": 10.700000001117587,
+    "totalMs": 378.29999999701977,
+    "kb": 4363,
+    "eachAgainstStation": 0.85,
+    "eachAgainstFrame": 0.66,
+    "totalAgainstFrame": 23.47,
+    "eachKb": 121,
+    "kbAgainstStations": 9.01,
+    "heldAgainstStations": 1.75
+   },
+   "c3": {
+    "name": "Lyra",
+    "drawings": 56,
+    "all": 60,
+    "eachMs": 7.300000000745058,
+    "totalMs": 434.69999999925494,
+    "kb": 6278,
+    "eachAgainstStation": 0.58,
+    "eachAgainstFrame": 0.45,
+    "totalAgainstFrame": 26.97,
+    "eachKb": 112,
+    "kbAgainstStations": 12.97,
+    "heldAgainstStations": 1.62
+   },
+   "c1": {
+    "name": "Vega",
+    "drawings": 44,
+    "all": 48,
+    "eachMs": 5.699999999254942,
+    "totalMs": 263.90000000037253,
+    "kb": 4490,
+    "eachAgainstStation": 0.45,
+    "eachAgainstFrame": 0.35,
+    "totalAgainstFrame": 16.37,
+    "eachKb": 102,
+    "kbAgainstStations": 9.28,
+    "heldAgainstStations": 1.48
+   }
+  },
+  "stationsKb": 484,
+  "stationAgainstFrame": 0.78,
+  "mostHeld": 7
+ }
+}

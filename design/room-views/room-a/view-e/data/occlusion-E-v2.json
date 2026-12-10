@@ -1,0 +1,145 @@
+{
+ "view": "E",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A2": {
+   "name": "Mira",
+   "Z": 2.953,
+   "reach": [
+    243,
+    639,
+    689,
+    1208
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    222,
+    710
+   ]
+  },
+  "A4": {
+   "name": "Atlas",
+   "Z": 2.883,
+   "reach": [
+    575,
+    638,
+    1024,
+    1220
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    554,
+    1024
+   ]
+  },
+  "A3": {
+   "name": "Echo",
+   "Z": 1.859,
+   "reach": [
+    0,
+    596,
+    589,
+    1499
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    610
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A4",
+   "name": "Atlas",
+   "piece": "D crates",
+   "layer": "E-crates.png",
+   "file": "front-A4-crates.png",
+   "px": 45678,
+   "perPlacePx": 45678,
+   "box": [
+    840,
+    825,
+    1024,
+    1157
+   ],
+   "pixelsSha256": "a80af357f6baaef6304dbf7442a34f06f0f8604c536123ffe88627e51a39b853"
+  },
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "C electrical cabinet",
+   "layer": "E-electrical-cabinet.png",
+   "file": "front-A3-electrical-cabinet.png",
+   "px": 40895,
+   "perPlacePx": 40895,
+   "box": [
+    0,
+    548,
+    98,
+    1086
+   ],
+   "pixelsSha256": "5436f4b28bf9a0c7adbc0eb6f798febdde80c55b780bd694f3bedd8665dbfb1d"
+  }
+ ],
+ "adjustments": [
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "C electrical cabinet",
+   "kind": "drop",
+   "mask": "kit/fronts/adjust/E-A3-electrical-cabinet-drop.png",
+   "maskSha256": "925fdb2c6755a10ec07f4b8b166dc78019c96403639ae9479f1c9c99aac94d2e",
+   "source": {
+    "file": "kit/fronts/adjust/E-A3-electrical-cabinet-drop.json",
+    "sha256": "3b1b664e0890c9fb34aebfdfe991aaf48eb31eb0e839d23830e04a99235e3c0a",
+    "bitmapSha256": "21367c83c68747b6e647f50b0dc10b1e53146b89c637884123783bca8781dc31"
+   },
+   "maskPx": 1158,
+   "changedPx": 1158,
+   "reason": "whoever stands at A3 leans in at the cabinet, both hands and forearms on the breaker row and the junction box; leaning in brings them nearer the camera than the place's feet, whose depth the rule takes, so the rule put the cabinet over them",
+   "measured": {
+    "by": "the Motion & Cinematics builder, 6 December 2026, 21:18 UTC, on the parts at 305366bd",
+    "who": "any of the nine at A3 in Echo's pose, over the station's cycle: 57 moments, every 200 ms through 11.2 s",
+    "what": "both hands and forearms on the breaker row and the junction box; for Echo at the first moment, 689 px of the far (right) arm and 244 of the near (left) one",
+    "depth": "the person nearer than the cabinet by more than 2 cm, up to 24.5 cm (672 px by more than 5 cm); at no moment is the cabinet nearer by more than 2 cm in these pixels",
+    "where": "1,158 px, x 58 to 85, y 835 to 949, every one the part's own"
+   }
+  }
+ ],
+ "order": [
+  "the plate (RA-E-2c, every piece painted in it)",
+  "Mira",
+  "Atlas",
+  "D crates's part in front of A4 (front-A4-crates.png)",
+  "Echo",
+  "C electrical cabinet's part in front of A3 (front-A3-electrical-cabinet.png)"
+ ],
+ "dedup": {
+  "perPlacePx": 87731,
+  "keptPx": 86573
+ },
+ "version1": {
+  "file": "occlusion-E.json",
+  "sha256": "731f89418e0cdb556e0b3ec7c9b861f3f13616cde130593ae8b90ae2d50835d9",
+  "frontParts": [
+   "front-Atlas-crates.png"
+  ],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}

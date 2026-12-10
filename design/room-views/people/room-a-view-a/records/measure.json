@@ -1,0 +1,779 @@
+{
+ "what": "Room A view A: each person at their station in the held pose, measured from the drawn pixels on the three stages (stage px; drawing units from the feet)",
+ "root": "tools/out/snap-a4",
+ "rows": [
+  {
+   "id": "c8",
+   "name": "Mira",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "feet": [
+    342.1,
+    459.8
+   ],
+   "unit": 0.7069,
+   "Z": 2.827,
+   "figure": {
+    "box": [
+     313.7,
+     297.3,
+     372.7,
+     459
+    ],
+    "edges": {
+     "left": 313.7,
+     "right": 17.3,
+     "top": 297.3,
+     "foot": 194
+    },
+    "belowFeetPx": -0.8
+   },
+   "head": {
+    "box": [
+     321.7,
+     297.3,
+     372.7,
+     354.3
+    ]
+   },
+   "slotBox": [
+    310.1,
+    292.4,
+    375.2,
+    465.9
+   ],
+   "units": {
+    "figure": [
+     -40.2,
+     -229.8,
+     43.2,
+     -1.1
+    ],
+    "head": [
+     -28.9,
+     -229.8,
+     43.2,
+     -149.2
+    ]
+   },
+   "skin": {
+    "own": "#EDAD78",
+    "ownLch": {
+     "L": 0.796,
+     "C": 0.102,
+     "h": 60.2
+    },
+    "lampSide": "the picture's left",
+    "lampEdgePx": [
+     115,
+     0
+    ],
+    "lit": {
+     "px": 3104,
+     "colour": "#EDAB73",
+     "lch": {
+      "L": 0.792,
+      "C": 0.106,
+      "h": 60.7
+     },
+     "hueOffDeg": 0.5,
+     "lightnessOff": -0.004,
+     "chromaOff": 0.004,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.017
+    },
+    "far": {
+     "px": 232,
+     "colour": "#EDAB73",
+     "lch": {
+      "L": 0.792,
+      "C": 0.106,
+      "h": 60.7
+     },
+     "hueOffDeg": 0.5,
+     "lightnessOff": -0.004,
+     "chromaOff": 0.004,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.039
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "name": "Echo",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "feet": [
+    190.7,
+    458.9
+   ],
+   "unit": 0.7031,
+   "Z": 2.842,
+   "figure": {
+    "box": [
+     142.3,
+     302.3,
+     207.7,
+     458.7
+    ],
+    "edges": {
+     "left": 142.3,
+     "right": 182.3,
+     "top": 302.3,
+     "foot": 194.3
+    },
+    "belowFeetPx": -0.2
+   },
+   "head": {
+    "box": [
+     175,
+     302.3,
+     204,
+     349.3
+    ]
+   },
+   "slotBox": [
+    153.2,
+    290.7,
+    222.6,
+    465
+   ],
+   "units": {
+    "figure": [
+     -68.8,
+     -222.7,
+     24.1,
+     -0.3
+    ],
+    "head": [
+     -22.3,
+     -222.7,
+     18.9,
+     -155.8
+    ]
+   },
+   "skin": null
+  },
+  {
+   "id": "c3",
+   "name": "Lyra",
+   "phone": "390x844",
+   "stage": [
+    390,
+    653
+   ],
+   "feet": [
+    63.6,
+    570.5
+   ],
+   "unit": 1.2036,
+   "Z": 1.66,
+   "figure": {
+    "box": [
+     13.3,
+     367,
+     140.3,
+     584.7
+    ],
+    "edges": {
+     "left": 13.3,
+     "right": 249.7,
+     "top": 367,
+     "foot": 68.3
+    },
+    "belowFeetPx": 14.2
+   },
+   "head": {
+    "box": [
+     61,
+     367,
+     135,
+     450.7
+    ]
+   },
+   "slotBox": [
+    4.2,
+    397.6,
+    125.8,
+    581
+   ],
+   "units": {
+    "figure": [
+     -41.8,
+     -169.1,
+     63.8,
+     11.8
+    ],
+    "head": [
+     -2.2,
+     -169.1,
+     59.3,
+     -99.6
+    ]
+   },
+   "skin": {
+    "own": "#F5B56C",
+    "ownLch": {
+     "L": 0.818,
+     "C": 0.117,
+     "h": 68.6
+    },
+    "lampSide": "the picture's right",
+    "lampEdgePx": [
+     65,
+     474
+    ],
+    "lit": {
+     "px": 5833,
+     "colour": "#F5B368",
+     "lch": {
+      "L": 0.813,
+      "C": 0.12,
+      "h": 68.3
+     },
+     "hueOffDeg": -0.3,
+     "lightnessOff": -0.005,
+     "chromaOff": 0.003,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.013
+    },
+    "far": {
+     "px": 929,
+     "colour": "#F5B368",
+     "lch": {
+      "L": 0.813,
+      "C": 0.12,
+      "h": 68.3
+     },
+     "hueOffDeg": -0.3,
+     "lightnessOff": -0.005,
+     "chromaOff": 0.003,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.012
+    }
+   }
+  },
+  {
+   "id": "c8",
+   "name": "Mira",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "feet": [
+    352.7,
+    412.9
+   ],
+   "unit": 0.7287,
+   "Z": 2.827,
+   "figure": {
+    "box": [
+     323.3,
+     245.3,
+     384,
+     412
+    ],
+    "edges": {
+     "left": 323.3,
+     "right": 18,
+     "top": 245.3,
+     "foot": 139
+    },
+    "belowFeetPx": -0.9
+   },
+   "head": {
+    "box": [
+     331.3,
+     245.3,
+     384,
+     304.3
+    ]
+   },
+   "slotBox": [
+    319.7,
+    240.4,
+    386.7,
+    419.2
+   ],
+   "units": {
+    "figure": [
+     -40.3,
+     -230,
+     43,
+     -1.2
+    ],
+    "head": [
+     -29.3,
+     -230,
+     43,
+     -149
+    ]
+   },
+   "skin": {
+    "own": "#EDAD78",
+    "ownLch": {
+     "L": 0.796,
+     "C": 0.102,
+     "h": 60.2
+    },
+    "lampSide": "the picture's left",
+    "lampEdgePx": [
+     197,
+     19
+    ],
+    "lit": {
+     "px": 3336,
+     "colour": "#EDAB73",
+     "lch": {
+      "L": 0.792,
+      "C": 0.106,
+      "h": 60.7
+     },
+     "hueOffDeg": 0.5,
+     "lightnessOff": -0.004,
+     "chromaOff": 0.004,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.016
+    },
+    "far": {
+     "px": 223,
+     "colour": "#EDAB73",
+     "lch": {
+      "L": 0.792,
+      "C": 0.106,
+      "h": 60.7
+     },
+     "hueOffDeg": 0.5,
+     "lightnessOff": -0.004,
+     "chromaOff": 0.004,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.022
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "name": "Echo",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "feet": [
+    196.6,
+    412
+   ],
+   "unit": 0.7247,
+   "Z": 2.842,
+   "figure": {
+    "box": [
+     147,
+     250.3,
+     214.7,
+     411.7
+    ],
+    "edges": {
+     "left": 147,
+     "right": 187.3,
+     "top": 250.3,
+     "foot": 139.3
+    },
+    "belowFeetPx": -0.3
+   },
+   "head": {
+    "box": [
+     180.7,
+     250.3,
+     210.7,
+     299
+    ]
+   },
+   "slotBox": [
+    158,
+    238.6,
+    229.4,
+    418.3
+   ],
+   "units": {
+    "figure": [
+     -68.4,
+     -223.1,
+     24.9,
+     -0.5
+    ],
+    "head": [
+     -22,
+     -223.1,
+     19.4,
+     -155.9
+    ]
+   },
+   "skin": null
+  },
+  {
+   "id": "c3",
+   "name": "Lyra",
+   "phone": "402x742",
+   "stage": [
+    402,
+    551
+   ],
+   "feet": [
+    65.5,
+    527
+   ],
+   "unit": 1.2406,
+   "Z": 1.66,
+   "figure": {
+    "box": [
+     13,
+     316.7,
+     144.3,
+     541.3
+    ],
+    "edges": {
+     "left": 13,
+     "right": 257.7,
+     "top": 316.7,
+     "foot": 9.7
+    },
+    "belowFeetPx": 14.3
+   },
+   "head": {
+    "box": [
+     62.3,
+     316.7,
+     138.7,
+     403
+    ]
+   },
+   "slotBox": [
+    4.4,
+    348.7,
+    129.7,
+    537.8
+   ],
+   "units": {
+    "figure": [
+     -42.3,
+     -169.5,
+     63.5,
+     11.6
+    ],
+    "head": [
+     -2.6,
+     -169.5,
+     59,
+     -100
+    ]
+   },
+   "skin": {
+    "own": "#F5B56C",
+    "ownLch": {
+     "L": 0.818,
+     "C": 0.117,
+     "h": 68.6
+    },
+    "lampSide": "the picture's right",
+    "lampEdgePx": [
+     79,
+     497
+    ],
+    "lit": {
+     "px": 6199,
+     "colour": "#F5B368",
+     "lch": {
+      "L": 0.813,
+      "C": 0.12,
+      "h": 68.3
+     },
+     "hueOffDeg": -0.3,
+     "lightnessOff": -0.005,
+     "chromaOff": 0.003,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.014
+    },
+    "far": {
+     "px": 1007,
+     "colour": "#F5B368",
+     "lch": {
+      "L": 0.813,
+      "C": 0.12,
+      "h": 68.3
+     },
+     "hueOffDeg": -0.3,
+     "lightnessOff": -0.005,
+     "chromaOff": 0.003,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.011
+    }
+   }
+  },
+  {
+   "id": "c8",
+   "name": "Mira",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "feet": [
+    377.2,
+    517.4
+   ],
+   "unit": 0.7794,
+   "Z": 2.827,
+   "figure": {
+    "box": [
+     345.7,
+     338.3,
+     410.7,
+     517
+    ],
+    "edges": {
+     "left": 345.7,
+     "right": 19.3,
+     "top": 338.3,
+     "foot": 224
+    },
+    "belowFeetPx": -0.4
+   },
+   "head": {
+    "box": [
+     354.7,
+     338.3,
+     410.7,
+     401.3
+    ]
+   },
+   "slotBox": [
+    341.9,
+    332.9,
+    413.6,
+    524.2
+   ],
+   "units": {
+    "figure": [
+     -40.5,
+     -229.7,
+     42.9,
+     -0.5
+    ],
+    "head": [
+     -28.9,
+     -229.7,
+     42.9,
+     -148.9
+    ]
+   },
+   "skin": {
+    "own": "#EDAD78",
+    "ownLch": {
+     "L": 0.796,
+     "C": 0.102,
+     "h": 60.2
+    },
+    "lampSide": "the picture's left",
+    "lampEdgePx": [
+     196,
+     21
+    ],
+    "lit": {
+     "px": 3791,
+     "colour": "#EDAB73",
+     "lch": {
+      "L": 0.792,
+      "C": 0.106,
+      "h": 60.7
+     },
+     "hueOffDeg": 0.5,
+     "lightnessOff": -0.004,
+     "chromaOff": 0.004,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.012
+    },
+    "far": {
+     "px": 291,
+     "colour": "#EDAB73",
+     "lch": {
+      "L": 0.792,
+      "C": 0.106,
+      "h": 60.7
+     },
+     "hueOffDeg": 0.5,
+     "lightnessOff": -0.004,
+     "chromaOff": 0.004,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.031
+    }
+   }
+  },
+  {
+   "id": "c9",
+   "name": "Echo",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "feet": [
+    210.3,
+    516.5
+   ],
+   "unit": 0.7752,
+   "Z": 2.842,
+   "figure": {
+    "box": [
+     157,
+     344,
+     229.3,
+     516.3
+    ],
+    "edges": {
+     "left": 157,
+     "right": 200.7,
+     "top": 344,
+     "foot": 224.7
+    },
+    "belowFeetPx": -0.2
+   },
+   "head": {
+    "box": [
+     193,
+     344,
+     225,
+     396
+    ]
+   },
+   "slotBox": [
+    169,
+    331,
+    245.4,
+    523.2
+   ],
+   "units": {
+    "figure": [
+     -68.8,
+     -222.5,
+     24.6,
+     -0.2
+    ],
+    "head": [
+     -22.3,
+     -222.5,
+     19,
+     -155.4
+    ]
+   },
+   "skin": null
+  },
+  {
+   "id": "c3",
+   "name": "Lyra",
+   "phone": "430x932",
+   "stage": [
+    430,
+    741
+   ],
+   "feet": [
+    70.1,
+    639.5
+   ],
+   "unit": 1.327,
+   "Z": 1.66,
+   "figure": {
+    "box": [
+     14.7,
+     414.7,
+     155,
+     655
+    ],
+    "edges": {
+     "left": 14.7,
+     "right": 275,
+     "top": 414.7,
+     "foot": 86
+    },
+    "belowFeetPx": 15.5
+   },
+   "head": {
+    "box": [
+     67.3,
+     414.7,
+     148.7,
+     507
+    ]
+   },
+   "slotBox": [
+    4.7,
+    448.8,
+    138.7,
+    651.1
+   ],
+   "units": {
+    "figure": [
+     -41.8,
+     -169.4,
+     64,
+     11.7
+    ],
+    "head": [
+     -2.1,
+     -169.4,
+     59.2,
+     -99.8
+    ]
+   },
+   "skin": {
+    "own": "#F5B56C",
+    "ownLch": {
+     "L": 0.818,
+     "C": 0.117,
+     "h": 68.6
+    },
+    "lampSide": "the picture's right",
+    "lampEdgePx": [
+     88,
+     522
+    ],
+    "lit": {
+     "px": 7147,
+     "colour": "#F5B368",
+     "lch": {
+      "L": 0.813,
+      "C": 0.12,
+      "h": 68.3
+     },
+     "hueOffDeg": -0.3,
+     "lightnessOff": -0.005,
+     "chromaOff": 0.003,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.012
+    },
+    "far": {
+     "px": 1124,
+     "colour": "#F5B368",
+     "lch": {
+      "L": 0.813,
+      "C": 0.12,
+      "h": 68.3
+     },
+     "hueOffDeg": -0.3,
+     "lightnessOff": -0.005,
+     "chromaOff": 0.003,
+     "shareHueMoved12": 0,
+     "shareDarker006": 0.011
+    }
+   }
+  }
+ ],
+ "spreadUnits": 0.8,
+ "problems": []
+}

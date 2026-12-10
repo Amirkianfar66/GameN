@@ -1,0 +1,62 @@
+{
+  "schema": "mothership.runtime-art-extension/1",
+  "manifestVersion": "design-0.10.3",
+  "parent": {
+    "version": "design-0.10.2",
+    "sha256": "68d4392941a27f8755dc013e2fefd86c260a00e4984be77075c5634aba92cc07"
+  },
+  "roomDrawing": "room-views-1.1.0",
+  "roomAdmission": {
+    "path": "design/releases/room-views-1.1.0.json",
+    "sha256": "73ceb337479acc27783c18e3d95de1a48758cbdcf11c7852f89b408dbbac7098"
+  },
+  "roomBundle": {
+    "url": "/art/room-views.art.601d9b6c27.css",
+    "sha256": "601d9b6c2741f33fc94df1a36ea5e643c487641a0b8d35991dc987a5228f3016",
+    "bytes": 10158
+  },
+  "foodSurface": "food-0.2.0",
+  "foodDecision": {
+    "path": "rules/overlays/planet-food-task-presentation-owner-decision-2026-12-08.json",
+    "sha256": "0cc43a3fb417b231596a10d95ee2632973a0602028ce3905497a44aa3c594e52"
+  },
+  "foodComponents": {
+    "surface": "fbc9615e54c558339b0b4f090ab4a8a78d687846",
+    "people": "fe1365d19b30d9926fbea0f18e45b280cc81a0cf",
+    "room": "8569ab707356f163647f103380754c928d27be5d"
+  },
+  "threeVersion": "0.170.0",
+  "foodFiles": {
+    "design/phone-ui/components/food-people/arms.mjs": "4b3811a526c7aada595d6cef29bd44bcd087c246be73b54e520928a590b51ac2",
+    "design/phone-ui/components/food-people/layers.mjs": "0e4922093889be6a7b59a662b69595349e08084589049c085f51d15f9ae80a6b",
+    "design/phone-ui/components/food-people/light.mjs": "469d3a8268b58173f2ae042dcb943d25609e0648a602bd40de3700a64e7e6e8c",
+    "design/phone-ui/components/food-people/motion.mjs": "4be07d8250a31e5bc0b2dca3e246040ab347188857a76d1a263e4c509e4a7064",
+    "design/phone-ui/components/food-people/rig.mjs": "1bc35cbe9af5458a1b10a494dc17eb18ec48ba18f772461717df15dfb73d8c23",
+    "design/phone-ui/components/food-people/stations.mjs": "4bc52386ff557d5745e116cacd5b9a99033cae9a8a98f71c61ad498bbe50e65a",
+    "design/phone-ui/components/food-people/view.mjs": "34f37fbbe0fbefbdc570d3cac6d345e6cd4820adcd3e48c38f7142d5a9114b0e",
+    "design/phone-ui/components/food-people/world.mjs": "4e31ff3d3aaec8fc3404294928af2ec2d82e05c5b686e3590b45654d3f723da8",
+    "design/phone-ui/components/food-room3d/endings.mjs": "d56f2457f08d98cb291ae9e863f43b25f24f6f7bb753bfbe8e8bcd5ababd73d5",
+    "design/phone-ui/components/food-room3d/figures.mjs": "a91626cda1d646caf74cc3712652671c58d0dfd440266f414bd2dac144e4ebb0",
+    "design/phone-ui/components/food-room3d/food-room3d.mjs": "93b102656d9df53fc44d504814845ed8de54ad50cfc1365130478faf59c183a1",
+    "design/phone-ui/components/food-room3d/paint.mjs": "b0108af6ca81fabc10d67052a9d224d2634b8db13c9679c762b015cad0ac5a34",
+    "design/phone-ui/components/food-room3d/room.mjs": "ba3a388fd71595267e51def7dd0fe4a2b4956c5bf25260ab79d88318e0cc4699",
+    "design/phone-ui/components/food/food-display.mjs": "e14d0cd7442221e1d432c96dad3bb23d2bb5f2da190454dfc88bb15ce6720cca",
+    "design/phone-ui/components/food/food-gauge.mjs": "ac146ab507f520faa4b59686183927e0be5eeee71efc6becfa631e6e5058797a",
+    "design/phone-ui/components/food/food-geometry.mjs": "2e2fe108ba3337fbeee54a8abcf4715e1a7724a2340b613f8395d9326a67e78c",
+    "design/phone-ui/components/food/food-icons.mjs": "467d7fcfd89d4426e94084f52f5ade73cb351b13df424357de4c6fb2fb01e45a",
+    "design/phone-ui/components/food/food-ink.mjs": "9feddc2b8cdbc83d9ffc7f0b5d9722e72fa8e82c76d34f4d94d591fa6bd42e48",
+    "design/phone-ui/components/food/food-input.mjs": "ab837fe693b4cf4319f7cf394de45ca3d53d5080816b02b53cf4e525393b1ca0",
+    "design/phone-ui/components/food/food-kit.css": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
+    "design/phone-ui/components/food/food-machine.mjs": "4489ce7437837d2ff56520875ecc830d07dcf11d655a122556d92a4ae6f8cc5b",
+    "design/phone-ui/components/food/food-notice.mjs": "cb08ee8739c17dde8a79517be4b909348af4c3efa18ac439f16607d03bcce4d0",
+    "design/phone-ui/components/food/food-pose.mjs": "2deb65ce7cb5336d6125a817131fd702e60dfa7de1850017b800a78edf784595",
+    "design/phone-ui/components/food/food-render.mjs": "6e97ec2f2bbf544995a537dea9dce578ed34c20960d47e65231164a5ac9cc3fc",
+    "design/phone-ui/components/food/food-scene.mjs": "d01ec63645e3ba0361085639729a16ffbe5809abf7e8f2b5d666adf93159e1b6",
+    "design/phone-ui/components/food/food-surface.css": "0aa89d8121b50ca8c53fc522c753c1467cd8060a33c7ebe3bf4fb47a7a27bd26",
+    "design/phone-ui/components/food/food-tags.mjs": "65ec72fd81f6c8c419bb4083a04e972f2c05150be64927f0c2c68860bdff788e",
+    "design/phone-ui/components/food/food-ui.mjs": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
+    "design/phone-ui/components/food/food.css": "8a63ef6f3ce8036f9be181f6dc272cd8f42cbd4c1d70647b772a2aadefae6a71",
+    "design/phone-ui/components/food/food.mjs": "5944e93a7d317272dba40afb5580677b7328301a7a54a43168cb42fa6ec29af0",
+    "design/phone-ui/components/food/sources.json": "f717721ac394a4ea9035bf5214c336b771d40828a9dae8f83d394af746caca60"
+  }
+}

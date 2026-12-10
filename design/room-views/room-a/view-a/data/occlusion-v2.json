@@ -1,0 +1,169 @@
+{
+ "view": "A",
+ "version": 2,
+ "rule": "version 2: for each place the view draws, each lifted piece's pixels nearer the camera than the place by more than 2 cm, in the columns of the people module's reach at the place widened by the brace (ceil(2 x camera.across / 390) plate px) and 16 plate px, in every row; a pixel held by several places' parts is kept only in the nearest place's part, drawn right after that place's person",
+ "toleranceM": 0.02,
+ "reach": {
+  "file": "kit/fronts/reach-room-people-0.2.0.json",
+  "module": {
+   "version": "room-people-0.2.0",
+   "file": "design/phone-ui/components/room-people/room-people.mjs",
+   "sha256": "31891a7ab6c6d307fb668f015e1b83f540a70ed4b5058aa23aa2490a70bf16ac",
+   "pr": "#405",
+   "commit": "ac9f620e761cd01e4b68fee18de97cc7fb1074b8"
+  }
+ },
+ "places": {
+  "A3": {
+   "name": "Echo",
+   "Z": 2.842,
+   "reach": [
+    271,
+    636,
+    734,
+    1228
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    250,
+    755
+   ]
+  },
+  "A2": {
+   "name": "Mira",
+   "Z": 2.827,
+   "reach": [
+    601,
+    636,
+    1024,
+    1230
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    580,
+    1024
+   ]
+  },
+  "A5": {
+   "name": "Lyra",
+   "Z": 1.66,
+   "reach": [
+    0,
+    582,
+    620,
+    1536
+   ],
+   "bracePx": 5,
+   "padPx": 16,
+   "columns": [
+    0,
+    641
+   ]
+  }
+ },
+ "parts": [
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "E floor hatch",
+   "layer": "RA-A-3-E-floor-hatch.png",
+   "file": "front-A3-floor-hatch.png",
+   "px": 34910,
+   "perPlacePx": 54113,
+   "box": [
+    251,
+    1119,
+    544,
+    1314
+   ],
+   "pixelsSha256": "b94a9b8c1f781376067561f1e7691e3f2b38ca13be1712488d2c5e8dedff15dc"
+  },
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "E hatch lid",
+   "layer": "RA-A-3-E-hatch-lid.png",
+   "file": "front-A3-hatch-lid.png",
+   "px": 20866,
+   "perPlacePx": 20866,
+   "box": [
+    250,
+    987,
+    399,
+    1178
+   ],
+   "pixelsSha256": "650a8f6af59ea25cedb414fc2ab2586dcb4b03716a542b9f6d963110626fd5a3"
+  },
+  {
+   "place": "A3",
+   "name": "Echo",
+   "piece": "wall food capsule",
+   "layer": "RA-A-4-wall-food-capsule.png",
+   "file": "front-A3-food-capsule.png",
+   "px": 4215,
+   "perPlacePx": 4215,
+   "box": [
+    250,
+    723,
+    283,
+    854
+   ],
+   "pixelsSha256": "a7b4306c4e79bdd0b79767cb7ddfc8ad623eaa197730663e8794d320d04b6fdb"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E floor hatch",
+   "layer": "RA-A-3-E-floor-hatch.png",
+   "file": "front-A5-floor-hatch.png",
+   "px": 19203,
+   "perPlacePx": 19203,
+   "box": [
+    301,
+    1299,
+    571,
+    1498
+   ],
+   "pixelsSha256": "dc794690aee65077e3269561500451a60cce75851d8d2b92b6e69233442c0738"
+  },
+  {
+   "place": "A5",
+   "name": "Lyra",
+   "piece": "E toolbox",
+   "layer": "RA-A-3-E-toolbox.png",
+   "file": "front-A5-toolbox.png",
+   "px": 36124,
+   "perPlacePx": 36124,
+   "box": [
+    382,
+    1318,
+    597,
+    1536
+   ],
+   "pixelsSha256": "071726dca900099f7e4e7adac31ce60f1eb40faabf45dcb51c196086dc6c8062"
+  }
+ ],
+ "order": [
+  "the plate (RA-A-4, every piece painted in it)",
+  "Echo",
+  "E floor hatch's part in front of A3 (front-A3-floor-hatch.png)",
+  "E hatch lid's part in front of A3 (front-A3-hatch-lid.png)",
+  "wall food capsule's part in front of A3 (front-A3-food-capsule.png)",
+  "Mira",
+  "Lyra",
+  "E floor hatch's part in front of A5 (front-A5-floor-hatch.png)",
+  "E toolbox's part in front of A5 (front-A5-toolbox.png)"
+ ],
+ "dedup": {
+  "perPlacePx": 172664,
+  "keptPx": 115318
+ },
+ "version1": {
+  "file": "occlusion.json",
+  "sha256": "ff94382616845a7cc2ddbcb87a73dd2eb3fb545244813a29c30119c11073037d",
+  "frontParts": [],
+  "kept": "as it was: its record and front files, unchanged"
+ }
+}

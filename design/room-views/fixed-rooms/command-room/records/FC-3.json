@@ -1,0 +1,145 @@
+{
+ "piece": "FC",
+ "room": "the Command Room",
+ "pass": "step 3: the food hatch built into the console's right end cap, one masked edit of FC-2c (sheet FC version 5)",
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image and a mask)",
+ "date": "2026-11-29T18:31:47+00:00",
+ "request_id": "req_84c938eae3d546a18091d09f5b22ed2c",
+ "authority": "the Lead's go of 29 November 2026 (about 18:30 UTC) for FC step 3 under sheet FC version 5, one picture",
+ "sheet": {
+  "page": "Sheet FC Command Room",
+  "version": "1795976892-fabd (version 5)",
+  "manifest": {
+   "file": "sheet-fc.json",
+   "sha256": "79f40ac431b395bccd72c5c1ad38460facbcefdde1c77469dcbddbf60f7f5653"
+  },
+  "prompts": {
+   "file": "fc-prompts.txt",
+   "sha256": "e49c3a86abe247263eb6c4892ab6a43067c3b1331274913930e8ba7986f85f11"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "f8ec49a77bd7ebc916ef511d276dc56ca5f76655207dc2de597bfe5cc6654cf8",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "every file of version 5 (but its page) downloaded into a fresh folder; the check run alone before the call: exit 0",
+  "compositeFC2c.py": "9d2cfb45c46813bde254654e49b1373bbd7df364ad2a64a03793f1a26a7eeb73"
+ },
+ "start": {
+  "name": "FC-2c",
+  "rebuiltWith": "python3 -I compositeFC2c.py <records folder> <out>, from this page's FC-1v3, FC-2-raw and FC-2",
+  "file": "37508eb01f007fc40f958216bc0007f1e7fb061a8f02adc4d2ae7e2bdf060a02",
+  "pixels": "4b3cf0dc76458433fcab250db1c84c7fe4c39a8928eed4b68dba51113061f69a",
+  "matchesGo": true
+ },
+ "prompt_key": "s3",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with warm luminous accents against deep gold-brown shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: lived-in, cyber, illustrated science fiction, lit and readable: warm cream light against deep gold-brown shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Command Room, the ship's bridge, in the same illustrated world: gold and brass steel, lit warm. The whole room is one yellow-gold family, the colours of the attached guide: deep gold-brown in the shadows and corners (#40300A, #7A5A0C), dark gold on the walls and the floor (#C4950F), turning bright gold and pale where the light falls (#EFC62F, #F9E48C). The light is warm: the three ceiling lamps glow cream (#FCE3A0), with a warm paper-white glow (#F4EBDD) on the ceiling around them and soft pools of light on the floor below. Walls, panels, conduits and floor plates take their colour from that family; worn edges and seams show darker brown; nothing is neutral grey, and nothing is orange, red, teal, blue or purple. The shadows are deep gold-brown, never black or grey. Labels and paper are blank, in a warm paper white (#F4EBDD). The window is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked shape, and leave everything outside it exactly as it is. The masked shape holds one small food dispenser that fills the shape exactly, with nothing of it outside the shape, painted in full detail in the picture's style and light. It is built into the console bank's sloped right end, set into the end's angled face within its own frame, in the console's own colours: a small round lens high on its front, unlit and dark; below it, a large closed hatch of warm paper-white filling most of the front, with a small dark handle along its bottom edge; no vent slots; nothing written, printed or lit on it. Paint it in the same metal, paint and wear as the console.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "2916aec6b1f7c2f1cf759cccfb0fec9d4c74a9a5702c343f862d4f1b253a796d",
+ "revised_prompt": null,
+ "inputs": [
+  {
+   "order": 1,
+   "file": "FC-3-S3-input.png",
+   "sha256": "598709d1ec624bf461e5380d5d97cf8dc8d4df1ba38242a82be5f326789d0e88"
+  }
+ ],
+ "mask": {
+  "file": "FC-3-S3-mask.png",
+  "sha256": "6b7214531e2128c38071f905445a5f8753cdb0a284524bae928a5a7864560d4b",
+  "convention": "alpha 0 = repaint"
+ },
+ "maskSource": {
+  "file": "img/fc-place3.png",
+  "sha256": "b302e97dd884a3ef8a18c3467f3b7710ad98a3a806991a6d429dea967fff12d5",
+  "rawMaskAlpha": "f7fccc5656132788a9f79d30ff18373b72be6c1948e1732cea7a05093624f45d",
+  "share": 0.0008
+ },
+ "guide": "img/fc-guide-s3.png 598709d1ec624bf461e5380d5d97cf8dc8d4df1ba38242a82be5f326789d0e88 (the input equals it byte for byte)",
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "raw": {
+   "file": "FC-3-raw.png",
+   "sha256": "ccded99e4179c8347a6af85e3476c4a4696a44bacc8f8ea884f4f12fe798abad"
+  },
+  "kept": {
+   "file": "FC-3.png",
+   "sha256": "883d1b67831a4cc903a48415bcff95363f674faf8eb1e51e0bc794bdd47cdeb0"
+  },
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2216,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 680
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3588
+ },
+ "cost_usd_est": 0.0568,
+ "fourRoomsRunningTotal": {
+  "images": 12,
+  "usd": 0.6882,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "ownerReferencePictures": "none used",
+ "keep": {
+  "moreThan4pxOutsideMask": {
+   "meanAbsDiff": 0.0,
+   "maxAbsDiff": 1
+  }
+ },
+ "lift": {
+  "food capsule": 1182
+ },
+ "liftMissing": [],
+ "rebuildMeanAbsDiff": 0.0058,
+ "colour": {
+  "map": "img/fc-regions-fitted.png",
+  "pass": false,
+  "result": {
+   "walls and floor in the base": false,
+   "each wall and the floor in the base": true,
+   "not other rooms' colours": true,
+   "not grey": true,
+   "median lightness": true,
+   "accents only the base, the lamps and the capsule": true,
+   "openings flat black": true
+  },
+  "inBase": 0.598,
+  "medianHue": 68.7,
+  "foreignTotal": 0.0027,
+  "grey": 0.0051,
+  "medianL": 0.491,
+  "strayShare": 0.00137,
+  "openingsP95L": 0.067,
+  "note": "walls and floor in the base 59.8 % against 60 %: the gate the Lead accepted with a note in the go (the fitted map counts the floor under the guide's furniture places, where FC-1 v3 paints the lamps' pale pools); FC-2c alone scores 59.8 % on the same map, so step 3 changes nothing there; every other gate passes"
+ },
+ "byEye": "the raw paints the hatch in the end cap's gold: a dark round lens, unlit, above a closed paper-white hatch in a frame with a dark handle at its foot; nothing written, nothing lit. It reshapes the end cap around them: the lens is about 8 px in radius (the plan: 2.2), centre about (834, 794), its top just above the mask; the hatch sits lower than planned (its white plate about x 826-864, y 808-828 against the plan's y 797-825), and its bottom frame and handle fall below the mask's foot (about y 828-838). The kept picture keeps the lens and the white plate, the plate's bottom edge and the handle cut at the mask's foot.",
+ "rerun": "none: the only failed gate is the one accepted in the go",
+ "review": {
+  "result": "accepted as a raw, the Lead's call (29 November 2026, about 18:34 UTC); the plain kept picture (883d1b67…) is not used",
+  "why": "the raw reads well: a dark lens above a paper-white hatch in its frame, the handle at its foot, all in the end cap's gold; the kept picture cuts the plate's foot and handle",
+  "gate": "the base gate at 59.8 % is the pre-accepted note; step 3 changes nothing there",
+  "next": "Rooms makes FC-3c from the raw",
+  "status": "FC's pictures complete; no more image calls planned for the four rooms"
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FC-3.json",
+  "originalSha256": "79df3d4050430f368bbc8981a98d88d338e5c2d14c208d09a73285d5f6bd8c1a",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

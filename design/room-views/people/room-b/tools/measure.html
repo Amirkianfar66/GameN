@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>measure</title>
+<style>html, body { margin: 0; background: transparent; }</style>
+<div id="solo"></div>
+<script type="module">
+  import {drawStation} from '../module/room-b-views/station.mjs';
+  import {STATIONS_D} from '../module/room-b-views/stations-d.mjs';
+  import {STATIONS_B} from '../module/room-b-views/stations-b.mjs';
+  import {STATIONS_E} from '../module/room-b-views/stations-e.mjs';
+  import {STATIONS_C} from '../module/room-b-views/stations-c.mjs';
+  import {VIEW} from '../module/room-b-people/draw.mjs';
+  import {crew} from '../module/room-b-people/lib.mjs';
+  const svg = (part, {feet, unit}) => {
+    if (!part) return '';
+    const [bx, by, bw, bh] = VIEW.box, [ax, ay] = VIEW.anchor;
+    return `<svg viewBox="${VIEW.box.join(' ')}" style="position:absolute;display:block;overflow:visible;left:${feet[0] - (ax - bx) * unit}px;top:${feet[1] - (ay - by) * unit}px;width:${bw * unit}px;height:${bh * unit}px"><defs>${part.defs}</defs><g transform="${VIEW.mirror}">${part.body}</g></svg>`;
+  };
+  window.measure = {
+    stations: {B: STATIONS_B, C: STATIONS_C, D: STATIONS_D, E: STATIONS_E},
+    skin: id => crew.CREW[id].skin,
+    /** Puts one layer of a station's person alone on a clear ground. what: 'figure' (with its front), 'head', 'skin'. */
+    solo(view, id, what, at, size) {
+      const who = window.measure.stations[view][id];
+      let markup;
+      if (what === 'figure') { const d = drawStation(who, {prefix: 'm', live: false}); markup = svg(d.figure, at) + svg(d.front, at); }
+      else if (what === 'head') markup = svg(drawStation(who, {prefix: 'h', live: false, only: ['head']}).figure, at);
+      else markup = svg(drawStation(who, {prefix: 'q', live: false, finish: false, only: ['head']}).figure, at);
+      const solo = document.getElementById('solo');
+      solo.style.cssText = `position:relative;width:${size[0]}px;height:${size[1]}px;overflow:hidden`;
+      solo.innerHTML = markup;
+      return who.face !== false;
+    },
+  };
+</script>

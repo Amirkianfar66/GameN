@@ -1,0 +1,33 @@
+{
+ "view": "FC",
+ "step": 3,
+ "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+ "start": {
+  "pinnedStart": "FC-2c",
+  "isThePinnedStart": true
+ },
+ "kept": {
+  "pinnedKept": "FC-3c",
+  "isThePinnedKept": true
+ },
+ "outline": "img/fc-place3-3c.png",
+ "split": "img/fc-split3-3c.png",
+ "pieces": {
+  "food capsule": {
+   "file": "fc-l3-food-capsule.png",
+   "sha256": "3e6ce395b822511596abc881fc1af0465b862924e00fb1e1f8c6bd667c0506bf",
+   "px": 1232,
+   "x": [
+    822,
+    866
+   ],
+   "y": [
+    784,
+    829
+   ],
+   "shareOfItsOutline": 0.8567
+  }
+ },
+ "missing": [],
+ "rebuildMeanAbsDiff": 0.0019
+}

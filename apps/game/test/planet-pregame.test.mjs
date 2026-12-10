@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS,PLANET_ROOM_DRAWING_ART_VERSION,PLANET_BOARDING_DUSK_ART_VERSION} from '@mothership/contracts';
+import {PLANET_GAME_PINS,PLANET_PHONE_OFFER_PINS,PLANET_BLACKOUT_PINS,PLANET_FOOD_TASK_PINS,PLANET_ROOM_DRAWING_ART_VERSION,PLANET_BOARDING_DUSK_ART_VERSION,PLANET_PAINTED_ROOMS_FOOD_ART_VERSION} from '@mothership/contracts';
 import {createPlanetPregame,publicFilmRoster,PREGAME_ROLE_IDS} from '../dist/index.js';
 
 function memory(initial=null){let value=initial;return {load:()=>value,save:next=>{value=next},clear:()=>{value=null},get value(){return value}};}
@@ -122,7 +122,9 @@ test('Last Light uses the same server window and public cast on the phone, table
    r.advance(3490);assert.equal(r.controller.sample(),null);
   }
   const r=rig();r.update({...stage,setupFlowVersion:3});assert.equal(r.controller.sample(),null);
-  r.update({...stage,versions:{...versions,assetManifestVersion:'design-0.10.3'}});assert.equal(r.controller.sample(),null);
+  r.update({...stage,versions:{...versions,assetManifestVersion:'unregistered-art-test'}});assert.equal(r.controller.sample(),null);
+  r.update({...stage,versions:{...versions,assetManifestVersion: PLANET_PAINTED_ROOMS_FOOD_ART_VERSION}});
+  assert.equal(r.controller.sample().cast.release,'boarding-at-last-light-1.0.0');
   r.update(stage);const key=r.controller.sample().cast.key;
   r.update({...stage,versions:dusk});assert.notEqual(r.controller.sample().cast.key,key);
  }

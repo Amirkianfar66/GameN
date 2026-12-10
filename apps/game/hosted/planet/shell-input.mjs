@@ -364,14 +364,14 @@ export function shellSheet(model,{listOpen=false,flow=null,promises=null,windows
  * model painted before and this one), and this phone's own pick in its action (`flow`, actions-input.mjs
  * actionsFlow, which the check, "Outcome unknown" and "Moved to A3" name). Concealed, the shell drops this viewer's inputs itself; the tabs are still given so the
  * bars keep their shape and the stage its size. A shared display takes taps: it has no tabs, Promises, target bar
- * or chip, so its only controls are ⋮, the Settings sheet's Close and Retry.
+ * or chip. It keeps ⋮ and the Settings sheet's Close. Its reconnecting banner has no Retry.
  */
 export function shellInput(model,{view='room',room=null,food=null,reducedMotion=false,lastRound=null,listOpen=false,closed=null,flow=null,promises=null,windows=null,decision=null,seen=null,seenVersions=null}={}){
  const display=model.surface!=='player',status=shellStatus(model,{food}),hidden=status==='concealed';
  return {
   // Without a current state the model has no versions either. The person kept as last seen is drawn with the versions
   // last seen with them (`seenVersions`), so their portrait stays the same picture and never falls back to older art.
-  status,interactive:true,reducedMotion:!!reducedMotion,viewer:display?null:model.ownSeatId??null,versions:model.versions??(model.connection!=='live'?seenVersions:null)??null,
+  status,surface:display?'display':'phone',interactive:true,reducedMotion:!!reducedMotion,viewer:display?null:model.ownSeatId??null,versions:model.versions??(model.connection!=='live'?seenVersions:null)??null,
   bar:shellBar(model,{lastRound}),tabs:display?null:shellTabs(model,{view,seen}),
   target:hidden?null:shellTarget(model,{view}),chip:hidden?null:shellChip(model,{view,room}),banner:hidden?null:shellBanner(model,{lastRound}),
   toast:hidden?null:shellToast(model,{closed,flow}),sheet:hidden?null:shellSheet(model,{listOpen,flow,promises,windows,decision}),

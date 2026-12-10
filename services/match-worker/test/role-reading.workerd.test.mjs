@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  PlanetSessionSnapshotSchema, planetBoardingFilmRelease, PLANET_ROOM_DRAWING_ART_VERSION,
-  PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION,
+  PlanetSessionSnapshotSchema, planetBoardingFilmRelease, planetCanPlayFilm, resolvePlanetReleaseCapabilities,
+  PLANET_FOOD_TASK_PINS, PLANET_ROOM_DRAWING_ART_VERSION, PLANET_BOARDING_DUSK_ART_VERSION, PLANET_BOARDING_LAST_LIGHT_ART_VERSION,
 } from '@mothership/contracts';
 import { makeRoleReadingFixture } from './role-reading-fixture.mjs';
 
@@ -73,7 +73,7 @@ async function setupRoom(fixture, count, { seatedHost = true } = {}) {
   await fixture.advance(room, choosing.setup.endsAt);
   const reading = await host.view(view => view.status === 'reading');
   const audiences = [...(seatedHost ? [] : [host]), display, pending];
-  return { room, host, players, reading, audiences, display, pending };
+  return { room, host, players, choosing, reading, audiences, display, pending };
 }
 
 function checkCard(snapshot, person, slots) {
@@ -267,3 +267,82 @@ for (const [profile, savedArt, savedFilm] of [
     assert.equal(PlanetSessionSnapshotSchema.safeParse({...next, setupFlowVersion:3}).success, false);
   });
 }
+
+test('painted Rooms and 3D Food stay pinned when the Worker creation selector changes',
+  { timeout: 45_000 }, async t => {
+    const fixture = await makeRoleReadingFixture(t, 'flow3');
+
+    async function recordLobby(uid, playerCount, assetManifestVersion, setupFlowVersion) {
+      const request = { operation: 'create', requestId: 'original-' + uid, playerCount, hostPlayerName: 'Host' };
+      const created = await fixture.post(uid, '/v1/request', request);
+      assert.equal(created.status, 200);
+      const room = success(created.body);
+      const view = await current(await fixture.connect(uid, room));
+      assert.equal(view.status, 'lobby');
+      assert.deepEqual(view.versions, { ...PLANET_FOOD_TASK_PINS, assetManifestVersion });
+      assert.equal(view.setupFlowVersion, setupFlowVersion);
+      const capabilities = resolvePlanetReleaseCapabilities(view.versions);
+      assert.equal(capabilities?.roomDrawing, 'room-drawing-1.0.0');
+      assert.equal(capabilities?.foodSurface, undefined);
+      return { uid, request, room, view };
+    }
+
+    const old = await recordLobby('older-host', 7, PLANET_ROOM_DRAWING_ART_VERSION, 3);
+    await fixture.restart('current');
+    const currentSaved = await recordLobby('current-host', 8, PLANET_BOARDING_LAST_LIGHT_ART_VERSION, 4);
+    await fixture.restart('paintedRooms');
+    for (const { uid, request, room, view } of [old, currentSaved]) {
+      const reused = await fixture.post(uid, '/v1/request', request);
+      assert.equal(reused.status, 200);
+      assert.deepEqual(success(reused.body), room);
+      assert.deepEqual(await current(await fixture.connect(uid, room)), view);
+    }
+
+    const { room, host, players, choosing, reading, audiences, display } = await setupRoom(fixture, 9, { seatedHost: false });
+    const versions = { ...PLANET_FOOD_TASK_PINS, assetManifestVersion: 'design-0.10.3' };
+    assert.deepEqual(choosing.versions, versions);
+    assert.equal(choosing.setupFlowVersion, 4);
+    assert.deepEqual(reading.versions, versions);
+    assert.equal(reading.setupFlowVersion, 4);
+    const capabilities = resolvePlanetReleaseCapabilities(reading.versions);
+    assert.equal(capabilities?.roomDrawing, 'room-views-1.1.0');
+    assert.equal(capabilities?.foodSurface, 'food-0.2.2');
+    assert.equal(planetCanPlayFilm(reading.versions, reading.setupFlowVersion, 'role'), true);
+    assert.equal(reading.setup.startedAt, choosing.setup.endsAt);
+    assert.equal(reading.setup.roleFilmStartsAt - reading.setup.startedAt, 10_000);
+    assert.equal(reading.setup.endsAt - reading.setup.roleFilmStartsAt, 20_000);
+    await fixture.advance(room, reading.setup.roleFilmStartsAt);
+    for (const person of players) checkFilm(await current(person.peer), person);
+    for (const audience of audiences) deniedFilm(await current(audience));
+
+    await fixture.advance(room, reading.setup.endsAt);
+    for (const person of players) success(await ready(person.peer, 'ready-painted'));
+    const boarding = await host.view(view => view.status === 'boarding');
+    assert.deepEqual(boarding.versions, versions);
+    assert.equal(planetBoardingFilmRelease(boarding.versions, boarding.setupFlowVersion), 'boarding-at-last-light-1.0.0');
+    assert.equal(boarding.setup.endsAt - boarding.setup.startedAt, 10_000);
+    deniedFilm(boarding);
+    const shown = await current(display);
+    assert.deepEqual(shown.setup, boarding.setup);
+    assert.deepEqual(shown.members, boarding.members);
+    deniedFilm(shown);
+
+    await fixture.restart('current');
+    const replay = await fixture.post('role-host-9', '/v1/request', {
+      operation: 'create', requestId: 'role-room-9', playerCount: 9,
+    });
+    assert.equal(replay.status, 200);
+    assert.deepEqual(success(replay.body), room);
+    const resumed = await fixture.connect('role-host-9', room);
+    assert.deepEqual(await current(resumed), boarding);
+    await fixture.advance(room, boarding.setup.endsAt);
+    const playing = await resumed.view(view => view.status === 'running');
+    assert.deepEqual(playing.versions, versions);
+    assert.equal(playing.publicView.phase.kind, 'FOOD_SUPPLY');
+    assert.deepEqual(playing.foodPublicView.versions, versions);
+    assert.equal(playing.foodPlayerView, null, 'the seatless host receives no private Food view');
+    const seated = await current(await fixture.connect('insider-9', room));
+    assert.equal(seated.selfSeatId, 'seat-1');
+    assert.deepEqual(seated.foodPlayerView.versions, versions);
+    await recordLobby('host-after-rollback', 7, PLANET_BOARDING_LAST_LIGHT_ART_VERSION, 4);
+  });

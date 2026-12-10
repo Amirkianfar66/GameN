@@ -1,0 +1,301 @@
+{
+ "sheet": "Sheet FP",
+ "room": {
+  "size": {
+   "W": 3.4,
+   "D": 4.4,
+   "H": 2.7
+  },
+  "colours": {
+   "deep": "#0D1733",
+   "shadow": "#1B2A57",
+   "mid": "#303F80",
+   "light": "#5763A9",
+   "pale": "#9C9CD9",
+   "accent": "#F7C52B",
+   "glow": "#F9E48C",
+   "source": "a proposal: navy, with the caption yellow for the lamp and the door light"
+  },
+  "lights": [
+   [
+    0,
+    2.19,
+    3
+   ]
+  ]
+ },
+ "roomId": "capsule",
+ "version": 2,
+ "date": "2026-11-29",
+ "layout": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the talk screen's stage, under its top bar: 70 degrees across where the painting covers the stage's height, else as much of the painting's height as stays inside it (66.7 at 390 x 844, 66.0 at 430 x 932)",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      745
+     ],
+     "fovDeg": 66.7,
+     "paintingRect": [
+      110.3,
+      0,
+      913.7,
+      1534.8
+     ],
+     "scale": 2.0601
+    },
+    "430x932": {
+     "stage": [
+      430,
+      833
+     ],
+     "fovDeg": 66,
+     "paintingRect": [
+      115.9,
+      0,
+      908.1,
+      1534.8
+     ],
+     "scale": 1.8425
+    },
+    "402x742": {
+     "stage": [
+      402,
+      643
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      84,
+      939.3,
+      1450.8
+     ],
+     "scale": 2.1256
+    }
+   }
+  }
+ },
+ "people": {
+  "P1": {
+   "name": "Mira",
+   "crew": "c8",
+   "standIn": true,
+   "pose": "sit",
+   "mirror": true,
+   "about": "The left chair, facing right across the table (the lower player number)",
+   "at": [
+    -0.75,
+    2.5
+   ],
+   "on": "the floor",
+   "distM": 2.61,
+   "painting": {
+    "anchor": [
+     328.9,
+     1104.5
+    ],
+    "unitPx": 1.7514,
+    "standingCrewPx": 420
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 204,
+     "marginsPx": {
+      "left": 74,
+      "right": 235,
+      "top": 389,
+      "foot": 202
+     },
+     "press": 47.3,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 228,
+     "marginsPx": {
+      "left": 80,
+      "right": 260,
+      "top": 435,
+      "foot": 226
+     },
+     "press": 52.8,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 197,
+     "marginsPx": {
+      "left": 84,
+      "right": 240,
+      "top": 338,
+      "foot": 156
+     },
+     "press": 45.8,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      2.19,
+      3
+     ],
+     "distM": 1.72,
+     "azimuthDeg": 56.3,
+     "elevationDeg": 58.5,
+     "share": 1
+    }
+   ]
+  },
+  "P2": {
+   "name": "Atlas",
+   "crew": "c4",
+   "standIn": true,
+   "pose": "sit",
+   "mirror": false,
+   "about": "The right chair, facing left across the table",
+   "at": [
+    0.75,
+    2.5
+   ],
+   "on": "the floor",
+   "distM": 2.61,
+   "painting": {
+    "anchor": [
+     695.1,
+     1104.5
+    ],
+    "unitPx": 1.7514,
+    "standingCrewPx": 420
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 204,
+     "marginsPx": {
+      "left": 235,
+      "right": 79,
+      "top": 392,
+      "foot": 202
+     },
+     "press": 47.3,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 228,
+     "marginsPx": {
+      "left": 259,
+      "right": 85,
+      "top": 439,
+      "foot": 226
+     },
+     "press": 52.8,
+     "tagAt100": "the feet",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 197,
+     "marginsPx": {
+      "left": 239,
+      "right": 89,
+      "top": 341,
+      "foot": 156
+     },
+     "press": 45.8,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      2.19,
+      3
+     ],
+     "distM": 1.72,
+     "azimuthDeg": -56.3,
+     "elevationDeg": 58.5,
+     "share": 1
+    }
+   ]
+  }
+ },
+ "keptClear": {
+  "390x844": [
+   {
+    "name": "the door",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the door light",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "430x932": [
+   {
+    "name": "the door",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the door light",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "402x742": [
+   {
+    "name": "the door",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the door light",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ]
+ },
+ "checks": {
+  "390x844 100%": "pass, each person as the viewer in turn",
+  "390x844 200%": "pass, each person as the viewer in turn",
+  "430x932 100%": "pass, each person as the viewer in turn",
+  "430x932 200%": "pass, each person as the viewer in turn",
+  "402x742 100%": "pass, each person as the viewer in turn",
+  "402x742 200%": "pass, each person as the viewer in turn"
+ }
+}

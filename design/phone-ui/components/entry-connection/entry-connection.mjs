@@ -24,9 +24,7 @@ export const ENTRY_CONNECTION_MARKUP = `<section data-entry-connection data-entr
             ${iconSvg('menu', {size: 16})}
           </button>
           <button type="button" class="ms-ec-icon" data-entry-music aria-label="Music" aria-pressed="true" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
-              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-            </svg>
+            ${iconSvg('music', {size: 16})}
           </button>
         </div>
       </header>

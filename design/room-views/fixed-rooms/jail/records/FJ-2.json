@@ -1,0 +1,178 @@
+{
+ "piece": "FJ",
+ "room": "the Jail",
+ "pass": "step 2, PLACE, one masked edit of FJ-1",
+ "attempt": 2,
+ "generated": true,
+ "label": "AI-generated image",
+ "runner": "Designer team Image builder (Claude Code session)",
+ "tool": "OpenAI Images API, POST /v1/images/edits (one input image with an RGBA mask)",
+ "date": "2026-11-28T18:59:09+00:00",
+ "request_id": "req_e59852baf0944df683030f4e0034fe8b",
+ "authority": "the Lead's go of 28 November 2026 (about 18:58 UTC) for FJ-2, the bench and the basin, one masked edit on FJ-1, sheet FJ unchanged",
+ "sheet": {
+  "page": "Sheet FJ Jail",
+  "version": "1795891914-b555",
+  "manifest": {
+   "file": "sheet-fj.json",
+   "sha256": "2a3053c0c171932670aaa6dede70215a6887780069b9e8e2c4b37f9d620bd93b"
+  },
+  "prompts": {
+   "file": "fj-prompts.txt",
+   "sha256": "97c774fac4aa8e6ac2bfc06f3ad6ead650023c6c944302eaf8764b340db2643b"
+  }
+ },
+ "tools": {
+  "f1_tools.py": "54171150be10bf89b6a3af180667530baf4819df671f21ecf24e3c411fa60243",
+  "colour-check-f1.py": "3d61180099b8b0113b7bd694b6b8f5e8bfa2fdb10723bf31d564b9b8724fc221",
+  "lift5.py": "aa3620e37f96906bc3d121a2f0c1490921db4a3ca0b60872ee4263b0a8d83eee",
+  "kitCheck": "all files and expected hashes match (run as its own step before the call; the sheet listing unchanged at version 1795891914-b555)"
+ },
+ "prompt_key": "s2",
+ "prompt": "Create an illustrated science-fiction world with convincing three-dimensional depth and a hand-inked graphic-novel finish. Use strong silhouettes, expressive outlines, textured shadows and worn materials. Build environments from layered machinery, exposed pipes, suspended cables, overlapping panels and objects that suggest everyday use and repair. Organize dense detail around clear focal points. Use controlled colour palettes with pale luminous accents against deep red shadow, giving each location its own atmosphere. The world should feel active, inhabited and larger than the visible frame, with layered depth, while the composition stays clear. Overall: stark, cyber, illustrated science fiction, lit and readable: pale lamplight against deep red shadow, dark only in the corners. This is a still picture and code adds the motion, so paint everything crisply: no motion blur, no lens blur, no film grain.\n\nThe Jail, the ship's holding cell, in the same illustrated world: red steel, lit pale. The whole room is one red family, the colours of the attached guide: deep oxblood in the shadows and corners (#45100F, #7E1B19), brick red on the walls and the floor (#BE2D26), turning warm coral where the light falls (#E85C44, #F6A78F). The light is pale and hard: the ceiling lamp glows cream along its length (#FCE3A0), with a pale warm glow (#F4EBDD) on the ceiling around it and a pool of pale light on the floor below. Walls, panels, the pipe and the floor plates take their colour from that family; worn edges, rivets and plate seams show darker oxblood; nothing is neutral grey, and nothing is blue, teal, purple, gold or olive. The shadows are deep oxblood, never black-brown or grey. Labels and paper are blank, in a warm paper white (#F4EBDD); the door's diagonal warning stripes are paper white on the door's red. The door's small signal light and the lamp in the cage over the door are dark and unlit; the keypad is flat black. The guide is the room's colour plan: paint over it in full detail and texture, but keep its colours and where its light falls.\n\nThis is a correction of the attached picture. Repaint only the masked areas, and leave everything outside them exactly as it is. The two masked areas hold two pieces of furniture, each filling its own part exactly, painted in full detail in the picture's style and light. On the left: along the left wall, a long steel bench fixed to the wall, about 1.7 m long, 0.5 m deep and 0.46 m high, plain, worn and bolted down. On the right: low on the right wall, beside the pipe, a small steel wash basin fixed to the wall about 0.78 m above the floor, plain and worn, with a short tap.\n\nNo people, and no words, letters or logos. Leave screens plain for the game to fill: openings marked black in the guide stay flat black and empty. No figures, faces, hands, silhouettes or animals; no signs, symbols or readable screens (any label is blank or abstract marks); no buttons or panels that look like game controls; no emblems, insignia, signature, watermark or border.",
+ "prompt_sha256": "26c3bdb002b7b8c1959e914bc00efb52657c0280b263958d3e3f3c7e557789be",
+ "revised_prompt": null,
+ "inputs": {
+  "picture": {
+   "file": "FJ-1.png",
+   "sha256": "2a28fd4e4bcbdaa989346f0046b652db95ce18303c7eea3cd8752fdf2717368b"
+  },
+  "sentImage": {
+   "file": "FJ-2-S2-input.png",
+   "sha256": "d3f7df1336dee286ccba3cc4a135bbf32eab0220af06c554992880bbca008b16"
+  },
+  "sentMask": {
+   "file": "FJ-2-S2-mask.png",
+   "sha256": "cfa11fbd619acc6dfcceddd381258390b8ed84883d0fe06e7bea26212454bb4e",
+   "convention": "alpha 0 = repaint",
+   "maskedShare": 0.0198,
+   "rawMaskAlpha": "d0db5ceb3161c1b801fee1e4faf4c57546b024c7221c1b11a70aa7af03b51d7d"
+  },
+  "guide": {
+   "file": "img/fj-guide-s2.png",
+   "sha256": "a86492b73c0fb512b8768e2e79a4180f9034c6ff42577d7844da6922f5b4c5d0"
+  },
+  "placeMask": {
+   "file": "img/fj-place.png",
+   "sha256": "8463b81654c015d56ebd7199e08eb69011b5116d28192f6c625c790331a48e78"
+  }
+ },
+ "mask": "img/fj-place.png",
+ "settings": {
+  "size": "1024x1536",
+  "quality": "high",
+  "n": 1,
+  "seed": null
+ },
+ "output": {
+  "raw": {
+   "file": "FJ-2-raw.png",
+   "sha256": "eee5ced3e5b12a5118a733157c76dffe1332680da18732fda8aa88bfbba41a8b"
+  },
+  "kept": {
+   "file": "FJ-2.png",
+   "sha256": "d7146651394c65a7b4c8d87289ae1ff8fdc397d51fbf5d2900c0a995a63f2c84",
+   "how": "the raw edit over FJ-1 inside the PLACE mask, feathered by a 2 px Gaussian (f1_tools.py keep)"
+  },
+  "retouched": false
+ },
+ "usage": {
+  "input_tokens": 2237,
+  "input_tokens_details": {
+   "image_tokens": 1536,
+   "text_tokens": 701
+  },
+  "output_tokens": 1372,
+  "output_tokens_details": {
+   "image_tokens": 1372,
+   "text_tokens": 0
+  },
+  "total_tokens": 3609
+ },
+ "cost_usd_est": 0.057,
+ "fourRoomsRunningTotal": {
+  "images": 2,
+  "usd": 0.1154,
+  "cap": 5
+ },
+ "terms": "Generated with OpenAI's image model under its Terms of Use as checked by the Lead (c8fbc793): the user owns the output; it is never presented as made by a person.",
+ "check": {
+  "by": "Image builder (f1_tools.py keep, lift and colours FJ 2; the pieces by eye on zooms with the mask outline, raw beside kept). Not the Designer's review.",
+  "colour": {
+   "pass": false,
+   "result": {
+    "walls and floor in the base": true,
+    "each wall and the floor in the base": true,
+    "not other rooms' colours": true,
+    "not grey": true,
+    "median lightness": true,
+    "accents only the base, the lamps and the capsule": true,
+    "openings flat black": false
+   },
+   "openings": {
+    "pixels": 1200,
+    "p95L": 0.503,
+    "medianL": 0.0
+   }
+  },
+  "lift": {
+   "view": "FJ",
+   "step": 2,
+   "recipe": "the Lead's recipe of 18 November (lift5.py, Room A's file byte for byte): d, the largest of |placed - start| over R, G and B; the pixels where d is above 16, inside the PLACE mask; closed with a 7 x 7 max then a 7 x 7 min, kept inside the mask; holes filled; parts smaller than 400 px dropped; feathered with a 1 px Gaussian; clipped to the mask",
+   "pieces": {
+    "bench": {
+     "file": "FJ-2-bench.png",
+     "sha256": "75ab2ad2f9dd4b3aa00d9638be7a2ce4f6377f9082f6bed0ad62bc5b4963f93d",
+     "px": 26620,
+     "x": [
+      7,
+      249
+     ],
+     "y": [
+      847,
+      1015
+     ],
+     "shareOfItsOutline": 0.9523
+    },
+    "basin": {
+     "file": "FJ-2-basin.png",
+     "sha256": "74290747ccd5ab00ad458231834b751ed9ee1f12cb1aaf60a150db5250bd3ac7",
+     "px": 2586,
+     "x": [
+      784,
+      868
+     ],
+     "y": [
+      791,
+      828
+     ],
+     "shareOfItsOutline": 0.8074
+    }
+   },
+   "missing": [],
+   "rebuildMeanAbsDiff": 0.0141
+  },
+  "outsideMask": {
+   "grownBy": 4,
+   "maxAbsDiff": 1,
+   "meanAbsDiff": 0.0001
+  },
+  "byEye": "Misses point 2, the basin. 1. The bench passes in the raw: a long plain steel bench fixed along the left wall, worn and bolted, with legs and a bracket, whole with a crisp closed outline; it runs only a little past its area, about 6 px at its right end and at its feet (the raw's end at x about 255 against the area's 249, its feet at y about 1021 against 1015), so the kept bench's end cap and feet are cut there, closable from the raw. 2. The basin fails: the raw paints a much bigger basin, bowl and wall plate, below and left of its small area (the raw's bowl at about x 740-830, y 795-870, its tap and plate at about x 775-835, y 760-800, against the area's x 784-874, y 791-829), so the kept picture holds only a sliver of its tap and rim and no basin. It is not a small overrun a completion can close. 3. Outside the mask: beyond the mask grown 4 px FJ-2 differs from FJ-1 by at most 1 level (mean 0.0001); the door, the keypad and the lamps are unchanged. 4. The lift finds both pieces, none missing: the bench 26,620 px (95% of its outline), the basin 2,586 px (81%, the sliver and its surroundings). 5. colours FJ 2: every gate passes but 'openings flat black', which reads FJ-1's keypad unchanged (p95 0.503, 1,200 px), as you expected; walls and floor 99.4% in the Jail's red, median lightness 0.416.",
+  "verdict": "accepted by the Lead as kept, for completion in code (FJ-2c)"
+ },
+ "review": {
+  "result": "accepted as kept, for completion in code; no re-run",
+  "by": "the Lead, 28 November 2026",
+  "plan": "Rooms makes FJ-2c from the raw: the bench completed at its end cap and feet; the basin taken whole at the raw's place, on the back wall beside the pipe, closing on its own ink. It is decoration, and it clears the keypad and the hatch, so the Lead accepts its place, as with view D's toolbox. Step 3 (the ration hatch) waits for a go on sheet FJ version 1.1, with FJ-2c pinned as its start and the openings fitted.",
+  "checkedByLead": {
+   "raw": "eee5ced3…",
+   "kept": "d7146651…",
+   "page": "1795892450-e620"
+  }
+ },
+ "copy": {
+  "of": "Fixed Rooms Records (the image builder’s records page), version 1795977303-a1f0, records/FJ-2.json",
+  "originalSha256": "03c78b3300cdf161c952918c4907f7212740ef0f79bc06f48db78ceee1106767",
+  "changes": "a copy with the model field removed and each page link replaced by the page’s name; everything else as on the page"
+ }
+}

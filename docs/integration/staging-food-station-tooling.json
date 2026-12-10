@@ -1,0 +1,77 @@
+{
+  "schema": "mothership.staging-food-station-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "2dc921734fd903972f9c098ceb873ef34d0e768e602de314cd2978d7e7f0846b",
+  "runtimeSource": "9feeedbcafaa3d7c28106a8eba8ca5f94e78b19b",
+  "requiredFiles": {
+    "apps/game/hosted/planet/food-app.mjs": "09858ee363fb0836f247cff3680981c7f34610fcd882d2929b043f1aab84cecd",
+    "apps/game/hosted/planet/food-surface-input.mjs": "ed37d6fb68ef37a2c6948e02a98b382f7b981871cfceef9e059d674b7b27c601",
+    "apps/game/hosted/planet/food-surface-timing.mjs": "86446c530eda2887a0d8c9c70920666b24a91a6a36901867c33dbd520a692901",
+    "apps/game/hosted/planet/food-surface.mjs": "b2c3e06653f2918c84eadffd065419b76235e4d604b056179db4849a73a73132",
+    "apps/game/hosted/planet/food-timing.mjs": "d4dbe5094e3c979b9f825872c6cfb4157ee2a96c5f1a4fd33b3e30a46b365fca",
+    "design/phone-ui/components/food/food-input.mjs": "22c8aa7a921f8af871bef09aa7111b7c57b6d5f732514d241ac3e8fada51de4b",
+    "design/phone-ui/components/food/food-kit.css": "6941b3af0958be64fdaf55ab18bbb0b549816ed31383254ec3108e53557aee89",
+    "design/phone-ui/components/food/food-render.mjs": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
+    "design/phone-ui/components/food/food-ui.mjs": "88ac9b7ba6b6673963a1c5e95671830fe37b8b67e3587ed6a977c27dc254c664",
+    "design/phone-ui/components/food/food.css": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
+    "design/phone-ui/components/food/food.mjs": "6e618894c20796f97da8260a0d95d513cde60ae9c6854d6f844198f243d5f33e",
+    "design/phone-ui/components/food/sources.json": "598bf5f4f789aab8db5deb72ea6b241098a635da43de31a2d2532ef2f5f8cfb5",
+    "design/phone-ui/components/icon-paint.mjs": "f35bdbb5ba6262fa1442a3867214b16b26b7ad608668c37e521cc5ef8e87b78b",
+    "design/phone-ui/components/icons.mjs": "cfd0625937ded3a8eca0e36924aab61fa96f875a33d2cf8534cc86592d35026c",
+    "design/releases/design-0.10.3.json": "136230de08a482d7a7e4f6b2ca7767a52bf307bf933723432c6c948c875840ca",
+    "docs/integration/match-phone-predecessors/f717721ac394a4ea9035bf5214c336b771d40828a9dae8f83d394af746caca60": "f717721ac394a4ea9035bf5214c336b771d40828a9dae8f83d394af746caca60",
+    "docs/integration/match-phone-predecessors/f944ac22e23436130ebe288c468acbfb52182e810a281ee3a3674c9ca558ac94": "f944ac22e23436130ebe288c468acbfb52182e810a281ee3a3674c9ca558ac94",
+    "docs/integration/staging-food-station-source.json": "0e0f2582dee7ac655c8e524ffa25464eb7f2eac9e05498686d3b404624e50646",
+    "packages/contracts/src/planet-art-capabilities.json": "9db7c85c564f02ed9a95791a7d3e9dde0f5e8cd0e7da342fbb670085480a4189",
+    "packages/contracts/src/planet-release-capabilities.ts": "a901b7c43f018109e07803e12d1bb4e0ef1efced92b09bc3e1f6f24e1df52230",
+    "rules/overlays/planet-food-task-presentation-owner-decision-2026-12-08.json": "d53d5a429a68adc1953f0f7c6a3cd3f48cfec0dd1a22e608cc0fe68cb56e7be0",
+    "scripts/match-phone-connection-source.mjs": "64de7ebe86c2aeacc20e1878adf822d849eb76d31cc3a57060b37d701cba1c5c",
+    "scripts/runtime-art-release.mjs": "c8aad3d4b4bf93d7cbef9695dcd96e35acaa163ffd2fe215738c34e0e8cb104f",
+    "services/match-worker/src/actor/README.md": "b65978f2134b7c687bdb3c5423b0ae667b210aca5780004f89a027f6a45d4eef"
+  },
+  "integrityPredecessors": {
+    "design/phone-ui/components/food/sources.json": {
+      "sha256": "f717721ac394a4ea9035bf5214c336b771d40828a9dae8f83d394af746caca60",
+      "bytes": 52069,
+      "path": "docs/integration/match-phone-predecessors/f717721ac394a4ea9035bf5214c336b771d40828a9dae8f83d394af746caca60"
+    },
+    "scripts/match-phone-connection-source.mjs": {
+      "sha256": "f944ac22e23436130ebe288c468acbfb52182e810a281ee3a3674c9ca558ac94",
+      "bytes": 19071,
+      "path": "docs/integration/match-phone-predecessors/f944ac22e23436130ebe288c468acbfb52182e810a281ee3a3674c9ca558ac94"
+    }
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/comic-assets.mjs": {
+      "packages/contracts/src/planet-art-capabilities.json": "9db7c85c564f02ed9a95791a7d3e9dde0f5e8cd0e7da342fbb670085480a4189",
+      "scripts/runtime-art-release.mjs": "c8aad3d4b4bf93d7cbef9695dcd96e35acaa163ffd2fe215738c34e0e8cb104f"
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "64de7ebe86c2aeacc20e1878adf822d849eb76d31cc3a57060b37d701cba1c5c",
+      "scripts/runtime-art-release.mjs": "c8aad3d4b4bf93d7cbef9695dcd96e35acaa163ffd2fe215738c34e0e8cb104f"
+    }
+  },
+  "ports": {
+    "apps/game/hosted/planet/food-app.mjs": {
+      "previousSha256": "7b75c10f7c8945a45fb6dc2b33d0f3844a61f3b3c200f968f14a4ddad8f06428",
+      "sha256": "09858ee363fb0836f247cff3680981c7f34610fcd882d2929b043f1aab84cecd"
+    },
+    "apps/game/hosted/planet/food-surface-input.mjs": {
+      "previousSha256": "66e8161482ad51fb352cd3519c54783457a42c9e8dbc5ae0c12d13b5a74a0775",
+      "sha256": "ed37d6fb68ef37a2c6948e02a98b382f7b981871cfceef9e059d674b7b27c601"
+    },
+    "apps/game/hosted/planet/food-surface-timing.mjs": {
+      "previousSha256": null,
+      "sha256": "86446c530eda2887a0d8c9c70920666b24a91a6a36901867c33dbd520a692901"
+    },
+    "apps/game/hosted/planet/food-surface.mjs": {
+      "previousSha256": "9e3938cad1cb59ee4459cdede5e58594ea0c803ec40e200aa31a9dc6be32a1bf",
+      "sha256": "b2c3e06653f2918c84eadffd065419b76235e4d604b056179db4849a73a73132"
+    },
+    "apps/game/hosted/planet/food-timing.mjs": {
+      "previousSha256": "e2d26c0fe62a87230230249c77ea9c3081c89f9c5744f2a1856e7e17fa7d2f02",
+      "sha256": "d4dbe5094e3c979b9f825872c6cfb4157ee2a96c5f1a4fd33b3e30a46b365fca"
+    }
+  },
+  "metadata": {}
+}

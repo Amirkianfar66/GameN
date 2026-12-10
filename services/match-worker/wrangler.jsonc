@@ -13,7 +13,7 @@
     "new_sqlite_classes": ["MatchSession"]
   }],
   "vars": {
-    "NEW_MATCH_ART_VERSION": "design-0.10.2",
+    "NEW_MATCH_ART_VERSION": "design-0.10.3",
     "NEW_MATCH_CHARACTER_SELECTION_MS": 20000,
     "FIREBASE_PROJECT_ID": "gamen-mothership-staging",
     "FIREBASE_PROJECT_NUMBER": "742846764120",

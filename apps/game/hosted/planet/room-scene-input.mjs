@@ -144,16 +144,34 @@ export function roomSceneControl(model,room,{lit,status}){
  return room==='room-b'?{id:'windows',label:'Windows',icon:'window',enabled:true,kind:'button'}:null;
 }
 
+/**
+ * The shell's boxes over the scene (room scene 0.6.0's `overlays`): the target bar of a choice and the "Other rooms · n"
+ * chip, as the shell draws them. `scene` and each box are where they are on the screen (getBoundingClientRect); each
+ * comes back in the scene's own CSS pixels from its top left, cut to the scene, to the hundredth. A box outside the
+ * scene is none, and a scene with no size has none. Offered people and positions step clear of them, and the tags and
+ * the Officer's Blocked pill keep clear; the scene's frame never moves for them.
+ */
+export function roomSceneOverlays(scene,boxes){
+ if(!(scene?.width>0&&scene?.height>0))return [];
+ const round=v=>Math.round(v*100)/100;
+ return boxes.flatMap(box=>{
+  const left=Math.max(box.left,scene.left),top=Math.max(box.top,scene.top);
+  const right=Math.min(box.left+box.width,scene.left+scene.width),bottom=Math.min(box.top+box.height,scene.top+scene.height);
+  return right>left&&bottom>top?[{left:round(left-scene.left),top:round(top-scene.top),width:round(right-left),height:round(bottom-top)}]:[];
+ });
+}
+
 /** The Blackout window this phone's frame is held for: its id, or true for a window the model does not name. */
 export const roomSceneHold=model=>model.phase?.kind==='BLACKOUT'?model.presentation?.blackout?.windowId??true:null;
 
 /**
  * Every input of the scene for this phone. `view` is what the renderer measures and samples:
  * `room`, `size` (the room area between the bars), `dark` (the Blackout film's own darkness),
- * `reducedMotion`, `interactive`, `artReady`, `monotonic` (a monotonic clock in ms) and `flow`
- * (this phone's own pick in its action, which Actions' check marks).
+ * `reducedMotion`, `interactive`, `artReady`, `monotonic` (a monotonic clock in ms), `flow`
+ * (this phone's own pick in its action, which Actions' check marks) and `overlays` (the shell's boxes over
+ * the scene, roomSceneOverlays()).
  */
-export function roomSceneInput(model,{room,size,dark=false,reducedMotion=false,interactive=true,artReady=true,monotonic=()=>0,flow=null}){
+export function roomSceneInput(model,{room,size,dark=false,reducedMotion=false,interactive=true,artReady=true,monotonic=()=>0,flow=null,overlays=[]}){
  const status=roomSceneStatus(model),lighting=model.dark||dark?'dark':'lit',player=model.surface==='player';
  const active=!model.dark&&model.phase?.kind==='ORDINARY_TURN'?model.activeSeatId??null:null;
  return {
@@ -165,6 +183,12 @@ export function roomSceneInput(model,{room,size,dark=false,reducedMotion=false,i
   targets:roomSceneTargets(model,room,flow),control:roomSceneControl(model,room,{lit:lighting==='lit',status}),
   status,artReady,clock:trustedClock(model,monotonic),reducedMotion,interactive:player&&interactive,
   versions:model.versions??null,roomArt:roomArtFor(model.versions),
+  // Room scene 0.6.0: the shell's boxes over the scene, which are geometry and stay while concealed, as the scene keeps
+  // them; and the seat the Officer has blocked, a public fact the scene draws as sheet 21's "Blocked" pill over that
+  // person's tag while the lit room shows them (it replaces the renderer's own 16 px badge). Concealed, no block: the
+  // scene shows nobody then.
+  overlays:overlays.map(({left,top,width,height})=>({left,top,width,height})),
+  blocked:status==='concealed'?null:model.offices?.blockedSeatId??null,
  };
 }
 

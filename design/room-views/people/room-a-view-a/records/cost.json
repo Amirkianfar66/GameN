@@ -1,0 +1,168 @@
+{
+ "what": "view A on the page’s stage at 390 by 653 and three times the pixels, the frame limit off, 180 frames of the same 3 seconds, the median of the runs; ratios on this machine only",
+ "page": "dev.html",
+ "runs": 3,
+ "rows": [
+  {
+   "key": "stations",
+   "label": "The three at their stations, live",
+   "who": null,
+   "from": 0,
+   "own": true,
+   "ratio": 1,
+   "lowest": 0.97,
+   "highest": 1.05,
+   "drawingsHeld": 0,
+   "frames": 0,
+   "fromMs": 0
+  },
+  {
+   "key": "mira",
+   "label": "… and Mira’s visit from its start: the checklist goes down to the belt, and Mira walks to the food unit",
+   "short": "Mira’s visit from its start",
+   "who": "c8",
+   "from": 0,
+   "own": true,
+   "ratio": 0.84,
+   "lowest": 0.81,
+   "highest": 0.97,
+   "drawingsHeld": 7,
+   "frames": 105,
+   "fromMs": 0
+  },
+  {
+   "key": "echo",
+   "label": "… and Echo’s visit from its start: Echo turns from the cabinet and walks to the food unit",
+   "short": "Echo’s visit from its start",
+   "who": "c9",
+   "from": 0,
+   "own": true,
+   "ratio": 0.99,
+   "lowest": 0.87,
+   "highest": 1.05,
+   "drawingsHeld": 7,
+   "frames": 82,
+   "fromMs": 0
+  },
+  {
+   "key": "lyra",
+   "label": "… and Lyra’s visit from its start: Lyra gets up from the hatch and walks round the lid, close to the camera",
+   "short": "Lyra’s visit from its start",
+   "who": "c3",
+   "from": 0,
+   "own": true,
+   "ratio": 0.85,
+   "lowest": 0.78,
+   "highest": 0.87,
+   "drawingsHeld": 7,
+   "frames": 88,
+   "fromMs": 0
+  },
+  {
+   "key": "atlas",
+   "label": "… and Atlas’s visit from its start: Atlas, who is out of view, walks in by the right edge, close to the camera, and on to the food unit",
+   "short": "Atlas’s visit from its start",
+   "who": "c4",
+   "from": 0,
+   "own": true,
+   "ratio": 0.93,
+   "lowest": 0.89,
+   "highest": 1.11,
+   "drawingsHeld": 7,
+   "frames": 104,
+   "fromMs": 0
+  },
+  {
+   "key": "at",
+   "label": "… and Mira at the food unit: the hatch opens, a portion is taken and eaten",
+   "short": "Mira at the food unit",
+   "who": "c8",
+   "from": "reach",
+   "own": true,
+   "ratio": 0.93,
+   "lowest": 0.8,
+   "highest": 0.95,
+   "drawingsHeld": 7,
+   "frames": 105,
+   "fromMs": 2167
+  },
+  {
+   "key": "lyraOne",
+   "pairOf": "lyra",
+   "who": "c3",
+   "from": 0,
+   "own": false,
+   "ratio": 1.2,
+   "lowest": 1.18,
+   "highest": 1.21,
+   "drawingsHeld": 7,
+   "frames": 88,
+   "fromMs": 0
+  },
+  {
+   "key": "atOne",
+   "pairOf": "at",
+   "who": "c8",
+   "from": "reach",
+   "own": false,
+   "ratio": 1.89,
+   "lowest": 1.85,
+   "highest": 1.9,
+   "drawingsHeld": 7,
+   "frames": 105,
+   "fromMs": 2167
+  }
+ ],
+ "makings": {
+  "people": {
+   "c8": {
+    "name": "Mira",
+    "drawings": 42,
+    "all": 42,
+    "eachAgainstStation": 0.46,
+    "eachAgainstFrame": 0.53,
+    "totalAgainstFrame": 24.92,
+    "eachKb": 103,
+    "kbAgainstStations": 7.75,
+    "heldAgainstStations": 1.29
+   },
+   "c9": {
+    "name": "Echo",
+    "drawings": 18,
+    "all": 18,
+    "eachAgainstStation": 0.48,
+    "eachAgainstFrame": 0.55,
+    "totalAgainstFrame": 10.48,
+    "eachKb": 112,
+    "kbAgainstStations": 3.59,
+    "heldAgainstStations": 1.4
+   },
+   "c3": {
+    "name": "Lyra",
+    "drawings": 24,
+    "all": 24,
+    "eachAgainstStation": 0.4,
+    "eachAgainstFrame": 0.45,
+    "totalAgainstFrame": 12.21,
+    "eachKb": 109,
+    "kbAgainstStations": 4.65,
+    "heldAgainstStations": 1.36
+   },
+   "c4": {
+    "name": "Atlas",
+    "drawings": 44,
+    "all": 54,
+    "eachAgainstStation": 0.31,
+    "eachAgainstFrame": 0.35,
+    "totalAgainstFrame": 16.17,
+    "eachKb": 107,
+    "kbAgainstStations": 8.4,
+    "heldAgainstStations": 1.34
+   }
+  },
+  "stationsKb": 561,
+  "stationAgainstFrame": 1.14,
+  "mostHeld": 7
+ },
+ "problems": []
+}

@@ -1,0 +1,98 @@
+{
+ "what": "the monitors with the lights out: what the layer holds with the module's lights-out flag and without it",
+ "view": "D",
+ "ok": true,
+ "rows": [
+  {
+   "phone": "390x844",
+   "screens": 2,
+   "lightsOn": {
+    "live": {
+     "monitors": 2,
+     "marks": 16,
+     "running": 10
+    },
+    "held": {
+     "monitors": 2,
+     "marks": 16,
+     "running": 10
+    },
+    "gone": true
+   },
+   "lightsOut": {
+    "live": {
+     "monitors": 0,
+     "marks": 0,
+     "running": 0
+    },
+    "held": {
+     "monitors": 0,
+     "marks": 0,
+     "running": 0
+    },
+    "gone": true
+   }
+  },
+  {
+   "phone": "402x742",
+   "screens": 2,
+   "lightsOn": {
+    "live": {
+     "monitors": 2,
+     "marks": 16,
+     "running": 10
+    },
+    "held": {
+     "monitors": 2,
+     "marks": 16,
+     "running": 10
+    },
+    "gone": true
+   },
+   "lightsOut": {
+    "live": {
+     "monitors": 0,
+     "marks": 0,
+     "running": 0
+    },
+    "held": {
+     "monitors": 0,
+     "marks": 0,
+     "running": 0
+    },
+    "gone": true
+   }
+  },
+  {
+   "phone": "430x932",
+   "screens": 2,
+   "lightsOn": {
+    "live": {
+     "monitors": 2,
+     "marks": 16,
+     "running": 10
+    },
+    "held": {
+     "monitors": 2,
+     "marks": 16,
+     "running": 10
+    },
+    "gone": true
+   },
+   "lightsOut": {
+    "live": {
+     "monitors": 0,
+     "marks": 0,
+     "running": 0
+    },
+    "held": {
+     "monitors": 0,
+     "marks": 0,
+     "running": 0
+    },
+    "gone": true
+   }
+  }
+ ],
+ "problems": []
+}

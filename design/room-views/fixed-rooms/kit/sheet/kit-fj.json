@@ -1,0 +1,240 @@
+{
+ "sheet": "FJ",
+ "pieces": [
+  {
+   "grey": 10,
+   "name": "bench",
+   "step": 2,
+   "parts": [
+    "bench"
+   ],
+   "depthM": 4.15,
+   "px": 23154,
+   "bbox": [
+    13,
+    853,
+    244,
+    1010
+   ],
+   "visibleCentreX": 122,
+   "visibleCentreY": 932,
+   "cutByEdge": false
+  },
+  {
+   "grey": 20,
+   "name": "basin",
+   "step": 2,
+   "parts": [
+    "basin"
+   ],
+   "depthM": 4.8,
+   "px": 1811,
+   "bbox": [
+    790,
+    797,
+    868,
+    823
+   ],
+   "visibleCentreX": 829,
+   "visibleCentreY": 809,
+   "cutByEdge": false
+  }
+ ],
+ "shapes": [
+  {
+   "pieces": [
+    0
+   ],
+   "px": 27954,
+   "bbox": [
+    7,
+    847,
+    250,
+    1016
+   ],
+   "visibleCentreX": 123,
+   "cutByEdge": false,
+   "tall": 0.7
+  },
+  {
+   "pieces": [
+    1
+   ],
+   "px": 3203,
+   "bbox": [
+    784,
+    791,
+    874,
+    829
+   ],
+   "visibleCentreX": 829,
+   "cutByEdge": false,
+   "tall": 0.42
+  }
+ ],
+ "split": {
+  "bench": 10,
+  "basin": 20
+ },
+ "outlineShare": 0.0159,
+ "gaps": {
+  "bench / basin": {
+   "tightPx": 199,
+   "grownPx": 199
+  }
+ },
+ "pieces3": [
+  {
+   "grey": 30,
+   "name": "ration hatch",
+   "step": 3,
+   "kind": "hatch",
+   "parts": [
+    "ration hatch"
+   ],
+   "px": 990,
+   "bbox": [
+    762,
+    712,
+    784,
+    757
+   ],
+   "visibleCentreX": 772,
+   "visibleCentreY": 734,
+   "cutByEdge": false
+  }
+ ],
+ "shapes3": [
+  {
+   "pieces": [
+    0
+   ],
+   "px": 1274,
+   "bbox": [
+    760,
+    710,
+    786,
+    759
+   ],
+   "visibleCentreX": 772,
+   "cutByEdge": false,
+   "tall": 1.88
+  }
+ ],
+ "split3": {
+  "ration hatch": 30
+ },
+ "outlineShare3": 0.0006,
+ "openingsTest": {
+  "rule": "each opening step 1 paints is 15+ px clear of the step-2 and step-3 masks; each opening on a step-2 piece, and step 3's own, is inside its mask by 2+ px",
+  "minClearPx": 15,
+  "passed": true,
+  "openings": [
+   {
+    "name": "door",
+    "kind": "door",
+    "grey": 8,
+    "px": 43358,
+    "bbox": [
+     430,
+     629,
+     593,
+     895
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 180,
+    "clearOfStep3MaskPx": 167,
+    "passes": true
+   },
+   {
+    "name": "door signal",
+    "kind": "lamp",
+    "grey": 16,
+    "px": 644,
+    "bbox": [
+     498,
+     684,
+     526,
+     707
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": 199,
+    "passes": true
+   },
+   {
+    "name": "inspection slit",
+    "kind": "painted",
+    "grey": 24,
+    "px": 612,
+    "bbox": [
+     478,
+     662,
+     546,
+     671
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": 199,
+    "passes": true
+   },
+   {
+    "name": "caged lamp",
+    "kind": "lamp",
+    "grey": 32,
+    "px": 1564,
+    "bbox": [
+     478,
+     571,
+     546,
+     594
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 199,
+    "clearOfStep3MaskPx": 199,
+    "passes": true
+   },
+   {
+    "name": "keypad",
+    "kind": "screen",
+    "grey": 40,
+    "px": 2220,
+    "bbox": [
+     676,
+     716,
+     713,
+     776
+    ],
+    "step": 1,
+    "clearOfStep2MaskPx": 71,
+    "clearOfStep3MaskPx": 47,
+    "passes": true
+   },
+   {
+    "name": "ration hatch",
+    "kind": "capsule",
+    "grey": 48,
+    "px": 945,
+    "bbox": [
+     762,
+     712,
+     783,
+     757
+    ],
+    "step": 3,
+    "insideStep3MaskPx": 2,
+    "passes": true
+   }
+  ]
+ },
+ "expected": {
+  "s2": {
+   "maskedShare": 0.0198,
+   "rawMaskAlpha": "d0db5ceb3161c1b801fee1e4faf4c57546b024c7221c1b11a70aa7af03b51d7d"
+  },
+  "s3": {
+   "maskedShare": 0.0008,
+   "rawMaskAlpha": "1603013b44560d33835caac73bd54cc1e1aa501cc4e1cdfc70c0826444725468"
+  }
+ }
+}

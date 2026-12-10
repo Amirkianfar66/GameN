@@ -1,0 +1,3676 @@
+{
+ "what": "Room A groundwork: the checks on the three stages",
+ "page": "tools/out/snap-g4",
+ "seen": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "report": {
+    "seen": 83.4,
+    "depthM": 1.66
+   },
+   "here": {
+    "seen": 83.4,
+    "depthM": 1.662
+   },
+   "agree": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "report": {
+    "seen": -7.1,
+    "depthM": 2.69
+   },
+   "here": {
+    "seen": -7.1,
+    "depthM": 2.692
+   },
+   "agree": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "report": {
+    "seen": 34.8,
+    "depthM": 2.83
+   },
+   "here": {
+    "seen": 34.7,
+    "depthM": 2.829
+   },
+   "agree": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "report": {
+    "seen": 178.8,
+    "depthM": 2.92
+   },
+   "here": {
+    "seen": 178.8,
+    "depthM": 2.919
+   },
+   "agree": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "report": {
+    "seen": 132.7,
+    "depthM": 2.89
+   },
+   "here": {
+    "seen": 132.8,
+    "depthM": 2.893
+   },
+   "agree": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "report": {
+    "seen": -135.3,
+    "depthM": 1.6
+   },
+   "here": {
+    "seen": -135.4,
+    "depthM": 1.603
+   },
+   "agree": true
+  }
+ ],
+ "stations": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "edges": {
+    "left": 13,
+    "right": 255.3,
+    "top": 367,
+    "foot": 68.7
+   },
+   "acrossM": 0.73,
+   "leftOfSpotM": 0.3,
+   "rightOfSpotM": 0.42,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "edges": {
+    "left": 14,
+    "right": 262.7,
+    "top": 316.7,
+    "foot": 10.3
+   },
+   "acrossM": 0.73,
+   "leftOfSpotM": 0.3,
+   "rightOfSpotM": 0.43,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "edges": {
+    "left": 14.3,
+    "right": 281.7,
+    "top": 414.7,
+    "foot": 86.7
+   },
+   "acrossM": 0.73,
+   "leftOfSpotM": 0.3,
+   "rightOfSpotM": 0.42,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "edges": {
+    "left": 315,
+    "right": 10.3,
+    "top": 357.3,
+    "foot": 162.7
+   },
+   "acrossM": 0.62,
+   "leftOfSpotM": 0.29,
+   "rightOfSpotM": 0.33,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "edges": {
+    "left": 324.3,
+    "right": 10.7,
+    "top": 307,
+    "foot": 106.7
+   },
+   "acrossM": 0.63,
+   "leftOfSpotM": 0.29,
+   "rightOfSpotM": 0.33,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "edges": {
+    "left": 347.3,
+    "right": 11.3,
+    "top": 404.7,
+    "foot": 189.7
+   },
+   "acrossM": 0.63,
+   "leftOfSpotM": 0.29,
+   "rightOfSpotM": 0.34,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "edges": {
+    "left": 168,
+    "right": 163.3,
+    "top": 352.3,
+    "foot": 168.7
+   },
+   "acrossM": 0.6,
+   "leftOfSpotM": 0.22,
+   "rightOfSpotM": 0.38,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "edges": {
+    "left": 173.7,
+    "right": 168,
+    "top": 302,
+    "foot": 113
+   },
+   "acrossM": 0.59,
+   "leftOfSpotM": 0.21,
+   "rightOfSpotM": 0.38,
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "edges": {
+    "left": 185.7,
+    "right": 179.7,
+    "top": 399,
+    "foot": 196.3
+   },
+   "acrossM": 0.6,
+   "leftOfSpotM": 0.21,
+   "rightOfSpotM": 0.38,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "edges": {
+    "left": 175.7,
+    "right": 160.3,
+    "top": 317.7,
+    "foot": 184
+   },
+   "acrossM": 0.57,
+   "leftOfSpotM": 0.28,
+   "rightOfSpotM": 0.29,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "edges": {
+    "left": 181,
+    "right": 165.3,
+    "top": 266.3,
+    "foot": 129
+   },
+   "acrossM": 0.57,
+   "leftOfSpotM": 0.28,
+   "rightOfSpotM": 0.28,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "edges": {
+    "left": 193.3,
+    "right": 177,
+    "top": 360.7,
+    "foot": 213.7
+   },
+   "acrossM": 0.57,
+   "leftOfSpotM": 0.28,
+   "rightOfSpotM": 0.28,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "edges": {
+    "left": 313,
+    "right": 12,
+    "top": 319,
+    "foot": 183
+   },
+   "acrossM": 0.68,
+   "leftOfSpotM": 0.3,
+   "rightOfSpotM": 0.38,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "edges": {
+    "left": 323.3,
+    "right": 11.7,
+    "top": 267.3,
+    "foot": 128
+   },
+   "acrossM": 0.68,
+   "leftOfSpotM": 0.29,
+   "rightOfSpotM": 0.38,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "edges": {
+    "left": 345.7,
+    "right": 12.7,
+    "top": 362,
+    "foot": 212.3
+   },
+   "acrossM": 0.68,
+   "leftOfSpotM": 0.29,
+   "rightOfSpotM": 0.38,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "edges": {
+    "left": 6.3,
+    "right": 268,
+    "top": 331,
+    "foot": 26.3
+   },
+   "acrossM": 0.67,
+   "leftOfSpotM": 0.37,
+   "rightOfSpotM": 0.29,
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "edges": {
+    "left": 7,
+    "right": 275.7,
+    "top": 279.7,
+    "foot": -33.3
+   },
+   "acrossM": 0.67,
+   "leftOfSpotM": 0.37,
+   "rightOfSpotM": 0.3,
+   "inside": false
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "edges": {
+    "left": 7,
+    "right": 295.7,
+    "top": 375.3,
+    "foot": 40
+   },
+   "acrossM": 0.66,
+   "leftOfSpotM": 0.37,
+   "rightOfSpotM": 0.29,
+   "inside": true
+  }
+ ],
+ "kept": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "edges": {
+    "left": 85.3,
+    "right": 284.3,
+    "top": 547.7,
+    "foot": 75.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "edges": {
+    "left": 88.3,
+    "right": 292.3,
+    "top": 503,
+    "foot": 17.3
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "edges": {
+    "left": 94,
+    "right": 313.3,
+    "top": 614,
+    "foot": 94.3
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "edges": {
+    "left": 329.3,
+    "right": 36.3,
+    "top": 471,
+    "foot": 172.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "edges": {
+    "left": 339.3,
+    "right": 37.7,
+    "top": 424.3,
+    "foot": 117
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "edges": {
+    "left": 363.3,
+    "right": 40,
+    "top": 530.3,
+    "foot": 200.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "edges": {
+    "left": 190.3,
+    "right": 183.7,
+    "top": 462,
+    "foot": 176
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "edges": {
+    "left": 196.7,
+    "right": 188.7,
+    "top": 415,
+    "foot": 120.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "edges": {
+    "left": 210.7,
+    "right": 202,
+    "top": 520,
+    "foot": 204.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "edges": {
+    "left": 216.7,
+    "right": 120.7,
+    "top": 379,
+    "foot": 184.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "edges": {
+    "left": 223.3,
+    "right": 124.3,
+    "top": 329.3,
+    "foot": 129.3
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "edges": {
+    "left": 238.7,
+    "right": 133.3,
+    "top": 428.3,
+    "foot": 214
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "edges": {
+    "left": 288.3,
+    "right": 56.3,
+    "top": 370.7,
+    "foot": 204.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "edges": {
+    "left": 298,
+    "right": 57.3,
+    "top": 320.7,
+    "foot": 150
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "edges": {
+    "left": 318.7,
+    "right": 61.7,
+    "top": 419,
+    "foot": 236
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "edges": {
+    "left": 75.3,
+    "right": 238.3,
+    "top": 416.7,
+    "foot": 99.7
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "edges": {
+    "left": 78,
+    "right": 245.3,
+    "top": 368.3,
+    "foot": 42
+   },
+   "inside": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "edges": {
+    "left": 83,
+    "right": 263,
+    "top": 470,
+    "foot": 120.7
+   },
+   "inside": true
+  }
+ ],
+ "joins": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    9.77,
+    9.77
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    10.07,
+    10.07
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    10.77,
+    10.78
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    3.4,
+    3.49
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    3.51,
+    3.6
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    3.75,
+    3.85
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    3.41,
+    3.56
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    3.52,
+    3.67
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    0,
+    0
+   ],
+   "rightFootPx": [
+    3.76,
+    3.92
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 3
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    2.83,
+    2.94
+   ],
+   "rightFootPx": [
+    2.58,
+    2.67
+   ],
+   "drawings": {
+    "rise": 5,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    2.92,
+    3.03
+   ],
+   "rightFootPx": [
+    2.66,
+    2.76
+   ],
+   "drawings": {
+    "rise": 5,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    3.12,
+    3.24
+   ],
+   "rightFootPx": [
+    2.85,
+    2.95
+   ],
+   "drawings": {
+    "rise": 5,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    4.27,
+    4.3
+   ],
+   "rightFootPx": [
+    3.42,
+    3.47
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    4.4,
+    4.43
+   ],
+   "rightFootPx": [
+    3.53,
+    3.57
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    4.71,
+    4.74
+   ],
+   "rightFootPx": [
+    3.77,
+    3.82
+   ],
+   "drawings": {
+    "rise": 4,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    7.58,
+    7.84
+   ],
+   "rightFootPx": [
+    6.86,
+    6.97
+   ],
+   "drawings": {
+    "rise": 5,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    7.82,
+    8.08
+   ],
+   "rightFootPx": [
+    7.07,
+    7.19
+   ],
+   "drawings": {
+    "rise": 5,
+    "settle": 2
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "placeOffPx": 0,
+   "leftFootPx": [
+    8.36,
+    8.64
+   ],
+   "rightFootPx": [
+    7.56,
+    7.69
+   ],
+   "drawings": {
+    "rise": 5,
+    "settle": 2
+   }
+  }
+ ],
+ "rises": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "drawings": 7,
+   "least": {
+    "left": 16,
+    "right": 264,
+    "top": 275,
+    "foot": 67
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 23,
+      "right": 264,
+      "top": 336,
+      "foot": 67
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 22,
+      "right": 288,
+      "top": 302,
+      "foot": 71
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 37,
+      "right": 297,
+      "top": 275,
+      "foot": 75
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 20,
+      "right": 282,
+      "top": 275,
+      "foot": 82
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 16,
+      "right": 292,
+      "top": 285,
+      "foot": 70
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 22,
+      "right": 288,
+      "top": 302,
+      "foot": 71
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 23,
+      "right": 264,
+      "top": 336,
+      "foot": 67
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "drawings": 7,
+   "least": {
+    "left": 17,
+    "right": 272,
+    "top": 222,
+    "foot": 8
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 24,
+      "right": 272,
+      "top": 285,
+      "foot": 8
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 23,
+      "right": 297,
+      "top": 250,
+      "foot": 13
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 38,
+      "right": 305,
+      "top": 222,
+      "foot": 17
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 21,
+      "right": 290,
+      "top": 222,
+      "foot": 24
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 17,
+      "right": 300,
+      "top": 233,
+      "foot": 11
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 23,
+      "right": 297,
+      "top": 250,
+      "foot": 13
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 24,
+      "right": 272,
+      "top": 285,
+      "foot": 8
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "drawings": 7,
+   "least": {
+    "left": 18,
+    "right": 292,
+    "top": 313,
+    "foot": 85
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 25,
+      "right": 292,
+      "top": 381,
+      "foot": 85
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 23,
+      "right": 318,
+      "top": 343,
+      "foot": 89
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 40,
+      "right": 327,
+      "top": 313,
+      "foot": 94
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 22,
+      "right": 311,
+      "top": 313,
+      "foot": 101
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 18,
+      "right": 322,
+      "top": 325,
+      "foot": 88
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 23,
+      "right": 318,
+      "top": 343,
+      "foot": 89
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 25,
+      "right": 292,
+      "top": 381,
+      "foot": 85
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "drawings": 7,
+   "least": {
+    "left": 316,
+    "right": 14,
+    "top": 292,
+    "foot": 180
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 316,
+      "right": 14,
+      "top": 333,
+      "foot": 183
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 316,
+      "right": 15,
+      "top": 305,
+      "foot": 183
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 316,
+      "right": 17,
+      "top": 292,
+      "foot": 185
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 316,
+      "right": 25,
+      "top": 292,
+      "foot": 182
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 322,
+      "right": 15,
+      "top": 292,
+      "foot": 180
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 316,
+      "right": 15,
+      "top": 305,
+      "foot": 183
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 316,
+      "right": 14,
+      "top": 333,
+      "foot": 183
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "drawings": 7,
+   "least": {
+    "left": 325,
+    "right": 15,
+    "top": 239,
+    "foot": 125
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 325,
+      "right": 15,
+      "top": 282,
+      "foot": 128
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 326,
+      "right": 16,
+      "top": 254,
+      "foot": 128
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 325,
+      "right": 18,
+      "top": 239,
+      "foot": 130
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 326,
+      "right": 26,
+      "top": 239,
+      "foot": 127
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 332,
+      "right": 16,
+      "top": 239,
+      "foot": 125
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 326,
+      "right": 16,
+      "top": 254,
+      "foot": 128
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 325,
+      "right": 15,
+      "top": 282,
+      "foot": 128
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "drawings": 7,
+   "least": {
+    "left": 348,
+    "right": 15,
+    "top": 333,
+    "foot": 209
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 348,
+      "right": 15,
+      "top": 379,
+      "foot": 212
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 349,
+      "right": 17,
+      "top": 348,
+      "foot": 212
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 348,
+      "right": 19,
+      "top": 333,
+      "foot": 214
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 349,
+      "right": 27,
+      "top": 333,
+      "foot": 211
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 355,
+      "right": 17,
+      "top": 333,
+      "foot": 209
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 349,
+      "right": 17,
+      "top": 348,
+      "foot": 212
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 348,
+      "right": 15,
+      "top": 379,
+      "foot": 212
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "drawings": 7,
+   "least": {
+    "left": 161,
+    "right": 170,
+    "top": 287,
+    "foot": 189
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 170,
+      "right": 170,
+      "top": 331,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 163,
+      "right": 175,
+      "top": 305,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 162,
+      "right": 182,
+      "top": 293,
+      "foot": 189
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 173,
+      "right": 181,
+      "top": 287,
+      "foot": 189
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 161,
+      "right": 172,
+      "top": 293,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 163,
+      "right": 175,
+      "top": 305,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 170,
+      "right": 170,
+      "top": 331,
+      "foot": 193
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "drawings": 7,
+   "least": {
+    "left": 167,
+    "right": 175,
+    "top": 235,
+    "foot": 134
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 176,
+      "right": 175,
+      "top": 280,
+      "foot": 139
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 168,
+      "right": 180,
+      "top": 253,
+      "foot": 138
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 167,
+      "right": 187,
+      "top": 240,
+      "foot": 134
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 179,
+      "right": 186,
+      "top": 235,
+      "foot": 134
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 167,
+      "right": 177,
+      "top": 241,
+      "foot": 139
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 168,
+      "right": 180,
+      "top": 253,
+      "foot": 138
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 176,
+      "right": 175,
+      "top": 280,
+      "foot": 139
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "drawings": 7,
+   "least": {
+    "left": 178,
+    "right": 187,
+    "top": 327,
+    "foot": 218
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 188,
+      "right": 187,
+      "top": 374,
+      "foot": 224
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 180,
+      "right": 193,
+      "top": 346,
+      "foot": 223
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 179,
+      "right": 200,
+      "top": 333,
+      "foot": 218
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 192,
+      "right": 199,
+      "top": 327,
+      "foot": 219
+     }
+    },
+    {
+     "key": "rise-end-t1",
+     "edges": {
+      "left": 178,
+      "right": 189,
+      "top": 333,
+      "foot": 224
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 180,
+      "right": 193,
+      "top": 346,
+      "foot": 223
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 188,
+      "right": 187,
+      "top": 374,
+      "foot": 224
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "drawings": 7,
+   "least": {
+    "left": 172,
+    "right": 160,
+    "top": 292,
+    "foot": 194
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 176,
+      "right": 160,
+      "top": 308,
+      "foot": 203
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 175,
+      "right": 160,
+      "top": 298,
+      "foot": 200
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 182,
+      "right": 164,
+      "top": 292,
+      "foot": 195
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 172,
+      "right": 169,
+      "top": 293,
+      "foot": 194
+     }
+    },
+    {
+     "key": "rise-start-t3",
+     "edges": {
+      "left": 172,
+      "right": 167,
+      "top": 293,
+      "foot": 195
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 175,
+      "right": 160,
+      "top": 298,
+      "foot": 200
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 176,
+      "right": 160,
+      "top": 308,
+      "foot": 203
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "drawings": 7,
+   "least": {
+    "left": 177,
+    "right": 165,
+    "top": 240,
+    "foot": 139
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 181,
+      "right": 165,
+      "top": 256,
+      "foot": 149
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 181,
+      "right": 165,
+      "top": 246,
+      "foot": 146
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 188,
+      "right": 169,
+      "top": 240,
+      "foot": 140
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 177,
+      "right": 175,
+      "top": 241,
+      "foot": 139
+     }
+    },
+    {
+     "key": "rise-start-t3",
+     "edges": {
+      "left": 177,
+      "right": 173,
+      "top": 241,
+      "foot": 140
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 181,
+      "right": 165,
+      "top": 246,
+      "foot": 146
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 181,
+      "right": 165,
+      "top": 256,
+      "foot": 149
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "drawings": 7,
+   "least": {
+    "left": 189,
+    "right": 177,
+    "top": 333,
+    "foot": 224
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 193,
+      "right": 177,
+      "top": 350,
+      "foot": 235
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 193,
+      "right": 177,
+      "top": 339,
+      "foot": 231
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 201,
+      "right": 181,
+      "top": 333,
+      "foot": 225
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 189,
+      "right": 187,
+      "top": 334,
+      "foot": 224
+     }
+    },
+    {
+     "key": "rise-start-t3",
+     "edges": {
+      "left": 189,
+      "right": 185,
+      "top": 334,
+      "foot": 225
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 193,
+      "right": 177,
+      "top": 339,
+      "foot": 231
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 193,
+      "right": 177,
+      "top": 350,
+      "foot": 235
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "drawings": 6,
+   "least": {
+    "left": 310,
+    "right": 15,
+    "top": 293,
+    "foot": 193
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 323,
+      "right": 15,
+      "top": 309,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 323,
+      "right": 22,
+      "top": 299,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 311,
+      "right": 30,
+      "top": 293,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 310,
+      "right": 24,
+      "top": 293,
+      "foot": 196
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 323,
+      "right": 22,
+      "top": 299,
+      "foot": 193
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 323,
+      "right": 15,
+      "top": 309,
+      "foot": 193
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "drawings": 6,
+   "least": {
+    "left": 320,
+    "right": 15,
+    "top": 241,
+    "foot": 138
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 334,
+      "right": 15,
+      "top": 257,
+      "foot": 138
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 333,
+      "right": 22,
+      "top": 247,
+      "foot": 138
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 321,
+      "right": 31,
+      "top": 241,
+      "foot": 138
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 320,
+      "right": 24,
+      "top": 241,
+      "foot": 141
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 333,
+      "right": 22,
+      "top": 247,
+      "foot": 138
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 334,
+      "right": 15,
+      "top": 257,
+      "foot": 138
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "drawings": 6,
+   "least": {
+    "left": 342,
+    "right": 16,
+    "top": 334,
+    "foot": 223
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 357,
+      "right": 16,
+      "top": 351,
+      "foot": 223
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 356,
+      "right": 24,
+      "top": 340,
+      "foot": 223
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 343,
+      "right": 33,
+      "top": 334,
+      "foot": 223
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 342,
+      "right": 25,
+      "top": 334,
+      "foot": 226
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 356,
+      "right": 24,
+      "top": 340,
+      "foot": 223
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 357,
+      "right": 16,
+      "top": 351,
+      "foot": 223
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "drawings": 7,
+   "least": {
+    "left": 11,
+    "right": 271,
+    "top": 284,
+    "foot": 60
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 11,
+      "right": 285,
+      "top": 313,
+      "foot": 65
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 24,
+      "right": 284,
+      "top": 295,
+      "foot": 63
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 19,
+      "right": 271,
+      "top": 284,
+      "foot": 67
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 32,
+      "right": 276,
+      "top": 284,
+      "foot": 69
+     }
+    },
+    {
+     "key": "rise-start-t3",
+     "edges": {
+      "left": 15,
+      "right": 286,
+      "top": 285,
+      "foot": 60
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 24,
+      "right": 284,
+      "top": 295,
+      "foot": 63
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 11,
+      "right": 285,
+      "top": 313,
+      "foot": 65
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "drawings": 7,
+   "least": {
+    "left": 12,
+    "right": 279,
+    "top": 231,
+    "foot": 2
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 12,
+      "right": 293,
+      "top": 261,
+      "foot": 6
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 25,
+      "right": 292,
+      "top": 243,
+      "foot": 4
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 20,
+      "right": 279,
+      "top": 231,
+      "foot": 8
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 33,
+      "right": 284,
+      "top": 231,
+      "foot": 10
+     }
+    },
+    {
+     "key": "rise-start-t3",
+     "edges": {
+      "left": 16,
+      "right": 294,
+      "top": 233,
+      "foot": 2
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 25,
+      "right": 292,
+      "top": 243,
+      "foot": 4
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 12,
+      "right": 293,
+      "top": 261,
+      "foot": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "drawings": 7,
+   "least": {
+    "left": 12,
+    "right": 299,
+    "top": 323,
+    "foot": 77
+   },
+   "inside": true,
+   "each": [
+    {
+     "key": "rise-start-0",
+     "edges": {
+      "left": 12,
+      "right": 315,
+      "top": 356,
+      "foot": 83
+     }
+    },
+    {
+     "key": "rise-start-1",
+     "edges": {
+      "left": 26,
+      "right": 313,
+      "top": 336,
+      "foot": 80
+     }
+    },
+    {
+     "key": "rise-start-t1",
+     "edges": {
+      "left": 21,
+      "right": 299,
+      "top": 323,
+      "foot": 85
+     }
+    },
+    {
+     "key": "rise-start-t2",
+     "edges": {
+      "left": 35,
+      "right": 304,
+      "top": 323,
+      "foot": 86
+     }
+    },
+    {
+     "key": "rise-start-t3",
+     "edges": {
+      "left": 17,
+      "right": 316,
+      "top": 325,
+      "foot": 77
+     }
+    },
+    {
+     "key": "rise-end-1",
+     "edges": {
+      "left": 26,
+      "right": 313,
+      "top": 336,
+      "foot": 80
+     }
+    },
+    {
+     "key": "rise-end-0",
+     "edges": {
+      "left": 12,
+      "right": 315,
+      "top": 356,
+      "foot": 83
+     }
+    }
+   ]
+  }
+ ],
+ "tags": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "box": [
+    30.3,
+    587,
+    96.9,
+    613
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    30.3,
+    587
+   ],
+   "figure": [
+    13.2,
+    366.7,
+    134.8,
+    584
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     13.2,
+     366.7,
+     134.8,
+     537
+    ],
+    "size": [
+     121.6,
+     170.3
+    ],
+    "cutByTheRoomsControls": true
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "box": [
+    32.2,
+    290.9,
+    98.9,
+    316.9
+   ],
+   "where": "the accepted place",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    32.2,
+    517
+   ],
+   "figure": [
+    13.6,
+    316.9,
+    138.9,
+    540.9
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     13.6,
+     316.9,
+     105.4,
+     540.9
+    ],
+    "size": [
+     91.8,
+     224
+    ],
+    "cutByTheRoomsControls": true
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "box": [
+    36.8,
+    657.4,
+    103.4,
+    683.4
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    36.8,
+    657.4
+   ],
+   "figure": [
+    14.6,
+    414.8,
+    148.6,
+    654.4
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     14.6,
+     414.8,
+     148.6,
+     625
+    ],
+    "size": [
+     134,
+     210.2
+    ],
+    "cutByTheRoomsControls": true
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "box": [
+    311.7,
+    493.3,
+    378.3,
+    519.3
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    311.7,
+    493.3
+   ],
+   "figure": [
+    314.9,
+    357.3,
+    379.7,
+    490.3
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     314.9,
+     357.3,
+     379.7,
+     490.3
+    ],
+    "size": [
+     64.8,
+     133
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "box": [
+    322.3,
+    447.4,
+    389,
+    473.4
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    322.3,
+    447.4
+   ],
+   "figure": [
+    324.6,
+    307.2,
+    391.4,
+    444.4
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     324.6,
+     307.2,
+     391.4,
+     444.4
+    ],
+    "size": [
+     66.8,
+     137.1
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "box": [
+    347.1,
+    554.1,
+    413.7,
+    580.1
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    347.1,
+    554.1
+   ],
+   "figure": [
+    347.2,
+    404.4,
+    418.6,
+    551.1
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     347.2,
+     404.4,
+     418.6,
+     551.1
+    ],
+    "size": [
+     71.5,
+     146.7
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "box": [
+    156,
+    487.3,
+    222.7,
+    513.3
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    156,
+    487.3
+   ],
+   "figure": [
+    168.3,
+    352.3,
+    226.9,
+    484.3
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     168.3,
+     352.3,
+     226.9,
+     484.3
+    ],
+    "size": [
+     58.6,
+     132
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "box": [
+    161.9,
+    276.1,
+    228.5,
+    302.1
+   ],
+   "where": "the accepted place",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    161.9,
+    441.2
+   ],
+   "figure": [
+    173.5,
+    302.1,
+    233.9,
+    438.2
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     173.5,
+     302.1,
+     233.9,
+     435
+    ],
+    "size": [
+     60.4,
+     132.9
+    ],
+    "cutByTheRoomsControls": true
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "box": [
+    175.5,
+    547.5,
+    242.1,
+    573.5
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    175.5,
+    547.5
+   ],
+   "figure": [
+    185.6,
+    398.9,
+    250.2,
+    544.5
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     185.6,
+     398.9,
+     250.2,
+     544.5
+    ],
+    "size": [
+     64.6,
+     145.6
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "box": [
+    166.5,
+    471.8,
+    238.5,
+    497.8
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    166.5,
+    471.8
+   ],
+   "figure": [
+    175.5,
+    317.6,
+    229.6,
+    468.8
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     175.5,
+     317.6,
+     229.6,
+     468.8
+    ],
+    "size": [
+     54.1,
+     151.2
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "box": [
+    172.7,
+    240.3,
+    244.7,
+    266.3
+   ],
+   "where": "the accepted place",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    172.7,
+    425.2
+   ],
+   "figure": [
+    180.9,
+    266.3,
+    236.6,
+    422.2
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     180.9,
+     266.3,
+     236.6,
+     422.2
+    ],
+    "size": [
+     55.7,
+     155.9
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "box": [
+    187.2,
+    530.4,
+    259.2,
+    556.4
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    187.2,
+    530.4
+   ],
+   "figure": [
+    193.5,
+    360.7,
+    253.1,
+    527.4
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     193.5,
+     360.7,
+     253.1,
+     527.4
+    ],
+    "size": [
+     59.6,
+     166.7
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "box": [
+    305.8,
+    472.8,
+    377.8,
+    498.8
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    305.8,
+    472.8
+   ],
+   "figure": [
+    313.4,
+    318.8,
+    378.4,
+    469.8
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     313.4,
+     318.8,
+     378.4,
+     469.8
+    ],
+    "size": [
+     65,
+     151.1
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "box": [
+    316.3,
+    426.2,
+    388.3,
+    452.2
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    316.3,
+    426.2
+   ],
+   "figure": [
+    323.1,
+    267.5,
+    390.1,
+    423.2
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     323.1,
+     267.5,
+     390.1,
+     423.2
+    ],
+    "size": [
+     67,
+     155.7
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "box": [
+    340.9,
+    531.5,
+    412.9,
+    557.5
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    340.9,
+    531.5
+   ],
+   "figure": [
+    345.6,
+    362,
+    417.2,
+    528.5
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     345.6,
+     362,
+     417.2,
+     528.5
+    ],
+    "size": [
+     71.7,
+     166.6
+    ],
+    "cutByTheRoomsControls": false
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "box": [
+    35.1,
+    304.8,
+    107.1,
+    330.8
+   ],
+   "where": "the accepted place",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    35.1,
+    619
+   ],
+   "figure": [
+    6.4,
+    330.8,
+    122.1,
+    626.4
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     6.4,
+     330.8,
+     99.4,
+     626.4
+    ],
+    "size": [
+     93,
+     295.6
+    ],
+    "cutByTheRoomsControls": true
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "box": [
+    37.3,
+    253.9,
+    109.3,
+    279.9
+   ],
+   "where": "the accepted place",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    37.3,
+    517
+   ],
+   "figure": [
+    6.6,
+    279.9,
+    125.9,
+    584.6
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     6.6,
+     279.9,
+     105.4,
+     551
+    ],
+    "size": [
+     98.8,
+     271.1
+    ],
+    "cutByTheRoomsControls": true
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "box": [
+    42.4,
+    704.2,
+    114.4,
+    730.2
+   ],
+   "where": "at the feet",
+   "nudged": null,
+   "whole": true,
+   "atTheFeetItWouldBe": [
+    42.4,
+    704.2
+   ],
+   "figure": [
+    7.1,
+    375.2,
+    134.6,
+    701.2
+   ],
+   "issues": [],
+   "press": {
+    "box": [
+     7.1,
+     375.2,
+     119.4,
+     701.2
+    ],
+    "size": [
+     112.3,
+     325.9
+    ],
+    "cutByTheRoomsControls": true
+   }
+  }
+ ],
+ "scale": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "hips": 1.023,
+   "middle": 0.994,
+   "neck": 0.967,
+   "least": 0.843,
+   "most": 1.07
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "hips": 0.966,
+   "middle": 1.009,
+   "neck": 1.057,
+   "least": 0.95,
+   "most": 1.147
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "hips": 0.968,
+   "middle": 1.009,
+   "neck": 1.053,
+   "least": 0.954,
+   "most": 1.115
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "hips": 1,
+   "middle": 0.992,
+   "neck": 0.984,
+   "least": 0.898,
+   "most": 1.001
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "hips": 1,
+   "middle": 0.998,
+   "neck": 0.996,
+   "least": 0.918,
+   "most": 1.064
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "hips": 1,
+   "middle": 0.995,
+   "neck": 0.989,
+   "least": 0.858,
+   "most": 1.104
+  }
+ ],
+ "walks": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "way": "there",
+   "lengthM": 1.16,
+   "drawings": 12,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.63,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "390x844",
+   "way": "back",
+   "lengthM": 1.16,
+   "drawings": 12,
+   "tied": "both ends",
+   "plantedFootMovesPx": 1.03,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "way": "there",
+   "lengthM": 1.16,
+   "drawings": 12,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.65,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "402x742",
+   "way": "back",
+   "lengthM": 1.16,
+   "drawings": 12,
+   "tied": "both ends",
+   "plantedFootMovesPx": 1.06,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "way": "there",
+   "lengthM": 1.16,
+   "drawings": 12,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.69,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "A",
+   "phone": "430x932",
+   "way": "back",
+   "lengthM": 1.16,
+   "drawings": 12,
+   "tied": "both ends",
+   "plantedFootMovesPx": 1.13,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "way": "there",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "390x844",
+   "way": "back",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "way": "there",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "402x742",
+   "way": "back",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "way": "there",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "phone": "430x932",
+   "way": "back",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "way": "there",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.85,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "390x844",
+   "way": "back",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.16,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "way": "there",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.88,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "402x742",
+   "way": "back",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.17,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "way": "there",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.94,
+   "provisionalPath": true
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "phone": "430x932",
+   "way": "back",
+   "lengthM": 0.94,
+   "drawings": 9,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.18,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "way": "there",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "390x844",
+   "way": "back",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "way": "there",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "402x742",
+   "way": "back",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "way": "there",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "phone": "430x932",
+   "way": "back",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "way": "there",
+   "lengthM": 3.59,
+   "drawings": 33,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "390x844",
+   "way": "back",
+   "lengthM": 3.59,
+   "drawings": 33,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "way": "there",
+   "lengthM": 3.59,
+   "drawings": 33,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "402x742",
+   "way": "back",
+   "lengthM": 3.59,
+   "drawings": 33,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "way": "there",
+   "lengthM": 3.59,
+   "drawings": 33,
+   "tied": "its start",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "phone": "430x932",
+   "way": "back",
+   "lengthM": 3.59,
+   "drawings": 33,
+   "tied": "its end",
+   "plantedFootMovesPx": 0,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "way": "there",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.58,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "390x844",
+   "way": "back",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.62,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "way": "there",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.6,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "402x742",
+   "way": "back",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.64,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "way": "there",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.64,
+   "provisionalPath": true
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "phone": "430x932",
+   "way": "back",
+   "lengthM": 3.35,
+   "drawings": 30,
+   "tied": "both ends",
+   "plantedFootMovesPx": 0.68,
+   "provisionalPath": true
+  }
+ ],
+ "heads": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "drawings": 41,
+   "kinds": {
+    "face": 17,
+    "back": 24
+   },
+   "between100and118": 0,
+   "thoseHave": []
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "drawings": 35,
+   "kinds": {
+    "face": 27,
+    "side": 8
+   },
+   "between100and118": 8,
+   "thoseHave": [
+    "side"
+   ]
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "drawings": 35,
+   "kinds": {
+    "face": 15,
+    "side": 13,
+    "back": 7
+   },
+   "between100and118": 13,
+   "thoseHave": [
+    "side"
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "drawings": 77,
+   "kinds": {
+    "back": 40,
+    "face": 37
+   },
+   "between100and118": 7,
+   "thoseHave": [
+    "back"
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "drawings": 82,
+   "kinds": {
+    "back": 46,
+    "face": 36
+   },
+   "between100and118": 1,
+   "thoseHave": [
+    "back"
+   ]
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "drawings": 77,
+   "kinds": {
+    "back": 46,
+    "face": 31
+   },
+   "between100and118": 9,
+   "thoseHave": [
+    "back"
+   ]
+  }
+ ],
+ "wrench": [
+  {
+   "view": "A",
+   "hand": [
+    0.607,
+    1.047
+   ],
+   "handUpM": 0.193,
+   "tip": [
+    0.595,
+    0.976
+   ],
+   "tipUpM": 0.01,
+   "handOverTheOpening": true,
+   "tipOverTheOpening": true,
+   "insideTheRimByM": 0.174
+  },
+  {
+   "view": "B",
+   "hand": [
+    0.407,
+    1.047
+   ],
+   "handUpM": 0.193,
+   "tip": [
+    0.395,
+    0.976
+   ],
+   "tipUpM": 0.01,
+   "handOverTheOpening": true,
+   "tipOverTheOpening": true,
+   "insideTheRimByM": 0.174
+  },
+  {
+   "view": "D",
+   "hand": [
+    0.407,
+    1.047
+   ],
+   "handUpM": 0.193,
+   "tip": [
+    0.395,
+    0.976
+   ],
+   "tipUpM": 0.01,
+   "handOverTheOpening": true,
+   "tipOverTheOpening": true,
+   "insideTheRimByM": 0.174
+  }
+ ],
+ "chair": [
+  {
+   "view": "B",
+   "leftAt": [
+    -0.399,
+    1.243
+   ],
+   "fromTheWayM": 0.422,
+   "needsM": 0.405,
+   "clear": true
+  },
+  {
+   "view": "C",
+   "leftAt": [
+    -1.608,
+    0.937
+   ],
+   "fromTheWayM": 0.438,
+   "needsM": 0.405,
+   "clear": true
+  },
+  {
+   "view": "D",
+   "leftAt": [
+    -0.399,
+    1.243
+   ],
+   "fromTheWayM": 0.422,
+   "needsM": 0.405,
+   "clear": true
+  }
+ ],
+ "motion": [
+  {
+   "name": "Lyra",
+   "view": "A",
+   "stillWhenReduced": true,
+   "visitStarted": false,
+   "walkerShown": false,
+   "movesWhenNot": true,
+   "lifecycle": {
+    "suspendHolds": true,
+    "resumeMoves": true,
+    "visitSuspendHolds": true,
+    "visitResumes": true,
+    "disposeRemoves": true
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "B",
+   "stillWhenReduced": true,
+   "visitStarted": false,
+   "walkerShown": false,
+   "movesWhenNot": true,
+   "lifecycle": {
+    "suspendHolds": true,
+    "resumeMoves": true,
+    "visitSuspendHolds": true,
+    "visitResumes": true,
+    "disposeRemoves": true
+   }
+  },
+  {
+   "name": "Lyra",
+   "view": "D",
+   "stillWhenReduced": true,
+   "visitStarted": false,
+   "walkerShown": false,
+   "movesWhenNot": true,
+   "lifecycle": {
+    "suspendHolds": true,
+    "resumeMoves": true,
+    "visitSuspendHolds": true,
+    "visitResumes": true,
+    "disposeRemoves": true
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "B",
+   "stillWhenReduced": true,
+   "visitStarted": false,
+   "walkerShown": false,
+   "movesWhenNot": true,
+   "lifecycle": {
+    "suspendHolds": true,
+    "resumeMoves": true,
+    "visitSuspendHolds": true,
+    "visitResumes": true,
+    "disposeRemoves": true
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "C",
+   "stillWhenReduced": true,
+   "visitStarted": false,
+   "walkerShown": false,
+   "movesWhenNot": true,
+   "lifecycle": {
+    "suspendHolds": true,
+    "resumeMoves": true,
+    "visitSuspendHolds": true,
+    "visitResumes": true,
+    "disposeRemoves": true
+   }
+  },
+  {
+   "name": "Vega",
+   "view": "D",
+   "stillWhenReduced": true,
+   "visitStarted": false,
+   "walkerShown": false,
+   "movesWhenNot": true,
+   "lifecycle": {
+    "suspendHolds": true,
+    "resumeMoves": true,
+    "visitSuspendHolds": true,
+    "visitResumes": true,
+    "disposeRemoves": true
+   }
+  }
+ ],
+ "issues": [
+  "Vega, view D, 402x742: at the station the drawing passes the frame (left 7, right 275.7, top 279.7, foot -33.3 px)"
+ ],
+ "problems": []
+}

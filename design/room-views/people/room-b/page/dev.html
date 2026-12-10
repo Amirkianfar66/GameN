@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room B dev stage</title>
+<style>
+  html, body { margin: 0; background: #1b1622; }
+  #stage { position: relative; overflow: hidden; background: #000; }
+  #world { position: absolute; left: 0; top: 0; }
+</style>
+<div id="stage" data-motion="reduced"><div id="world"></div></div>
+<script type="module">
+  import {buildView, VIEWS, DRAWING_MS} from './stage.mjs';
+  const stage = document.getElementById('stage'), world = document.getElementById('world');
+  let built = null;
+  const params = new URLSearchParams(location.search);
+  window.roomB = {
+    VIEWS, DRAWING_MS,
+    async set({view = 'D', phone = '390x844', live = false} = {}) {
+      if (built) built.dispose();
+      stage.dataset.motion = live ? 'on' : 'reduced';
+      built = await buildView({view, phone, stage, world});
+      for (const person of Object.values(built.people)) { if (live) person.play(); else person.hold(); }
+      await Promise.all([...world.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
+      return {view, phone, people: Object.keys(built.people)};
+    },
+    get built() { return built; },
+    /** Hides or shows a person at their station (they are away while they walk). */
+    away(slotId, gone) { const p = built.people[slotId]; for (const el of [p.figure, p.shadow, p.front]) if (el) el.style.display = gone ? 'none' : 'block'; },
+    show(id, way, k) { const w = built.showWalker(id, way, k); return {placed: w.placed, plan: {drawing: w.plans[way].drawings[k].drawing, seen: w.plans[way].drawings[k].seen, depth: w.plans[way].drawings[k].depth, m: w.plans[way].drawings[k].m}}; },
+    hide(id) { built.walker(id).hide(); },
+    plan(id, way) { const p = built.walker(id).plans[way]; return p && {count: p.drawings.length, tied: p.tied, drawings: p.drawings.map(d => ({drawing: d.drawing, seen: d.seen, depth: d.depth, m: d.m, inFrame: d.inFrame}))}; },
+  };
+  await window.roomB.set({view: params.get('view') ?? 'D', phone: params.get('phone') ?? '390x844', live: params.get('live') === '1'});
+  window.roomBReady = true;
+</script>

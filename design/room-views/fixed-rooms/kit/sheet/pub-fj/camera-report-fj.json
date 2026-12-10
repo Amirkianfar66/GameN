@@ -1,0 +1,481 @@
+{
+ "sheet": "Sheet FJ",
+ "room": {
+  "size": {
+   "W": 5.4,
+   "D": 5.4,
+   "H": 3.1
+  },
+  "colours": {
+   "deep": "#45100F",
+   "shadow": "#7E1B19",
+   "mid": "#BE2D26",
+   "light": "#E85C44",
+   "pale": "#F6A78F",
+   "source": "tokens 0.5.0, the Jail (approved)"
+  },
+  "lights": [
+   [
+    0,
+    3.09,
+    3.4
+   ]
+  ]
+ },
+ "roomId": "jail",
+ "version": 1,
+ "date": "2026-11-28",
+ "layout": {
+  "page": "Fixed Rooms at Eye Level",
+  "version": "1795876364-6a19",
+  "approved": "the owner, about 18:29 UTC on 28 November: \"Ok as you recommend\" (the shared third-person view kept; the layouts as the page shows them; #280 at 1d9ad63a)"
+ },
+ "camera": {
+  "painting": [
+   1024,
+   1536
+  ],
+  "lens": "straight lines, level, every vertical upright",
+  "acrossDeg": 80,
+  "focalPx": 610.2,
+  "horizonY": 714,
+  "eyeM": 1.6,
+  "at": [
+   0,
+   1.6,
+   0
+  ],
+  "yaw": "straight in, toward the back wall (0)",
+  "where": "in the room's open front, in the middle",
+  "phones": {
+   "downDeg": 5,
+   "how": "the room view's stage between the app's bars: 70 degrees across, 5 down, a centred crop of the painting",
+   "slices": {
+    "390x844": {
+     "stage": [
+      390,
+      653
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      52,
+      939.3,
+      1482.8
+     ],
+     "scale": 2.191
+    },
+    "430x932": {
+     "stage": [
+      430,
+      741
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      31.1,
+      939.3,
+      1503.6
+     ],
+     "scale": 1.9872
+    },
+    "402x742": {
+     "stage": [
+      402,
+      551
+     ],
+     "fovDeg": 70,
+     "paintingRect": [
+      84.7,
+      181.8,
+      939.3,
+      1353
+     ],
+     "scale": 2.1256
+    }
+   }
+  }
+ },
+ "people": {
+  "J1": {
+   "name": "Lyra",
+   "crew": "c3",
+   "standIn": true,
+   "pose": "benchHunched",
+   "mirror": false,
+   "about": "Hunched on the bench, the elbows on the knees, looking down",
+   "at": [
+    -2.28,
+    4.15
+   ],
+   "on": "the floor",
+   "distM": 4.74,
+   "painting": {
+    "anchor": [
+     176.8,
+     949.2
+    ],
+    "unitPx": 1.055,
+    "standingCrewPx": 253
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 115,
+     "marginsPx": {
+      "left": 22,
+      "right": 326,
+      "top": 331,
+      "foot": 238
+     },
+     "press": 44,
+     "tagAt100": "the room scene’s layout",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 127,
+     "marginsPx": {
+      "left": 25,
+      "right": 360,
+      "top": 375,
+      "foot": 273
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 119,
+     "marginsPx": {
+      "left": 23,
+      "right": 336,
+      "top": 280,
+      "foot": 184
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.4
+     ],
+     "distM": 3.38,
+     "azimuthDeg": 108.2,
+     "elevationDeg": 44.7,
+     "share": 1
+    }
+   ]
+  },
+  "J2": {
+   "name": "Echo",
+   "crew": "c9",
+   "standIn": true,
+   "pose": "doorBack",
+   "mirror": false,
+   "about": "At the door, the back to us, looking through the inspection slit",
+   "at": [
+    -1.42,
+    4.98
+   ],
+   "on": "the floor",
+   "distM": 5.18,
+   "painting": {
+    "anchor": [
+     338,
+     910
+    ],
+    "unitPx": 0.8792,
+    "standingCrewPx": 211
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 96,
+     "marginsPx": {
+      "left": 98,
+      "right": 256,
+      "top": 303,
+      "foot": 262
+     },
+     "press": 44,
+     "tagAt100": "the room scene’s layout",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 106,
+     "marginsPx": {
+      "left": 108,
+      "right": 282,
+      "top": 345,
+      "foot": 299
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 99,
+     "marginsPx": {
+      "left": 101,
+      "right": 264,
+      "top": 251,
+      "foot": 209
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.4
+     ],
+     "distM": 2.85,
+     "azimuthDeg": 138.1,
+     "elevationDeg": 41.7,
+     "share": 1
+    }
+   ]
+  },
+  "J3": {
+   "name": "Vega",
+   "crew": "c1",
+   "standIn": true,
+   "pose": "wallLean",
+   "mirror": false,
+   "about": "Leaning on the wall, the arms folded",
+   "at": [
+    2.38,
+    4.3
+   ],
+   "on": "the floor",
+   "distM": 4.91,
+   "painting": {
+    "anchor": [
+     849.7,
+     941
+    ],
+    "unitPx": 1.0182,
+    "standingCrewPx": 244
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 111,
+     "marginsPx": {
+      "left": 331,
+      "right": 17,
+      "top": 296,
+      "foot": 247
+     },
+     "press": 44,
+     "tagAt100": "the room scene’s layout",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 123,
+     "marginsPx": {
+      "left": 365,
+      "right": 18,
+      "top": 336,
+      "foot": 283
+     },
+     "press": 44,
+     "tagAt100": "the feet",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 115,
+     "marginsPx": {
+      "left": 342,
+      "right": 17,
+      "top": 244,
+      "foot": 193
+     },
+     "press": 44,
+     "tagAt100": "the feet, nudged 1 px",
+     "tagAt200": "the accepted place",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.4
+     ],
+     "distM": 3.17,
+     "azimuthDeg": -110.7,
+     "elevationDeg": 36.7,
+     "share": 1
+    }
+   ]
+  },
+  "J4": {
+   "name": "Rigel",
+   "crew": "c2",
+   "standIn": true,
+   "pose": "floorSit",
+   "mirror": true,
+   "about": "Sitting on the floor against the wall",
+   "at": [
+    1.75,
+    4.9
+   ],
+   "on": "the floor",
+   "distM": 5.2,
+   "painting": {
+    "anchor": [
+     729.9,
+     913.2
+    ],
+    "unitPx": 0.8936,
+    "standingCrewPx": 214
+   },
+   "phones": {
+    "390x844": {
+     "heightPx": 98,
+     "marginsPx": {
+      "left": 274,
+      "right": 76,
+      "top": 338,
+      "foot": 258
+     },
+     "press": 44,
+     "tagAt100": "the room scene’s layout",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "430x932": {
+     "heightPx": 108,
+     "marginsPx": {
+      "left": 303,
+      "right": 84,
+      "top": 384,
+      "foot": 295
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    },
+    "402x742": {
+     "heightPx": 101,
+     "marginsPx": {
+      "left": 283,
+      "right": 79,
+      "top": 288,
+      "foot": 205
+     },
+     "press": 44,
+     "tagAt100": "the accepted place",
+     "tagAt200": "the feet",
+     "faceCovered": {}
+    }
+   },
+   "lights": [
+    {
+     "at": [
+      0,
+      3.09,
+      3.4
+     ],
+     "distM": 3.31,
+     "azimuthDeg": -130.6,
+     "elevationDeg": 45.8,
+     "share": 1
+    }
+   ]
+  }
+ },
+ "keptClear": {
+  "390x844": [
+   {
+    "name": "the door",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the keypad",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the lamp",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the ration hatch",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "430x932": [
+   {
+    "name": "the door",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the keypad",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the lamp",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the ration hatch",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ],
+  "402x742": [
+   {
+    "name": "the door",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the keypad",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the lamp",
+    "shownPct": 100,
+    "covered": {}
+   },
+   {
+    "name": "the ration hatch",
+    "shownPct": 100,
+    "covered": {}
+   }
+  ]
+ },
+ "checks": {
+  "390x844 100%": "pass, each person as the viewer in turn",
+  "390x844 200%": "pass, each person as the viewer in turn",
+  "430x932 100%": "pass, each person as the viewer in turn",
+  "430x932 200%": "pass, each person as the viewer in turn",
+  "402x742 100%": "pass, each person as the viewer in turn",
+  "402x742 200%": "pass, each person as the viewer in turn"
+ }
+}

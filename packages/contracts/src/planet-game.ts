@@ -40,9 +40,12 @@ export const PLANET_FOOD_TASK_ENGINE_PROFILE = 'food-task-1.4' as const;
 export const PLANET_ROOM_DRAWING_ART_VERSION = 'design-0.10.0' as const;
 export const PLANET_BOARDING_DUSK_ART_VERSION = 'design-0.10.1' as const;
 export const PLANET_BOARDING_LAST_LIGHT_ART_VERSION = 'design-0.10.2' as const;
-export type PlanetPrivateSetupArtVersion = typeof PLANET_BOARDING_DUSK_ART_VERSION | typeof PLANET_BOARDING_LAST_LIGHT_ART_VERSION;
+export const PLANET_PAINTED_ROOMS_FOOD_ART_VERSION = 'design-0.10.3' as const;
+export type PlanetPrivateSetupArtVersion = typeof PLANET_BOARDING_DUSK_ART_VERSION
+  | typeof PLANET_BOARDING_LAST_LIGHT_ART_VERSION | typeof PLANET_PAINTED_ROOMS_FOOD_ART_VERSION;
 export function planetRequiresPrivateFilmSetup(artVersion: string): artVersion is PlanetPrivateSetupArtVersion {
-  return artVersion === PLANET_BOARDING_DUSK_ART_VERSION || artVersion === PLANET_BOARDING_LAST_LIGHT_ART_VERSION;
+  return artVersion === PLANET_BOARDING_DUSK_ART_VERSION || artVersion === PLANET_BOARDING_LAST_LIGHT_ART_VERSION
+    || artVersion === PLANET_PAINTED_ROOMS_FOOD_ART_VERSION;
 }
 export type PlanetEngineProfile = typeof PLANET_PHONE_ENGINE_PROFILE | typeof PLANET_BLACKOUT_ENGINE_PROFILE | typeof PLANET_FOOD_TASK_ENGINE_PROFILE;
 

@@ -4,17 +4,21 @@ import {mountFoodRenderer} from './food-render.mjs';
 import {createFoodUi} from './food-ui.mjs';
 import {createFoodTiming} from './food-timing.mjs';
 import {foodTaskViewReady,supportsFoodTaskTile} from './actions-input.mjs';
+import {usesCanonicalFood} from './food-surface-input.mjs';
+import {mountCanonicalFood,mountCanonicalFoodNotice} from './food-surface.mjs';
 
 /** Bind both Food surfaces to the existing session feed, never a second poller. */
-export function mountFoodApp(root,{session,game,transport,binding,ports,recovery,assets,preferences,renderer,musicControl}){
+export function mountFoodApp(root,{session,game,transport,binding,versions,ports,recovery,assets,preferences,renderer,musicControl}){
  const readClock=()=>transport.readClock?.()??{status:'unsynced'};
  const timing=createFoodTiming(root.ownerDocument.defaultView,readClock),wire=session.foodTransport();
  const controller=createFoodTaskController(timing?timing.transport(wire):wire,{...ports,recovery},{binding,readClock});
  let identities=transport.identities?.()??[],view=null,disposed=false;
  const foodRoot=root.ownerDocument.createElement('div');root.append(foodRoot);
  const canOpenTasks=ordinary=>!!view&&foodTaskViewReady(ordinary,controller.getModel());
- view=mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,timing,showGameActions:supportsFoodTaskTile,
-  navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
+ view=usesCanonicalFood(versions)
+  ?mountCanonicalFood(foodRoot,controller,{game,identities:()=>identities,assets,preferences,renderer,readClock,timing,musicControl,showGameActions:supportsFoodTaskTile})
+  :mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,timing,showGameActions:supportsFoodTaskTile,
+   navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
  const stopEntry=supportsFoodTaskTile?controller.subscribe(()=>renderer.foodTaskChanged?.()):null;
  const stop=transport.listen({matchId:binding.matchId,seatId:binding.seatId},{snapshot:s=>{
   const ordinary=readPlanetView(s.value,binding.matchId,binding.seatId),food=ordinary&&readPlanetFood(s,ordinary,binding.seatId);
@@ -33,7 +37,8 @@ export function mountFoodApp(root,{session,game,transport,binding,ports,recovery
 }
 
 /** A display receives only neutral Food facts. No own-seat controller or cards. */
-export function mountFoodPublic(root,game){
+export function mountFoodPublic(root,game,versions){
+ if(usesCanonicalFood(versions))return mountCanonicalFoodNotice(root,game);
  const document=root.ownerDocument,ui=createFoodUi(document),frame=ui.h('div.planet-food.ph');root.classList.add('planet-food-host');root.append(frame);
  let previous=null,doses=null;
  const stop=game.subscribe(model=>{

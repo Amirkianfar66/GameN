@@ -1,0 +1,1536 @@
+{
+ "sheet": "Sheet FP",
+ "room": "capsule",
+ "camera": {
+  "f": 610.1778394082355,
+  "cx": 512,
+  "hy": 714,
+  "eye": 1.6
+ },
+ "note": "FP-1's painted lines, fitted by fitedgesF.py on FP-1 (c5a02f24...): each line's centre; the guide's line kept where too few samples read a painted line",
+ "edges": [
+  {
+   "name": "back wall foot",
+   "kind": "corner",
+   "a3": [
+    -1.7,
+    0,
+    4.4
+   ],
+   "b3": [
+    1.7,
+    0,
+    4.4
+   ],
+   "a": [
+    276.2,
+    941.4
+   ],
+   "b": [
+    747.8,
+    941.4
+   ],
+   "hwPx": 1.14,
+   "painted": {
+    "name": "back wall foot",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      276.25,
+      935.88
+     ],
+     "b": [
+      747.75,
+      935.88
+     ]
+    },
+    "a": [
+     276.2,
+     941.4
+    ],
+    "b": [
+     747.8,
+     941.4
+    ],
+    "fitted": true,
+    "samples": 155,
+    "read": 151,
+    "used": 139,
+    "offsetPx": {
+     "atA": 5.5,
+     "atB": 5.5
+    },
+    "residualPx": 0.46,
+    "flat": true,
+    "hwPx": 1.14
+   }
+  },
+  {
+   "name": "back wall top",
+   "kind": "corner",
+   "a3": [
+    -1.7,
+    2.7,
+    4.4
+   ],
+   "b3": [
+    1.7,
+    2.7,
+    4.4
+   ],
+   "a": [
+    276.2,
+    557.5
+   ],
+   "b": [
+    747.8,
+    557.5
+   ],
+   "hwPx": 2.17,
+   "painted": {
+    "name": "back wall top",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      276.25,
+      561.46
+     ],
+     "b": [
+      747.75,
+      561.46
+     ]
+    },
+    "a": [
+     276.2,
+     557.5
+    ],
+    "b": [
+     747.8,
+     557.5
+    ],
+    "fitted": true,
+    "samples": 155,
+    "read": 95,
+    "used": 70,
+    "offsetPx": {
+     "atA": -4.0,
+     "atB": -4.0
+    },
+    "residualPx": 0.26,
+    "flat": true,
+    "hwPx": 2.17
+   }
+  },
+  {
+   "name": "back left corner",
+   "kind": "corner",
+   "a3": [
+    -1.7,
+    0,
+    4.4
+   ],
+   "b3": [
+    -1.7,
+    2.7,
+    4.4
+   ],
+   "a": [
+    282.5,
+    935.9
+   ],
+   "b": [
+    282.5,
+    561.5
+   ],
+   "hwPx": 0.45,
+   "painted": {
+    "name": "back left corner",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      276.25,
+      935.88
+     ],
+     "b": [
+      276.25,
+      561.46
+     ]
+    },
+    "a": [
+     282.5,
+     935.9
+    ],
+    "b": [
+     282.5,
+     561.5
+    ],
+    "fitted": true,
+    "samples": 123,
+    "read": 90,
+    "used": 56,
+    "offsetPx": {
+     "atA": 6.25,
+     "atB": 6.25
+    },
+    "residualPx": 0.0,
+    "flat": true,
+    "hwPx": 0.45
+   }
+  },
+  {
+   "name": "back right corner",
+   "kind": "corner",
+   "a3": [
+    1.7,
+    0,
+    4.4
+   ],
+   "b3": [
+    1.7,
+    2.7,
+    4.4
+   ],
+   "a": [
+    744.5,
+    935.9
+   ],
+   "b": [
+    744.5,
+    561.5
+   ],
+   "hwPx": 0.6,
+   "painted": {
+    "name": "back right corner",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      747.75,
+      935.88
+     ],
+     "b": [
+      747.75,
+      561.46
+     ]
+    },
+    "a": [
+     744.5,
+     935.9
+    ],
+    "b": [
+     744.5,
+     561.5
+    ],
+    "fitted": true,
+    "samples": 123,
+    "read": 87,
+    "used": 84,
+    "offsetPx": {
+     "atA": -3.25,
+     "atB": -3.25
+    },
+    "residualPx": 0.0,
+    "flat": true,
+    "hwPx": 0.6
+   }
+  },
+  {
+   "name": "left wall foot",
+   "kind": "corner",
+   "a3": [
+    -1.7,
+    0,
+    0
+   ],
+   "b3": [
+    -1.7,
+    0,
+    4.4
+   ],
+   "a": [
+    -0.0,
+    1195.8
+   ],
+   "b": [
+    274.2,
+    933.7
+   ],
+   "hwPx": 1.27,
+   "painted": {
+    "name": "left wall foot",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      0,
+      1195.88
+     ],
+     "b": [
+      276.25,
+      935.88
+     ]
+    },
+    "a": [
+     -0.0,
+     1195.8
+    ],
+    "b": [
+     274.2,
+     933.7
+    ],
+    "fitted": true,
+    "samples": 124,
+    "read": 116,
+    "used": 114,
+    "offsetPx": {
+     "atA": -0.05,
+     "atB": -3.03
+    },
+    "residualPx": 0.23,
+    "hwPx": 1.27
+   }
+  },
+  {
+   "name": "left wall top",
+   "kind": "corner",
+   "a3": [
+    -1.7,
+    2.7,
+    0
+   ],
+   "b3": [
+    -1.7,
+    2.7,
+    4.4
+   ],
+   "a": [
+    0,
+    382.71
+   ],
+   "b": [
+    276.25,
+    561.46
+   ],
+   "painted": {
+    "name": "left wall top",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      0,
+      382.71
+     ],
+     "b": [
+      276.25,
+      561.46
+     ]
+    },
+    "a": [
+     0,
+     382.71
+    ],
+    "b": [
+     276.25,
+     561.46
+    ],
+    "fitted": false,
+    "why": "23 of 108 samples read a painted line: the guide's line is kept"
+   }
+  },
+  {
+   "name": "right wall foot",
+   "kind": "corner",
+   "a3": [
+    1.7,
+    0,
+    0
+   ],
+   "b3": [
+    1.7,
+    0,
+    4.4
+   ],
+   "a": [
+    1022.1,
+    1197.9
+   ],
+   "b": [
+    749.7,
+    933.9
+   ],
+   "hwPx": 1.34,
+   "painted": {
+    "name": "right wall foot",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      1024,
+      1195.88
+     ],
+     "b": [
+      747.75,
+      935.88
+     ]
+    },
+    "a": [
+     1022.1,
+     1197.9
+    ],
+    "b": [
+     749.7,
+     933.9
+    ],
+    "fitted": true,
+    "samples": 124,
+    "read": 122,
+    "used": 122,
+    "offsetPx": {
+     "atA": -2.72,
+     "atB": 2.77
+    },
+    "residualPx": 0.23,
+    "hwPx": 1.34
+   }
+  },
+  {
+   "name": "right wall top",
+   "kind": "corner",
+   "a3": [
+    1.7,
+    2.7,
+    0
+   ],
+   "b3": [
+    1.7,
+    2.7,
+    4.4
+   ],
+   "a": [
+    1024.4,
+    383.3
+   ],
+   "b": [
+    752.2,
+    568.3
+   ],
+   "hwPx": 1.93,
+   "painted": {
+    "name": "right wall top",
+    "kind": "corner",
+    "guide": {
+     "a": [
+      1024,
+      382.71
+     ],
+     "b": [
+      747.75,
+      561.46
+     ]
+    },
+    "a": [
+     1024.4,
+     383.3
+    ],
+    "b": [
+     752.2,
+     568.3
+    ],
+    "fitted": true,
+    "samples": 108,
+    "read": 37,
+    "used": 25,
+    "offsetPx": {
+     "atA": -0.75,
+     "atB": -8.13
+    },
+    "residualPx": 0.64,
+    "hwPx": 1.93
+   }
+  },
+  {
+   "name": "back wall skirting top (1 of 2)",
+   "kind": "foot",
+   "a3": [
+    -1.7,
+    0.08,
+    4.4
+   ],
+   "b3": [
+    -0.62,
+    0.08,
+    4.4
+   ],
+   "a": [
+    276.2,
+    931.5
+   ],
+   "b": [
+    413.8,
+    931.5
+   ],
+   "hwPx": 0.32,
+   "painted": {
+    "name": "back wall skirting top (1 of 2)",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      276.25,
+      924.79
+     ],
+     "b": [
+      426.02,
+      924.79
+     ]
+    },
+    "a": [
+     276.2,
+     931.5
+    ],
+    "b": [
+     426.0,
+     931.5
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 34,
+    "used": 34,
+    "offsetPx": {
+     "atA": 6.75,
+     "atB": 6.75
+    },
+    "residualPx": 0.0,
+    "flat": true,
+    "hwPx": 0.32,
+    "endsAtPaintedFrame": "b at x 413.8, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "back wall skirting top (2 of 2)",
+   "kind": "foot",
+   "a3": [
+    0.62,
+    0.08,
+    4.4
+   ],
+   "b3": [
+    1.7,
+    0.08,
+    4.4
+   ],
+   "a": [
+    609.2,
+    931.5
+   ],
+   "b": [
+    747.8,
+    931.5
+   ],
+   "hwPx": 0.35,
+   "painted": {
+    "name": "back wall skirting top (2 of 2)",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      597.98,
+      924.79
+     ],
+     "b": [
+      747.75,
+      924.79
+     ]
+    },
+    "a": [
+     598.0,
+     931.5
+    ],
+    "b": [
+     747.8,
+     931.5
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 38,
+    "used": 37,
+    "offsetPx": {
+     "atA": 6.75,
+     "atB": 6.75
+    },
+    "residualPx": 0.0,
+    "flat": true,
+    "hwPx": 0.35,
+    "endsAtPaintedFrame": "a at x 609.2, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "left wall skirting top",
+   "kind": "foot",
+   "a3": [
+    -1.7,
+    0.08,
+    0
+   ],
+   "b3": [
+    -1.7,
+    0.08,
+    4.4
+   ],
+   "a": [
+    -3.7,
+    1167.7
+   ],
+   "b": [
+    281.8,
+    931.0
+   ],
+   "hwPx": 0.84,
+   "painted": {
+    "name": "left wall skirting top",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      0,
+      1171.79
+     ],
+     "b": [
+      276.25,
+      924.79
+     ]
+    },
+    "a": [
+     -3.7,
+     1167.7
+    ],
+    "b": [
+     281.8,
+     931.0
+    ],
+    "fitted": true,
+    "samples": 121,
+    "read": 92,
+    "used": 37,
+    "offsetPx": {
+     "atA": -5.49,
+     "atB": 8.37
+    },
+    "residualPx": 0.83,
+    "hwPx": 0.84
+   }
+  },
+  {
+   "name": "right wall skirting top",
+   "kind": "foot",
+   "a3": [
+    1.7,
+    0.08,
+    0
+   ],
+   "b3": [
+    1.7,
+    0.08,
+    4.4
+   ],
+   "a": [
+    1026.0,
+    1169.5
+   ],
+   "b": [
+    742.8,
+    930.3
+   ],
+   "hwPx": 0.66,
+   "painted": {
+    "name": "right wall skirting top",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      1024,
+      1171.79
+     ],
+     "b": [
+      747.75,
+      924.79
+     ]
+    },
+    "a": [
+     1026.0,
+     1169.5
+    ],
+    "b": [
+     742.8,
+     930.3
+    ],
+    "fitted": true,
+    "samples": 121,
+    "read": 98,
+    "used": 35,
+    "offsetPx": {
+     "atA": 3.04,
+     "atB": -7.45
+    },
+    "residualPx": 0.76,
+    "hwPx": 0.66
+   }
+  },
+  {
+   "name": "back wall dark band top (1 of 2)",
+   "kind": "foot",
+   "a3": [
+    -1.7,
+    0.36,
+    4.4
+   ],
+   "b3": [
+    -0.62,
+    0.36,
+    4.4
+   ],
+   "a": [
+    276.2,
+    897.5
+   ],
+   "b": [
+    413.8,
+    897.5
+   ],
+   "hwPx": 1.42,
+   "painted": {
+    "name": "back wall dark band top (1 of 2)",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      276.25,
+      885.96
+     ],
+     "b": [
+      426.02,
+      885.96
+     ]
+    },
+    "a": [
+     276.2,
+     897.5
+    ],
+    "b": [
+     426.0,
+     897.5
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 46,
+    "used": 44,
+    "offsetPx": {
+     "atA": 11.5,
+     "atB": 11.5
+    },
+    "residualPx": 0.53,
+    "flat": true,
+    "hwPx": 1.42,
+    "endsAtPaintedFrame": "b at x 413.8, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "back wall dark band top (2 of 2)",
+   "kind": "foot",
+   "a3": [
+    0.62,
+    0.36,
+    4.4
+   ],
+   "b3": [
+    1.7,
+    0.36,
+    4.4
+   ],
+   "a": [
+    609.2,
+    896.7
+   ],
+   "b": [
+    747.8,
+    896.7
+   ],
+   "hwPx": 1.42,
+   "painted": {
+    "name": "back wall dark band top (2 of 2)",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      597.98,
+      885.96
+     ],
+     "b": [
+      747.75,
+      885.96
+     ]
+    },
+    "a": [
+     598.0,
+     896.7
+    ],
+    "b": [
+     747.8,
+     896.7
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 46,
+    "used": 45,
+    "offsetPx": {
+     "atA": 10.75,
+     "atB": 10.75
+    },
+    "residualPx": 0.4,
+    "flat": true,
+    "hwPx": 1.42,
+    "endsAtPaintedFrame": "a at x 609.2, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "left wall dark band top",
+   "kind": "foot",
+   "a3": [
+    -1.7,
+    0.36,
+    0
+   ],
+   "b3": [
+    -1.7,
+    0.36,
+    4.4
+   ],
+   "a": [
+    -3.5,
+    1082.7
+   ],
+   "b": [
+    276.2,
+    885.9
+   ],
+   "hwPx": 1.12,
+   "painted": {
+    "name": "left wall dark band top",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      0,
+      1087.46
+     ],
+     "b": [
+      276.25,
+      885.96
+     ]
+    },
+    "a": [
+     -3.5,
+     1082.7
+    ],
+    "b": [
+     276.2,
+     885.9
+    ],
+    "fitted": true,
+    "samples": 112,
+    "read": 105,
+    "used": 105,
+    "offsetPx": {
+     "atA": -5.89,
+     "atB": -0.11
+    },
+    "residualPx": 0.28,
+    "hwPx": 1.12
+   }
+  },
+  {
+   "name": "right wall dark band top",
+   "kind": "foot",
+   "a3": [
+    1.7,
+    0.36,
+    0
+   ],
+   "b3": [
+    1.7,
+    0.36,
+    4.4
+   ],
+   "a": [
+    1025.0,
+    1086.0
+   ],
+   "b": [
+    748.5,
+    884.9
+   ],
+   "hwPx": 1.2,
+   "painted": {
+    "name": "right wall dark band top",
+    "kind": "foot",
+    "guide": {
+     "a": [
+      1024,
+      1087.46
+     ],
+     "b": [
+      747.75,
+      885.96
+     ]
+    },
+    "a": [
+     1025.0,
+     1086.0
+    ],
+    "b": [
+     748.5,
+     884.9
+    ],
+    "fitted": true,
+    "samples": 112,
+    "read": 102,
+    "used": 97,
+    "offsetPx": {
+     "atA": 1.76,
+     "atB": 1.33
+    },
+    "residualPx": 0.23,
+    "hwPx": 1.2
+   }
+  },
+  {
+   "name": "floor seam at x -0.5 m",
+   "kind": "seam",
+   "a3": [
+    -0.5,
+    0.002,
+    0
+   ],
+   "b3": [
+    -0.5,
+    0.002,
+    4.4
+   ],
+   "widthM": 0.024,
+   "across": [
+    1,
+    0,
+    0
+   ],
+   "a": [
+    258.7,
+    1537.2
+   ],
+   "b": [
+    438.1,
+    934.2
+   ],
+   "hwPx": 0.98,
+   "painted": {
+    "name": "floor seam at x -0.5 m",
+    "kind": "seam",
+    "guide": {
+     "a": [
+      254.8,
+      1536
+     ],
+     "b": [
+      442.66,
+      935.61
+     ]
+    },
+    "a": [
+     258.7,
+     1537.2
+    ],
+    "b": [
+     438.1,
+     934.2
+    ],
+    "fitted": true,
+    "samples": 208,
+    "read": 202,
+    "used": 196,
+    "offsetPx": {
+     "atA": 4.12,
+     "atB": -4.78
+    },
+    "residualPx": 0.65,
+    "hwPx": 0.98
+   }
+  },
+  {
+   "name": "floor seam at x 0.5 m",
+   "kind": "seam",
+   "a3": [
+    0.5,
+    0.002,
+    0
+   ],
+   "b3": [
+    0.5,
+    0.002,
+    4.4
+   ],
+   "widthM": 0.024,
+   "across": [
+    1,
+    0,
+    0
+   ],
+   "a": [
+    768.2,
+    1536.3
+   ],
+   "b": [
+    584.0,
+    934.8
+   ],
+   "hwPx": 0.97,
+   "painted": {
+    "name": "floor seam at x 0.5 m",
+    "kind": "seam",
+    "guide": {
+     "a": [
+      769.2,
+      1536
+     ],
+     "b": [
+      581.34,
+      935.61
+     ]
+    },
+    "a": [
+     768.2,
+     1536.3
+    ],
+    "b": [
+     584.0,
+     934.8
+    ],
+    "fitted": true,
+    "samples": 208,
+    "read": 203,
+    "used": 199,
+    "offsetPx": {
+     "atA": -1.05,
+     "atB": 2.82
+    },
+    "residualPx": 0.36,
+    "hwPx": 0.97
+   }
+  },
+  {
+   "name": "floor seam at z 1.45 m",
+   "kind": "seam",
+   "a3": [
+    1.7,
+    0.002,
+    1.45
+   ],
+   "b3": [
+    -1.7,
+    0.002,
+    1.45
+   ],
+   "widthM": 0.024,
+   "across": [
+    0,
+    0,
+    1
+   ],
+   "a": [
+    1024.0,
+    1388.5
+   ],
+   "b": [
+    0.0,
+    1388.5
+   ],
+   "hwPx": 0.83,
+   "painted": {
+    "name": "floor seam at z 1.45 m",
+    "kind": "seam",
+    "guide": {
+     "a": [
+      1024,
+      1386.46
+     ],
+     "b": [
+      0,
+      1386.46
+     ]
+    },
+    "a": [
+     1024.0,
+     1388.5
+    ],
+    "b": [
+     0.0,
+     1388.5
+    ],
+    "fitted": true,
+    "samples": 339,
+    "read": 183,
+    "used": 161,
+    "offsetPx": {
+     "atA": -2.02,
+     "atB": -2.0
+    },
+    "residualPx": 0.08,
+    "hwPx": 0.83
+   }
+  },
+  {
+   "name": "floor seam at z 2.9 m",
+   "kind": "seam",
+   "a3": [
+    1.7,
+    0.002,
+    2.9
+   ],
+   "b3": [
+    -1.7,
+    0.002,
+    2.9
+   ],
+   "widthM": 0.024,
+   "across": [
+    0,
+    0,
+    1
+   ],
+   "a": [
+    869.7,
+    1051.6
+   ],
+   "b": [
+    154.3,
+    1051.6
+   ],
+   "hwPx": 1.03,
+   "painted": {
+    "name": "floor seam at z 2.9 m",
+    "kind": "seam",
+    "guide": {
+     "a": [
+      869.69,
+      1050.23
+     ],
+     "b": [
+      154.31,
+      1050.23
+     ]
+    },
+    "a": [
+     869.7,
+     1051.6
+    ],
+    "b": [
+     154.3,
+     1051.6
+    ],
+    "fitted": true,
+    "samples": 236,
+    "read": 236,
+    "used": 235,
+    "offsetPx": {
+     "atA": -1.36,
+     "atB": -1.35
+    },
+    "residualPx": 0.28,
+    "hwPx": 1.03
+   }
+  },
+  {
+   "name": "door frame, right side",
+   "kind": "frame",
+   "a3": [
+    0.62,
+    0,
+    4.394
+   ],
+   "b3": [
+    0.62,
+    2.16,
+    4.394
+   ],
+   "a": [
+    607.6,
+    936.2
+   ],
+   "b": [
+    607.6,
+    636.2
+   ],
+   "hwPx": 1.6,
+   "painted": {
+    "name": "door frame, right side",
+    "kind": "frame",
+    "guide": {
+     "a": [
+      598.1,
+      936.19
+     ],
+     "b": [
+      598.1,
+      636.23
+     ]
+    },
+    "a": [
+     607.6,
+     936.2
+    ],
+    "b": [
+     607.6,
+     636.2
+    ],
+    "fitted": true,
+    "samples": 98,
+    "read": 97,
+    "used": 97,
+    "offsetPx": {
+     "atA": 9.5,
+     "atB": 9.5
+    },
+    "residualPx": 0.08,
+    "flat": true,
+    "hwPx": 1.6
+   }
+  },
+  {
+   "name": "door frame, top",
+   "kind": "frame",
+   "a3": [
+    0.62,
+    2.16,
+    4.394
+   ],
+   "b3": [
+    -0.62,
+    2.16,
+    4.394
+   ],
+   "a": [
+    598.1,
+    635.5
+   ],
+   "b": [
+    425.9,
+    635.5
+   ],
+   "hwPx": 0.68,
+   "painted": {
+    "name": "door frame, top",
+    "kind": "frame",
+    "guide": {
+     "a": [
+      598.1,
+      636.23
+     ],
+     "b": [
+      425.9,
+      636.23
+     ]
+    },
+    "a": [
+     598.1,
+     635.5
+    ],
+    "b": [
+     425.9,
+     635.5
+    ],
+    "fitted": true,
+    "samples": 55,
+    "read": 38,
+    "used": 16,
+    "offsetPx": {
+     "atA": 0.75,
+     "atB": 0.75
+    },
+    "residualPx": 0.59,
+    "flat": true,
+    "hwPx": 0.68
+   }
+  },
+  {
+   "name": "door frame, left side",
+   "kind": "frame",
+   "a3": [
+    -0.62,
+    2.16,
+    4.394
+   ],
+   "b3": [
+    -0.62,
+    0,
+    4.394
+   ],
+   "a": [
+    415.4,
+    636.2
+   ],
+   "b": [
+    415.4,
+    936.2
+   ],
+   "hwPx": 1.55,
+   "painted": {
+    "name": "door frame, left side",
+    "kind": "frame",
+    "guide": {
+     "a": [
+      425.9,
+      636.23
+     ],
+     "b": [
+      425.9,
+      936.19
+     ]
+    },
+    "a": [
+     415.4,
+     636.2
+    ],
+    "b": [
+     415.4,
+     936.2
+    ],
+    "fitted": true,
+    "samples": 98,
+    "read": 98,
+    "used": 98,
+    "offsetPx": {
+     "atA": 10.5,
+     "atB": 10.5
+    },
+    "residualPx": 0.03,
+    "flat": true,
+    "hwPx": 1.55
+   }
+  },
+  {
+   "name": "wall rail left of the door, foot",
+   "kind": "rail",
+   "a3": [
+    -1.7,
+    1,
+    4.394
+   ],
+   "b3": [
+    -0.62,
+    1,
+    4.394
+   ],
+   "a": [
+    275.9,
+    803.6
+   ],
+   "b": [
+    413.8,
+    803.6
+   ],
+   "hwPx": 0.82,
+   "painted": {
+    "name": "wall rail left of the door, foot",
+    "kind": "rail",
+    "guide": {
+     "a": [
+      275.93,
+      797.32
+     ],
+     "b": [
+      425.9,
+      797.32
+     ]
+    },
+    "a": [
+     275.9,
+     803.6
+    ],
+    "b": [
+     425.9,
+     803.6
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 27,
+    "used": 18,
+    "offsetPx": {
+     "atA": 6.25,
+     "atB": 6.25
+    },
+    "residualPx": 0.0,
+    "flat": true,
+    "hwPx": 0.82,
+    "endsAtPaintedFrame": "b at x 413.8, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "wall rail left of the door, top",
+   "kind": "rail",
+   "a3": [
+    -0.62,
+    1.06,
+    4.394
+   ],
+   "b3": [
+    -1.7,
+    1.06,
+    4.394
+   ],
+   "a": [
+    413.8,
+    792.5
+   ],
+   "b": [
+    275.9,
+    792.5
+   ],
+   "hwPx": 0.63,
+   "painted": {
+    "name": "wall rail left of the door, top",
+    "kind": "rail",
+    "guide": {
+     "a": [
+      425.9,
+      788.99
+     ],
+     "b": [
+      275.93,
+      788.99
+     ]
+    },
+    "a": [
+     425.9,
+     792.5
+    ],
+    "b": [
+     275.9,
+     792.5
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 45,
+    "used": 37,
+    "offsetPx": {
+     "atA": -3.5,
+     "atB": -3.5
+    },
+    "residualPx": 0.23,
+    "flat": true,
+    "hwPx": 0.63,
+    "endsAtPaintedFrame": "a at x 413.8, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "wall rail right of the door, foot",
+   "kind": "rail",
+   "a3": [
+    0.62,
+    1,
+    4.394
+   ],
+   "b3": [
+    1.7,
+    1,
+    4.394
+   ],
+   "a": [
+    609.2,
+    803.6
+   ],
+   "b": [
+    748.1,
+    803.6
+   ],
+   "hwPx": 1.04,
+   "painted": {
+    "name": "wall rail right of the door, foot",
+    "kind": "rail",
+    "guide": {
+     "a": [
+      598.1,
+      797.32
+     ],
+     "b": [
+      748.07,
+      797.32
+     ]
+    },
+    "a": [
+     598.1,
+     803.6
+    ],
+    "b": [
+     748.1,
+     803.6
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 27,
+    "used": 19,
+    "offsetPx": {
+     "atA": 6.25,
+     "atB": 6.25
+    },
+    "residualPx": 0.0,
+    "flat": true,
+    "hwPx": 1.04,
+    "endsAtPaintedFrame": "a at x 609.2, the painted frame side's outer ink"
+   }
+  },
+  {
+   "name": "wall rail right of the door, top",
+   "kind": "rail",
+   "a3": [
+    1.7,
+    1.06,
+    4.394
+   ],
+   "b3": [
+    0.62,
+    1.06,
+    4.394
+   ],
+   "a": [
+    748.1,
+    792.5
+   ],
+   "b": [
+    609.2,
+    792.5
+   ],
+   "hwPx": 0.62,
+   "painted": {
+    "name": "wall rail right of the door, top",
+    "kind": "rail",
+    "guide": {
+     "a": [
+      748.07,
+      788.99
+     ],
+     "b": [
+      598.1,
+      788.99
+     ]
+    },
+    "a": [
+     748.1,
+     792.5
+    ],
+    "b": [
+     598.1,
+     792.5
+    ],
+    "fitted": true,
+    "samples": 48,
+    "read": 45,
+    "used": 38,
+    "offsetPx": {
+     "atA": -3.5,
+     "atB": -3.5
+    },
+    "residualPx": 0.23,
+    "flat": true,
+    "hwPx": 0.62,
+    "endsAtPaintedFrame": "b at x 609.2, the painted frame side's outer ink"
+   }
+  }
+ ]
+}

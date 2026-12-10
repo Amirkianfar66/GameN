@@ -1,0 +1,45 @@
+{
+ "place": {
+  "px": 231702,
+  "share": 0.1473
+ },
+ "pieces": {
+  "console bank": 93026,
+  "chart table": 88344,
+  "chair, left": 25167,
+  "chair, right": 25165
+ },
+ "overlapNearerOwns": {
+  "console bank/chart table": 9420,
+  "console bank/chair, left": 973,
+  "console bank/chair, right": 1070,
+  "chart table/chair, left": 0,
+  "chart table/chair, right": 0
+ },
+ "regions": {
+  "(0, 0, 0)": 776993,
+  "(0, 0, 255)": 76490,
+  "(0, 255, 0)": 76265,
+  "(255, 0, 0)": 43023,
+  "(255, 0, 255)": 83105,
+  "(255, 200, 0)": 15326,
+  "(255, 255, 0)": 501662
+ },
+ "openingsGreys": {
+  "8": 83105,
+  "16": 3908,
+  "24": 4078,
+  "32": 4095,
+  "40": 3898,
+  "48": 2893,
+  "56": 533
+ },
+ "place3": {
+  "px": 1438,
+  "share": 0.0009,
+  "what": "the composite's alpha above 0 (inside the lens's and the plate's traced outlines and their 1 px feather), joined by the end cap's face (step 3's mask)",
+  "facePx": 1217,
+  "outlinesPx": 221
+ },
+ "compositeFC3cChangedInside": 1215
+}

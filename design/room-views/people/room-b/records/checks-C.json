@@ -1,0 +1,537 @@
+{
+ "what": "the page's own checks on both phones, and the page played",
+ "view": "C",
+ "phones": {
+  "390x844": {
+   "view": "C",
+   "phone": "390x844",
+   "kind": "stocked",
+   "people": [
+    {
+     "id": "c8",
+     "name": "Mira",
+     "frames": 87,
+     "shown": 84,
+     "feet": {
+      "pairs": 20,
+      "slideX": 0.65,
+      "slideY": 0.03,
+      "atX": "there 8",
+      "atY": "back 80"
+     },
+     "ends": 0,
+     "joins": 0.05,
+     "behind": {
+      "Mira’s tablet console": 18,
+      "Atlas’s bench": 58
+     },
+     "under": {
+      "c7": 84
+     }
+    },
+    {
+     "id": "c7",
+     "name": "Juno",
+     "frames": 106,
+     "shown": 103,
+     "feet": {
+      "pairs": 38,
+      "slideX": 0.28,
+      "slideY": 0.09,
+      "atX": "there 15",
+      "atY": "there 12"
+     },
+     "ends": 0,
+     "joins": 0.09,
+     "behind": {
+      "Juno’s laptop cart": 23,
+      "Atlas’s bench": 60
+     },
+     "under": {}
+    },
+    {
+     "id": "c4",
+     "name": "Atlas",
+     "frames": 110,
+     "shown": 107,
+     "feet": {
+      "pairs": 50,
+      "slideX": 0.45,
+      "slideY": 0.25,
+      "atX": "there 26",
+      "atY": "there 30"
+     },
+     "ends": 0,
+     "joins": 0.05,
+     "behind": {
+      "Atlas’s bench": 80,
+      "Juno’s laptop cart": 13
+     },
+     "under": {
+      "c8": 10,
+      "c7": 97
+     }
+    },
+    {
+     "id": "c1",
+     "name": "Vega",
+     "frames": 99,
+     "shown": 82,
+     "feet": {
+      "pairs": 25,
+      "slideX": 0.02,
+      "slideY": 0.13,
+      "atX": "there 21",
+      "atY": "back 92"
+     },
+     "ends": 0,
+     "joins": null,
+     "behind": {
+      "Atlas’s bench": 56
+     },
+     "under": {
+      "c7": 80
+     }
+    }
+   ],
+   "tags": {
+    "100": {
+     "drawings": 403,
+     "issues": {}
+    },
+    "200": {
+     "drawings": 403,
+     "issues": {}
+    }
+   },
+   "worst": {
+    "slideX": 0.65,
+    "slideY": 0.25,
+    "end": 0,
+    "join": 0.09
+   },
+   "ok": true,
+   "stationTags": [
+    {
+     "id": "c4",
+     "box": [
+      159.12,
+      437.76,
+      230.88,
+      463.76
+     ],
+     "nudged": null
+    },
+    {
+     "id": "c7",
+     "box": [
+      46.01,
+      339.9,
+      117.39,
+      365.9
+     ],
+     "nudged": null
+    },
+    {
+     "id": "c8",
+     "box": [
+      318.09,
+      439.01,
+      386,
+      465.01
+     ],
+     "nudged": null
+    }
+   ]
+  },
+  "430x932": {
+   "view": "C",
+   "phone": "430x932",
+   "kind": "stocked",
+   "people": [
+    {
+     "id": "c8",
+     "name": "Mira",
+     "frames": 87,
+     "shown": 84,
+     "feet": {
+      "pairs": 20,
+      "slideX": 0.72,
+      "slideY": 0.03,
+      "atX": "there 14",
+      "atY": "there 13"
+     },
+     "ends": 0,
+     "joins": 0.08,
+     "behind": {
+      "Mira’s tablet console": 18,
+      "Atlas’s bench": 58
+     },
+     "under": {
+      "c7": 84
+     }
+    },
+    {
+     "id": "c7",
+     "name": "Juno",
+     "frames": 106,
+     "shown": 103,
+     "feet": {
+      "pairs": 38,
+      "slideX": 0.31,
+      "slideY": 0.09,
+      "atX": "there 22",
+      "atY": "there 10"
+     },
+     "ends": 0,
+     "joins": 0.08,
+     "behind": {
+      "Juno’s laptop cart": 23,
+      "Atlas’s bench": 60
+     },
+     "under": {}
+    },
+    {
+     "id": "c4",
+     "name": "Atlas",
+     "frames": 110,
+     "shown": 107,
+     "feet": {
+      "pairs": 50,
+      "slideX": 0.49,
+      "slideY": 0.28,
+      "atX": "there 25",
+      "atY": "there 30"
+     },
+     "ends": 0,
+     "joins": 0.05,
+     "behind": {
+      "Atlas’s bench": 80,
+      "Juno’s laptop cart": 13
+     },
+     "under": {
+      "c8": 10,
+      "c7": 97
+     }
+    },
+    {
+     "id": "c1",
+     "name": "Vega",
+     "frames": 99,
+     "shown": 82,
+     "feet": {
+      "pairs": 25,
+      "slideX": 0.02,
+      "slideY": 0.12,
+      "atX": "back 85",
+      "atY": "back 92"
+     },
+     "ends": 0,
+     "joins": null,
+     "behind": {
+      "Atlas’s bench": 56
+     },
+     "under": {
+      "c7": 80
+     }
+    }
+   ],
+   "tags": {
+    "100": {
+     "drawings": 403,
+     "issues": {}
+    },
+    "200": {
+     "drawings": 403,
+     "issues": {}
+    }
+   },
+   "worst": {
+    "slideX": 0.72,
+    "slideY": 0.28,
+    "end": 0,
+    "join": 0.08
+   },
+   "ok": true,
+   "stationTags": [
+    {
+     "id": "c4",
+     "box": [
+      179.12,
+      492.97,
+      250.88,
+      518.97
+     ],
+     "nudged": null
+    },
+    {
+     "id": "c7",
+     "box": [
+      54.41,
+      387.93,
+      125.79,
+      413.93
+     ],
+     "nudged": null
+    },
+    {
+     "id": "c8",
+     "box": [
+      358.09,
+      494.23,
+      426,
+      520.23
+     ],
+     "nudged": null
+    }
+   ]
+  }
+ },
+ "play": {
+  "visits": {
+   "c8": {
+    "seconds": 7.559,
+    "during": {
+     "visits": [
+      "c8"
+     ],
+     "now": "Mira walks to the capsule.",
+     "detail": "Drawing 10 of 87 · behind Mira’s tablet console",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [
+      "c8"
+     ],
+     "gone": [
+      "c8"
+     ],
+     "made": [
+      7
+     ]
+    },
+    "gaps": {
+     "worst": 67,
+     "mean": 26.8,
+     "frames": 240
+    },
+    "after": {
+     "visits": [],
+     "now": "Everyone is at their station. Play a visit, or start a match.",
+     "detail": "",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [],
+     "gone": [],
+     "made": [
+      0
+     ]
+    }
+   },
+   "c7": {
+    "seconds": 9.09,
+    "during": {
+     "visits": [
+      "c7"
+     ],
+     "now": "Juno walks to the capsule.",
+     "detail": "Drawing 9 of 106 · behind Juno’s laptop cart",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [
+      "c7"
+     ],
+     "gone": [
+      "c7"
+     ],
+     "made": [
+      0,
+      7
+     ]
+    },
+    "gaps": {
+     "worst": 100,
+     "mean": 28.6,
+     "frames": 281
+    },
+    "after": {
+     "visits": [],
+     "now": "Everyone is at their station. Play a visit, or start a match.",
+     "detail": "",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [],
+     "gone": [],
+     "made": [
+      0,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "seconds": 9.451,
+    "during": {
+     "visits": [
+      "c4"
+     ],
+     "now": "Atlas walks to the capsule.",
+     "detail": "Drawing 10 of 110 · behind Atlas’s bench",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [
+      "c4"
+     ],
+     "gone": [
+      "c4"
+     ],
+     "made": [
+      0,
+      0,
+      7
+     ]
+    },
+    "gaps": {
+     "worst": 117,
+     "mean": 30.2,
+     "frames": 276
+    },
+    "after": {
+     "visits": [],
+     "now": "Everyone is at their station. Play a visit, or start a match.",
+     "detail": "",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [],
+     "gone": [],
+     "made": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "c1": {
+    "seconds": 8.439,
+    "during": {
+     "visits": [
+      "c1"
+     ],
+     "now": "Vega walks to the capsule.",
+     "detail": "Drawing 10 of 99",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [],
+     "gone": [],
+     "made": [
+      0,
+      0,
+      0,
+      7
+     ]
+    },
+    "gaps": {
+     "worst": 133,
+     "mean": 32,
+     "frames": 233
+    },
+    "after": {
+     "visits": [],
+     "now": "Everyone is at their station. Play a visit, or start a match.",
+     "detail": "",
+     "chips": [
+      "c1"
+     ],
+     "walkerTags": [],
+     "gone": [],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "held": {
+   "state": {
+    "visits": [],
+    "now": "Held: nobody walks, and no visit plays. Everyone is at their station in the held pose.",
+    "detail": "",
+    "chips": [
+     "c1"
+    ],
+    "walkerTags": [],
+    "gone": [],
+    "made": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "startsVisit": false,
+   "disabled": true
+  },
+  "unknown": {
+   "starts": false,
+   "now": "The capsule’s state is not known: no visit plays at all.",
+   "disabled": true
+  },
+  "matchUnknown": {
+   "log": [
+    "0:00 Round 1: one after another. Each turn ends after the visitor before is back: every visit is whole.",
+    "0:01 Mira’s turn ends. No visit: the capsule’s state is not known."
+   ],
+   "visits": 0
+  },
+  "match": {
+   "log": [
+    "1:12 Mira sets off: a whole visit.",
+    "1:16 Juno’s turn ends.",
+    "1:16 Juno sets off: a whole visit.",
+    "1:17 Lyra’s turn ends, the round’s last: turn play is over. Every visit stops, and Lyra’s never begins.",
+    "1:19 Round 4: one after another. Each turn ends after the visitor before is back: every visit is whole.",
+    "1:20 Mira’s turn ends.",
+    "1:20 Mira sets off: a whole visit.",
+    "1:29 Juno’s turn ends.",
+    "1:29 Juno sets off: a whole visit."
+   ],
+   "walked": [
+    "c8",
+    "c7",
+    "c4",
+    "c1"
+   ],
+   "mostAtOnce": 2
+  },
+  "afterMatch": {
+   "visits": [],
+   "now": "Everyone is at their station. Play a visit, or start a match.",
+   "detail": "",
+   "chips": [
+    "c1"
+   ],
+   "walkerTags": [],
+   "gone": [],
+   "made": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "reduced": {
+   "starts": false,
+   "now": "Your system asks for reduced motion, so the page is held: nobody walks, and no visit plays.",
+   "motion": "reduced",
+   "disabled": true
+  }
+ },
+ "problems": []
+}

@@ -1,0 +1,57 @@
+{
+ "what": "the furniture check's strips: the figure's own pixels that the piece hides, as the page draws the walker and as the listed path would have them",
+ "view": "C",
+ "strips": [
+  {
+   "phone": "390x844",
+   "who": "Atlas",
+   "way": "back",
+   "drawing": 18,
+   "m": 1.88,
+   "piece": "Atlas’s bench",
+   "behindAs": "drawn",
+   "widthPx": 4.84,
+   "boxWidthPx": 60.65,
+   "index": 97,
+   "depth": 2.635913921737836,
+   "drawnDepth": 2.6617944708597236,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 7,
+   "hiddenOnThePath": 0,
+   "boxAsDrawn": [
+    172,
+    465,
+    175,
+    473
+   ],
+   "boxOnThePath": null
+  },
+  {
+   "phone": "430x932",
+   "who": "Atlas",
+   "way": "back",
+   "drawing": 18,
+   "m": 1.88,
+   "piece": "Atlas’s bench",
+   "behindAs": "drawn",
+   "widthPx": 4.84,
+   "boxWidthPx": 60.65,
+   "index": 97,
+   "depth": 2.635913921737836,
+   "drawnDepth": 2.6617944708597236,
+   "sameTwice": true,
+   "putBack": true,
+   "hiddenAsDrawn": 4,
+   "hiddenOnThePath": 0,
+   "boxAsDrawn": [
+    190,
+    522,
+    193,
+    532
+   ],
+   "boxOnThePath": null
+  }
+ ],
+ "problems": []
+}

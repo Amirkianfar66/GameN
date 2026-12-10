@@ -1,0 +1,323 @@
+{
+ "100": {
+  "t-command-room-C1": [
+   101,
+   26
+  ],
+  "y-command-room-C1": [
+   93,
+   26
+  ],
+  "t-hospital-H1": [
+   129,
+   26
+  ],
+  "y-hospital-H1": [
+   125,
+   26
+  ],
+  "t-hospital-H2": [
+   133,
+   26
+  ],
+  "y-hospital-H2": [
+   125,
+   26
+  ],
+  "t-hospital-H3": [
+   136,
+   26
+  ],
+  "y-hospital-H3": [
+   125,
+   26
+  ],
+  "t-hospital-H4": [
+   134,
+   26
+  ],
+  "y-hospital-H4": [
+   125,
+   26
+  ],
+  "t-jail-J1": [
+   73,
+   26
+  ],
+  "y-jail-J1": [
+   70,
+   26
+  ],
+  "t-jail-J2": [
+   78,
+   26
+  ],
+  "y-jail-J2": [
+   70,
+   26
+  ],
+  "t-jail-J3": [
+   78,
+   26
+  ],
+  "y-jail-J3": [
+   70,
+   26
+  ],
+  "t-jail-J4": [
+   77,
+   26
+  ],
+  "y-jail-J4": [
+   70,
+   26
+  ],
+  "t-capsule-P1": [
+   74,
+   26
+  ],
+  "y-capsule-P1": [
+   70,
+   26
+  ],
+  "t-capsule-P2": [
+   78,
+   26
+  ],
+  "y-capsule-P2": [
+   70,
+   26
+  ],
+  "l-command-room": [
+   170,
+   26
+  ],
+  "l-hospital": [
+   107,
+   26
+  ],
+  "l-jail": [
+   60,
+   26
+  ],
+  "l-capsule": [
+   149,
+   26
+  ],
+  "c-command-room": [
+   177,
+   44
+  ],
+  "c-hospital": [
+   164,
+   44
+  ],
+  "c-jail": [
+   219,
+   32
+  ],
+  "talkButtons": [
+   50,
+   false
+  ],
+  "chip": [
+   182,
+   32
+  ]
+ },
+ "200": {
+  "t-command-room-C1": [
+   202,
+   52
+  ],
+  "y-command-room-C1": [
+   186,
+   52
+  ],
+  "t-hospital-H1": [
+   259,
+   52
+  ],
+  "y-hospital-H1": [
+   251,
+   52
+  ],
+  "t-hospital-H2": [
+   266,
+   52
+  ],
+  "y-hospital-H2": [
+   251,
+   52
+  ],
+  "t-hospital-H3": [
+   272,
+   52
+  ],
+  "y-hospital-H3": [
+   251,
+   52
+  ],
+  "t-hospital-H4": [
+   268,
+   52
+  ],
+  "y-hospital-H4": [
+   251,
+   52
+  ],
+  "t-jail-J1": [
+   146,
+   52
+  ],
+  "y-jail-J1": [
+   140,
+   52
+  ],
+  "t-jail-J2": [
+   155,
+   52
+  ],
+  "y-jail-J2": [
+   140,
+   52
+  ],
+  "t-jail-J3": [
+   156,
+   52
+  ],
+  "y-jail-J3": [
+   140,
+   52
+  ],
+  "t-jail-J4": [
+   155,
+   52
+  ],
+  "y-jail-J4": [
+   140,
+   52
+  ],
+  "t-capsule-P1": [
+   148,
+   52
+  ],
+  "y-capsule-P1": [
+   140,
+   52
+  ],
+  "t-capsule-P2": [
+   156,
+   52
+  ],
+  "y-capsule-P2": [
+   140,
+   52
+  ],
+  "l-command-room": [
+   317,
+   41
+  ],
+  "l-hospital": [
+   190,
+   41
+  ],
+  "l-jail": [
+   97,
+   41
+  ],
+  "l-capsule": [
+   274,
+   41
+  ],
+  "c-command-room": [
+   292,
+   44
+  ],
+  "c-hospital": [
+   265,
+   44
+  ],
+  "c-jail": [
+   388,
+   32
+  ],
+  "talkButtons": [
+   82,
+   false
+  ],
+  "chip": [
+   340,
+   32
+  ]
+ },
+ "boxes": {
+  "command-room-C1": [
+   111,
+   67,
+   195,
+   281
+  ],
+  "hospital-H1": [
+   111,
+   191,
+   186,
+   300
+  ],
+  "hospital-H2": [
+   125,
+   148,
+   190,
+   300
+  ],
+  "hospital-H3": [
+   124,
+   155,
+   193,
+   300
+  ],
+  "hospital-H4": [
+   114,
+   191,
+   184,
+   300
+  ],
+  "jail-J1": [
+   111,
+   109,
+   197,
+   285
+  ],
+  "jail-J2": [
+   107,
+   52,
+   198,
+   272
+  ],
+  "jail-J3": [
+   114,
+   36,
+   204,
+   274
+  ],
+  "jail-J4": [
+   105,
+   139,
+   201,
+   277
+  ],
+  "capsule-P1": [
+   95,
+   100,
+   190,
+   281
+  ],
+  "capsule-P2": [
+   94,
+   104,
+   184,
+   281
+  ]
+ },
+ "note": "boxes: each stand-in painted box in the 300 x 300 frame (figure units + [90, 40]); sizes in CSS px [width, height]"
+}

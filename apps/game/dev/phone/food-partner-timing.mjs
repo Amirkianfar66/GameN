@@ -17,7 +17,7 @@ export function summarizeFoodTiming(winch, panel) {
    const paired = panel.filter(r=>r.taskStart===input.taskStart&&r.control==='PANEL');
    if (input.input==='PANEL_RELEASE') {
     const lock=accepted?only(paired,r=>r.stage==='panel-usable'&&r.action==='lock'&&r.bladeAt===receipt.acceptedAt):null;
-    locks.push({status:receipt?.status??'unknown',releaseToLockUsableMs:lock?lock.localMs-input.localMs:null});
+    locks.push({status:receipt?.status??'unknown',releaseToLockUsableMs:lock?lock.localMs-input.localMs:null,lockSurface:lock?.source??null});
    }
    if (input.input!=='HOLD_DOWN') continue;
    const lift = (r,stage) => accepted&&r.liftAt===receipt.acceptedAt&&r.stage===stage;
@@ -31,8 +31,10 @@ export function summarizeFoodTiming(winch, panel) {
     registeredToPartnerViewMs:view?view.serverMs-receipt.acceptedAt:null,
     viewToMovingFrameMs:view&&frame?frame.localMs-view.localMs:null,
     inputToPartnerFrameMs:frame?frame.serverMs-input.serverMs:null,
+    frameSurface:frame?.source??null,
     clockUncertaintyMs:frame?frame.uncertaintyMs+input.uncertaintyMs:null,
     inputToReleaseUsableMs:release?release.serverMs-input.serverMs:null,
+    releaseSurface:release?.source??null,
    });
   }
  }

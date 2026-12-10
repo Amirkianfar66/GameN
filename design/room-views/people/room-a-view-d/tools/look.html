@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Room A views: a look</title>
+<style>body{margin:0;background:#222;} #stage{position:relative;overflow:hidden;contain:layout paint;background:#000} #world{position:absolute;left:0;top:0;width:0;height:0}</style>
+<div id="stage"><div id="world"></div></div>
+<script type="module">
+import {buildView} from '../page/stage-views.mjs';
+import {createDirector} from '../page/director.mjs';
+// For looking at a view: ?view=D&phone=390x844&fronts=1
+const q = new URLSearchParams(location.search);
+window.lookError = null;
+try {
+  const built = await buildView({view: q.get('view') ?? 'D', phone: q.get('phone') ?? '390x844', fronts: q.get('fronts') !== '0', stage: document.getElementById('stage'), world: document.getElementById('world')});
+  await built.ready;
+  window.built = built;
+  // A director with no clock of its own: a visit is stepped by hand (director.stepTo).
+  window.director = createDirector({built, live: () => false, manual: true});
+} catch (error) { window.lookError = String(error && error.stack || error); }
+window.lookReady = true;
+</script>

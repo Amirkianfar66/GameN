@@ -1,0 +1,2683 @@
+{
+ "what": "the skylight's sky on the page: the clock, Held, a chosen moment, reduced motion, the mask",
+ "ok": true,
+ "rows": [
+  {
+   "view": "A",
+   "phone": "390x844",
+   "box": [
+    135,
+    0,
+    390,
+    170
+   ],
+   "stage": [
+    390,
+    653
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-A-2.png",
+   "options": 11,
+   "units": {
+    "x": 150,
+    "y": 0,
+    "w": 283.3333333333333,
+    "h": 188.88888888888889
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 31.69696969696969,
+     "to": 52.30303030303031,
+     "lasts": 20.60606060606061
+    },
+    {
+     "kind": "giant",
+     "from": 48.48148148148147,
+     "to": 91.51851851851853,
+     "lasts": 43.03703703703704
+    },
+    {
+     "kind": "binary",
+     "from": 69.38888888888891,
+     "to": 122.61111111111109,
+     "lasts": 53.22222222222223
+    },
+    {
+     "kind": "teal",
+     "from": 87.72222222222223,
+     "to": 152.27777777777777,
+     "lasts": 64.55555555555554
+    },
+    {
+     "kind": "belt",
+     "from": 128.6904761904762,
+     "to": 151.3095238095238,
+     "lasts": 22.619047619047592
+    },
+    {
+     "kind": "ringed",
+     "from": 136.7037037037037,
+     "to": 179.2962962962963,
+     "lasts": 42.59259259259261
+    },
+    {
+     "kind": "banded",
+     "from": 160.92592592592592,
+     "to": 199.07407407407408,
+     "lasts": 38.14814814814815
+    },
+    {
+     "kind": "moon",
+     "from": 180.48148148148147,
+     "to": 215.51851851851853,
+     "lasts": 35.03703703703707
+    },
+    {
+     "kind": "twins",
+     "from": 193.5925925925926,
+     "to": 230.4074074074074,
+     "lasts": 36.81481481481478
+    }
+   ],
+   "pane": null,
+   "live": {
+    "animations": 56,
+    "running": 56,
+    "least": 1538644092,
+    "most": 1538644175.2,
+    "clock": 1538644166,
+    "each": [
+     {
+      "animations": 56,
+      "running": 56,
+      "least": 1538644092,
+      "most": 1538644175.2
+     }
+    ]
+   },
+   "held": {
+    "animations": 56,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538644193,
+    "each": [
+     {
+      "animations": 56,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 56,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538644250,
+    "each": [
+     {
+      "animations": 56,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 56,
+    "running": 56,
+    "least": 1538644621.0010002,
+    "most": 1538644621.0010002,
+    "clock": 1538644680,
+    "each": [
+     {
+      "animations": 56,
+      "running": 56,
+      "least": 1538644621.0010002,
+      "most": 1538644621.0010002
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 56,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538644836,
+    "each": [
+     {
+      "animations": 56,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true
+   }
+  },
+  {
+   "view": "A",
+   "phone": "430x932",
+   "box": [
+    149,
+    0,
+    430,
+    198
+   ],
+   "stage": [
+    430,
+    741
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-A-2.png",
+   "options": 11,
+   "units": {
+    "x": 150.15503875968992,
+    "y": 0,
+    "w": 283.1782945736434,
+    "h": 199.53488372093022
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 31.700493305144448,
+     "to": 52.29950669485555,
+     "lasts": 20.59901338971106
+    },
+    {
+     "kind": "giant",
+     "from": 48.49009474590872,
+     "to": 91.50990525409134,
+     "lasts": 43.01981050818261
+    },
+    {
+     "kind": "binary",
+     "from": 69.40180878552974,
+     "to": 122.59819121447026,
+     "lasts": 53.19638242894058
+    },
+    {
+     "kind": "teal",
+     "from": 87.73514211886305,
+     "to": 152.26485788113695,
+     "lasts": 64.5297157622739
+    },
+    {
+     "kind": "belt",
+     "from": 128.69324473975638,
+     "to": 151.30675526024362,
+     "lasts": 22.61351052048724
+    },
+    {
+     "kind": "ringed",
+     "from": 136.71231696813095,
+     "to": 179.28768303186905,
+     "lasts": 42.57536606373816
+    },
+    {
+     "kind": "banded",
+     "from": 160.93453919035312,
+     "to": 199.06546080964688,
+     "lasts": 38.1309216192937
+    },
+    {
+     "kind": "moon",
+     "from": 180.49009474590866,
+     "to": 215.50990525409134,
+     "lasts": 35.019810508182616
+    },
+    {
+     "kind": "twins",
+     "from": 193.6012058570198,
+     "to": 230.3987941429802,
+     "lasts": 36.79758828596039
+    }
+   ],
+   "pane": null,
+   "live": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538645666.3379998,
+    "most": 1538645666.3379998,
+    "clock": 1538645724,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538645666.3379998,
+      "most": 1538645666.3379998
+     }
+    ]
+   },
+   "held": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538645763,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 58,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538645828,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538646220.661,
+    "most": 1538646220.661,
+    "clock": 1538646262,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538646220.661,
+      "most": 1538646220.661
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538646416,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true
+   }
+  },
+  {
+   "view": "B",
+   "phone": "390x844",
+   "box": [
+    77,
+    0,
+    390,
+    158
+   ],
+   "stage": [
+    390,
+    653
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-B-1.png",
+   "options": 11,
+   "units": {
+    "x": 85.55555555555556,
+    "y": 0,
+    "w": 347.77777777777777,
+    "h": 175.55555555555554
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 30.23232323232321,
+     "to": 53.76767676767679,
+     "lasts": 23.535353535353536
+    },
+    {
+     "kind": "giant",
+     "from": 44.90123456790121,
+     "to": 95.09876543209873,
+     "lasts": 50.197530864197525
+    },
+    {
+     "kind": "binary",
+     "from": 64.01851851851853,
+     "to": 127.98148148148147,
+     "lasts": 63.96296296296296
+    },
+    {
+     "kind": "teal",
+     "from": 82.35185185185185,
+     "to": 157.64814814814815,
+     "lasts": 75.2962962962963
+    },
+    {
+     "kind": "belt",
+     "from": 127.53968253968253,
+     "to": 152.46031746031747,
+     "lasts": 24.920634920634924
+    },
+    {
+     "kind": "ringed",
+     "from": 133.12345679012344,
+     "to": 182.87654320987656,
+     "lasts": 49.75308641975312
+    },
+    {
+     "kind": "banded",
+     "from": 157.34567901234567,
+     "to": 202.65432098765433,
+     "lasts": 45.30864197530866
+    },
+    {
+     "kind": "moon",
+     "from": 176.90123456790127,
+     "to": 219.09876543209873,
+     "lasts": 42.19753086419752
+    },
+    {
+     "kind": "twins",
+     "from": 190.01234567901236,
+     "to": 233.98765432098764,
+     "lasts": 43.97530864197529
+    }
+   ],
+   "pane": null,
+   "live": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538647292.9379997,
+    "most": 1538647292.9379997,
+    "clock": 1538647302,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538647292.9379997,
+      "most": 1538647292.9379997
+     }
+    ]
+   },
+   "held": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538647353,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 58,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538647409,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538647783.9789999,
+    "most": 1538647783.9789999,
+    "clock": 1538647837,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538647783.9789999,
+      "most": 1538647783.9789999
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538647997,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true
+   }
+  },
+  {
+   "view": "B",
+   "phone": "430x932",
+   "box": [
+    84,
+    0,
+    430,
+    185
+   ],
+   "stage": [
+    430,
+    741
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-B-1.png",
+   "options": 11,
+   "units": {
+    "x": 84.65116279069767,
+    "y": 0,
+    "w": 348.6821705426357,
+    "h": 186.43410852713177
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 30.21176885130376,
+     "to": 53.78823114869624,
+     "lasts": 23.57646229739254
+    },
+    {
+     "kind": "giant",
+     "from": 44.850990525409145,
+     "to": 95.14900947459086,
+     "lasts": 50.29801894918174
+    },
+    {
+     "kind": "binary",
+     "from": 63.943152454780375,
+     "to": 128.05684754521963,
+     "lasts": 64.11369509043926
+    },
+    {
+     "kind": "teal",
+     "from": 82.27648578811369,
+     "to": 157.7235142118863,
+     "lasts": 75.44702842377262
+    },
+    {
+     "kind": "belt",
+     "from": 127.5235326688815,
+     "to": 152.4764673311185,
+     "lasts": 24.952934662237
+    },
+    {
+     "kind": "ringed",
+     "from": 133.07321274763137,
+     "to": 182.92678725236863,
+     "lasts": 49.85357450473731
+    },
+    {
+     "kind": "banded",
+     "from": 157.29543496985355,
+     "to": 202.70456503014645,
+     "lasts": 45.40913006029285
+    },
+    {
+     "kind": "moon",
+     "from": 176.85099052540914,
+     "to": 219.14900947459086,
+     "lasts": 42.29801894918171
+    },
+    {
+     "kind": "twins",
+     "from": 189.96210163652023,
+     "to": 234.03789836347977,
+     "lasts": 44.07579672695954
+    }
+   ],
+   "pane": null,
+   "live": {
+    "animations": 60,
+    "running": 60,
+    "least": 1538649007.8439999,
+    "most": 1538649007.8439999,
+    "clock": 1538649023,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538649007.8439999,
+      "most": 1538649007.8439999
+     }
+    ]
+   },
+   "held": {
+    "animations": 60,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538649037,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 60,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538649070,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 60,
+    "running": 60,
+    "least": 1538649436.397,
+    "most": 1538649436.397,
+    "clock": 1538649512,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538649436.397,
+      "most": 1538649436.397
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 60,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538649685,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true
+   }
+  },
+  {
+   "view": "C",
+   "phone": "390x844",
+   "box": [
+    58,
+    0,
+    390,
+    163
+   ],
+   "stage": [
+    390,
+    653
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-C-2.png",
+   "options": 11,
+   "units": {
+    "x": 64.44444444444444,
+    "y": 0,
+    "w": 368.88888888888886,
+    "h": 181.11111111111111
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 29.75252525252523,
+     "to": 54.24747474747477,
+     "lasts": 24.494949494949495
+    },
+    {
+     "kind": "giant",
+     "from": 43.728395061728406,
+     "to": 96.2716049382716,
+     "lasts": 52.543209876543216
+    },
+    {
+     "kind": "binary",
+     "from": 62.25925925925924,
+     "to": 129.74074074074076,
+     "lasts": 67.48148148148147
+    },
+    {
+     "kind": "teal",
+     "from": 80.59259259259261,
+     "to": 159.4074074074074,
+     "lasts": 78.8148148148148
+    },
+    {
+     "kind": "belt",
+     "from": 127.16269841269843,
+     "to": 152.83730158730157,
+     "lasts": 25.674603174603178
+    },
+    {
+     "kind": "ringed",
+     "from": 131.95061728395063,
+     "to": 184.04938271604937,
+     "lasts": 52.09876543209873
+    },
+    {
+     "kind": "banded",
+     "from": 156.17283950617286,
+     "to": 203.82716049382714,
+     "lasts": 47.65432098765433
+    },
+    {
+     "kind": "moon",
+     "from": 175.7283950617284,
+     "to": 220.2716049382716,
+     "lasts": 44.54320987654319
+    },
+    {
+     "kind": "twins",
+     "from": 188.8395061728395,
+     "to": 235.1604938271605,
+     "lasts": 46.320987654321016
+    }
+   ],
+   "pane": {
+    "box": [
+     0,
+     197,
+     66,
+     339
+    ],
+    "units": {
+     "x": 0,
+     "y": 218.88888888888889,
+     "w": 73.33333333333333,
+     "h": 157.77777777777777
+    },
+    "ahead": 55,
+    "mask": "mask-window.png",
+    "shown": true,
+    "crossings": [
+     {
+      "kind": "comet",
+      "from": 221.46969696969697,
+      "to": 232.53030303030303,
+      "lasts": 11.060606060606062
+     },
+     {
+      "kind": "giant",
+      "from": 5.148148148148152,
+      "to": 24.851851851851848,
+      "lasts": 19.703703703703695
+     },
+     {
+      "kind": "binary",
+      "from": 31.888888888888914,
+      "to": 50.111111111111086,
+      "lasts": 18.22222222222223
+     },
+     {
+      "kind": "teal",
+      "from": 50.22222222222223,
+      "to": 79.77777777777777,
+      "lasts": 29.555555555555543
+     },
+     {
+      "kind": "belt",
+      "from": 77.4404761904762,
+      "to": 92.5595238095238,
+      "lasts": 15.119047619047592
+     },
+     {
+      "kind": "ringed",
+      "from": 93.37037037037038,
+      "to": 112.62962962962962,
+      "lasts": 19.259259259259238
+     },
+     {
+      "kind": "banded",
+      "from": 117.59259259259261,
+      "to": 132.4074074074074,
+      "lasts": 14.814814814814838
+     },
+     {
+      "kind": "moon",
+      "from": 137.14814814814815,
+      "to": 148.85185185185185,
+      "lasts": 11.703703703703695
+     },
+     {
+      "kind": "twins",
+      "from": 150.25925925925924,
+      "to": 163.74074074074076,
+      "lasts": 13.481481481481467
+     }
+    ],
+    "moments": [
+     {
+      "at": 227,
+      "what": "a comet"
+     },
+     {
+      "at": 15,
+      "what": "a ringed gold giant"
+     },
+     {
+      "at": 41,
+      "what": "a far double star"
+     },
+     {
+      "at": 65,
+      "what": "a teal world, far off"
+     },
+     {
+      "at": 85,
+      "what": "a belt of rocks"
+     },
+     {
+      "at": 103,
+      "what": "a ringed cream world"
+     },
+     {
+      "at": 125,
+      "what": "a banded giant"
+     },
+     {
+      "at": 143,
+      "what": "a grey moon"
+     },
+     {
+      "at": 157,
+      "what": "two small moons"
+     }
+    ],
+    "homeInGlass": false,
+    "least": 55,
+    "together": []
+   },
+   "live": {
+    "animations": 100,
+    "running": 100,
+    "least": 1538650698.946,
+    "most": 1538650699.946,
+    "clock": 1538650752,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538650698.946,
+      "most": 1538650698.946
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538650699.946,
+      "most": 1538650699.946
+     }
+    ]
+   },
+   "held": {
+    "animations": 100,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538650815,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 100,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538650860,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 100,
+    "running": 100,
+    "least": 1538651253.333,
+    "most": 1538651320,
+    "clock": 1538651339,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538651253.333,
+      "most": 1538651253.333
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538651253.333,
+      "most": 1538651320
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 100,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538651512,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true,
+    "pane": true
+   }
+  },
+  {
+   "view": "C",
+   "phone": "430x932",
+   "box": [
+    63,
+    0,
+    430,
+    190
+   ],
+   "stage": [
+    430,
+    741
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-C-2.png",
+   "options": 11,
+   "units": {
+    "x": 63.48837209302325,
+    "y": 0,
+    "w": 369.84496124031006,
+    "h": 191.47286821705427
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 29.730796335447508,
+     "to": 54.26920366455249,
+     "lasts": 24.53840732910501
+    },
+    {
+     "kind": "giant",
+     "from": 43.67527993109388,
+     "to": 96.32472006890612,
+     "lasts": 52.649440137812235
+    },
+    {
+     "kind": "binary",
+     "from": 62.17958656330751,
+     "to": 129.8204134366925,
+     "lasts": 67.640826873385
+    },
+    {
+     "kind": "teal",
+     "from": 80.51291989664082,
+     "to": 159.48708010335918,
+     "lasts": 78.97416020671835
+    },
+    {
+     "kind": "belt",
+     "from": 127.14562569213729,
+     "to": 152.8543743078627,
+     "lasts": 25.70874861572537
+    },
+    {
+     "kind": "ringed",
+     "from": 131.8975021533161,
+     "to": 184.1024978466839,
+     "lasts": 52.20499569336778
+    },
+    {
+     "kind": "banded",
+     "from": 156.11972437553834,
+     "to": 203.88027562446166,
+     "lasts": 47.76055124892332
+    },
+    {
+     "kind": "moon",
+     "from": 175.67527993109388,
+     "to": 220.32472006890612,
+     "lasts": 44.649440137812235
+    },
+    {
+     "kind": "twins",
+     "from": 188.78639104220497,
+     "to": 235.21360895779503,
+     "lasts": 46.427217915590006
+    }
+   ],
+   "pane": {
+    "box": [
+     0,
+     228,
+     73,
+     385
+    ],
+    "units": {
+     "x": 0,
+     "y": 229.7674418604651,
+     "w": 73.56589147286822,
+     "h": 158.2170542635659
+    },
+    "ahead": 55,
+    "mask": "mask-window.png",
+    "shown": true,
+    "crossings": [
+     {
+      "kind": "comet",
+      "from": 221.4644115574348,
+      "to": 232.5355884425652,
+      "lasts": 11.07117688513037
+     },
+     {
+      "kind": "giant",
+      "from": 5.135228251507328,
+      "to": 24.86477174849267,
+      "lasts": 19.72954349698535
+     },
+     {
+      "kind": "binary",
+      "from": 31.86950904392768,
+      "to": 50.13049095607232,
+      "lasts": 18.2609819121447
+     },
+     {
+      "kind": "teal",
+      "from": 50.20284237726099,
+      "to": 79.79715762273901,
+      "lasts": 29.59431524547803
+     },
+     {
+      "kind": "belt",
+      "from": 77.43632336655594,
+      "to": 92.56367663344406,
+      "lasts": 15.127353266888122
+     },
+     {
+      "kind": "ringed",
+      "from": 93.35745047372956,
+      "to": 112.64254952627044,
+      "lasts": 19.285099052540886
+     },
+     {
+      "kind": "banded",
+      "from": 117.57967269595179,
+      "to": 132.42032730404821,
+      "lasts": 14.840654608096486
+     },
+     {
+      "kind": "moon",
+      "from": 137.13522825150733,
+      "to": 148.86477174849267,
+      "lasts": 11.729543496985343
+     },
+     {
+      "kind": "twins",
+      "from": 150.24633936261841,
+      "to": 163.75366063738159,
+      "lasts": 13.507321274763115
+     }
+    ],
+    "moments": [
+     {
+      "at": 227,
+      "what": "a comet"
+     },
+     {
+      "at": 15,
+      "what": "a ringed gold giant"
+     },
+     {
+      "at": 41,
+      "what": "a far double star"
+     },
+     {
+      "at": 65,
+      "what": "a teal world, far off"
+     },
+     {
+      "at": 85,
+      "what": "a belt of rocks"
+     },
+     {
+      "at": 103,
+      "what": "a ringed cream world"
+     },
+     {
+      "at": 125,
+      "what": "a banded giant"
+     },
+     {
+      "at": 143,
+      "what": "a grey moon"
+     },
+     {
+      "at": 157,
+      "what": "two small moons"
+     }
+    ],
+    "homeInGlass": false,
+    "least": 55,
+    "together": []
+   },
+   "live": {
+    "animations": 104,
+    "running": 104,
+    "least": 1538652610.7039998,
+    "most": 1538652610.7039998,
+    "clock": 1538652658,
+    "each": [
+     {
+      "animations": 64,
+      "running": 64,
+      "least": 1538652610.7039998,
+      "most": 1538652610.7039998
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538652610.7039998,
+      "most": 1538652610.7039998
+     }
+    ]
+   },
+   "held": {
+    "animations": 104,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538652723,
+    "each": [
+     {
+      "animations": 64,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 104,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538652791,
+    "each": [
+     {
+      "animations": 64,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 104,
+    "running": 104,
+    "least": 1538653127.364,
+    "most": 1538653210.7,
+    "clock": 1538653212,
+    "each": [
+     {
+      "animations": 64,
+      "running": 64,
+      "least": 1538653127.364,
+      "most": 1538653127.364
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538653127.364,
+      "most": 1538653210.7
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 104,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538653400,
+    "each": [
+     {
+      "animations": 64,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true,
+    "pane": true
+   }
+  },
+  {
+   "view": "D",
+   "phone": "390x844",
+   "box": [
+    112,
+    0,
+    390,
+    158
+   ],
+   "stage": [
+    390,
+    653
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-D-3.png",
+   "options": 11,
+   "units": {
+    "x": 124.44444444444444,
+    "y": 0,
+    "w": 308.88888888888886,
+    "h": 175.55555555555554
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 31.116161616161605,
+     "to": 52.883838383838395,
+     "lasts": 21.76767676767676
+    },
+    {
+     "kind": "giant",
+     "from": 47.06172839506172,
+     "to": 92.93827160493828,
+     "lasts": 45.87654320987653
+    },
+    {
+     "kind": "binary",
+     "from": 67.25925925925924,
+     "to": 124.74074074074076,
+     "lasts": 57.48148148148147
+    },
+    {
+     "kind": "teal",
+     "from": 85.59259259259261,
+     "to": 154.4074074074074,
+     "lasts": 68.8148148148148
+    },
+    {
+     "kind": "belt",
+     "from": 128.234126984127,
+     "to": 151.765873015873,
+     "lasts": 23.531746031746025
+    },
+    {
+     "kind": "ringed",
+     "from": 135.28395061728395,
+     "to": 180.71604938271605,
+     "lasts": 45.4320987654321
+    },
+    {
+     "kind": "banded",
+     "from": 159.50617283950618,
+     "to": 200.49382716049382,
+     "lasts": 40.987654320987644
+    },
+    {
+     "kind": "moon",
+     "from": 179.06172839506172,
+     "to": 216.93827160493828,
+     "lasts": 37.87654320987656
+    },
+    {
+     "kind": "twins",
+     "from": 192.17283950617286,
+     "to": 231.82716049382714,
+     "lasts": 39.65432098765433
+    }
+   ],
+   "pane": null,
+   "live": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538654407.9759998,
+    "most": 1538654407.9759998,
+    "clock": 1538654436,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538654407.9759998,
+      "most": 1538654407.9759998
+     }
+    ]
+   },
+   "held": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538654459,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 58,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538654533,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538654884.9609997,
+    "most": 1538654884.9609997,
+    "clock": 1538654947,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538654884.9609997,
+      "most": 1538654884.9609997
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538655105,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true
+   }
+  },
+  {
+   "view": "D",
+   "phone": "430x932",
+   "box": [
+    124,
+    0,
+    430,
+    184
+   ],
+   "stage": [
+    430,
+    741
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-D-3.png",
+   "options": 11,
+   "units": {
+    "x": 124.96124031007751,
+    "y": 0,
+    "w": 308.3720930232558,
+    "h": 185.42635658914728
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 31.127906976744157,
+     "to": 52.87209302325584,
+     "lasts": 21.74418604651163
+    },
+    {
+     "kind": "giant",
+     "from": 47.09043927648577,
+     "to": 92.90956072351423,
+     "lasts": 45.819121447028415
+    },
+    {
+     "kind": "binary",
+     "from": 67.30232558139534,
+     "to": 124.69767441860466,
+     "lasts": 57.3953488372093
+    },
+    {
+     "kind": "teal",
+     "from": 85.63565891472865,
+     "to": 154.36434108527135,
+     "lasts": 68.72868217054264
+    },
+    {
+     "kind": "belt",
+     "from": 128.24335548172758,
+     "to": 151.75664451827242,
+     "lasts": 23.513289036544847
+    },
+    {
+     "kind": "ringed",
+     "from": 135.312661498708,
+     "to": 180.687338501292,
+     "lasts": 45.37467700258401
+    },
+    {
+     "kind": "banded",
+     "from": 159.53488372093022,
+     "to": 200.46511627906978,
+     "lasts": 40.93023255813955
+    },
+    {
+     "kind": "moon",
+     "from": 179.09043927648577,
+     "to": 216.90956072351423,
+     "lasts": 37.81912144702841
+    },
+    {
+     "kind": "twins",
+     "from": 192.2015503875969,
+     "to": 231.7984496124031,
+     "lasts": 39.59689922480618
+    }
+   ],
+   "pane": null,
+   "live": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538656114.01,
+    "most": 1538656114.01,
+    "clock": 1538656115,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538656114.01,
+      "most": 1538656114.01
+     }
+    ]
+   },
+   "held": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538656153,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 58,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538656216,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 58,
+    "running": 58,
+    "least": 1538656534.606,
+    "most": 1538656534.606,
+    "clock": 1538656623,
+    "each": [
+     {
+      "animations": 58,
+      "running": 58,
+      "least": 1538656534.606,
+      "most": 1538656534.606
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 58,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538656784,
+    "each": [
+     {
+      "animations": 58,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true
+   }
+  },
+  {
+   "view": "E",
+   "phone": "390x844",
+   "box": [
+    94,
+    0,
+    390,
+    174
+   ],
+   "stage": [
+    390,
+    653
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-E-1.png",
+   "options": 11,
+   "units": {
+    "x": 104.44444444444444,
+    "y": 0,
+    "w": 328.88888888888886,
+    "h": 193.33333333333331
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 30.661616161616166,
+     "to": 53.338383838383834,
+     "lasts": 22.67676767676767
+    },
+    {
+     "kind": "giant",
+     "from": 45.950617283950635,
+     "to": 94.04938271604937,
+     "lasts": 48.09876543209876
+    },
+    {
+     "kind": "binary",
+     "from": 65.59259259259261,
+     "to": 126.40740740740739,
+     "lasts": 60.81481481481481
+    },
+    {
+     "kind": "teal",
+     "from": 83.92592592592592,
+     "to": 156.07407407407408,
+     "lasts": 72.14814814814815
+    },
+    {
+     "kind": "belt",
+     "from": 127.8769841269841,
+     "to": 152.1230158730159,
+     "lasts": 24.246031746031747
+    },
+    {
+     "kind": "ringed",
+     "from": 134.17283950617286,
+     "to": 181.82716049382714,
+     "lasts": 47.65432098765433
+    },
+    {
+     "kind": "banded",
+     "from": 158.39506172839504,
+     "to": 201.60493827160496,
+     "lasts": 43.20987654320987
+    },
+    {
+     "kind": "moon",
+     "from": 177.95061728395063,
+     "to": 218.04938271604937,
+     "lasts": 40.09876543209873
+    },
+    {
+     "kind": "twins",
+     "from": 191.06172839506172,
+     "to": 232.93827160493828,
+     "lasts": 41.87654320987656
+    }
+   ],
+   "pane": {
+    "box": [
+     202,
+     241,
+     294,
+     324
+    ],
+    "units": {
+     "x": 224.44444444444443,
+     "y": 267.77777777777777,
+     "w": 102.22222222222221,
+     "h": 92.22222222222221
+    },
+    "ahead": 54,
+    "mask": "mask-window.png",
+    "shown": true,
+    "crossings": [
+     {
+      "kind": "comet",
+      "from": 221.81313131313132,
+      "to": 234.18686868686868,
+      "lasts": 12.37373737373737
+     },
+     {
+      "kind": "giant",
+      "from": 4.543209876543216,
+      "to": 27.456790123456813,
+      "lasts": 22.913580246913575
+     },
+     {
+      "kind": "binary",
+      "from": 30.481481481481467,
+      "to": 53.51851851851853,
+      "lasts": 23.037037037037038
+     },
+     {
+      "kind": "teal",
+      "from": 48.81481481481478,
+      "to": 83.18518518518522,
+      "lasts": 34.37037037037038
+     },
+     {
+      "kind": "belt",
+      "from": 77.92460317460313,
+      "to": 94.07539682539687,
+      "lasts": 16.150793650793673
+     },
+     {
+      "kind": "ringed",
+      "from": 92.76543209876547,
+      "to": 115.23456790123453,
+      "lasts": 22.46913580246911
+     },
+     {
+      "kind": "banded",
+      "from": 116.98765432098764,
+      "to": 135.01234567901236,
+      "lasts": 18.02469135802471
+     },
+     {
+      "kind": "moon",
+      "from": 136.5432098765432,
+      "to": 151.4567901234568,
+      "lasts": 14.913580246913568
+     },
+     {
+      "kind": "twins",
+      "from": 149.65432098765433,
+      "to": 166.34567901234567,
+      "lasts": 16.69135802469134
+     }
+    ],
+    "moments": [
+     {
+      "at": 228,
+      "what": "a comet"
+     },
+     {
+      "at": 16,
+      "what": "a ringed gold giant"
+     },
+     {
+      "at": 42,
+      "what": "a far double star"
+     },
+     {
+      "at": 66,
+      "what": "a teal world, far off"
+     },
+     {
+      "at": 86,
+      "what": "a belt of rocks"
+     },
+     {
+      "at": 104,
+      "what": "a ringed cream world"
+     },
+     {
+      "at": 126,
+      "what": "a banded giant"
+     },
+     {
+      "at": 144,
+      "what": "a grey moon"
+     },
+     {
+      "at": 158,
+      "what": "two small moons"
+     }
+    ],
+    "homeInGlass": false,
+    "least": 54,
+    "together": []
+   },
+   "live": {
+    "animations": 100,
+    "running": 100,
+    "least": 1538657745,
+    "most": 1538657748,
+    "clock": 1538657790,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538657745,
+      "most": 1538657745
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538657748,
+      "most": 1538657748
+     }
+    ]
+   },
+   "held": {
+    "animations": 100,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538657865,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 100,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538657942,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 100,
+    "running": 100,
+    "least": 1538658277.4,
+    "most": 1538658311.7,
+    "clock": 1538658371,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538658277.4,
+      "most": 1538658277.4
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538658278.4,
+      "most": 1538658311.7
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 100,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538658585,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true,
+    "pane": true
+   }
+  },
+  {
+   "view": "E",
+   "phone": "430x932",
+   "box": [
+    104,
+    0,
+    430,
+    202
+   ],
+   "stage": [
+    430,
+    741
+   ],
+   "moments": [
+    {
+     "at": 0,
+     "what": "the home world, at rest"
+    },
+    {
+     "at": 42,
+     "what": "a comet"
+    },
+    {
+     "at": 70,
+     "what": "a ringed gold giant"
+    },
+    {
+     "at": 96,
+     "what": "a far double star"
+    },
+    {
+     "at": 120,
+     "what": "a teal world, far off"
+    },
+    {
+     "at": 140,
+     "what": "a belt of rocks"
+    },
+    {
+     "at": 158,
+     "what": "a ringed cream world"
+    },
+    {
+     "at": 180,
+     "what": "a banded giant"
+    },
+    {
+     "at": 198,
+     "what": "a grey moon"
+    },
+    {
+     "at": 212,
+     "what": "two small moons"
+    }
+   ],
+   "period": 240,
+   "mask": "mask-skylight.png",
+   "shown": true,
+   "after": "PV6-E-1.png",
+   "options": 11,
+   "units": {
+    "x": 104.8062015503876,
+    "y": 0,
+    "w": 328.52713178294573,
+    "h": 203.5658914728682
+   },
+   "crossings": [
+    {
+     "kind": "comet",
+     "from": 30.669837914023958,
+     "to": 53.33016208597604,
+     "lasts": 22.660324171952084
+    },
+    {
+     "kind": "giant",
+     "from": 45.97071490094743,
+     "to": 94.02928509905257,
+     "lasts": 48.05857019810509
+    },
+    {
+     "kind": "binary",
+     "from": 65.62273901808783,
+     "to": 126.37726098191217,
+     "lasts": 60.75452196382429
+    },
+    {
+     "kind": "teal",
+     "from": 83.9560723514212,
+     "to": 156.0439276485788,
+     "lasts": 72.0878552971576
+    },
+    {
+     "kind": "belt",
+     "from": 127.88344407530451,
+     "to": 152.1165559246955,
+     "lasts": 24.233111849390923
+    },
+    {
+     "kind": "ringed",
+     "from": 134.1929371231697,
+     "to": 181.8070628768303,
+     "lasts": 47.61412575366063
+    },
+    {
+     "kind": "banded",
+     "from": 158.41515934539188,
+     "to": 201.58484065460812,
+     "lasts": 43.16968130921617
+    },
+    {
+     "kind": "moon",
+     "from": 177.97071490094743,
+     "to": 218.02928509905257,
+     "lasts": 40.05857019810509
+    },
+    {
+     "kind": "twins",
+     "from": 191.08182601205857,
+     "to": 232.91817398794143,
+     "lasts": 41.83634797588286
+    }
+   ],
+   "pane": {
+    "box": [
+     223,
+     276,
+     324,
+     368
+    ],
+    "units": {
+     "x": 224.72868217054264,
+     "y": 278.1395348837209,
+     "w": 101.7829457364341,
+     "h": 92.71317829457364
+    },
+    "ahead": 54,
+    "mask": "mask-window.png",
+    "shown": true,
+    "crossings": [
+     {
+      "kind": "comet",
+      "from": 221.8231148696265,
+      "to": 234.1768851303735,
+      "lasts": 12.353770260747012
+     },
+     {
+      "kind": "giant",
+      "from": 4.567614125753664,
+      "to": 27.432385874246336,
+      "lasts": 22.86477174849267
+     },
+     {
+      "kind": "binary",
+      "from": 30.518087855297154,
+      "to": 53.48191214470285,
+      "lasts": 22.963824289405693
+     },
+     {
+      "kind": "teal",
+      "from": 48.851421188630525,
+      "to": 83.14857881136948,
+      "lasts": 34.29715762273901
+     },
+     {
+      "kind": "belt",
+      "from": 77.93244739756369,
+      "to": 94.06755260243631,
+      "lasts": 16.135105204872673
+     },
+     {
+      "kind": "ringed",
+      "from": 92.78983634797589,
+      "to": 115.21016365202411,
+      "lasts": 22.420327304048215
+     },
+     {
+      "kind": "banded",
+      "from": 117.01205857019806,
+      "to": 134.98794142980194,
+      "lasts": 17.975882859603814
+     },
+     {
+      "kind": "moon",
+      "from": 136.56761412575366,
+      "to": 151.43238587424634,
+      "lasts": 14.864771748492672
+     },
+     {
+      "kind": "twins",
+      "from": 149.6787252368648,
+      "to": 166.3212747631352,
+      "lasts": 16.642549526270443
+     }
+    ],
+    "moments": [
+     {
+      "at": 228,
+      "what": "a comet"
+     },
+     {
+      "at": 16,
+      "what": "a ringed gold giant"
+     },
+     {
+      "at": 42,
+      "what": "a far double star"
+     },
+     {
+      "at": 66,
+      "what": "a teal world, far off"
+     },
+     {
+      "at": 86,
+      "what": "a belt of rocks"
+     },
+     {
+      "at": 104,
+      "what": "a ringed cream world"
+     },
+     {
+      "at": 126,
+      "what": "a banded giant"
+     },
+     {
+      "at": 144,
+      "what": "a grey moon"
+     },
+     {
+      "at": 158,
+      "what": "two small moons"
+     }
+    ],
+    "homeInGlass": false,
+    "least": 54,
+    "together": []
+   },
+   "live": {
+    "animations": 100,
+    "running": 100,
+    "least": 1538659532,
+    "most": 1538659533,
+    "clock": 1538659572,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538659532,
+      "most": 1538659532
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538659533,
+      "most": 1538659533
+     }
+    ]
+   },
+   "held": {
+    "animations": 100,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538659640,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "chosen": {
+    "at": 70,
+    "what": "a ringed gold giant",
+    "animations": 100,
+    "running": 0,
+    "least": 70000,
+    "most": 70000,
+    "clock": 1538659746,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 70000,
+      "most": 70000
+     }
+    ]
+   },
+   "again": {
+    "animations": 100,
+    "running": 100,
+    "least": 1538660065.6270003,
+    "most": 1538660100,
+    "clock": 1538660179,
+    "each": [
+     {
+      "animations": 60,
+      "running": 60,
+      "least": 1538660065.6270003,
+      "most": 1538660065.6270003
+     },
+     {
+      "animations": 40,
+      "running": 40,
+      "least": 1538660066.6270003,
+      "most": 1538660100
+     }
+    ]
+   },
+   "reduced": {
+    "animations": 100,
+    "running": 0,
+    "least": 0,
+    "most": 0,
+    "clock": 1538660362,
+    "each": [
+     {
+      "animations": 60,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "animations": 40,
+      "running": 0,
+      "least": 0,
+      "most": 0
+     }
+    ]
+   },
+   "ok": {
+    "live": true,
+    "held": true,
+    "chosen": true,
+    "again": true,
+    "reduced": true,
+    "mask": true,
+    "under": true,
+    "pane": true
+   }
+  }
+ ],
+ "problems": []
+}
