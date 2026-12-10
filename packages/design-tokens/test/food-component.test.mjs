@@ -239,7 +239,18 @@ test('every corrected style rule is under the component\'s mark: the frozen port
   assert.match(added[0], /\{ -webkit-mask-image: none; mask-image: none; \}$/, 'the component takes the port\'s whole-card fade away, and adds none of its own');
   // The mark is on the two roots the component draws, and nowhere in the frozen port.
   for (const file of ['food-render.mjs', 'food-notice.mjs']) assert.equal(read(`${COMPONENT}/${file}`).split("'data-food-component':''").length, 2, `${file}: the root it draws carries the mark`);
-  for (const file of readdirSync(join(REPO, PORT))) assert.ok(!read(`${PORT}/${file}`).includes('data-food-component'), `${PORT}/${file}: the frozen port knows nothing of the mark`);
+  const marker = /\bdata-food-component\b|\bdataset\.foodComponent\b/;
+  for (const [file, pin] of Object.entries(readFoodConsumerSource(REPO).files)) {
+    if (file.startsWith(`${PORT}/`)) assert.doesNotMatch(read(pin.candidateBlob), marker, `${file}: the archived port has no component mark`);
+  }
+  for (const file of readdirSync(join(REPO, PORT))) {
+    const source = read(`${PORT}/${file}`);
+    // The opt-in observer locates the mounted component. Only its renderer can mark a root.
+    const rest = file === 'food-surface-timing.mjs'
+      ? source.replace(/\.querySelector\('[^'\n]*\[data-food-component\][^'\n]*'\)/, '')
+      : source;
+    assert.doesNotMatch(rest, marker, `${PORT}/${file}: hosted code cannot apply the component's mark`);
+  }
   // Every other correction is in the renderer or set on the element itself, and cannot reach another surface either way.
   const sources = JSON.parse(read(`${COMPONENT}/sources.json`));
   assert.deepEqual(sources.files.filter(f => f.file.endsWith('.css')).flatMap(f => f.differences.filter(d => d.kind === 'correction').map(d => [f.file, d.fix])), [['food.css', 4], ['food.css', 3]], 'of the corrections two are style rules: no card faded as a whole, and the role row');
