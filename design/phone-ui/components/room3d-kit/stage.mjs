@@ -2,17 +2,15 @@
 // something has changed. A room that stays on screen for minutes draws a frame when its view, its size or its light
 // changes, and otherwise nothing: no loop runs, so nothing runs while the page is hidden either.
 //
-//   const stage = createStage({ canvas, onLost });          // throws if there is no WebGL
+//   const stage = createStage({ canvas, onLost });          // throws if there is no WebGL (support.mjs)
 //   stage.draw(scene, camera, { width, height, dpr }, after) // after(ctx, W, H): the painted look's overlay
 //   stage.dispose();                                         // frees the GPU's memory; the canvas is left empty
 
 import * as THREE from 'three';
+import { assertCanPaint } from './support.mjs';
 
 export function createStage({ canvas, onLost = () => {} }) {
-  const ctx = canvas?.getContext?.('2d');
-  if (!ctx) throw new TypeError('A painted room needs a canvas with a 2D context');
-  const probe = document.createElement('canvas');
-  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('No WebGL: the room keeps its 2D picture');
+  const ctx = assertCanPaint(canvas);
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;

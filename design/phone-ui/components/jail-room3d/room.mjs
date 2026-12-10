@@ -20,34 +20,12 @@
 import * as THREE from 'three';
 import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, hazardBands, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, rng, scratches } from '../room3d-kit/paint.mjs';
 import { createBuilder, roomShell, cornerShade, lightPool } from '../room3d-kit/build.mjs';
+import { JAIL_SIZE, JAIL_BENCH, JAIL_PLACES, JAIL_SET_VIEW } from './places.mjs';
+
+export { JAIL_SIZE, JAIL_BENCH, JAIL_PLACES, JAIL_SET_VIEW };
 
 /** The Jail's approved tones (tokens 0.5.0, the camera report's colours) and its ink. */
 export const JAIL_PALETTE = palette({ deep: '#45100F', shadow: '#7E1B19', mid: '#BE2D26', light: '#E85C44', pale: '#F6A78F', ink: '#250605' });
-export const JAIL_SIZE = Object.freeze({ W: 5.4, D: 5.4, H: 3.1 });
-
-/**
- * The places: the camera report's J1 to J4 and J5 at the bench's free end, their floor points (x, z) and poses (the
- * game's gestures; J5 seated on the bench as J1 is), and where each one's view looks (degrees in the floor's plane from
- * +x toward the back wall): at the others across the cell.
- */
-/**
- * The bench along the left wall (plate x, z; metres): its front edge, its length, and its seat's height, raised to the
- * seat of a person drawn at the Jail's larger scale (jail-room3d.mjs), so the two on it sit on it.
- */
-export const JAIL_BENCH = Object.freeze({ front: -2.18, from: 3.3, to: 5.1, seat: 0.6 });
-export const JAIL_PLACES = Object.freeze({
-  J1: Object.freeze({ at: Object.freeze([-2.28, 4.15]), pose: 'benchHunched', look: 0, sits: Object.freeze([-2.1, 4.15]) }),
-  J2: Object.freeze({ at: Object.freeze([-1.42, 4.98]), pose: 'doorBack', look: -3 }),
-  J3: Object.freeze({ at: Object.freeze([2.38, 4.3]), pose: 'wallLean', look: 181 }),
-  J4: Object.freeze({ at: Object.freeze([1.75, 4.9]), pose: 'floorSit', look: 184 }),
-  J5: Object.freeze({ at: Object.freeze([-2.28, 3.5]), pose: 'benchHunched', look: 10, sits: Object.freeze([-2.09, 3.5]) }),
-});
-/**
- * The view from the room's open front, as the plate is drawn: 1.6 m up, straight in, 5 degrees down; 74 degrees
- * across (the plate's 70, widened so that both on the bench are whole in it).
- */
-export const JAIL_SET_VIEW = Object.freeze({ at: Object.freeze([0, 0]), eye: 1.6, look: 90, down: 5, across: 74 });
-
 const P = JAIL_PALETTE, { W, D, H } = JAIL_SIZE;
 
 // ── Textures drawn for the Jail ──

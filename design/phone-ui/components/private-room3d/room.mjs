@@ -17,17 +17,13 @@
 import * as THREE from 'three';
 import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, paperNote, rng, scratches, blobShadow } from '../room3d-kit/paint.mjs';
 import { createBuilder, roomShell, cornerShade, lightPool } from '../room3d-kit/build.mjs';
+import { PRIVATE_SIZE, PRIVATE_PLACES, PRIVATE_TABLE, PRIVATE_LAMP } from './places.mjs';
+
+export { PRIVATE_SIZE, PRIVATE_PLACES, PRIVATE_TABLE, PRIVATE_LAMP };
 
 /** The plate's colours (the camera report's: navy, with the caption yellow for the lamp and the door's light) and its ink. */
 export const PRIVATE_PALETTE = palette({ deep: '#0D1733', shadow: '#1B2A57', mid: '#303F80', light: '#5763A9', pale: '#9C9CD9', accent: '#F7C52B', glow: '#F9E48C', ink: '#050817' });
-export const PRIVATE_SIZE = Object.freeze({ W: 3.4, D: 4.4, H: 2.7 });
-/** The chairs: P1 the left, facing right (the lower player number), P2 the right, facing left; the table between. */
-export const PRIVATE_PLACES = Object.freeze({
-  P1: Object.freeze({ at: Object.freeze([-0.75, 2.5]), facing: 1, mirror: true }),
-  P2: Object.freeze({ at: Object.freeze([0.75, 2.5]), facing: -1, mirror: false }),
-});
-export const PRIVATE_TABLE = Object.freeze({ at: Object.freeze([0, 2.5]), radius: 0.48, top: 0.74 });
-export const PRIVATE_LAMP = Object.freeze([0, 2.19, 3.0]);
+
 
 const P = PRIVATE_PALETTE, { W, D, H } = PRIVATE_SIZE;
 /** The worn steel of the chairs and the table: the navy, its edges worn to the caption yellow. */

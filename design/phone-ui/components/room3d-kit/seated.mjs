@@ -6,10 +6,10 @@
 // view, as the workstation is seen from behind) to the approved face, and the chair is left out (the room has its own).
 
 import { STATIONS_A } from '../room-people/room-a-views/stations-a.mjs';
-import { makeView, drawTurned } from '../room-people/room-b-people/turn.mjs';
+import { makeView, drawTurned, UNITS_PER_METRE } from '../room-people/room-b-people/turn.mjs';
 import { TURNED_HEADS } from '../room-people/room-b-people/heads.mjs';
 import { ink, crew } from '../room-people/room-b-people/lib.mjs';
-import { FIGURE } from './figures.mjs';
+import { FRAME } from '../../../../apps/game/hosted/scene-drawing/body.mjs';
 
 /** The seated pose (Room A's, view B's: the pose itself does not change with the view). */
 const POSE = STATIONS_A.B.c1.pose;
@@ -19,14 +19,14 @@ const ORDER = Object.freeze(['legF', 'legN', 'armF', 'neck', 'torso', 'belt', 'a
 export const SEATED_ANGLE = 35;
 /** The pose's measures in metres at true size: its hips (the seat) and its wrists (where the hands rest on a table). */
 export const SEATED_MEASURES = Object.freeze({
-  seat: POSE.pelvis[1] / FIGURE.unitsPerMetre,
-  hands: Math.max(POSE.wR[1], POSE.wL[1]) / FIGURE.unitsPerMetre,
-  reach: Math.max(POSE.wR[2], POSE.wL[2]) / FIGURE.unitsPerMetre,
+  seat: POSE.pelvis[1] / UNITS_PER_METRE,
+  hands: Math.max(POSE.wR[1], POSE.wL[1]) / UNITS_PER_METRE,
+  reach: Math.max(POSE.wR[2], POSE.wL[2]) / UNITS_PER_METRE,
 });
 
 /**
- * The drawing, as an SVG in the figures' frame (figures.mjs FIGURE.box), w x h texels: a character seated, seen from
- * `angle` round their front, with the approved face ('front') or eyes down ('down').
+ * The drawing, as an SVG in the figures' frame (the game's FRAME.box, which figures.mjs rasterizes), w x h texels: a
+ * character seated, seen from `angle` round their front, with the approved face ('front') or eyes down ('down').
  */
 export function seatedFacingSvg(character, { angle = SEATED_ANGLE, head = 'front', prefix = 'st', width, height } = {}) {
   const c = crew.CREW[character];
@@ -36,5 +36,5 @@ export function seatedFacingSvg(character, { angle = SEATED_ANGLE, head = 'front
   delete pose.footR; delete pose.footL;
   const cv = ink.inkCanvas(prefix.replace(/[^a-z0-9-]/gi, ''));
   drawTurned(cv, c, pose, makeView(angle), { heads: TURNED_HEADS });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FIGURE.box.join(' ')}" width="${width}" height="${height}"><defs>${cv.defs()}</defs>${cv.layer('body')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FRAME.box.join(' ')}" width="${width}" height="${height}"><defs>${cv.defs()}</defs>${cv.layer('body')}</svg>`;
 }
