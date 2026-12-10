@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createFoodTiming} from '../hosted/planet/food-timing.mjs';
+import {observeFoodSurfaceTiming} from '../hosted/planet/food-surface-timing.mjs';
 import {summarizeFoodTiming} from '../dev/phone/food-partner-timing.mjs';
 
 function operator(control,enabled=true) {
@@ -34,7 +35,50 @@ test('trace pairs an actual lift and a visible moving frame, separately from pan
  const report=summarizeFoodTiming(w.marks(),p.marks());
  assert.equal(report.paired,1);assert.equal(report.trials[0].inputToPartnerFrameMs,132);
  assert.equal(report.trials[0].clockUncertaintyMs,14);assert.equal(report.trials[0].viewToMovingFrameMs,32);
+ assert.equal(report.trials[0].frameSurface,'legacy-svg');
  assert.equal(report.trials[0].inputToReleaseUsableMs,500);
  assert.ok(!JSON.stringify(p.marks()).includes('private-'));
  assert.equal(summarizeFoodTiming(w.marks(),[]).missing,1);
+});
+
+test('a change of renderer, crate generation or framing requires a new resting sample',()=>{
+ const p=operator('PANEL'),intake={...p.task,crate:{...p.task.crate,generation:1}};
+ const point={y:200,width:390,height:744,below:.14};
+ const moving=crate=>({...intake,revision:3,crate:{...intake.crate,state:'LIFTING',...crate},events:{events:[{kind:'LIFTED',crateId:'private-crate',at:1020,cursor:4}]}});
+ for(const change of [{source:'food-room3d'},{below:.20},{generation:2}]){
+  p.timing.view(null);p.timing.view(intake);
+  p.timing.panelFrame(intake,{source:'food-svg',crate:point,control:null});
+  const lift=moving(change.generation?{generation:change.generation}:{});p.timing.view(lift);
+  p.timing.panelFrame(lift,{source:change.source??'food-svg',crate:{...point,y:195,below:change.below??point.below},control:null});
+ }
+ assert.equal(p.marks().filter(m=>m.stage==='partner-moving-frame').length,0);
+ p.timing.view(null);p.timing.view(intake);
+ p.timing.panelFrame(intake,{source:'food-room3d',crate:point,control:null});
+ const lift=moving({});p.timing.view(lift);
+ p.timing.panelFrame(lift,{source:'food-room3d',crate:{...point,y:198.9},control:'release'});
+ const snapshots=p.marks().filter(m=>['partner-moving-frame','panel-usable'].includes(m.stage));
+ assert.deepEqual(snapshots.map(m=>[m.stage,m.source]),[['partner-moving-frame','food-room3d'],['panel-usable','food-room3d']]);
+});
+
+test('the 3D surface never samples the underneath SVG and a covered control is not usable',()=>{
+ const box={left:0,top:0,width:390,height:744},target={closest:()=>null},surface={contains:node=>node===target};
+ const canvas={closest:selector=>selector==='.fs-screen'?surface:null,getBoundingClientRect:()=>box};
+ const button={dataset:{act:'release'},closest:()=>null,getBoundingClientRect:()=>box,contains:node=>node===target};
+ const frame={hasAttribute:key=>key==='data-room3d',querySelector(selector){
+  if(selector==='.fs-room3d canvas')return canvas;
+  assert.equal(selector,'#food-panel-main');return button;
+ }};
+ let next=null,hit=null;
+ const document={visibilityState:'visible',elementFromPoint:()=>hit,defaultView:{requestAnimationFrame(callback){next=callback;return 1;},cancelAnimationFrame(){next=null;}}};
+ const {task}=operator('PANEL'),recorded=[];
+ const timing={needsCrateFrame:()=>true,panelFrame:(_task,frame)=>recorded.push(frame),clearFrame(){}};
+ const observer=observeFoodSurfaceTiming({ownerDocument:document,querySelector:()=>frame},timing,
+  ()=>({view:{participantTask:task},visible:true,fresh:true,canPanelRelease:true}));
+ observer.setActive(true);next();
+ assert.deepEqual(recorded[0],{source:'food-room3d',crate:null,control:null});
+ const projected=observer.trackRoom({update(){},render(){},dispose(){},crateFrame:()=>({x:100,y:150,width:390,height:744,below:.14})},canvas);
+ projected.update(task,1000);projected.render(box);
+ hit=target;
+ next();assert.deepEqual(recorded[1],{source:'food-room3d',crate:{y:150,width:390,height:744,below:.14},control:'release'});
+ projected.dispose();observer.dispose();assert.equal(next,null);
 });

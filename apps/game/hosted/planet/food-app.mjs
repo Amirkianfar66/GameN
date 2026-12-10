@@ -16,7 +16,7 @@ export function mountFoodApp(root,{session,game,transport,binding,versions,ports
  const foodRoot=root.ownerDocument.createElement('div');root.append(foodRoot);
  const canOpenTasks=ordinary=>!!view&&foodTaskViewReady(ordinary,controller.getModel());
  view=usesCanonicalFood(versions)
-  ?mountCanonicalFood(foodRoot,controller,{game,identities:()=>identities,assets,preferences,renderer,readClock,timing})
+  ?mountCanonicalFood(foodRoot,controller,{game,identities:()=>identities,assets,preferences,renderer,readClock,timing,musicControl,showGameActions:supportsFoodTaskTile})
   :mountFoodRenderer(foodRoot,controller,{identities:()=>identities,ordinary:()=>game.getModel(),assets,preferences,musicControl,timing,showGameActions:supportsFoodTaskTile,
    navigate:next=>renderer.navigate(next),settings:()=>renderer.navigate('settings'),surface:next=>renderer.foodSurface(next),boardMode:()=>renderer.view,bars:()=>renderer.bars()});
  const stopEntry=supportsFoodTaskTile?controller.subscribe(()=>renderer.foodTaskChanged?.()):null;

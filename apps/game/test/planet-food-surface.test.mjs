@@ -14,7 +14,7 @@ const ordinary={surface:'player',matchId:view.matchId,ownSeatId:view.seatId,roun
 const food={view,visible:true,fresh:true,canAsk:false,canAnswer:false,canWithdraw:false,canHold:false,canPanelRelease:false,canPanelLock:true,canKey:false,
  pendingCount:1,physicalHolding:false,needsContactOff:false,feedback:{commandId:'press-1',name:'RELEASE',status:'sending',recovered:false,receipt:null}};
 const people=[{seatId:'seat-1',displayName:'Mira',characterId:'c8',role:'Hacker'},{seatId:'seat-2',displayName:'Leon',characterId:'c2'}];
-const options={boardMode:'board',bars:{top:55,bottom:45},reducedMotion:true};
+const options={boardMode:'board',bars:{top:55,bottom:45},reducedMotion:true,showGameActions:true};
 const input=(foodModel=food,matchModel=ordinary)=>nextFoodInput(FOOD_DEFAULTS,foodSurfaceInput(foodModel,matchModel,people,options));
 
 test('only the exact new saved tuple selects canonical Food',()=>{
@@ -39,7 +39,8 @@ test('the Food surface gets the scoped task, public casting, current offers and 
  assert.equal(next.can.hold,false);
  assert.equal(next.sending.pendingCount,1);
  assert.deepEqual(next.sending.feedback,{key:'press-1',name:'RELEASE',status:'sending',recovered:false,request:null,closure:null});
- assert.deepEqual(next.navigation,{openPanel:'board',boardMode:'board'});
+ assert.deepEqual(next.navigation,{openPanel:'board',boardMode:'board',actions:'game'});
+ assert.equal(foodSurfaceInput(food,ordinary,people,{...options,showGameActions:false}).navigation.actions,'tasks');
  assert.equal(next.reducedMotion,true);
 });
 

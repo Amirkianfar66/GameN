@@ -1,8 +1,8 @@
 import {resolvePlanetReleaseCapabilities} from '@mothership/contracts';
-import {FOOD_CLOSURE_KEYS,FOOD_VIEW_KEYS} from '../../../../design/phone-ui/components/food/food-input.mjs';
+import {FOOD_CLOSURE_KEYS,FOOD_VERSION,FOOD_VIEW_KEYS} from '../../../../design/phone-ui/components/food/food-input.mjs';
 
 export function usesCanonicalFood(versions) {
- return resolvePlanetReleaseCapabilities(versions)?.foodSurface==='food-0.2.0';
+ return resolvePlanetReleaseCapabilities(versions)?.foodSurface===FOOD_VERSION;
 }
 
 const pick=(value,keys)=>Object.fromEntries(keys.map(key=>[key,value[key]]));
@@ -24,7 +24,7 @@ function displayFeedback(feedback) {
 }
 
 /** Adapt the validated own-seat view. Ordinary board and cast inputs carry public details only. */
-export function foodSurfaceInput(food,ordinary,identities,{boardMode,bars,reducedMotion}) {
+export function foodSurfaceInput(food,ordinary,identities,{boardMode,bars,reducedMotion,showGameActions=false}) {
  const view=scopedFoodView(food,ordinary);
  if(!view)return {status:'concealed',view:null,people:[],board:{},viewer:{},sending:{},can:{}};
  const {phase}=ordinary;
@@ -36,7 +36,7 @@ export function foodSurfaceInput(food,ordinary,identities,{boardMode,bars,reduce
   viewer:{promiseOfferCount:ordinary.promiseOfferCount},
   can:{ask:food.canAsk,answer:food.canAnswer,withdraw:food.canWithdraw,hold:food.canHold,panelRelease:food.canPanelRelease,panelLock:food.canPanelLock,key:food.canKey},
   sending:{feedback:displayFeedback(food.feedback),pendingCount:food.pendingCount,physicalHolding:food.physicalHolding,needsContactOff:food.needsContactOff},
-  navigation:{openPanel:ordinary.panel,boardMode},bars,reducedMotion,
+  navigation:{openPanel:ordinary.panel,boardMode,actions:showGameActions?'game':'tasks'},bars,reducedMotion,
  };
 }
 

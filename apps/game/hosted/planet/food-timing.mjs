@@ -16,6 +16,24 @@ export function createFoodTiming(win, readClock) {
     serverMs:clock.serverNowMs, uncertaintyMs:clock.uncertaintyMs, ...detail}});
   } catch { /* Older browsers can play without User Timing detail support. */ }
  }
+ function panelFrame(current,{source,crate,control}) {
+  if (!task || current.taskId !== task.taskId || task.selfControl !== 'PANEL' || win.document.visibilityState === 'hidden') return;
+  const {id,generation,state}=current.crate;
+  if(baseline&&(baseline.source!==source||baseline.id!==id||baseline.generation!==generation||!crate||
+   baseline.width!==crate.width||baseline.height!==crate.height||baseline.below!==crate.below))baseline=null;
+  if(crate&&state==='INTAKE')baseline={id,generation,source,...crate};
+  else if(crate&&baseline&&lifted&&!lifted.seen&&['LIFTING','HELD'].includes(state)&&baseline.y-crate.y>=1){
+   lifted.seen=true;mark('partner-moving-frame',{liftAt:lifted.at,source});
+  }
+  if (control !== lastControl) {
+   lastControl=control;
+   if(control==='release'||control==='lock')mark('panel-usable',{action:control,liftAt:lifted?.at??null,bladeAt:current.panel.blade.changedAt,source});
+  }
+ }
+ function needsCrateFrame(current) {
+  const {id,state}=current.crate;
+  return state==='INTAKE'||lifted&&!lifted.seen&&baseline?.id===id&&['LIFTING','HELD'].includes(state);
+ }
  return {
   intent(input, run) {
    const previous = activeInput;
@@ -51,25 +69,18 @@ export function createFoodTiming(win, readClock) {
   },
   frame(current, nodes) {
    if (!task || current.taskId !== task.taskId || task.selfControl !== 'PANEL' || win.document.visibilityState === 'hidden') return;
-   // A resting sample must predate the witnessed lift, even after reconnects.
-   if (current.crate.state === 'INTAKE' || lifted && !lifted.seen && baseline?.id === current.crate.id) {
+   let crate=null;
+   if(needsCrateFrame(current)){
     const piece = nodes.art.querySelector('[data-food-piece="crate"]');
     const rect = piece?.getBoundingClientRect(), scene = piece?.ownerSVGElement?.getBoundingClientRect();
-    if (rect?.width > 0 && rect.height > 0 && scene?.width > 0) {
-     const centre = rect.top + rect.height / 2 - scene.top;
-     if (current.crate.state === 'INTAKE') baseline = {id:current.crate.id, centre, width:scene.width, height:scene.height};
-     else if (baseline.width !== scene.width || baseline.height !== scene.height) baseline = null;
-     else if (baseline.centre - centre >= 1) {
-      lifted.seen = true; mark('partner-moving-frame', {liftAt:lifted.at});
-     }
-    }
+    if(rect?.width>0&&rect.height>0&&scene?.width>0)crate={y:rect.top+rect.height/2-scene.top,width:scene.width,height:scene.height};
    }
    const b = nodes.buttons.get('food-panel-main');
-   const act = b && !nodes.controls.inert && !b.hidden && !b.disabled && b.getAttribute('aria-disabled') !== 'true' ? b.dataset.act : null;
-   if (act !== lastControl) {
-    lastControl = act;
-    if (act === 'release' || act === 'lock') mark('panel-usable', {action:act, liftAt:lifted?.at ?? null, bladeAt:current.panel.blade.changedAt});
-   }
-  }
+   const control = b && !nodes.controls.inert && !b.hidden && !b.disabled && b.getAttribute('aria-disabled') !== 'true' ? b.dataset.act : null;
+   panelFrame(current,{source:'legacy-svg',crate,control});
+  },
+  needsCrateFrame,
+  panelFrame,
+  clearFrame(){baseline=null;lastControl=null;},
  };
 }
