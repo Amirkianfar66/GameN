@@ -196,23 +196,23 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
   }
 
   // ── The darkness in the corners; the lamp's warm pool on the table and the floor under it ──
-  const shade = cornerShade(group, PRIVATE_SIZE, { color: '#02040E', foot: 0.6, head: 0.75, side: 0.45, floor: 0.7, ceiling: 0.8, opacity: 0.9 });
-  const pools = [lightPool(group, [tx, 0.009, tz + 0.15], [2.6, 2.2], '#F6C66A', 0.28), lightPool(group, [tx, top + 0.004, tz], [1.1, 1.1], '#FFE0A0', 0.14)];
+  const shade = cornerShade(group, PRIVATE_SIZE, { color: '#02040E', foot: 0.5, head: 0.6, side: 0.35, floor: 0.6, ceiling: 0.7, opacity: 0.6 });
+  const pools = [lightPool(group, [tx, 0.009, tz + 0.15], [2.6, 2.2], '#F6C66A', 0.34), lightPool(group, [tx, top + 0.004, tz], [1.1, 1.1], '#FFC860', 0.24)];
 
   // ── The light: the lamp's warm pool, falling off to a dark navy room ──
-  const hemi = new THREE.HemisphereLight(new THREE.Color('#B8C0FF'), new THREE.Color(P.deep), 0.75); hemi.name = 'hemi';
-  const spot = new THREE.SpotLight(new THREE.Color(P.glow), 15, 6, 1.0, 0.8, 1.4); spot.position.set(lx, ly, lz); spot.target.position.set(tx, 0, tz); spot.name = 'lamp';
+  const hemi = new THREE.HemisphereLight(new THREE.Color('#FFEDE6'), new THREE.Color('#C8BCCC'), 4.4); hemi.name = 'hemi';
+  const spot = new THREE.SpotLight(new THREE.Color(P.glow), 12, 6, 1.0, 0.8, 1.4); spot.position.set(lx, ly, lz); spot.target.position.set(tx, 0, tz); spot.name = 'lamp';
   const bulb = new THREE.PointLight(new THREE.Color('#FFE7A8'), 1.6, 3.0, 1.8); bulb.position.set(lx, ly - 0.05, lz); bulb.name = 'lamp glow';
-  const fill = new THREE.PointLight(new THREE.Color('#8C98FF'), 1.2, 6, 1.6); fill.position.set(0, 2.0, 0.8); fill.name = 'fill';
+  const fill = new THREE.PointLight(new THREE.Color('#E4DEF0'), 3.5, 7, 1.4); fill.position.set(0, 2.0, 2.5); fill.name = 'fill';
   const door = new THREE.PointLight(new THREE.Color(P.glow), 0.6, 2.2, 1.6); door.position.set(0, 2.2, zb - 0.35); door.name = 'door light';
   group.add(hemi, spot, spot.target, bulb, fill, door);
 
   function setLighting(lighting) {
     const dark = lighting === 'dark';
-    hemi.intensity = dark ? 0.45 : 0.75; hemi.color.set(dark ? '#2A3A80' : '#B8C0FF');
+    hemi.intensity = dark ? 0.45 : 4.4; hemi.color.set(dark ? '#2A3A80' : '#FFEDE6'); hemi.groundColor.set(dark ? P.deep : '#C8BCCC');
     spot.visible = bulb.visible = fill.visible = !dark;
     for (const pool of pools) pool.visible = !dark;
-    shade.material.opacity = dark ? 0.6 : 0.9;
+    shade.material.opacity = 0.6;
     door.intensity = dark ? 0.35 : 0.6;
     M.light.color.set(dark ? '#3A3A50' : P.glow); lampHalo.visible = !dark;
     M.screen.map = dark ? T.screenDark : T.screen; M.screen.needsUpdate = true;

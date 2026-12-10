@@ -111,7 +111,7 @@ export async function createPrivateRoom3d({ canvas, versions, reducedMotion = fa
       aim();
       camera.fov = VIEW.fov;
       figure?.face(camera);
-      stage.draw(scene, camera, { width, height, dpr }, (ctx, W, H) => vignette(ctx, W, H, PRIVATE_PALETTE.deep, view.lighting === 'dark' ? 0.7 : 0.45));
+      stage.draw(scene, camera, { width, height, dpr }, (ctx, W, H) => vignette(ctx, W, H, PRIVATE_PALETTE.deep, view.lighting === 'dark' ? 0.7 : 0.3));
       return true;
     },
     /** For tests and the page: this phone's chair, or null where nothing is drawn. */

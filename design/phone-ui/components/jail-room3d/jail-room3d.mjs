@@ -108,8 +108,11 @@ export async function createJailRoom3d({ canvas, versions, reducedMotion = false
       const f = await promise;
       if (!wanted.has(key)) { f.group.removeFromParent(); f.dispose(); figures.delete(key); }
     }
+    // A person stands at their place; someone on the bench is drawn just in front of its edge, so they sit on it: the
+    // lap on the seat, the shins and boots in front of it on the floor.
     for (const { place, figure } of loaded) {
-      figure.group.position.set(-place.at[0], 0, place.at[1]);
+      const [px, pz] = place.sits ?? place.at;
+      figure.group.position.set(-px, 0, pz);
       if (!figure.group.parent) scene.add(figure.group);
     }
     shown = loaded.map(l => l.figure);
