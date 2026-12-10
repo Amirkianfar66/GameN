@@ -6,6 +6,40 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 10 December 2026: the Jail and the Private Room in 3D, like the Food room
+
+**Recorded by the Lead Designer from the owner's message** (about 15:07 UTC). The owner had played the staging build: the #408 game, release `c5d27c9d`, with the 3D Food Task. Word for word:
+
+> I tested and I am happy with the 3d rooms and using Three.js and painting method , lets for the Jail and Private room do the same thing
+
+In the game, only the Food Task's room is built with Three.js. Its painted look is drawn in code (`design/phone-ui/components/food-room3d/`). Rooms A and B are painted pictures.
+
+**What it decides:**
+- **The owner is happy with the 3D Food room on staging:** Three.js, with the look painted in code.
+- **The Jail and the Private Room are made the same way:** 3D rooms in Three.js, with the Food room's painted look.
+
+**How the Lead briefed the Three.js builder:**
+- **The layout follows the plates the owner approved** on [2 December](#2-december-2026-the-four-fixed-rooms-approved):
+  - the Jail's FJ-3c: the bench, the basin, the ration hatch and the cell door;
+  - the Private Room's FP-2c: the two chairs, the round table and its door.
+
+  The plates are references only. The 3D rooms are painted in code, with no AI pictures in them.
+- **Each phone sees the room from its own place,** like the Food room and Rooms A and B.
+- **The people are the game's characters,** drawn the way the Food room draws them and big enough to read on the phone.
+- **Privacy is unchanged:**
+  - Each phone draws only what its view already gives.
+  - Blackout shows no identities.
+  - The Private Room appears only on the two talking phones.
+- **Without WebGL, today's 2D rooms stay.**
+- **The Food room and Food 0.2.2 do not change.**
+
+**What stays as it is:**
+- The Command Room and the Hospital.
+- The owner approves the new rooms' look before they go into a build.
+- Integration owns merge, release and the staging deploy. Nothing reaches staging without the owner's go-ahead.
+
+**What it does not settle:** when the rooms go into the game, and the films that show these rooms. Both stay as they are until the owner decides.
+
 ## 8 December 2026: Bars & Icons' fixes go into the staging build
 
 **Recorded by the Lead Designer from the owner's messages and answer to the Lead** (about 14:39 to 14:47 UTC). The Lead had handed the 3D Food Task to Integration on the owner's go:
