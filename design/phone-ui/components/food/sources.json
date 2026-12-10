@@ -304,8 +304,8 @@
       "source": "apps/game/hosted/planet/food.css",
       "sourceSha256": "5a60cb0dcdd6053f56ce3c1c6bc8806977ddcee7f696122672bdb73a623658b6",
       "sourceBytes": 30798,
-      "sha256": "d0dc0e2387e04c8915fff1739a4d5330210f321df2fb63346433d6ae2a005923",
-      "bytes": 34294,
+      "sha256": "d88a57d938c0334d3267571ef8c3900ca43ada2458e3c276ac26f83cd2d4d543",
+      "bytes": 34325,
       "differences": [
         {
           "kind": "correction",
@@ -340,7 +340,7 @@
           "decision": "food-room-3d",
           "why": "Layer the seated camera picture inside the canonical station while the live room starts. The game controls and frozen Food surface retain their own styles.",
           "was": "\n/* The 3D room (sources.json, food-room-3d): it fills the Task screen behind the controls once it is ready; the 2D picture\n   under it is hidden, and the controls are laid compact over the room's lower part. Without the room none applies. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n",
-          "now": "\n/* The cab or console fills the Task behind its controls, from the opening still through live play. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; }\n.planet-food[data-food-component] :is(.fs-room3d) > .fs-room-opening { position: absolute; left: 0; top: 50%; width: 100%; height: auto; }\n.planet-food[data-food-component][data-room3d=\"opening\"] :is(.fs-room-live) { visibility: hidden; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n"
+          "now": "\n/* The cab or console fills the Task behind its controls, from the opening still through live play. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; aspect-ratio: auto; border: 0; }\n.planet-food[data-food-component] :is(.fs-room3d) > .fs-room-opening { position: absolute; left: 0; top: 50%; width: 100%; height: auto; }\n.planet-food[data-food-component][data-room3d=\"opening\"] :is(.fs-room-live) { visibility: hidden; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n"
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
   "schema": "mothership.food-seated-opening/1",
   "issue": 413,
-  "runtimeSource": "1932cd7e13259a9568eda84c425de6a627c578ed",
+  "runtimeSource": "dc252ae02101a4ab09a51099d93178d38b1d6c83",
   "predecessorCommit": "c5d27c9d86285ef8581656ee24f5249ff47de339",
   "manifestVersion": "design-0.10.3",
   "parentSha256": "136230de08a482d7a7e4f6b2ca7767a52bf307bf933723432c6c948c875840ca",
@@ -17,11 +17,11 @@
     },
     "design/phone-ui/components/food/food.css": {
       "previousSha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
-      "sha256": "d0dc0e2387e04c8915fff1739a4d5330210f321df2fb63346433d6ae2a005923"
+      "sha256": "d88a57d938c0334d3267571ef8c3900ca43ada2458e3c276ac26f83cd2d4d543"
     },
     "design/phone-ui/components/food/sources.json": {
       "previousSha256": "598bf5f4f789aab8db5deb72ea6b241098a635da43de31a2d2532ef2f5f8cfb5",
-      "sha256": "0cc5e260131e49b64e094de897db9cea5fbca78f00046d2eeb727a6bc5c8497d"
+      "sha256": "3baf65a0ff101a09b48a25aa5072ffebea42c043b2c6fefb28803a4b5e6154bb"
     }
   },
   "additions": {

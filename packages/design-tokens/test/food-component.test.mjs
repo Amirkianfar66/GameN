@@ -215,6 +215,11 @@ test('every corrected style rule is under the component\'s mark: the frozen port
     ...[':is(.fs-hint)', ':is(.fs-hint) > span', ':is(.fs-dock)', ':is(.fs-ctl)'].map(part => `.planet-food[data-food-component][data-room3d] ${part}`)];
   const room = added.filter(rule => ROOM.includes(rule.slice(0, rule.indexOf(' {'))));
   assert.deepEqual(room.map(rule => rule.slice(0, rule.indexOf(' {'))), ROOM, 'the 3D room\'s rules, in order');
+  const canvas = room.find(rule => rule.startsWith('.planet-food[data-food-component] :is(.fs-room3d) > canvas {'));
+  assert.match(canvas, /aspect-ratio:\s*auto;/, 'the gameplay shell cannot impose its canvas ratio on either Food camera');
+  assert.match(canvas, /border:\s*0;/, 'both camera canvases meet the edge of the picture');
+  const opening = room.find(rule => rule.startsWith('.planet-food[data-food-component] :is(.fs-room3d) > .fs-room-opening {'));
+  assert.match(opening, /height:\s*auto;/, 'the opening uses its intrinsic proportions at the full view width');
   added.splice(0, added.length, ...added.filter(rule => !room.includes(rule)));
   // Since food-0.2.2 the game's own bottom bar (sources.json, food-game-bar: phone-shell.css at a3ef37de), in the kit's own
   // form so that the departed port draws it too. Each selector takes only an element of the bar's new classes, .tab-pt
