@@ -25,10 +25,10 @@ const read = path => readFileSync(join(REPO, path), 'utf8');
 const bytes = path => readFileSync(join(REPO, path));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
-/** The component's own runtime files: fifteen copies of the port's, and the two written for it. */
+/** The component's own runtime files: fifteen copies of the port's, and four implemented for this surface. */
 const COPIES = ['food-geometry.mjs', 'food-machine.mjs', 'food-scene.mjs', 'food-pose.mjs', 'food-display.mjs', 'food-ui.mjs', 'food-icons.mjs', 'food-gauge.mjs', 'food-tags.mjs', 'food-kit.css', 'food.css',
   'food-ink.mjs', 'food-render.mjs', 'food-notice.mjs', 'food-surface.css'];
-const WRITTEN = ['food.mjs', 'food-input.mjs'];
+const WRITTEN = ['food.mjs', 'food-input.mjs', 'food-opening.mjs', 'food-opening-plates.mjs'];
 /** The owner's decisions the component departs from the frozen port by (docs/design/owner-decisions.md, 7 and 8 December 2026;
     food-game-bar since food-0.2.2: the game's own bottom bar, the owner's decision of 18 November 2026 on the Card tab, as the
     game's bar draws it in #412's build a3ef37de). */
@@ -152,9 +152,9 @@ test('every copy is its pinned source in the frozen port, with only the recorded
     assert.equal(copy.length, entry.bytes);
   }
   const changed = record.files.filter(f => f.differences.length).map(f => [f.file, f.differences.length]);
-  assert.deepEqual(changed, [['food-machine.mjs', 2], ['food-scene.mjs', 1], ['food-pose.mjs', 8], ['food-display.mjs', 10], ['food-ui.mjs', 6], ['food-kit.css', 1], ['food.css', 4], ['food-ink.mjs', 2], ['food-render.mjs', 49], ['food-notice.mjs', 5], ['food-surface.css', 2]],
+  assert.deepEqual(changed, [['food-machine.mjs', 2], ['food-scene.mjs', 1], ['food-pose.mjs', 8], ['food-display.mjs', 10], ['food-ui.mjs', 6], ['food-kit.css', 1], ['food.css', 5], ['food-ink.mjs', 2], ['food-render.mjs', 54], ['food-notice.mjs', 5], ['food-surface.css', 2]],
     'eleven files differ from their source; four are byte for byte');
-  assert.deepEqual(kinds, { 'import-path': 4, 'connector-seam': 12, 'host-rule': 2, 'component-mark': 2, correction: 13, decision: 35, 'renderer-seam': 13, hosted: 9 });
+  assert.deepEqual(kinds, { 'import-path': 4, 'connector-seam': 12, 'host-rule': 2, 'component-mark': 2, correction: 13, decision: 35, 'renderer-seam': 19, hosted: 9 });
   // The owner's departures: no warnings in the words and the guide (food-no-warnings), the crash at 7 in the picture and the
   // words (food-crash-at-7), the game's own bottom bar in the tabs, their styles and the Card tab's portrait (food-game-bar); and the 3D room's seam in the renderer and its styles (food-room-3d), which draws nothing
   // without the app's factory. Each departure applies to the frozen port's file as it is, exactly once, with the departures
@@ -171,8 +171,8 @@ test('every copy is its pinned source in the frozen port, with only the recorded
     }
   }
   assert.deepEqual(departures, { 'food-machine.mjs decision food-crash-at-7': 2, 'food-scene.mjs decision food-crash-at-7': 1, 'food-pose.mjs decision food-crash-at-7': 8,
-    'food-display.mjs decision food-no-warnings': 10, 'food.css renderer-seam food-room-3d': 2, 'food-render.mjs decision food-no-warnings': 3, 'food-render.mjs decision food-crash-at-7': 3,
-    'food-render.mjs renderer-seam food-room-3d': 11, 'food-render.mjs hosted staging': 7, "food-render.mjs hosted #412's candidate": 2,
+    'food-display.mjs decision food-no-warnings': 10, 'food.css renderer-seam food-room-3d': 3, 'food-render.mjs decision food-no-warnings': 3, 'food-render.mjs decision food-crash-at-7': 3,
+    'food-render.mjs renderer-seam food-room-3d': 16, 'food-render.mjs hosted staging': 7, "food-render.mjs hosted #412's candidate": 2,
     'food-ui.mjs decision food-game-bar': 6, 'food-kit.css decision food-game-bar': 1, 'food-render.mjs decision food-game-bar': 1 });
   // Besides the owner's departures, the corrections are the only differences that change what is drawn or done: seven, each by its number. They are
   // in the renderer and its styles, and the check's record holds what each one shows.
@@ -207,7 +207,9 @@ test('every corrected style rule is under the component\'s mark: the frozen port
   // Since food-0.2.0 the 3D room's rules (sources.json, food-room-3d) too: each under the mark, and each for the room's
   // layer or for the screen only while the room is shown ([data-room3d]), so that none applies without the room.
   // Since food-0.2.1 the slot's place in the room view too: shown only while the room is ([data-room3d]).
-  const ROOM = ['.planet-food[data-food-component] :is(.fs-room3d)', '.planet-food[data-food-component] :is(.fs-room3d) > canvas', '.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d)',
+  const ROOM = ['.planet-food[data-food-component] :is(.fs-room3d)', '.planet-food[data-food-component] :is(.fs-room3d) > canvas',
+    '.planet-food[data-food-component] :is(.fs-room3d) > .fs-room-opening', '.planet-food[data-food-component][data-room3d="opening"] :is(.fs-room-live)',
+    '.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d)',
     ...[':is(.fs-view)', ':is(.fs-panel)', ':is(.fs-panel) > *', ':is(.fs-role)'].map(part => `.planet-food[data-food-component][data-room3d] ${part}`),
     '.planet-food[data-food-component] :is(.fs-slot-top)', '.planet-food[data-food-component]:not([data-room3d]) :is(.fs-slot-top)',
     ...[':is(.fs-hint)', ':is(.fs-hint) > span', ':is(.fs-dock)', ':is(.fs-ctl)'].map(part => `.planet-food[data-food-component][data-room3d] ${part}`)];

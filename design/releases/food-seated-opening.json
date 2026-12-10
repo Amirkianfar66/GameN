@@ -1,0 +1,71 @@
+{
+  "schema": "mothership.food-seated-opening/1",
+  "issue": 413,
+  "runtimeSource": "1932cd7e13259a9568eda84c425de6a627c578ed",
+  "predecessorCommit": "c5d27c9d86285ef8581656ee24f5249ff47de339",
+  "manifestVersion": "design-0.10.3",
+  "parentSha256": "136230de08a482d7a7e4f6b2ca7767a52bf307bf933723432c6c948c875840ca",
+  "foodSurface": "food-0.2.2",
+  "replacements": {
+    "design/phone-ui/components/food-room3d/food-room3d.mjs": {
+      "previousSha256": "93b102656d9df53fc44d504814845ed8de54ad50cfc1365130478faf59c183a1",
+      "sha256": "c4b47d12a3e69fd9e331291ce4d98cd241ff3a23731d817fbd91de326efa85fd"
+    },
+    "design/phone-ui/components/food/food-render.mjs": {
+      "previousSha256": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
+      "sha256": "99088376ef36608095f0f6707611ece74e4f0904f735b93bd76bb48f53143ccb"
+    },
+    "design/phone-ui/components/food/food.css": {
+      "previousSha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
+      "sha256": "d0dc0e2387e04c8915fff1739a4d5330210f321df2fb63346433d6ae2a005923"
+    },
+    "design/phone-ui/components/food/sources.json": {
+      "previousSha256": "598bf5f4f789aab8db5deb72ea6b241098a635da43de31a2d2532ef2f5f8cfb5",
+      "sha256": "0cc5e260131e49b64e094de897db9cea5fbca78f00046d2eeb727a6bc5c8497d"
+    }
+  },
+  "additions": {
+    "design/phone-ui/components/food/food-opening-plates.mjs": "bd08f315140fbf4c8db24970f1f33e2d1bce8f205babb0ce952856539cf3c838",
+    "design/phone-ui/components/food/food-opening.mjs": "b4cc22d9526e509ccbe93df167a445ef0c5ea807d92f7f71b799740ab720f10d"
+  },
+  "plates": {
+    "WINCH": {
+      "sourceCapture": {
+        "bytes": 3026743,
+        "sha256": "f403d9f04a929b75c27525f126a78882b01694506cfdf29daba00b0807d3fe0c"
+      },
+      "width": 430,
+      "height": 1032,
+      "centerY": 430,
+      "tileSize": 2,
+      "palette": {
+        "bytes": 3072,
+        "sha256": "a5cd7bee161f481882f5f20f42862d5e2608eeb37ac278c8037a24f1794fb74b"
+      },
+      "pixels": {
+        "bytes": 110940,
+        "sha256": "e9af9e43cd8aedd46d524ba050d3fa5a4dc23a11ded3c8a8744c641917504432"
+      },
+      "decodedRgbSha256": "ff13dc4a1abe0b72e52026d93c437888183647172fc4d3710967396d4f66b190"
+    },
+    "PANEL": {
+      "sourceCapture": {
+        "bytes": 2740913,
+        "sha256": "7b7732d9c5e261a2febbe1b74ed16b56d79de12c2c0c32b4c664d4da0f59e877"
+      },
+      "width": 430,
+      "height": 1032,
+      "centerY": 430,
+      "tileSize": 2,
+      "palette": {
+        "bytes": 3072,
+        "sha256": "e33c8af3f121f07b86b3d51db509dfc8cb3046c8cdc9d6a9973befc7e030a8e4"
+      },
+      "pixels": {
+        "bytes": 110940,
+        "sha256": "f30faac8395f4adfe035081e71cd02f97d4bc66645b9040c124fe54744e49299"
+      },
+      "decodedRgbSha256": "f88a9a38015f61418e50674d076100c43ea9e87cdf72a0c7a9e16305cd76fd81"
+    }
+  }
+}
