@@ -105,13 +105,13 @@ test('boarding selects the film of the saved release and preserves its inherited
   }
 });
 
-test('painted rooms and canonical Food are selected only on the exact new saved tuple', () => {
+test('painted rooms and canonical Food 0.2.2 are selected only on the exact new saved tuple', () => {
   const art = PLANET_PAINTED_ROOMS_FOOD_ART_VERSION;
   const versions = {...PLANET_FOOD_TASK_PINS, assetManifestVersion: art};
   const previous = {...versions, assetManifestVersion: PLANET_BOARDING_LAST_LIGHT_ART_VERSION};
   assert.equal(PLANET_ART_RELEASES[art].parent, previous.assetManifestVersion);
   assert.deepEqual(resolve(versions), {
-    ...resolve(previous), roomDrawing:'room-views-1.1.0', foodSurface:'food-0.2.0',
+    ...resolve(previous), roomDrawing:'room-views-1.1.0', foodSurface:'food-0.2.2',
   });
   assert.equal(planetBoardingFilmRelease(versions, 4), 'boarding-at-last-light-1.0.0');
   assert.equal(planetCanPlayFilm(versions, 4, 'role'), true);

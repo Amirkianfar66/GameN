@@ -283,7 +283,7 @@ test('painted Rooms and 3D Food stay pinned when the Worker creation selector ch
       assert.equal(view.setupFlowVersion, setupFlowVersion);
       const capabilities = resolvePlanetReleaseCapabilities(view.versions);
       assert.equal(capabilities?.roomDrawing, 'room-drawing-1.0.0');
-      assert.notEqual(capabilities?.foodSurface, 'food-0.2.0');
+      assert.equal(capabilities?.foodSurface, undefined);
       return { uid, request, room, view };
     }
 
@@ -306,7 +306,7 @@ test('painted Rooms and 3D Food stay pinned when the Worker creation selector ch
     assert.equal(reading.setupFlowVersion, 4);
     const capabilities = resolvePlanetReleaseCapabilities(reading.versions);
     assert.equal(capabilities?.roomDrawing, 'room-views-1.1.0');
-    assert.equal(capabilities?.foodSurface, 'food-0.2.0');
+    assert.equal(capabilities?.foodSurface, 'food-0.2.2');
     assert.equal(planetCanPlayFilm(reading.versions, reading.setupFlowVersion, 'role'), true);
     assert.equal(reading.setup.startedAt, choosing.setup.endsAt);
     assert.equal(reading.setup.roleFilmStartsAt - reading.setup.startedAt, 10_000);

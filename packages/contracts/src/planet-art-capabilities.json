@@ -33,6 +33,6 @@
   },
   "design-0.10.3": {
     "parent": "design-0.10.2",
-    "capabilities": {"libraryArt": true, "crewDrawing": true, "roleFilms": true, "boardingFilm": true, "food": true, "foodSurface": "food-0.2.0", "roleFilmSetupFlows": [4], "boardingSetupFlows": [4], "roomDrawing": "room-views-1.1.0", "boardingFilmRelease": "boarding-at-last-light-1.0.0"}
+    "capabilities": {"libraryArt": true, "crewDrawing": true, "roleFilms": true, "boardingFilm": true, "food": true, "foodSurface": "food-0.2.2", "roleFilmSetupFlows": [4], "boardingSetupFlows": [4], "roomDrawing": "room-views-1.1.0", "boardingFilmRelease": "boarding-at-last-light-1.0.0"}
   }
 }

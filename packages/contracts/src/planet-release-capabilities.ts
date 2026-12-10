@@ -13,7 +13,7 @@ export interface PlanetReleaseCapabilities {
   readonly boardingFilm: boolean;
   readonly boardingFilmRelease?: 'boarding-at-dusk-1.0.0' | 'boarding-at-last-light-1.0.0';
   readonly food: boolean;
-  readonly foodSurface?: 'food-0.2.0';
+  readonly foodSurface?: 'food-0.2.2';
   readonly roomDrawing?: 'room-drawing-1.0.0' | 'room-views-1.1.0';
   readonly roleFilmSetupFlows: readonly (2 | 3 | 4 | null)[];
   readonly boardingSetupFlows: readonly (2 | 3 | 4)[];
@@ -57,7 +57,7 @@ export const PLANET_ART_RELEASES: Readonly<Record<string, ArtRelease>> = Object.
     };
     if (roomDrawing !== undefined && roomDrawing !== 'room-drawing-1.0.0' && roomDrawing !== 'room-views-1.1.0')
       throw Error('Unregistered room drawing');
-    if (foodSurface !== undefined && (foodSurface !== 'food-0.2.0' || !capabilities.food))
+    if (foodSurface !== undefined && (foodSurface !== 'food-0.2.2' || !capabilities.food))
       throw Error('Unregistered Food surface');
     if (boardingFilmRelease !== undefined && boardingFilmRelease !== 'boarding-at-dusk-1.0.0'
       && boardingFilmRelease !== 'boarding-at-last-light-1.0.0') throw Error('Unregistered boarding film');

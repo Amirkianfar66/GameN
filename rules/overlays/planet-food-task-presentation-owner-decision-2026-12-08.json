@@ -4,19 +4,21 @@
   "recorded_on": "2026-12-08",
   "evidence": {
     "decision_source": "docs/design/owner-decisions.md",
-    "decision_commit": "46829bdf17ecf73394583316fee104d1fe4452a0",
+    "decision_commit": "c9844ace491446a25a52436ae8a74433d5e7e7bf",
     "handover": "https://github.com/Amirkianfar66/GameN/issues/408",
     "departures": [
       "food-no-warnings",
       "food-crash-at-7",
-      "food-room-3d"
-    ]
+      "food-room-3d",
+      "food-game-bar"
+    ],
+    "original_decision_commit": "46829bdf17ecf73394583316fee104d1fe4452a0"
   },
   "scope": {
     "protocol_version": 3,
     "engine_version": "planet-game-1.4.0",
     "ruleset_version": "in-person-planet-food-task-2026-11-12",
-    "food_surface": "food-0.2.0",
+    "food_surface": "food-0.2.2",
     "players": "The two active Food operators"
   },
   "supersedes": {
@@ -39,6 +41,10 @@
     {
       "id": "food-room-3d",
       "decision": "Use the approved Winch and Panel viewpoints and their public characters during the task. Use the approved two-dimensional drawing if the three-dimensional scene cannot render."
+    },
+    {
+      "id": "food-game-bar",
+      "decision": "Use the game's shared bottom bar on the Food surface. From left to right its tabs are Board or Room, Actions, Pass, Panels and Card. Card shows the viewer's own character portrait."
     }
   ],
   "timing": {

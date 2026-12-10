@@ -15,13 +15,13 @@
     "sha256": "601d9b6c2741f33fc94df1a36ea5e643c487641a0b8d35991dc987a5228f3016",
     "bytes": 10158
   },
-  "foodSurface": "food-0.2.0",
+  "foodSurface": "food-0.2.2",
   "foodDecision": {
     "path": "rules/overlays/planet-food-task-presentation-owner-decision-2026-12-08.json",
-    "sha256": "0cc43a3fb417b231596a10d95ee2632973a0602028ce3905497a44aa3c594e52"
+    "sha256": "d53d5a429a68adc1953f0f7c6a3cd3f48cfec0dd1a22e608cc0fe68cb56e7be0"
   },
   "foodComponents": {
-    "surface": "fbc9615e54c558339b0b4f090ab4a8a78d687846",
+    "surface": "e44e4c7d4d1d5f195247a02f678478e11dff9cd5",
     "people": "fe1365d19b30d9926fbea0f18e45b280cc81a0cf",
     "room": "8569ab707356f163647f103380754c928d27be5d"
   },
@@ -45,18 +45,20 @@
     "design/phone-ui/components/food/food-geometry.mjs": "2e2fe108ba3337fbeee54a8abcf4715e1a7724a2340b613f8395d9326a67e78c",
     "design/phone-ui/components/food/food-icons.mjs": "467d7fcfd89d4426e94084f52f5ade73cb351b13df424357de4c6fb2fb01e45a",
     "design/phone-ui/components/food/food-ink.mjs": "9feddc2b8cdbc83d9ffc7f0b5d9722e72fa8e82c76d34f4d94d591fa6bd42e48",
-    "design/phone-ui/components/food/food-input.mjs": "ab837fe693b4cf4319f7cf394de45ca3d53d5080816b02b53cf4e525393b1ca0",
-    "design/phone-ui/components/food/food-kit.css": "5a0e9684629772faccf45ac452f0d4a44cd9688a3b8f556b08eb07664df3106c",
+    "design/phone-ui/components/food/food-input.mjs": "22c8aa7a921f8af871bef09aa7111b7c57b6d5f732514d241ac3e8fada51de4b",
+    "design/phone-ui/components/food/food-kit.css": "6941b3af0958be64fdaf55ab18bbb0b549816ed31383254ec3108e53557aee89",
     "design/phone-ui/components/food/food-machine.mjs": "4489ce7437837d2ff56520875ecc830d07dcf11d655a122556d92a4ae6f8cc5b",
     "design/phone-ui/components/food/food-notice.mjs": "cb08ee8739c17dde8a79517be4b909348af4c3efa18ac439f16607d03bcce4d0",
     "design/phone-ui/components/food/food-pose.mjs": "2deb65ce7cb5336d6125a817131fd702e60dfa7de1850017b800a78edf784595",
-    "design/phone-ui/components/food/food-render.mjs": "6e97ec2f2bbf544995a537dea9dce578ed34c20960d47e65231164a5ac9cc3fc",
+    "design/phone-ui/components/food/food-render.mjs": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
     "design/phone-ui/components/food/food-scene.mjs": "d01ec63645e3ba0361085639729a16ffbe5809abf7e8f2b5d666adf93159e1b6",
     "design/phone-ui/components/food/food-surface.css": "0aa89d8121b50ca8c53fc522c753c1467cd8060a33c7ebe3bf4fb47a7a27bd26",
     "design/phone-ui/components/food/food-tags.mjs": "65ec72fd81f6c8c419bb4083a04e972f2c05150be64927f0c2c68860bdff788e",
-    "design/phone-ui/components/food/food-ui.mjs": "e83708b3077eec00e678080e27a6754acd2fa4a75556cfd06c57e729b7b37a51",
-    "design/phone-ui/components/food/food.css": "8a63ef6f3ce8036f9be181f6dc272cd8f42cbd4c1d70647b772a2aadefae6a71",
-    "design/phone-ui/components/food/food.mjs": "5944e93a7d317272dba40afb5580677b7328301a7a54a43168cb42fa6ec29af0",
-    "design/phone-ui/components/food/sources.json": "f717721ac394a4ea9035bf5214c336b771d40828a9dae8f83d394af746caca60"
+    "design/phone-ui/components/food/food-ui.mjs": "88ac9b7ba6b6673963a1c5e95671830fe37b8b67e3587ed6a977c27dc254c664",
+    "design/phone-ui/components/food/food.css": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
+    "design/phone-ui/components/food/food.mjs": "6e618894c20796f97da8260a0d95d513cde60ae9c6854d6f844198f243d5f33e",
+    "design/phone-ui/components/food/sources.json": "598bf5f4f789aab8db5deb72ea6b241098a635da43de31a2d2532ef2f5f8cfb5",
+    "design/phone-ui/components/icon-paint.mjs": "f35bdbb5ba6262fa1442a3867214b16b26b7ad608668c37e521cc5ef8e87b78b",
+    "design/phone-ui/components/icons.mjs": "cfd0625937ded3a8eca0e36924aab61fa96f875a33d2cf8534cc86592d35026c"
   }
 }

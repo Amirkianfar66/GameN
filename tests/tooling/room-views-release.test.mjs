@@ -78,7 +78,7 @@ test('the published match selects both painted Rooms and 3D Food and retains its
   const prior = readHostedArtReleases(root, {...options, assetManifestVersion: BOARDING_LAST_LIGHT_ART_VERSION});
   const current = readHostedArtReleases(root, {...options, assetManifestVersion: ROOMS_FOOD_ART_VERSION});
   assert.equal(current.planetRelease.roomDrawing, metadata.release);
-  assert.equal(current.planetRelease.foodSurface, 'food-0.2.0');
+  assert.equal(current.planetRelease.foodSurface, 'food-0.2.2');
   assert.equal(prior.planetRelease.foodSurface, undefined);
   assert.deepEqual(current.planetRelease.gameplayPins, prior.planetRelease.gameplayPins);
   assert.deepEqual(current.planetArt.boardingMedia, prior.planetArt.boardingMedia);
