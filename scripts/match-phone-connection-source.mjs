@@ -53,6 +53,8 @@ export const PRIVATE_TALK_RETURN_SOURCE = 'docs/integration/staging-private-talk
 const PRIVATE_TALK_RETURN_SHA256 = 'ac8561d1841c368e5e6a8c983b458be8da5f3b248d4f7c07f5d62ebd2c1d699f';
 export const ROOMS_FOOD_PHONE_SOURCE = 'docs/integration/staging-rooms-food-phone-source.json';
 const ROOMS_FOOD_PHONE_SHA256 = '3c521356dd1fa118bbee25d2ff61c9eb87222ed61e5b2f980267ecdbedbbbb57';
+export const FOOD_STATION_SOURCE = 'docs/integration/staging-food-station-source.json';
+const FOOD_STATION_SHA256 = '0e0f2582dee7ac655c8e524ffa25464eb7f2eac9e05498686d3b404624e50646';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -254,6 +256,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, PRIVATE_TALK_RETURN_SOURCE), 'Rooms A and B and the Food Task require the reviewed Private Talk phone');
       applySourceSupplement(root, record, ROOMS_FOOD_PHONE_SOURCE, ROOMS_FOOD_PHONE_SHA256,
         'mothership.staging-rooms-food-phone-source/1', PRIVATE_TALK_RETURN_SHA256);
+    }
+    if (exists(root, FOOD_STATION_SOURCE)) {
+      check(exists(root, ROOMS_FOOD_PHONE_SOURCE), 'The Food station requires the registered Rooms and Food release');
+      applySourceSupplement(root, record, FOOD_STATION_SOURCE, FOOD_STATION_SHA256,
+        'mothership.staging-food-station-source/1', ROOMS_FOOD_PHONE_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

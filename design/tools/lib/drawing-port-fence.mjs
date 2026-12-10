@@ -70,6 +70,8 @@ export const PRIVATE_TALK_RETURN_TOOLING = 'docs/integration/staging-private-tal
 const PRIVATE_TALK_RETURN_TOOLING_SHA256 = '6417ec2d9d8792b60a99738d4f46b6e9d2f1e101ccaa88495457a2bff9742f99';
 export const ROOMS_FOOD_PHONE_TOOLING = 'docs/integration/staging-rooms-food-phone-tooling.json';
 const ROOMS_FOOD_PHONE_TOOLING_SHA256 = '2dc921734fd903972f9c098ceb873ef34d0e768e602de314cd2978d7e7f0846b';
+export const FOOD_STATION_TOOLING = 'docs/integration/staging-food-station-tooling.json';
+const FOOD_STATION_TOOLING_SHA256 = 'a9d8b5d187490971d541a4c572c9f2efb41d0d1b2ccc43f7551a18d2ce5b8b46';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -367,25 +369,41 @@ export function readDrawingPolicy(root) {
     PRIVATE_TALK_RETURN_TOOLING_SHA256, 'mothership.staging-rooms-food-phone-tooling/1');
   if (stagedPhone) {
     if (!talkReturn) throw Error('Rooms A and B and the Food Task require the reviewed Private Talk phone tooling');
-    if (stagedPhone.hostedBuilderUpdated) applyHostedBuilder(policy, stagedPhone);
-    for (const [area, entries] of [['ports', stagedPhone.ports], ['metadataFiles', stagedPhone.metadata]]) {
-      for (const [path, change] of Object.entries(entries)) {
-        const previous = policy[area][path];
-        if ((previous?.sha256 ?? null) !== change.previousSha256 || stagedPhone.requiredFiles[path] !== change.sha256)
-          throw Error('The staging phone adapter differs from its registered predecessor or successor: ' + path);
-        const imports = change.imports ?? [];
-        for (const specifier of imports) {
-          const target = posix.normalize(posix.join(posix.dirname(path), specifier));
-          if (!specifier.startsWith('.') || !target.startsWith('design/phone-ui/components/') || !stagedPhone.requiredFiles[target])
-            throw Error('The staging phone must reference an exact registered component: ' + path);
-        }
-        policy[area][path] = {...previous, sha256: change.sha256,
-          permittedLiterals: [...new Set([...(previous?.permittedLiterals ?? []), ...imports])],
-          ...(area === 'ports' ? {sourceCommit: stagedPhone.runtimeSource, sourceRegistration: 'docs/integration/staging-rooms-food-phone-source.json'} : {})};
-      }
+    applyReviewedPhoneAdapters(policy, stagedPhone, 'docs/integration/staging-rooms-food-phone-source.json');
+  }
+  const foodStation = applyToolingSupplement(root, policy, FOOD_STATION_TOOLING, FOOD_STATION_TOOLING_SHA256,
+    ROOMS_FOOD_PHONE_TOOLING_SHA256, 'mothership.staging-food-station-tooling/1');
+  if (foodStation) {
+    if (!stagedPhone) throw Error('The Food station requires the registered Rooms and Food tooling');
+    for (const [path, previous] of Object.entries(foodStation.integrityPredecessors)) {
+      if (previous.sha256 !== stagedPhone.requiredFiles[path] ||
+          previous.path !== 'docs/integration/match-phone-predecessors/' + previous.sha256 ||
+          foodStation.requiredFiles[previous.path] !== previous.sha256)
+        throw Error('The Food station requires the exact archived tooling input: ' + path);
     }
+    applyReviewedPhoneAdapters(policy, foodStation, 'docs/integration/staging-food-station-source.json');
   }
   return policy;
+}
+
+function applyReviewedPhoneAdapters(policy, record, sourceRegistration) {
+  if (record.hostedBuilderUpdated) applyHostedBuilder(policy, record);
+  for (const [area, entries] of [['ports', record.ports], ['metadataFiles', record.metadata]]) {
+    for (const [path, change] of Object.entries(entries)) {
+      const previous = policy[area][path];
+      if ((previous?.sha256 ?? null) !== change.previousSha256 || record.requiredFiles[path] !== change.sha256)
+        throw Error('The staging phone adapter differs from its registered predecessor or successor: ' + path);
+      const imports = change.imports ?? [];
+      for (const specifier of imports) {
+        const target = posix.normalize(posix.join(posix.dirname(path), specifier));
+        if (!specifier.startsWith('.') || !target.startsWith('design/phone-ui/components/') || !record.requiredFiles[target])
+          throw Error('The staging phone must reference an exact registered component: ' + path);
+      }
+      policy[area][path] = {...previous, sha256: change.sha256,
+        permittedLiterals: [...new Set([...(previous?.permittedLiterals ?? []), ...imports])],
+        ...(area === 'ports' ? {sourceCommit: record.runtimeSource, sourceRegistration} : {})};
+    }
+  }
 }
 
 function applyHostedBuilder(policy, record) {

@@ -9,7 +9,8 @@ import {FOOD_CONSUMER_SOURCE, readFoodConsumerSource, acceptsFoodConsumerSource,
 import {FOOD_STATIC_ART} from '../../scripts/food-supply-art.mjs';
 import {readRuntimeArtRelease} from '../../scripts/runtime-art-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
-import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, HOST_MENU_SOURCE, CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
+import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, HOST_MENU_SOURCE, CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE,
+  ROOMS_FOOD_PHONE_SOURCE, FOOD_STATION_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
 import {prototypeReferences, readDrawingPolicy} from '../../design/tools/lib/drawing-port-fence.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -82,6 +83,32 @@ test('one hosted build retains both reviewed phone component sets and their exac
   }
 });
 
+test('the Food station retains its preceding phone and admits both shared icon imports by exact path', () => {
+  const connection = readMatchPhoneConnectionSource(root);
+  const policy = readDrawingPolicy(root);
+  const source = JSON.parse(readFileSync(resolve(root, FOOD_STATION_SOURCE)));
+  const parent = JSON.parse(readFileSync(resolve(root, ROOMS_FOOD_PHONE_SOURCE)));
+  assert.equal(source.parentSha256, connection.evidence[ROOMS_FOOD_PHONE_SOURCE].sha256);
+  const components = 'design/phone-ui/components/';
+  const surface = components + 'food/food.mjs';
+  const {sha256, bytes} = parent.inputs[surface];
+  verifyReviewedVisual(connection, surface, {sha256, bytes});
+  assert.deepEqual(source.iconImports.map(({from, to}) => [from, to]), [
+    [components + 'food/food-ui.mjs', components + 'icon-paint.mjs'],
+    [components + 'icon-paint.mjs', components + 'icons.mjs'],
+  ]);
+  for (const {from, specifier, to, sha256} of source.iconImports) {
+    assert.equal(resolve(dirname(resolve(root, from)), specifier), resolve(root, to));
+    assert.ok(readFileSync(resolve(root, from), 'utf8').includes("'" + specifier + "'"));
+    assert.equal(connection.inputs[to].sha256, sha256);
+    assert.equal(policy.requiredFiles[to], sha256);
+  }
+  const timing = 'apps/game/hosted/planet/food-surface-timing.mjs';
+  assert.equal(policy.ports[timing].sourceRegistration, FOOD_STATION_SOURCE);
+  assert.equal(policy.ports[timing].sha256, connection.inputs[timing].sha256);
+  assert.equal(connection.inputs[components + 'food/sources.json'], undefined);
+});
+
 test('a changed component, adapter, predecessor, report or registration invalidates the match phone connection', t => {
   const folder = mkdtempSync(resolve(tmpdir(), 'gamen-pregame-connection-'));
   t.after(() => rmSync(folder, {recursive:true, force:true}));
@@ -99,6 +126,7 @@ test('a changed component, adapter, predecessor, report or registration invalida
   assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
   for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
     'apps/game/src/planet/food.ts', 'infra/firebase/src/planet-runtime.ts', FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE,
+    FOOD_STATION_SOURCE, 'apps/game/hosted/planet/food-surface-timing.mjs',
     CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE, 'apps/game/hosted/planet/food-render.mjs',
     'apps/game/hosted/planet/food-scene.mjs', 'apps/game/hosted/planet/food-timing.mjs',
     'docs/integration/staging-food-input-paint-source.json',
