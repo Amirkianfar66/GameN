@@ -4,6 +4,7 @@ import {crewPortraitVariable} from '../../../../apps/game/hosted/crew-runtime.mj
 import {createFoodUi} from './food-ui.mjs';
 import {foodDisplay,foodControlSub} from './food-display.mjs';
 import {foodSceneSvg} from './food-scene.mjs';
+import {createFoodOpening} from './food-opening.mjs';
 import {foodPoseAt,FOOD_CUES} from './food-pose.mjs';
 import {TAGS,BOXES,VIEW} from './food-geometry.mjs';
 import {withFoodGauge} from './food-gauge.mjs';
@@ -56,24 +57,67 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   if(stamp===lastHeader)return;lastHeader=stamp;const old=frame.querySelector(':scope > .tb'),node=sourceHeader(v,now),held=old?.contains(document.activeElement)?document.activeElement.dataset.tb:null;
   if(old)old.replaceWith(node);else frame.prepend(node);if(held)node.querySelector(`[data-tb="${held}"]`)?.focus({preventScroll:true});
  }
- // The 3D room (sources.json, food-room-3d): given the app's room3d factory, the Task screen draws the room with it,
- // behind the controls, from this seat's own participant view and the match time. The 2D picture stays underneath and
- // shows until the room is ready, and again if it cannot start, fails or loses its WebGL context.
+ // The still and the live canvas use the same camera and control layout from the start of the briefing.
  let room3d=null;
- function stopRoom3d(){const entry=room3d;if(!entry)return;room3d=null;delete frame.dataset.room3d;entry.layer.remove();try{entry.room?.dispose();}catch{}}
+ function stopRoom3d(){
+  const entry=room3d;if(!entry)return;
+  room3d=null;
+  if(entry.paintFrame!==null)win.cancelAnimationFrame(entry.paintFrame);
+  delete frame.dataset.room3d;
+  entry.layer.remove();
+  try{entry.room?.dispose();}catch{}
+ }
  function startRoom3d(task){
   const factory=room3dFactory();if(typeof factory!=='function')return;
-  const canvas=h('canvas'),layer=h('div.fs-room3d',{'aria-hidden':'true'},canvas),entry={layer,room:null};room3d=entry;taskNodes.body.prepend(layer);
-  const lost=()=>{if(room3d===entry)stopRoom3d();};
-  const characters={winch:person(task.winchSeatId).character,panel:person(task.panelSeatId).character};
-  Promise.resolve().then(()=>factory({canvas,characters,reducedMotion:!!preferences().reduced,onLost:lost})).then(room=>{
-   if(room3d!==entry||disposed){try{room?.dispose();}catch{}return;}if(!room){lost();return;}entry.room=room;frame.dataset.room3d='';render();},lost);
+  const seat=task.selfControl==='WINCH'?'winch':'panel';
+  const opening=createFoodOpening(document,seat);
+  if(!opening)return; // The live compositor also needs a 2D context.
+  const canvas=h('canvas.fs-room-live'),layer=h('div.fs-room3d',{'aria-hidden':'true'},canvas,opening);
+  const entry={layer,opening,room:null,loading:false,below:null,paintFrame:null,canSwap:false};
+  room3d=entry;
+  frame.dataset.room3d='opening';
+  taskNodes.body.prepend(layer);
+  const lost=()=>{if(room3d===entry){stopRoom3d();render();}};
+  const current=()=>room3d===entry&&!disposed&&canvas.isConnected&&document.visibilityState==='visible'&&win.navigator.onLine!==false&&controller.getModel().fresh;
+  entry.load=()=>{
+   if(entry.loading||entry.room||!current())return;
+   const characters={winch:person(task.winchSeatId).character,panel:person(task.panelSeatId).character};
+   if(!characters.winch||!characters.panel)return;
+   entry.loading=true;
+   Promise.resolve().then(()=>factory({canvas,characters,reducedMotion:!!preferences().reduced,onLost:lost})).then(room=>{
+    entry.loading=false;
+    if(room3d!==entry||disposed){try{room?.dispose();}catch{}return;}
+    if(!room){if(current())lost();return;}
+    entry.room=room;render();
+   },lost);
+  };
  }
  function drawRoom3d(v,now,reduced){
-  const room=room3d?.room;if(!room)return;
-  try{const box=room3d.layer.getBoundingClientRect(),hint=taskNodes.hint.getBoundingClientRect();if(box.width<2||box.height<2)return;
+  const entry=room3d;
+  try{const box=entry.layer.getBoundingClientRect(),hint=taskNodes.hint.getBoundingClientRect();if(box.width<2||box.height<2)return;
+   const below=hint.height?Math.max(0,Math.min(.6,(box.bottom-hint.top)/box.height)):0;
+   if(entry.opening){
+    // Both lenses centre on the area above the controls and extend under them.
+    if(entry.below!==below){entry.below=below;entry.opening.style.top=`${50*(1-below)}%`;}
+    entry.load();
+    if(!entry.canSwap){
+     if(entry.paintFrame===null)entry.paintFrame=win.requestAnimationFrame(()=>{
+      entry.paintFrame=win.requestAnimationFrame(()=>{
+       entry.paintFrame=null;entry.canSwap=true;
+       if(room3d===entry&&entry.room)render();
+      });
+     });
+     return;
+    }
+   }
+   const room=entry.room;if(!room)return;
    room.setReducedMotion(reduced);room.update(v.task,now);
-   room.render({width:box.width,height:box.height,dpr:Math.min(win.devicePixelRatio||1,2),below:hint.height?Math.max(0,Math.min(.6,(box.bottom-hint.top)/box.height)):0});}
+   const painted=room.render({width:box.width,height:box.height,dpr:Math.min(win.devicePixelRatio||1,2),below});
+   if(painted&&entry.opening&&room3d===entry){
+    frame.dataset.room3d='live';
+    entry.opening.remove();entry.opening=null;
+   }
+  }
   catch{stopRoom3d();}
  }
  function taskSkeleton(task){
@@ -141,7 +185,8 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   put(nodes.hintText,v.hint.text);if(nodes.hint.dataset.icon!==v.hint.icon){const icon=ic(v.hint.icon,{filled:true});nodes.hintIcon.replaceWith(icon);nodes.hintIcon=icon;nodes.hint.dataset.icon=v.hint.icon;}nodes.hint.dataset.tone=v.hint.tone;
   const liveIds=new Set(v.buttons.map(b=>control(b,v)));for(const [id,node]of nodes.buttons)node.hidden=!liveIds.has(id);
   const meter=instrument(v);nodes.instrument.hidden=!meter;replace(nodes.instrument,meter);
-  if(room3d?.room)drawRoom3d(v,now,reduced);else{
+  if(room3d)drawRoom3d(v,now,reduced);
+  if(!room3d){
   const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=h('span',{html:foodSceneSvg(pose,{assets,characters:{winch:person(v.task.winchSeatId).character,panel:person(v.task.panelSeatId).character},prefix:'food-native'})});
   replace(nodes.art,...art.childNodes);attr(nodes.view,'data-dim',pose.dim>.5?'':null);
   for(const role of ['winch','panel']){const seatId=role==='winch'?v.task.winchSeatId:v.task.panelSeatId,who=person(seatId),status=v.task.people.find(x=>x.seatId===seatId),[tx,ty]=TAGS[role],x=role==='winch'?BOXES.cab[0]+BOXES.cab[2]-6:tx;
@@ -162,7 +207,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   nodes.limit=limit;
   nodes.controls.inert=!!card;
   if(nodes.slot){
-   const home=room3d?.room?nodes.slotTop:nodes.role;if(nodes.slot.parentNode!==home)home.append(nodes.slot);
+   const home=room3d?nodes.slotTop:nodes.role;if(nodes.slot.parentNode!==home)home.append(nodes.slot);
    nodes.slotTop.style.visibility=card?'hidden':'';
    if(nodes.slot.inert!==!!card)nodes.slot.inert=!!card;
    if(!nodes.slotGiven){nodes.slotGiven=true;slotFill()?.(nodes.slot);}
@@ -183,7 +228,7 @@ export function mountFoodRenderer(root,controller,{identities=()=>[],ordinary=()
   locationOf:seatId=>ordinary()?.board?.seats.find(s=>s.seatId===seatId)?.location??null,
   setActive:value=>{activeRequest=value;},actButton});}
  function updateFlow(now,chrome){
-  if(taskNodes){hold.releaseAll();taskNodes=null;taskId=null;lastStructure=null;replace(frame);lastHeader=null;}
+  if(taskNodes){stopRoom3d();hold.releaseAll();taskNodes=null;taskId=null;lastStructure=null;replace(frame);lastHeader=null;}
   frame.dataset.screen=`food-${screen??'room'}`;if(chrome)updateHeader(null,now);else{frame.querySelector(':scope > .tb')?.remove();lastHeader=null;}
   const tight=frame.clientWidth/(parseFloat(win.getComputedStyle(document.documentElement).fontSize)||16)<14;
   const signature=JSON.stringify([screen,selected,tight,boardMode(),ordinary()?.board,ordinary()?.phase?.kind,ordinary()?.activeSeatId,foodTaskRevisionBody(model.view),model.canAsk,model.canAnswer,model.canWithdraw,model.feedback,identities(),stockToast,stockToastIcon,showGameActions()]);

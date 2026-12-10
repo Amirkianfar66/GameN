@@ -65,7 +65,7 @@ test('the 3D surface never samples the underneath SVG and a covered control is n
  const canvas={closest:selector=>selector==='.fs-screen'?surface:null,getBoundingClientRect:()=>box};
  const button={dataset:{act:'release'},closest:()=>null,getBoundingClientRect:()=>box,contains:node=>node===target};
  const frame={hasAttribute:key=>key==='data-room3d',querySelector(selector){
-  if(selector==='.fs-room3d canvas')return canvas;
+  if(selector==='.fs-room-live')return canvas;
   assert.equal(selector,'#food-panel-main');return button;
  }};
  let next=null,hit=null;
@@ -76,9 +76,11 @@ test('the 3D surface never samples the underneath SVG and a covered control is n
   ()=>({view:{participantTask:task},visible:true,fresh:true,canPanelRelease:true}));
  observer.setActive(true);next();
  assert.deepEqual(recorded[0],{source:'food-room3d',crate:null,control:null});
- const projected=observer.trackRoom({update(){},render(){},dispose(){},crateFrame:()=>({x:100,y:150,width:390,height:744,below:.14})},canvas);
- projected.update(task,1000);projected.render(box);
+ let canPaint=false;
+ const projected=observer.trackRoom({update(){},render(){return canPaint;},dispose(){},crateFrame:()=>({x:100,y:150,width:390,height:744,below:.14})},canvas);
+ projected.update(task,1000);assert.equal(projected.render(box),false);next();assert.equal(recorded.at(-1).crate,null);
+ canPaint=true;assert.equal(projected.render(box),true);
  hit=target;
- next();assert.deepEqual(recorded[1],{source:'food-room3d',crate:{y:150,width:390,height:744,below:.14},control:'release'});
+ next();assert.deepEqual(recorded.at(-1),{source:'food-room3d',crate:{y:150,width:390,height:744,below:.14},control:'release'});
  projected.dispose();observer.dispose();assert.equal(next,null);
 });
