@@ -56,7 +56,7 @@ const ROOMS_FOOD_PHONE_SHA256 = '3c521356dd1fa118bbee25d2ff61c9eb87222ed61e5b2f9
 export const FOOD_STATION_SOURCE = 'docs/integration/staging-food-station-source.json';
 const FOOD_STATION_SHA256 = '0e0f2582dee7ac655c8e524ffa25464eb7f2eac9e05498686d3b404624e50646';
 export const FOOD_SEATED_OPENING_SOURCE = 'docs/integration/food-seated-opening-source.json';
-const FOOD_SEATED_OPENING_SHA256 = 'd389141de772fb9eb49de90194933539976b70c4f94438294c2936077e6e6a20';
+const FOOD_SEATED_OPENING_SHA256 = '3fa3a6ef74e927b63f3de720244aa127dc821e1cb897ac14b07c2be5f8febcd2';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};

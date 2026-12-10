@@ -3,14 +3,14 @@
   "status": "technical-source-registration",
   "parentSha256": "0e0f2582dee7ac655c8e524ffa25464eb7f2eac9e05498686d3b404624e50646",
   "parentCommit": "c5d27c9d86285ef8581656ee24f5249ff47de339",
-  "runtimeSource": "9efa5e9e63bc2840861788e7ba26bcffab0f0c9b",
+  "runtimeSource": "38917aa30fa1bb45912053abdd0be870079c89da",
   "selection": {
     "issue": 413,
-    "authoringSource": "1932cd7e13259a9568eda84c425de6a627c578ed",
+    "authoringSource": "dc252ae02101a4ab09a51099d93178d38b1d6c83",
     "artManifest": "design/releases/design-0.10.3.json",
     "openingReceipt": {
       "path": "design/releases/food-seated-opening.json",
-      "sha256": "09cd99c49e78620ebfa33b66c2b500f6d6729b639ca49b7632290b36e585c12e"
+      "sha256": "5472f40ab6b3088bdaa3e1bd0c713324af1facae81ea75e530aca71f25c73cbe"
     },
     "foodSurface": "food-0.2.2"
   },
@@ -53,8 +53,8 @@
       }
     },
     "design/phone-ui/components/food/food.css": {
-      "sha256": "d0dc0e2387e04c8915fff1739a4d5330210f321df2fb63346433d6ae2a005923",
-      "bytes": 34294,
+      "sha256": "d88a57d938c0334d3267571ef8c3900ca43ada2458e3c276ac26f83cd2d4d543",
+      "bytes": 34325,
       "previous": {
         "sha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
         "bytes": 34176,
@@ -80,7 +80,7 @@
       }
     },
     "scripts/runtime-art-release.mjs": {
-      "sha256": "ecfc5a2d936c35499fc0d910a271eafa9f409dd23b1e7c3cd8b25c64c5fefd6e",
+      "sha256": "759758b3f050620a81308194f8e892095552783d155a433e50ce3515b67ca6ff",
       "bytes": 27188,
       "previous": {
         "sha256": "c8aad3d4b4bf93d7cbef9695dcd96e35acaa163ffd2fe215738c34e0e8cb104f",
@@ -100,7 +100,7 @@
       "bytes": 1849
     },
     "design/releases/food-seated-opening.json": {
-      "sha256": "09cd99c49e78620ebfa33b66c2b500f6d6729b639ca49b7632290b36e585c12e",
+      "sha256": "5472f40ab6b3088bdaa3e1bd0c713324af1facae81ea75e530aca71f25c73cbe",
       "bytes": 2859
     }
   },
@@ -108,17 +108,17 @@
     "design/phone-ui/components/food-room3d/food-room3d.mjs": {
       "release": "food-room3d",
       "issue": 413,
-      "commit": "1932cd7e13259a9568eda84c425de6a627c578ed"
+      "commit": "dc252ae02101a4ab09a51099d93178d38b1d6c83"
     },
     "design/phone-ui/components/food/food-render.mjs": {
       "release": "food-0.2.2",
       "issue": 413,
-      "commit": "1932cd7e13259a9568eda84c425de6a627c578ed"
+      "commit": "dc252ae02101a4ab09a51099d93178d38b1d6c83"
     },
     "design/phone-ui/components/food/food.css": {
       "release": "food-0.2.2",
       "issue": 413,
-      "commit": "1932cd7e13259a9568eda84c425de6a627c578ed"
+      "commit": "dc252ae02101a4ab09a51099d93178d38b1d6c83"
     }
   }
 }
