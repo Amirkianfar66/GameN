@@ -2,8 +2,8 @@
 //
 // One player's view of the Supply Room in 3D, painted, from their own seat: the Winch's from the crane's cab, the
 // Panel's from their station under the crate's path at 5. The Food component (design/phone-ui/components/food, food-0.2.0 and later)
-// mounts it behind its controls when the app gives it as the room3d input, and keeps its own 2D picture until the room
-// is ready, and again if the room cannot start, fails or loses its WebGL context.
+// mounts it behind its controls when the app gives it as the room3d input. The first successful render replaces the
+// seat's opening still. If the room cannot start, fails or loses its WebGL context, the component shows the 2D room.
 //
 //   const room = await createFoodRoom3d({ canvas, characters: { winch, panel }, reducedMotion, onLost });
 //   room.update(participantTask, now);                // this seat's own participant view, at the match time (ms)
@@ -33,7 +33,7 @@ export async function createFoodRoom3d({ canvas, characters, reducedMotion = fal
   const room = await createFoodRoom({ characters });
   const gl = room.renderer.domElement;
   let reduced = !!reducedMotion, task = null, now = 0, role = 'winch', drew = null, disposed = false;
-  let crossAt = null, before = null, prev = null;
+  let crossAt = null, before = null, prev = null, firstPaint = true;
   const lost = event => { event.preventDefault(); if (!disposed) onLost(); };
   gl.addEventListener('webglcontextlost', lost);
 
@@ -57,10 +57,11 @@ export async function createFoodRoom3d({ canvas, characters, reducedMotion = fal
       drew = room.setTask(task, now, { reduced });
     },
     render({ width, height, dpr = 1, below = 0 }) {
-      if (disposed || !drew) return;
+      if (disposed || !drew || width < 2 || height < 2) return false;
       const W = Math.round(width * dpr), H = Math.round(height * dpr);
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       const frame = room.render(role, { width, height, dpr, below });
+      if (firstPaint && room.renderer.getContext().isContextLost()) throw new Error('Food room lost its WebGL context before the first frame');
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(frame, 0, 0, W, H);
       // The painted look darkens toward the view's edges.
@@ -70,6 +71,8 @@ export async function createFoodRoom3d({ canvas, characters, reducedMotion = fal
       // The endings' screen effects: the Panel crushed, the Winch crushed, the delivery.
       drawEndings(ctx, W, H, role, drew.endings, now, reduced);
       if (reduced) crossfade(W, H);
+      firstPaint = false;
+      return true;
     },
     setReducedMotion(value) { reduced = !!value; },
     /** For tests and captures: resolves once the figures' arms for the current frame are drawn. */

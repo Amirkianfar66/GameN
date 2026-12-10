@@ -304,8 +304,8 @@
       "source": "apps/game/hosted/planet/food.css",
       "sourceSha256": "5a60cb0dcdd6053f56ce3c1c6bc8806977ddcee7f696122672bdb73a623658b6",
       "sourceBytes": 30798,
-      "sha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
-      "bytes": 34176,
+      "sha256": "d88a57d938c0334d3267571ef8c3900ca43ada2458e3c276ac26f83cd2d4d543",
+      "bytes": 34325,
       "differences": [
         {
           "kind": "correction",
@@ -334,6 +334,13 @@
           "was": ".planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n",
           "now": ".planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }\n.planet-food[data-food-component] :is(.fs-slot-top) { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-slot-top) { display: none; }\n",
           "why": "The slot's place in the room view: top right, under the top bar and clear of the hint; only while the 3D room is up. Nothing of the app's control is styled."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "why": "Layer the seated camera picture inside the canonical station while the live room starts. The game controls and frozen Food surface retain their own styles.",
+          "was": "\n/* The 3D room (sources.json, food-room-3d): it fills the Task screen behind the controls once it is ready; the 2D picture\n   under it is hidden, and the controls are laid compact over the room's lower part. Without the room none applies. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n",
+          "now": "\n/* The cab or console fills the Task behind its controls, from the opening still through live play. */\n.planet-food[data-food-component] :is(.fs-room3d) { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.planet-food[data-food-component] :is(.fs-room3d) > canvas { display: block; width: 100%; height: 100%; aspect-ratio: auto; border: 0; }\n.planet-food[data-food-component] :is(.fs-room3d) > .fs-room-opening { position: absolute; left: 0; top: 50%; width: 100%; height: auto; }\n.planet-food[data-food-component][data-room3d=\"opening\"] :is(.fs-room-live) { visibility: hidden; }\n.planet-food[data-food-component]:not([data-room3d]) :is(.fs-room3d) { display: none; }\n"
         }
       ]
     },
@@ -364,8 +371,8 @@
       "source": "apps/game/hosted/planet/food-render.mjs",
       "sourceSha256": "0a55d7499b2942ff96e65ce7f8b304c2b9b0fea37e982b8081e73993aba52cc6",
       "sourceBytes": 35737,
-      "sha256": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
-      "bytes": 38643,
+      "sha256": "99088376ef36608095f0f6707611ece74e4f0904f735b93bd76bb48f53143ccb",
+      "bytes": 39928,
       "differences": [
         {
           "kind": "connector-seam",
@@ -734,6 +741,41 @@
           "was": "tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',go:{",
           "now": "tabs({view:boardMode(),open:screen?'actions':null,hero:'pass-off',me:crewPortraitVariable(person(model.view?.seatId).character,model.view?.versions),go:{",
           "why": "The Card tab is given this viewer's own crew portrait, from view.seatId and people, as the game's bar is (phone-shell.mjs at a3ef37de, lines 621-622): 'none' with no character or no portrait, and the tab draws the card's painted icon."
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "why": "Hold the authorized station camera picture during startup. The live room takes its place after drawing a frame, and the existing 2D room remains available on failure.",
+          "was": "import {foodSceneSvg} from './food-scene.mjs';\nimport {foodPoseAt,FOOD_CUES} from './food-pose.mjs';\n",
+          "now": "import {foodSceneSvg} from './food-scene.mjs';\nimport {createFoodOpening} from './food-opening.mjs';\nimport {foodPoseAt,FOOD_CUES} from './food-pose.mjs';\n"
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "why": "Hold the authorized station camera picture during startup. The live room takes its place after drawing a frame, and the existing 2D room remains available on failure.",
+          "was": " }\n // The 3D room (sources.json, food-room-3d): given the app's room3d factory, the Task screen draws the room with it,\n // behind the controls, from this seat's own participant view and the match time. The 2D picture stays underneath and\n // shows until the room is ready, and again if it cannot start, fails or loses its WebGL context.\n let room3d=null;\n function stopRoom3d(){const entry=room3d;if(!entry)return;room3d=null;delete frame.dataset.room3d;entry.layer.remove();try{entry.room?.dispose();}catch{}}\n function startRoom3d(task){\n  const factory=room3dFactory();if(typeof factory!=='function')return;\n  const canvas=h('canvas'),layer=h('div.fs-room3d',{'aria-hidden':'true'},canvas),entry={layer,room:null};room3d=entry;taskNodes.body.prepend(layer);\n  const lost=()=>{if(room3d===entry)stopRoom3d();};\n  const characters={winch:person(task.winchSeatId).character,panel:person(task.panelSeatId).character};\n  Promise.resolve().then(()=>factory({canvas,characters,reducedMotion:!!preferences().reduced,onLost:lost})).then(room=>{\n   if(room3d!==entry||disposed){try{room?.dispose();}catch{}return;}if(!room){lost();return;}entry.room=room;frame.dataset.room3d='';render();},lost);\n }\n function drawRoom3d(v,now,reduced){\n  const room=room3d?.room;if(!room)return;\n  try{const box=room3d.layer.getBoundingClientRect(),hint=taskNodes.hint.getBoundingClientRect();if(box.width<2||box.height<2)return;\n   room.setReducedMotion(reduced);room.update(v.task,now);\n   room.render({width:box.width,height:box.height,dpr:Math.min(win.devicePixelRatio||1,2),below:hint.height?Math.max(0,Math.min(.6,(box.bottom-hint.top)/box.height)):0});}\n  catch{stopRoom3d();}\n",
+          "now": " }\n // The still and the live canvas use the same camera and control layout from the start of the briefing.\n let room3d=null;\n function stopRoom3d(){\n  const entry=room3d;if(!entry)return;\n  room3d=null;\n  if(entry.paintFrame!==null)win.cancelAnimationFrame(entry.paintFrame);\n  delete frame.dataset.room3d;\n  entry.layer.remove();\n  try{entry.room?.dispose();}catch{}\n }\n function startRoom3d(task){\n  const factory=room3dFactory();if(typeof factory!=='function')return;\n  const seat=task.selfControl==='WINCH'?'winch':'panel';\n  const opening=createFoodOpening(document,seat);\n  if(!opening)return; // The live compositor also needs a 2D context.\n  const canvas=h('canvas.fs-room-live'),layer=h('div.fs-room3d',{'aria-hidden':'true'},canvas,opening);\n  const entry={layer,opening,room:null,loading:false,below:null,paintFrame:null,canSwap:false};\n  room3d=entry;\n  frame.dataset.room3d='opening';\n  taskNodes.body.prepend(layer);\n  const lost=()=>{if(room3d===entry){stopRoom3d();render();}};\n  const current=()=>room3d===entry&&!disposed&&canvas.isConnected&&document.visibilityState==='visible'&&win.navigator.onLine!==false&&controller.getModel().fresh;\n  entry.load=()=>{\n   if(entry.loading||entry.room||!current())return;\n   const characters={winch:person(task.winchSeatId).character,panel:person(task.panelSeatId).character};\n   if(!characters.winch||!characters.panel)return;\n   entry.loading=true;\n   Promise.resolve().then(()=>factory({canvas,characters,reducedMotion:!!preferences().reduced,onLost:lost})).then(room=>{\n    entry.loading=false;\n    if(room3d!==entry||disposed){try{room?.dispose();}catch{}return;}\n    if(!room){if(current())lost();return;}\n    entry.room=room;render();\n   },lost);\n  };\n }\n function drawRoom3d(v,now,reduced){\n  const entry=room3d;\n  try{const box=entry.layer.getBoundingClientRect(),hint=taskNodes.hint.getBoundingClientRect();if(box.width<2||box.height<2)return;\n   const below=hint.height?Math.max(0,Math.min(.6,(box.bottom-hint.top)/box.height)):0;\n   if(entry.opening){\n    // Both lenses centre on the area above the controls and extend under them.\n    if(entry.below!==below){entry.below=below;entry.opening.style.top=`${50*(1-below)}%`;}\n    entry.load();\n    if(!entry.canSwap){\n     if(entry.paintFrame===null)entry.paintFrame=win.requestAnimationFrame(()=>{\n      entry.paintFrame=win.requestAnimationFrame(()=>{\n       entry.paintFrame=null;entry.canSwap=true;\n       if(room3d===entry&&entry.room)render();\n      });\n     });\n     return;\n    }\n   }\n   const room=entry.room;if(!room)return;\n   room.setReducedMotion(reduced);room.update(v.task,now);\n   const painted=room.render({width:box.width,height:box.height,dpr:Math.min(win.devicePixelRatio||1,2),below});\n   if(painted&&entry.opening&&room3d===entry){\n    frame.dataset.room3d='live';\n    entry.opening.remove();entry.opening=null;\n   }\n  }\n  catch{stopRoom3d();}\n"
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "why": "Hold the authorized station camera picture during startup. The live room takes its place after drawing a frame, and the existing 2D room remains available on failure.",
+          "was": "  const meter=instrument(v);nodes.instrument.hidden=!meter;replace(nodes.instrument,meter);\n  if(room3d?.room)drawRoom3d(v,now,reduced);else{\n  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=h('span',{html:foodSceneSvg(pose,{assets,characters:{winch:person(v.task.winchSeatId).character,panel:person(v.task.panelSeatId).character},prefix:'food-native'})});\n",
+          "now": "  const meter=instrument(v);nodes.instrument.hidden=!meter;replace(nodes.instrument,meter);\n  if(room3d)drawRoom3d(v,now,reduced);\n  if(!room3d){\n  const pose=foodPoseAt(v.task,now,{reduced,guide:v.guide}),art=h('span',{html:foodSceneSvg(pose,{assets,characters:{winch:person(v.task.winchSeatId).character,panel:person(v.task.panelSeatId).character},prefix:'food-native'})});\n"
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "why": "Hold the authorized station camera picture during startup. The live room takes its place after drawing a frame, and the existing 2D room remains available on failure.",
+          "was": "  if(nodes.slot){\n   const home=room3d?.room?nodes.slotTop:nodes.role;if(nodes.slot.parentNode!==home)home.append(nodes.slot);\n   nodes.slotTop.style.visibility=card?'hidden':'';\n",
+          "now": "  if(nodes.slot){\n   const home=room3d?nodes.slotTop:nodes.role;if(nodes.slot.parentNode!==home)home.append(nodes.slot);\n   nodes.slotTop.style.visibility=card?'hidden':'';\n"
+        },
+        {
+          "kind": "renderer-seam",
+          "decision": "food-room-3d",
+          "why": "Hold the authorized station camera picture during startup. The live room takes its place after drawing a frame, and the existing 2D room remains available on failure.",
+          "was": " function updateFlow(now,chrome){\n  if(taskNodes){hold.releaseAll();taskNodes=null;taskId=null;lastStructure=null;replace(frame);lastHeader=null;}\n  frame.dataset.screen=`food-${screen??'room'}`;if(chrome)updateHeader(null,now);else{frame.querySelector(':scope > .tb')?.remove();lastHeader=null;}\n",
+          "now": " function updateFlow(now,chrome){\n  if(taskNodes){stopRoom3d();hold.releaseAll();taskNodes=null;taskId=null;lastStructure=null;replace(frame);lastHeader=null;}\n  frame.dataset.screen=`food-${screen??'room'}`;if(chrome)updateHeader(null,now);else{frame.querySelector(':scope > .tb')?.remove();lastHeader=null;}\n"
         }
       ]
     },

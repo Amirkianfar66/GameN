@@ -72,6 +72,8 @@ export const ROOMS_FOOD_PHONE_TOOLING = 'docs/integration/staging-rooms-food-pho
 const ROOMS_FOOD_PHONE_TOOLING_SHA256 = '2dc921734fd903972f9c098ceb873ef34d0e768e602de314cd2978d7e7f0846b';
 export const FOOD_STATION_TOOLING = 'docs/integration/staging-food-station-tooling.json';
 const FOOD_STATION_TOOLING_SHA256 = 'a9d8b5d187490971d541a4c572c9f2efb41d0d1b2ccc43f7551a18d2ce5b8b46';
+export const FOOD_SEATED_OPENING_TOOLING = 'docs/integration/food-seated-opening-tooling.json';
+const FOOD_SEATED_OPENING_TOOLING_SHA256 = 'a61d7ebf3671b68531636ff6f794f40a0daeee2118146ff0a5772056ee57ca5e';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -375,15 +377,27 @@ export function readDrawingPolicy(root) {
     ROOMS_FOOD_PHONE_TOOLING_SHA256, 'mothership.staging-food-station-tooling/1');
   if (foodStation) {
     if (!stagedPhone) throw Error('The Food station requires the registered Rooms and Food tooling');
-    for (const [path, previous] of Object.entries(foodStation.integrityPredecessors)) {
-      if (previous.sha256 !== stagedPhone.requiredFiles[path] ||
-          previous.path !== 'docs/integration/match-phone-predecessors/' + previous.sha256 ||
-          foodStation.requiredFiles[previous.path] !== previous.sha256)
-        throw Error('The Food station requires the exact archived tooling input: ' + path);
-    }
+    verifyArchivedTooling(foodStation, stagedPhone.requiredFiles);
     applyReviewedPhoneAdapters(policy, foodStation, 'docs/integration/staging-food-station-source.json');
   }
+  const originalStationFiles = policy.requiredFiles;
+  const seatedOpening = applyToolingSupplement(root, policy, FOOD_SEATED_OPENING_TOOLING, FOOD_SEATED_OPENING_TOOLING_SHA256,
+    FOOD_STATION_TOOLING_SHA256, 'mothership.food-seated-opening-tooling/1');
+  if (seatedOpening) {
+    if (!foodStation) throw Error('The seated Food opening requires the original station tooling');
+    verifyArchivedTooling(seatedOpening, originalStationFiles);
+    applyReviewedPhoneAdapters(policy, seatedOpening, 'docs/integration/food-seated-opening-source.json');
+  }
   return policy;
+}
+
+function verifyArchivedTooling(record, priorFiles) {
+  for (const [path, previous] of Object.entries(record.integrityPredecessors)) {
+    if (previous.sha256 !== priorFiles[path] ||
+        previous.path !== 'docs/integration/match-phone-predecessors/' + previous.sha256 ||
+        record.requiredFiles[previous.path] !== previous.sha256)
+      throw Error('The Food station requires the exact archived tooling input: ' + path);
+  }
 }
 
 function applyReviewedPhoneAdapters(policy, record, sourceRegistration) {

@@ -45,7 +45,7 @@ export function observeFoodSurfaceTiming(root,timing,model) {
   let crate=null;
   if(timing.needsCrateFrame(current)){
    if(in3d){
-    const canvas=frame.querySelector('.fs-room3d canvas'),drawn=painted?.task;
+    const canvas=frame.querySelector('.fs-room-live'),drawn=painted?.task;
     if(canvas&&canvas===painted?.canvas&&drawn?.taskId===current.taskId&&drawn.revision===current.revision)
      crate=visibleCrate(document,canvas,painted.room.crateFrame());
    }else{
@@ -66,7 +66,7 @@ export function observeFoodSurfaceTiming(root,timing,model) {
    let task=null;
    return {...room,
     update(next,at){room.update(next,at);task=next;},
-    render(size){room.render(size);painted={room,canvas,task};},
+    render(size){const drew=room.render(size);if(drew)painted={room,canvas,task};return drew;},
     dispose(){if(painted?.canvas===canvas)painted=null;room.dispose();},
    };
   },

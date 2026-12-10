@@ -10,7 +10,7 @@ import {FOOD_STATIC_ART} from '../../scripts/food-supply-art.mjs';
 import {readRuntimeArtRelease} from '../../scripts/runtime-art-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
 import {FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE, HOST_MENU_SOURCE, CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE,
-  ROOMS_FOOD_PHONE_SOURCE, FOOD_STATION_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
+  ROOMS_FOOD_PHONE_SOURCE, FOOD_STATION_SOURCE, FOOD_SEATED_OPENING_SOURCE} from '../../scripts/match-phone-connection-source.mjs';
 import {prototypeReferences, readDrawingPolicy} from '../../design/tools/lib/drawing-port-fence.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -104,7 +104,10 @@ test('the Food station retains its preceding phone and admits both shared icon i
     assert.equal(policy.requiredFiles[to], sha256);
   }
   const timing = 'apps/game/hosted/planet/food-surface-timing.mjs';
-  assert.equal(policy.ports[timing].sourceRegistration, FOOD_STATION_SOURCE);
+  const opening = JSON.parse(readFileSync(resolve(root, FOOD_SEATED_OPENING_SOURCE)));
+  assert.equal(opening.parentSha256, connection.evidence[FOOD_STATION_SOURCE].sha256);
+  assert.equal(opening.inputs[timing].previous.sha256, source.newInputs[timing].sha256);
+  assert.equal(policy.ports[timing].sourceRegistration, FOOD_SEATED_OPENING_SOURCE);
   assert.equal(policy.ports[timing].sha256, connection.inputs[timing].sha256);
   assert.equal(connection.inputs[components + 'food/sources.json'], undefined);
 });
@@ -126,7 +129,8 @@ test('a changed component, adapter, predecessor, report or registration invalida
   assert.deepEqual(readMatchPhoneConnectionSource(folder), connection);
   for (const path of ['design/phone-ui/components/room-scene/ambient.mjs', 'apps/game/hosted/planet/app.mjs',
     'apps/game/src/planet/food.ts', 'infra/firebase/src/planet-runtime.ts', FOOD_TRANSPORT_SOURCE, HOST_SEAT_SOURCE,
-    FOOD_STATION_SOURCE, 'apps/game/hosted/planet/food-surface-timing.mjs',
+    FOOD_STATION_SOURCE, FOOD_SEATED_OPENING_SOURCE, 'apps/game/hosted/planet/food-surface-timing.mjs',
+    'design/phone-ui/components/food/food-opening-plates.mjs',
     CHARACTER_DEADLINE_SOURCE, FOOD_START_SOURCE, TURN_NOTIFICATION_SOURCE, LIVE_PHONE_SYNC_SOURCE, 'apps/game/hosted/planet/food-render.mjs',
     'apps/game/hosted/planet/food-scene.mjs', 'apps/game/hosted/planet/food-timing.mjs',
     'docs/integration/staging-food-input-paint-source.json',

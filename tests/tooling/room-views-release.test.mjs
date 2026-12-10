@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {ROOM_VIEWS_ROOM_A} from '../../design/phone-ui/components/room-scene/room-views-room-a.mjs';
@@ -8,7 +10,7 @@ import {ROOM_VIEWS_ROOM_B} from '../../design/phone-ui/components/room-scene/roo
 import {prepareRoomViews, roomViewsAssetsPlugin} from '../../scripts/room-views-release.mjs';
 import {prepareRoomDrawing} from '../../scripts/room-drawing-release.mjs';
 import {readHostedArtReleases} from '../../scripts/hosted-art-releases.mjs';
-import {BOARDING_LAST_LIGHT_ART_VERSION, ROOMS_FOOD_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
+import {assertRuntimeArtOutput, BOARDING_LAST_LIGHT_ART_VERSION, ROOMS_FOOD_ART_VERSION} from '../../scripts/runtime-art-release.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -80,9 +82,44 @@ test('the published match selects both painted Rooms and 3D Food and retains its
   assert.equal(current.planetRelease.roomDrawing, metadata.release);
   assert.equal(current.planetRelease.foodSurface, 'food-0.2.2');
   assert.equal(prior.planetRelease.foodSurface, undefined);
+  const bytes = source('design/releases/food-seated-opening.json');
+  assert.equal(current.planetRelease.seatedOpeningSha256, sha(bytes));
+  assert.equal(prior.planetRelease.seatedOpeningSha256, undefined);
+  const opening = JSON.parse(bytes);
+  const original = JSON.parse(source('design/releases/design-0.10.3.json'));
+  assert.equal(opening.parentSha256, current.planetRelease.artManifestSha256);
+  for (const [path, change] of Object.entries(opening.replacements)) {
+    assert.equal(change.previousSha256, original.foodFiles[path]);
+    assert.equal(sha(source('docs/integration/match-phone-predecessors/' + change.previousSha256)), change.previousSha256);
+    assert.equal(sha(source(path)), change.sha256);
+  }
+  for (const [path, digest] of Object.entries(opening.additions)) {
+    assert.equal(original.foodFiles[path], undefined);
+    assert.equal(sha(source(path)), digest);
+  }
   assert.deepEqual(current.planetRelease.gameplayPins, prior.planetRelease.gameplayPins);
   assert.deepEqual(current.planetArt.boardingMedia, prior.planetArt.boardingMedia);
   assert.deepEqual(current.planetArt.bundles, {...prior.planetArt.bundles, 'room-views': metadata.bundle});
   assert.deepEqual(current.planetArt.staticAssets, [...prior.planetArt.staticAssets, ...metadata.files, ...metadata.sharedFiles]);
   assert.throws(() => readHostedArtReleases(root, {assetManifestVersion: ROOMS_FOOD_ART_VERSION}), /Unsupported art/);
+});
+
+test('the published Food opening requires both seats’ inline buffers in one client chunk', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'gamen-seated-food-'));
+  t.after(() => rmSync(directory, {force: true, recursive: true}));
+  const assets = join(directory, 'assets');
+  mkdirSync(assets);
+  const {plates} = JSON.parse(source('design/releases/food-seated-opening.json'));
+  const manifest = {bundles: {}, seatedOpeningPlates: plates};
+  const module = source('design/phone-ui/components/food/food-opening-plates.mjs').toString();
+  const chunk = join(assets, 'phone.js');
+  const withoutPanel = module.split(/\bpanel:\s*\{/)[0];
+  assert.ok(withoutPanel.length && withoutPanel.length < module.length);
+  writeFileSync(chunk, withoutPanel);
+  assert.throws(() => assertRuntimeArtOutput(manifest, directory), /missing a seated Food camera/);
+  const swappedSeats = module.replace(/\b(winch|panel)(?=:\s*\{)/g, seat => seat === 'winch' ? 'panel' : 'winch');
+  writeFileSync(chunk, swappedSeats);
+  assert.throws(() => assertRuntimeArtOutput(manifest, directory), /missing a seated Food camera/);
+  writeFileSync(chunk, module);
+  assert.equal(assertRuntimeArtOutput(manifest, directory), 0);
 });

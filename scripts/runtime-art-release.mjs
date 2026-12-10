@@ -1,7 +1,7 @@
 import {extendFoodArtWithRooms, ROOM_ART_VERSION} from './room-drawing-release.mjs';
 import {prepareRoomViews, ROOM_VIEWS_ADMISSION, ROOM_VIEWS_ADMISSION_SHA256} from './room-views-release.mjs';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { readPregameConsumerCandidate, acceptsPregameCandidateFile } from './pregame-consumer-candidate.mjs';
 import { readPregameProductionConsumerApproval, acceptsPregameProductionFile } from './pregame-consumer-approval.mjs';
@@ -23,6 +23,8 @@ export const BOARDING_DUSK_ART_VERSION = 'design-0.10.1';
 export const BOARDING_LAST_LIGHT_ART_VERSION = 'design-0.10.2';
 export const ROOMS_FOOD_ART_VERSION = 'design-0.10.3';
 const roomsFoodManifestSha256 = '136230de08a482d7a7e4f6b2ca7767a52bf307bf933723432c6c948c875840ca';
+const seatedOpeningRecord = 'design/releases/food-seated-opening.json';
+const seatedOpeningSha256 = '5472f40ab6b3088bdaa3e1bd0c713324af1facae81ea75e530aca71f25c73cbe';
 export const FOOD_ART_MANIFEST = 'design/releases/design-0.9.0.json';
 export const CREW_CONSUMER_APPROVAL = 'docs/integration/crew-consumer-approval-2026-11-07.json';
 const CREW_CONSUMER_APPROVAL_SHA256 = '8675a1d45cbf55aa69ccc65e18593d28c7ac54282ed52eb5c10e9b70e2c0511e';
@@ -150,7 +152,22 @@ function readRoomsFoodRelease(root) {
   for (const {path, sha256} of JSON.parse(decision).historical_design_sources) {
     check(sha(readFileSync(resolve(root, path))) === sha256, 'historical Food drawing source differs: ' + path);
   }
-  for (const [path, digest] of Object.entries(record.foodFiles)) {
+  const openingBytes = readFileSync(resolve(root, seatedOpeningRecord));
+  check(sha(openingBytes) === seatedOpeningSha256, 'seated Food opening record differs');
+  const opening = JSON.parse(openingBytes);
+  check(opening.schema === 'mothership.food-seated-opening/1' && opening.parentSha256 === roomsFoodManifestSha256 &&
+    opening.manifestVersion === record.manifestVersion && opening.foodSurface === record.foodSurface,
+    'seated Food opening parent differs');
+  const foodFiles = {...record.foodFiles};
+  for (const [path, change] of Object.entries(opening.replacements)) {
+    check(foodFiles[path] === change.previousSha256, 'seated Food opening source predecessor differs: ' + path);
+    foodFiles[path] = change.sha256;
+  }
+  for (const [path, digest] of Object.entries(opening.additions)) {
+    check(!Object.hasOwn(foodFiles, path), 'existing Food source needs an exact predecessor: ' + path);
+    foodFiles[path] = digest;
+  }
+  for (const [path, digest] of Object.entries(foodFiles)) {
     check(sha(readFileSync(resolve(root, path))) === digest, 'Food presentation source differs: ' + path);
   }
   const lock = JSON.parse(readFileSync(resolve(root, 'package-lock.json')));
@@ -158,7 +175,7 @@ function readRoomsFoodRelease(root) {
     lock.packages['node_modules/three'].version === record.threeVersion, 'Food room Three.js version differs');
   return Object.freeze({...parent, manifestVersion: record.manifestVersion, manifestSha256: roomsFoodManifestSha256,
     baseManifest: {path: boardingExtensions[BOARDING_LAST_LIGHT_ART_VERSION].record, sha256: parent.manifestSha256},
-    roomDrawing: record.roomDrawing, foodSurface: record.foodSurface,
+    roomDrawing: record.roomDrawing, foodSurface: record.foodSurface, seatedOpeningSha256, seatedOpeningPlates: opening.plates,
     bundles: {...parent.bundles, 'room-views': views.bundle},
     staticAssets: [...parent.staticAssets, ...views.files, ...views.sharedFiles]});
 }
@@ -335,6 +352,25 @@ export function assertRuntimeArtBundle(manifest, name, url, bytes) {
   check(entry?.url === url && entry.sha256 === sha(bytes), `bundle differs: ${name}`);
 }
 
+// The opening is drawn synchronously from both inline palettes and index buffers.
+function containsSeatedOpeningPlates(code, plates) {
+  const seats = new Set();
+  for (const [, seat, body] of code.matchAll(/\b(winch|panel)\s*:\s*\{([^{}]*)\}/g)) {
+    const expected = plates[seat.toUpperCase()];
+    const geometry = Object.fromEntries([...body.matchAll(/\b(width|height|centerY)\s*:\s*(\d+)\b/g)]
+      .map(([, property, number]) => [property, Number(number)]));
+    if (['width', 'height', 'centerY'].some(key => geometry[key] !== expected[key])) continue;
+    const valid = new Set();
+    for (const [, key, , encoded] of body.matchAll(/\b(palette|pixels)\s*:\s*(["'`])([A-Za-z0-9+/]+={0,2})\2/g)) {
+      if (encoded.length !== 4 * Math.ceil(expected[key].bytes / 3)) continue;
+      const bytes = Buffer.from(encoded, 'base64');
+      if (bytes.length === expected[key].bytes && sha(bytes) === expected[key].sha256) valid.add(key);
+    }
+    if (valid.size === 2) seats.add(seat);
+  }
+  return seats.size === 2;
+}
+
 /** Check the complete release output, including non-CSS media, before publishing Hosting. */
 export function assertRuntimeArtOutput(manifest, output) {
   const entries = [...Object.entries(manifest.bundles).map(([name, entry]) => ({name, url: entry.url, sha256: entry.sha256})),
@@ -351,6 +387,12 @@ export function assertRuntimeArtOutput(manifest, output) {
     const bytes = readFileSync(resolve(output, entry.url.slice(1)));
     check((entry.bytes === undefined || entry.bytes === bytes.length) && sha(bytes) === entry.sha256,
       `published output differs: ${entry.name}`);
+  }
+  if (manifest.seatedOpeningPlates) {
+    const assets = resolve(output, 'assets');
+    const present = readdirSync(assets).filter(name => name.endsWith('.js')).some(name =>
+      containsSeatedOpeningPlates(readFileSync(resolve(assets, name), 'utf8'), manifest.seatedOpeningPlates));
+    check(present, 'published phone is missing a seated Food camera palette or pixel buffer');
   }
   return entries.length;
 }

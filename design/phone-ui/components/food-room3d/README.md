@@ -29,9 +29,9 @@ await room.idle();                           // tests and captures: the figures'
 
 ## Fallback and lifecycle
 
-- **No WebGL:** `createFoodRoom3d` throws, and the Food component keeps its 2D picture.
+- **No WebGL:** `createFoodRoom3d` throws, and the Food component shows its 2D picture.
 - **Lost WebGL context:** the room calls `onLost`, and the Food component returns to 2D.
-- **Before the room is ready:** the Food component shows 2D until then.
+- **Opening:** the component paints an embedded still from the assigned cab or floor-console camera. It aligns the horizon to the same control area as the live camera. The still remains until `render()` returns `true` after compositing a frame at the current size. The briefing and controls follow the server clock while the scene loads.
 - **Disposal:** `dispose()` frees the renderer, the geometry and the textures.
 - **Reduced motion:**
   - no camera shake and nothing flying;

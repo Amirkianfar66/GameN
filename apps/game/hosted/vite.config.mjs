@@ -61,6 +61,10 @@ export default {
         for (const dependency of bundle[filename]?.imports ?? []) initial.add(dependency);
       }
       if (heavy.some(chunk => initial.has(chunk.fileName))) throw Error('The 3D Food renderer entered the ordinary phone load.');
+      for (const name of ['food-opening.mjs', 'food-opening-plates.mjs']) {
+        const opening = chunks.find(chunk => Object.keys(chunk.modules).some(id => id.endsWith('/food/' + name)));
+        if (!opening || !initial.has(opening.fileName)) throw Error('The seated Food opening must be available before the 3D import: ' + name);
+      }
     },
   }],
   build: {

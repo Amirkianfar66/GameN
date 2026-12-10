@@ -81,7 +81,8 @@ async function checkBeforePublishing() {
   if (art.manifestVersion === ROOMS_FOOD_ART_VERSION) {
     const planet = release.planetRelease;
     if (planet.artManifestSha256 !== art.manifestSha256 || planet.roomDrawing !== art.roomDrawing ||
-        planet.foodSurface !== art.foodSurface) throw Error('Staging selects a different Food or room release.');
+        planet.foodSurface !== art.foodSurface || planet.seatedOpeningSha256 !== art.seatedOpeningSha256)
+      throw Error('Staging selects a different Food or room release.');
     assertRuntimeArtOutput(art, directory);
     const prefix = 'art/' + art.roomDrawing + '/';
     const expected = new Set(art.staticAssets.map(file => file.url.slice(1)).filter(path => path.startsWith(prefix)));

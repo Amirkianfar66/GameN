@@ -47,7 +47,7 @@ export function readHostedArtReleases(root, {engineProfile, assetManifestVersion
       ...roomParents, ...(selected ? [selected] : [])]),
     planetRelease: Object.freeze({entryPath: '/planet/', assetManifestVersion: planetArt.manifestVersion,
       artManifestSha256: planetArt.manifestSha256, gameplayPins,
-      ...(planetArt.foodSurface ? {roomDrawing: planetArt.roomDrawing, foodSurface: planetArt.foodSurface} : {}),
+      ...(planetArt.foodSurface ? {roomDrawing: planetArt.roomDrawing, foodSurface: planetArt.foodSurface, seatedOpeningSha256: planetArt.seatedOpeningSha256} : {}),
       ...(engineProfile === undefined ? {} : {creationProfile: engineProfile, selectionScope: 'new-matches-only'})}),
   });
 }
