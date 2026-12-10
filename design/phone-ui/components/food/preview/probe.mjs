@@ -1000,6 +1000,7 @@ export async function runProbe(document) {
     await frames.frames(2);
     const down = sent.map(request => request.command?.input).filter(input => input?.kind === 'HOLD').map(input => input.edge);
     const holding = controller.getModel().physicalHolding, pressed = node.getAttribute('aria-pressed'), busy = node.getAttribute('aria-busy');
+    const drawnPressed = node.hasAttribute('data-pressed'), drawnHolding = node.hasAttribute('data-holding');
     for (let i = 0; i < 40; i++) food.update(inputsFromModel(controller.getModel(), context));
     await frames.frames(3);
     const afterRedraws = controller.getModel().physicalHolding && device.host.querySelector('#food-control-hold') === node && sent.length === 1;
@@ -1008,8 +1009,10 @@ export async function runProbe(document) {
     pointer(win, 'pointerup');
     await frames.frames(2);
     const edges = sent.map(request => request.command?.input).filter(input => input?.kind === 'HOLD').map(input => input.edge);
-    check('adapter: with Frontend\'s controller and createFoodHoldInput, a pointer down on Hold sends one DOWN, and the surface shows it on its way, not a hold the ship has not confirmed',
-      same(down, ['DOWN']) && holding === true && busy === 'true' && pressed === 'false', { down, holding, busy, pressed });
+    // Since food-0.2.1, as the hosted app (staging c2e6d415): Hold is pressed from the local press at once, and on its way;
+    // holding the crate stays the ship's to confirm.
+    check('adapter: with Frontend\'s controller and createFoodHoldInput, a pointer down on Hold sends one DOWN, and the surface shows it pressed at once and on its way, not a hold the ship has not confirmed',
+      same(down, ['DOWN']) && holding === true && busy === 'true' && pressed === 'true' && drawnPressed && !drawnHolding, { down, holding, busy, pressed, drawnPressed, drawnHolding });
     check('adapter: the hold survives forty redraws, on the same control, with nothing more sent', afterRedraws === true, { afterRedraws, sent: sent.length });
     check('adapter: another pointer coming up changes nothing, and the same pointer sends the UP', stillHeld === true && same(edges, ['DOWN', 'UP']) && controller.getModel().physicalHolding === false, { stillHeld, edges });
     food.dispose();

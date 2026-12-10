@@ -1,6 +1,7 @@
 // Components adapted from #231's pinned ui.mjs. Scope and public-portrait
 // adapters belong to the host; there is no prototype navigation or fixture art.
 import {iconSvg} from './food-icons.mjs';
+import {iconPaintedSvg} from '../../../../design/phone-ui/components/icon-paint.mjs';
 
 export function createFoodUi(document,{portrait:providedPortrait=null}={}) {
 const Node=document.defaultView.Node;
@@ -31,6 +32,13 @@ function h(tag, props, ...kids) {
 function ic(name, opts = {}) {
   const t = document.createElement('template');
   t.innerHTML = iconSvg(name, opts).trim();
+  return t.content.firstChild;
+}
+
+/** A painted icon element (the game's bar: ../icon-paint.mjs). Decorative, as an icon is. */
+function paintedIc(name, opts = {}) {
+  const t = document.createElement('template');
+  t.innerHTML = iconPaintedSvg(name, opts).trim();
   return t.content.firstChild;
 }
 
@@ -99,11 +107,17 @@ function topBar({ kind = 'turn', who = null, self = false, pair = null, icon = '
  * view: 'room' | 'board' (the first tab names the other view); open: 'actions' | 'card' | 'panels' | null;
  * hero: 'pass' | 'pass-off' | 'vote' | 'voted' | 'vote-off'; disabled: {actions, card, panels}; badges: {panels: n}.
  */
-function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, badges = {}, go = {} } = {}) {
+function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, badges = {}, go = {}, me = 'none' } = {}) {
+  // The game's bar: the Card tab draws this viewer's own portrait, the top bar's rounded-square tile; with no
+  // portrait, and on every other tab, the icon painted with no ground. An open tab glows amber, and the Card tab's
+  // portrait takes an amber ring, in place of the filled icon. Decorative, as an icon is: the tab names itself.
+  const tabIcon = (key, icon) => key === 'card' && me !== 'none'
+    ? h('i.tab-pt', { 'aria-hidden': 'true', style: { backgroundImage: me } })
+    : h('i.tab-pt', { 'aria-hidden': 'true', 'data-tile': true }, paintedIc(icon, { className: 'tab-tile', open: true, id: `food-tab-${key}` }));
   const tab = (key, icon, label, extra = {}) => h('button.tab', {
     type: 'button', 'data-tab': key, 'aria-expanded': ['actions', 'card', 'panels'].includes(key) ? String(open === key) : null,
     'aria-disabled': disabled[key] ? 'true' : null, 'data-go': go[key] ?? null, ...extra,
-  }, ic(icon, { filled: open === key }), h('span', label), badges[key] ? h('b.badge-dot', { 'aria-label': `${badges[key]} new` }, String(badges[key])) : null);
+  }, tabIcon(key, icon), h('span', label), badges[key] ? h('b.badge-dot', { 'aria-label': `${badges[key]} new` }, String(badges[key])) : null);
   const heroMode = hero.startsWith('vote') ? (hero === 'voted' ? 'voted' : 'vote') : 'pass';
   const heroOff = hero.endsWith('-off');
   const heroLabel = heroMode === 'pass' ? 'Pass' : heroMode === 'voted' ? 'Voted' : 'Vote';
@@ -111,9 +125,9 @@ function tabs({ view = 'room', open = null, hero = 'pass-off', disabled = {}, ba
     view === 'room' ? tab('switch', 'board', 'Board', { 'aria-label': 'Show the whole board' }) : tab('switch', 'room', 'Room', { 'aria-label': 'Show my room' }),
     tab('actions', 'actions', 'Actions'),
     h('div.tab.tab-hero', h('button.hero', { type: 'button', 'data-tab': 'hero', 'data-mode': heroMode, 'aria-disabled': heroOff ? 'true' : null, 'data-go': go.hero ?? null, 'aria-label': heroMode === 'pass' ? 'Pass your turn' : heroMode === 'voted' ? 'Ballot registered' : 'Open the ballot' },
-      ic(heroMode === 'pass' ? 'pass' : 'vote', { filled: true }), h('b', heroLabel)), h('span.hero-label', heroLabel)),
-    tab('card', 'card', 'Card'),
-    tab('panels', 'panels', 'Panels'));
+      paintedIc(heroMode === 'pass' ? 'pass' : 'vote', { className: 'ic-paint', id: 'food-tab-hero' }), h('b', heroLabel)), h('span.hero-label', heroLabel)),
+    tab('panels', 'panels', 'Panels'),
+    tab('card', 'card', 'Card'));
 }
 
 // ── Sheets ──────────────────────────────────────────────────────────────

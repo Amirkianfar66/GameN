@@ -241,6 +241,8 @@
 .planet-food[data-food-component][data-room3d] :is(.fs-panel) { position: relative; z-index: 1; gap: 6px; padding-top: 24px; background: linear-gradient(rgba(13, 17, 24, 0), rgba(13, 17, 24, 0) 40%, rgba(13, 17, 24, 0.7) 75%); justify-content: flex-end; pointer-events: none; }
 .planet-food[data-food-component][data-room3d] :is(.fs-panel) > * { pointer-events: auto; }
 .planet-food[data-food-component][data-room3d] :is(.fs-role) { display: none; }
+.planet-food[data-food-component] :is(.fs-slot-top) { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; }
+.planet-food[data-food-component]:not([data-room3d]) :is(.fs-slot-top) { display: none; }
 .planet-food[data-food-component][data-room3d] :is(.fs-hint) { flex: none; min-height: 0; padding: 6px 10px; align-items: center; font-size: 0.8125rem; white-space: nowrap; background: rgba(27, 34, 48, 0.88); }
 .planet-food[data-food-component][data-room3d] :is(.fs-hint) > span { overflow: hidden; text-overflow: ellipsis; }
 .planet-food[data-food-component][data-room3d] :is(.fs-dock) { margin-top: 0; gap: 6px; }
