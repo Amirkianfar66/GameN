@@ -16,7 +16,7 @@
 
 import * as THREE from 'three';
 import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, paperNote, rng, scratches, blobShadow } from '../room3d-kit/paint.mjs';
-import { createBuilder, roomShell } from '../room3d-kit/build.mjs';
+import { createBuilder, roomShell, cornerShade, lightPool } from '../room3d-kit/build.mjs';
 
 /** The plate's colours (the camera report's: navy, with the caption yellow for the lamp and the door's light) and its ink. */
 export const PRIVATE_PALETTE = palette({ deep: '#0D1733', shadow: '#1B2A57', mid: '#303F80', light: '#5763A9', pale: '#9C9CD9', accent: '#F7C52B', glow: '#F9E48C', ink: '#050817' });
@@ -59,6 +59,17 @@ function screenTexture(dark) {
     for (const [x, y] of [[8, 8], [w / k - 8, 8], [8, h / k - 8], [w / k - 8, h / k - 8]]) rivet(g, P, x * k, y * k, 3 * k);
   }, { wrap: false, mips: false });
 }
+/** The air unit's face on the ceiling, as the plate's: a box with its grille. */
+function unitTexture() {
+  return canvasTexture(200, 120, (g, w, h) => {
+    const rand = rng(41), k = w / 200;
+    g.fillStyle = mix(P.mid, P.light, 0.15); g.fillRect(0, 0, w, h);
+    scratches(g, P, w, h, rand, 20, k);
+    slats(g, P, 110 * k, 18 * k, 74 * k, h - 36 * k, k, 6);
+    g.strokeStyle = P.ink; g.lineWidth = 4 * k; g.strokeRect(2 * k, 2 * k, w - 4 * k, h - 4 * k);
+    for (const [x, y] of [[9, 9], [w / k - 9, 9], [9, h / k - 9], [w / k - 9, h / k - 9]]) rivet(g, P, x * k, y * k, 3 * k);
+  }, { wrap: false, mips: false });
+}
 function tableTopTexture() {
   return canvasTexture(256, 256, (g, w, h) => {
     const rand = rng(51), k = w / 256;
@@ -76,12 +87,13 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
   const ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.ink), side: THREE.BackSide });
   const std = o => new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.1, ...o });
   const T = {
-    wall: steelPanel(P, { w: 256, h: 290, seed: 21, rivets: 4 }), front: steelPanel(P, { w: 256, h: 290, seed: 23, rivets: 4, field: false }),
-    door: steelPanel(P, { w: 160, h: 360, seed: 25, rivets: 6 }), floor: deckPlates(P, { seed: 26, dark: 0.0 }), ceiling: ceilingPanels(P, { seed: 27 }),
-    prop: propSteel(P, { seed: 28, tone: 0.15 }), worn: wornSteel(29, 0.25), wornDark: wornSteel(30, 0.0), top: tableTopTexture(),
+    wall: steelPanel(P, { w: 256, h: 290, seed: 21, rivets: 4, wear: 1.1, split: 0.42 }), front: steelPanel(P, { w: 256, h: 290, seed: 23, rivets: 4, field: false, wear: 1 }),
+    door: steelPanel(P, { w: 160, h: 360, seed: 25, rivets: 6, wear: 1.1 }), floor: deckPlates(P, { seed: 26, dark: 0.0, wear: 1.3 }), ceiling: ceilingPanels(P, { seed: 27, wear: 0.9 }),
+    prop: propSteel(P, { seed: 28, tone: 0.15, wear: 0.8 }), worn: wornSteel(29, 0.25), wornDark: wornSteel(30, 0.0), top: tableTopTexture(),
     vent: ventTexture(), screen: screenTexture(false), screenDark: screenTexture(true), noteA: paperNote({ seed: 31 }), noteB: paperNote({ seed: 33, w: 90, h: 116 }),
-    halo: haloTexture(P.glow), shadow: blobShadow('#02040C'),
+    halo: haloTexture(P.glow), shadow: blobShadow('#02040C'), unit: unitTexture(),
   };
+  for (const t of [T.wall, T.front]) t.offset.set(0.27, 0);
   const M = {
     wall: std({ map: T.wall }), front: std({ map: T.front }), floor: std({ map: T.floor, roughness: 0.5 }), ceiling: std({ map: T.ceiling }),
     door: std({ map: T.door }), prop: std({ map: T.prop }), worn: std({ map: T.worn, roughness: 0.45, metalness: 0.25 }), wornDark: std({ map: T.wornDark, roughness: 0.45, metalness: 0.25 }),
@@ -95,6 +107,8 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
     halo: new THREE.MeshBasicMaterial({ map: T.halo, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
     shade: std({ map: T.worn, roughness: 0.45, metalness: 0.3, side: THREE.DoubleSide }),
     shadow: new THREE.MeshBasicMaterial({ map: T.shadow, transparent: true, depthWrite: false, toneMapped: false }),
+    cable: std({ color: new THREE.Color(mix(P.deep, P.ink, 0.4)), roughness: 0.7 }),
+    unit: std({ map: T.unit }),
   };
   const B = createBuilder(group, ink);
   roomShell(group, PRIVATE_SIZE, { floor: M.floor, ceiling: M.ceiling, wall: M.wall, front: M.front, tileWall: [1.13, 0.9], tileFloor: [1.13, 1.1] });
@@ -131,6 +145,21 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
   B.pipe([[W / 2 - 0.16, H - 0.18, 0.1], [W / 2 - 0.16, H - 0.18, zb - 0.2]], 0.09, M.pipe, { name: 'duct', flanges: true });
   B.pipe([[W / 2 - 0.36, H - 0.1, 0.1], [W / 2 - 0.36, H - 0.1, zb - 0.1]], 0.04, M.pipe, { name: 'right pipe run', flanges: false });
 
+  // ── The ceiling: the plate's pipes along its right, the air unit at its front left, cables hung across ──
+  for (const [x, y, r] of [[W / 2 - 0.62, H - 0.1, 0.075], [W / 2 - 0.86, H - 0.08, 0.05]]) {
+    B.pipe([[x, y, 0.05], [x, y, zb - 0.2]], r, M.pipe, { name: 'ceiling pipe', flanges: false });
+  }
+  for (let z = 0.7; z < zb - 0.3; z += 0.95) B.box([0.6, 0.05, 0.07], M.prop, { pos: [W / 2 - 0.68, H - 0.03, z], name: 'pipe strap', ink: 0.006 });
+  B.box([0.7, 0.36, 0.55], M.prop, { pos: [-W / 2 + 0.5, H - 0.26, 0.75], tile: [0.4, 0.4], name: 'air unit' });
+  B.plane(0.66, 0.4, M.unit, { pos: [-W / 2 + 0.5, H - 0.26, 0.75 + 0.278], name: 'air unit face', order: 1 });
+  B.pipe([[-W / 2 + 0.5, H - 0.08, 1.02], [-W / 2 + 0.5, H - 0.08, 2.2], [-W / 2 + 0.12, H - 0.08, 2.6]], 0.05, M.pipe, { name: 'air duct', bend: 0.2 });
+  for (const [a, b, sag] of [[[-1.0, H - 0.04, 1.5], [0.35, H - 0.04, 2.0], 0.14], [[0.35, H - 0.04, 2.0], [W / 2 - 0.9, H - 0.06, 2.6], 0.1], [[-1.25, H - 0.04, 3.2], [0.2, H - 0.04, 3.6], 0.16], [[0.2, H - 0.04, 3.6], [W / 2 - 0.9, H - 0.06, 3.3], 0.12]]) {
+    B.cable(a, b, sag, 0.011, M.cable, { name: 'cable' });
+  }
+  B.box([0.3, 0.14, 0.22], M.prop, { pos: [0.2, H - 0.07, 3.15], tile: [0.4, 0.4], name: 'ceiling box' });
+  // A conduit down the left wall's back corner, and a pipe along the left wall under the ceiling.
+  B.pipe([[-W / 2 + 0.06, H - 0.3, zb - 0.35], [-W / 2 + 0.06, 1.1, zb - 0.35], [-W / 2 + 0.06, 1.1, zb - 0.9]], 0.022, M.pipe, { name: 'left conduit' });
+
   // ── The left wall: the vent and two notes ──
   const xl = -W / 2;
   B.box([0.05, 0.5, 0.72], M.vent, { pos: [xl + 0.025, 1.8, 2.86], name: 'vent' });
@@ -166,18 +195,24 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
     floorShadow(cx, cz, 0.7, 0.55);
   }
 
-  // ── The light: the lamp's warm pool on the table and the floor, a cool navy fill ──
-  const hemi = new THREE.HemisphereLight(new THREE.Color('#C8CCFF'), new THREE.Color(P.deep), 1.5); hemi.name = 'hemi';
-  const spot = new THREE.SpotLight(new THREE.Color(P.glow), 13, 5.5, 0.95, 0.75, 1.2); spot.position.set(lx, ly, lz); spot.target.position.set(tx, top, tz); spot.name = 'lamp';
-  const bulb = new THREE.PointLight(new THREE.Color('#FFE7A8'), 1.4, 3.5, 1.4); bulb.position.set(lx, ly - 0.05, lz); bulb.name = 'lamp glow';
-  const fill = new THREE.PointLight(new THREE.Color('#9AA4FF'), 2.2, 6, 1.5); fill.position.set(0, 2.2, 0.8); fill.name = 'fill';
+  // ── The darkness in the corners; the lamp's warm pool on the table and the floor under it ──
+  const shade = cornerShade(group, PRIVATE_SIZE, { color: '#02040E', foot: 0.6, head: 0.75, side: 0.45, floor: 0.7, ceiling: 0.8, opacity: 0.9 });
+  const pools = [lightPool(group, [tx, 0.009, tz + 0.15], [2.6, 2.2], '#F6C66A', 0.28), lightPool(group, [tx, top + 0.004, tz], [1.1, 1.1], '#FFE0A0', 0.14)];
+
+  // ── The light: the lamp's warm pool, falling off to a dark navy room ──
+  const hemi = new THREE.HemisphereLight(new THREE.Color('#B8C0FF'), new THREE.Color(P.deep), 0.75); hemi.name = 'hemi';
+  const spot = new THREE.SpotLight(new THREE.Color(P.glow), 15, 6, 1.0, 0.8, 1.4); spot.position.set(lx, ly, lz); spot.target.position.set(tx, 0, tz); spot.name = 'lamp';
+  const bulb = new THREE.PointLight(new THREE.Color('#FFE7A8'), 1.6, 3.0, 1.8); bulb.position.set(lx, ly - 0.05, lz); bulb.name = 'lamp glow';
+  const fill = new THREE.PointLight(new THREE.Color('#8C98FF'), 1.2, 6, 1.6); fill.position.set(0, 2.0, 0.8); fill.name = 'fill';
   const door = new THREE.PointLight(new THREE.Color(P.glow), 0.6, 2.2, 1.6); door.position.set(0, 2.2, zb - 0.35); door.name = 'door light';
   group.add(hemi, spot, spot.target, bulb, fill, door);
 
   function setLighting(lighting) {
     const dark = lighting === 'dark';
-    hemi.intensity = dark ? 0.45 : 1.5; hemi.color.set(dark ? '#2A3A80' : '#C8CCFF');
+    hemi.intensity = dark ? 0.45 : 0.75; hemi.color.set(dark ? '#2A3A80' : '#B8C0FF');
     spot.visible = bulb.visible = fill.visible = !dark;
+    for (const pool of pools) pool.visible = !dark;
+    shade.material.opacity = dark ? 0.6 : 0.9;
     door.intensity = dark ? 0.35 : 0.6;
     M.light.color.set(dark ? '#3A3A50' : P.glow); lampHalo.visible = !dark;
     M.screen.map = dark ? T.screenDark : T.screen; M.screen.needsUpdate = true;

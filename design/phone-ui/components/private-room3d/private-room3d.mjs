@@ -1,8 +1,9 @@
 // The Private Room in 3D: Designer's runtime component (design/phone-ui/components/private-room3d).
 //
 // The private talk's room, painted as the Food room is, seen by one of the two talkers from their own chair at seated
-// eye height, across the round table to the other. The other talker is the game's own crew figure, seated as the
-// private talk seats them (board-v2-drawing/capsule-figures.mjs).
+// eye height, across the round table to the other. The other talker is the game's own crew figure, seated and facing
+// you at a three-quarter angle, hands on the table: the room people's seated pose drawn by their rig with the
+// character's own approved face (room3d-kit/seated.mjs; the Lead, 10 December 2026).
 //
 //   const room = await createPrivateRoom3d({ canvas, versions, reducedMotion, onLost });
 //   await room.update({ pair, self, lighting });     // pair: the two talkers { seat, character }, from the public talk
@@ -19,17 +20,25 @@
 // the view, its size or its light changes.
 
 import * as THREE from 'three';
-import { sittingPose } from '../../../../apps/game/hosted/board-v2-drawing/capsule-figures.mjs';
-import { outfitFor } from '../../../../apps/game/hosted/crew-runtime.mjs';
 import { createStage } from '../room3d-kit/stage.mjs';
-import { createFigure, eyeOf, seatOf } from '../room3d-kit/figures.mjs';
+import { createFigure } from '../room3d-kit/figures.mjs';
+import { seatedFacingSvg, SEATED_MEASURES } from '../room3d-kit/seated.mjs';
 import { vignette, disposeTree } from '../room3d-kit/paint.mjs';
-import { buildPrivateRoom, PRIVATE_PALETTE, PRIVATE_PLACES } from './room.mjs';
+import { buildPrivateRoom, PRIVATE_PALETTE, PRIVATE_PLACES, PRIVATE_TABLE } from './room.mjs';
 
-export const PRIVATE_ROOM3D_VERSION = 'private-room3d-0.1.0';
+export const PRIVATE_ROOM3D_VERSION = 'private-room3d-0.2.0';
 /** People are drawn larger than true scale, as in the Jail and the Food room. */
 export const PRIVATE_PEOPLE_SCALE = 1.15;
-const FOV = 70;
+/**
+ * The talker's view: its height in degrees; the camera behind their chair's middle and above its seat, aimed at the
+ * other's chest, so the table takes about the lower third and the other's head and shoulders sit in the upper middle.
+ */
+const VIEW = Object.freeze({ fov: 58, back: 0.5, eye: 1.36, aimAt: 1.02 });
+/**
+ * Where the other sits: drawn so their hands rest on the table's edge (their figure lowered to meet it, which sets the
+ * chairs' seat), and stood a little forward of their chair's middle, where the drawing's body is.
+ */
+const SIT = Object.freeze({ lower: PRIVATE_TABLE.top + 0.012 - SEATED_MEASURES.hands * PRIVATE_PEOPLE_SCALE, forward: 0.16 });
 const KEYS = Object.freeze(['pair', 'self', 'lighting']);
 const sameSeat = (a, b) => a !== null && a !== undefined && String(a) === String(b);
 const seatNumber = seat => (typeof seat === 'number' ? seat : Number(String(seat).match(/\d+$/)?.[0] ?? NaN));
@@ -53,10 +62,9 @@ export function checkPrivateView(view) {
 
 export async function createPrivateRoom3d({ canvas, versions, reducedMotion = false, onLost = () => {} } = {}) {
   const stage = createStage({ canvas, onLost });
-  const sit = sittingPose('sit');
-  const room = buildPrivateRoom({ seat: seatOf(sit, PRIVATE_PEOPLE_SCALE) - 0.02 });
+  const room = buildPrivateRoom({ seat: SEATED_MEASURES.seat * PRIVATE_PEOPLE_SCALE + SIT.lower });
   const scene = new THREE.Scene(); scene.add(room.group); scene.background = room.background;
-  const camera = new THREE.PerspectiveCamera(FOV, 0.5, 0.05, 20);
+  const camera = new THREE.PerspectiveCamera(VIEW.fov, 0.5, 0.05, 20);
   let view = checkPrivateView({}), mine = null, other = null, figure = null, figureKey = null, dirty = true, last = null, disposed = false;
 
   /**
@@ -64,10 +72,10 @@ export async function createPrivateRoom3d({ canvas, versions, reducedMotion = fa
    * table), looking down across it to the other. The plate's (x, z) is at (-x, z) in the scene (room.mjs).
    */
   function aim() {
-    const place = PRIVATE_PLACES[mine], [cx, cz] = place.at, f = place.facing;
-    const eye = eyeOf(sit, PRIVATE_PEOPLE_SCALE) + 0.1, x = cx - f * 0.36, down = (9 * Math.PI) / 180;
-    camera.position.set(-x, eye, cz);
-    camera.lookAt(-(x + f * 3), eye - Math.tan(down) * 3, cz);
+    const place = PRIVATE_PLACES[mine], [cx, cz] = place.at, f = place.facing, other = PRIVATE_PLACES[mine === 'P1' ? 'P2' : 'P1'];
+    const x = cx - f * VIEW.back;
+    camera.position.set(-x, VIEW.eye, cz);
+    camera.lookAt(-(other.at[0] - f * SIT.forward), VIEW.aimAt, other.at[1]);
   }
 
   async function update(next) {
@@ -80,11 +88,13 @@ export async function createPrivateRoom3d({ canvas, versions, reducedMotion = fa
     if (wanted !== figureKey) {
       figure?.group.removeFromParent(); figure?.dispose(); figure = null; figureKey = wanted;
       if (wanted) {
-        const place = PRIVATE_PLACES[other], made = await createFigure({ character: view.pair[other].character, poses: { sit }, outfit: outfitFor('Private Room'), versions,
-          scale: PRIVATE_PEOPLE_SCALE, mirror: place.mirror, tint: '#ECEEFF', prefix: `pr-${other}`, centre: sit.pelvis[0] });
+        const place = PRIVATE_PLACES[other], character = view.pair[other].character;
+        const made = await createFigure({ character, drawings: { seated: (w, h) => seatedFacingSvg(character, { prefix: `pr-${other}`, width: w, height: h }) },
+          scale: PRIVATE_PEOPLE_SCALE, mirror: place.mirror, tint: '#E6E8FF', prefix: `pr-${other}` });
         if (disposed || figureKey !== wanted) { made.dispose(); return; }
-        figure = made; figure.show('sit'); figure.shadow.visible = false;
-        figure.group.position.set(-place.at[0], 0, place.at[1]); scene.add(figure.group);
+        figure = made; figure.show('seated'); figure.shadow.visible = false;
+        // The other's figure turned toward this phone's camera, standing forward of their chair's middle (plate x, z).
+        figure.group.position.set(-(place.at[0] + place.facing * SIT.forward), SIT.lower, place.at[1]); scene.add(figure.group);
       }
     }
     dirty = true;
@@ -99,12 +109,15 @@ export async function createPrivateRoom3d({ canvas, versions, reducedMotion = fa
       dirty = false; last = size;
       if (!mine) { stage.clear(); return true; }
       aim();
+      camera.fov = VIEW.fov;
       figure?.face(camera);
       stage.draw(scene, camera, { width, height, dpr }, (ctx, W, H) => vignette(ctx, W, H, PRIVATE_PALETTE.deep, view.lighting === 'dark' ? 0.7 : 0.45));
       return true;
     },
     /** For tests and the page: this phone's chair, or null where nothing is drawn. */
     get place() { return mine; },
+    /** For tests and the page: the other talker, and where they are on the picture (top and foot, 0 to 1 down it). */
+    measure() { camera.updateMatrixWorld(); const span = figure?.span(camera); return span ? [{ key: figureKey, span }] : []; },
     setReducedMotion() { /* no motion of its own yet */ },
     dispose() {
       if (disposed) return;

@@ -12,27 +12,30 @@
 // that a view from the open front has the plate's left on the left (three.js's camera, looking along +z, has +x on its
 // left). A point of the plate's (x, z) is at (-x, z) in the scene.
 //
-// The places are the approved ones (the camera report's J1 to J4), each with its pose from the game's gestures. Each
-// phone sees the room from its own place at that pose's eye height; a phone with no place in the Jail sees it from the
-// open front, as the plate is drawn.
+// The places are the approved ones (the camera report's J1 to J4), each with its pose from the game's gestures, and a
+// fifth, J5, at the bench's free end (the Lead, 10 December 2026: no cot; the approved layout stays). Each phone sees
+// the room from its own place at that pose's eye height, aimed at where the others are; a phone with no place in the
+// Jail sees it from the open front, as the plate is drawn.
 
 import * as THREE from 'three';
 import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, hazardBands, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, rng, scratches } from '../room3d-kit/paint.mjs';
-import { createBuilder, roomShell } from '../room3d-kit/build.mjs';
+import { createBuilder, roomShell, cornerShade, lightPool } from '../room3d-kit/build.mjs';
 
 /** The Jail's approved tones (tokens 0.5.0, the camera report's colours) and its ink. */
 export const JAIL_PALETTE = palette({ deep: '#45100F', shadow: '#7E1B19', mid: '#BE2D26', light: '#E85C44', pale: '#F6A78F', ink: '#250605' });
 export const JAIL_SIZE = Object.freeze({ W: 5.4, D: 5.4, H: 3.1 });
 
 /**
- * The places: the camera report's J1 to J4, their floor points (x, z) and poses (the game's gestures), and where each
- * one's view looks (degrees in the floor's plane from +x toward the back wall), chosen to take in the door and the others.
+ * The places: the camera report's J1 to J4 and J5 at the bench's free end, their floor points (x, z) and poses (the
+ * game's gestures; J5 seated on the bench as J1 is), and where each one's view looks (degrees in the floor's plane from
+ * +x toward the back wall): at the others across the cell.
  */
 export const JAIL_PLACES = Object.freeze({
-  J1: Object.freeze({ at: Object.freeze([-2.28, 4.15]), pose: 'benchHunched', look: -4 }),
-  J2: Object.freeze({ at: Object.freeze([-1.42, 4.98]), pose: 'doorBack', look: -6 }),
-  J3: Object.freeze({ at: Object.freeze([2.38, 4.3]), pose: 'wallLean', look: 172 }),
-  J4: Object.freeze({ at: Object.freeze([1.75, 4.9]), pose: 'floorSit', look: 180 }),
+  J1: Object.freeze({ at: Object.freeze([-2.28, 4.15]), pose: 'benchHunched', look: 0 }),
+  J2: Object.freeze({ at: Object.freeze([-1.42, 4.98]), pose: 'doorBack', look: -3 }),
+  J3: Object.freeze({ at: Object.freeze([2.38, 4.3]), pose: 'wallLean', look: 181 }),
+  J4: Object.freeze({ at: Object.freeze([1.75, 4.9]), pose: 'floorSit', look: 184 }),
+  J5: Object.freeze({ at: Object.freeze([-2.28, 3.5]), pose: 'benchHunched', look: 10 }),
 });
 /** The view from the room's open front, as the plate is drawn: 1.6 m up, straight in, 5 degrees down, 70 across. */
 export const JAIL_SET_VIEW = Object.freeze({ at: Object.freeze([0, 0]), eye: 1.6, look: 90, down: 5, across: 70 });
@@ -108,14 +111,14 @@ export function buildJail() {
   const ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.ink), side: THREE.BackSide });
   const std = o => new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0.08, ...o });
   const T = {
-    wall: steelPanel(P, { w: 256, h: 244, seed: 3, rivets: 4 }), front: steelPanel(P, { w: 256, h: 244, seed: 5, rivets: 4, field: false }),
-    door: steelPanel(P, { w: 200, h: 300, seed: 7, rivets: 5 }), floor: deckPlates(P, { seed: 8, dark: 0.12 }), ceiling: ceilingPanels(P, { seed: 9 }),
-    prop: propSteel(P, { seed: 10, tone: 0.3 }), propDark: propSteel(P, { seed: 12, tone: -0.2 }), bands: hazardBands(P, { seed: 14 }),
+    wall: steelPanel(P, { w: 256, h: 244, seed: 3, rivets: 4, wear: 1.1, split: 0.36 }), front: steelPanel(P, { w: 256, h: 244, seed: 5, rivets: 4, field: false, wear: 1 }),
+    door: steelPanel(P, { w: 200, h: 300, seed: 7, rivets: 5, wear: 1.2 }), floor: deckPlates(P, { seed: 8, dark: 0.42, wear: 0.9 }), ceiling: ceilingPanels(P, { seed: 9, wear: 0.9 }),
+    prop: propSteel(P, { seed: 10, tone: 0.3, wear: 0.8 }), propDark: propSteel(P, { seed: 12, tone: -0.2, wear: 0.8 }), bands: hazardBands(P, { seed: 14 }),
     vent: ventTexture(), tally: tallyTexture(), hatch: hatchTexture(), keypad: keypadTexture(false), keypadDark: keypadTexture(true),
     panelOn: lightPanelTexture(true), panelOff: lightPanelTexture(false), halo: haloTexture('#FFD7B0'), red: haloTexture('#FF3A28'),
   };
   const M = {
-    wall: std({ map: T.wall }), front: std({ map: T.front }), floor: std({ map: T.floor, roughness: 0.5 }), ceiling: std({ map: T.ceiling }),
+    wall: std({ map: T.wall }), front: std({ map: T.front }), floor: std({ map: T.floor, roughness: 0.78 }), ceiling: std({ map: T.ceiling }),
     door: std({ map: T.door }), prop: std({ map: T.prop }), propDark: std({ map: T.propDark }),
     pipe: std({ color: new THREE.Color(mix(P.mid, P.light, 0.15)), roughness: 0.42, metalness: 0.2 }),
     pit: new THREE.MeshBasicMaterial({ color: new THREE.Color('#1A0504') }),
@@ -128,8 +131,10 @@ export function buildJail() {
     signal: new THREE.MeshBasicMaterial({ color: new THREE.Color('#FF5040'), toneMapped: false }),
     redGlow: new THREE.MeshBasicMaterial({ map: T.red, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
     basin: std({ color: new THREE.Color(mix(P.mid, P.pale, 0.2)), roughness: 0.35, metalness: 0.15 }),
+    cable: std({ color: new THREE.Color(mix(P.deep, P.ink, 0.3)), roughness: 0.7 }),
   };
   T.ceiling.offset.set(0.5, 0); // the ceiling's seams off the room's centre line, under the light
+  for (const t of [T.wall, T.front]) t.offset.set(0.31, 0); // the walls' seams off the corners
   const B = createBuilder(group, ink);
   roomShell(group, JAIL_SIZE, { floor: M.floor, ceiling: M.ceiling, wall: M.wall, front: M.front, tileWall: [1.08, 1.03] });
 
@@ -196,24 +201,49 @@ export function buildJail() {
   for (const [y, z, w, h] of [[2.2, 3.4, 0.7, 0.5], [1.1, 1.9, 0.5, 0.6]]) B.box([0.03, h, w], M.prop, { pos: [xr - 0.015, y, z], tile: [0.4, 0.4], name: 'patch' });
   B.box([1.0, 0.6, 0.06], M.vent, { pos: [-1.4, 2.35, 0.03], name: 'front vent' });
 
+  // ── The ceiling's pipes, conduits and cables, as the plate runs them ──
+  // Two pipes along the left of the ceiling, front to back, strapped; a pipe down the right of it into the corner.
+  B.pipe([[-2.24, H - 0.12, 0.05], [-2.24, H - 0.12, zb - 0.3], [-2.24, 2.6, zb - 0.3]], 0.07, M.pipe, { name: 'ceiling pipe left', bend: 0.2 });
+  B.pipe([[-1.98, H - 0.09, 0.05], [-1.98, H - 0.09, zb - 0.5]], 0.045, M.pipe, { name: 'ceiling pipe left 2' });
+  for (let z = 0.6; z < zb - 0.4; z += 0.9) B.box([0.48, 0.05, 0.07], M.propDark, { pos: [-2.12, H - 0.04, z], name: 'pipe strap', ink: 0.006 });
+  B.pipe([[2.3, H - 0.11, 0.05], [2.3, H - 0.11, 2.9], [1.55, H - 0.11, 3.9], [1.55, H - 0.11, zb - 0.25], [1.55, 2.62, zb - 0.25]], 0.06, M.pipe, { name: 'ceiling pipe right', bend: 0.25 });
+  for (const z of [0.9, 1.9, 2.7]) B.box([0.07, 0.05, 0.3], M.propDark, { pos: [2.3, H - 0.04, z], rot: [0, Math.PI / 2, 0], name: 'pipe strap', ink: 0.006 });
+  // A junction box on the ceiling at the back right, its conduits down into the back wall.
+  B.box([0.46, 0.22, 0.34], M.prop, { pos: [0.95, H - 0.12, zb - 0.55], tile: [0.4, 0.4], name: 'ceiling junction box' });
+  B.pipe([[0.86, H - 0.22, zb - 0.55], [0.86, H - 0.36, zb - 0.55], [0.86, H - 0.36, zb - 0.08], [0.86, 2.3, zb - 0.08]], 0.022, M.pipe, { name: 'conduit 1' });
+  B.pipe([[1.04, H - 0.22, zb - 0.55], [1.04, H - 0.3, zb - 0.55], [1.04, H - 0.3, zb - 0.08], [1.04, 2.3, zb - 0.08]], 0.022, M.pipe, { name: 'conduit 2' });
+  // Cables hung in loops across the back of the ceiling, from the left pipes to the box.
+  for (const [a, b, sag] of [[[-2.0, H - 0.05, zb - 0.7], [-0.4, H - 0.05, zb - 0.45], 0.16], [[-0.4, H - 0.05, zb - 0.45], [0.75, H - 0.08, zb - 0.55], 0.12], [[-2.0, H - 0.05, zb - 0.95], [-0.8, H - 0.05, zb - 1.2], 0.2], [[-0.8, H - 0.05, zb - 1.2], [0.72, H - 0.1, zb - 0.62], 0.18]]) {
+    B.cable(a, b, sag, 0.012, M.cable, { name: 'cable' });
+  }
+  for (const x of [-0.4, -0.8]) B.box([0.06, 0.06, 0.06], M.propDark, { pos: [x, H - 0.03, x === -0.4 ? zb - 0.45 : zb - 1.2], name: 'cable hook', ink: 0.004 });
+  // A conduit down the back wall's right of the door, to the keypad.
+  B.pipe([[1.32, H - 0.14, zb - 0.07], [1.32, 1.85, zb - 0.07], [1.5, 1.66, zb - 0.07]], 0.02, M.pipe, { name: 'keypad conduit' });
+
   // ── The ceiling: the light panel, its halo; the floor's drain ──
   const panel = B.box([1.16, 0.05, 0.52], M.panel, { pos: [0, H - 0.03, 2.4], name: 'light panel', ink: 0.012 });
   B.box([0.36, 0.02, 0.24], M.pit, { pos: [0.32, 0.005, 2.7], name: 'drain', ink: 0.01 });
   for (let i = 0; i < 6; i += 1) B.box([0.32, 0.025, 0.012], M.prop, { pos: [0.32, 0.012, 2.6 + i * 0.04], name: 'drain bar', ink: 0 });
 
-  // ── The light ──
-  const hemi = new THREE.HemisphereLight(new THREE.Color('#FFDCCF'), new THREE.Color(P.shadow), 1.7); hemi.name = 'hemi';
-  const main = new THREE.PointLight(new THREE.Color('#FFE9D6'), 12, 11, 1.2); main.position.set(0, H - 0.5, 3.0); main.name = 'panel light';
-  const fill = new THREE.PointLight(new THREE.Color('#FFD2BC'), 3.2, 8, 1.3); fill.position.set(0, 2.4, 1.0); fill.name = 'fill';
-  const lamp = new THREE.PointLight(new THREE.Color('#FFCFA0'), 1.6, 3.2, 1.5); lamp.position.set(0, 2.7, zb - 0.4); lamp.name = 'caged lamp light';
+  // ── The darkness in the corners, and the panel's pool of light on the floor ──
+  const shade = cornerShade(group, JAIL_SIZE, { color: '#1A0302', foot: 0.75, head: 0.9, side: 0.6, floor: 0.9, ceiling: 1.0, opacity: 0.85 });
+  const pool = lightPool(group, [0, 0.008, 2.7], [3.6, 3.4], '#FFB59A', 0.22);
+
+  // ── The light: the panel's light falling off from it, a dim warm fill, the caged lamp over the door ──
+  const hemi = new THREE.HemisphereLight(new THREE.Color('#FFD2C4'), new THREE.Color(P.deep), 0.55); hemi.name = 'hemi';
+  const spot = new THREE.SpotLight(new THREE.Color('#FFE6D2'), 55, 9, 1.15, 0.85, 1.5); spot.position.set(0, H - 0.08, 2.4); spot.target.position.set(0, 0, 2.8); spot.name = 'panel light';
+  const glow = new THREE.PointLight(new THREE.Color('#FFE0C8'), 3.5, 3.2, 2); glow.position.set(0, H - 0.35, 2.4); glow.name = 'panel glow';
+  const fill = new THREE.PointLight(new THREE.Color('#FFC6B0'), 1.6, 7, 1.6); fill.position.set(0, 1.9, 0.9); fill.name = 'fill';
+  const lamp = new THREE.PointLight(new THREE.Color('#FFCFA0'), 1.8, 3.2, 1.8); lamp.position.set(0, 2.7, zb - 0.4); lamp.name = 'caged lamp light';
   const redLight = new THREE.PointLight(new THREE.Color('#FF3A28'), 0, 3.2, 1.6); redLight.position.set(1.58, 1.5, zb - 0.4); redLight.name = 'signal light';
-  group.add(hemi, main, fill, lamp, redLight);
+  group.add(hemi, spot, spot.target, glow, fill, lamp, redLight);
 
   /** The lit room, or the Blackout: the lamps out, a faint deep red, the keypad and the door's signal glowing. */
   function setLighting(lighting) {
     const dark = lighting === 'dark';
-    hemi.intensity = dark ? 0.16 : 1.7; hemi.color.set(dark ? '#8A2A20' : '#FFDCCF');
-    main.visible = fill.visible = lamp.visible = !dark;
+    hemi.intensity = dark ? 0.16 : 0.55; hemi.color.set(dark ? '#8A2A20' : '#FFD2C4');
+    spot.visible = glow.visible = fill.visible = lamp.visible = pool.visible = !dark;
+    shade.material.opacity = dark ? 0.6 : 0.85;
     redLight.intensity = dark ? 0.9 : 0;
     M.panel.map = dark ? T.panelOff : T.panelOn; M.panel.needsUpdate = true;
     M.lamp.color.set(dark ? '#3A1410' : '#FFE4B8'); lampHalo.visible = !dark;

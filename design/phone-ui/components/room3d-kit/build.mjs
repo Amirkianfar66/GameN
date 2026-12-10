@@ -3,7 +3,7 @@
 // open front (0) to its back wall.
 
 import * as THREE from 'three';
-import { boxUV, inkShell } from './paint.mjs';
+import { boxUV, inkShell, shadeTexture, haloTexture } from './paint.mjs';
 
 export function createBuilder(group, inkMaterial) {
   const parts = [];
@@ -57,8 +57,70 @@ export function createBuilder(group, inkMaterial) {
       }
       return mesh;
     },
+    /** A cable hung between two points (metres), sagging `sag` at its middle; its ink round it. */
+    cable(a, b, sag, r, material, { ink = 0.006, name = 'cable' } = {}) {
+      const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), mid = A.clone().lerp(Bv, 0.5); mid.y -= sag * 2;
+      const curve = new THREE.QuadraticBezierCurve3(A, mid, Bv);
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, r, 6, false), material);
+      place(mesh, { name, ink: 0 });
+      if (ink) { const shell = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, r + ink, 6, false), inkMaterial); shell.name = `${name} ink`; group.add(shell); }
+      return mesh;
+    },
     parts,
   };
+}
+
+/**
+ * The darkness gathered where a room's surfaces meet, as the plates paint it: on every wall a band at its foot, a band
+ * under the ceiling and one down each corner; on the floor and the ceiling a band along every wall. Each band is the
+ * shade colour at the corner fading to nothing; the sizes are the bands' widths in metres.
+ */
+export function cornerShade(group, { W, D, H }, { color, foot = 0.6, head = 0.7, side = 0.45, floor = 0.55, ceiling = 0.6, opacity = 1 } = {}) {
+  const texture = shadeTexture(color);
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, opacity, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  // A band of w x h whose dark edge is its top, bottom, left or right (the texture's dark end is v = 1).
+  const band = (w, h, dark) => {
+    const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i += 1) {
+      const u = uv.getX(i), v = uv.getY(i);
+      uv.setY(i, dark === 'top' ? v : dark === 'bottom' ? 1 - v : dark === 'left' ? 1 - u : u);
+    }
+    const mesh = new THREE.Mesh(geo, material); mesh.renderOrder = 1; mesh.name = 'corner shade'; return mesh;
+  };
+  const holder = new THREE.Group(); holder.name = 'corner shade'; group.add(holder);
+  // The walls: each in its own frame (x across it, y up, z out of it into the room).
+  const walls = [
+    { w: W, pos: [0, 0, D], rot: Math.PI }, { w: W, pos: [0, 0, 0], rot: 0 },
+    { w: D, pos: [-W / 2, 0, D / 2], rot: Math.PI / 2 }, { w: D, pos: [W / 2, 0, D / 2], rot: -Math.PI / 2 },
+  ];
+  for (const { w, pos, rot } of walls) {
+    const frame = new THREE.Group(); frame.position.set(...pos); frame.rotation.y = rot; holder.add(frame);
+    const at = (m, x, y) => { m.position.set(x, y, 0.006); frame.add(m); };
+    at(band(w, foot, 'bottom'), 0, foot / 2);
+    at(band(w, head, 'top'), 0, H - head / 2);
+    at(band(side, H, 'left'), -w / 2 + side / 2, H / 2);
+    at(band(side, H, 'right'), w / 2 - side / 2, H / 2);
+  }
+  // The floor and the ceiling: a band along each wall, dark at the wall.
+  for (const [y, width, flip] of [[0.006, floor, 1], [H - 0.006, ceiling, -1]]) {
+    const lay = (m, x, z, along) => { m.position.set(x, y, z); m.rotation.set(-flip * Math.PI / 2, 0, along); holder.add(m); };
+    // With the band lying down, its top edge points along -z (floor) or +z (ceiling) before it is turned about y.
+    lay(band(W, width, flip > 0 ? 'top' : 'bottom'), 0, width / 2, 0);
+    lay(band(W, width, flip > 0 ? 'bottom' : 'top'), 0, D - width / 2, 0);
+    // Turned a quarter about y, the top edge points along -x, on the floor and the ceiling alike.
+    lay(band(D, width, 'top'), -W / 2 + width / 2, D / 2, Math.PI / 2);
+    lay(band(D, width, 'bottom'), W / 2 - width / 2, D / 2, Math.PI / 2);
+  }
+  return { holder, texture, material };
+}
+
+/** A pool of a lamp's light painted on the floor (or a table): soft, added to what is under it. */
+export function lightPool(group, [x, y, z], [w, d], color, opacity = 0.4) {
+  const texture = haloTexture(color);
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), material);
+  mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, y, z); mesh.renderOrder = 2; mesh.name = 'light pool'; group.add(mesh);
+  return mesh;
 }
 
 /** A room's shell: floor, ceiling and four walls facing in, each with its own material and texture repeat in metres. */

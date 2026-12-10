@@ -65,11 +65,14 @@ function pack(items) {
  * the vertical only); `mirror` draws it mirrored; `centre` stands it on that point across (figure units) in place of
  * the feet's.
  */
-export async function createFigure({ character, poses, outfit, versions, scale = 1, mirror = false, tint = '#FFFFFF', prefix = 'r3', centre = null }) {
+export async function createFigure({ character, poses = {}, drawings = null, outfit, versions, scale = 1, mirror = false, tint = '#FFFFFF', prefix = 'r3', centre = null }) {
   const [bx, by, bw, bh] = FIGURE.box, px = Math.round(bw * PX_PER_UNIT), py = Math.round(bh * PX_PER_UNIT);
   const items = [];
-  for (const [key, sk] of Object.entries(poses)) {
-    const svg = crewFigureSvg(character, sk, { versions, outfit, prefix: `${prefix}-${key}`.replace(/[^a-z0-9-]/gi, '') });
+  // A pose is a skeleton of the game's (drawn by crewFigureSvg), or a drawing already made in the figures' frame
+  // (`drawings`: key → (width, height) → SVG, as seated.mjs makes the partner across the table).
+  const sources = drawings ? Object.entries(drawings) : Object.entries(poses);
+  for (const [key, source] of sources) {
+    const svg = drawings ? source(px, py) : crewFigureSvg(character, source, { versions, outfit, prefix: `${prefix}-${key}`.replace(/[^a-z0-9-]/gi, '') });
     if (!svg) throw new Error(`No figure for ${character}`);
     const canvas = await rasterize(svg, px, py), box = drawnBox(canvas);
     if (!box) throw new Error(`Nothing drawn for ${character} ${key}`);
@@ -105,6 +108,21 @@ export async function createFigure({ character, poses, outfit, versions, scale =
   return {
     group, shadow, frames: [...frames.keys()], bytes: atlas.bytes,
     show(key) { if (showing === key) return; for (const [k, m] of frames) m.visible = k === key; showing = key; },
+    /** Where the drawing shown now is on a camera's picture: its top and bottom, 0 at the top and 1 at the foot; null when out of view. */
+    span(camera) {
+      const mesh = showing ? frames.get(showing) : null;
+      if (!mesh) return null;
+      mesh.geometry.computeBoundingBox(); mesh.updateWorldMatrix(true, false);
+      const b = mesh.geometry.boundingBox, xs = [], ys = [];
+      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) {
+        const p = new THREE.Vector3(x, y, 0).applyMatrix4(mesh.matrixWorld).project(camera);
+        if (p.z > 1) return null; // behind the camera
+        xs.push(p.x); ys.push(p.y);
+      }
+      // Off the picture altogether: not in this view.
+      if (Math.max(...xs) < -1 || Math.min(...xs) > 1 || Math.max(...ys) < -1 || Math.min(...ys) > 1) return null;
+      return [(1 - Math.max(...ys)) / 2, (1 - Math.min(...ys)) / 2];
+    },
     face(camera) {
       const p = group.getWorldPosition(new THREE.Vector3());
       turn.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);

@@ -26,11 +26,15 @@ import { createFigure, eyeOf } from '../room3d-kit/figures.mjs';
 import { vignette, disposeTree } from '../room3d-kit/paint.mjs';
 import { buildJail, JAIL_PALETTE, JAIL_PLACES, JAIL_SET_VIEW, JAIL_SIZE } from './room.mjs';
 
-export const JAIL_ROOM3D_VERSION = 'jail-room3d-0.1.0';
-/** People are drawn larger than true scale, so that they read on a phone (the owner's "Larger" for the Food room). */
-export const JAIL_PEOPLE_SCALE = 1.15;
-/** The view's height across, in degrees, from a place; the open front's view keeps the plate's 70 degrees across. */
-const FOV = 72;
+export const JAIL_ROOM3D_VERSION = 'jail-room3d-0.2.0';
+/** People are drawn larger than true scale, so that they read on a phone (the Lead, 10 December: up to 1.5). */
+export const JAIL_PEOPLE_SCALE = 1.3;
+/**
+ * A place's view: its height in degrees (narrower than the open front's, so the people across the cell fill more of
+ * it), how far behind the head the camera stands, and the height it is aimed at where the others are (the middle of a
+ * standing person, so there is less bare floor and ceiling). The open front's view keeps the plate's 70 degrees across.
+ */
+const PLACE_VIEW = Object.freeze({ fov: 58, back: 0.35, aimAt: 1.1, aimDistance: 4 });
 const KEYS = Object.freeze(['people', 'self', 'lighting']);
 const PERSON_KEYS = Object.freeze(['seat', 'character', 'slot', 'health']);
 
@@ -53,7 +57,7 @@ export async function createJailRoom3d({ canvas, versions, reducedMotion = false
   const stage = createStage({ canvas, onLost });
   const scene = new THREE.Scene(), jail = buildJail();
   scene.add(jail.group); scene.background = jail.background;
-  const camera = new THREE.PerspectiveCamera(FOV, 0.5, 0.05, 30);
+  const camera = new THREE.PerspectiveCamera(PLACE_VIEW.fov, 0.5, 0.05, 30);
   const figures = new Map();            // character/pose → a figure, kept while its person is there
   let shown = [];                       // the figures in the room now
   let view = checkJailView({}), placeKey = null, dirty = true, last = null, disposed = false;
@@ -64,20 +68,25 @@ export async function createJailRoom3d({ canvas, versions, reducedMotion = false
     const place = self && JAIL_PLACES[self.slot] ? JAIL_PLACES[self.slot] : null;
     placeKey = place ? self.slot : 'set';
     const at = place ? place.at : JAIL_SET_VIEW.at, look = toRad(place ? place.look : JAIL_SET_VIEW.look);
-    const eye = place ? eyeOf(skeletonOf(place.pose), JAIL_PEOPLE_SCALE) : JAIL_SET_VIEW.eye;
-    const dir = [Math.cos(look), Math.sin(look)], back = place ? 0.3 : 0;
+    // A place's eye is its pose's at true size: the people round it are drawn larger, and seen a little from below.
+    const eye = place ? eyeOf(skeletonOf(place.pose)) + 0.05 : JAIL_SET_VIEW.eye;
+    const dir = [Math.cos(look), Math.sin(look)], back = place ? PLACE_VIEW.back : 0;
     const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-    const x = clamp(at[0] - dir[0] * back, -JAIL_SIZE.W / 2 + 0.12, JAIL_SIZE.W / 2 - 0.12), z = clamp(at[1] - dir[1] * back, 0.05, JAIL_SIZE.D - 0.12);
-    const down = toRad(place ? 6 : JAIL_SET_VIEW.down);
+    // Kept off the walls, and well off the back wall, so that a place by it does not see the wall edge-on.
+    const x = clamp(at[0] - dir[0] * back, -JAIL_SIZE.W / 2 + 0.12, JAIL_SIZE.W / 2 - 0.12), z = clamp(at[1] - dir[1] * back, 0.05, JAIL_SIZE.D - (place ? 0.8 : 0.12));
+    const ahead = place ? PLACE_VIEW.aimDistance : 4, aimY = place ? PLACE_VIEW.aimAt : eye - Math.tan(toRad(JAIL_SET_VIEW.down)) * 4;
     // The plate's (x, z) is at (-x, z) in the scene (room.mjs).
     camera.position.set(-x, eye, z);
-    camera.lookAt(-(x + dir[0] * 4), eye - Math.tan(down) * 4, z + dir[1] * 4);
+    camera.lookAt(-(x + dir[0] * ahead), aimY, z + dir[1] * ahead);
     return place;
   }
   /** The figure of a character in a pose, drawn once and kept. */
   async function figureOf(character, gesture) {
     const key = `${character}/${gesture}`;
-    if (!figures.has(key)) figures.set(key, createFigure({ character, poses: { [gesture]: skeletonOf(gesture) }, outfit: outfitFor('Jail'), versions, scale: JAIL_PEOPLE_SCALE, tint: '#FFE9E2', prefix: `jl-${character}` }).then(f => { f.show(gesture); return f; }));
+    if (!figures.has(key)) {
+      const promise = createFigure({ character, poses: { [gesture]: skeletonOf(gesture) }, outfit: outfitFor('Jail'), versions, scale: JAIL_PEOPLE_SCALE, tint: '#FFE4DC', prefix: `jl-${character}` }).then(f => { f.show(gesture); promise.done = f; return f; });
+      figures.set(key, promise);
+    }
     return figures.get(key);
   }
 
@@ -114,7 +123,7 @@ export async function createJailRoom3d({ canvas, versions, reducedMotion = false
       const size = `${width}x${height}@${dpr}`;
       if (!dirty && size === last) return false;
       const place = aim();
-      camera.fov = place ? FOV : (2 * Math.atan(Math.tan(toRad(JAIL_SET_VIEW.across / 2)) / (width / height)) * 180) / Math.PI;
+      camera.fov = place ? PLACE_VIEW.fov : (2 * Math.atan(Math.tan(toRad(JAIL_SET_VIEW.across / 2)) / (width / height)) * 180) / Math.PI;
       // Each person's drawing turns to face this phone's camera (about the vertical only).
       for (const f of shown) f.face(camera);
       stage.draw(scene, camera, { width, height, dpr }, (ctx, W, H) => vignette(ctx, W, H, JAIL_PALETTE.deep, view.lighting === 'dark' ? 0.7 : 0.45));
@@ -123,6 +132,11 @@ export async function createJailRoom3d({ canvas, versions, reducedMotion = false
     },
     /** For tests and the page: the place this phone sees from ('set' for the open front). */
     get place() { return placeKey; },
+    /** For tests and the page: each person drawn, and where they are on the picture (top and foot, 0 to 1 down it). */
+    measure() {
+      camera.updateMatrixWorld();
+      return [...figures.entries()].filter(([, p]) => p.done && p.done.group.parent).map(([key, p]) => ({ key, span: p.done.span(camera) })).filter(m => m.span);
+    },
     setReducedMotion() { /* the Jail has no motion of its own yet: nothing to reduce */ },
     dispose() {
       if (disposed) return;
