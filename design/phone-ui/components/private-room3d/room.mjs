@@ -1,0 +1,189 @@
+// The Private Room in 3D: the room the owner approved on 2 December 2026 (design/room-views/fixed-rooms/private-room/
+// FP-2c.png, and its camera report data/camera-report-fp.json), built in code and painted as the Food room is. The plate
+// is the reference for the layout, the props and the colours only: no picture of it is used.
+//
+// The room: 3.4 m across, 4.4 m deep and 2.7 m high, navy painted steel (the plate's colours), the lamp and the door's
+// light in the caption yellow. On the back wall the double door with its two narrow windows and the light over it, and
+// a rail each side; the pendant lamp over the round table; the two chairs facing each other across it; on the left wall
+// the vent and two paper notes; on the right wall the dark screen, a note and a box; pipes and junction boxes. x runs
+// across the room, y up, z from the open front (0) to the back wall.
+//
+// The room is built in the plate's own coordinates and its group mirrors x, as the Jail's: a point of the plate's (x, z)
+// is at (-x, z) in the scene.
+//
+// The places are the approved chairs (the camera report's P1, the left chair, for the lower player number, and P2). Each
+// talker's phone sees the room from their own chair at seated eye height, across the table to the other.
+
+import * as THREE from 'three';
+import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, paperNote, rng, scratches, blobShadow } from '../room3d-kit/paint.mjs';
+import { createBuilder, roomShell } from '../room3d-kit/build.mjs';
+
+/** The plate's colours (the camera report's: navy, with the caption yellow for the lamp and the door's light) and its ink. */
+export const PRIVATE_PALETTE = palette({ deep: '#0D1733', shadow: '#1B2A57', mid: '#303F80', light: '#5763A9', pale: '#9C9CD9', accent: '#F7C52B', glow: '#F9E48C', ink: '#050817' });
+export const PRIVATE_SIZE = Object.freeze({ W: 3.4, D: 4.4, H: 2.7 });
+/** The chairs: P1 the left, facing right (the lower player number), P2 the right, facing left; the table between. */
+export const PRIVATE_PLACES = Object.freeze({
+  P1: Object.freeze({ at: Object.freeze([-0.75, 2.5]), facing: 1, mirror: true }),
+  P2: Object.freeze({ at: Object.freeze([0.75, 2.5]), facing: -1, mirror: false }),
+});
+export const PRIVATE_TABLE = Object.freeze({ at: Object.freeze([0, 2.5]), radius: 0.48, top: 0.74 });
+export const PRIVATE_LAMP = Object.freeze([0, 2.19, 3.0]);
+
+const P = PRIVATE_PALETTE, { W, D, H } = PRIVATE_SIZE;
+/** The worn steel of the chairs and the table: the navy, its edges worn to the caption yellow. */
+const wornSteel = (seed, tone) => canvasTexture(192, 192, (g, w, h) => {
+  const rand = rng(seed), k = w / 192;
+  const grd = g.createLinearGradient(0, 0, w, h); grd.addColorStop(0, mix(P.light, P.pale, tone)); grd.addColorStop(1, mix(P.mid, P.light, 0.4));
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  scratches(g, P, w, h, rand, 40, k, P.pale);
+  scratches(g, P, w, h, rand, 30, k, '#C9A042');
+  for (let i = 0; i < 9; i += 1) { g.fillStyle = rgba('#B8913A', 0.25 + rand() * 0.25); g.beginPath(); g.ellipse(rand() * w, rand() * h, (4 + rand() * 12) * k, (2 + rand() * 5) * k, rand() * 3, 0, Math.PI * 2); g.fill(); }
+});
+
+function ventTexture() {
+  return canvasTexture(180, 120, (g, w, h) => {
+    const k = w / 180;
+    g.fillStyle = P.shadow; rrect(g, 0, 0, w, h, 6 * k); g.fill();
+    slats(g, P, 12 * k, 12 * k, w - 24 * k, h - 24 * k, k, 8);
+    g.strokeStyle = P.ink; g.lineWidth = 4 * k; rrect(g, 2 * k, 2 * k, w - 4 * k, h - 4 * k, 6 * k); g.stroke();
+  }, { wrap: false, mips: false });
+}
+function screenTexture(dark) {
+  return canvasTexture(192, 180, (g, w, h) => {
+    const k = w / 192;
+    g.fillStyle = mix(P.mid, P.light, 0.2); g.fillRect(0, 0, w, h);
+    g.strokeStyle = P.ink; g.lineWidth = 5 * k; g.strokeRect(2.5 * k, 2.5 * k, w - 5 * k, h - 5 * k);
+    const sg = g.createLinearGradient(0, 0, w, h); sg.addColorStop(0, '#050811'); sg.addColorStop(1, dark ? '#03050B' : '#0B1226');
+    g.fillStyle = sg; g.fillRect(14 * k, 14 * k, w - 28 * k, h - 28 * k);
+    if (!dark) { g.fillStyle = 'rgba(160,170,230,0.08)'; g.beginPath(); g.moveTo(20 * k, 20 * k); g.lineTo(80 * k, 20 * k); g.lineTo(30 * k, h - 20 * k); g.lineTo(20 * k, h - 20 * k); g.closePath(); g.fill(); }
+    for (const [x, y] of [[8, 8], [w / k - 8, 8], [8, h / k - 8], [w / k - 8, h / k - 8]]) rivet(g, P, x * k, y * k, 3 * k);
+  }, { wrap: false, mips: false });
+}
+function tableTopTexture() {
+  return canvasTexture(256, 256, (g, w, h) => {
+    const rand = rng(51), k = w / 256;
+    const grd = g.createRadialGradient(w / 2, h / 2, 10 * k, w / 2, h / 2, w / 2); grd.addColorStop(0, mix(P.light, '#B8A060', 0.3)); grd.addColorStop(1, mix(P.mid, P.light, 0.35));
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    scratches(g, P, w, h, rand, 50, k, P.pale); scratches(g, P, w, h, rand, 30, k, '#C9A042');
+    g.strokeStyle = P.ink; g.lineWidth = 4 * k; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 3 * k, 0, Math.PI * 2); g.stroke();
+    for (let i = 0; i < 12; i += 1) { const a = (i / 12) * Math.PI * 2; rivet(g, P, w / 2 + Math.cos(a) * (w / 2 - 16 * k), h / 2 + Math.sin(a) * (h / 2 - 16 * k), 3.8 * k, '#7A86C8', '#E8E4FF'); }
+  }, { wrap: false });
+}
+
+/** Builds the Private Room into a group; returns its lights and the parts the lit and dark rooms change. */
+export function buildPrivateRoom({ seat = 0.44 } = {}) {
+  const group = new THREE.Group(); group.name = 'private room';
+  const ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.ink), side: THREE.BackSide });
+  const std = o => new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.1, ...o });
+  const T = {
+    wall: steelPanel(P, { w: 256, h: 290, seed: 21, rivets: 4 }), front: steelPanel(P, { w: 256, h: 290, seed: 23, rivets: 4, field: false }),
+    door: steelPanel(P, { w: 160, h: 360, seed: 25, rivets: 6 }), floor: deckPlates(P, { seed: 26, dark: 0.0 }), ceiling: ceilingPanels(P, { seed: 27 }),
+    prop: propSteel(P, { seed: 28, tone: 0.15 }), worn: wornSteel(29, 0.25), wornDark: wornSteel(30, 0.0), top: tableTopTexture(),
+    vent: ventTexture(), screen: screenTexture(false), screenDark: screenTexture(true), noteA: paperNote({ seed: 31 }), noteB: paperNote({ seed: 33, w: 90, h: 116 }),
+    halo: haloTexture(P.glow), shadow: blobShadow('#02040C'),
+  };
+  const M = {
+    wall: std({ map: T.wall }), front: std({ map: T.front }), floor: std({ map: T.floor, roughness: 0.5 }), ceiling: std({ map: T.ceiling }),
+    door: std({ map: T.door }), prop: std({ map: T.prop }), worn: std({ map: T.worn, roughness: 0.45, metalness: 0.25 }), wornDark: std({ map: T.wornDark, roughness: 0.45, metalness: 0.25 }),
+    top: std({ map: T.top, roughness: 0.4, metalness: 0.25 }),
+    pipe: std({ color: new THREE.Color(mix(P.mid, P.light, 0.35)), roughness: 0.4, metalness: 0.25 }),
+    glass: new THREE.MeshBasicMaterial({ color: new THREE.Color('#070B18') }), vent: std({ map: T.vent }),
+    screen: std({ map: T.screen, roughness: 0.3, metalness: 0.2 }),
+    noteA: std({ map: T.noteA, transparent: true, alphaTest: 0.3, roughness: 0.9 }), noteB: std({ map: T.noteB, transparent: true, alphaTest: 0.3, roughness: 0.9 }),
+    light: new THREE.MeshBasicMaterial({ color: new THREE.Color(P.glow), toneMapped: false }),
+    doorLight: new THREE.MeshBasicMaterial({ color: new THREE.Color(P.glow), toneMapped: false }),
+    halo: new THREE.MeshBasicMaterial({ map: T.halo, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
+    shade: std({ map: T.worn, roughness: 0.45, metalness: 0.3, side: THREE.DoubleSide }),
+    shadow: new THREE.MeshBasicMaterial({ map: T.shadow, transparent: true, depthWrite: false, toneMapped: false }),
+  };
+  const B = createBuilder(group, ink);
+  roomShell(group, PRIVATE_SIZE, { floor: M.floor, ceiling: M.ceiling, wall: M.wall, front: M.front, tileWall: [1.13, 0.9], tileFloor: [1.13, 1.1] });
+  for (const [size, pos] of [[[W, 0.18, 0.04], [0, 0.09, D - 0.02]], [[W, 0.18, 0.04], [0, 0.09, 0.02]], [[0.04, 0.18, D], [-W / 2 + 0.02, 0.09, D / 2]], [[0.04, 0.18, D], [W / 2 - 0.02, 0.09, D / 2]]]) {
+    B.box(size, M.prop, { pos, tile: [0.6, 0.6], name: 'skirting', ink: 0.008 });
+  }
+  for (const [x, z] of [[-W / 2, D], [W / 2, D], [-W / 2, 0], [W / 2, 0]]) B.box([0.03, H, 0.03], ink, { pos: [x, H / 2, z], name: 'corner', ink: 0 });
+
+  // ── The back wall: the double door, its windows and its light; the rails ──
+  const zb = D;
+  B.box([0.14, 2.17, 0.1], M.prop, { pos: [-0.63, 1.085, zb - 0.05], tile: [0.5, 0.5], name: 'door frame left' });
+  B.box([0.14, 2.17, 0.1], M.prop, { pos: [0.63, 1.085, zb - 0.05], tile: [0.5, 0.5], name: 'door frame right' });
+  B.box([1.4, 0.14, 0.1], M.prop, { pos: [0, 2.1, zb - 0.05], tile: [0.5, 0.5], name: 'door frame top' });
+  for (const s of [-1, 1]) {
+    B.box([0.55, 2.03, 0.05], M.door, { pos: [s * 0.282, 1.015, zb - 0.04], name: 'door leaf' });
+    B.box([0.2, 0.56, 0.02], M.glass, { pos: [s * 0.27, 1.48, zb - 0.068], name: 'door window', ink: 0.01 });
+  }
+  B.box([0.06, 2.03, 0.02], M.glass, { pos: [0, 1.015, zb - 0.06], name: 'door seam', ink: 0 });
+  const slit = B.box([0.5, 0.07, 0.03], M.doorLight, { pos: [0, 2.27, zb - 0.03], name: 'door light', ink: 0.01 });
+  const slitHalo = B.plane(1.0, 0.3, M.halo, { pos: [0, 2.27, zb - 0.06], rot: [0, Math.PI, 0], name: 'door light halo', order: 3 });
+  for (const s of [-1, 1]) {
+    B.pipe([[s * 0.74, 1.2, zb - 0.06], [s * 1.62, 1.2, zb - 0.06]], 0.025, M.pipe, { name: 'rail' });
+    for (const x of [0.9, 1.4]) B.box([0.05, 0.1, 0.07], M.prop, { pos: [s * x, 1.2, zb - 0.035], name: 'rail bracket', ink: 0.006 });
+  }
+  // Pipes down the back wall's sides, and junction boxes.
+  B.pipe([[-1.35, H, zb - 0.07], [-1.35, 0.9, zb - 0.07]], 0.03, M.pipe, { name: 'pipe left' });
+  B.pipe([[-1.25, H, zb - 0.07], [-1.25, 1.5, zb - 0.07], [-1.05, 1.5, zb - 0.07]], 0.024, M.pipe, { name: 'pipe left 2' });
+  B.pipe([[1.28, H, zb - 0.07], [1.28, 1.95, zb - 0.07], [1.52, 1.7, zb - 0.07], [1.52, 0.9, zb - 0.07]], 0.03, M.pipe, { name: 'pipe right' });
+  B.box([0.24, 0.24, 0.12], M.prop, { pos: [1.15, 2.2, zb - 0.07], tile: [0.4, 0.4], name: 'junction box' });
+  B.box([0.2, 0.16, 0.1], M.prop, { pos: [-0.95, 2.4, zb - 0.06], tile: [0.4, 0.4], name: 'junction box 2' });
+  // The pipe runs along the ceiling's edges, the big duct on the right.
+  B.pipe([[-W / 2 + 0.1, H - 0.12, zb - 0.1], [W / 2 - 0.1, H - 0.12, zb - 0.1]], 0.035, M.pipe, { name: 'back pipe run', flanges: false });
+  B.pipe([[-W / 2 + 0.1, H - 0.12, 0.1], [-W / 2 + 0.1, H - 0.12, zb - 0.1]], 0.035, M.pipe, { name: 'left pipe run', flanges: false });
+  B.pipe([[W / 2 - 0.16, H - 0.18, 0.1], [W / 2 - 0.16, H - 0.18, zb - 0.2]], 0.09, M.pipe, { name: 'duct', flanges: true });
+  B.pipe([[W / 2 - 0.36, H - 0.1, 0.1], [W / 2 - 0.36, H - 0.1, zb - 0.1]], 0.04, M.pipe, { name: 'right pipe run', flanges: false });
+
+  // ── The left wall: the vent and two notes ──
+  const xl = -W / 2;
+  B.box([0.05, 0.5, 0.72], M.vent, { pos: [xl + 0.025, 1.8, 2.86], name: 'vent' });
+  B.plane(0.3, 0.38, M.noteA, { pos: [xl + 0.012, 1.36, 2.46], rot: [0, Math.PI / 2, 0], name: 'note', order: 1 });
+  B.plane(0.26, 0.33, M.noteB, { pos: [xl + 0.012, 1.68, 3.62], rot: [0, Math.PI / 2, 0], name: 'note', order: 1 });
+  // ── The right wall: the dark screen, a note and a box ──
+  const xr = W / 2;
+  const screen = B.box([0.05, 0.74, 0.8], M.screen, { pos: [xr - 0.025, 1.49, 2.88], name: 'screen' });
+  B.plane(0.28, 0.36, M.noteA, { pos: [xr - 0.012, 1.6, 2.2], rot: [0, -Math.PI / 2, 0], name: 'note', order: 1 });
+  B.box([0.1, 0.26, 0.2], M.prop, { pos: [xr - 0.05, 1.12, 3.62], tile: [0.4, 0.4], name: 'wall box' });
+
+  // ── The pendant lamp over the table ──
+  const [lx, ly, lz] = PRIVATE_LAMP;
+  B.cylinder(0.012, 0.012, H - (ly + 0.27), M.pipe, { pos: [lx, (H + ly + 0.27) / 2, lz], name: 'lamp rod', ink: 0.006 });
+  B.cylinder(0.18, 0.36, 0.22, M.shade, { pos: [lx, ly + 0.14, lz], segments: 4, open: true, rot: [0, Math.PI / 4, 0], name: 'lamp shade', ink: 0.012 });
+  const lampFace = B.box([0.46, 0.02, 0.46], M.light, { pos: [lx, ly + 0.03, lz], name: 'lamp light', ink: 0 });
+  const lampHalo = B.plane(1.1, 0.5, M.halo, { pos: [lx, ly + 0.02, lz - 0.02], name: 'lamp halo', order: 3 });
+
+  // ── The table and the two chairs ──
+  const [tx, tz] = PRIVATE_TABLE.at, top = PRIVATE_TABLE.top;
+  B.cylinder(PRIVATE_TABLE.radius, PRIVATE_TABLE.radius, 0.05, M.worn, { pos: [tx, top - 0.025, tz], segments: 40, name: 'table edge', ink: 0.012 });
+  B.disc(PRIVATE_TABLE.radius, M.top, { pos: [tx, top + 0.001, tz], name: 'table top', order: 1 });
+  B.cylinder(0.055, 0.055, top - 0.05, M.wornDark, { pos: [tx, (top - 0.05) / 2, tz], name: 'table post' });
+  B.cylinder(0.2, 0.26, 0.05, M.worn, { pos: [tx, 0.025, tz], segments: 32, name: 'table base' });
+  const floorShadow = (x, z, w, d) => B.plane(w, d, M.shadow, { pos: [x, 0.003, z], rot: [-Math.PI / 2, 0, 0], name: 'shadow', order: 1 });
+  floorShadow(tx, tz, 1.2, 0.9);
+  for (const [key, place] of Object.entries(PRIVATE_PLACES)) {
+    const [cx, cz] = place.at, back = -place.facing; // the backrest on the far side from the table
+    B.cylinder(0.17, 0.2, 0.04, M.worn, { pos: [cx, 0.02, cz], segments: 28, name: `${key} chair base` });
+    B.cylinder(0.035, 0.035, seat - 0.05, M.wornDark, { pos: [cx, (seat - 0.05) / 2, cz], name: `${key} chair post` });
+    B.box([0.46, 0.06, 0.46], M.worn, { pos: [cx, seat - 0.03, cz], name: `${key} chair seat` });
+    B.box([0.05, 0.64, 0.44], M.worn, { pos: [cx + back * 0.23, seat + 0.29, cz], name: `${key} chair back` });
+    floorShadow(cx, cz, 0.7, 0.55);
+  }
+
+  // ── The light: the lamp's warm pool on the table and the floor, a cool navy fill ──
+  const hemi = new THREE.HemisphereLight(new THREE.Color('#C8CCFF'), new THREE.Color(P.deep), 1.5); hemi.name = 'hemi';
+  const spot = new THREE.SpotLight(new THREE.Color(P.glow), 13, 5.5, 0.95, 0.75, 1.2); spot.position.set(lx, ly, lz); spot.target.position.set(tx, top, tz); spot.name = 'lamp';
+  const bulb = new THREE.PointLight(new THREE.Color('#FFE7A8'), 1.4, 3.5, 1.4); bulb.position.set(lx, ly - 0.05, lz); bulb.name = 'lamp glow';
+  const fill = new THREE.PointLight(new THREE.Color('#9AA4FF'), 2.2, 6, 1.5); fill.position.set(0, 2.2, 0.8); fill.name = 'fill';
+  const door = new THREE.PointLight(new THREE.Color(P.glow), 0.6, 2.2, 1.6); door.position.set(0, 2.2, zb - 0.35); door.name = 'door light';
+  group.add(hemi, spot, spot.target, bulb, fill, door);
+
+  function setLighting(lighting) {
+    const dark = lighting === 'dark';
+    hemi.intensity = dark ? 0.45 : 1.5; hemi.color.set(dark ? '#2A3A80' : '#C8CCFF');
+    spot.visible = bulb.visible = fill.visible = !dark;
+    door.intensity = dark ? 0.35 : 0.6;
+    M.light.color.set(dark ? '#3A3A50' : P.glow); lampHalo.visible = !dark;
+    M.screen.map = dark ? T.screenDark : T.screen; M.screen.needsUpdate = true;
+    // The door's light stays on, dimmer, in the Blackout: the room is not wholly black.
+    M.doorLight.color.set(dark ? mix(P.glow, P.deep, 0.45) : P.glow); slitHalo.visible = true; M.halo.opacity = dark ? 0.3 : 0.55;
+  }
+  group.scale.x = -1;
+  return { group, setLighting, screen, lampFace, slit, background: new THREE.Color('#03050D') };
+}
