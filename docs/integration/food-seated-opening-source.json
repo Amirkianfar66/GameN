@@ -1,0 +1,124 @@
+{
+  "schema": "mothership.food-seated-opening-source/1",
+  "status": "technical-source-registration",
+  "parentSha256": "0e0f2582dee7ac655c8e524ffa25464eb7f2eac9e05498686d3b404624e50646",
+  "parentCommit": "c5d27c9d86285ef8581656ee24f5249ff47de339",
+  "runtimeSource": "9efa5e9e63bc2840861788e7ba26bcffab0f0c9b",
+  "selection": {
+    "issue": 413,
+    "authoringSource": "1932cd7e13259a9568eda84c425de6a627c578ed",
+    "artManifest": "design/releases/design-0.10.3.json",
+    "openingReceipt": {
+      "path": "design/releases/food-seated-opening.json",
+      "sha256": "09cd99c49e78620ebfa33b66c2b500f6d6729b639ca49b7632290b36e585c12e"
+    },
+    "foodSurface": "food-0.2.2"
+  },
+  "files": {},
+  "inputs": {
+    "apps/game/hosted/planet/food-surface-timing.mjs": {
+      "sha256": "bfbb3d41ea10a429a31ff9ec30a3674c9879784c55017c23430b8eaab103af14",
+      "bytes": 3859,
+      "previous": {
+        "sha256": "86446c530eda2887a0d8c9c70920666b24a91a6a36901867c33dbd520a692901",
+        "bytes": 3832,
+        "path": "docs/integration/match-phone-predecessors/86446c530eda2887a0d8c9c70920666b24a91a6a36901867c33dbd520a692901"
+      }
+    },
+    "apps/game/hosted/vite.config.mjs": {
+      "sha256": "7283f176ebdbc37d419077501111c34047bf7169f809328ee68ac8d9a79ae7cd",
+      "bytes": 5852,
+      "previous": {
+        "sha256": "ddce694d3d6a4734034fd7fe313c64f643cbcfbfc6def2153e9a3d7a1b295ac1",
+        "bytes": 5509,
+        "path": "docs/integration/match-phone-predecessors/ddce694d3d6a4734034fd7fe313c64f643cbcfbfc6def2153e9a3d7a1b295ac1"
+      }
+    },
+    "design/phone-ui/components/food-room3d/food-room3d.mjs": {
+      "sha256": "c4b47d12a3e69fd9e331291ce4d98cd241ff3a23731d817fbd91de326efa85fd",
+      "bytes": 5478,
+      "previous": {
+        "sha256": "93b102656d9df53fc44d504814845ed8de54ad50cfc1365130478faf59c183a1",
+        "bytes": 5205,
+        "path": "docs/integration/match-phone-predecessors/93b102656d9df53fc44d504814845ed8de54ad50cfc1365130478faf59c183a1"
+      }
+    },
+    "design/phone-ui/components/food/food-render.mjs": {
+      "sha256": "99088376ef36608095f0f6707611ece74e4f0904f735b93bd76bb48f53143ccb",
+      "bytes": 39928,
+      "previous": {
+        "sha256": "c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f",
+        "bytes": 38643,
+        "path": "docs/integration/match-phone-predecessors/c7e4352952ad0e18a49ee94b41322655354c906399233de1b305889d21aaaf1f"
+      }
+    },
+    "design/phone-ui/components/food/food.css": {
+      "sha256": "d0dc0e2387e04c8915fff1739a4d5330210f321df2fb63346433d6ae2a005923",
+      "bytes": 34294,
+      "previous": {
+        "sha256": "a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682",
+        "bytes": 34176,
+        "path": "docs/integration/match-phone-predecessors/a44030e77ebfd533c1d98887c7995f7a2bc42b5cd5fe8cd1ab34421c1da54682"
+      }
+    },
+    "scripts/check-staging-pregame-release.mjs": {
+      "sha256": "f8a4c6af6805909d2b3eb8c627b04a67815a1f277b6a9404a1f0e153377a8c5c",
+      "bytes": 7659,
+      "previous": {
+        "sha256": "86d00e8c0f184b1a7d580c06f6a3a3721a0253ae6c33e0bf9ab87a2581285a94",
+        "bytes": 7595,
+        "path": "docs/integration/match-phone-predecessors/86d00e8c0f184b1a7d580c06f6a3a3721a0253ae6c33e0bf9ab87a2581285a94"
+      }
+    },
+    "scripts/hosted-art-releases.mjs": {
+      "sha256": "27b55dd08d64885581463aff8bfe9153c7a09a764dbf103a0bd7d3e457734ad5",
+      "bytes": 4260,
+      "previous": {
+        "sha256": "c84c7a02adaea2672101180888302e4ee85c7da88e812c236fbd3dec5348c2f1",
+        "bytes": 4208,
+        "path": "docs/integration/match-phone-predecessors/c84c7a02adaea2672101180888302e4ee85c7da88e812c236fbd3dec5348c2f1"
+      }
+    },
+    "scripts/runtime-art-release.mjs": {
+      "sha256": "ecfc5a2d936c35499fc0d910a271eafa9f409dd23b1e7c3cd8b25c64c5fefd6e",
+      "bytes": 27188,
+      "previous": {
+        "sha256": "c8aad3d4b4bf93d7cbef9695dcd96e35acaa163ffd2fe215738c34e0e8cb104f",
+        "bytes": 24605,
+        "path": "docs/integration/match-phone-predecessors/c8aad3d4b4bf93d7cbef9695dcd96e35acaa163ffd2fe215738c34e0e8cb104f"
+      }
+    }
+  },
+  "addedInputs": [],
+  "newInputs": {
+    "design/phone-ui/components/food/food-opening-plates.mjs": {
+      "sha256": "bd08f315140fbf4c8db24970f1f33e2d1bce8f205babb0ce952856539cf3c838",
+      "bytes": 304368
+    },
+    "design/phone-ui/components/food/food-opening.mjs": {
+      "sha256": "b4cc22d9526e509ccbe93df167a445ef0c5ea807d92f7f71b799740ab720f10d",
+      "bytes": 1849
+    },
+    "design/releases/food-seated-opening.json": {
+      "sha256": "09cd99c49e78620ebfa33b66c2b500f6d6729b639ca49b7632290b36e585c12e",
+      "bytes": 2859
+    }
+  },
+  "reviewedVisualInputs": {
+    "design/phone-ui/components/food-room3d/food-room3d.mjs": {
+      "release": "food-room3d",
+      "issue": 413,
+      "commit": "1932cd7e13259a9568eda84c425de6a627c578ed"
+    },
+    "design/phone-ui/components/food/food-render.mjs": {
+      "release": "food-0.2.2",
+      "issue": 413,
+      "commit": "1932cd7e13259a9568eda84c425de6a627c578ed"
+    },
+    "design/phone-ui/components/food/food.css": {
+      "release": "food-0.2.2",
+      "issue": 413,
+      "commit": "1932cd7e13259a9568eda84c425de6a627c578ed"
+    }
+  }
+}
