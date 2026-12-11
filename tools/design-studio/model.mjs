@@ -1,6 +1,22 @@
 import { z } from "zod";
 
 export const tabs = ["roles", "powers", "rounds", "locations", "events", "winning"];
+export const ideaStatuses = Object.freeze(["defined", "approve", "on going", "on test", "complete"]);
+const ideaGroupField = "studio-idea-group";
+const ideaStatusField = "studio-idea-status";
+export const ideaGroup = (node) => node.content.fields.find(field => field.id === ideaGroupField)?.value;
+export const inDevelopmentIdeas = (node) => node.tab === "events" || Boolean(ideaGroup(node));
+export function ideaStatus(node) {
+  const field = node.content.fields.find(field => field.id === ideaStatusField);
+  return field?.value ?? (effectiveStatus(node).approval === "confirmed" ? "approve" : "defined");
+}
+export function setIdeaStatus(node, value) {
+  if (!ideaStatuses.includes(value)) throw Error("Unknown development status.");
+  if (ideaStatus(node) === value) return;
+  const field = node.content.fields.find(field => field.id === ideaStatusField);
+  if (field) field.value = value;
+  else node.content.fields.push({ id: ideaStatusField, label: "Development status", value, kind: "interpretation", sources: [] });
+}
 export const tabNames = {
   roles: "Roles",
   powers: "Original power cards",
@@ -187,7 +203,11 @@ export const BoardSchema = z
           `field in ${n.id}`,
         );
         check(c.sources);
-        c.fields.forEach((f) => check(f.sources));
+        for (const f of c.fields) {
+          check(f.sources);
+          if (f.id === ideaStatusField && !ideaStatuses.includes(f.value))
+            ctx.addIssue({ code: "custom", message: `Unknown development status in ${n.id}` });
+        }
         if (
           c.status.era !== "proposal" &&
           (!c.sources.length ||
@@ -213,8 +233,9 @@ export function parseBoard(input) {
 }
 export const copy = (value) => structuredClone(value);
 export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-export const edited = (node) =>
-  !node.source || !same(node.content, node.source);
+// A change of delivery status is independent of edits to the underlying game rule.
+const ruleContent = (content) => ({ ...content, fields: content.fields.filter(field => field.id !== ideaStatusField) });
+export const edited = (node) => !node.source || !same(ruleContent(node.content), ruleContent(node.source));
 export const effectiveStatus = (node) =>
   edited(node)
     ? {

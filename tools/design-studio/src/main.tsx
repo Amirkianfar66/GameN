@@ -10,6 +10,12 @@ import './migration.css';
 const Studio = lazy(() => import('./Studio'));
 const DevelopmentIdeas = lazy(() => import('./DevelopmentIdeas'));
 
+// Firebase adds sign-in parameters to the return address. Retain the requested ideas tab.
+function returnToStudio() {
+  const url = new URL(location.href);
+  return url.searchParams.get('view') === 'events' ? base + '?view=events' : base;
+}
+
 function App() {
   const [auth, setAuth] = useState<Auth | null>(null);
   const [ready, setReady] = useState(false);
@@ -48,10 +54,10 @@ function App() {
       if (finishing) {
         await signInWithEmailLink(auth, address, location.href);
         localStorage.removeItem('gamen-studio:login-email');
-        history.replaceState(null, '', base);
+        history.replaceState(null, '', returnToStudio());
         setFinishing(false);
       } else {
-        await sendSignInLinkToEmail(auth, address, { url: location.origin + base, handleCodeInApp: true });
+        await sendSignInLinkToEmail(auth, address, { url: location.origin + returnToStudio(), handleCodeInApp: true });
         localStorage.setItem('gamen-studio:login-email', address);
         setMessage('Check your inbox. Open the sign-in link, then confirm your email to enter the studio.');
       }
