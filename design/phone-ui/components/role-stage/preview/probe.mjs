@@ -52,6 +52,32 @@ export async function runRoleStageProbe({ sizes, cardOf }) {
   const describedBy = node => { const id = node?.getAttribute('aria-describedby'); return id ? document.getElementById(id)?.textContent ?? null : null; };
   const tap = node => node?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
+  await check('film: only an authorized card in its film window offers Play film, and a scripted click is refused', async () => {
+    let plays = 0;
+    const offer = own(24000, { film: 'play-required' });
+    const s = mount(offer, { onPlayFilm: () => { plays += 1; } });
+    const button = () => s.q('button[data-intent="play-film"]');
+    const play = button();
+    const offered = !!play && play.textContent === 'Play film';
+    play?.focus();
+    play?.click();
+    s.stage.update({ clock: clock(29999) });
+    const stable = button() === play && (!play || document.activeElement === play);
+    s.stage.update({ clock: clock(30000) });
+    const expired = !button() && (!play || document.activeElement === s.root);
+    const suppressed = [
+      { film: 'pending' }, { film: 'missing' }, { film: 'skipped' }, { film: 'reduced-motion' },
+      { clock: null }, { clock: clock(19999) }, { view: 'film' }, { view: 'after' }, { ready: { mode: 'done' } },
+      { reducedMotion: true }, { interactive: false }, { status: 'stale' }, { status: 'concealed' },
+      { viewer: null }, { card: null },
+    ].every(change => {
+      s.stage.update({ ...offer, status: 'live', interactive: true, reducedMotion: false, ...change });
+      return !button();
+    });
+    s.stage.dispose();
+    return { ok: offered === !deviceReduced && plays === 0 && stable && expired && suppressed, offered, plays, stable, expired, suppressed };
+  });
+
   if (mode === 'full') {
     await check('focus: Ready keeps its element and the focus through eight clock ticks and its offer opening', async () => {
       const s = mount(own(29000));
