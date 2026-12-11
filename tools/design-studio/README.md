@@ -2,6 +2,8 @@
 
 The owner's design reference, hosted inside GameN at `/development/design-studio/` and linked from `/development/`. It contains the editable roles/aspects graph, Development Ideas, Winning Conditions and the selected reference library. Its decisions are design records; saving a board does not mutate the production ruleset or an active match.
 
+Open `/development/design-studio/?view=events` for the grouped idea table. Each idea has one editable development status: `defined`, `approve`, `on going`, `on test` or `complete`. Changes use the board's normal revision, draft and recovery flow. The source of the initial assignments is in the authenticated private data bundle. Related role and victory cards appear in the table under their existing IDs.
+
 ## Source and boundaries
 
 Imported from the actual GameN Studio source `9f5ac4f45589935fb2ed1027f0d54ebcd7017138`, formerly hosted on Sites. The source baseline displayed in imported cards is historical provenance. The integration base is `db65bb87f05983ff6861d27689ba1b7bab55d051`; its playable tuple is protocol 2 / `full-game-1.11.0` / `in-person-v1-hospital-four-2026-10-19` / `design-0.5.0`.
