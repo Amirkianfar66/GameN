@@ -5,6 +5,6 @@ import { parseBoard } from '../model.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 for (const file of ['seed.json', 'initial.json']) parseBoard(JSON.parse(await readFile(resolve(root, 'private-data', file), 'utf8')));
 await mkdir(resolve(root, 'server/private-data'), { recursive: true });
-for (const file of ['seed.json', 'initial.json', 'references.json']) await cp(resolve(root, 'private-data', file), resolve(root, 'server/private-data', file));
+for (const file of ['seed.json', 'initial.json', 'references.json', 'idea-register-2026-12-11.json']) await cp(resolve(root, 'private-data', file), resolve(root, 'server/private-data', file));
 await cp(resolve(root, 'model.mjs'), resolve(root, 'server/model.mjs'));
 console.log('Prepared private Studio data for the isolated server artifact. No deployment performed.');

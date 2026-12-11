@@ -1,5 +1,6 @@
 import { api, base, storageKey } from "./session";
 import DecisionReview from "./DecisionReview";
+import IdeaTable from "./IdeaTable";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import {
   aspectOf,
@@ -37,6 +38,8 @@ import {
   refreshPlan,
   applyRefresh,
   applyOwnerUpdates,
+  inDevelopmentIdeas,
+  setIdeaStatus,
   tabs,
   tabNames,
   relations,
@@ -508,7 +511,7 @@ export default function Studio({ hosted = false }: { hosted?: boolean }) {
     () =>
       board?.nodes.filter(
         (n) =>
-          (view === "all" || n.tab === view) &&
+          (view === "all" || (view === "events" ? inDevelopmentIdeas(n) : n.tab === view)) &&
           (view !== "roles" ||
             roleFocus === "all" ||
             isPublicAction(n) ||
@@ -878,7 +881,7 @@ export default function Studio({ hosted = false }: { hosted?: boolean }) {
             <span>0{i + 1}</span>
             {tabNames[t]}
             <em>
-              {board.nodes.filter((n) => n.tab === t && !n.archived).length}
+              {board.nodes.filter((n) => !n.archived && (t === "events" ? inDevelopmentIdeas(n) : n.tab === t)).length}
             </em>
           </button>
         ))}
@@ -1101,7 +1104,10 @@ export default function Studio({ hosted = false }: { hosted?: boolean }) {
               </button>
             </div>
           )}
-          {view === "events" || view === "winning" ? <DecisionReview view={view} nodes={filtered} onEdit={id => { setSelected(id); setEdgeId(null); setDetailsOpen(true); }} /> : <div ref={flowFrame} className={view === "roles" ? "role-flow-frame" : "flow-frame"}>
+          {view === "events" ? <IdeaTable nodes={filtered}
+            onEdit={id => { setSelected(id); setEdgeId(null); setDetailsOpen(true); }}
+            onStatus={(id, value) => commit(next => setIdeaStatus(next.nodes.find(node => node.id === id), value))}
+          /> : view === "winning" ? <DecisionReview nodes={filtered} onEdit={id => { setSelected(id); setEdgeId(null); setDetailsOpen(true); }} /> : <div ref={flowFrame} className={view === "roles" ? "role-flow-frame" : "flow-frame"}>
             <ReactFlow
               nodes={flowNodes}
               edges={flowEdges}

@@ -3,10 +3,11 @@
   "integrationBase": "db65bb87f05983ff6861d27689ba1b7bab55d051",
   "decisionDate": "2026-10-26",
   "privateSeedSha256": {
-    "initial.json": "1a6b9113773f8d3182e3db15b81039403bdc30b5d09e176de96661a9e1ecadef",
-    "seed.json": "50b407c86d10a639ee8f5e24e7dde25011f5e56b64f3cda58d51ffe0260554f1",
+    "initial.json": "23891ac994e42e03b307f03e0d33c0f188a52fb4b68675c05eca7ea428a745bd",
+    "seed.json": "dd92575a9fd517a85948679abd6fbab7c91d3706f130ec00d0b9ef62d3470b7f",
     "references.json": "362ec342820dce58c8b2940a370f6529da1f77bcd6dde0295a47893a327e301a",
-    "owner-decisions.json": "b0c30b02efe78141025ddb6bb0fd3b131b8247c8e13c481caebff948d7e74ed8"
+    "owner-decisions.json": "b0c30b02efe78141025ddb6bb0fd3b131b8247c8e13c481caebff948d7e74ed8",
+    "idea-register-2026-12-11.json": "2108d2523f9afd13f1295d0ec9d8d1505a835cbb8b4fa47daba1221e06bf28d9"
   },
   "sitesDatabaseExportRecovered": false,
   "historicalReferenceModified": false,
@@ -42,6 +43,10 @@
     {
       "id": "owner-role-names-engineer-doctor-2026-10-26",
       "source": "rules/overlays/role-names-owner-decision-2026-10-26.json"
+    },
+    {
+      "id": "owner-idea-register-2026-12-11",
+      "source": "Private Design Studio register, 11 December 2026"
     }
   ]
 }
