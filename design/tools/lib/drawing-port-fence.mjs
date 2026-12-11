@@ -74,6 +74,8 @@ export const FOOD_STATION_TOOLING = 'docs/integration/staging-food-station-tooli
 const FOOD_STATION_TOOLING_SHA256 = 'a9d8b5d187490971d541a4c572c9f2efb41d0d1b2ccc43f7551a18d2ce5b8b46';
 export const FOOD_SEATED_OPENING_TOOLING = 'docs/integration/food-seated-opening-tooling.json';
 const FOOD_SEATED_OPENING_TOOLING_SHA256 = 'a61d7ebf3671b68531636ff6f794f40a0daeee2118146ff0a5772056ee57ca5e';
+export const PRIVATE_ROLE_FILM_RECOVERY_TOOLING = 'docs/integration/private-role-film-recovery-tooling.json';
+const PRIVATE_ROLE_FILM_RECOVERY_TOOLING_SHA256 = '19e40398bf08952a5b9a961b1f64d9e8a5ebff6ee37f60144977bc46fc60beaf';
 export const CHARACTER_DEADLINE_TOOLING = 'docs/integration/staging-character-deadline-tooling-2026-12-04.json';
 const CHARACTER_DEADLINE_TOOLING_SHA256 = 'de21c82b611cf613b94b3fb337c33166666ccdc2de8b24a822d11668983edeb4';
 const FOOD_TRANSPORT_TOOLING_SHA256 = '4fcf10472021083d95a06c61708fea70563297320de0e981de8475508903a696';
@@ -387,6 +389,14 @@ export function readDrawingPolicy(root) {
     if (!foodStation) throw Error('The seated Food opening requires the original station tooling');
     verifyArchivedTooling(seatedOpening, originalStationFiles);
     applyReviewedPhoneAdapters(policy, seatedOpening, 'docs/integration/food-seated-opening-source.json');
+  }
+  const openingFiles = policy.requiredFiles;
+  const roleRecovery = applyToolingSupplement(root, policy, PRIVATE_ROLE_FILM_RECOVERY_TOOLING, PRIVATE_ROLE_FILM_RECOVERY_TOOLING_SHA256,
+    FOOD_SEATED_OPENING_TOOLING_SHA256, 'mothership.private-role-film-recovery-tooling/1');
+  if (roleRecovery) {
+    if (!seatedOpening) throw Error('Role film recovery requires the seated Food opening tooling');
+    verifyArchivedTooling(roleRecovery, openingFiles);
+    applyReviewedPhoneAdapters(policy, roleRecovery, 'docs/integration/private-role-film-recovery-source.json');
   }
   return policy;
 }

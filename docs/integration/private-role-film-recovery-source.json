@@ -1,0 +1,105 @@
+{
+  "schema": "mothership.private-role-film-recovery-source/1",
+  "status": "technical-source-registration",
+  "parentSha256": "3fa3a6ef74e927b63f3de720244aa127dc821e1cb897ac14b07c2be5f8febcd2",
+  "parentCommit": "d71d7ecfd5f1367c96e70bc1f058fdfec468ba56",
+  "runtimeSource": "5c24c763a0471fc8f3ab76da54d0d4ca00b578ac",
+  "selection": {
+    "issue": 418,
+    "designerPullRequest": 420,
+    "designerSource": "2f7d5f068b465c090f1357222cb7825a9b1f39a1",
+    "frontendSource": "a8e92dafa79355d9261fbd5c11455498c81db31a"
+  },
+  "files": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "40087060b17e7d827ff95f738f1715ea6fcd27e465d3d6dfa07bccb8ec8f219b",
+      "bytes": 23517,
+      "previous": {
+        "sha256": "d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d",
+        "bytes": 23479,
+        "path": "docs/integration/match-phone-predecessors/d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/pregame-screens.mjs": {
+      "sha256": "7114d7656b49a9fbae633e6824d3d2a6040c10260d521451813b832ce2ce4da0",
+      "bytes": 14267,
+      "previous": {
+        "sha256": "af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc",
+        "bytes": 14236,
+        "path": "docs/integration/match-phone-predecessors/af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc"
+      },
+      "earlier": []
+    },
+    "apps/game/hosted/planet/role-story.mjs": {
+      "sha256": "1348ec0ddaa4e431c6e28c136ea63863bccd153d44061169adddc36581169c43",
+      "bytes": 7860,
+      "previous": {
+        "sha256": "ec58499695907e213644b23b28d04080f3b3ebaf374382f8a8193e176b63661c",
+        "bytes": 6261,
+        "path": "docs/integration/match-phone-predecessors/ec58499695907e213644b23b28d04080f3b3ebaf374382f8a8193e176b63661c"
+      },
+      "earlier": []
+    },
+    "apps/game/src/planet/pregame.ts": {
+      "sha256": "9ab58c185c541a8ddfe36c8b39d3bac42b3aa55dc32b2b8aa26958b82237e197",
+      "bytes": 12093,
+      "previous": {
+        "sha256": "dfde7037dfe3d74b20a1377eae569ff32e3faca205da96adf599c07bafce252c",
+        "bytes": 12038,
+        "path": "docs/integration/match-phone-predecessors/dfde7037dfe3d74b20a1377eae569ff32e3faca205da96adf599c07bafce252c"
+      },
+      "earlier": []
+    }
+  },
+  "inputs": {
+    "apps/game/hosted/planet/app.mjs": {
+      "sha256": "40087060b17e7d827ff95f738f1715ea6fcd27e465d3d6dfa07bccb8ec8f219b",
+      "bytes": 23517,
+      "previous": {
+        "sha256": "d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d",
+        "bytes": 23479,
+        "path": "docs/integration/match-phone-predecessors/d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d"
+      }
+    },
+    "apps/game/hosted/planet/pregame-screens.mjs": {
+      "sha256": "7114d7656b49a9fbae633e6824d3d2a6040c10260d521451813b832ce2ce4da0",
+      "bytes": 14267,
+      "previous": {
+        "sha256": "af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc",
+        "bytes": 14236,
+        "path": "docs/integration/match-phone-predecessors/af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc"
+      }
+    },
+    "design/phone-ui/components/role-stage/role-stage.css": {
+      "sha256": "2d958c5db63d39645a093e9194b625da0d29d1a3174ea0c133198c6b90ed43df",
+      "bytes": 4435,
+      "previous": {
+        "sha256": "db0a5534a64584bb40809fe428f90c069429aad3276aea8ba8d4f901da3835a4",
+        "bytes": 4241,
+        "path": "docs/integration/match-phone-predecessors/db0a5534a64584bb40809fe428f90c069429aad3276aea8ba8d4f901da3835a4"
+      }
+    },
+    "design/phone-ui/components/role-stage/role-stage.mjs": {
+      "sha256": "e8318b205e13933b3a029b64747a7fd036dc2dba114b6df031c09c8c7a691b87",
+      "bytes": 22592,
+      "previous": {
+        "sha256": "52edd44b80391569ee98264a7f249e0afff5d6c2fbdb3eafa17f52abe7e8969a",
+        "bytes": 21554,
+        "path": "docs/integration/match-phone-predecessors/52edd44b80391569ee98264a7f249e0afff5d6c2fbdb3eafa17f52abe7e8969a"
+      }
+    }
+  },
+  "reviewedVisualInputs": {
+    "design/phone-ui/components/role-stage/role-stage.css": {
+      "release": "role-stage-0.2.0",
+      "pullRequest": 420,
+      "commit": "2f7d5f068b465c090f1357222cb7825a9b1f39a1"
+    },
+    "design/phone-ui/components/role-stage/role-stage.mjs": {
+      "release": "role-stage-0.2.0",
+      "pullRequest": 420,
+      "commit": "2f7d5f068b465c090f1357222cb7825a9b1f39a1"
+    }
+  }
+}
