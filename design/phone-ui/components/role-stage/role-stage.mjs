@@ -5,7 +5,7 @@
 // the role film's player in `stage.film`, and connects its intents.
 //
 // What it draws: the top bar ("Your role · Only on this phone", the clock) through the phone shell, so
-// the game has one top bar; the two-part strip under it (the card's 20 s, the film's 10 s); the role card
+// the game has one top bar; the two-part strip under it (the card and film intervals); the role card
 // (role-card.mjs), large; the line under it ("Your film starts in 0:19", "Hide your phone, then tap
 // Ready", "6 of 9 ready", the film unavailable or skipped); Ready; in the film's view, the film full-bleed
 // with the clock as a chip and Skip film; the crossfade between them; concealed, the card back.
