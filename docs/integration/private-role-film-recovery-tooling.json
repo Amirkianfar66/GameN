@@ -1,0 +1,40 @@
+{
+  "schema": "mothership.private-role-film-recovery-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "a61d7ebf3671b68531636ff6f794f40a0daeee2118146ff0a5772056ee57ca5e",
+  "runtimeSource": "5c24c763a0471fc8f3ab76da54d0d4ca00b578ac",
+  "requiredFiles": {
+    "apps/game/hosted/planet/app.mjs": "40087060b17e7d827ff95f738f1715ea6fcd27e465d3d6dfa07bccb8ec8f219b",
+    "apps/game/hosted/planet/pregame-screens.mjs": "7114d7656b49a9fbae633e6824d3d2a6040c10260d521451813b832ce2ce4da0",
+    "apps/game/hosted/planet/role-story.mjs": "1348ec0ddaa4e431c6e28c136ea63863bccd153d44061169adddc36581169c43",
+    "apps/game/src/planet/pregame.ts": "9ab58c185c541a8ddfe36c8b39d3bac42b3aa55dc32b2b8aa26958b82237e197",
+    "design/phone-ui/components/role-stage/role-stage.css": "2d958c5db63d39645a093e9194b625da0d29d1a3174ea0c133198c6b90ed43df",
+    "design/phone-ui/components/role-stage/role-stage.mjs": "e8318b205e13933b3a029b64747a7fd036dc2dba114b6df031c09c8c7a691b87",
+    "docs/integration/match-phone-predecessors/5c0c04ea9de96feb25f8e81e8528170d35b227f59eff2935ec77d9acc6db22cf": "5c0c04ea9de96feb25f8e81e8528170d35b227f59eff2935ec77d9acc6db22cf",
+    "scripts/match-phone-connection-source.mjs": "49d6d11f46f00a6f50c97a11ce84bcb79b53fcc28546d4a4fbe6802029d9720c",
+    "docs/integration/private-role-film-recovery-source.json": "4fc09d67f1f941ce097d43782964f76866d02d9251cb51e6e5c1ef855ff53c5c"
+  },
+  "integrityPredecessors": {
+    "scripts/match-phone-connection-source.mjs": {
+      "sha256": "5c0c04ea9de96feb25f8e81e8528170d35b227f59eff2935ec77d9acc6db22cf",
+      "bytes": 20118,
+      "path": "docs/integration/match-phone-predecessors/5c0c04ea9de96feb25f8e81e8528170d35b227f59eff2935ec77d9acc6db22cf"
+    }
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "49d6d11f46f00a6f50c97a11ce84bcb79b53fcc28546d4a4fbe6802029d9720c"
+    }
+  },
+  "ports": {},
+  "metadata": {
+    "apps/game/hosted/planet/app.mjs": {
+      "previousSha256": "d8fff3ffb7633bbe340e3b818504345b8a4bf752ebf39ea8c9dd8b9d14d2f68d",
+      "sha256": "40087060b17e7d827ff95f738f1715ea6fcd27e465d3d6dfa07bccb8ec8f219b"
+    },
+    "apps/game/hosted/planet/pregame-screens.mjs": {
+      "previousSha256": "af380771059eee2b471d99a339b24140227aecf52200611e1731dbcdb10fa4bc",
+      "sha256": "7114d7656b49a9fbae633e6824d3d2a6040c10260d521451813b832ce2ce4da0"
+    }
+  }
+}

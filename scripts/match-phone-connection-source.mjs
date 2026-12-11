@@ -57,6 +57,8 @@ export const FOOD_STATION_SOURCE = 'docs/integration/staging-food-station-source
 const FOOD_STATION_SHA256 = '0e0f2582dee7ac655c8e524ffa25464eb7f2eac9e05498686d3b404624e50646';
 export const FOOD_SEATED_OPENING_SOURCE = 'docs/integration/food-seated-opening-source.json';
 const FOOD_SEATED_OPENING_SHA256 = '3fa3a6ef74e927b63f3de720244aa127dc821e1cb897ac14b07c2be5f8febcd2';
+export const PRIVATE_ROLE_FILM_RECOVERY_SOURCE = 'docs/integration/private-role-film-recovery-source.json';
+const PRIVATE_ROLE_FILM_RECOVERY_SHA256 = '4fc09d67f1f941ce097d43782964f76866d02d9251cb51e6e5c1ef855ff53c5c';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -268,6 +270,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, FOOD_STATION_SOURCE), 'The seated Food opening requires its original station');
       applySourceSupplement(root, record, FOOD_SEATED_OPENING_SOURCE, FOOD_SEATED_OPENING_SHA256,
         'mothership.food-seated-opening-source/1', FOOD_STATION_SHA256);
+    }
+    if (exists(root, PRIVATE_ROLE_FILM_RECOVERY_SOURCE)) {
+      check(exists(root, FOOD_SEATED_OPENING_SOURCE), 'Role film recovery requires the seated Food opening registration');
+      applySourceSupplement(root, record, PRIVATE_ROLE_FILM_RECOVERY_SOURCE, PRIVATE_ROLE_FILM_RECOVERY_SHA256,
+        'mothership.private-role-film-recovery-source/1', FOOD_SEATED_OPENING_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {

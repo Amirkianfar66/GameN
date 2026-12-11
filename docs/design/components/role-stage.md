@@ -1,6 +1,8 @@
 # Role stage and role card: Designer's runtime component
 
-**Version:** `role-stage-0.1.0` and `role-card-0.1.0`. **Status (15 November 2026):** the interface is approved by the Lead Designer with the decisions below, and built: the component, its preview, probe, agreement with the pack, check and test, on the shared kit (`component-kit-0.2.0`) and the phone shell, now merged to kit 0.8.0 and shell 0.2.8 (#265 at `0e5a0b8a`). It waits for the Lead's last review, then Frontend's on #4. It is not in the game yet: Integration first admits its files with the shell's graph. It is not a release.
+The current source is `role-stage-0.2.0` with `role-card-0.1.0`. The stage can offer **Play film** in the status row above Ready or explain that Reduce Motion is on. The preview includes both states. [Private film recovery #418](https://github.com/Amirkianfar66/GameN/issues/418)
+
+**Original 0.1.0 handoff (15 November 2026):** the interface is approved by the Lead Designer with the decisions below, and built: the component, its preview, probe, agreement with the pack, check and test, on the shared kit (`component-kit-0.2.0`) and the phone shell, now merged to kit 0.8.0 and shell 0.2.8 (#265 at `0e5a0b8a`). It waits for the Lead's last review, then Frontend's on #4. It is not in the game yet: Integration first admits its files with the shell's graph. It is not a release.
 - **Controls:** Ready, Skip film and Show role are kit buttons under the kit's control policy; the Ready stamp is the kit's accent pill.
 - **The film:** Frontend's existing player plays it in `stage.film`. In the film's view the shell draws no bar and runs its stage edge to edge, so the shell's toast and banner sit over the film.
 - **The canvas:** the shell's `backdrop: 'canvas'` in every view, so behind the bar's glass and below the stage the screen is the pack's phone canvas (`#10141C`), as sheets 17 and 18 sample it. The check reads a pixel outside the art in every card view.
@@ -72,9 +74,9 @@ card.update(cardInput); card.dispose();
 | `reducedMotion` | Phone | The game's Reduce motion; the device's is honoured as well |
 | `insets` | Phone | As the shell's |
 | `viewer` | Phone | The seat id. When it changes, this viewer's inputs are dropped unless the same update gives the new viewer's |
-| `clock` | Public | `{ elapsedMs, filmAtMs, endsAtMs }`, from the server's interval (`startedAt`, `roleFilmStartsAt`, `endsAt`; today 0, 20 000, 30 000). Given each tick; the stage never counts down by itself. `null` while the clock is not trusted: the strip and times are hidden |
+| `clock` | Public | `{ elapsedMs, filmAtMs, endsAtMs }` from the server's interval (`startedAt`, `roleFilmStartsAt`, `endsAt`). Staging flow 4 opens the film at 10 seconds and ends the reveal at 30 seconds. Frontend supplies each tick and sends `null` while the clock is untrusted. |
 | `view` | This viewer's | `'card'` (before the film, or the film unavailable or skipped), `'film'` (Frontend is playing the film in `stage.film`) or `'after'` (the stage has ended). Frontend decides it, from the same controller that decides whether the film plays; the stage only draws the 700 ms crossfade between them (80 ms under Reduce motion) |
-| `film` | This viewer's | `'pending'` (before 0:20), `'playing'`, `'missing'` or `'skipped'`: which line sits under the card |
+| `film` | This viewer's | `'pending'` before playback or during a quiet retry, `'playing'`, `'missing'` for unavailable media or cast, `'skipped'`, `'reduced-motion'` for the preference, or `'play-required'` when this viewer's authorized film needs activation. Only the last state offers Play film, in the live card view while `filmAtMs ≤ elapsedMs < endsAtMs`. |
 | `card` | This viewer's | `{ role, team, facts, character, device, art }`: the role's name as the projection gives it (`privateArea.role`); `team` `'Blue' \| 'Red' \| 'Alien'` from its faction; `facts`, one to three lines of Frontend's accepted copy; `character` `c1`–`c9` from the viewer's own identity; `device`, the held device's picture id from Frontend's existing map (`planetRoleLook(...).device`), `'engineer'` where the match carries the successor art, or `null`; `art` `'ok'` or `'missing'` |
 | `ready` | This viewer's | `{ mode: 'ready' \| 'done', enabled, busy, reason }`. `enabled` is the server's offer; `'done'` once the viewer's own Ready is recorded (the stamp on the card, Ready secondary and unavailable) |
 | `roster` | Public | `null`, or `{ ready, total }`: "6 of 9 ready", shown once this viewer is ready |
@@ -98,6 +100,7 @@ Each reports a tap, and only that.
 | Callback | When |
 | --- | --- |
 | `onReady()` | Ready. Frontend sends the `ready` operation |
+| `onPlayFilm()` | Runs synchronously in the native button's trusted click handler for touch, pointer or keyboard activation. Frontend rechecks the viewer, cast and current deadline, then starts the player's own film at the remaining time. Supplying this callback enables the offer. |
 | `onSkipFilm()` | Skip film. Frontend stops the film on this phone only (today `controller.skip()`); the stage keeps time |
 | `onShowRole()` | Show role on the card back. Frontend reveals again when it is safe |
 | `onRetry()` | The reconnecting banner's Retry (through the shell) |

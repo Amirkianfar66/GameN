@@ -56,6 +56,7 @@ const FILM_AT = 20000, ENDS_AT = 30000;
 const clock = t => ({ elapsedMs: t, filmAtMs: FILM_AT, endsAtMs: ENDS_AT });
 const doctor = cardOf('Doctor');
 const base = t => ({ viewer: SELF, clock: clock(t), view: 'card', film: 'pending', card: doctor, ready: { mode: 'ready', enabled: false } });
+const storyCard = { ...base(18000), clock: { elapsedMs: 18000, filmAtMs: 10000, endsAtMs: 30000 } };
 const filming = t => ({ ...base(t), view: 'film', film: 'playing' });
 const after = t => ({ ...base(t), view: 'after', ready: { mode: 'ready', enabled: true } });
 
@@ -68,6 +69,8 @@ export const STAGE_STATES = Object.freeze({
   't30': { caption: '0:30 · Ready · sheet 17', stage: after(30000) },
   concealed: { caption: 'Concealed · sheet 18', stage: { ...base(9000), status: 'concealed' } },
   reduced: { caption: 'Reduce motion · sheet 18', stage: { ...filming(23000), reducedMotion: true }, film: 3000, variant: 'reduced' },
+  'play-required': { caption: 'Play film after blocked autoplay', stage: { ...storyCard, film: 'play-required' } },
+  'reduced-motion': { caption: 'Reduce Motion · card stays visible', stage: { ...storyCard, film: 'reduced-motion', reducedMotion: true } },
   missing: { caption: 'Missing art and film · sheet 18', stage: { ...base(24000), film: 'missing', card: cardOf('Doctor', { art: 'missing' }) } },
   late: { caption: 'Rejoined at 0:25 · sheet 18', stage: { ...filming(25000), toast: { id: 'rejoined', text: 'Rejoined · the stage carried on', icon: 'info' } }, film: 5000 },
   waiting: { caption: 'Ready · waiting · sheet 18', stage: { ...after(31000), ready: { mode: 'done' }, roster: { ready: 6, total: 9 } } },
@@ -101,7 +104,7 @@ function cardBox(key) {
   return { box, mount: () => mountRoleCard(box, s.card, { onShow: () => intents.push(['onShow', key]) }) };
 }
 const record = name => (...args) => intents.push([name, ...args]);
-const handlers = Object.fromEntries(['onReady', 'onSkipFilm', 'onShowRole', 'onRetry', 'onFocusReturn'].map(n => [n, record(n)]));
+const handlers = Object.fromEntries(['onReady', 'onPlayFilm', 'onSkipFilm', 'onShowRole', 'onRetry', 'onFocusReturn'].map(n => [n, record(n)]));
 /** A phone at a development size, the stage in it, and the film's still where the film plays. */
 function phone(sizeKey, key) {
   const size = PREVIEW_SIZES[sizeKey], s = STAGE_STATES[key];
