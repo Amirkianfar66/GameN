@@ -26,13 +26,14 @@ export const SEATED_MEASURES = Object.freeze({
 
 /**
  * The drawing, as an SVG in the figures' frame (the game's FRAME.box, which figures.mjs rasterizes), w x h texels: a
- * character seated, seen from `angle` round their front, with the approved face ('front') or eyes down ('down').
+ * character seated, seen from `angle` round their front, with the approved face ('front') or eyes down ('down'), the
+ * head tipped by `tilt` degrees (forward as it grows).
  */
-export function seatedFacingSvg(character, { angle = SEATED_ANGLE, head = 'front', prefix = 'st', width, height } = {}) {
+export function seatedFacingSvg(character, { angle = SEATED_ANGLE, head = 'front', tilt = 2, prefix = 'st', width, height } = {}) {
   const c = crew.CREW[character];
   if (!c) throw new Error(`No figure for ${character}`);
   if (!['front', 'down'].includes(head)) throw new Error('The seated partner shows the approved face or eyes down');
-  const pose = { ...POSE, head: { kind: 'traced', view: head, tilt: 2 }, order: ORDER };
+  const pose = { ...POSE, head: { kind: 'traced', view: head, tilt }, order: ORDER };
   delete pose.footR; delete pose.footL;
   const cv = ink.inkCanvas(prefix.replace(/[^a-z0-9-]/gi, ''));
   drawTurned(cv, c, pose, makeView(angle), { heads: TURNED_HEADS });

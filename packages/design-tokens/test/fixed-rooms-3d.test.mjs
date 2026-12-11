@@ -14,6 +14,7 @@ import {
 import {
   PRIVATE_ROOM3D_VERSION, PRIVATE_PLACES, PRIVATE_VIEW_KEYS, PRIVATE_TALKER_KEYS,
   checkPrivateView, privateCast, createPrivateRoom3d,
+  partnerMotion, partnerMoves, PARTNER_FRAMES, PARTNER_TURNS, PARTNER_TIMING,
 } from '../../../design/phone-ui/components/private-room3d/private-room3d.mjs';
 import { assertCanPaint } from '../../../design/phone-ui/components/room3d-kit/support.mjs';
 import { seatedFacingSvg, SEATED_ANGLE } from '../../../design/phone-ui/components/room3d-kit/seated.mjs';
@@ -56,14 +57,14 @@ function watched(value, log, path = '') {
 }
 
 test('the entries, the views and the places load without Three.js; the scenes load it on demand', () => {
-  for (const path of ['jail-room3d/jail-room3d.mjs', 'jail-room3d/view.mjs', 'jail-room3d/places.mjs', 'private-room3d/private-room3d.mjs', 'private-room3d/view.mjs', 'private-room3d/places.mjs', 'room3d-kit/support.mjs', 'room3d-kit/seated.mjs']) {
+  for (const path of ['jail-room3d/jail-room3d.mjs', 'jail-room3d/view.mjs', 'jail-room3d/places.mjs', 'private-room3d/private-room3d.mjs', 'private-room3d/view.mjs', 'private-room3d/places.mjs', 'private-room3d/motion.mjs', 'room3d-kit/support.mjs', 'room3d-kit/seated.mjs']) {
     assert.doesNotMatch(source(path), /from 'three'/, `${path} imports Three.js`);
   }
   assert.match(source('jail-room3d/jail-room3d.mjs'), /await import\('\.\/scene\.mjs'\)/);
   assert.match(source('private-room3d/private-room3d.mjs'), /await import\('\.\/scene\.mjs'\)/);
   assert.match(source('jail-room3d/scene.mjs'), /from 'three'/);
   assert.equal(JAIL_ROOM3D_VERSION, 'jail-room3d-0.3.0');
-  assert.equal(PRIVATE_ROOM3D_VERSION, 'private-room3d-0.3.0');
+  assert.equal(PRIVATE_ROOM3D_VERSION, 'private-room3d-0.4.0');
 });
 
 test('the Jail reads only its view: any other key is refused by name, its value never read', () => {
@@ -193,4 +194,102 @@ test('without WebGL both rooms reject with NoWebGLError before Three.js is loade
   // With WebGL, the probe's context is let go at once.
   assert.ok(assertCanPaint(canvasWith(true)));
   assert.equal(lost.count, 1);
+});
+
+// ── The partner across the table, alive (the owner, 11 December 2026) ──
+
+/** A motion's drawings, sampled every millisecond over a span: the share of time in each look, and every change. */
+function sample(motion, span) {
+  const share = {}, changes = [];
+  let prev = null;
+  for (let t = 0; t < span; t += 1) {
+    const { frame } = motion.at(t);
+    const look = frame.startsWith('away') ? 'away' : frame.startsWith('down') ? 'down' : 'you';
+    share[look] = (share[look] ?? 0) + 1 / span;
+    if (frame !== prev) { changes.push([t, frame]); prev = frame; }
+  }
+  return { share, changes };
+}
+
+test('the partner\'s motion takes only a seed chosen on the phone and reduced motion: any other option is refused by name, its value never read', () => {
+  for (const key of PRIVATE_KEYS) {
+    const { object, reads } = withPoisonedKey({ seed: 7 }, key);
+    assert.throws(() => partnerMotion(object), { name: 'TypeError', message: `The partner's motion has no ${key}` });
+    assert.equal(reads.count, 0, `${key}'s value was read`);
+  }
+  const log = [];
+  partnerMotion(watched({ seed: 7, reduced: false }, log)).at(5000);
+  assert.deepEqual([...new Set(log)].sort(), ['reduced', 'seed']);
+  assert.throws(() => partnerMotion({ seed: -1 }), { name: 'TypeError' });
+  // The same seed, the same moments; another seed, other moments.
+  assert.deepEqual(sample(partnerMotion({ seed: 7 }), 60000).changes, sample(partnerMotion({ seed: 7 }), 60000).changes);
+  assert.notDeepEqual(sample(partnerMotion({ seed: 7 }), 60000).changes, sample(partnerMotion({ seed: 8 }), 60000).changes);
+});
+
+test('the partner looks at you most of the time, and turns away or down at irregular moments, every few seconds', () => {
+  for (let seed = 1; seed <= 12; seed += 1) {
+    const { share, changes } = sample(partnerMotion({ seed }), 120000);
+    assert.ok(share.you > 0.6, `seed ${seed}: looking at you ${share.you}`);
+    assert.ok(share.you > (share.away ?? 0) && share.you > (share.down ?? 0));
+    // The glances: when each turn starts, and how far apart they are.
+    const starts = changes.filter(([, f], i) => i > 0 && changes[i - 1][1] === 'you').map(([t]) => t);
+    assert.ok(starts.length >= 12 && starts.length <= 40, `seed ${seed}: ${starts.length} glances in two minutes`);
+    const gaps = starts.slice(1).map((t, i) => t - starts[i]);
+    assert.ok(Math.min(...gaps) >= 2600 + 1100 && Math.max(...gaps) <= 6400 + 2600 + 2 * 440 + 1, `seed ${seed}: gaps ${Math.min(...gaps)}–${Math.max(...gaps)}`);
+    assert.ok(new Set(gaps.map(g => Math.round(g / 100))).size > gaps.length / 2, `seed ${seed}: the moments are too regular`);
+  }
+  const looks = new Set(sample(partnerMotion({ seed: 1 }), 120000).changes.map(([, f]) => f));
+  assert.deepEqual([...looks].sort(), Object.keys(PARTNER_FRAMES).sort(), 'every drawing is shown');
+});
+
+test('a turn is eased through the drawings in between over a fraction of a second, never a pop', () => {
+  const neighbours = new Set();
+  for (const path of Object.values(PARTNER_TURNS)) path.forEach((f, i) => { if (i) { neighbours.add(`${path[i - 1]}>${f}`); neighbours.add(`${f}>${path[i - 1]}`); } });
+  for (let seed = 1; seed <= 8; seed += 1) {
+    const motion = partnerMotion({ seed }), { changes } = sample(motion, 60000);
+    for (let i = 1; i < changes.length; i += 1) assert.ok(neighbours.has(`${changes[i - 1][1]}>${changes[i][1]}`), `seed ${seed}: ${changes[i - 1][1]} to ${changes[i][1]} skips the drawings in between`);
+    // Each turn, from leaving one look to reaching the next, takes a fraction of a second.
+    for (let i = 0; i < changes.length; i += 1) {
+      if (!['you', 'away', 'down'].includes(changes[i][1]) || i === 0) continue;
+      let j = i - 1; while (j > 0 && !['you', 'away', 'down'].includes(changes[j - 1][1])) j -= 1;
+      const took = changes[i][0] - changes[j][0];
+      assert.ok(took >= 150 && took <= Math.max(...Object.values(PARTNER_TIMING.turn)), `seed ${seed}: a turn took ${took} ms`);
+    }
+  }
+  for (const f of Object.values(PARTNER_FRAMES)) assert.ok(['front', 'down'].includes(f.head), 'only the approved heads');
+});
+
+test('the motion tells the room honestly when the drawing next changes, so a held look draws no frames', () => {
+  const motion = partnerMotion({ seed: 3 });
+  for (let t = 0; t < 40000; t += 37) {
+    const { frame, next, moving } = motion.at(t);
+    assert.ok(next > 0);
+    // Nothing changes before `next`, and something does at it.
+    for (const u of [t + 1, t + next / 2, t + next - 1]) if (u < t + next) assert.equal(motion.at(u).frame, frame);
+    assert.notEqual(motion.at(t + next).frame, frame);
+    if (!moving) assert.ok(next >= 1 || frame === 'you');
+  }
+});
+
+test('with reduced motion the partner holds still, looking at you; in the Blackout, or on any other phone, nothing moves', () => {
+  const still = partnerMotion({ reduced: true });
+  for (const t of [0, 1000, 60000, 3600000]) assert.deepEqual(still.at(t), { frame: 'you', moving: false, next: Infinity });
+  const lit = privateCast({ pair: PAIR, self: 'seat-2', lighting: 'lit' });
+  assert.equal(partnerMoves(lit, false), true);
+  assert.equal(partnerMoves(lit, true), false);
+  assert.equal(partnerMoves(privateCast({ pair: PAIR, self: 'seat-2', lighting: 'dark' }), false), false);
+  assert.equal(partnerMoves(privateCast({ pair: PAIR, self: 'seat-4', lighting: 'lit' }), false), false);
+  assert.equal(partnerMoves(privateCast({ pair: null, self: 'seat-2', lighting: 'lit' }), false), false);
+});
+
+test('only the Private Room\'s partner moves: the Jail has no motion and wakes itself for nothing', () => {
+  for (const file of ['jail-room3d/jail-room3d.mjs', 'jail-room3d/scene.mjs', 'jail-room3d/view.mjs', 'jail-room3d/room.mjs']) {
+    assert.doesNotMatch(source(file), /setTimeout|requestAnimationFrame|setInterval|motion\.mjs/, `${file} moves`);
+  }
+  // The Private Room wakes itself only for the partner's turns, and stops while the page is hidden.
+  const scene = source('private-room3d/scene.mjs');
+  assert.match(scene, /visibilitychange/);
+  assert.match(scene, /partnerMoves\(cast, reduced\)/);
+  // Every drawing of the motion is one the seated partner can be drawn in.
+  for (const [key, f] of Object.entries(PARTNER_FRAMES)) assert.ok(seatedFacingSvg('c8', { ...f, prefix: key, width: 10, height: 10 }).length > 1000, key);
 });

@@ -13,7 +13,7 @@ The Food room keeps its own painter (`../food-room3d/paint.mjs`), unchanged. Thi
 | `stage.mjs` | A room's own WebGL renderer, drawn into the host's 2D canvas only when something changes; the lost-context callback; dispose. | yes |
 | `support.mjs` | Whether a room can be drawn here: a 2D canvas and WebGL, checked before Three.js loads (`assertCanPaint`, `NoWebGLError`). | no |
 | `figures.mjs` | The people: the game's own crew drawings, rasterized once into an atlas and shown on a plane turned to the camera, with a floor shadow. Also where each person is on the picture (`span`), for tests and review. | yes |
-| `seated.mjs` | The private talk's partner, seated and facing you. This is the room people's seated pose, drawn by their rig at three-quarter with the character's approved face. Nothing new is drawn. | no |
+| `seated.mjs` | The private talk's partner, seated and facing you. This is the room people's seated pose, drawn by their rig at a given angle and head tilt, with the character's approved face or eyes down. Nothing new is drawn. | no |
 
 ## Rules it keeps
 
