@@ -20,10 +20,10 @@ import { iconSvg } from '../icons.mjs';
 import { createControlPolicy, createKit, RECONNECTING_REASON } from '../kit/kit.mjs';
 import { mountRoleCard, checkRoleCard } from './role-card.mjs';
 
-export const ROLE_STAGE_VERSION = 'role-stage-0.1.0';
+export const ROLE_STAGE_VERSION = 'role-stage-0.2.0';
 const STATUSES = Object.freeze(['live', 'stale', 'concealed']);
 const VIEWS = Object.freeze(['card', 'film', 'after']);
-const FILMS = Object.freeze(['pending', 'playing', 'missing', 'skipped']);
+const FILMS = Object.freeze(['pending', 'playing', 'missing', 'skipped', 'play-required', 'reduced-motion']);
 
 /** The pack's words (screens-pregame.mjs, the role screen; sheets 17 and 18). */
 export const STAGE_WORDS = Object.freeze({
@@ -32,10 +32,12 @@ export const STAGE_WORDS = Object.freeze({
   filmIn: time => `Your film starts in ${time}`,
   readyAt: time => `Ready opens at ${time}`,
   missing: 'Film unavailable · your card stays up until Ready',
+  reduced: 'Reduce Motion is on. Your card stays visible.',
   skipped: 'Film skipped on this phone · the stage keeps time',
   hide: 'Hide your phone, then tap Ready',
   count: (ready, total) => `${ready} of ${total} ready`,
   ready: 'Ready',
+  play: 'Play film',
   skip: 'Skip film',
   rejoined: 'Rejoined · the stage carried on',
   strip: 'Role stage',
@@ -111,6 +113,7 @@ export function stageNote(s) {
     return STAGE_WORDS.hide;
   }
   if (s.film === 'missing') return STAGE_WORDS.missing;
+  if (s.film === 'reduced-motion') return STAGE_WORDS.reduced;
   if (s.film === 'skipped') return STAGE_WORDS.skipped;
   if (!s.clock) return '';
   return s.clock.elapsedMs < s.clock.filmAtMs
@@ -142,7 +145,7 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
   let disposed = false, suspended = false, lastLayout = null, shownView = null, fadeTimer = null;
   // Whether the shell's bar is away for the film, and the bar's height to hold the card still meanwhile.
   let barAway = false, barEdges = null;
-  const on = Object.fromEntries(['onReady', 'onSkipFilm', 'onShowRole', 'onRetry', 'onLayout', 'onFocusReturn'].map(k => [k, handlers[k] ?? null]));
+  const on = Object.fromEntries(['onReady', 'onPlayFilm', 'onSkipFilm', 'onShowRole', 'onRetry', 'onLayout', 'onFocusReturn'].map(k => [k, handlers[k] ?? null]));
 
   // ── The parts ───────────────────────────────────────────────────────
   const root = el('div', 'ms-role-stage ms-kit', { tabindex: '-1' });
@@ -159,6 +162,13 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
   // The kit's control policy: refused while reconnecting, backgrounded or not interactive, with the
   // banner's words as the reason; Frontend's reason for an unavailable control.
   const accepts = () => !disposed && !suspended && state.interactive && state.status === 'live';
+  const reducedMotion = () => state.reducedMotion || win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function canPlayFilm() {
+    const { card, clock, film, ready, view, viewer } = state;
+    return film === 'play-required' && view === 'card' && viewer != null && card && clock
+      && clock.elapsedMs >= clock.filmAtMs && clock.elapsedMs < clock.endsAtMs
+      && ready.mode === 'ready' && !ready.busy && accepts() && !reducedMotion() && typeof on.onPlayFilm === 'function';
+  }
   const policy = createControlPolicy({
     root, accepts,
     defaultReason: () => (state.status === 'stale' ? RECONNECTING_REASON : null),
@@ -176,6 +186,7 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
   const cardArea = el('div', 'ms-rst-card');
   const foot = el('div', 'ms-rst-foot');
   const note = el('p', 'ms-rst-note', { 'aria-live': 'polite' });
+  const play = kit.button({ label: STAGE_WORDS.play, kind: 'secondary', block: true, intent: 'play-film' });
   // Ready: the kit's block button with the check, amber until used, then secondary (sheets 17 and 18).
   const readyButton = mode => ({ label: STAGE_WORDS.ready, kind: mode === 'done' ? 'secondary' : 'primary', block: true, icon: 'check', intent: 'ready', extra: ['ms-rst-ready'] });
   const ready = kit.button(readyButton('ready'));
@@ -204,13 +215,15 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
     };
   }
 
-  // ── Taps: one delegated listener for the stage's own two controls ───
+  // ── Taps: one delegated listener for the stage's own controls ───────
   // Retry is the shell's and Show role the card's: each reports its own.
   const onClick = event => {
     const target = event.target.closest?.('[data-intent]');
-    if (!target || !root.contains(target) || !(target === ready || target === skip) || policy.refused(target) || !accepts()) return;
+    if (!target || !root.contains(target) || policy.refused(target) || !accepts()) return;
     if (target === ready) on.onReady?.();
-    else if (state.view === 'film') on.onSkipFilm?.();
+    else if (target === skip && state.view === 'film') on.onSkipFilm?.();
+    // Safari needs the player's activation in this click, including a native keyboard click.
+    else if (target === play && event.isTrusted && canPlayFilm()) on.onPlayFilm();
   };
   root.addEventListener('click', onClick);
 
@@ -231,7 +244,7 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
   function paintFilm() {
     const showing = state.view === 'film' && state.status !== 'concealed';
     // The game's Reduce motion, or the device's.
-    const ms = state.reducedMotion || win.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? CROSSFADE_REDUCED_MS : CROSSFADE_MS;
+    const ms = reducedMotion() ? CROSSFADE_REDUCED_MS : CROSSFADE_MS;
     root.style.setProperty('--ms-rst-fade', `${ms}ms`);
     if (shownView !== showing) {
       // The film fades in over the card, and out again; its element stays for the stage's life, so the
@@ -283,7 +296,12 @@ export function mountRoleStage(host, input = {}, handlers = {}) {
     // The card: face up with this viewer's role; face down while concealed (or before the role arrives).
     if (s.status === 'concealed' || !s.card) card.update({ face: 'down', back: 'stage' });
     else card.update({ ...s.card, face: 'up', stamp: s.ready.mode === 'done' ? 'ready' : null });
-    text(note, stageNote(s));
+    if (canPlayFilm()) {
+      if (!play.parentNode) note.replaceChildren(play);
+    } else {
+      if (play.parentNode) policy.remove(play);
+      text(note, stageNote(s));
+    }
     note.hidden = !note.textContent;
     // Ready: amber, dimmed until Frontend offers it (sheet 17); once used, secondary and spent (sheet 18).
     kit.setButton(ready, readyButton(s.ready.mode));

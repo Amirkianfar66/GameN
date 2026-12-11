@@ -73,6 +73,7 @@ export async function mountPlanetApp(root,{connection,matchId,entry=null,allowSy
   boardingPlaying:()=>presentation.boardingPlaying(),
   skipBoarding:()=>presentation.skipBoarding(),
   roleStoryState:()=>roleStory.state(pregame.story()?.key),
+  playRoleStory:()=>roleStory.play(),
   skipRoleStory:()=>{pregame.skipStory();roleStory.sync();},
   // As today's recovery form did: no role film replays for a recovered seat.
   beforeRecover:()=>{pregame.suppressRolePlayback();roleStory.clear();presentation.clear();}}});

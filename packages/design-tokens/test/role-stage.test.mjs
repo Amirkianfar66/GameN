@@ -118,7 +118,7 @@ test('their words are the pack\'s: the role screen, the card and its back', () =
   for (const words of [`'${CARD_WORDS.hiddenShort}'`, `'${CARD_WORDS.showShort}'`]) assert.ok(sheet31.includes(words), `screens-game.mjs: ${words}`);
   assert.equal(CROSSFADE_MS, 700, 'the handoff: role card to film, a 700 ms crossfade');
   assert.equal(CROSSFADE_REDUCED_MS, 80, 'the handoff: with Reduce motion, 80 ms fades');
-  assert.equal(ROLE_STAGE_VERSION, 'role-stage-0.1.0');
+  assert.equal(ROLE_STAGE_VERSION, 'role-stage-0.2.0');
   assert.equal(ROLE_CARD_VERSION, 'role-card-0.1.0');
 });
 
@@ -212,6 +212,7 @@ test('the line under the card follows the stage and the viewer\'s own state', ()
   assert.equal(stageNote(live({ clock: clock(1000) })), 'Your film starts in 0:19');
   assert.equal(stageNote(live({ clock: clock(12000) })), 'Your film starts in 0:08');
   assert.equal(stageNote(live({ clock: clock(24000), film: 'missing' })), STAGE_WORDS.missing);
+  assert.equal(stageNote(live({ film: 'reduced-motion', reducedMotion: true })), 'Reduce Motion is on. Your card stays visible.');
   assert.equal(stageNote(live({ clock: clock(22000), film: 'skipped' })), STAGE_WORDS.skipped);
   assert.equal(stageNote(live({ clock: clock(23000), film: 'pending' })), 'Ready opens at 0:30');
   assert.equal(stageNote(live({ clock: clock(30000), view: 'after', ready: { enabled: true } })), STAGE_WORDS.hide);

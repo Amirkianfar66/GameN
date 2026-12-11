@@ -92,7 +92,7 @@ export function createPlanetPregame(clock:MonotonicClock,seenStore:UnresolvedCom
   if(!storageUsable&&!skippedStories.has(skipKey))return null;
   const playing=now-time.uncertaintyMs>=start;
   const contacts=playing?model.ownRoleFilm?.contacts??null:null;
-  const key=own.binding;
+  const key=JSON.stringify([own.binding,model.playerCount,start,setup.endsAt]);
   if(key!==storyBinding){storyBinding=key;storyElapsed=0;}
   storyElapsed=Math.max(storyElapsed,now-start);
   const story:PrivateRoleStory={key,t:storyElapsed,playing,
