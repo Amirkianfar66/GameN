@@ -6,6 +6,30 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 11 December 2026: the person across the Private Room's table looks at you, and moves
+
+**Recorded by the Lead Designer from the owner's message** (about 00:38 UTC). The owner was answering the Lead's question on version 3 of the 3D Jail and Private Room. Every approved face has its eyes to the side, so the person across the table looks past you. Should new faces be drawn so that they look at you? Word for word:
+
+> Yes let's do it like sometimes the person look at you and sometimes rotate this feels more alive
+
+**What it decides:**
+- **New faces that look at you:** each character gets a face with the eyes on the viewer, drawn from the face the owner approved on 7 November. Echo's eyes are behind the visor, so Echo's face stays as it is.
+- **The person across the table is alive:** sometimes they look at you, and sometimes they turn away, at irregular moments.
+- **The approved faces don't change:** the new face is added beside them.
+
+**How the Lead briefed the builders:**
+- **Motion & Cinematics draws the new faces.** Only the eyes move; nothing else of the face changes. No AI pictures.
+- **The Three.js builder makes the person turn:** to you, away to the side, or down to the table, and back. With Reduce Motion on, they hold still and look at you.
+- **Privacy is unchanged:**
+  - The room still appears only on the two talking phones.
+  - The movement is only there for life. It never depends on anyone's role, side or what they said.
+
+**What stays as it is:**
+- The owner approves the new faces before they are used.
+- Integration ports the new faces into the game's crew drawing, and owns merge, release and the staging deploy.
+
+**What it does not settle:** whether the people in other rooms (the Jail, Rooms A and B) get the new face or the movement. They stay as they are until the owner decides.
+
 ## 10 December 2026: the Jail and the Private Room in 3D, like the Food room
 
 **Recorded by the Lead Designer from the owner's message** (about 15:07 UTC). The owner had played the staging build: the #408 game, release `c5d27c9d`, with the 3D Food Task. Word for word:
