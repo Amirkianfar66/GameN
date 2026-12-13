@@ -6,6 +6,35 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 13 December 2026: the 3D Jail and Private Room approved for a staging human test
+
+**Recorded by the Lead Designer from the owner's message** (14:16 UTC). The Lead had reviewed the new faces inside the 3D Private Room and asked: "Do you approve the 3D Jail and Private Room, and want me to hand them to Codex for a staging test?" Word for word:
+
+> I approve all them here that is our first try to move to the idea of Three.js and painting rooms
+
+**What it decides:**
+- **The owner approves the 3D Jail and Private Room** as built on the Three.js builder's draft pull request #415 at `a7ca7d47`. They are made with Three.js and painted in code like the Food room, laid out from the plates approved on [2 December](#2-december-2026-the-four-fixed-rooms-approved). The person across the Private Room's table moves, with the new faces that look at you.
+- **They go to Integration for a staging human test.** Integration builds them into the game, and owns merge, release and the staging deploy.
+- **The owner calls it the first try** at moving the rooms to Three.js and painting.
+
+**What stays as it is:**
+- **Privacy:**
+  - Each phone draws only what its own view already gives.
+  - The Blackout draws no one.
+  - The Private Room appears only on the two talking phones.
+  - The partner's movement reads only a seed chosen on the phone and the time.
+- **Without WebGL,** today's 2D rooms stay.
+- **Unchanged rooms:** the Food room and Food 0.2.2, Rooms A and B, the Command Room and the Hospital.
+- **No rules change.** The rooms only draw; they decide nothing.
+- **The Lead checks the build in the game at 390 × 844 before the owner's human test.**
+
+**What it does not settle:**
+- Whether other rooms move to Three.js and painting.
+- Whether the people in other rooms get the new face or the movement.
+- The films that show these rooms.
+
+These stay as they are until the owner decides.
+
 ## 13 December 2026: the owner approves the new faces that look at you
 
 **Recorded by the Lead Designer from the owner's message** (13:53 UTC). The owner was answering the Lead's question: "Do you approve the new faces where the person across the Private Room table looks at you?" Word for word:
