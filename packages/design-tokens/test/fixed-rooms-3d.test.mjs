@@ -6,6 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
   JAIL_ROOM3D_VERSION, JAIL_PLACES, JAIL_BENCH, JAIL_PEOPLE_SCALE, JAIL_VIEW_KEYS, JAIL_PERSON_KEYS,
@@ -19,6 +20,8 @@ import {
 import { assertCanPaint } from '../../../design/phone-ui/components/room3d-kit/support.mjs';
 import { seatedFacingSvg, SEATED_ANGLE } from '../../../design/phone-ui/components/room3d-kit/seated.mjs';
 import { INJURED } from '../../../apps/game/hosted/scene-drawing/gestures.mjs';
+import { HEADS } from '../../../apps/game/hosted/crew-drawing/head.mjs';
+import { AT_YOU, atYouArt } from '../../../design/phone-ui/components/faces-at-you/at-you.mjs';
 
 const COMPONENTS = new URL('../../../design/phone-ui/components/', import.meta.url);
 const source = path => readFileSync(fileURLToPath(new URL(path, COMPONENTS)), 'utf8');
@@ -64,7 +67,7 @@ test('the entries, the views and the places load without Three.js; the scenes lo
   assert.match(source('private-room3d/private-room3d.mjs'), /await import\('\.\/scene\.mjs'\)/);
   assert.match(source('jail-room3d/scene.mjs'), /from 'three'/);
   assert.equal(JAIL_ROOM3D_VERSION, 'jail-room3d-0.3.0');
-  assert.equal(PRIVATE_ROOM3D_VERSION, 'private-room3d-0.4.0');
+  assert.equal(PRIVATE_ROOM3D_VERSION, 'private-room3d-0.5.0');
 });
 
 test('the Jail reads only its view: any other key is refused by name, its value never read', () => {
@@ -292,4 +295,62 @@ test('only the Private Room\'s partner moves: the Jail has no motion and wakes i
   assert.match(scene, /partnerMoves\(cast, reduced\)/);
   // Every drawing of the motion is one the seated partner can be drawn in.
   for (const [key, f] of Object.entries(PARTNER_FRAMES)) assert.ok(seatedFacingSvg('c8', { ...f, prefix: key, width: 10, height: 10 }).length > 1000, key);
+});
+
+// ── The faces that look at you (the owner, 13 December 2026: "I approve it") ──
+
+test('the faces that look at you are Motion & Cinematics\' file, byte for byte, as the owner approved it', () => {
+  const bytes = readFileSync(fileURLToPath(new URL('faces-at-you/at-you.mjs', COMPONENTS)));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), '631a0dbf40e15728db7e3aa266609dacaa94204650f81c19ff177b6cda9b43c9');
+  assert.equal(AT_YOU, 'at-you');
+});
+
+test('looking at you, the partner has the face that looks at you for the eight with eyes; Echo, away and down keep the approved faces', () => {
+  assert.equal(PARTNER_FRAMES.you.atYou, true);
+  assert.equal(PARTNER_FRAMES.you.head, 'front');
+  for (const [key, f] of Object.entries(PARTNER_FRAMES)) if (key !== 'you') assert.ok(!f.atYou, `${key} must keep the approved face`);
+  const draw = (id, frame, extra = {}) => seatedFacingSvg(id, { ...PARTNER_FRAMES[frame], prefix: 'f', width: 10, height: 10, ...extra });
+  const eight = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'];
+  for (const id of eight) {
+    assert.ok(HEADS[id].eyes.length > 0);
+    const you = draw(id, 'you'), approved = draw(id, 'you', { atYou: false });
+    assert.notEqual(you, approved, `${id} does not look at you`);
+    // The view's own art is in the drawing: each eye's new white and iris, exactly as Motion's view draws them.
+    const moved = [...atYouArt(id, 'probe').matchAll(/<g clip-path="url\(#probe-eye\d+\)"><g clip-path="url\(#probe-open\d+\)">(.*?)<\/g><\/g>/g)].map(m => m[1]);
+    assert.ok(moved.length >= 1, `${id}: Motion's view has no eyes to move`);
+    for (const eye of moved) assert.ok(you.includes(eye), `${id}: the drawing lacks the eye that looks at you`);
+    for (const eye of moved) assert.ok(!approved.includes(eye), `${id}: the approved face already has it`);
+    assert.ok(/at-you/.test(you), `${id}'s face is not the at-you view`);
+    for (const frame of ['away', 'away2', 'down', 'down1']) assert.doesNotMatch(draw(id, frame), /at-you/, `${id} ${frame}`);
+  }
+  // Echo's eyes are behind the visor: the same drawing whether or not the face looks at you.
+  assert.equal(HEADS.c9.eyes.length, 0);
+  assert.equal(draw('c9', 'you'), draw('c9', 'you', { atYou: false }));
+  assert.doesNotMatch(draw('c9', 'you'), /at-you/);
+});
+
+test('with the faces, reduced motion still holds the partner looking at you, and the Blackout still draws no one', () => {
+  for (const t of [0, 2500, 90000]) assert.equal(partnerMotion({ reduced: true }).at(t).frame, 'you');
+  assert.equal(PARTNER_FRAMES[partnerMotion({ reduced: true }).at(0).frame].atYou, true);
+  for (const self of ['seat-2', 'seat-5']) {
+    const dark = privateCast({ pair: PAIR, self, lighting: 'dark' });
+    assert.equal(dark.other, null);
+    assert.equal(partnerMoves(dark, false), false);
+  }
+});
+
+test('when the partner looks at you never depends on a role, side or what was said: only the phone\'s seed and the time', () => {
+  // The same seed and time give the same look whatever else is going on; the motion is given nothing else to read.
+  for (const key of ['role', 'side', 'team', 'claim', 'said', 'talk', 'evidence']) {
+    assert.throws(() => partnerMotion({ seed: 11, [key]: 'anything' }), { name: 'TypeError', message: `The partner's motion has no ${key}` });
+  }
+  const a = partnerMotion({ seed: 11 }), b = partnerMotion({ seed: 11 });
+  for (let t = 0; t < 30000; t += 113) assert.deepEqual(a.at(t), b.at(t));
+  assert.equal(partnerMotion.length <= 1, true);
+  assert.equal(a.at.length, 1);
+  // The scene seeds it on the phone, at random unless a seed is given, and passes it the time alone.
+  const scene = source('private-room3d/scene.mjs');
+  assert.match(scene, /partnerMotion\(reduced \? \{ reduced \} : \{ seed: ownSeed \}\)/);
+  assert.match(scene, /motion\.at\(now\(\) - shownAt\)/);
+  assert.match(scene, /getRandomValues/);
 });

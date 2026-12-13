@@ -13,10 +13,12 @@ The Food room keeps its own painter (`../food-room3d/paint.mjs`), unchanged. Thi
 | `stage.mjs` | A room's own WebGL renderer, drawn into the host's 2D canvas only when something changes; the lost-context callback; dispose. | yes |
 | `support.mjs` | Whether a room can be drawn here: a 2D canvas and WebGL, checked before Three.js loads (`assertCanPaint`, `NoWebGLError`). | no |
 | `figures.mjs` | The people: the game's own crew drawings, rasterized once into an atlas and shown on a plane turned to the camera, with a floor shadow. Also where each person is on the picture (`span`), for tests and review. | yes |
-| `seated.mjs` | The private talk's partner, seated and facing you. This is the room people's seated pose, drawn by their rig at a given angle and head tilt, with the character's approved face or eyes down. Nothing new is drawn. | no |
+| `seated.mjs` | The private talk's partner, seated and facing you. This is the room people's seated pose, drawn by their rig at a given angle and head tilt, with the character's approved face or eyes down; looking at you, the approved face on Motion & Cinematics' `at-you` view (`../faces-at-you`). Nothing new is drawn. | no |
 
 ## Rules it keeps
 
 - **Nothing in the rooms is a picture.** No plate, and no generated image, is inside a room. The people are the game's own figures.
-- **People are drawn only from the game's poses and the room people's.** An unknown gesture throws. The seated partner shows only the approved face or eyes down.
+- **People are drawn only from the game's poses and the room people's.**
+  - An unknown gesture throws.
+  - The seated partner shows only the approved face, its approved view that looks at you, or eyes down.
 - **Three.js 0.170.0** is not yet in the repository's manifests; Integration adds it.

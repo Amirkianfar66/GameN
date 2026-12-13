@@ -3,7 +3,8 @@
 // The private talk's room, painted as the Food room is, seen by one of the two talkers from their own chair at seated
 // eye height, across the round table to the other. The other talker is the game's own crew figure, seated and facing
 // you at a three-quarter angle, hands on the table: the room people's seated pose drawn by their rig with the
-// character's own approved face (room3d-kit/seated.mjs; the Lead, 10 December 2026).
+// character's own approved face, looking at you with Motion & Cinematics' faces (room3d-kit/seated.mjs; the owner,
+// 13 December 2026).
 //
 //   const room = await createPrivateRoom3d({ canvas, versions, reducedMotion, onLost, seed });
 //   await room.update({ pair, self, lighting });     // pair: the two talkers { seat, character }, from the public talk
@@ -30,7 +31,7 @@ import { PRIVATE_PLACES, PRIVATE_SIZE, PRIVATE_TABLE, PRIVATE_LAMP, PRIVATE_PEOP
 import { checkPrivateView, privateCast, PRIVATE_VIEW_KEYS, PRIVATE_TALKER_KEYS } from './view.mjs';
 import { partnerMotion, partnerMoves, PARTNER_FRAMES, PARTNER_TURNS, PARTNER_TIMING } from './motion.mjs';
 
-export const PRIVATE_ROOM3D_VERSION = 'private-room3d-0.4.0';
+export const PRIVATE_ROOM3D_VERSION = 'private-room3d-0.5.0';
 export { PRIVATE_PLACES, PRIVATE_SIZE, PRIVATE_TABLE, PRIVATE_LAMP, PRIVATE_PEOPLE_SCALE, checkPrivateView, privateCast, PRIVATE_VIEW_KEYS, PRIVATE_TALKER_KEYS, NoWebGLError };
 export { partnerMotion, partnerMoves, PARTNER_FRAMES, PARTNER_TURNS, PARTNER_TIMING };
 

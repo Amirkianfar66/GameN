@@ -1,6 +1,6 @@
 # Private Room 3D
 
-Designer's runtime component for the private talk's room in 3D (`private-room3d-0.4.0`). It draws one talker's view from their own chair: across the round table to the other talker.
+Designer's runtime component for the private talk's room in 3D (`private-room3d-0.5.0`). It draws one talker's view from their own chair: across the round table to the other talker.
 
 The room is painted in code, the way the Food room is. Plate FP-2c and its camera report (approved 2 December 2026) are references for the layout, props and colours only. No picture of the plate, and no generated image, is used. The owner asked for the Private Room in 3D on 10 December 2026.
 
@@ -46,7 +46,7 @@ The other talker is drawn from the room people's own parts (`../room3d-kit/seate
 - with the character's own approved face: the traced head, its `'front'` view;
 - their hands rest on the table's edge.
 
-Nothing new is drawn. The approved face's eyes glance to the side.
+Looking at you, the face is Motion & Cinematics' `at-you` view of the same approved face (`../faces-at-you/at-you.mjs`): only the pupils are moved, to the middle of the eyes. The owner approved it on 13 December 2026 ("I approve it"), as seen on the moving partner on the review page. Echo's eyes are behind the visor, so Echo keeps the approved face. Turned away, the approved face's eyes glance to the side. Looking down, it shows the approved eyes-down view.
 
 ## The partner, alive
 
@@ -59,7 +59,10 @@ The owner asked for this on 11 December 2026: "sometimes the person look at you 
   - A glance down is held 1.1–2.2 s.
   - The first glance comes 1.4–3.6 s after the partner is shown.
 - **A turn is a head-and-shoulders turn, never a pop.** Over 0.44 s (away) or 0.38 s (down), the drawing steps through drawings made in between. The body's angle eases from 35° to 66° for away. For down, the head tips forward and the eyes lower.
-- **Every drawing is the seated pose with an approved head.** For 'you', the approved three-quarter face stands in until Motion & Cinematics' face that looks at you is approved; it is then swapped in at `PARTNER_FRAMES.you`.
+- **Every drawing is the seated pose with an approved head.**
+  - 'you' (`PARTNER_FRAMES.you`) has the face that looks at you.
+  - The drawings in between, 'away' and 'down', keep the approved faces.
+  - So when the partner leaves a look at you, the eyes go to the side first and the head and shoulders follow.
 
 What it costs, and when it stops:
 
@@ -90,6 +93,9 @@ These are as in `../jail-room3d`:
 
 - `three` **0.170.0**, loaded by `scene.mjs` only. Integration adds it to the manifests.
 - `../room-people`, for the seated pose, the rig and the turned heads. The game's crew drawing comes through it.
+- `../faces-at-you/at-you.mjs`, Motion & Cinematics' faces that look at you.
+  - It is copied byte for byte from their branch at `4c4a43d8` (sha256 `631a0dbf…9b43c9`) and not edited here.
+  - Their documentation and tests stay with their pull request.
 - `../room3d-kit`.
 
 ## Files
@@ -110,6 +116,10 @@ These are as in `../jail-room3d`:
 - the inputs it takes and refuses, and that nothing private is read;
 - that only the two talkers see the room;
 - that the Blackout draws no one;
+- the faces that look at you:
+  - the file matches Motion's, byte for byte;
+  - 'you' has the face that looks at you for the eight characters with eyes;
+  - Echo, away and down keep the approved faces;
 - the partner's motion:
   - it takes only a seed and reduced motion;
   - it looks at you most of the time, at irregular moments;

@@ -9,12 +9,13 @@
 
 /**
  * The partner's drawings, each the room people's seated pose (room3d-kit/seated.mjs) at an angle round their front,
- * with a head and a tilt. 'you' looks at you: until Motion & Cinematics' face that looks at you is approved, it is
- * the approved three-quarter face, a stand-in. 'away' is turned to the side; 'down' looks down to the table (the
- * approved eyes-down view). The others are the drawings in between.
+ * with a head and a tilt. 'you' looks at you: the approved face with Motion & Cinematics' eyes that look at you
+ * (atYou; approved by the owner on 13 December 2026; Echo keeps the approved face). 'away' is turned to the side with
+ * the approved face, its eyes to the side; 'down' looks down to the table (the approved eyes-down view). The others
+ * are the drawings in between, with the approved faces.
  */
 export const PARTNER_FRAMES = Object.freeze({
-  you: Object.freeze({ angle: 35, head: 'front', tilt: 2 }),
+  you: Object.freeze({ angle: 35, head: 'front', tilt: 2, atYou: true }),
   away1: Object.freeze({ angle: 41, head: 'front', tilt: 1.6 }),
   away2: Object.freeze({ angle: 48, head: 'front', tilt: 1.1 }),
   away3: Object.freeze({ angle: 55, head: 'front', tilt: 0.6 }),
