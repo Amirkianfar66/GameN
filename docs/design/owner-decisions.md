@@ -6,6 +6,31 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 13 December 2026: the owner approves the new faces that look at you
+
+**Recorded by the Lead Designer from the owner's message** (13:53 UTC). The owner was answering the Lead's question: "Do you approve the new faces where the person across the Private Room table looks at you?" Word for word:
+
+> I approve it
+
+**What it approves:**
+- **The new faces that look at you,** asked for on [11 December](#11-december-2026-the-person-across-the-private-rooms-table-looks-at-you-and-moves). Motion & Cinematics drew them in `design/phone-ui/components/faces-at-you/at-you.mjs`, on its draft pull request #419 at `4c4a43d8`.
+- **As the owner saw them:** on the person across the table in the moving 3D Private Room, on the Three.js builder's review page.
+- **What the faces are:**
+  - Each one is the face the owner approved on 7 November, with only the eyes moved so that they look at the viewer.
+  - Echo's face is unchanged, because Echo's eyes are behind the visor.
+  - The approved faces are not changed. The new face is added beside them.
+
+**What happens next:**
+- The Three.js builder adds the new faces to the 3D Private Room on its draft pull request #415, with a test.
+- Integration ports them into the game's crew drawing, and owns merge, release and the staging deploy.
+- Nothing goes to staging until the owner says to go ahead.
+
+**Privacy is unchanged:**
+- The room still appears only on the two talking phones.
+- The movement is only there for life. It never depends on anyone's role, side or what they said.
+
+**What it does not settle:** whether the people in other rooms (the Jail, Rooms A and B) get the new face or the movement. They stay as they are until the owner decides.
+
 ## 11 December 2026: the person across the Private Room's table looks at you, and moves
 
 **Recorded by the Lead Designer from the owner's message** (about 00:38 UTC). The owner was answering the Lead's question on version 3 of the 3D Jail and Private Room. Every approved face has its eyes to the side, so the person across the table looks past you. Should new faces be drawn so that they look at you? Word for word:
