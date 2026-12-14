@@ -67,7 +67,7 @@ test('the entries, the views and the places load without Three.js; the scenes lo
   assert.match(source('jail-room3d/jail-room3d.mjs'), /await import\('\.\/scene\.mjs'\)/);
   assert.match(source('private-room3d/private-room3d.mjs'), /await import\('\.\/scene\.mjs'\)/);
   assert.match(source('jail-room3d/scene.mjs'), /from 'three'/);
-  assert.equal(JAIL_ROOM3D_VERSION, 'jail-room3d-0.4.0');
+  assert.equal(JAIL_ROOM3D_VERSION, 'jail-room3d-0.5.0');
   assert.equal(PRIVATE_ROOM3D_VERSION, 'private-room3d-0.6.0');
 });
 
@@ -313,13 +313,28 @@ test('the walls\' small things are built once and merged per material: no draw c
   assert.match(source('room3d-kit/build.mjs'), /export function mergeStatic\(holder\)/);
   for (const file of ['jail-room3d/room.mjs', 'private-room3d/room.mjs']) {
     const text = source(file);
-    assert.match(text, /createBuilder\(detail, ink, \{ lean: true \}\)/, `${file} builds its wall detail lean`);
+    assert.match(text, /createBuilder\(detail, ink, \{ lean: true(, shine)? \}\)/, `${file} builds its wall detail lean`);
     const merged = text.indexOf('mergeStatic(detail);'), returned = text.lastIndexOf('return { group, setLighting');
     assert.ok(merged > 0 && merged < returned, `${file} merges its wall detail before the room is returned`);
     assert.doesNotMatch(text, /setTimeout|requestAnimationFrame|setInterval/, `${file} runs something per frame`);
   }
   // Behind the other talker's face the Private Room's side walls are kept calm.
   assert.match(source('private-room3d/room.mjs'), /calmPatch\(group, at\(0\.004, face\.y, face\.z\)/);
+});
+
+test('the Jail\'s walls read at a glance by painted light: no light added, the highlights merged, the washes and the lift only in the lit room, calm where heads are seen', () => {
+  const text = source('jail-room3d/room.mjs');
+  // The same six lights as before: the panel, its glow, the fill, the caged lamp, the signal and the room's own.
+  assert.equal((text.match(/new THREE\.(Hemisphere|Spot|Point|Directional|Ambient|RectArea)Light\(/g) ?? []).length, 6);
+  // Every pipe's highlight goes into the wall detail, merged with it.
+  assert.match(text, /const shine = \{ material: M\.shine, holder: detail, light \}/);
+  // The light washed on the walls and the walls' lift are the lit room's only; in the Blackout the highlights are all but out.
+  assert.match(text, /lampHalo\.visible = washes\.visible = !dark/);
+  assert.match(text, /setScalar\(dark \? 1 : WALL_LIFT\)/);
+  assert.match(text, /M\.shine\.emissiveIntensity = dark \? 0\.06 :/);
+  // Calm where a head is seen against a wall, as one mesh.
+  assert.match(text, /calmPatches\(group, \[/);
+  assert.match(source('room3d-kit/build.mjs'), /export function calmPatches\(group, patches, color/);
 });
 
 // ── The faces that look at you (the owner, 13 December 2026: "I approve it") ──

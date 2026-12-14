@@ -7,7 +7,8 @@
 // hatch and the basin under it, its dispenser beside it; the corner pipe; on the left wall the vent and the tally marks,
 // the bench along it, a fuse box, a vent grille, a junction box and its cables; on the right wall a conduit pair, an
 // electrical panel, a junction box and its cables, a vent grille and patches; pipes down the corners and along the walls'
-// feet, all clamped;
+// feet, all clamped; every pipe's highlight, the boxes' lit edges, the lamps' light washed on the walls, and the wall
+// kept calm where a head is seen against it;
 // the ceiling's light panel, pipes and the floor's drain. x runs across the room, y up, z from the open front (0) to the
 // back wall.
 //
@@ -22,7 +23,7 @@
 
 import * as THREE from 'three';
 import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, hazardBands, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, rng, scratches } from '../room3d-kit/paint.mjs';
-import { createBuilder, roomShell, cornerShade, lightPool, mergeStatic } from '../room3d-kit/build.mjs';
+import { createBuilder, roomShell, cornerShade, lightPool, mergeStatic, mergeGeometries, calmPatches } from '../room3d-kit/build.mjs';
 import { JAIL_SIZE, JAIL_BENCH, JAIL_PLACES, JAIL_SET_VIEW } from './places.mjs';
 
 export { JAIL_SIZE, JAIL_BENCH, JAIL_PLACES, JAIL_SET_VIEW };
@@ -30,6 +31,8 @@ export { JAIL_SIZE, JAIL_BENCH, JAIL_PLACES, JAIL_SET_VIEW };
 /** The Jail's approved tones (tokens 0.5.0, the camera report's colours) and its ink. */
 export const JAIL_PALETTE = palette({ deep: '#45100F', shadow: '#7E1B19', mid: '#BE2D26', light: '#E85C44', pale: '#F6A78F', ink: '#250605' });
 const P = JAIL_PALETTE, { W, D, H } = JAIL_SIZE;
+/** How much brighter the walls' paint is in the lit room (the Lead, 14 December 2026: the detail must read at a glance). */
+const WALL_LIFT = 1.45;
 
 // ── Textures drawn for the Jail ──
 function ventTexture() {
@@ -100,8 +103,8 @@ export function buildJail() {
   const ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.ink), side: THREE.BackSide });
   const std = o => new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0.08, ...o });
   const T = {
-    wall: steelPanel(P, { w: 256, h: 244, seed: 3, rivets: 4, wear: 1.4, split: 0.36, vsplit: 0.58, worn: 44, thin: 6, patches: 1, cuts: 12, edge: 0.5 }),
-    front: steelPanel(P, { w: 256, h: 244, seed: 5, rivets: 4, field: false, wear: 1.3, split: 0.5, worn: 40, thin: 5, cuts: 10, edge: 0.5 }),
+    wall: steelPanel(P, { w: 256, h: 244, seed: 3, rivets: 4, wear: 1.5, split: 0.36, vsplit: 0.58, worn: 50, thin: 6, patches: 1, cuts: 16, edge: 0.6, bold: 1 }),
+    front: steelPanel(P, { w: 256, h: 244, seed: 5, rivets: 4, field: false, wear: 1.4, split: 0.5, worn: 46, thin: 5, cuts: 14, edge: 0.6, bold: 1 }),
     door: steelPanel(P, { w: 200, h: 300, seed: 7, rivets: 5, wear: 1.2 }), floor: deckPlates(P, { seed: 8, dark: 0.42, wear: 0.9 }), ceiling: ceilingPanels(P, { seed: 9, wear: 0.9 }),
     prop: propSteel(P, { seed: 10, tone: 0.3, wear: 0.8 }), propDark: propSteel(P, { seed: 12, tone: -0.2, wear: 0.8 }), bands: hazardBands(P, { seed: 14 }),
     vent: ventTexture(), tally: tallyTexture(), hatch: hatchTexture(), keypad: keypadTexture(false), keypadDark: keypadTexture(true),
@@ -122,13 +125,21 @@ export function buildJail() {
     redGlow: new THREE.MeshBasicMaterial({ map: T.red, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
     basin: std({ color: new THREE.Color(mix(P.mid, P.pale, 0.2)), roughness: 0.35, metalness: 0.15 }),
     cable: std({ color: new THREE.Color(mix(P.deep, P.ink, 0.3)), roughness: 0.7 }),
+    // The pipes' highlights and the boxes' lit edges: a light that glows a little, so it reads in the red dark as the
+    // plates paint it (lit, it shares the pipes' shader).
+    shine: std({ color: new THREE.Color(mix(P.mid, P.light, 0.5)), emissive: new THREE.Color(mix(P.light, P.pale, 0.55)), emissiveIntensity: 0.9, roughness: 0.4, metalness: 0.1 }),
   };
+  // The lamps' light washed over the walls round them (the panel's on the side walls, the caged lamp's over the door).
+  M.wash = M.halo.clone(); M.wash.opacity = 0.38;
   T.ceiling.offset.set(0.5, 0); // the ceiling's seams off the room's centre line, under the light
   for (const t of [T.wall, T.front]) t.offset.set(0.31, 0); // the walls' seams off the corners
-  const B = createBuilder(group, ink);
-  // The walls' small things (conduits, clamps, boxes, cables, grilles): built lean, then merged into a few meshes.
+  // The walls' small things (conduits, clamps, boxes, cables, grilles): built lean, then merged into a few meshes. Every
+  // pipe's highlight goes in with them; the light comes from above and from the middle of the room.
   const detail = new THREE.Group(); detail.name = 'wall detail'; group.add(detail);
-  const BW = createBuilder(detail, ink, { lean: true });
+  const light = p => new THREE.Vector3(-p.x * 0.5, 1, (D * 0.45 - p.z) * 0.25).normalize();
+  const shine = { material: M.shine, holder: detail, light };
+  const B = createBuilder(group, ink, { shine });
+  const BW = createBuilder(detail, ink, { lean: true, shine });
   roomShell(group, JAIL_SIZE, { floor: M.floor, ceiling: M.ceiling, wall: M.wall, front: M.front, tileWall: [0.98, 0.94] });
 
   // The skirting: a darker band along each wall's foot.
@@ -195,24 +206,25 @@ export function buildJail() {
   for (const z of [bz0 + 0.15, bz1 - 0.15]) B.box([0.42, bs - 0.08, 0.08], M.propDark, { pos: [xl + 0.25, (bs - 0.08) / 2, z], tile: [0.4, 0.4], name: 'bench leg' });
 
   // ── The left wall's other things, at eye level in J3's and J4's views; clear of the heads of the two on the bench ──
-  // A conduit run above the bench, clamped, from the front corner to the back; a pipe down the front corner.
-  const runL = [[xl + 0.05, H - 0.2, 0.35], [xl + 0.05, 2.06, 0.55], [xl + 0.05, 2.06, D - 0.35]];
+  // A conduit run along the wall, clamped, from the front corner to before the tally marks, rising there to the ceiling;
+  // a pipe down the front corner.
+  const runL = [[xl + 0.05, H - 0.2, 0.35], [xl + 0.05, 1.84, 0.55], [xl + 0.05, 1.84, 3.6], [xl + 0.05, H - 0.2, 3.6]];
   BW.pipe(runL, 0.026, M.pipe, { name: 'left conduit', bend: 0.15 }); BW.clamps(runL, 0.026, 0.55, M.propDark, { name: 'conduit clamp' });
   const cornerL = [[xl + 0.09, H, 0.12], [xl + 0.09, 0.05, 0.12]];
   BW.pipe(cornerL, 0.045, M.pipe, { name: 'front left corner pipe' }); BW.clamps(cornerL, 0.045, 0.7, M.propDark, { name: 'pipe clamp' });
   // A fuse box at the front, its conduit up; a vent grille and a junction box before the bench, its cables down.
-  BW.box([0.1, 0.62, 0.48], M.propDark, { pos: [xl + 0.05, 1.5, 0.95], tile: [0.4, 0.4], name: 'fuse box' });
-  BW.box([0.02, 0.5, 0.36], M.prop, { pos: [xl + 0.105, 1.5, 0.95], tile: [0.3, 0.3], name: 'fuse box door' });
-  BW.box([0.03, 0.12, 0.03], M.pipe, { pos: [xl + 0.125, 1.5, 1.08], name: 'fuse box handle', ink: 0.004 });
-  BW.pipe([[xl + 0.05, 1.81, 0.95], [xl + 0.05, 2.06, 0.95]], 0.02, M.pipe, { name: 'fuse box conduit', flanges: false });
+  BW.box([0.1, 0.62, 0.48], M.propDark, { pos: [xl + 0.05, 1.4, 0.95], tile: [0.4, 0.4], name: 'fuse box' });
+  BW.box([0.02, 0.5, 0.36], M.prop, { pos: [xl + 0.105, 1.4, 0.95], tile: [0.3, 0.3], name: 'fuse box door' });
+  BW.box([0.03, 0.12, 0.03], M.pipe, { pos: [xl + 0.125, 1.4, 1.08], name: 'fuse box handle', ink: 0.004 });
+  BW.pipe([[xl + 0.05, 1.71, 0.95], [xl + 0.05, 1.84, 0.95]], 0.02, M.pipe, { name: 'fuse box conduit', flanges: false });
   BW.box([0.05, 0.4, 0.62], M.vent, { pos: [xl + 0.025, 1.42, 1.9], name: 'left vent' });
-  BW.box([0.12, 0.3, 0.26], M.prop, { pos: [xl + 0.06, 1.62, 2.82], tile: [0.4, 0.4], name: 'left junction box' });
-  BW.pipe([[xl + 0.06, 1.77, 2.82], [xl + 0.06, 2.06, 2.82]], 0.02, M.pipe, { name: 'junction conduit', flanges: false });
+  BW.box([0.12, 0.3, 0.26], M.prop, { pos: [xl + 0.06, 1.52, 2.82], tile: [0.4, 0.4], name: 'left junction box' });
+  BW.pipe([[xl + 0.06, 1.67, 2.82], [xl + 0.06, 1.84, 2.82]], 0.02, M.pipe, { name: 'junction conduit', flanges: false });
   for (const [dz, r] of [[-0.06, 0.012], [0, 0.014], [0.06, 0.011]]) {
-    const run = [[xl + 0.05, 1.47, 2.82 + dz], [xl + 0.05, 0.42, 2.82 + dz], [xl + 0.05, 0.3, 2.95 + dz]];
+    const run = [[xl + 0.05, 1.37, 2.82 + dz], [xl + 0.05, 0.42, 2.82 + dz], [xl + 0.05, 0.3, 2.95 + dz]];
     BW.pipe(run, r, M.cable, { name: 'cable', flanges: false, ink: 0.004 });
   }
-  BW.clamps([[xl + 0.05, 1.4, 2.82], [xl + 0.05, 0.5, 2.82]], 0.05, 0.3, M.propDark, { name: 'cable clamp' });
+  BW.clamps([[xl + 0.05, 1.3, 2.82], [xl + 0.05, 0.5, 2.82]], 0.05, 0.3, M.propDark, { name: 'cable clamp' });
   // A low pipe along the wall's foot, before the bench.
   const lowL = [[xl + 0.06, 0.3, 0.2], [xl + 0.06, 0.3, 3.2]];
   BW.pipe(lowL, 0.03, M.pipe, { name: 'left low pipe', flanges: false }); BW.clamps(lowL, 0.03, 0.6, M.propDark, { name: 'pipe clamp' });
@@ -223,7 +235,7 @@ export function buildJail() {
   BW.box([0.03, 0.36, 0.5], M.prop, { pos: [xr - 0.015, 0.62, 2.4], tile: [0.4, 0.4], name: 'patch' });
   // A conduit pair along the wall at waist height, clamped, rising to the ceiling at the front and into a box at the back.
   for (const [y, r, name] of [[1.2, 0.028, 'right conduit'], [1.29, 0.022, 'right conduit 2']]) {
-    const run = [[xr - 0.06, H - 0.2, 0.42 + (y - 1.2)], [xr - 0.06, y, 0.62 + (y - 1.2)], [xr - 0.06, y, 4.66]];
+    const run = [[xr - 0.06, H - 0.2, 0.42 + (y - 1.2)], [xr - 0.06, y, 0.62 + (y - 1.2)], [xr - 0.06, y, 3.72]];
     BW.pipe(run, r, M.pipe, { name, bend: 0.15 }); BW.clamps(run, r, 0.55, M.propDark, { name: 'conduit clamp' });
   }
   const cornerR = [[xr - 0.09, H, 0.12], [xr - 0.09, 0.05, 0.12]];
@@ -243,12 +255,13 @@ export function buildJail() {
   // A cable bundle down from the pipe run to the conduits, beside the vent, clamped.
   for (const [dz, r] of [[0, 0.014], [0.045, 0.012], [0.085, 0.013]]) BW.pipe([[xr - 0.05, H - 0.14, 3.32 + dz], [xr - 0.05, 1.36, 3.32 + dz]], r, M.cable, { name: 'cable', flanges: false, ink: 0.004 });
   BW.clamps([[xr - 0.05, 2.5, 3.36], [xr - 0.05, 1.5, 3.36]], 0.06, 0.45, M.propDark, { name: 'cable clamp' });
-  BW.box([0.12, 0.3, 0.28], M.prop, { pos: [xr - 0.06, 1.25, 4.8], tile: [0.4, 0.4], name: 'right junction box 2' });
-  BW.pipe([[xr - 0.06, 1.4, 4.8], [xr - 0.06, H, 4.8]], 0.022, M.pipe, { name: 'junction riser' });
-  // The basin's dispenser, on the wall beside it.
-  BW.box([0.11, 0.3, 0.22], M.basin, { pos: [xr - 0.055, 1.18, 5.02], name: 'dispenser' });
-  BW.box([0.02, 0.05, 0.12], M.pit, { pos: [xr - 0.115, 1.06, 5.02], name: 'dispenser slot', ink: 0.004 });
-  BW.cylinder(0.014, 0.014, 0.05, M.pipe, { pos: [xr - 0.09, 1.0, 5.02], name: 'dispenser nozzle', ink: 0.004 });
+  // The conduits end in a second junction box, its riser to the ceiling; both short of where J3's and J4's heads are seen.
+  BW.box([0.12, 0.3, 0.28], M.prop, { pos: [xr - 0.06, 1.25, 3.85], tile: [0.4, 0.4], name: 'right junction box 2' });
+  BW.pipe([[xr - 0.06, 1.4, 3.85], [xr - 0.06, H, 3.85]], 0.022, M.pipe, { name: 'junction riser' });
+  // The basin's dispenser, on the wall beside it, above where J4's head is seen.
+  BW.box([0.11, 0.3, 0.22], M.basin, { pos: [xr - 0.055, 1.42, 5.02], name: 'dispenser' });
+  BW.box([0.02, 0.05, 0.12], M.pit, { pos: [xr - 0.115, 1.3, 5.02], name: 'dispenser slot', ink: 0.004 });
+  BW.cylinder(0.014, 0.014, 0.05, M.pipe, { pos: [xr - 0.09, 1.24, 5.02], name: 'dispenser nozzle', ink: 0.004 });
   // A low pipe along the wall's foot.
   const lowR = [[xr - 0.06, 0.32, 0.2], [xr - 0.06, 0.32, D - 0.5]];
   BW.pipe(lowR, 0.03, M.pipe, { name: 'right low pipe', flanges: false }); BW.clamps(lowR, 0.03, 0.6, M.propDark, { name: 'pipe clamp' });
@@ -291,6 +304,39 @@ export function buildJail() {
   const redLight = new THREE.PointLight(new THREE.Color('#FF3A28'), 0, 3.2, 1.6); redLight.position.set(1.58, 1.5, zb - 0.4); redLight.name = 'signal light';
   group.add(hemi, spot, spot.target, glow, fill, lamp, redLight);
 
+  // ── What makes the walls read at a glance, as the plate's do (the Lead, 14 December 2026) ──
+  // The boxes' lit top edges: a thin strip of the highlight along each box's top edge on the room's side.
+  const LIT = new Set(['fuse box', 'wall panel', 'left junction box', 'right junction box', 'right junction box 2', 'dispenser', 'patch', 'left vent', 'right vent']);
+  for (const part of [...detail.children]) {
+    if (!LIT.has(part.name) || part.geometry.type !== 'BoxGeometry') continue;
+    const { width: w, height: h, depth: d } = part.geometry.parameters, [x, y, z] = part.position.toArray(), top = y + h / 2 - 0.007;
+    if (x > W / 2 - 0.3) BW.box([0.018, 0.018, d * 0.94], M.shine, { pos: [x - w / 2 - 0.004, top, z], name: 'lit edge', ink: 0 });
+    else if (x < -W / 2 + 0.3) BW.box([0.018, 0.018, d * 0.94], M.shine, { pos: [x + w / 2 + 0.004, top, z], name: 'lit edge', ink: 0 });
+  }
+  // Calm behind the heads: where each person's head is seen against a wall from the places that see them (worked out
+  // from the places and the views), a soft wash of the wall's own tone quiets the wall's detail.
+  const onLeft = (z, y, w, h) => ({ pos: [xl + 0.004, y, z], rot: [0, Math.PI / 2, 0], size: [w, h] });
+  const onRight = (z, y, w, h) => ({ pos: [xr - 0.004, y, z], rot: [0, -Math.PI / 2, 0], size: [w, h] });
+  const onBack = (x, y, w, h) => ({ pos: [x, y, zb - 0.004], rot: [0, Math.PI, 0], size: [w, h] });
+  calmPatches(group, [
+    onRight(4.55, 1.87, 1.3, 0.8),   // J3's head, seen from J1, J2, J5 and the open front
+    onRight(5.1, 0.9, 0.95, 0.85),   // J4's head, seen from J1, J2 and J5
+    onLeft(3.37, 1.13, 0.75, 0.72),  // J5's head on the bench, seen from J3 and J4
+    onLeft(4.3, 1.08, 1.2, 0.76),    // J1's head on the bench (J3, J4), and J5's from the open front
+    onLeft(5.3, 0.99, 0.8, 0.76),    // J1's head, from the open front
+    onLeft(5.16, 2.04, 0.85, 0.95),  // J2's head at the door, seen from J3 and J4
+    onBack(-1.54, 1.82, 0.72, 0.72), // J2's head, from the open front
+    onBack(1.93, 0.87, 0.72, 0.72),  // J4's head, from the open front
+  ], mix(P.mid, P.shadow, 0.2), 0.6, { order: 0 });
+  // The lamps' light on the walls: round the caged lamp over the door, and from the panel on the side walls' tops.
+  const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
+  const washes = new THREE.Mesh(mergeGeometries([
+    [[0, 2.6, zb - 0.02], [0, Math.PI, 0], [2.6, 1.5]],
+    [[xl + 0.02, 2.45, 2.4], [0, Math.PI / 2, 0], [3.0, 1.3]],
+    [[xr - 0.02, 2.45, 2.4], [0, -Math.PI / 2, 0], [3.0, 1.3]],
+  ].map(([pos, rot, [w, h]]) => new THREE.PlaneGeometry(w, h).applyMatrix4(m4.compose(new THREE.Vector3(...pos), q4.setFromEuler(e4.set(...rot)), one)))), M.wash);
+  washes.name = 'light on the walls'; washes.renderOrder = 3; group.add(washes);
+
   /** The lit room, or the Blackout: the lamps out, a faint deep red, the keypad and the door's signal glowing. */
   function setLighting(lighting) {
     const dark = lighting === 'dark';
@@ -299,7 +345,11 @@ export function buildJail() {
     shade.material.opacity = dark ? 0.6 : 0.85;
     redLight.intensity = dark ? 0.9 : 0;
     M.panel.map = dark ? T.panelOff : T.panelOn; M.panel.needsUpdate = true;
-    M.lamp.color.set(dark ? '#3A1410' : '#FFE4B8'); lampHalo.visible = !dark;
+    M.lamp.color.set(dark ? '#3A1410' : '#FFE4B8'); lampHalo.visible = washes.visible = !dark;
+    M.shine.emissiveIntensity = dark ? 0.06 : 0.9;
+    // In the lit room the walls' paint is lifted, so their detail reads through the lamps' fall-off, as the plate's walls
+    // do (a material's colour above 1 scales its painted texture; the lights and the cost are the same).
+    for (const m of [M.wall, M.front]) m.color.setScalar(dark ? 1 : WALL_LIFT);
     M.keypad.map = dark ? T.keypadDark : T.keypad; M.keypad.needsUpdate = true;
     signalGlow.visible = dark; M.signal.color.set(dark ? '#FF5040' : '#C0302A');
   }

@@ -1,6 +1,6 @@
 # Jail room 3D
 
-Designer's runtime component for the Jail in 3D (`jail-room3d-0.4.0`). It draws one phone's view of the Jail from that player's own place at eye level.
+Designer's runtime component for the Jail in 3D (`jail-room3d-0.5.0`). It draws one phone's view of the Jail from that player's own place at eye level.
 
 The room is painted in code, the way the Food room is. Plate FJ-3c and its camera report (approved 2 December 2026) are references for the layout, props and colours only. No picture of the plate, and no generated image, is used. The owner asked for the Jail in 3D on 10 December 2026. The app keeps today's 2D room wherever this component is not used.
 
@@ -87,11 +87,23 @@ The owner asked on 14 December 2026: "We need more details on the walls of jail 
     - a second junction box and its riser;
     - patches, the basin's dispenser, a corner pipe and a low pipe.
   - **Back wall** (seen from the open front): the caged lamp over the door, with its cage hoops, plate and conduit. The plate's door, keypad, hatch, basin and pipes stay.
-- **People first:** the walls are lower in contrast than the people. The things on the walls stand clear of the heads in every view.
+- **Read at a glance** (the Lead, 14 December 2026), by light as the plate's walls are:
+  - a highlight along the lit side of every pipe and conduit;
+  - lit top edges on the boxes, the panel and the grilles;
+  - each panel bevelled, its top and left edges lit and its bottom and right shaded, with bigger rivets;
+  - brighter scratches, gouges and chipped paint, and darker rust and grime runs;
+  - the lamps' light washed on the walls: round the caged lamp over the door, and from the ceiling panel on the side walls' tops;
+  - in the lit room the walls' paint lifted 1.45 times, so the detail reads through the lamps' fall-off. The red stays.
+- **People first:**
+  - The walls are lower in contrast than the people.
+  - The things on the walls stand clear of every head, in every view.
+  - Where a head is seen against a wall from any place, a soft wash of the wall's own tone keeps that part of the wall calmer than the rest. The places are worked out from the places and the views (`calmPatches` in `../room3d-kit/build.mjs`).
+- **In the Blackout** the lift and the washes are off, and the highlights all but out. No one is drawn.
 - **Nothing is written** anywhere.
 - **Cost:**
   - The detail is painted and built once, when the room is built. Nothing runs per frame.
-  - The small parts are built with fewer segments, then merged into one mesh per material (`mergeStatic` in `../room3d-kit/build.mjs`). They add five to seven draw calls to a frame, and no shader.
+  - The small parts and the highlights are built with fewer segments, then merged into one mesh per material (`mergeStatic`). The calm washes are one mesh, and the light washes another.
+  - Against version 0.3.0, they add seven to ten draw calls to a frame, and no shader.
 
 ## Dependencies
 

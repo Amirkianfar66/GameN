@@ -111,11 +111,11 @@ export function slats(g, P, x, y, w, h, k, n = 6) {
   g.strokeStyle = rgba(P.ink, 0.9); g.lineWidth = 1.8 * k; rrect(g, x, y, w, h, 4 * k); g.stroke();
 }
 /** Scratches and worn edges: short pale strokes, as the plates' steel is worn. */
-export function scratches(g, P, w, h, rand, n, k, color = P.pale) {
+export function scratches(g, P, w, h, rand, n, k, color = P.pale, alpha = 1) {
   g.save(); g.lineCap = 'round';
   for (let i = 0; i < n; i += 1) {
     const x = rand() * w, y = rand() * h, l = (8 + rand() * 30) * k, a = -0.9 + rand() * 0.5;
-    g.strokeStyle = rgba(color, 0.18 + rand() * 0.3); g.lineWidth = (0.6 + rand() * 0.9) * k;
+    g.strokeStyle = rgba(color, Math.min(1, (0.18 + rand() * 0.3) * alpha)); g.lineWidth = (0.6 + rand() * 0.9) * k;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
   }
   g.restore();
@@ -127,7 +127,7 @@ export function scratches(g, P, w, h, rand, n, k, color = P.pale) {
  * paint chipped off in flecks, and scuffs. `amount` scales it all (0 draws none); `low` gathers the grime at the
  * texture's foot (a wall's), or spreads it (a floor's, a ceiling's).
  */
-export function wear(g, P, w, h, rand, k, { amount = 1, low = true, chips = 1, streaks = 1 } = {}) {
+export function wear(g, P, w, h, rand, k, { amount = 1, low = true, chips = 1, streaks = 1, bold = 0 } = {}) {
   if (amount <= 0) return;
   // Grime: soft dark patches, more of them low on a wall.
   for (let i = 0; i < Math.round(14 * amount); i += 1) {
@@ -137,9 +137,9 @@ export function wear(g, P, w, h, rand, k, { amount = 1, low = true, chips = 1, s
   }
   // Rust and dirt run down: thin streaks fading downward.
   g.save(); g.lineCap = 'round';
-  for (let i = 0; i < Math.round(16 * amount * streaks); i += 1) {
-    const x = rand() * w, y = rand() * h * 0.85, l = (14 + rand() * 60) * k;
-    const grd = g.createLinearGradient(x, y, x, y + l); grd.addColorStop(0, rgba(rand() < 0.6 ? P.rust : P.grime, 0.35 + rand() * 0.25)); grd.addColorStop(1, rgba(P.rust, 0));
+  for (let i = 0; i < Math.round(16 * amount * streaks * (1 + 0.5 * bold)); i += 1) {
+    const x = rand() * w, y = rand() * h * 0.85, l = (14 + rand() * 60 * (1 + 0.4 * bold)) * k;
+    const grd = g.createLinearGradient(x, y, x, y + l); grd.addColorStop(0, rgba(rand() < 0.6 ? P.rust : P.grime, Math.min(1, (0.35 + rand() * 0.25) * (1 + 0.8 * bold)))); grd.addColorStop(1, rgba(P.rust, 0));
     g.strokeStyle = grd; g.lineWidth = (0.8 + rand() * 2.2) * k;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rand() - 0.5) * 3 * k, y + l); g.stroke();
   }
@@ -150,7 +150,7 @@ export function wear(g, P, w, h, rand, k, { amount = 1, low = true, chips = 1, s
     for (let j = 0; j < n; j += 1) { const a = (j / n) * Math.PI * 2, rr = r * (0.5 + rand() * 0.8); pts.push([x + Math.cos(a) * rr * (1.4 + rand()), y + Math.sin(a) * rr]); }
     const poly = (dx, dy) => { g.beginPath(); pts.forEach(([px, py], j) => (j ? g.lineTo(px + dx, py + dy) : g.moveTo(px + dx, py + dy))); g.closePath(); };
     g.fillStyle = rgba(P.ink, 0.3); poly(0.6 * k, 0.9 * k); g.fill();
-    g.fillStyle = rgba(rand() < 0.7 ? mix(P.light, P.pale, 0.6) : P.pale, 0.35 + rand() * 0.3); poly(0, 0); g.fill();
+    g.fillStyle = rgba(rand() < 0.7 ? mix(P.light, P.pale, 0.6) : P.pale, Math.min(1, (0.35 + rand() * 0.3) * (1 + 0.4 * bold))); poly(0, 0); g.fill();
   }
   // Scuffs: short bunches of fine light lines.
   g.save(); g.lineCap = 'round';
@@ -158,25 +158,25 @@ export function wear(g, P, w, h, rand, k, { amount = 1, low = true, chips = 1, s
     const x = rand() * w, y = rand() * h, a = -0.6 + rand() * 1.2, n = 3 + Math.floor(rand() * 4);
     for (let j = 0; j < n; j += 1) {
       const l = (6 + rand() * 16) * k, ox = (rand() - 0.5) * 8 * k, oy = (rand() - 0.5) * 5 * k;
-      g.strokeStyle = rgba(P.pale, 0.2 + rand() * 0.25); g.lineWidth = (0.5 + rand() * 0.7) * k;
+      g.strokeStyle = rgba(P.pale, Math.min(1, (0.2 + rand() * 0.25) * (1 + 0.6 * bold))); g.lineWidth = (0.5 + rand() * 0.7) * k;
       g.beginPath(); g.moveTo(x + ox, y + oy); g.lineTo(x + ox + Math.cos(a) * l, y + oy + Math.sin(a) * l); g.stroke();
     }
   }
   g.restore();
 }
 /** A seam across a panel at y: the ink line, its light lip below, and a row of rivets along it. */
-export function seam(g, P, w, y, k, rivets = 6) {
+export function seam(g, P, w, y, k, rivets = 6, bold = 0) {
   g.strokeStyle = rgba(P.ink, 0.9); g.lineWidth = 3 * k; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
-  g.strokeStyle = rgba(P.pale, 0.3); g.lineWidth = 1.2 * k; g.beginPath(); g.moveTo(0, y + 2.6 * k); g.lineTo(w, y + 2.6 * k); g.stroke();
+  g.strokeStyle = rgba(P.pale, 0.3 + 0.35 * bold); g.lineWidth = (1.2 + 0.6 * bold) * k; g.beginPath(); g.moveTo(0, y + 2.6 * k); g.lineTo(w, y + 2.6 * k); g.stroke();
   const sh = g.createLinearGradient(0, y - 14 * k, 0, y); sh.addColorStop(0, rgba(P.deep, 0)); sh.addColorStop(1, rgba(P.deep, 0.22)); g.fillStyle = sh; g.fillRect(0, y - 14 * k, w, 14 * k);
-  for (let i = 0; i < rivets; i += 1) rivet(g, P, (w * (i + 0.5)) / rivets, y + 8 * k, 3 * k);
+  for (let i = 0; i < rivets; i += 1) rivet(g, P, (w * (i + 0.5)) / rivets, y + 8 * k, 3 * (1 + 0.3 * bold) * k);
 }
 /** A seam down a panel at x: the ink line, its light lip beside it, and a column of rivets along it. */
-export function vseam(g, P, x, h, k, rivets = 6) {
+export function vseam(g, P, x, h, k, rivets = 6, bold = 0) {
   g.strokeStyle = rgba(P.ink, 0.9); g.lineWidth = 3 * k; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
-  g.strokeStyle = rgba(P.pale, 0.28); g.lineWidth = 1.2 * k; g.beginPath(); g.moveTo(x + 2.6 * k, 0); g.lineTo(x + 2.6 * k, h); g.stroke();
+  g.strokeStyle = rgba(P.pale, 0.28 + 0.35 * bold); g.lineWidth = (1.2 + 0.6 * bold) * k; g.beginPath(); g.moveTo(x + 2.6 * k, 0); g.lineTo(x + 2.6 * k, h); g.stroke();
   const sh = g.createLinearGradient(x - 12 * k, 0, x, 0); sh.addColorStop(0, rgba(P.deep, 0)); sh.addColorStop(1, rgba(P.deep, 0.18)); g.fillStyle = sh; g.fillRect(x - 12 * k, 0, 12 * k, h);
-  for (let i = 0; i < rivets; i += 1) rivet(g, P, x + 8 * k, (h * (i + 0.5)) / rivets, 3 * k);
+  for (let i = 0; i < rivets; i += 1) rivet(g, P, x + 8 * k, (h * (i + 0.5)) / rivets, 3 * (1 + 0.3 * bold) * k);
 }
 /** A plate riveted over a panel: a slightly other tone, its shadow below, its edges lit above, rivets at its corners. */
 export function patchPlate(g, P, x, y, w, h, k, rand) {
@@ -198,7 +198,7 @@ export function wornPaint(g, P, w, h, rand, k, n) {
   }
 }
 /** Gouges: long scratches cut through the paint, each a pale line with its dark groove under it, one to three together. */
-export function gouges(g, P, w, h, rand, n, k) {
+export function gouges(g, P, w, h, rand, n, k, alpha = 1) {
   g.save(); g.lineCap = 'round';
   for (let i = 0; i < n; i += 1) {
     const x = rand() * w, y = rand() * h, a = -0.95 + rand() * 0.6, m = 1 + Math.floor(rand() * 3);
@@ -206,7 +206,7 @@ export function gouges(g, P, w, h, rand, n, k) {
       const l = (26 + rand() * 70) * k, x0 = x + (rand() - 0.5) * 10 * k, y0 = y + j * (3 + rand() * 3) * k;
       const x1 = x0 + Math.cos(a) * l, y1 = y0 + Math.sin(a) * l;
       g.strokeStyle = rgba(P.ink, 0.3); g.lineWidth = 1.8 * k; g.beginPath(); g.moveTo(x0 + 1.1 * k, y0 + 1.5 * k); g.lineTo(x1 + 1.1 * k, y1 + 1.5 * k); g.stroke();
-      g.strokeStyle = rgba(P.pale, 0.45 + rand() * 0.3); g.lineWidth = (1.1 + rand() * 0.9) * k; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      g.strokeStyle = rgba(P.pale, Math.min(1, (0.45 + rand() * 0.3) * alpha)); g.lineWidth = (1.1 + rand() * 0.9) * k; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
     }
   }
   g.restore();
@@ -222,32 +222,39 @@ export function ground(g, P, w, h, rand, { top = P.mid, bottom = mix(P.mid, P.sh
 /**
  * A riveted steel panel: the ground, an ink edge with its lit lip (`edge`), rivets at the corners and along the edges, an
  * inset field. Optional: seams across (`split`) and down (`vsplit`) with their rivet rows, riveted patch plates
- * (`patches`), paint worn thin (`thin`), gouges (`cuts`), and the wear.
+ * (`patches`), paint worn thin (`thin`), gouges (`cuts`), and the wear. `bold` (0 to 1) makes it all read from farther:
+ * brighter scratches, gouges, chips and edges, bigger rivets, a bevel on the panel's edges and stronger rust runs.
  */
-export function steelPanel(P, { w = 288, h = 365, seed = 1, field = true, rivets = 5, worn = 26, wear: amount = 0, split = null, vsplit = null, patches = 0, thin = 0, cuts = 0, edge = 0.35 } = {}) {
+export function steelPanel(P, { w = 288, h = 365, seed = 1, field = true, rivets = 5, worn = 26, wear: amount = 0, split = null, vsplit = null, patches = 0, thin = 0, cuts = 0, edge = 0.35, bold = 0 } = {}) {
   return canvasTexture(w, h, (g) => {
     const rand = rng(seed), k = w / 320;
     ground(g, P, w, h, rand);
     // A panel's light falls from above: its top lighter, its foot darker (the plates' bevelled steel).
-    const lit = g.createLinearGradient(0, 0, 0, h); lit.addColorStop(0, rgba(P.light, 0.16)); lit.addColorStop(0.45, rgba(P.light, 0)); lit.addColorStop(1, rgba(P.deep, 0.2));
+    const lit = g.createLinearGradient(0, 0, 0, h); lit.addColorStop(0, rgba(P.light, 0.16 + 0.14 * bold)); lit.addColorStop(0.45, rgba(P.light, 0)); lit.addColorStop(1, rgba(P.deep, 0.2 + 0.12 * bold));
     g.fillStyle = lit; g.fillRect(0, 0, w, h);
-    scratches(g, P, w, h, rand, worn, k);
+    scratches(g, P, w, h, rand, worn, k, P.pale, 1 + 0.7 * bold);
     wornPaint(g, P, w, h, rand, k, thin);
-    gouges(g, P, w, h, rand, cuts, k);
-    wear(g, P, w, h, rand, k, { amount });
-    if (split) seam(g, P, w, h * split, k, rivets);
-    if (vsplit) vseam(g, P, w * vsplit, h, k, rivets);
+    gouges(g, P, w, h, rand, cuts, k, 1 + 0.4 * bold);
+    wear(g, P, w, h, rand, k, { amount, bold });
+    if (split) seam(g, P, w, h * split, k, rivets, bold);
+    if (vsplit) vseam(g, P, w * vsplit, h, k, rivets, bold);
     for (let i = 0; i < patches; i += 1) {
       const pw = w * (0.18 + rand() * 0.14), ph = h * (0.14 + rand() * 0.12);
       patchPlate(g, P, w * 0.12 + rand() * (w * 0.76 - pw), h * 0.12 + rand() * (h * 0.76 - ph), pw, ph, k, rand);
     }
     g.strokeStyle = P.ink; g.lineWidth = 4 * k; g.strokeRect(2 * k, 2 * k, w - 4 * k, h - 4 * k);
     g.strokeStyle = rgba(P.pale, edge); g.lineWidth = 1.4 * k; g.strokeRect(6 * k, 6 * k, w - 12 * k, h - 12 * k);
+    if (bold) {
+      // The bevel the plates paint: the light from above on the top and left edges, the shade on the bottom and right.
+      g.lineWidth = 1.8 * k; g.strokeStyle = rgba(P.pale, 0.5 * bold); g.beginPath(); g.moveTo(7 * k, h - 7 * k); g.lineTo(7 * k, 7 * k); g.lineTo(w - 7 * k, 7 * k); g.stroke();
+      g.lineWidth = 2.4 * k; g.strokeStyle = rgba(P.ink, 0.35 * bold); g.beginPath(); g.moveTo(w - 7 * k, 8 * k); g.lineTo(w - 7 * k, h - 7 * k); g.lineTo(8 * k, h - 7 * k); g.stroke();
+    }
     if (field) inset(g, P, w * 0.12, h * 0.1, w * 0.76, h * 0.8, 10 * k, k, rgba(P.deep, 0.1));
+    const rr = 3.6 * (1 + 0.3 * bold) * k;
     for (let i = 0; i < rivets; i += 1) {
       const t = (i + 0.5) / rivets;
-      rivet(g, P, 11 * k, h * t, 3.6 * k); rivet(g, P, w - 11 * k, h * t, 3.6 * k);
-      rivet(g, P, w * t, 11 * k, 3.6 * k); rivet(g, P, w * t, h - 11 * k, 3.6 * k);
+      rivet(g, P, 11 * k, h * t, rr); rivet(g, P, w - 11 * k, h * t, rr);
+      rivet(g, P, w * t, 11 * k, rr); rivet(g, P, w * t, h - 11 * k, rr);
     }
     const gr = g.createLinearGradient(0, h * 0.78, 0, h); gr.addColorStop(0, rgba(P.deep, 0)); gr.addColorStop(1, rgba(P.deep, 0.22)); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   });

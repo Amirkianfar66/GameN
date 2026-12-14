@@ -6,10 +6,26 @@ import * as THREE from 'three';
 import { boxUV, inkShell, shadeTexture, haloTexture, calmTexture } from './paint.mjs';
 
 /**
- * A builder that adds parts to `group`. `lean` is for small things merged afterwards (mergeStatic): fewer segments round
- * cylinders and pipes, and a pipe's straight stretches as single segments with only its bends finely divided.
+ * A curve run alongside another, `by` metres off it toward the light: at each point, the part of the light's direction
+ * (`light(point)`) square to the curve. Laid along a pipe's lit side it is the pipe's highlight.
  */
-export function createBuilder(group, inkMaterial, { lean = false } = {}) {
+class LitSide extends THREE.Curve {
+  constructor(base, by, light) { super(); this.base = base; this.by = by; this.light = light; }
+  getPoint(t, target = new THREE.Vector3()) {
+    const p = this.base.getPoint(t), d = this.base.getTangent(t), l = this.light(p).clone();
+    l.addScaledVector(d, -l.dot(d));
+    if (l.lengthSq() < 1e-8) l.set(0, 1, 0);
+    return target.copy(p).addScaledVector(l.normalize(), this.by);
+  }
+}
+
+/**
+ * A builder that adds parts to `group`. `lean` is for small things merged afterwards (mergeStatic): fewer segments round
+ * cylinders and pipes, and a pipe's straight stretches as single segments with only its bends finely divided. `shine`
+ * ({ material, holder, light }) lays a thin highlight along every pipe's lit side, into `holder` (to be merged), as the
+ * plates paint their pipes; `light(point)` is the direction of the light at a point.
+ */
+export function createBuilder(group, inkMaterial, { lean = false, shine = null } = {}) {
   const parts = [];
   const round = n => (lean ? Math.max(6, Math.round(n / 2)) : n);
   const place = (mesh, { pos = [0, 0, 0], rot = [0, 0, 0], name = '', ink = 0.012, order = 0 }) => {
@@ -59,6 +75,11 @@ export function createBuilder(group, inkMaterial, { lean = false } = {}) {
         const m = new THREE.Mesh(new THREE.TubeGeometry(curve, n, r, radial, false), material);
         place(m, { name, ink: 0 }); mesh ??= m;
         if (ink) { const shell = new THREE.Mesh(new THREE.TubeGeometry(curve, n, r + ink, radial, false), inkMaterial); shell.name = `${name} ink`; group.add(shell); }
+        if (shine) {
+          // The highlight: a thin tube along the lit side, standing just proud of the pipe, so a sliver of it shows.
+          const lit = new THREE.Mesh(new THREE.TubeGeometry(new LitSide(curve, r * 0.86, shine.light), Math.max(1, Math.min(n, 48)), r * 0.28, 4, false), shine.material);
+          lit.name = `${name} highlight`; shine.holder.add(lit);
+        }
       }
       if (flanges) for (const [p, q] of [[P[0], P[1]], [P[P.length - 1], P[P.length - 2]]]) {
         const f = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.6, r * 1.6, r * 0.9, round(14)), material);
@@ -184,6 +205,27 @@ export function calmPatch(group, pos, rot, size, color, strength = 0.6) {
  * where it stands, so a wall's many small things draw in a handful of calls. Materials stay shared, so the room's
  * lighting changes still reach them; nothing in it may move, hide or change on its own afterwards.
  */
+/** Geometries joined into one (position, normal and uv; each indexed or not); the parts are disposed. */
+export function mergeGeometries(list) {
+  let nv = 0, ni = 0;
+  for (const g of list) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
+  const index = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+  let v = 0, i = 0;
+  for (const g of list) {
+    const n = g.attributes.position.count;
+    pos.set(g.attributes.position.array, v * 3); nor.set(g.attributes.normal.array, v * 3); uv.set(g.attributes.uv.array, v * 2);
+    if (g.index) { const a = g.index.array; for (let j = 0; j < a.length; j += 1) index[i + j] = a[j] + v; i += a.length; }
+    else { for (let j = 0; j < n; j += 1) index[i + j] = v + j; i += n; }
+    v += n; g.dispose();
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(index, 1));
+  geo.computeBoundingSphere();
+  return geo;
+}
+
 export function mergeStatic(holder) {
   holder.updateMatrixWorld(true);
   const inverse = holder.matrixWorld.clone().invert(), sets = new Map(), used = new Set(), relative = new THREE.Matrix4();
@@ -197,23 +239,22 @@ export function mergeStatic(holder) {
   for (const child of [...holder.children]) holder.remove(child);
   for (const g of used) g.dispose();
   for (const [, { material, order, list }] of sets) {
-    let nv = 0, ni = 0;
-    for (const g of list) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
-    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
-    const index = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
-    let v = 0, i = 0;
-    for (const g of list) {
-      const n = g.attributes.position.count;
-      pos.set(g.attributes.position.array, v * 3); nor.set(g.attributes.normal.array, v * 3); uv.set(g.attributes.uv.array, v * 2);
-      if (g.index) { const a = g.index.array; for (let j = 0; j < a.length; j += 1) index[i + j] = a[j] + v; i += a.length; }
-      else { for (let j = 0; j < n; j += 1) index[i + j] = v + j; i += n; }
-      v += n; g.dispose();
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(index, 1));
-    geo.computeBoundingSphere();
-    const mesh = new THREE.Mesh(geo, material); mesh.renderOrder = order; mesh.name = `${holder.name} (merged)`; holder.add(mesh);
+    const mesh = new THREE.Mesh(mergeGeometries(list), material); mesh.renderOrder = order; mesh.name = `${holder.name} (merged)`; holder.add(mesh);
   }
   return holder;
+}
+
+/**
+ * Many calm patches as one mesh (one texture, one material, one draw call): a soft wash of the wall's own tone where a
+ * head is seen against the wall from some place, so the wall's detail there is quieter than elsewhere. Each patch is
+ * { pos, rot, size: [w, h] }; it is lit as the wall is, and shares the papers' and the calm patch's shader.
+ */
+export function calmPatches(group, patches, color, strength = 0.6, { alphaTest = 0.002, order = 1 } = {}) {
+  const texture = calmTexture(color, strength);
+  const material = new THREE.MeshStandardMaterial({ map: texture, transparent: true, alphaTest, depthWrite: false, roughness: 0.62, metalness: 0.08, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
+  const parts = patches.map(({ pos, rot, size: [w, h] }) => new THREE.PlaneGeometry(w, h).applyMatrix4(m.compose(new THREE.Vector3(...pos), q.setFromEuler(e.set(...rot)), one)));
+  const mesh = new THREE.Mesh(mergeGeometries(parts), material);
+  mesh.renderOrder = order; mesh.name = 'calm patches'; group.add(mesh);
+  return mesh;
 }
