@@ -5,7 +5,9 @@
 // The room: 3.4 m across, 4.4 m deep and 2.7 m high, navy painted steel (the plate's colours), the lamp and the door's
 // light in the caption yellow. On the back wall the double door with its two narrow windows and the light over it, and
 // a rail each side; the pendant lamp over the round table; the two chairs facing each other across it; on the left wall
-// the vent and two paper notes; on the right wall the dark screen, a note and a box; pipes and junction boxes. x runs
+// the vent and two pinned papers; on the right wall the framed screen, two pinned papers and a box; on both, conduits and
+// their clamps, a junction box and its cables and a wall panel, kept off where the other talker's face falls; pipes and
+// junction boxes. x runs
 // across the room, y up, z from the open front (0) to the back wall.
 //
 // The room is built in the plate's own coordinates and its group mirrors x, as the Jail's: a point of the plate's (x, z)
@@ -16,7 +18,7 @@
 
 import * as THREE from 'three';
 import { palette, steelPanel, deckPlates, ceilingPanels, propSteel, canvasTexture, slats, rivet, rrect, rgba, mix, haloTexture, paperNote, rng, scratches, blobShadow } from '../room3d-kit/paint.mjs';
-import { createBuilder, roomShell, cornerShade, lightPool } from '../room3d-kit/build.mjs';
+import { createBuilder, roomShell, cornerShade, lightPool, calmPatch, mergeStatic } from '../room3d-kit/build.mjs';
 import { PRIVATE_SIZE, PRIVATE_PLACES, PRIVATE_TABLE, PRIVATE_LAMP } from './places.mjs';
 
 export { PRIVATE_SIZE, PRIVATE_PLACES, PRIVATE_TABLE, PRIVATE_LAMP };
@@ -26,6 +28,8 @@ export const PRIVATE_PALETTE = palette({ deep: '#0D1733', shadow: '#1B2A57', mid
 
 
 const P = PRIVATE_PALETTE, { W, D, H } = PRIVATE_SIZE;
+/** The papers' tint: their cream dimmed toward the room's blue, so they sit below the faces in brightness. */
+const paperTint = '#BDBCD0';
 /** The worn steel of the chairs and the table: the navy, its edges worn to the caption yellow. */
 const wornSteel = (seed, tone) => canvasTexture(192, 192, (g, w, h) => {
   const rand = rng(seed), k = w / 192;
@@ -83,10 +87,11 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
   const ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.ink), side: THREE.BackSide });
   const std = o => new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.1, ...o });
   const T = {
-    wall: steelPanel(P, { w: 256, h: 290, seed: 21, rivets: 4, wear: 1.1, split: 0.42 }), front: steelPanel(P, { w: 256, h: 290, seed: 23, rivets: 4, field: false, wear: 1 }),
+    wall: steelPanel(P, { w: 256, h: 290, seed: 21, rivets: 4, wear: 1.3, split: 0.42, vsplit: 0.6, worn: 38, thin: 5, patches: 1, cuts: 9, edge: 0.45 }),
+    front: steelPanel(P, { w: 256, h: 290, seed: 23, rivets: 4, field: false, wear: 1.2, split: 0.5, worn: 34, thin: 4, cuts: 8, edge: 0.45 }),
     door: steelPanel(P, { w: 160, h: 360, seed: 25, rivets: 6, wear: 1.1 }), floor: deckPlates(P, { seed: 26, dark: 0.0, wear: 1.3 }), ceiling: ceilingPanels(P, { seed: 27, wear: 0.9 }),
     prop: propSteel(P, { seed: 28, tone: 0.15, wear: 0.8 }), worn: wornSteel(29, 0.25), wornDark: wornSteel(30, 0.0), top: tableTopTexture(),
-    vent: ventTexture(), screen: screenTexture(false), screenDark: screenTexture(true), noteA: paperNote({ seed: 31 }), noteB: paperNote({ seed: 33, w: 90, h: 116 }),
+    vent: ventTexture(), screen: screenTexture(false), screenDark: screenTexture(true), noteA: paperNote({ seed: 31, pin: true }), noteB: paperNote({ seed: 33, w: 90, h: 116, pin: true }), noteC: paperNote({ seed: 35, w: 84, h: 104, pin: true }),
     halo: haloTexture(P.glow), shadow: blobShadow('#02040C'), unit: unitTexture(),
   };
   for (const t of [T.wall, T.front]) t.offset.set(0.27, 0);
@@ -97,7 +102,9 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
     pipe: std({ color: new THREE.Color(mix(P.mid, P.light, 0.35)), roughness: 0.4, metalness: 0.25 }),
     glass: new THREE.MeshBasicMaterial({ color: new THREE.Color('#070B18') }), vent: std({ map: T.vent }),
     screen: std({ map: T.screen, roughness: 0.3, metalness: 0.2 }),
-    noteA: std({ map: T.noteA, transparent: true, alphaTest: 0.3, roughness: 0.9 }), noteB: std({ map: T.noteB, transparent: true, alphaTest: 0.3, roughness: 0.9 }),
+    noteA: std({ map: T.noteA, color: new THREE.Color(paperTint), transparent: true, alphaTest: 0.3, roughness: 0.9 }),
+    noteB: std({ map: T.noteB, color: new THREE.Color(paperTint), transparent: true, alphaTest: 0.3, roughness: 0.9 }),
+    noteC: std({ map: T.noteC, color: new THREE.Color(paperTint), transparent: true, alphaTest: 0.3, roughness: 0.9 }),
     light: new THREE.MeshBasicMaterial({ color: new THREE.Color(P.glow), toneMapped: false }),
     doorLight: new THREE.MeshBasicMaterial({ color: new THREE.Color(P.glow), toneMapped: false }),
     halo: new THREE.MeshBasicMaterial({ map: T.halo, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
@@ -107,7 +114,10 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
     unit: std({ map: T.unit }),
   };
   const B = createBuilder(group, ink);
-  roomShell(group, PRIVATE_SIZE, { floor: M.floor, ceiling: M.ceiling, wall: M.wall, front: M.front, tileWall: [1.13, 0.9], tileFloor: [1.13, 1.1] });
+  // The side walls' small things (conduits, clamps, boxes, cables, papers): built lean, then merged into a few meshes.
+  const detail = new THREE.Group(); detail.name = 'wall detail'; group.add(detail);
+  const BW = createBuilder(detail, ink, { lean: true });
+  roomShell(group, PRIVATE_SIZE, { floor: M.floor, ceiling: M.ceiling, wall: M.wall, front: M.front, tileWall: [1.0, 0.82], tileFloor: [1.13, 1.1] });
   for (const [size, pos] of [[[W, 0.18, 0.04], [0, 0.09, D - 0.02]], [[W, 0.18, 0.04], [0, 0.09, 0.02]], [[0.04, 0.18, D], [-W / 2 + 0.02, 0.09, D / 2]], [[0.04, 0.18, D], [W / 2 - 0.02, 0.09, D / 2]]]) {
     B.box(size, M.prop, { pos, tile: [0.6, 0.6], name: 'skirting', ink: 0.008 });
   }
@@ -156,16 +166,43 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
   // A conduit down the left wall's back corner, and a pipe along the left wall under the ceiling.
   B.pipe([[-W / 2 + 0.06, H - 0.3, zb - 0.35], [-W / 2 + 0.06, 1.1, zb - 0.35], [-W / 2 + 0.06, 1.1, zb - 0.9]], 0.022, M.pipe, { name: 'left conduit' });
 
-  // ── The left wall: the vent and two notes ──
-  const xl = -W / 2;
-  B.box([0.05, 0.5, 0.72], M.vent, { pos: [xl + 0.025, 1.8, 2.86], name: 'vent' });
-  B.plane(0.3, 0.38, M.noteA, { pos: [xl + 0.012, 1.36, 2.46], rot: [0, Math.PI / 2, 0], name: 'note', order: 1 });
-  B.plane(0.26, 0.33, M.noteB, { pos: [xl + 0.012, 1.68, 3.62], rot: [0, Math.PI / 2, 0], name: 'note', order: 1 });
-  // ── The right wall: the dark screen, a note and a box ──
-  const xr = W / 2;
-  const screen = B.box([0.05, 0.74, 0.8], M.screen, { pos: [xr - 0.025, 1.49, 2.88], name: 'screen' });
-  B.plane(0.28, 0.36, M.noteA, { pos: [xr - 0.012, 1.6, 2.2], rot: [0, -Math.PI / 2, 0], name: 'note', order: 1 });
-  B.box([0.1, 0.26, 0.2], M.prop, { pos: [xr - 0.05, 1.12, 3.62], tile: [0.4, 0.4], name: 'wall box' });
+  // ── The side walls, each seen by the talker across from it, behind the other talker. Where the other's face falls on
+  // the wall (about 1.1 m up, 2.5 m in) the wall is kept calm: nothing on it, and a soft wash of its own tone that quiets
+  // its detail. Around that, at eye level: pinned blank papers, a vent or the framed screen, conduits and their clamps, a
+  // junction box and its cables, a wall panel. Nothing written anywhere. ──
+  const face = { y: 1.15, z: 2.5 };
+  /** The things on one side wall: at x (its face), turned to face the room by `turn`, with `inward` the room's side. */
+  const sideWall = (x, inward, turn) => {
+    const at = (d, y, z) => [x + inward * d, y, z];
+    calmPatch(group, at(0.004, face.y, face.z), [0, turn, 0], 0.95, P.mid, 0.62);
+    const run = [at(0.05, 2.3, 0.3), at(0.05, 2.3, 4.1)];
+    BW.pipe(run, 0.024, M.pipe, { name: 'side conduit', flanges: false }); BW.clamps(run, 0.024, 0.5, M.prop, { name: 'conduit clamp' });
+    // A junction box off the run, toward the open front, its cables down the wall, clamped; well clear of the face.
+    BW.pipe([at(0.05, 2.3, 1.95), at(0.05, 2.19, 1.95)], 0.02, M.pipe, { name: 'junction conduit', flanges: false });
+    BW.box([0.1, 0.26, 0.22], M.prop, { pos: at(0.05, 2.06, 1.92), tile: [0.4, 0.4], name: 'junction box' });
+    for (const [dz, r] of [[-0.06, 0.012], [-0.095, 0.011]]) BW.pipe([at(0.04, 1.93, 1.92 + dz), at(0.04, 0.3, 1.92 + dz), at(0.04, 0.2, 1.76 + dz)], r, M.cable, { name: 'cable', flanges: false, ink: 0.004 });
+    BW.clamps([at(0.04, 1.6, 1.843), at(0.04, 0.4, 1.843)], 0.03, 0.4, M.prop, { name: 'cable clamp' });
+    BW.box([0.07, 0.44, 0.38], M.prop, { pos: at(0.035, 0.66, 3.2), tile: [0.3, 0.3], name: 'wall panel' });
+    BW.box([0.012, 0.08, 0.24], M.cable, { pos: at(0.072, 0.8, 3.2), name: 'wall panel slot', ink: 0.004 });
+    return at;
+  };
+  // ── The left wall (seen from P2): the vent moved off the face, two pinned papers ──
+  const xl = -W / 2, atL = sideWall(xl, 1, Math.PI / 2);
+  BW.box([0.05, 0.46, 0.5], M.vent, { pos: atL(0.025, 1.9, 2.98), name: 'vent' });
+  BW.plane(0.25, 0.32, M.noteA, { pos: atL(0.012, 1.95, 2.22), rot: [0, Math.PI / 2, 0.03], name: 'pinned paper', order: 1 });
+  BW.plane(0.21, 0.27, M.noteB, { pos: atL(0.012, 1.16, 3.1), rot: [0, Math.PI / 2, 0.05], name: 'pinned paper', order: 1 });
+  // ── The right wall (seen from P1): the framed screen moved off the face, two pinned papers, the box ──
+  const xr = W / 2, atR = sideWall(xr, -1, -Math.PI / 2);
+  const sy = 1.9, sz = 2.98;
+  const screen = B.box([0.05, 0.48, 0.52], M.screen, { pos: atR(0.025, sy, sz), name: 'screen' });
+  for (const [dy, dz, fy, fz] of [[0.27, 0, 0.06, 0.62], [-0.27, 0, 0.06, 0.62], [0, 0.29, 0.6, 0.06], [0, -0.29, 0.6, 0.06]]) {
+    BW.box([0.07, fy, fz], M.prop, { pos: atR(0.035, sy + dy, sz + dz), tile: [0.3, 0.3], name: 'screen frame', ink: 0.008 });
+  }
+  for (const [dy, dz] of [[0.27, 0.29], [0.27, -0.29], [-0.27, 0.29], [-0.27, -0.29]]) BW.cylinder(0.014, 0.014, 0.02, M.pipe, { pos: atR(0.075, sy + dy, sz + dz), rot: [0, 0, Math.PI / 2], name: 'frame bolt', ink: 0.004 });
+  BW.pipe([atR(0.04, sy - 0.3, sz + 0.24), atR(0.04, 0.9, sz + 0.24)], 0.012, M.cable, { name: 'screen cable', flanges: false, ink: 0.004 });
+  BW.plane(0.25, 0.32, M.noteC, { pos: atR(0.012, 1.95, 2.2), rot: [0, -Math.PI / 2, -0.04], name: 'pinned paper', order: 1 });
+  BW.plane(0.2, 0.26, M.noteA, { pos: atR(0.012, 0.78, 1.96), rot: [0, -Math.PI / 2, 0], name: 'pinned paper', order: 1 });
+  BW.box([0.1, 0.26, 0.2], M.prop, { pos: atR(0.05, 1.12, 3.62), tile: [0.4, 0.4], name: 'wall box' });
 
   // ── The pendant lamp over the table ──
   const [lx, ly, lz] = PRIVATE_LAMP;
@@ -215,6 +252,7 @@ export function buildPrivateRoom({ seat = 0.44 } = {}) {
     // The door's light stays on, dimmer, in the Blackout: the room is not wholly black.
     M.doorLight.color.set(dark ? mix(P.glow, P.deep, 0.45) : P.glow); slitHalo.visible = true; M.halo.opacity = dark ? 0.3 : 0.55;
   }
+  mergeStatic(detail);
   group.scale.x = -1;
   return { group, setLighting, screen, lampFace, slit, background: new THREE.Color('#03050D') };
 }

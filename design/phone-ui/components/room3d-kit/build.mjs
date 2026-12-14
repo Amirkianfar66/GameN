@@ -3,10 +3,15 @@
 // open front (0) to its back wall.
 
 import * as THREE from 'three';
-import { boxUV, inkShell, shadeTexture, haloTexture } from './paint.mjs';
+import { boxUV, inkShell, shadeTexture, haloTexture, calmTexture } from './paint.mjs';
 
-export function createBuilder(group, inkMaterial) {
+/**
+ * A builder that adds parts to `group`. `lean` is for small things merged afterwards (mergeStatic): fewer segments round
+ * cylinders and pipes, and a pipe's straight stretches as single segments with only its bends finely divided.
+ */
+export function createBuilder(group, inkMaterial, { lean = false } = {}) {
   const parts = [];
+  const round = n => (lean ? Math.max(6, Math.round(n / 2)) : n);
   const place = (mesh, { pos = [0, 0, 0], rot = [0, 0, 0], name = '', ink = 0.012, order = 0 }) => {
     mesh.position.set(...pos); mesh.rotation.set(...rot); mesh.name = name; mesh.renderOrder = order;
     group.add(mesh); parts.push(mesh);
@@ -23,7 +28,7 @@ export function createBuilder(group, inkMaterial) {
     },
     /** A cylinder (radius top, bottom, height) standing on y, centred at pos. */
     cylinder(rTop, rBottom, h, material, { segments = 24, open = false, ...opts } = {}) {
-      return place(new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, h, segments, 1, open), material), opts);
+      return place(new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, h, round(segments), 1, open), material), opts);
     },
     /** A flat disc of radius r lying on y (its texture's circle fills it), centred at pos; no ink unless asked. */
     disc(r, material, { segments = 48, ...opts } = {}) {
@@ -46,16 +51,39 @@ export function createBuilder(group, inkMaterial) {
         const p0 = b.clone().addScaledVector(inDir, -k), p1 = b.clone().addScaledVector(outDir, k);
         path.add(new THREE.LineCurve3(from, p0)); path.add(new THREE.QuadraticBezierCurve3(p0, b, p1)); from = p1;
       }
-      const mesh = new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, points.length * 16), r, 10, false), material);
-      place(mesh, { name, ink: 0 });
-      if (ink) { const shell = new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, points.length * 16), r + ink, 10, false), inkMaterial); shell.name = `${name} ink`; group.add(shell); }
+      // Lean: each stretch its own tube, a straight one in one segment and a bend in six; else one tube along the path.
+      const pieces = lean ? path.curves.map(c => [c, c.isLineCurve3 ? 1 : 6]) : [[path, Math.max(8, points.length * 16)]];
+      const radial = lean ? (r < 0.016 ? 6 : 8) : 10;
+      let mesh;
+      for (const [curve, n] of pieces) {
+        const m = new THREE.Mesh(new THREE.TubeGeometry(curve, n, r, radial, false), material);
+        place(m, { name, ink: 0 }); mesh ??= m;
+        if (ink) { const shell = new THREE.Mesh(new THREE.TubeGeometry(curve, n, r + ink, radial, false), inkMaterial); shell.name = `${name} ink`; group.add(shell); }
+      }
       if (flanges) for (const [p, q] of [[P[0], P[1]], [P[P.length - 1], P[P.length - 2]]]) {
-        const f = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.6, r * 1.6, r * 0.9, 14), material);
+        const f = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.6, r * 1.6, r * 0.9, round(14)), material);
         f.position.copy(p).addScaledVector(q.clone().sub(p).normalize(), r * 0.6);
         f.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), q.clone().sub(p).normalize());
         place(f, { pos: f.position.toArray(), rot: [f.rotation.x, f.rotation.y, f.rotation.z], name: `${name} flange`, ink: 0.008 });
       }
       return mesh;
+    },
+    /**
+     * Clamps along a run (the points of a pipe), every `every` metres on each straight stretch: a band round the pipe,
+     * with its ink.
+     */
+    clamps(points, r, every, material, { name = 'clamp', start = 0.25 } = {}) {
+      const made = [];
+      for (let i = 1; i < points.length; i += 1) {
+        const a = new THREE.Vector3(...points[i - 1]), b = new THREE.Vector3(...points[i]), len = a.distanceTo(b), dir = b.clone().sub(a).normalize();
+        for (let d = Math.min(start, len / 2); d < len - 0.08; d += every) {
+          const at = a.clone().addScaledVector(dir, d);
+          const band = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.45, r * 1.45, 0.035, round(12)), material);
+          band.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+          made.push(place(band, { pos: at.toArray(), rot: [band.rotation.x, band.rotation.y, band.rotation.z], name, ink: 0.006 }));
+        }
+      }
+      return made;
     },
     /** A cable hung between two points (metres), sagging `sag` at its middle; its ink round it. */
     cable(a, b, sag, r, material, { ink = 0.006, name = 'cable' } = {}) {
@@ -135,4 +163,57 @@ export function roomShell(group, { W, D, H }, { floor, ceiling, wall, front = wa
     left: add(tiled(new THREE.PlaneGeometry(D, H), D, H, tileWall), wall, [-W / 2, H / 2, D / 2], [0, Math.PI / 2, 0], 'left wall'),
     right: add(tiled(new THREE.PlaneGeometry(D, H), D, H, tileWall), wall, [W / 2, H / 2, D / 2], [0, -Math.PI / 2, 0], 'right wall'),
   };
+}
+
+/**
+ * A calm patch on a wall: a soft wash of the wall's own tone laid just off it, where a face is seen against the wall, so
+ * the wall's detail there does not compete with the face. pos: its middle; rot: the wall's turn; size: its width.
+ */
+export function calmPatch(group, pos, rot, size, color, strength = 0.6) {
+  const texture = calmTexture(color, strength);
+  // Lit as the wall is, so it quiets the wall's detail without showing as a flat patch of its own. The tiny alpha test
+  // drops nothing visible; it lets the patch share the pinned papers' shader, so it adds no shader to compile.
+  const material = new THREE.MeshStandardMaterial({ map: texture, transparent: true, alphaTest: 0.002, depthWrite: false, roughness: 0.62, metalness: 0.08, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size, size), material);
+  mesh.position.set(...pos); mesh.rotation.set(...rot); mesh.renderOrder = 1; mesh.name = 'calm patch'; group.add(mesh);
+  return mesh;
+}
+
+/**
+ * Static detail merged at build: every mesh under `holder` joined into one mesh per material and render order, baked
+ * where it stands, so a wall's many small things draw in a handful of calls. Materials stay shared, so the room's
+ * lighting changes still reach them; nothing in it may move, hide or change on its own afterwards.
+ */
+export function mergeStatic(holder) {
+  holder.updateMatrixWorld(true);
+  const inverse = holder.matrixWorld.clone().invert(), sets = new Map(), used = new Set(), relative = new THREE.Matrix4();
+  holder.traverse((o) => {
+    if (!o.isMesh) return;
+    const key = `${o.material.uuid}:${o.renderOrder}`;
+    if (!sets.has(key)) sets.set(key, { material: o.material, order: o.renderOrder, list: [] });
+    relative.multiplyMatrices(inverse, o.matrixWorld);
+    sets.get(key).list.push(o.geometry.clone().applyMatrix4(relative)); used.add(o.geometry);
+  });
+  for (const child of [...holder.children]) holder.remove(child);
+  for (const g of used) g.dispose();
+  for (const [, { material, order, list }] of sets) {
+    let nv = 0, ni = 0;
+    for (const g of list) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
+    const index = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    let v = 0, i = 0;
+    for (const g of list) {
+      const n = g.attributes.position.count;
+      pos.set(g.attributes.position.array, v * 3); nor.set(g.attributes.normal.array, v * 3); uv.set(g.attributes.uv.array, v * 2);
+      if (g.index) { const a = g.index.array; for (let j = 0; j < a.length; j += 1) index[i + j] = a[j] + v; i += a.length; }
+      else { for (let j = 0; j < n; j += 1) index[i + j] = v + j; i += n; }
+      v += n; g.dispose();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(index, 1));
+    geo.computeBoundingSphere();
+    const mesh = new THREE.Mesh(geo, material); mesh.renderOrder = order; mesh.name = `${holder.name} (merged)`; holder.add(mesh);
+  }
+  return holder;
 }

@@ -23,7 +23,7 @@ import { assertCanPaint, NoWebGLError } from '../room3d-kit/support.mjs';
 import { JAIL_PLACES, JAIL_SET_VIEW, JAIL_SIZE, JAIL_BENCH, JAIL_PEOPLE_SCALE } from './places.mjs';
 import { checkJailView, jailCast, JAIL_VIEW_KEYS, JAIL_PERSON_KEYS } from './view.mjs';
 
-export const JAIL_ROOM3D_VERSION = 'jail-room3d-0.3.0';
+export const JAIL_ROOM3D_VERSION = 'jail-room3d-0.4.0';
 export { JAIL_PLACES, JAIL_SET_VIEW, JAIL_SIZE, JAIL_BENCH, JAIL_PEOPLE_SCALE, checkJailView, jailCast, JAIL_VIEW_KEYS, JAIL_PERSON_KEYS, NoWebGLError };
 
 /** The Jail for one phone. Rejects with NoWebGLError where there is no WebGL (the app keeps its 2D room). */

@@ -1,6 +1,6 @@
 # Jail room 3D
 
-Designer's runtime component for the Jail in 3D (`jail-room3d-0.3.0`). It draws one phone's view of the Jail from that player's own place at eye level.
+Designer's runtime component for the Jail in 3D (`jail-room3d-0.4.0`). It draws one phone's view of the Jail from that player's own place at eye level.
 
 The room is painted in code, the way the Food room is. Plate FJ-3c and its camera report (approved 2 December 2026) are references for the layout, props and colours only. No picture of the plate, and no generated image, is used. The owner asked for the Jail in 3D on 10 December 2026. The app keeps today's 2D room wherever this component is not used.
 
@@ -68,6 +68,31 @@ A place's view is at its pose's true eye height. It is aimed at the others acros
 - The plate's door, bench, basin, ration hatch, vent, tally marks, pipes, conduits and hung cables.
 - People are the game's own crew figures in the prisoner's suit (`outfitFor('Jail')`), drawn at 1.3 × true size.
 
+## The walls
+
+The owner asked on 14 December 2026: "We need more details on the walls of jail and Private Room". The detail uses the vocabulary of plate FJ-3c, painted in code. No part of the plate is used.
+
+- **The surface:**
+  - steel panels with seams across and down, and their rivet rows;
+  - a riveted patch plate;
+  - paint worn thin, gouges and scratches, grime, rust runs and chipped paint;
+  - a lit lip along every panel's edge.
+- **On the walls**, at eye level in every view, not only near the ceiling:
+  - **Left wall** (seen from J3 and J4): a clamped conduit run above the bench, a fuse box, a vent grille, a junction box with its cables down, a pipe down the front corner and a low pipe along the foot. The plate's vent and tally marks stay.
+  - **Right wall** (seen from J1, J2 and J5):
+    - a clamped conduit pair at waist height;
+    - an electrical panel;
+    - a junction box with its cables;
+    - a vent grille with a cable bundle beside it;
+    - a second junction box and its riser;
+    - patches, the basin's dispenser, a corner pipe and a low pipe.
+  - **Back wall** (seen from the open front): the caged lamp over the door, with its cage hoops, plate and conduit. The plate's door, keypad, hatch, basin and pipes stay.
+- **People first:** the walls are lower in contrast than the people. The things on the walls stand clear of the heads in every view.
+- **Nothing is written** anywhere.
+- **Cost:**
+  - The detail is painted and built once, when the room is built. Nothing runs per frame.
+  - The small parts are built with fewer segments, then merged into one mesh per material (`mergeStatic` in `../room3d-kit/build.mjs`). They add five to seven draw calls to a frame, and no shader.
+
 ## Dependencies
 
 - `three` **0.170.0**, loaded by `scene.mjs` only. It is not yet in the repository's manifests; Integration adds it.
@@ -91,6 +116,7 @@ A place's view is at its pose's true eye height. It is aimed at the others acros
 - the inputs it takes and refuses, and that nothing private is read;
 - who is drawn from each place;
 - that the Blackout draws no one;
-- the 2D fallback without WebGL.
+- the 2D fallback without WebGL;
+- that the walls are painted in code, with nothing written on them, and their small parts merged when the room is built.
 
 The Lead Designer and the owner review the look on captures. There are no visual baselines yet.

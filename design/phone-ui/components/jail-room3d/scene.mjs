@@ -94,6 +94,8 @@ export async function createJailScene({ canvas, versions, reducedMotion = false,
       dirty = false; last = size;
       return true;
     },
+    /** For review: what the room holds and drew (stage.mjs cost). */
+    get cost() { return stage.cost(scene); },
     /** For tests and the page: the place this phone sees from ('set' for the open front). */
     get place() { return cast.place; },
     /** For tests and the page: each person drawn, and where they are on the picture (top and foot, 0 to 1 down it). */

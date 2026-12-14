@@ -126,6 +126,8 @@ export async function createPrivateScene({ canvas, versions, reducedMotion = fal
       size = { width, height, dpr };
       return paint();
     },
+    /** For review: what the room holds and drew (stage.mjs cost). */
+    get cost() { return stage.cost(scene); },
     /** For tests and the page: this phone's chair, or null where nothing is drawn. */
     get place() { return cast.place; },
     /** For tests and the page: the other talker, and where they are on the picture (top and foot, 0 to 1 down it). */

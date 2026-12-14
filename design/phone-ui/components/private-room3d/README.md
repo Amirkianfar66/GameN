@@ -1,6 +1,6 @@
 # Private Room 3D
 
-Designer's runtime component for the private talk's room in 3D (`private-room3d-0.5.0`). It draws one talker's view from their own chair: across the round table to the other talker.
+Designer's runtime component for the private talk's room in 3D (`private-room3d-0.6.0`). It draws one talker's view from their own chair: across the round table to the other talker.
 
 The room is painted in code, the way the Food room is. Plate FP-2c and its camera report (approved 2 December 2026) are references for the layout, props and colours only. No picture of the plate, and no generated image, is used. The owner asked for the Private Room in 3D on 10 December 2026.
 
@@ -50,7 +50,7 @@ Looking at you, the face is Motion & Cinematics' `at-you` view of the same appro
 
 ## The partner, alive
 
-The owner asked for this on 11 December 2026: "sometimes the person look at you and sometimes rotate, this feels more alive". `motion.mjs` sets how:
+The owner asked for this on 11 December 2026: "sometimes the person look at you and sometimes rotate this feels more alive". `motion.mjs` sets how:
 
 - **Looking at you is the most common.** In two minutes of any seed, the partner looks at you more than 60% of the time.
 - **Glances come at irregular moments, every few seconds.** The partner turns away to the side or down to the table, then back to you.
@@ -77,6 +77,29 @@ What it reads:
 - **Loading:** all nine drawings are made once at load, into one atlas.
 
 The hanging lamp and the door are not in either chair's view. The lamp hangs above the line of sight and the door is off to the side. The view shows the lamp's warm pool on the table.
+
+## The walls
+
+The owner asked on 14 December 2026: "We need more details on the walls of jail and Private Room". The detail uses the vocabulary of plate FP-2c, painted in code. No part of the plate is used.
+
+- **The surface:**
+  - navy steel panels with seams across and down, and their rivet rows;
+  - a riveted patch plate;
+  - paint worn thin, gouges and scratches, grime and chipped paint;
+  - a lit lip along every panel's edge.
+- **On each side wall** (the wall seen behind the other talker), at eye level:
+  - a clamped conduit run under the ceiling;
+  - a junction box with its cables down the wall, clamped;
+  - a wall panel with a slot;
+  - two blank pinned papers.
+- **Left wall** (P2's view): also a vent grille.
+- **Right wall** (P1's view): also the framed wall screen, with its corner bolts and cable, and a box.
+- **The face first:**
+  - Where the other talker's face falls on the wall, about 1.15 m up and 2.5 m in, nothing stands on it.
+  - A soft wash of the wall's own tone quiets the detail there (`calmPatch`).
+  - The papers are dimmed toward the room's blue, so they sit below the faces.
+- **Nothing is written** anywhere. The papers are blank.
+- **Cost:** as for the Jail, everything is built once and merged per material. It adds four to six draw calls to a frame, and no shader. Nothing runs per frame.
 
 ## Fallback and lifecycle
 
@@ -128,6 +151,7 @@ These are as in `../jail-room3d`:
   - it holds still with reduced motion;
   - it is still in the Blackout and on other phones;
   - the Jail has no motion;
-- the 2D fallback without WebGL.
+- the 2D fallback without WebGL;
+- that the walls are painted in code, with nothing written on them, and their small parts merged when the room is built; and that the wall behind the other talker's face is kept calm.
 
 The look is reviewed on captures. There are no visual baselines yet.

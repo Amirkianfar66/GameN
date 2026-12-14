@@ -1,5 +1,5 @@
 // The partner across the table, alive (the owner, 11 December 2026: "sometimes the person look at you and sometimes
-// rotate, this feels more alive"). At irregular moments, every few seconds, the partner turns away to the side or down
+// rotate this feels more alive"). At irregular moments, every few seconds, the partner turns away to the side or down
 // to the table, and back to you; looking at you is the most common. A turn is a head-and-shoulders turn: the body's
 // angle eases with the head over a fraction of a second, through drawings made in between, never a pop.
 //

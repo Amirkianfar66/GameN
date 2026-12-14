@@ -171,6 +171,46 @@ export function seam(g, P, w, y, k, rivets = 6) {
   const sh = g.createLinearGradient(0, y - 14 * k, 0, y); sh.addColorStop(0, rgba(P.deep, 0)); sh.addColorStop(1, rgba(P.deep, 0.22)); g.fillStyle = sh; g.fillRect(0, y - 14 * k, w, 14 * k);
   for (let i = 0; i < rivets; i += 1) rivet(g, P, (w * (i + 0.5)) / rivets, y + 8 * k, 3 * k);
 }
+/** A seam down a panel at x: the ink line, its light lip beside it, and a column of rivets along it. */
+export function vseam(g, P, x, h, k, rivets = 6) {
+  g.strokeStyle = rgba(P.ink, 0.9); g.lineWidth = 3 * k; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
+  g.strokeStyle = rgba(P.pale, 0.28); g.lineWidth = 1.2 * k; g.beginPath(); g.moveTo(x + 2.6 * k, 0); g.lineTo(x + 2.6 * k, h); g.stroke();
+  const sh = g.createLinearGradient(x - 12 * k, 0, x, 0); sh.addColorStop(0, rgba(P.deep, 0)); sh.addColorStop(1, rgba(P.deep, 0.18)); g.fillStyle = sh; g.fillRect(x - 12 * k, 0, 12 * k, h);
+  for (let i = 0; i < rivets; i += 1) rivet(g, P, x + 8 * k, (h * (i + 0.5)) / rivets, 3 * k);
+}
+/** A plate riveted over a panel: a slightly other tone, its shadow below, its edges lit above, rivets at its corners. */
+export function patchPlate(g, P, x, y, w, h, k, rand) {
+  g.fillStyle = rgba(P.deep, 0.35); rrect(g, x + 2 * k, y + 3 * k, w, h, 3 * k); g.fill();
+  g.fillStyle = mix(P.mid, rand() < 0.5 ? P.light : P.shadow, 0.18 + rand() * 0.12); rrect(g, x, y, w, h, 3 * k); g.fill();
+  scratches(g, P, w, h, rand, 6, k);
+  g.strokeStyle = rgba(P.ink, 0.8); g.lineWidth = 2 * k; rrect(g, x, y, w, h, 3 * k); g.stroke();
+  g.strokeStyle = rgba(P.pale, 0.35); g.lineWidth = 1.1 * k; g.beginPath(); g.moveTo(x + 4 * k, y + 2 * k); g.lineTo(x + w - 4 * k, y + 2 * k); g.stroke();
+  for (const [rx, ry] of [[x + 6 * k, y + 6 * k], [x + w - 6 * k, y + 6 * k], [x + 6 * k, y + h - 6 * k], [x + w - 6 * k, y + h - 6 * k]]) rivet(g, P, rx, ry, 2.6 * k);
+}
+/** Paint worn thin: ragged patches a little paler than the panel, with a dark rim where the paint has lifted. */
+export function wornPaint(g, P, w, h, rand, k, n) {
+  for (let i = 0; i < n; i += 1) {
+    const cx = rand() * w, cy = rand() * h, r = (8 + rand() * 22) * k, pts = [];
+    for (let j = 0; j < 9; j += 1) { const a = (j / 9) * Math.PI * 2, rr = r * (0.55 + rand() * 0.6); pts.push([cx + Math.cos(a) * rr * 1.5, cy + Math.sin(a) * rr * 0.7]); }
+    g.beginPath(); pts.forEach(([px, py], j) => (j ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath();
+    g.fillStyle = rgba(mix(P.mid, P.pale, 0.35), 0.16 + rand() * 0.12); g.fill();
+    g.strokeStyle = rgba(P.ink, 0.18); g.lineWidth = 0.8 * k; g.stroke();
+  }
+}
+/** Gouges: long scratches cut through the paint, each a pale line with its dark groove under it, one to three together. */
+export function gouges(g, P, w, h, rand, n, k) {
+  g.save(); g.lineCap = 'round';
+  for (let i = 0; i < n; i += 1) {
+    const x = rand() * w, y = rand() * h, a = -0.95 + rand() * 0.6, m = 1 + Math.floor(rand() * 3);
+    for (let j = 0; j < m; j += 1) {
+      const l = (26 + rand() * 70) * k, x0 = x + (rand() - 0.5) * 10 * k, y0 = y + j * (3 + rand() * 3) * k;
+      const x1 = x0 + Math.cos(a) * l, y1 = y0 + Math.sin(a) * l;
+      g.strokeStyle = rgba(P.ink, 0.3); g.lineWidth = 1.8 * k; g.beginPath(); g.moveTo(x0 + 1.1 * k, y0 + 1.5 * k); g.lineTo(x1 + 1.1 * k, y1 + 1.5 * k); g.stroke();
+      g.strokeStyle = rgba(P.pale, 0.45 + rand() * 0.3); g.lineWidth = (1.1 + rand() * 0.9) * k; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    }
+  }
+  g.restore();
+}
 export function ground(g, P, w, h, rand, { top = P.mid, bottom = mix(P.mid, P.shadow, 0.35), crackleAlpha = 0.08 } = {}) {
   const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, top); grd.addColorStop(1, bottom);
   g.fillStyle = grd; g.fillRect(0, 0, w, h);
@@ -179,8 +219,12 @@ export function ground(g, P, w, h, rand, { top = P.mid, bottom = mix(P.mid, P.sh
   crackle(g, w, h, rand, { cells: 9, color: P.shadow, alpha: crackleAlpha, grain: 4 });
 }
 
-/** A riveted steel panel: the ground, an ink edge, rivets at the corners and along the edges, an inset field. */
-export function steelPanel(P, { w = 288, h = 365, seed = 1, field = true, rivets = 5, worn = 26, wear: amount = 0, split = null } = {}) {
+/**
+ * A riveted steel panel: the ground, an ink edge with its lit lip (`edge`), rivets at the corners and along the edges, an
+ * inset field. Optional: seams across (`split`) and down (`vsplit`) with their rivet rows, riveted patch plates
+ * (`patches`), paint worn thin (`thin`), gouges (`cuts`), and the wear.
+ */
+export function steelPanel(P, { w = 288, h = 365, seed = 1, field = true, rivets = 5, worn = 26, wear: amount = 0, split = null, vsplit = null, patches = 0, thin = 0, cuts = 0, edge = 0.35 } = {}) {
   return canvasTexture(w, h, (g) => {
     const rand = rng(seed), k = w / 320;
     ground(g, P, w, h, rand);
@@ -188,10 +232,17 @@ export function steelPanel(P, { w = 288, h = 365, seed = 1, field = true, rivets
     const lit = g.createLinearGradient(0, 0, 0, h); lit.addColorStop(0, rgba(P.light, 0.16)); lit.addColorStop(0.45, rgba(P.light, 0)); lit.addColorStop(1, rgba(P.deep, 0.2));
     g.fillStyle = lit; g.fillRect(0, 0, w, h);
     scratches(g, P, w, h, rand, worn, k);
+    wornPaint(g, P, w, h, rand, k, thin);
+    gouges(g, P, w, h, rand, cuts, k);
     wear(g, P, w, h, rand, k, { amount });
     if (split) seam(g, P, w, h * split, k, rivets);
+    if (vsplit) vseam(g, P, w * vsplit, h, k, rivets);
+    for (let i = 0; i < patches; i += 1) {
+      const pw = w * (0.18 + rand() * 0.14), ph = h * (0.14 + rand() * 0.12);
+      patchPlate(g, P, w * 0.12 + rand() * (w * 0.76 - pw), h * 0.12 + rand() * (h * 0.76 - ph), pw, ph, k, rand);
+    }
     g.strokeStyle = P.ink; g.lineWidth = 4 * k; g.strokeRect(2 * k, 2 * k, w - 4 * k, h - 4 * k);
-    g.strokeStyle = rgba(P.pale, 0.35); g.lineWidth = 1.4 * k; g.strokeRect(6 * k, 6 * k, w - 12 * k, h - 12 * k);
+    g.strokeStyle = rgba(P.pale, edge); g.lineWidth = 1.4 * k; g.strokeRect(6 * k, 6 * k, w - 12 * k, h - 12 * k);
     if (field) inset(g, P, w * 0.12, h * 0.1, w * 0.76, h * 0.8, 10 * k, k, rgba(P.deep, 0.1));
     for (let i = 0; i < rivets; i += 1) {
       const t = (i + 0.5) / rivets;
@@ -252,16 +303,24 @@ export function hazardBands(P, { w = 256, h = 96, bands = 4, seed = 11, band = '
 }
 
 /** A paper note taped to a wall: off-white, a little curled and soiled, with tape at its top corners. */
-export function paperNote({ seed = 13, w = 96, h = 120 } = {}) {
+export function paperNote({ seed = 13, w = 96, h = 120, pin = false } = {}) {
   return canvasTexture(w, h, (g) => {
     const rand = rng(seed);
     g.clearRect(0, 0, w, h);
     g.fillStyle = '#EDE6D4'; g.beginPath(); g.moveTo(6, 10); g.lineTo(w - 6, 8); g.lineTo(w - 10, h - 6); g.lineTo(8, h - 10); g.closePath(); g.fill();
     mottle(g, w, h, rand, ['#C9BFA6', '#F8F2E4'], 10, [8, 26], [0.15, 0.35]);
     g.strokeStyle = 'rgba(40,30,20,0.55)'; g.lineWidth = 1.4; g.stroke();
-    g.fillStyle = 'rgba(232,228,210,0.85)';
-    g.save(); g.translate(14, 10); g.rotate(-0.5); g.fillRect(-10, -4, 20, 8); g.restore();
-    g.save(); g.translate(w - 14, 9); g.rotate(0.45); g.fillRect(-10, -4, 20, 8); g.restore();
+    if (pin) {
+      // A pin at the top's middle: its shadow, its head and the light on it. Blank paper: nothing written.
+      g.fillStyle = 'rgba(20,14,10,0.35)'; g.beginPath(); g.arc(w / 2 + 2, 15, 5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#8E2A22'; g.beginPath(); g.arc(w / 2, 13, 5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(30,10,8,0.8)'; g.lineWidth = 1.2; g.stroke();
+      g.fillStyle = 'rgba(255,220,200,0.75)'; g.beginPath(); g.arc(w / 2 - 1.6, 11.4, 1.6, 0, Math.PI * 2); g.fill();
+    } else {
+      g.fillStyle = 'rgba(232,228,210,0.85)';
+      g.save(); g.translate(14, 10); g.rotate(-0.5); g.fillRect(-10, -4, 20, 8); g.restore();
+      g.save(); g.translate(w - 14, 9); g.rotate(0.45); g.fillRect(-10, -4, 20, 8); g.restore();
+    }
   }, { wrap: false, mips: false });
 }
 
@@ -280,6 +339,14 @@ export function shadeTexture(color, { power = 1.6 } = {}) {
   return canvasTexture(8, 128, (g, w, h) => {
     const [r, gg, b] = rgb(color);
     for (let y = 0; y < h; y += 1) { const t = 1 - y / (h - 1); g.fillStyle = `rgba(${r},${gg},${b},${Math.pow(t, power).toFixed(4)})`; g.fillRect(0, y, w, 1); }
+  }, { wrap: false, mips: false });
+}
+/** A soft round wash of one colour, strongest in the middle: laid on a wall behind a face, it quiets the wall's detail there. */
+export function calmTexture(color, strength = 0.6) {
+  return canvasTexture(128, 128, (g, w, h) => {
+    const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    grd.addColorStop(0, rgba(color, strength)); grd.addColorStop(0.55, rgba(color, strength * 0.7)); grd.addColorStop(1, rgba(color, 0));
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
   }, { wrap: false, mips: false });
 }
 export function haloTexture(color) {

@@ -31,7 +31,7 @@ import { PRIVATE_PLACES, PRIVATE_SIZE, PRIVATE_TABLE, PRIVATE_LAMP, PRIVATE_PEOP
 import { checkPrivateView, privateCast, PRIVATE_VIEW_KEYS, PRIVATE_TALKER_KEYS } from './view.mjs';
 import { partnerMotion, partnerMoves, PARTNER_FRAMES, PARTNER_TURNS, PARTNER_TIMING } from './motion.mjs';
 
-export const PRIVATE_ROOM3D_VERSION = 'private-room3d-0.5.0';
+export const PRIVATE_ROOM3D_VERSION = 'private-room3d-0.6.0';
 export { PRIVATE_PLACES, PRIVATE_SIZE, PRIVATE_TABLE, PRIVATE_LAMP, PRIVATE_PEOPLE_SCALE, checkPrivateView, privateCast, PRIVATE_VIEW_KEYS, PRIVATE_TALKER_KEYS, NoWebGLError };
 export { partnerMotion, partnerMoves, PARTNER_FRAMES, PARTNER_TURNS, PARTNER_TIMING };
 

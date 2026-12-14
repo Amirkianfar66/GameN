@@ -33,6 +33,26 @@ export function createStage({ canvas, onLost = () => {} }) {
       return true;
     },
     clear() { ctx.clearRect(0, 0, canvas.width, canvas.height); },
+    /**
+     * What a scene holds, for review: its meshes, triangles, distinct textures and their memory (with mipmaps), and the
+     * draw calls of the last frame, and the shaders compiled. Read only; it draws nothing.
+     */
+    cost(scene) {
+      const seen = new Set();
+      let meshes = 0, triangles = 0, textureBytes = 0;
+      scene.traverse(o => {
+        if (!o.isMesh) return;
+        meshes += 1;
+        const g = o.geometry; triangles += (g.index ? g.index.count : g.attributes.position.count) / 3;
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          const t = m?.map;
+          if (!t || seen.has(t) || !t.image?.width) continue;
+          seen.add(t);
+          textureBytes += t.image.width * t.image.height * 4 * (t.generateMipmaps === false ? 1 : 4 / 3);
+        }
+      });
+      return Object.freeze({ meshes, triangles: Math.round(triangles), textures: seen.size, textureBytes: Math.round(textureBytes), calls: renderer.info.render.calls, programs: renderer.info.programs?.length ?? null });
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
