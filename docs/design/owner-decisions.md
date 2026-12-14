@@ -6,6 +6,28 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 14 December 2026: more detail on the walls of the 3D Jail and Private Room
+
+**Recorded by the Lead Designer from the owner's message** (01:25 UTC). The owner had asked to see the approved rooms, and the Lead sent pictures of each room at 390 × 844. Word for word:
+
+> We need more details on the walls of jail and Private Room
+
+**What it decides:**
+- **Both rooms' walls get more detail, like the plates approved on [2 December](#2-december-2026-the-four-fixed-rooms-approved).** The plates have pipes and conduits, junction boxes, vents, wall lamps, pinned papers, panel seams, rivets and wear. The 3D walls have far less.
+
+**How the Lead briefed the Three.js builder:**
+- **Paint the detail in code,** the way the Food room is painted. The plates are references only: no plate pixels and no AI pictures.
+- **Put detail where each phone looks:** the wall each view faces shows several of these things at eye level, not only near the ceiling.
+- **Keep the people the focus:** the wall detail stays lower in contrast than the people. The area behind each head stays calm, above all behind the Private Room partner's face.
+- **Nothing else changes:**
+  - the people, the faces, the movement, the layout, the views and privacy;
+  - the Blackout (no one drawn), and the 2D rooms without WebGL.
+- **No extra cost while playing:** the detail is painted when the room is built.
+
+**What stays as it is:**
+- The owner approves the new walls before they go into the build.
+- Integration owns merge, release and the staging deploy. The staging build on #422 waits for the new walls.
+
 ## 13 December 2026: the 3D Jail and Private Room approved for a staging human test
 
 **Recorded by the Lead Designer from the owner's message** (14:16 UTC). The Lead had reviewed the new faces inside the 3D Private Room and asked: "Do you approve the 3D Jail and Private Room, and want me to hand them to Codex for a staging test?" Word for word:
