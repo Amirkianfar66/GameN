@@ -6,6 +6,22 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 15 December 2026: the new walls of the 3D Jail and Private Room approved
+
+**Recorded by the Lead Designer from the owner's message** (10:42 UTC). The Lead had reviewed the new walls and sent the owner pictures of both rooms at 390 × 844, before and after. The Lead asked: "Do you approve the new walls for both the Jail and the Private Room, so I can tell Codex to build them for the staging test?" Word for word:
+
+> I approve the new walls for both rooms
+
+**What it decides:**
+- **The owner approves the new walls of both rooms** as built on the Three.js builder's draft pull request #415 at `8a6ed650`. The Jail is `jail-room3d-0.5.0` and the Private Room is `private-room3d-0.6.0`.
+- **The staging build on #422 goes ahead from `8a6ed650`.** It replaces `a7ca7d47`, approved on [13 December](#13-december-2026-the-3d-jail-and-private-room-approved-for-a-staging-human-test).
+
+**What stays as it is:**
+- The people, the faces and the movement approved on 13 December.
+- Everything that approval kept: privacy, the 2D rooms without WebGL, the unchanged rooms, and no rules change.
+- Integration owns merge, release and the staging deploy.
+- The Lead checks the build in the game at 390 × 844 before the owner's human test.
+
 ## 14 December 2026: more detail on the walls of the 3D Jail and Private Room
 
 **Recorded by the Lead Designer from the owner's message** (01:25 UTC). The owner had asked to see the approved rooms, and the Lead sent pictures of each room at 390 × 844. Word for word:
