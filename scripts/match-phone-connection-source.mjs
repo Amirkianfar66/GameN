@@ -59,6 +59,8 @@ export const FOOD_SEATED_OPENING_SOURCE = 'docs/integration/food-seated-opening-
 const FOOD_SEATED_OPENING_SHA256 = '3fa3a6ef74e927b63f3de720244aa127dc821e1cb897ac14b07c2be5f8febcd2';
 export const PRIVATE_ROLE_FILM_RECOVERY_SOURCE = 'docs/integration/private-role-film-recovery-source.json';
 const PRIVATE_ROLE_FILM_RECOVERY_SHA256 = '4fc09d67f1f941ce097d43782964f76866d02d9251cb51e6e5c1ef855ff53c5c';
+export const FIXED_ROOMS_SOURCE = 'docs/integration/staging-fixed-rooms-source.json';
+const FIXED_ROOMS_SHA256 = 'f08d259c747e0a5c5de1a3249b4e0cce15e62f7b59115aa63f0ba3f709b52f94';
 const verified = new WeakSet();
 const sha = value => createHash('sha256').update(value).digest('hex');
 const check = (ok, message) => {if (!ok) throw Error(`Food consumer source: ${message}`);};
@@ -275,6 +277,11 @@ export function readMatchPhoneConnectionSource(root) {
       check(exists(root, FOOD_SEATED_OPENING_SOURCE), 'Role film recovery requires the seated Food opening registration');
       applySourceSupplement(root, record, PRIVATE_ROLE_FILM_RECOVERY_SOURCE, PRIVATE_ROLE_FILM_RECOVERY_SHA256,
         'mothership.private-role-film-recovery-source/1', FOOD_SEATED_OPENING_SHA256);
+    }
+    if (exists(root, FIXED_ROOMS_SOURCE)) {
+      check(exists(root, PRIVATE_ROLE_FILM_RECOVERY_SOURCE), 'Fixed rooms require the private role film recovery registration');
+      applySourceSupplement(root, record, FIXED_ROOMS_SOURCE, FIXED_ROOMS_SHA256,
+        'mothership.staging-fixed-rooms-source/1', PRIVATE_ROLE_FILM_RECOVERY_SHA256);
     }
   }
   for (const [path, entry] of Object.entries(record.files)) {
