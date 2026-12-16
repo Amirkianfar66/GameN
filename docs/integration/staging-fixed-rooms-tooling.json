@@ -1,0 +1,59 @@
+{
+  "schema": "mothership.staging-fixed-rooms-tooling/1",
+  "status": "technical-source-registration",
+  "parentApprovalSha256": "19e40398bf08952a5b9a961b1f64d9e8a5ebff6ee37f60144977bc46fc60beaf",
+  "runtimeSource": "0942944dba48135cb6f69277564fcbe9c6c915e9",
+  "requiredFiles": {
+    "apps/game/hosted/planet/render.mjs": "ca88095c718b87b12666444e552b9a4fe660f92f5fe40450949f7b0aaae8f29b",
+    "apps/game/hosted/planet/fixed-rooms.mjs": "a54a2cc69aa9764a409ffb33a9fd5309f8e246aceb61c57c4c357470338bbda3",
+    "design/phone-ui/components/faces-at-you/at-you.mjs": "631a0dbf40e15728db7e3aa266609dacaa94204650f81c19ff177b6cda9b43c9",
+    "design/phone-ui/components/jail-room3d/jail-room3d.mjs": "46afe90fe2a06b45b2fe11dbad51a0a6d041134473a5d2dbd2886d2782f66abc",
+    "design/phone-ui/components/jail-room3d/places.mjs": "b6c9bd9c7cfa62a5ab519307086bff37bbe85b55ce24fceb3d8c76cbe27dc747",
+    "design/phone-ui/components/jail-room3d/room.mjs": "f79dadc89d6e738f2a37a4af7a685d447206d864c64e6761e08472b4f3ee26f6",
+    "design/phone-ui/components/jail-room3d/scene.mjs": "91711537db5cf37d98ef857e6ffa98ed0dca5f6b2d29ace57bde21f4134e1b25",
+    "design/phone-ui/components/jail-room3d/view.mjs": "eb553efd305637fe0ee4eb02ef26583777b667e325056b4584afb0ae8210fe43",
+    "design/phone-ui/components/private-room3d/motion.mjs": "75d17f8d72311dd700110085dd899b4bc8925e26cc5842a5dc16088669631430",
+    "design/phone-ui/components/private-room3d/places.mjs": "16830a8e32a31b5a1375d5153e1da3501cda8f678afd0b301dac1b78a2d0b868",
+    "design/phone-ui/components/private-room3d/private-room3d.mjs": "c195fdddceb5135c00fb5d2af9f17b77ada45d8d20073cb354e8377ede292cb3",
+    "design/phone-ui/components/private-room3d/room.mjs": "c78d01ab208710dde23d74aab94a92fdfa4c99de2c406baec667bfd1ff01d106",
+    "design/phone-ui/components/private-room3d/scene.mjs": "8bab988da5bded28453af53ce82ee1b481d47a45232ebc6f3eb9c3b81b728784",
+    "design/phone-ui/components/private-room3d/view.mjs": "4be46a39d91ae5c70c5a41cf0b72e5d00ccdcfe67f645ad92ef7ebe52857ca1e",
+    "design/phone-ui/components/room3d-kit/build.mjs": "a44e14a4f25f91c200bebbbf0ae675a04acdc05085ade2c051e2f269a8bbb3d7",
+    "design/phone-ui/components/room3d-kit/figures.mjs": "f2b44dae60fa5f2170086c7cd1d09565cdb5e7a521ee729376d5dcadae38533e",
+    "design/phone-ui/components/room3d-kit/paint.mjs": "dcc84c34b37f398f4c335b483b9d865185f4fe3a130c09fc072f00482e891437",
+    "design/phone-ui/components/room3d-kit/seated.mjs": "4c463ed79cc53982d0853eabec880a274d9e1578948dd42595350e82e0da8235",
+    "design/phone-ui/components/room3d-kit/stage.mjs": "46cc837bdbe0162f5d92f59ccb153c5bbf093637513aa0404c3b221f602c6e34",
+    "design/phone-ui/components/room3d-kit/support.mjs": "cb92e711d2583de94cf2020f5828146404a05900eec88dc0186c341eed605f9f",
+    "docs/integration/staging-fixed-rooms-source.json": "f08d259c747e0a5c5de1a3249b4e0cce15e62f7b59115aa63f0ba3f709b52f94",
+    "docs/integration/match-phone-predecessors/49d6d11f46f00a6f50c97a11ce84bcb79b53fcc28546d4a4fbe6802029d9720c": "49d6d11f46f00a6f50c97a11ce84bcb79b53fcc28546d4a4fbe6802029d9720c",
+    "scripts/match-phone-connection-source.mjs": "759b6c86f4e79c715d9a95c7bad5d1707acd80453c4e83126fbb141f55e24a80"
+  },
+  "integrityPredecessors": {
+    "scripts/match-phone-connection-source.mjs": {
+      "sha256": "49d6d11f46f00a6f50c97a11ce84bcb79b53fcc28546d4a4fbe6802029d9720c",
+      "bytes": 20723,
+      "path": "docs/integration/match-phone-predecessors/49d6d11f46f00a6f50c97a11ce84bcb79b53fcc28546d4a4fbe6802029d9720c"
+    }
+  },
+  "buildAssetHashes": {
+    "apps/game/hosted/vite.config.mjs": {
+      "scripts/match-phone-connection-source.mjs": "759b6c86f4e79c715d9a95c7bad5d1707acd80453c4e83126fbb141f55e24a80"
+    }
+  },
+  "ports": {
+    "apps/game/hosted/planet/fixed-rooms.mjs": {
+      "previousSha256": null,
+      "sha256": "a54a2cc69aa9764a409ffb33a9fd5309f8e246aceb61c57c4c357470338bbda3",
+      "imports": [
+        "../../../../design/phone-ui/components/jail-room3d/jail-room3d.mjs",
+        "../../../../design/phone-ui/components/private-room3d/private-room3d.mjs"
+      ]
+    }
+  },
+  "metadata": {
+    "apps/game/hosted/planet/render.mjs": {
+      "previousSha256": "9390c97fe7d7f6b2d1f17c9dff0ffeb6b913ae56b883d70698c681d97b922e09",
+      "sha256": "ca88095c718b87b12666444e552b9a4fe660f92f5fe40450949f7b0aaae8f29b"
+    }
+  }
+}

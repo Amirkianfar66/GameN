@@ -20,6 +20,7 @@ import {INJURED} from '../scene-drawing/gestures.mjs';
 import {outfitFor} from '../scene-drawing/wardrobe.mjs';
 import {mountRoomScene,roomSceneFrame,roomScenePlaces,ROOM_SCENE_DEFAULTS} from '../../../../design/phone-ui/components/room-scene/room-scene.mjs';
 import {mountPainted,paintedView} from '../../../../design/phone-ui/components/room-scene/painted.mjs';
+import {fixedRoomLayer} from './fixed-rooms.mjs';
 import {createRoomPictureCheck} from './room-picture-availability.mjs';
 import {roomSceneArtReady,roomSceneHandlers,roomSceneInput,roomSceneInputKey,roomSceneKey,roomSceneLifecycle,roomSceneOverlays,roomScenePeople,roomSceneStatus,wantsRoomScene} from './room-scene-input.mjs';
 import {mountPhoneShell} from '../../../../design/phone-ui/components/phone-shell/phone-shell.mjs';
@@ -389,7 +390,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   }else if(key!==part.input){part.input=key;part.mount.update(want.input);}
  }
  function closeSheetPart(){if(!part)return;part.mount.dispose();part=null;}
- function closeTalkStage(){talkStage?.mount.dispose();talkStage=null;}
+ const privateRoom=fixedRoomLayer('private'),jailRoom=fixedRoomLayer('jail');
+ function closeTalkStage(){privateRoom.clear();talkStage?.mount.dispose();talkStage=null;}
  const capsuleVisible=()=>!model.concealed&&!blurred&&document.visibilityState==='visible'&&win.navigator.onLine!==false;
  function syncTalkStage(status){
   const {stage:size,covered}=shell.layout();
@@ -398,7 +400,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   if(!view)return;
   if(view.expired){
    // The deadline closes the private controls. Only an already mounted picture of this pair can wait for the room.
-   if(talkStage&&!talkStage.held){talkStage.held=true;talkStage.mount.suspend();}
+   if(talkStage&&!talkStage.held){talkStage.held=true;privateRoom.hold();talkStage.mount.suspend();}
    return;
   }
   const {pair,scope}=view;
@@ -406,6 +408,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   const input={status,pair,size,covered:covered.bottom,viewer:model.ownSeatId,versions:model.versions,reducedMotion:reduced(),clock:serverClock.current(),interactive:false};
   if(!talkStage)talkStage={scope,key,held:false,mount:mountCapsule(shell.stage,input)};
   else if(talkStage.key!==key){talkStage.key=key;talkStage.mount.update(input);}
+  privateRoom.sync(talkStage.mount.element,input);
   if(talkStage.held){talkStage.held=false;if(shellRunning)talkStage.mount.resume();}
   else if(!shellRunning)talkStage.mount.suspend();
  }
@@ -458,8 +461,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  const roomPictures=createRoomPictureCheck(win);
  let paintedNight=null;
  function clearPaintedNight(){paintedNight?.layer.remove();paintedNight=null;}
- function closeScene(){roomPictures.clear();clearPaintedNight();if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
- function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else scene.suspend();}}
+ function closeScene(){jailRoom.clear();roomPictures.clear();clearPaintedNight();if(!scene)return;scene.dispose();scene=null;sceneKey=null;sceneInput=null;sceneMarks=null;sceneRunning=true;}
+ function syncSceneActivity(){if(!scene)return;const run=document.visibilityState==='visible'&&!blurred&&!model?.concealed&&!foodSurface.exclusive;if(run!==sceneRunning){sceneRunning=run;if(run)scene.resume();else{jailRoom.clear();scene.suspend();}}}
  function paintScene(){
   const size=shellStage??{width:allLayouts.width,height:allLayouts.stageHeight};
   putBox(sceneHost,{left:0,top:0,...size});
@@ -477,6 +480,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
    sceneKey=roomSceneKey(model);sceneInput=roomSceneInputKey(input);sceneRunning=true;syncSceneActivity();
   }else{const key=roomSceneInputKey(input);if(key!==sceneInput){sceneInput=key;scene.update(input);}}
   roomPictures.inspect(scene,input);
+  if(sceneRunning&&!sceneHost.hidden&&!talkStage&&!terminal&&input.room==='jail')jailRoom.sync(scene.element,input);
+  else jailRoom.clear();
   return sceneOverlay(input);
  }
  /** Today's films and effects in the scene's own films container (room-scene 0.4.0), which makes no stacking
@@ -774,8 +779,8 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   const step=roomSceneLifecycle({mounted:!!scene,key:sceneKey},model,{view:sceneMode,room:currentRoom,fits:!!layout?.fits||(roomWaitingForLayout&&!!scene)}),nextScene=!['none','dispose'].includes(step);
   if(nextScene!==sceneOn){sceneOn=nextScene;retireBoardPaint();if(!sceneOn)closeScene();}
   if(step==='remount'){closeScene();retireBoardPaint();}
-  if(step==='status'){const status=roomSceneStatus(model);if(sceneInput!==`viewless:${status}`){sceneInput=`viewless:${status}`;scene.update({status});}}
-  sceneHost.hidden=!sceneOn||foodSurface.exclusive||roomWaitingForLayout;holder.style.pointerEvents=sceneOn?'none':'';syncSceneActivity();
+  if(step==='status'){jailRoom.clear();const status=roomSceneStatus(model);if(sceneInput!==`viewless:${status}`){sceneInput=`viewless:${status}`;scene.update({status});}}
+  sceneHost.hidden=!sceneOn||foodSurface.exclusive||roomWaitingForLayout;if(sceneHost.hidden)jailRoom.clear();holder.style.pointerEvents=sceneOn?'none':'';syncSceneActivity();
   holder.hidden=model.concealed||foodSurface.exclusive||!layout?.fits;stage.inert=foodSurface.exclusive;
   if(layout?.fits){
    holder.style.height=`${layout.contentHeight}px`;holder.style.width=`${allLayouts.width}px`;targets.style.width=`${allLayouts.width}px`;targets.style.height=`${layout.contentHeight}px`;stage.dataset.view=sceneMode;
@@ -819,16 +824,17 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
  // Escape closes what is open, as today's Close; the shell moves the focus to itself when the focused control ends.
  // A held key repeats: a repeated Enter presses nothing, so it can't press what the first press put in its place.
  const onKey=e=>{if(shellHeldEnter(e,e.target)){e.preventDefault();return;}if(e.key==='Escape')dismiss();};
- const onVisibility=()=>{controller.setVisible(document.visibilityState==='visible');syncSceneActivity();syncShellActivity();if(document.visibilityState!=='visible'){motion.cancel();capsule.settle();blackout.settle();films.clear();rescue.clear();cinematic.clear();clearBlocks();windows=null;if(raf!==null)win.cancelAnimationFrame(raf);raf=null;}};
+ const onVisibility=()=>{controller.setVisible(document.visibilityState==='visible');syncSceneActivity();syncShellActivity();if(document.visibilityState!=='visible'){closeTalkStage();motion.cancel();capsule.settle();blackout.settle();films.clear();rescue.clear();cinematic.clear();clearBlocks();windows=null;if(raf!==null)win.cancelAnimationFrame(raf);raf=null;}};
  const onMotion=()=>{motion.cancel();capsule.settle();blackout.settle();films.clear();rescue.clear();cinematic.clear();clearBlocks();if(raf!==null)win.cancelAnimationFrame(raf);raf=null;if(model)render(controller.getModel());};
  const onArt=()=>{uiKey=null;if(model)render(controller.getModel());};
  // A blur is not the player's intent (a notification can blur the window for an instant): the sheets close, a refused
  // command's words with them, and the status line may say those words once more, as nothing showed them last (R2).
- const onBlur=()=>{blurred=true;syncSceneActivity();syncShellActivity();calm();said=null;controller.dismiss();motion.cancel();capsule.settle();blackout.settle();films.clear();rescue.clear();cinematic.clear();clearBlocks();windows=null;if(raf!==null)win.cancelAnimationFrame(raf);raf=null;};
+ const onBlur=()=>{blurred=true;closeTalkStage();syncSceneActivity();syncShellActivity();calm();said=null;controller.dismiss();motion.cancel();capsule.settle();blackout.settle();films.clear();rescue.clear();cinematic.clear();clearBlocks();windows=null;if(raf!==null)win.cancelAnimationFrame(raf);raf=null;};
  const onFocus=()=>{blurred=false;if(model)render(controller.getModel());syncSceneActivity();syncShellActivity();};
  const onResize=()=>{uiKey=null;if(model)render(controller.getModel());};
  // The shell reports its bars' and stage's sizes (onLayout), which replaced the old bars' ResizeObserver.
  const disconnect=connectShellLifecycle({doc:document,win,media,root},{click:onClick,keydown:onKey,visibility:onVisibility,art:onArt,preferences:onResize,motion:onMotion,resize:onResize,blur:onBlur,focus:onFocus});
+ win.addEventListener('offline',closeTalkStage);
  const stop=controller.subscribe(render);
  return {get view(){return sceneMode;},bars(){const bars=disposed?null:shell.layout()?.bars;return {top:bars?.top??0,bottom:bars?.bottom??0};},
   foodSurface(next){if(JSON.stringify(next)===JSON.stringify(foodSurface))return;foodSurface=next;uiKey=null;if(model)render(controller.getModel());},
@@ -837,7 +843,7 @@ export function mountPlanetRenderer(root,controller,{cinematics=[],music=null,re
   terminalChanged:paintCurrent,
   settingsChanged(){if(model?.panel==='settings'){uiKey=null;render(controller.getModel());}},
   dispose(){
-   if(disposed)return;disposed=true;music?.frame('board-vignette',null);music?.frame('arrival',null);stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();disposeRoundStamp();disconnect();
+   if(disposed)return;disposed=true;music?.frame('board-vignette',null);music?.frame('arrival',null);stop();closeScene();closeSheetPart();closeVoteCover();closeTalkStage();closeTerminal();disposeRoundStamp();disconnect();win.removeEventListener('offline',closeTalkStage);
    blackoutGeometry.clear();if(raf!==null)win.cancelAnimationFrame(raf);disposeCrewMounts(holder);motion.dispose();capsule.dispose();blackout.dispose();films.dispose();rescue.dispose();cinematic.dispose();windows=null;shell.dispose();delete root.dataset.crewArt;root.replaceChildren();
   }};
 }
