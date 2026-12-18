@@ -6,6 +6,34 @@ What the game owner decided about look, feel and presentation while working with
 
 The owner's messages are quoted as written.
 
+## 18 December 2026: who reviews what, and a test of turning the view
+
+**Recorded by the Lead Designer from the owner's message** (14:23 UTC). The owner sent five numbered points about how the team works. Points 1, 3 and 5 decide how the game is reviewed and tested, and are quoted here. Points 2 and 4 are working notes for the Lead and Integration. Word for word:
+
+> 1. I believe the review quality should come after each test deploy and check the overall work
+>
+> 3. Dont check pregame animations as Claude I can personally handle them
+>
+> 5.t he ±45° turn is my new idea because it makes user more involved to environment and game i think it is good to test it
+
+**What it decides:**
+- **A quality review after each test deployment.** The Technical & Quality Reviewer checks the whole game as deployed, not only what changed. The first review follows the next test deployment.
+- **The owner reviews the animations shown before the game in person.** The Lead and the design team do not review them.
+- **A test of turning the view.** Each player can turn their view up to 45° to the left or right from their fixed seat. It is the owner's own idea: turning makes the player more involved in the room and the game.
+
+**What stays as it is:**
+- The owner approves. The quality review is advice for the owner and the team, and approves nothing.
+- Only the animations before the game leave the Lead's review. The Lead still reviews the game's screens, including those shown before the game.
+- While the turn is tested:
+  - **Privacy:** what a seat cannot see stays hidden at every angle.
+  - **The fixed view stays, to compare with the turn.** It is the camera approved on [2 December](#2-december-2026-room-b-in-the-game-approved-as-shown-and-the-last-two-changes-approved).
+  - **T1 stays** ([11 November](#11-november-2026-the-build-follows-the-pack)): the framing is held still from lights out to lights on, so the view does not turn then.
+  - No rules change. Integration owns merge, release and every deploy. Nothing goes to staging until the owner says to go ahead.
+
+**What it does not settle:**
+- Whether the turn stays in the game after the test.
+- How a player turns the view.
+
 ## 15 December 2026: the new walls of the 3D Jail and Private Room approved
 
 **Recorded by the Lead Designer from the owner's message** (10:42 UTC). The Lead had reviewed the new walls and sent the owner pictures of both rooms at 390 × 844, before and after. The Lead asked: "Do you approve the new walls for both the Jail and the Private Room, so I can tell Codex to build them for the staging test?" Word for word:
